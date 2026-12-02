@@ -1,0 +1,68 @@
+// jpackage taghelpers
+// jclass OrderHistoryHelperFactory extends Object
+// jfield OrderHistoryHelperFactory logUtil
+let mut OrderHistoryHelperFactory__sinit: i64 = i64(0)
+fn OrderHistoryHelperFactory__clinit(): i64 {
+	if (OrderHistoryHelperFactory__sinit != 0) {
+		return 0
+	}
+	OrderHistoryHelperFactory__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn OrderHistoryHelperFactory__initFields(this: i64): i64 {
+	OrderHistoryHelperFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn OrderHistoryHelperFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	OrderHistoryHelperFactory__initFields(this)
+	return 0
+}
+fn OrderHistoryHelperFactory__new_0(): i64 {
+	OrderHistoryHelperFactory__clinit()
+	mut this := i64(jnew(jcid_OrderHistoryHelperFactory, jsize_OrderHistoryHelperFactory))
+	_ = this
+	OrderHistoryHelperFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn OrderHistoryHelperFactory__m_getInstance_2__pOO(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+	mut l_hashMap := i64(p_hashMap)
+	_ = l_hashMap
+	mut l_pageContext := i64(p_pageContext)
+	_ = l_pageContext
+	for {
+		return OrderHistoryHelper__new_2(l_hashMap, l_pageContext)
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+			mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
+			_ = l_commonStrings
+			if (jexc != 0) {
+				return 0
+			}
+			jm_put_4__hSOSU(OrderHistoryHelperFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		return 0
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

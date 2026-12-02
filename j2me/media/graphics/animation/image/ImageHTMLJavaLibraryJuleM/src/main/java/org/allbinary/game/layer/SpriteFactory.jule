@@ -1,0 +1,61 @@
+// jpackage org.allbinary.game.layer
+// jclass SpriteFactory extends Object implements SpriteFactoryInterface
+// jfield SpriteFactory logUtil
+let mut SpriteFactory__sinit: i64 = i64(0)
+let mut SpriteFactory__sv_instance: i64 = i64(0)
+fn SpriteFactory__sget_instance(): i64 {
+	SpriteFactory__clinit()
+	return SpriteFactory__sv_instance
+}
+fn SpriteFactory__sset_instance(v: i64): i64 {
+	SpriteFactory__clinit()
+	SpriteFactory__sv_instance = v
+	return v
+}
+fn SpriteFactory__clinit(): i64 {
+	if (SpriteFactory__sinit != 0) {
+		return 0
+	}
+	SpriteFactory__sinit = 1
+	Object__clinit()
+	SpriteFactory__sv_instance = SpriteFactory__new_0()
+	return 0
+}
+fn SpriteFactory__initFields(this: i64): i64 {
+	SpriteFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn SpriteFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return SpriteFactory__initFields(this)
+}
+fn SpriteFactory__new_0(): i64 {
+	SpriteFactory__clinit()
+	mut this := i64(jnew(jcid_SpriteFactory, jsize_SpriteFactory))
+	_ = this
+	SpriteFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn SpriteFactory__s_getInstance_0(): i64 {
+	SpriteFactory__clinit()
+	return SpriteFactory__sget_instance()
+}
+fn SpriteFactory__m_createSprite_3__pOII(this: i64, p_image: i64, p_frameWidth: i64, p_frameHeight: i64): i64 {
+	mut l_image := i64(p_image)
+	_ = l_image
+	mut l_frameWidth := i64(p_frameWidth)
+	_ = l_frameWidth
+	mut l_frameHeight := i64(p_frameHeight)
+	_ = l_frameHeight
+	return Sprite__new_3(l_image, l_frameWidth, l_frameHeight)
+}
+

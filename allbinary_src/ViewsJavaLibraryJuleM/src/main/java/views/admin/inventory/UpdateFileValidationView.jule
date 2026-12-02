@@ -1,0 +1,385 @@
+// jpackage views.admin.inventory
+// jclass UpdateFileValidationView extends InventoryItemView implements ValidationComponentInterface
+// jfield UpdateFileValidationView logUtil
+let mut UpdateFileValidationView__sinit: i64 = i64(0)
+let mut UpdateFileValidationView__sv_UPDATEPRODUCT: i64 = i64(0)
+fn UpdateFileValidationView__sget_UPDATEPRODUCT(): i64 {
+	UpdateFileValidationView__clinit()
+	return UpdateFileValidationView__sv_UPDATEPRODUCT
+}
+fn UpdateFileValidationView__sset_UPDATEPRODUCT(v: i64): i64 {
+	UpdateFileValidationView__clinit()
+	UpdateFileValidationView__sv_UPDATEPRODUCT = v
+	return v
+}
+fn UpdateFileValidationView__clinit(): i64 {
+	if (UpdateFileValidationView__sinit != 0) {
+		return 0
+	}
+	UpdateFileValidationView__sinit = 1
+	InventoryItemView__clinit()
+	UpdateFileValidationView__sv_UPDATEPRODUCT = jgetf_UPDATE(CommonStrings__s_getInstance_0())
+	return 0
+}
+fn UpdateFileValidationView__initFields(this: i64): i64 {
+	UpdateFileValidationView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn UpdateFileValidationView__init_1(this: i64, p_transformInfoInterface: i64): i64 {
+	mut l_transformInfoInterface := i64(p_transformInfoInterface)
+	_ = l_transformInfoInterface
+	InventoryItemView__init_1(this, l_transformInfoInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	UpdateFileValidationView__initFields(this)
+	return 0
+}
+fn UpdateFileValidationView__new_1(p_transformInfoInterface: i64): i64 {
+	UpdateFileValidationView__clinit()
+	mut this := i64(jnew(jcid_UpdateFileValidationView, jsize_UpdateFileValidationView))
+	_ = this
+	UpdateFileValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn UpdateFileValidationView__m_isValid_0(this: i64): i64 {
+	for {
+		mut l_command := i64(jm_get_1__hS(jm_getRequestHashMap_0(this), GLOBALS2__sget_ADMINCOMMAND()))
+		_ = l_command
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((jt(jb((l_command == 0))) || jt(jb((jm_compareTo_1__hS(l_command, UpdateFileValidationView__sget_UPDATEPRODUCT()) != 0)))))) {
+			if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+				jm_putF_3__hSOS(UpdateFileValidationView__uget_logUtil(this), jr_concat(jr_str("Invalid AdminCommand="), l_command), this, jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)))
+				if (jexc != 0) {
+					break
+				}
+			}
+			return 0
+		}
+		if jt(jb((jm_isValid_0(BasicItemValidation__new_1(UpdateFileValidationView__uget_itemInterface(this))) == 0))) {
+			if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+				jm_putF_3__hSOS(UpdateFileValidationView__uget_logUtil(this), jr_str("BasicItem is not valid"), this, jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)))
+				if (jexc != 0) {
+					break
+				}
+			}
+			return 0
+		}
+		mut l_storeFrontInterface := i64(StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this))))
+		_ = l_storeFrontInterface
+		if (jexc != 0) {
+			break
+		}
+		mut l_stringBuffer := i64(StringMaker__new_0())
+		_ = l_stringBuffer
+		if (jexc != 0) {
+			break
+		}
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+		if (jexc != 0) {
+			break
+		}
+		jm_append_1__hS(l_stringBuffer, jm_getCurrentHostNamePath_0(l_storeFrontInterface))
+		if (jexc != 0) {
+			break
+		}
+		jm_append_1__hS(l_stringBuffer, jm_getCategory_0(UpdateFileValidationView__uget_itemInterface(this)))
+		if (jexc != 0) {
+			break
+		}
+		mut l_fullCategory := i64(jm_toString_0(l_stringBuffer))
+		_ = l_fullCategory
+		if (jexc != 0) {
+			break
+		}
+		mut l_categoryFile := i64(AbFile__s_createAbFile_1__hS(l_fullCategory))
+		_ = l_categoryFile
+		if (jexc != 0) {
+			break
+		}
+		if jt(jnot(jm_isDirectory_0(l_categoryFile))) {
+			if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+				jm_putF_3__hSOS(UpdateFileValidationView__uget_logUtil(this), jr_concat(jr_str("Category Does Not Exist: "), l_fullCategory), this, jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)))
+				if (jexc != 0) {
+					break
+				}
+			}
+			return 0
+		}
+		mut l_inventoryEntity := i64(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
+		_ = l_inventoryEntity
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((jm_getItem_1__hS(l_inventoryEntity, jm_getId_0(UpdateFileValidationView__uget_itemInterface(this))) == 0))) {
+			return 0
+		}
+		mut l_anyType := i64(jm_get_1__hS(jm_getRequestHashMap_0(this), jgetf_IMAGE(UpdateFileValidationView__uget_basicItemData(this))))
+		_ = l_anyType
+		if (jexc != 0) {
+			break
+		}
+		if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_anyType)) {
+			mut l_fileItem := i64(l_anyType)
+			_ = l_fileItem
+			mut l_size := i64(jm_getSize_0(l_fileItem))
+			_ = l_size
+			if (jexc != 0) {
+				break
+			}
+			mut l_fileName := i64(jm_getName_0(l_fileItem))
+			_ = l_fileName
+			if (jexc != 0) {
+				break
+			}
+			HttpFileUploadUtil__s_log_1__hO(l_fileItem)
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((jm_isValid_2__hSL(this, l_fileName, l_size) == 0))) {
+				return 0
+			}
+		}
+		return 1
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+			jm_put_4__hSOSU(UpdateFileValidationView__uget_logUtil(this), jr_str("Exception in validation"), this, jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		return 0
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn UpdateFileValidationView__m_toValidationInfoDoc_0(this: i64): i64 {
+	return 0
+}
+fn UpdateFileValidationView__m_toValidationInfoNode_1__pO(this: i64, p_document: i64): i64 {
+	mut l_document := i64(p_document)
+	_ = l_document
+	return 0
+}
+fn UpdateFileValidationView__m_validationInfo_0(this: i64): i64 {
+	mut l_stringBuffer := i64(StringMaker__new_0())
+	_ = l_stringBuffer
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_command := i64(jm_get_1__hS(jm_getRequestHashMap_0(this), GLOBALS2__sget_ADMINCOMMAND()))
+	_ = l_command
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((jt(jb((l_command == 0))) || jt(jb((jm_compareTo_1__hS(l_command, UpdateFileValidationView__sget_UPDATEPRODUCT()) != 0)))))) {
+		return jgetf_SPACE(CommonSeps__s_getInstance_0())
+	}
+	jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(BasicItemValidation__new_1(UpdateFileValidationView__uget_itemInterface(this))))
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_storeFrontInterface := i64(StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this))))
+	_ = l_storeFrontInterface
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_fullCategory := i64(jr_concat(jr_concat(jr_strOf(URLGLOBALS__s_getWebappPath_0()), jm_getCurrentHostNamePath_0(l_storeFrontInterface)), jm_getCategory_0(UpdateFileValidationView__uget_itemInterface(this))))
+	_ = l_fullCategory
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+		jm_putF_3__hSOS(UpdateFileValidationView__uget_logUtil(this), jr_concat(jr_str("Category: "), l_fullCategory), this, jr_str("validationInfo()"))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	for {
+		if jt(jb((jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), jm_getId_0(UpdateFileValidationView__uget_itemInterface(this))) == 0))) {
+			jm_append_1__hS(l_stringBuffer, jr_str("Item does not exist.<br>"))
+			if (jexc != 0) {
+				break
+			}
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_MoneyException))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+			jm_putF_3__hSOS(UpdateFileValidationView__uget_logUtil(this), jr_str("Existing Item With MoneyException"), this, jr_str("validationInfo()"))
+			if (jexc != 0) {
+				return 0
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_anyType := i64(jm_get_1__hS(jm_getRequestHashMap_0(this), jgetf_IMAGE(UpdateFileValidationView__uget_basicItemData(this))))
+	_ = l_anyType
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_anyType)) {
+		mut l_fileItem := i64(l_anyType)
+		_ = l_fileItem
+		mut l_size := i64(jm_getSize_0(l_fileItem))
+		_ = l_size
+		if (jexc != 0) {
+			return 0
+		}
+		mut l_fileName := i64(jm_getName_0(l_fileItem))
+		_ = l_fileName
+		if (jexc != 0) {
+			return 0
+		}
+		mut l_fileItemFieldName := i64(jm_getFieldName_0(l_fileItem))
+		_ = l_fileItemFieldName
+		if (jexc != 0) {
+			return 0
+		}
+		jm_validationInfo_4__hOSSL(this, l_stringBuffer, l_fileName, l_fileItemFieldName, l_size)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return jm_toString_0(l_stringBuffer)
+}
+fn UpdateFileValidationView__m_isValid_2__pSL(this: i64, p_fileName: i64, p_size: i64): i64 {
+	mut l_fileName := i64(p_fileName)
+	_ = l_fileName
+	mut l_size := i64(p_size)
+	_ = l_size
+	mut l_fileData := i64(FileData__s_getInstance_0())
+	_ = l_fileData
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_size > jgetf_MINIMAGEFILESIZE(l_fileData)))) {
+		if jt(jb((l_size < jgetf_MAXIMAGEFILESIZE(l_fileData)))) {
+			if jt(jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_fileName, jgetf_MINLEN(l_fileData), jgetf_MAXLEN(l_fileData)))) {
+				return 0
+			}
+		} else {
+			if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+				mut l_stringBuffer := i64(StringMaker__new_0())
+				_ = l_stringBuffer
+				if (jexc != 0) {
+					return 0
+				}
+				jm_append_1__hS(l_stringBuffer, jr_str("File Size To Large: "))
+				if (jexc != 0) {
+					return 0
+				}
+				jm_appendlong_1__hL(l_stringBuffer, l_size)
+				if (jexc != 0) {
+					return 0
+				}
+				jm_append_1__hS(l_stringBuffer, jr_str(">"))
+				if (jexc != 0) {
+					return 0
+				}
+				jm_appendint_1__hI(l_stringBuffer, jgetf_MAXIMAGEFILESIZE(l_fileData))
+				if (jexc != 0) {
+					return 0
+				}
+				jm_putF_3__hSOS(UpdateFileValidationView__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)))
+				if (jexc != 0) {
+					return 0
+				}
+			}
+			return 0
+		}
+		jm_processImageFiles_0(this)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 1
+}
+fn UpdateFileValidationView__m_validationInfo_4__pOSSL(this: i64, p_stringBuffer: i64, p_fileName: i64, p_fileItemFieldName: i64, p_size: i64): i64 {
+	mut l_stringBuffer := i64(p_stringBuffer)
+	_ = l_stringBuffer
+	mut l_fileName := i64(p_fileName)
+	_ = l_fileName
+	mut l_fileItemFieldName := i64(p_fileItemFieldName)
+	_ = l_fileItemFieldName
+	mut l_size := i64(p_size)
+	_ = l_size
+	mut l_fileData := i64(FileData__s_getInstance_0())
+	_ = l_fileData
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_size > jgetf_MINIMAGEFILESIZE(l_fileData)))) {
+		if jt(jb((jm_compareTo_1__hS(l_fileItemFieldName, jgetf_IMAGE(UpdateFileValidationView__uget_basicItemData(this))) == 0))) {
+			if jt(jb((l_size < jgetf_MAXIMAGEFILESIZE(l_fileData)))) {
+				if jt(jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_fileName, jgetf_MINLEN(l_fileData), jgetf_MAXLEN(l_fileData)))) {
+					jm_append_1__hS(l_stringBuffer, jr_str("FileName must be >"))
+					if (jexc != 0) {
+						return 0
+					}
+					jm_appendint_1__hI(l_stringBuffer, jgetf_MINLEN(l_fileData))
+					if (jexc != 0) {
+						return 0
+					}
+					jm_append_1__hS(l_stringBuffer, jr_str("and <"))
+					if (jexc != 0) {
+						return 0
+					}
+					jm_appendint_1__hI(l_stringBuffer, jgetf_MAXLEN(l_fileData))
+					if (jexc != 0) {
+						return 0
+					}
+					jm_append_1__hS(l_stringBuffer, jr_str("<br />"))
+					if (jexc != 0) {
+						return 0
+					}
+				}
+			} else {
+				jm_append_1__hS(l_stringBuffer, jr_str("Image File Is Not The Right Size. "))
+				if (jexc != 0) {
+					return 0
+				}
+				jm_appendint_1__hI(l_stringBuffer, jgetf_MINIMAGEFILESIZE(l_fileData))
+				if (jexc != 0) {
+					return 0
+				}
+				jm_append_1__hS(l_stringBuffer, jr_str("< > "))
+				if (jexc != 0) {
+					return 0
+				}
+				jm_appendint_1__hI(l_stringBuffer, jgetf_MAXIMAGEFILESIZE(l_fileData))
+				if (jexc != 0) {
+					return 0
+				}
+				jm_append_1__hS(l_stringBuffer, jr_str("<br />"))
+				if (jexc != 0) {
+					return 0
+				}
+			}
+		}
+	}
+	return 0
+}
+fn UpdateFileValidationView__m_getTransformInfoInterface_0(this: i64): i64 {
+	return InventoryItemView__m_getTransformInfoInterface_0(this)
+}
+

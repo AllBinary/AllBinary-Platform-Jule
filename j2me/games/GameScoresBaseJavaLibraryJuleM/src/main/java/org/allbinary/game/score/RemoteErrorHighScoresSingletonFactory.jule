@@ -1,0 +1,47 @@
+// jpackage org.allbinary.game.score
+// jclass RemoteErrorHighScoresSingletonFactory extends Object
+let mut RemoteErrorHighScoresSingletonFactory__sinit: i64 = i64(0)
+let mut RemoteErrorHighScoresSingletonFactory__sv_SINGLETON: i64 = i64(0)
+fn RemoteErrorHighScoresSingletonFactory__sget_SINGLETON(): i64 {
+	RemoteErrorHighScoresSingletonFactory__clinit()
+	return RemoteErrorHighScoresSingletonFactory__sv_SINGLETON
+}
+fn RemoteErrorHighScoresSingletonFactory__sset_SINGLETON(v: i64): i64 {
+	RemoteErrorHighScoresSingletonFactory__clinit()
+	RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = v
+	return v
+}
+fn RemoteErrorHighScoresSingletonFactory__clinit(): i64 {
+	if (RemoteErrorHighScoresSingletonFactory__sinit != 0) {
+		return 0
+	}
+	RemoteErrorHighScoresSingletonFactory__sinit = 1
+	Object__clinit()
+	RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str("Remote High Scores Did Not Load"), jgetf_PERIODS(CommonStrings__s_getInstance_0()))
+	return 0
+}
+fn RemoteErrorHighScoresSingletonFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn RemoteErrorHighScoresSingletonFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return RemoteErrorHighScoresSingletonFactory__initFields(this)
+}
+fn RemoteErrorHighScoresSingletonFactory__new_0(): i64 {
+	RemoteErrorHighScoresSingletonFactory__clinit()
+	mut this := i64(jnew(jcid_RemoteErrorHighScoresSingletonFactory, jsize_RemoteErrorHighScoresSingletonFactory))
+	_ = this
+	RemoteErrorHighScoresSingletonFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn RemoteErrorHighScoresSingletonFactory__s_getInstance_0(): i64 {
+	RemoteErrorHighScoresSingletonFactory__clinit()
+	return RemoteErrorHighScoresSingletonFactory__sget_SINGLETON()
+}
+

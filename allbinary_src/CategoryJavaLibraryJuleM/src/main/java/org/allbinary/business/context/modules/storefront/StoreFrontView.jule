@@ -1,0 +1,92 @@
+// jpackage org.allbinary.business.context.modules.storefront
+// jclass StoreFrontView extends Object implements DomNodeInterface
+// jfield StoreFrontView logUtil storeFrontInterface
+let mut StoreFrontView__sinit: i64 = i64(0)
+fn StoreFrontView__clinit(): i64 {
+	if (StoreFrontView__sinit != 0) {
+		return 0
+	}
+	StoreFrontView__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn StoreFrontView__initFields(this: i64): i64 {
+	StoreFrontView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn StoreFrontView__init_1(this: i64, p_storeFrontInterface: i64): i64 {
+	mut l_storeFrontInterface := i64(p_storeFrontInterface)
+	_ = l_storeFrontInterface
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	StoreFrontView__initFields(this)
+	if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+		mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
+		_ = l_commonStrings
+		if (jexc != 0) {
+			return 0
+		}
+		jm_putF_3__hSOS(StoreFrontView__uget_logUtil(this), jr_concat(jr_str("Constructing: StoreFrontView for: "), jm_getName_0(l_storeFrontInterface)), this, jgetf_GET_INSTANCE(l_commonStrings))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	StoreFrontView__uset_storeFrontInterface(this, l_storeFrontInterface)
+	return 0
+}
+fn StoreFrontView__new_1(p_storeFrontInterface: i64): i64 {
+	StoreFrontView__clinit()
+	mut this := i64(jnew(jcid_StoreFrontView, jsize_StoreFrontView))
+	_ = this
+	StoreFrontView__init_1(this, p_storeFrontInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn StoreFrontView__m_toXmlNode_1__pO(this: i64, p_document: i64): i64 {
+	mut l_document := i64(p_document)
+	_ = l_document
+	mut l_hashMap := i64(jm_toHashMap_0(StoreFrontView__uget_storeFrontInterface(this)))
+	_ = l_hashMap
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_storeFrontData := i64(StoreFrontData__s_getInstance_0())
+	_ = l_storeFrontData
+	if (jexc != 0) {
+		return 0
+	}
+	jm_put_2__hSS(l_hashMap, jgetf_CURRENTHOMEHOSTNAME(l_storeFrontData), jm_getCurrentHomeHostName_0(StoreFrontView__uget_storeFrontInterface(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_put_2__hSS(l_hashMap, jgetf_CURRENTHOMEHOSTNAMEPATH(l_storeFrontData), jm_getCurrentHomeHostNamePath_0(StoreFrontView__uget_storeFrontInterface(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_put_2__hSS(l_hashMap, jgetf_CURRENTHOSTNAME(l_storeFrontData), jm_getCurrentHostName_0(StoreFrontView__uget_storeFrontInterface(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_put_2__hSS(l_hashMap, jgetf_CURRENTHOSTNAMEPATH(l_storeFrontData), jm_getCurrentHostNamePath_0(StoreFrontView__uget_storeFrontInterface(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_put_2__hSS(l_hashMap, BasketData__sget_NAME(), jm_getBasketName_0(StoreFrontView__uget_storeFrontInterface(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_node := i64(ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(l_storeFrontData), l_hashMap))
+	_ = l_node
+	if (jexc != 0) {
+		return 0
+	}
+	return l_node
+}
+

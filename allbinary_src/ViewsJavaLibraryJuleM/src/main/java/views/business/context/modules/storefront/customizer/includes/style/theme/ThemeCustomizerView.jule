@@ -1,0 +1,75 @@
+// jpackage views.business.context.modules.storefront.customizer.includes.style.theme
+// jclass ThemeCustomizerView extends HttpStoreComponentView
+// jfield ThemeCustomizerView logUtil validationInterface
+let mut ThemeCustomizerView__sinit: i64 = i64(0)
+fn ThemeCustomizerView__clinit(): i64 {
+	if (ThemeCustomizerView__sinit != 0) {
+		return 0
+	}
+	ThemeCustomizerView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+}
+fn ThemeCustomizerView__initFields(this: i64): i64 {
+	ThemeCustomizerView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn ThemeCustomizerView__init_1(this: i64, p_transformInfoInterface: i64): i64 {
+	mut l_transformInfoInterface := i64(p_transformInfoInterface)
+	_ = l_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	ThemeCustomizerView__initFields(this)
+	return 0
+}
+fn ThemeCustomizerView__new_1(p_transformInfoInterface: i64): i64 {
+	ThemeCustomizerView__clinit()
+	mut this := i64(jnew(jcid_ThemeCustomizerView, jsize_ThemeCustomizerView))
+	_ = this
+	ThemeCustomizerView__init_1(this, p_transformInfoInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ThemeCustomizerView__m_addDomNodeInterfaces_0(this: i64): i64 {
+	jm_addDomNodeInterface_1__hO(this, ThemeCustomizerView__uget_validationInterface(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn ThemeCustomizerView__m_view_0(this: i64): i64 {
+	for {
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc != 0) {
+			break
+		}
+		return HttpStoreComponentView__m_view_0(this)
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+			jm_put_4__hSOSU(ThemeCustomizerView__uget_logUtil(this), jgetf_EXCEPTION(ThemeCustomizerView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		jthrow(l_e)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

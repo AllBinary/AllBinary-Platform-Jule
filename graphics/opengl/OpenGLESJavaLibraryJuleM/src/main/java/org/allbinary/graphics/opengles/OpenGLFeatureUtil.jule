@@ -1,0 +1,71 @@
+// jpackage org.allbinary.graphics.opengles
+// jclass OpenGLFeatureUtil extends Object
+// jfield OpenGLFeatureUtil anyThreed
+let mut OpenGLFeatureUtil__sinit: i64 = i64(0)
+let mut OpenGLFeatureUtil__sv_instance: i64 = i64(0)
+fn OpenGLFeatureUtil__sget_instance(): i64 {
+	OpenGLFeatureUtil__clinit()
+	return OpenGLFeatureUtil__sv_instance
+}
+fn OpenGLFeatureUtil__sset_instance(v: i64): i64 {
+	OpenGLFeatureUtil__clinit()
+	OpenGLFeatureUtil__sv_instance = v
+	return v
+}
+fn OpenGLFeatureUtil__clinit(): i64 {
+	if (OpenGLFeatureUtil__sinit != 0) {
+		return 0
+	}
+	OpenGLFeatureUtil__sinit = 1
+	Object__clinit()
+	OpenGLFeatureUtil__sv_instance = OpenGLFeatureUtil__new_0()
+	return 0
+}
+fn OpenGLFeatureUtil__initFields(this: i64): i64 {
+	return 0
+}
+fn OpenGLFeatureUtil__s_getInstance_0(): i64 {
+	OpenGLFeatureUtil__clinit()
+	return OpenGLFeatureUtil__sget_instance()
+}
+fn OpenGLFeatureUtil__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	OpenGLFeatureUtil__initFields(this)
+	mut l_openGLConfiguration := i64(OpenGLConfiguration__s_getInstance_0())
+	_ = l_openGLConfiguration
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_features := i64(Features__s_getInstance_0())
+	_ = l_features
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_openGLFeatureFactory := i64(OpenGLFeatureFactory__s_getInstance_0())
+	_ = l_openGLFeatureFactory
+	if (jexc != 0) {
+		return 0
+	}
+	OpenGLFeatureUtil__uset_anyThreed(this, jb((jt(jm_isOpenGL_0(l_openGLConfiguration)) && jt((jb((jt(jm_isFeature_1__hU(l_features, jgetf_OPENGL_2D_AND_3D(l_openGLFeatureFactory))) || jt(jm_isFeature_1__hU(l_features, jgetf_OPENGL_3D(l_openGLFeatureFactory))))))))))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn OpenGLFeatureUtil__new_0(): i64 {
+	OpenGLFeatureUtil__clinit()
+	mut this := i64(jnew(jcid_OpenGLFeatureUtil, jsize_OpenGLFeatureUtil))
+	_ = this
+	OpenGLFeatureUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn OpenGLFeatureUtil__m_isAnyThreed_0(this: i64): i64 {
+	return OpenGLFeatureUtil__uget_anyThreed(this)
+}
+

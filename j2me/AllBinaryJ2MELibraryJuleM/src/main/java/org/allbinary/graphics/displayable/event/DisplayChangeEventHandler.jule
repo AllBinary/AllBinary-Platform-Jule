@@ -1,0 +1,61 @@
+// jpackage org.allbinary.graphics.displayable.event
+// jclass DisplayChangeEventHandler extends BasicEventHandler
+let mut DisplayChangeEventHandler__sinit: i64 = i64(0)
+let mut DisplayChangeEventHandler__sv_SINGLETON: i64 = i64(0)
+fn DisplayChangeEventHandler__sget_SINGLETON(): i64 {
+	DisplayChangeEventHandler__clinit()
+	return DisplayChangeEventHandler__sv_SINGLETON
+}
+fn DisplayChangeEventHandler__sset_SINGLETON(v: i64): i64 {
+	DisplayChangeEventHandler__clinit()
+	DisplayChangeEventHandler__sv_SINGLETON = v
+	return v
+}
+fn DisplayChangeEventHandler__clinit(): i64 {
+	if (DisplayChangeEventHandler__sinit != 0) {
+		return 0
+	}
+	DisplayChangeEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	DisplayChangeEventHandler__sv_SINGLETON = DisplayChangeEventHandler__new_0()
+	return 0
+}
+fn DisplayChangeEventHandler__initFields(this: i64): i64 {
+	return 0
+}
+fn DisplayChangeEventHandler__s_getInstance_0(): i64 {
+	DisplayChangeEventHandler__clinit()
+	return DisplayChangeEventHandler__sget_SINGLETON()
+}
+fn DisplayChangeEventHandler__init_0(this: i64): i64 {
+	BasicEventHandler__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	DisplayChangeEventHandler__initFields(this)
+	return 0
+}
+fn DisplayChangeEventHandler__new_0(): i64 {
+	DisplayChangeEventHandler__clinit()
+	mut this := i64(jnew(jcid_DisplayChangeEventHandler, jsize_DisplayChangeEventHandler))
+	_ = this
+	DisplayChangeEventHandler__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn DisplayChangeEventHandler__m_process_2__pOO(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+	mut l_eventObject := i64(p_eventObject)
+	_ = l_eventObject
+	mut l_eventListenerInterface := i64(p_eventListenerInterface)
+	_ = l_eventListenerInterface
+	mut l_displayChangeEventListener := i64((l_eventListenerInterface))
+	_ = l_displayChangeEventListener
+	jm_onDisplayChangeEvent_1__hO(l_displayChangeEventListener, l_eventObject)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

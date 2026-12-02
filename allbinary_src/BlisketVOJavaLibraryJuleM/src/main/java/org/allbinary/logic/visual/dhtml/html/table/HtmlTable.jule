@@ -1,0 +1,236 @@
+// jpackage org.allbinary.logic.visual.dhtml.html.table
+// jclass HtmlTable extends HtmlTag
+// jfield HtmlTable END START ENDTAG CLASS DIRECTION ID LANG UNITS BORDER CELLPADDING CELLSPACING COLS FLOAT FRAME RULES STYLE BORDERCOLLAPSE numberOfColumns before border cellpadding cellspacing style name after htmlRowsVector
+let mut HtmlTable__sinit: i64 = i64(0)
+fn HtmlTable__clinit(): i64 {
+	if (HtmlTable__sinit != 0) {
+		return 0
+	}
+	HtmlTable__sinit = 1
+	HtmlTag__clinit()
+	return 0
+}
+fn HtmlTable__initFields(this: i64): i64 {
+	HtmlTable__uset_END(this, jr_str(">"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_START(this, jr_str("<table "))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_ENDTAG(this, jr_str("</table>"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_CLASS(this, jr_str("class"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_DIRECTION(this, jr_str("dir"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_ID(this, jr_str("id"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_LANG(this, jr_str("lang"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_UNITS(this, jr_str("units"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_BORDER(this, jr_str("border"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_CELLPADDING(this, jr_str("cellpadding"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_CELLSPACING(this, jr_str("cellspacing"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_COLS(this, jr_str("cols"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_FLOAT(this, jr_str("float"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_FRAME(this, jr_str("frame"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_RULES(this, jr_str("rules"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_STYLE(this, jr_str("style"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_BORDERCOLLAPSE(this, jr_str("border-collapse: collapse"))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__uset_numberOfColumns(this, 0)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HtmlTable__init_4(this: i64, p_before: i64, p_cellpadding: i64, p_cellspacing: i64, p_after: i64): i64 {
+	mut l_before := i64(p_before)
+	_ = l_before
+	mut l_cellpadding := i64(p_cellpadding)
+	_ = l_cellpadding
+	mut l_cellspacing := i64(p_cellspacing)
+	_ = l_cellspacing
+	mut l_after := i64(p_after)
+	_ = l_after
+	HtmlTag__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__initFields(this)
+	HtmlTable__uset_before(this, l_before)
+	HtmlTable__uset_cellpadding(this, l_cellpadding)
+	HtmlTable__uset_cellspacing(this, l_cellspacing)
+	HtmlTable__uset_after(this, l_after)
+	HtmlTable__uset_htmlRowsVector(this, BasicArrayListD__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__u_addAttribute_2__hSS(this, HtmlTable__uget_BORDER(this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__u_addAttribute_2__hSS(this, HtmlTable__uget_CELLPADDING(this), HtmlTable__uget_cellpadding(this))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__u_addAttribute_2__hSS(this, HtmlTable__uget_CELLSPACING(this), HtmlTable__uget_cellspacing(this))
+	if (jexc != 0) {
+		return 0
+	}
+	HtmlTable__u_addAttribute_2__hSS(this, HtmlTable__uget_STYLE(this), HtmlTable__uget_BORDERCOLLAPSE(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HtmlTable__new_4(p_before: i64, p_cellpadding: i64, p_cellspacing: i64, p_after: i64): i64 {
+	HtmlTable__clinit()
+	mut this := i64(jnew(jcid_HtmlTable, jsize_HtmlTable))
+	_ = this
+	HtmlTable__init_4(this, p_before, p_cellpadding, p_cellspacing, p_after)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn HtmlTable__m_addRow_1__pO(this: i64, p_htmlRow: i64): i64 {
+	mut l_htmlRow := i64(p_htmlRow)
+	_ = l_htmlRow
+	if jt(jb((HtmlTable__uget_numberOfColumns(this) < jm_getNumberOfColumns_0(l_htmlRow)))) {
+		HtmlTable__uset_numberOfColumns(this, jm_getNumberOfColumns_0(l_htmlRow))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	jm_add_1__hO(HtmlTable__uget_htmlRowsVector(this), l_htmlRow)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HtmlTable__m_toString_0(this: i64): i64 {
+	mut l_stringUtil := i64(StringUtil__s_getInstance_0())
+	_ = l_stringUtil
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_result := i64(jgetf_EMPTY_STRING(l_stringUtil))
+	_ = l_result
+	mut l_attributeKeys := i64(jm_toArray_0(jm_keySet_0(HtmlTable__uget_otherAttributes(this))))
+	_ = l_attributeKeys
+	if (jexc != 0) {
+		return 0
+	}
+	l_result = HtmlTable__uget_before(this)
+	l_result = jr_concat(l_result, HtmlTable__uget_START(this))
+	l_result = jr_concat(l_result, jr_str(" "))
+	{
+		mut l_i := i64(0)
+		_ = l_i
+		mut jfirst_N69551 := true
+		_ = jfirst_N69551
+		for {
+			if (!jfirst_N69551) {
+				l_i = ji((l_i + 1))
+			}
+			jfirst_N69551 = false
+			if (!jt(jb((l_i < jr_alen(l_attributeKeys))))) {
+				break
+			}
+			mut l_key := i64(jr_aget(l_attributeKeys, l_i))
+			_ = l_key
+			if (jexc != 0) {
+				break
+			}
+			mut l_value := i64(jm_get_1__hS(HtmlTable__uget_otherAttributes(this), l_key))
+			_ = l_value
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((jt(jb((l_value != 0))) && jt(jb((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))))) {
+				l_result = jr_concat(l_result, l_key)
+				l_result = jr_concat(l_result, jr_str("=\""))
+				l_result = jr_concat(l_result, l_value)
+				l_result = jr_concat(l_result, jr_str("\" "))
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	l_result = jr_concat(l_result, HtmlTable__uget_END(this))
+	mut l_size := i64(jm_size_0(HtmlTable__uget_htmlRowsVector(this)))
+	_ = l_size
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_i_d1 := i64(0)
+		_ = l_i_d1
+		mut jfirst_N70003 := true
+		_ = jfirst_N70003
+		for {
+			if (!jfirst_N70003) {
+				l_i_d1 = ji((l_i_d1 + 1))
+			}
+			jfirst_N70003 = false
+			if (!jt(jb((l_i_d1 < l_size)))) {
+				break
+			}
+			l_result = jr_concat(l_result, jm_toString_0(jm_get_1__hI(HtmlTable__uget_htmlRowsVector(this), l_i_d1)))
+			if (jexc != 0) {
+				break
+			}
+			l_result = jr_concat(l_result, jr_str(" "))
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	l_result = jr_concat(l_result, HtmlTable__uget_ENDTAG(this))
+	l_result = jr_concat(l_result, HtmlTable__uget_after(this))
+	return l_result
+}
+

@@ -1,0 +1,61 @@
+// jpackage org.allbinary.layer.event
+// jclass ScrollMapEventHandler extends BasicEventHandler
+let mut ScrollMapEventHandler__sinit: i64 = i64(0)
+let mut ScrollMapEventHandler__sv_SINGLETON: i64 = i64(0)
+fn ScrollMapEventHandler__sget_SINGLETON(): i64 {
+	ScrollMapEventHandler__clinit()
+	return ScrollMapEventHandler__sv_SINGLETON
+}
+fn ScrollMapEventHandler__sset_SINGLETON(v: i64): i64 {
+	ScrollMapEventHandler__clinit()
+	ScrollMapEventHandler__sv_SINGLETON = v
+	return v
+}
+fn ScrollMapEventHandler__clinit(): i64 {
+	if (ScrollMapEventHandler__sinit != 0) {
+		return 0
+	}
+	ScrollMapEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	ScrollMapEventHandler__sv_SINGLETON = ScrollMapEventHandler__new_0()
+	return 0
+}
+fn ScrollMapEventHandler__initFields(this: i64): i64 {
+	return 0
+}
+fn ScrollMapEventHandler__init_0(this: i64): i64 {
+	BasicEventHandler__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	ScrollMapEventHandler__initFields(this)
+	return 0
+}
+fn ScrollMapEventHandler__new_0(): i64 {
+	ScrollMapEventHandler__clinit()
+	mut this := i64(jnew(jcid_ScrollMapEventHandler, jsize_ScrollMapEventHandler))
+	_ = this
+	ScrollMapEventHandler__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ScrollMapEventHandler__s_getInstance_0(): i64 {
+	ScrollMapEventHandler__clinit()
+	return ScrollMapEventHandler__sget_SINGLETON()
+}
+fn ScrollMapEventHandler__m_process_2__pOO(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+	mut l_eventObject := i64(p_eventObject)
+	_ = l_eventObject
+	mut l_eventListenerInterface := i64(p_eventListenerInterface)
+	_ = l_eventListenerInterface
+	mut l_scrollMapEventListenerInterface := i64((l_eventListenerInterface))
+	_ = l_scrollMapEventListenerInterface
+	jm_onMoveEvent_1__hO(l_scrollMapEventListenerInterface, l_eventObject)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

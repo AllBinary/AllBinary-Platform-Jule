@@ -1,0 +1,89 @@
+// jpackage org.allbinary.input.motion.button
+// jclass CommonButtons extends Object
+// jfield CommonButtons STANDARD_BUTTON_SIZE NORMAL_BUTTON LARGE_BUTTON
+let mut CommonButtons__sinit: i64 = i64(0)
+let mut CommonButtons__sv_instance: i64 = i64(0)
+fn CommonButtons__sget_instance(): i64 {
+	CommonButtons__clinit()
+	return CommonButtons__sv_instance
+}
+fn CommonButtons__sset_instance(v: i64): i64 {
+	CommonButtons__clinit()
+	CommonButtons__sv_instance = v
+	return v
+}
+fn CommonButtons__clinit(): i64 {
+	if (CommonButtons__sinit != 0) {
+		return 0
+	}
+	CommonButtons__sinit = 1
+	Object__clinit()
+	CommonButtons__sv_instance = CommonButtons__new_0()
+	return 0
+}
+fn CommonButtons__initFields(this: i64): i64 {
+	return 0
+}
+fn CommonButtons__s_getInstance_0(): i64 {
+	CommonButtons__clinit()
+	return CommonButtons__sget_instance()
+}
+fn CommonButtons__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	CommonButtons__initFields(this)
+	mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
+	_ = l_displayInfo
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_commonButtonSize := i64(128)
+	_ = l_commonButtonSize
+	for jt(jb((l_commonButtonSize > 64))) {
+		mut l_totalColumns := i64(jidiv(jm_getLastWidth_0(l_displayInfo), l_commonButtonSize))
+		_ = l_totalColumns
+		if (jexc != 0) {
+			break
+		}
+		mut l_totalRows := i64(jidiv(jm_getLastHeight_0(l_displayInfo), l_commonButtonSize))
+		_ = l_totalRows
+		if (jexc != 0) {
+			break
+		}
+		mut l_max := i64(l_totalColumns)
+		_ = l_max
+		if jt(jb((l_totalRows > l_max))) {
+			l_max = l_totalRows
+		}
+		if jt(jb((l_max > 9))) {
+			break
+		}
+		l_commonButtonSize = jishr(l_commonButtonSize, 1)
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	CommonButtons__uset_STANDARD_BUTTON_SIZE(this, l_commonButtonSize)
+	CommonButtons__uset_NORMAL_BUTTON(this, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), CommonButtons__uget_STANDARD_BUTTON_SIZE(this), CommonButtons__uget_STANDARD_BUTTON_SIZE(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	CommonButtons__uset_LARGE_BUTTON(this, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this), 1), jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this), 1)))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommonButtons__new_0(): i64 {
+	CommonButtons__clinit()
+	mut this := i64(jnew(jcid_CommonButtons, jsize_CommonButtons))
+	_ = this
+	CommonButtons__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+

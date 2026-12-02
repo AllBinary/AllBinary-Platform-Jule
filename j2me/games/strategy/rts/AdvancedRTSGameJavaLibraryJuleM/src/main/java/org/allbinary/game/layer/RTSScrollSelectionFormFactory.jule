@@ -1,0 +1,70 @@
+// jpackage org.allbinary.game.layer
+// jclass RTSScrollSelectionFormFactory extends Object
+let mut RTSScrollSelectionFormFactory__sinit: i64 = i64(0)
+fn RTSScrollSelectionFormFactory__clinit(): i64 {
+	if (RTSScrollSelectionFormFactory__sinit != 0) {
+		return 0
+	}
+	RTSScrollSelectionFormFactory__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn RTSScrollSelectionFormFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn RTSScrollSelectionFormFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return RTSScrollSelectionFormFactory__initFields(this)
+}
+fn RTSScrollSelectionFormFactory__new_0(): i64 {
+	RTSScrollSelectionFormFactory__clinit()
+	mut this := i64(jnew(jcid_RTSScrollSelectionFormFactory, jsize_RTSScrollSelectionFormFactory))
+	_ = this
+	RTSScrollSelectionFormFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn RTSScrollSelectionFormFactory__s_getInstance_2__pSA(p_formLabel: i64, p_items: i64): i64 {
+	RTSScrollSelectionFormFactory__clinit()
+	mut l_formLabel := i64(p_formLabel)
+	_ = l_formLabel
+	mut l_items := i64(p_items)
+	_ = l_items
+	mut l_basicColorFactory := i64(BasicColorFactory__s_getInstance_0())
+	_ = l_basicColorFactory
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_touchButtonLocationHelper := i64(TouchButtonLocationHelper__new_0())
+	_ = l_touchButtonLocationHelper
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
+	_ = l_displayInfo
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_menuX := i64(ji((jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) + jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper))))
+	_ = l_menuX
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_width := i64(ji((jm_getLastWidth_0(l_displayInfo) - (ji((l_menuX * 2))))))
+	_ = l_width
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_menuRectangle := i64(Rectangle__new_3(jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_menuX, 16), l_width, jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0())))
+	_ = l_menuRectangle
+	if (jexc != 0) {
+		return 0
+	}
+	return MultipleScrollSelectionHorizontalForm__s_createForm_7__hSAOUIUU(l_formLabel, l_items, l_menuRectangle, jgetf_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0()), 0, jgetf_BLACK(l_basicColorFactory), jgetf_WHITE(l_basicColorFactory))
+}
+

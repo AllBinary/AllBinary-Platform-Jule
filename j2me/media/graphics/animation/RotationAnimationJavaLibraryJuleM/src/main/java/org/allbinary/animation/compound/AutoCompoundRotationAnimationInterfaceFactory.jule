@@ -1,0 +1,47 @@
+// jpackage org.allbinary.animation.compound
+// jclass AutoCompoundRotationAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
+let mut AutoCompoundRotationAnimationInterfaceFactory__sinit: i64 = i64(0)
+fn AutoCompoundRotationAnimationInterfaceFactory__clinit(): i64 {
+	if (AutoCompoundRotationAnimationInterfaceFactory__sinit != 0) {
+		return 0
+	}
+	AutoCompoundRotationAnimationInterfaceFactory__sinit = 1
+	CompoundAnimationInterfaceFactory__clinit()
+	return 0
+}
+fn AutoCompoundRotationAnimationInterfaceFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn AutoCompoundRotationAnimationInterfaceFactory__init_2(this: i64, p_basicAnimationInterfaceFactoryInterfaceArray: i64, p_animationBehaviorFactory: i64): i64 {
+	mut l_basicAnimationInterfaceFactoryInterfaceArray := i64(p_basicAnimationInterfaceFactoryInterfaceArray)
+	_ = l_basicAnimationInterfaceFactoryInterfaceArray
+	mut l_animationBehaviorFactory := i64(p_animationBehaviorFactory)
+	_ = l_animationBehaviorFactory
+	CompoundAnimationInterfaceFactory__init_2(this, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory)
+	if (jexc != 0) {
+		return 0
+	}
+	AutoCompoundRotationAnimationInterfaceFactory__initFields(this)
+	return 0
+}
+fn AutoCompoundRotationAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFactoryInterfaceArray: i64, p_animationBehaviorFactory: i64): i64 {
+	AutoCompoundRotationAnimationInterfaceFactory__clinit()
+	mut this := i64(jnew(jcid_AutoCompoundRotationAnimationInterfaceFactory, jsize_AutoCompoundRotationAnimationInterfaceFactory))
+	_ = this
+	AutoCompoundRotationAnimationInterfaceFactory__init_2(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI(this: i64, p_size: i64): i64 {
+	mut l_size := i64(p_size)
+	_ = l_size
+	return jr_newArray(l_size)
+}
+fn AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA(this: i64, p_animationInterfaceArray: i64): i64 {
+	mut l_animationInterfaceArray := i64(p_animationInterfaceArray)
+	_ = l_animationInterfaceArray
+	return AutoCompoundRotationAnimation__new_2(l_animationInterfaceArray, jm_getOrCreateInstance_0(AutoCompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory(this)))
+}
+

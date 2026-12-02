@@ -1,0 +1,48 @@
+// jpackage org.allbinary.media.audio
+// jclass ErrorSound extends CompositeSound
+let mut ErrorSound__sinit: i64 = i64(0)
+let mut ErrorSound__sv_soundInterface: i64 = i64(0)
+fn ErrorSound__sget_soundInterface(): i64 {
+	ErrorSound__clinit()
+	return ErrorSound__sv_soundInterface
+}
+fn ErrorSound__sset_soundInterface(v: i64): i64 {
+	ErrorSound__clinit()
+	ErrorSound__sv_soundInterface = v
+	return v
+}
+fn ErrorSound__clinit(): i64 {
+	if (ErrorSound__sinit != 0) {
+		return 0
+	}
+	ErrorSound__sinit = 1
+	CompositeSound__clinit()
+	ErrorSound__sv_soundInterface = ErrorSound__new_0()
+	return 0
+}
+fn ErrorSound__initFields(this: i64): i64 {
+	return 0
+}
+fn ErrorSound__init_0(this: i64): i64 {
+	CompositeSound__init_1(this, jr_str("resource:/wav/error.wav"))
+	if (jexc != 0) {
+		return 0
+	}
+	ErrorSound__initFields(this)
+	return 0
+}
+fn ErrorSound__new_0(): i64 {
+	ErrorSound__clinit()
+	mut this := i64(jnew(jcid_ErrorSound, jsize_ErrorSound))
+	_ = this
+	ErrorSound__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ErrorSound__s_getInstance_0(): i64 {
+	ErrorSound__clinit()
+	return ErrorSound__sget_soundInterface()
+}
+

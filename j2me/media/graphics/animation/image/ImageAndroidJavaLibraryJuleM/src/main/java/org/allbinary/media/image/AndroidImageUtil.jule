@@ -1,0 +1,131 @@
+// jpackage org.allbinary.media.image
+// jclass AndroidImageUtil extends Object
+let mut AndroidImageUtil__sinit: i64 = i64(0)
+let mut AndroidImageUtil__sv_instance: i64 = i64(0)
+fn AndroidImageUtil__sget_instance(): i64 {
+	AndroidImageUtil__clinit()
+	return AndroidImageUtil__sv_instance
+}
+fn AndroidImageUtil__sset_instance(v: i64): i64 {
+	AndroidImageUtil__clinit()
+	AndroidImageUtil__sv_instance = v
+	return v
+}
+fn AndroidImageUtil__clinit(): i64 {
+	if (AndroidImageUtil__sinit != 0) {
+		return 0
+	}
+	AndroidImageUtil__sinit = 1
+	Object__clinit()
+	AndroidImageUtil__sv_instance = AndroidImageUtil__new_0()
+	return 0
+}
+fn AndroidImageUtil__initFields(this: i64): i64 {
+	return 0
+}
+fn AndroidImageUtil__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return AndroidImageUtil__initFields(this)
+}
+fn AndroidImageUtil__new_0(): i64 {
+	AndroidImageUtil__clinit()
+	mut this := i64(jnew(jcid_AndroidImageUtil, jsize_AndroidImageUtil))
+	_ = this
+	AndroidImageUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AndroidImageUtil__s_getInstance_0(): i64 {
+	AndroidImageUtil__clinit()
+	return AndroidImageUtil__sget_instance()
+}
+fn AndroidImageUtil__m_paintBitmap_3__pOOO(this: i64, p_bitmap: i64, p_originalBitmap: i64, p_paint: i64): i64 {
+	mut l_bitmap := i64(p_bitmap)
+	_ = l_bitmap
+	mut l_originalBitmap := i64(p_originalBitmap)
+	_ = l_originalBitmap
+	mut l_paint := i64(p_paint)
+	_ = l_paint
+	jm_eraseColor_1__hU(l_bitmap, Color__sget_TRANSPARENT())
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_canvas := i64(Canvas__new_0())
+	_ = l_canvas
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setBitmap_1__hO(l_canvas, l_bitmap)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_drawBitmap_4__hODDO(l_canvas, l_originalBitmap, jd(0.0), jd(0.0), l_paint)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AndroidImageUtil__m_paint_3__pOOO(this: i64, p_image: i64, p_originalImage: i64, p_paint: i64): i64 {
+	mut l_image := i64(p_image)
+	_ = l_image
+	mut l_originalImage := i64(p_originalImage)
+	_ = l_originalImage
+	mut l_paint := i64(p_paint)
+	_ = l_paint
+	mut l_androidImage := i64(l_image)
+	_ = l_androidImage
+	jm_eraseColor_1__hU(jm_getBitmap_0(l_androidImage), Color__sget_TRANSPARENT())
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_canvas := i64(jm_getCanvas_0(l_androidImage))
+	_ = l_canvas
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_originalAndroidImage := i64(l_originalImage)
+	_ = l_originalAndroidImage
+	jm_drawBitmap_4__hUDDO(l_canvas, jm_getBitmap_0(l_originalAndroidImage), jd(0.0), jd(0.0), l_paint)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AndroidImageUtil__m_rotate_4__pOOOO(this: i64, p_image: i64, p_originalImage: i64, p_matrix: i64, p_paint: i64): i64 {
+	mut l_image := i64(p_image)
+	_ = l_image
+	mut l_originalImage := i64(p_originalImage)
+	_ = l_originalImage
+	mut l_matrix := i64(p_matrix)
+	_ = l_matrix
+	mut l_paint := i64(p_paint)
+	_ = l_paint
+	mut l_androidImage := i64(l_image)
+	_ = l_androidImage
+	jm_eraseColor_1__hU(jm_getBitmap_0(l_androidImage), Color__sget_TRANSPARENT())
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_canvas := i64(jm_getCanvas_0(l_androidImage))
+	_ = l_canvas
+	if (jexc != 0) {
+		return 0
+	}
+	jm_concat_1__hO(l_canvas, l_matrix)
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_originalAndroidImage := i64(l_originalImage)
+	_ = l_originalAndroidImage
+	jm_drawBitmap_4__hUDDO(l_canvas, jm_getBitmap_0(l_originalAndroidImage), jd(0.0), jd(0.0), l_paint)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

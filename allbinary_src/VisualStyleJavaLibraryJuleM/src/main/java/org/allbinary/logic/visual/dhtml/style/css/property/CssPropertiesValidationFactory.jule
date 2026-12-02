@@ -1,0 +1,89 @@
+// jpackage org.allbinary.logic.visual.dhtml.style.css.property
+// jclass CssPropertiesValidationFactory extends Object
+let mut CssPropertiesValidationFactory__sinit: i64 = i64(0)
+fn CssPropertiesValidationFactory__clinit(): i64 {
+	if (CssPropertiesValidationFactory__sinit != 0) {
+		return 0
+	}
+	CssPropertiesValidationFactory__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn CssPropertiesValidationFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn CssPropertiesValidationFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	CssPropertiesValidationFactory__initFields(this)
+	return 0
+}
+fn CssPropertiesValidationFactory__new_0(): i64 {
+	CssPropertiesValidationFactory__clinit()
+	mut this := i64(jnew(jcid_CssPropertiesValidationFactory, jsize_CssPropertiesValidationFactory))
+	_ = this
+	CssPropertiesValidationFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn CssPropertiesValidationFactory__s_getInstance_1__pO(p_nodeList: i64): i64 {
+	CssPropertiesValidationFactory__clinit()
+	mut l_nodeList := i64(p_nodeList)
+	_ = l_nodeList
+	mut l_propertiesVector := i64(BasicArrayListD__new_0())
+	_ = l_propertiesVector
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N68124 := true
+		_ = jfirst_N68124
+		for {
+			if (!jfirst_N68124) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N68124 = false
+			if (!jt(jb((l_index < jm_getLength_0(l_nodeList))))) {
+				break
+			}
+			mut l_node := i64(jm_item_1__hI(l_nodeList, l_index))
+			_ = l_node
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((jm_compareTo_1__hS(jm_getNodeName_0(l_node), jgetf_NAME(CssPropertyData__s_getInstance_0())) == 0))) {
+				mut l_cssPropertyValidationInterface := i64(CssPropertyValidationFactory__s_getInstance_1__hO(l_node))
+				_ = l_cssPropertyValidationInterface
+				if (jexc != 0) {
+					break
+				}
+				jm_add_1__hO(l_propertiesVector, l_cssPropertyValidationInterface)
+				if (jexc != 0) {
+					break
+				}
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return l_propertiesVector
+}
+fn CssPropertiesValidationFactory__s_getInstance_1__pO(p_hashMap: i64): i64 {
+	CssPropertiesValidationFactory__clinit()
+	mut l_hashMap := i64(p_hashMap)
+	_ = l_hashMap
+	mut l_styles := i64(BasicArrayListD__new_0())
+	_ = l_styles
+	if (jexc != 0) {
+		return 0
+	}
+	return l_styles
+}
+

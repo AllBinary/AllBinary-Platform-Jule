@@ -1,0 +1,78 @@
+// jpackage org.allbinary.game.ag.ai
+// jclass TopUBoundBounceAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
+let mut TopUBoundBounceAIFactory__sinit: i64 = i64(0)
+fn TopUBoundBounceAIFactory__clinit(): i64 {
+	if (TopUBoundBounceAIFactory__sinit != 0) {
+		return 0
+	}
+	TopUBoundBounceAIFactory__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn TopUBoundBounceAIFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn TopUBoundBounceAIFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return TopUBoundBounceAIFactory__initFields(this)
+}
+fn TopUBoundBounceAIFactory__new_0(): i64 {
+	TopUBoundBounceAIFactory__clinit()
+	mut this := i64(jnew(jcid_TopUBoundBounceAIFactory, jsize_TopUBoundBounceAIFactory))
+	_ = this
+	TopUBoundBounceAIFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TopUBoundBounceAIFactory__m_getInstance_3__pOOO(this: i64, p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+	mut l_hashtable := i64(p_hashtable)
+	_ = l_hashtable
+	mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
+	_ = l_ownerLayerInterface
+	mut l_gameInput := i64(p_gameInput)
+	_ = l_gameInput
+	mut l_velocityInterfaceCompositeInterface := i64(l_ownerLayerInterface)
+	_ = l_velocityInterfaceCompositeInterface
+	mut l_velocityInterface := i64(jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface))
+	_ = l_velocityInterface
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_maxDistancePerTick := i64((jishr(jm_getMaxForwardVelocity_0(l_velocityInterface), jm_getScaledFactor_0(jm_getVelocityXBasicDecimalP_0(l_velocityInterface)))))
+	_ = l_maxDistancePerTick
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_halfWidth := i64(ji((ji((ji((jm_getWidth_0(l_ownerLayerInterface) * 2)) + l_maxDistancePerTick)) + 1)))
+	_ = l_halfWidth
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_halfHeight := i64(ji((ji((ji((jm_getHeight_0(l_ownerLayerInterface) * 2)) + l_maxDistancePerTick)) + 1)))
+	_ = l_halfHeight
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_point := i64(jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_halfWidth, ji((l_halfHeight + 60))))
+	_ = l_point
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
+	_ = l_displayInfo
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_rectangle := i64(Rectangle__new_3(l_point, (ji((ji((jm_getLastWidth_0(l_displayInfo) - l_halfWidth)) - jm_getX_0(l_point)))), (ji((ji((jm_getLastHeight_0(l_displayInfo) - l_halfHeight)) - jm_getY_0(l_point))))))
+	_ = l_rectangle
+	if (jexc != 0) {
+		return 0
+	}
+	return BoundBounceAI__new_4(l_ownerLayerInterface, l_gameInput, TopULayerBounds__new_1(l_rectangle), ReverseVelocityBoundsVisitor__new_1(l_ownerLayerInterface))
+}
+

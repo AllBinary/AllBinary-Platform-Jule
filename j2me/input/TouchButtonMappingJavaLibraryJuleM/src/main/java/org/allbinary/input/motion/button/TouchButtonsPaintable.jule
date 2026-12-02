@@ -1,0 +1,111 @@
+// jpackage org.allbinary.input.motion.button
+// jclass TouchButtonsPaintable extends Paintable
+// jfield TouchButtonsPaintable foregroundBasicColor foregroundColor basicSetColorUtil touchButtonFactory
+let mut TouchButtonsPaintable__sinit: i64 = i64(0)
+fn TouchButtonsPaintable__clinit(): i64 {
+	if (TouchButtonsPaintable__sinit != 0) {
+		return 0
+	}
+	TouchButtonsPaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+}
+fn TouchButtonsPaintable__initFields(this: i64): i64 {
+	TouchButtonsPaintable__uset_basicSetColorUtil(this, BasicColorSetUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	TouchButtonsPaintable__uset_touchButtonFactory(this, TouchButtonFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TouchButtonsPaintable__init_1(this: i64, p_basicColor: i64): i64 {
+	mut l_basicColor := i64(p_basicColor)
+	_ = l_basicColor
+	Paintable__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TouchButtonsPaintable__initFields(this)
+	TouchButtonsPaintable__uset_foregroundBasicColor(this, l_basicColor)
+	TouchButtonsPaintable__uset_foregroundColor(this, jm_intValue_0(l_basicColor))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TouchButtonsPaintable__new_1(p_basicColor: i64): i64 {
+	TouchButtonsPaintable__clinit()
+	mut this := i64(jnew(jcid_TouchButtonsPaintable, jsize_TouchButtonsPaintable))
+	_ = this
+	TouchButtonsPaintable__init_1(this, p_basicColor)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TouchButtonsPaintable__m_paint_1__pO(this: i64, p_graphics: i64): i64 {
+	mut l_graphics := i64(p_graphics)
+	_ = l_graphics
+	mut l_list := i64(jm_getList_0(TouchButtonsPaintable__uget_touchButtonFactory(this)))
+	_ = l_list
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setBasicColorP3_3__hOOI(TouchButtonsPaintable__uget_basicSetColorUtil(this), l_graphics, TouchButtonsPaintable__uget_foregroundBasicColor(this), TouchButtonsPaintable__uget_foregroundColor(this))
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_touchButton := i64(0)
+	_ = l_touchButton
+	{
+		mut l_index := i64(jm_size_0(l_list))
+		_ = l_index
+		mut jfirst_N68955 := true
+		_ = jfirst_N68955
+		for {
+			jfirst_N68955 = false
+			if (!jt(jb((jr_predec(&l_index) >= 0)))) {
+				break
+			}
+			l_touchButton = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc != 0) {
+				break
+			}
+			jm_paint_1__hO(l_touchButton, l_graphics)
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_index_d1 := i64(jm_size_0(l_list))
+		_ = l_index_d1
+		mut jfirst_N69114 := true
+		_ = jfirst_N69114
+		for {
+			jfirst_N69114 = false
+			if (!jt(jb((jr_predec(&l_index_d1) >= 0)))) {
+				break
+			}
+			l_touchButton = jr_aget(jgetf_objectArray(l_list), l_index_d1)
+			if (jexc != 0) {
+				break
+			}
+			jm_paintHint_1__hO(l_touchButton, l_graphics)
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

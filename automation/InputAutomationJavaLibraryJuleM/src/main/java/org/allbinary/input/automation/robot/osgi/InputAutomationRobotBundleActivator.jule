@@ -1,0 +1,256 @@
+// jpackage org.allbinary.input.automation.robot.osgi
+// jclass InputAutomationRobotBundleActivator extends Object implements BundleActivator
+// jfield InputAutomationRobotBundleActivator logUtil commonStrings inputRobotInterface serviceFactory
+let mut InputAutomationRobotBundleActivator__sinit: i64 = i64(0)
+fn InputAutomationRobotBundleActivator__clinit(): i64 {
+	if (InputAutomationRobotBundleActivator__sinit != 0) {
+		return 0
+	}
+	InputAutomationRobotBundleActivator__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn InputAutomationRobotBundleActivator__initFields(this: i64): i64 {
+	InputAutomationRobotBundleActivator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	InputAutomationRobotBundleActivator__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	InputAutomationRobotBundleActivator__initFields(this)
+	jm_init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__new_0(): i64 {
+	InputAutomationRobotBundleActivator__clinit()
+	mut this := i64(jnew(jcid_InputAutomationRobotBundleActivator, jsize_InputAutomationRobotBundleActivator))
+	_ = this
+	InputAutomationRobotBundleActivator__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn InputAutomationRobotBundleActivator__m_init_0(this: i64): i64 {
+	jthrow(RuntimeException__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__m_registerAsService_1__pO(this: i64, p_bundleContext: i64): i64 {
+	mut l_bundleContext := i64(p_bundleContext)
+	_ = l_bundleContext
+	OSGIActivatorUtil__s_registerAsService_3__hOOS(l_bundleContext, InputAutomationRobotBundleActivator__u_getServiceFactory_0(this), jm_getName_0(jr_str("InputAutomationRobotServiceInterface")))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO(this: i64, p_context: i64): i64 {
+	mut l_context := i64(p_context)
+	_ = l_context
+	mut l_serviceReference := i64(jm_getServiceReference_1__hS(l_context, jm_getName_0(jr_str("InputAutomationRobotChangeListener"))))
+	_ = l_serviceReference
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_serviceReference != 0))) {
+		mut l_inputAutomationRobotChangeListener := i64(jm_getService_1__hO(l_context, l_serviceReference))
+		_ = l_inputAutomationRobotChangeListener
+		if (jexc != 0) {
+			return 0
+		}
+		if jt(jb((l_inputAutomationRobotChangeListener == 0))) {
+			jthrow(Exception__new_1(jr_str("No Service For ServiceReference")))
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		return l_inputAutomationRobotChangeListener
+	} else {
+		jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jr_concat(jr_str("No ServiceReference: "), jm_getName_0(jr_str("InputAutomationRobotChangeListener"))), this, jr_str("getInputAutomationRobotChangeListener"))
+		if (jexc != 0) {
+			return 0
+		}
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__m_addRobots_1__pO(this: i64, p_context: i64): i64 {
+	mut l_context := i64(p_context)
+	_ = l_context
+	for {
+		jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(this)), this, jr_str("addRobots"))
+		if (jexc != 0) {
+			break
+		}
+		mut l_inputAutomationRobotChangeListener := i64(jm_getInputAutomationRobotChangeListener_1__hO(this, l_context))
+		_ = l_inputAutomationRobotChangeListener
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((l_inputAutomationRobotChangeListener != 0))) {
+			{
+				mut l_index := i64(0)
+				_ = l_index
+				mut jfirst_N69417 := true
+				_ = jfirst_N69417
+				for {
+					if (!jfirst_N69417) {
+						l_index = ji((l_index + 1))
+					}
+					jfirst_N69417 = false
+					if (!jt(jb((l_index < jr_alen(jm_getInputRobotInterface_0(this)))))) {
+						break
+					}
+					mut l_inputAutomationRobotChangeEvent := i64(InputAutomationRobotUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputRobotInterface_0(this), l_index)))
+					_ = l_inputAutomationRobotChangeEvent
+					if (jexc != 0) {
+						break
+					}
+					jm_onAdd_1__hO(l_inputAutomationRobotChangeListener, l_inputAutomationRobotChangeEvent)
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+			if (jexc != 0) {
+				break
+			}
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jgetf_EXCEPTION(InputAutomationRobotBundleActivator__uget_commonStrings(this)), this, jr_str("addModules"))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__m_removeRobots_1__pO(this: i64, p_context: i64): i64 {
+	mut l_context := i64(p_context)
+	_ = l_context
+	for {
+		jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(this)), this, jr_str("removeRobots"))
+		if (jexc != 0) {
+			break
+		}
+		mut l_inputAutomationRobotChangeListener := i64(jm_getInputAutomationRobotChangeListener_1__hO(this, l_context))
+		_ = l_inputAutomationRobotChangeListener
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((l_inputAutomationRobotChangeListener != 0))) {
+			{
+				mut l_index := i64(0)
+				_ = l_index
+				mut jfirst_N69869 := true
+				_ = jfirst_N69869
+				for {
+					if (!jfirst_N69869) {
+						l_index = ji((l_index + 1))
+					}
+					jfirst_N69869 = false
+					if (!jt(jb((l_index < jr_alen(jm_getInputRobotInterface_0(this)))))) {
+						break
+					}
+					mut l_inputAutomationRobotChangeEvent := i64(InputAutomationRobotUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputRobotInterface_0(this), l_index)))
+					_ = l_inputAutomationRobotChangeEvent
+					if (jexc != 0) {
+						break
+					}
+					jm_onRemove_1__hO(l_inputAutomationRobotChangeListener, l_inputAutomationRobotChangeEvent)
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+			if (jexc != 0) {
+				break
+			}
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jgetf_EXCEPTION(InputAutomationRobotBundleActivator__uget_commonStrings(this)), this, jr_str("removeRobots"))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__m_start_1__pO(this: i64, p_context: i64): i64 {
+	mut l_context := i64(p_context)
+	_ = l_context
+	jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(this)), this, jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_addRobots_1__hO(this, l_context)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_registerAsService_1__hO(this, l_context)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__m_stop_1__pO(this: i64, p_context: i64): i64 {
+	mut l_context := i64(p_context)
+	_ = l_context
+	jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jr_str("Stop"), this, jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_removeRobots_1__hO(this, l_context)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationRobotBundleActivator__m_getServiceFactory_0(this: i64): i64 {
+	return InputAutomationRobotBundleActivator__uget_serviceFactory(this)
+}
+fn InputAutomationRobotBundleActivator__m_setServiceFactory_1__pO(this: i64, p_serviceObject: i64): i64 {
+	mut l_serviceObject := i64(p_serviceObject)
+	_ = l_serviceObject
+	InputAutomationRobotBundleActivator__uset_serviceFactory(this, l_serviceObject)
+	return 0
+}
+fn InputAutomationRobotBundleActivator__m_getInputRobotInterface_0(this: i64): i64 {
+	return InputAutomationRobotBundleActivator__uget_inputRobotInterface(this)
+}
+fn InputAutomationRobotBundleActivator__m_setInputRobotInterface_1__pA(this: i64, p_inputRobotInterface: i64): i64 {
+	mut l_inputRobotInterface := i64(p_inputRobotInterface)
+	_ = l_inputRobotInterface
+	InputAutomationRobotBundleActivator__uset_inputRobotInterface(this, l_inputRobotInterface)
+	return 0
+}
+

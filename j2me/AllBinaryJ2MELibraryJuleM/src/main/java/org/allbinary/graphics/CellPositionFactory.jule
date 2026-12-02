@@ -1,0 +1,200 @@
+// jpackage org.allbinary.graphics
+// jclass CellPositionFactory extends Object
+// jfield CellPositionFactory logUtil NONE cellPositionArray columns rows
+let mut CellPositionFactory__sinit: i64 = i64(0)
+let mut CellPositionFactory__sv_SINGLETON: i64 = i64(0)
+fn CellPositionFactory__sget_SINGLETON(): i64 {
+	CellPositionFactory__clinit()
+	return CellPositionFactory__sv_SINGLETON
+}
+fn CellPositionFactory__sset_SINGLETON(v: i64): i64 {
+	CellPositionFactory__clinit()
+	CellPositionFactory__sv_SINGLETON = v
+	return v
+}
+fn CellPositionFactory__clinit(): i64 {
+	if (CellPositionFactory__sinit != 0) {
+		return 0
+	}
+	CellPositionFactory__sinit = 1
+	Object__clinit()
+	CellPositionFactory__sv_SINGLETON = CellPositionFactory__new_0()
+	return 0
+}
+fn CellPositionFactory__initFields(this: i64): i64 {
+	CellPositionFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	CellPositionFactory__uset_NONE(this, CellPosition__new_4((-1), (-1), (-1), (-1)))
+	if (jexc != 0) {
+		return 0
+	}
+	CellPositionFactory__uset_cellPositionArray(this, jr_newArray2(0, 0))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CellPositionFactory__s_getInstance_0(): i64 {
+	CellPositionFactory__clinit()
+	return CellPositionFactory__sget_SINGLETON()
+}
+fn CellPositionFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	CellPositionFactory__initFields(this)
+	return 0
+}
+fn CellPositionFactory__new_0(): i64 {
+	CellPositionFactory__clinit()
+	mut this := i64(jnew(jcid_CellPositionFactory, jsize_CellPositionFactory))
+	_ = this
+	CellPositionFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn CellPositionFactory__m_init_2__pII(this: i64, p_columns: i64, p_rows: i64): i64 {
+	mut l_columns := i64(p_columns)
+	_ = l_columns
+	mut l_rows := i64(p_rows)
+	_ = l_rows
+	mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
+	_ = l_commonStrings
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_stringBuffer := i64(StringMaker__new_0())
+	_ = l_stringBuffer
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("Init: columns: "))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendint_1__hI(l_stringBuffer, l_columns)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str(" rows: "))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendint_1__hI(l_stringBuffer, l_rows)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_putF_3__hSOS(CellPositionFactory__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	CellPositionFactory__uset_cellPositionArray(this, jr_newArray2(l_columns, l_rows))
+	if (jexc != 0) {
+		return 0
+	}
+	CellPositionFactory__uset_columns(this, l_columns)
+	CellPositionFactory__uset_rows(this, l_rows)
+	{
+		mut l_column := i64(0)
+		_ = l_column
+		mut jfirst_N68153 := true
+		_ = jfirst_N68153
+		for {
+			if (!jfirst_N68153) {
+				l_column = ji((l_column + 1))
+			}
+			jfirst_N68153 = false
+			if (!jt(jb((l_column < l_columns)))) {
+				break
+			}
+			{
+				mut l_row := i64(0)
+				_ = l_row
+				mut jfirst_N68161 := true
+				_ = jfirst_N68161
+				for {
+					if (!jfirst_N68161) {
+						l_row = ji((l_row + 1))
+					}
+					jfirst_N68161 = false
+					if (!jt(jb((l_row < l_rows)))) {
+						break
+					}
+					jm_createInstance_2__hII(this, l_column, l_row)
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CellPositionFactory__m_getInstanceColRow_2__pII(this: i64, p_i_column: i64, p_i_row: i64): i64 {
+	mut l_i_column := i64(p_i_column)
+	_ = l_i_column
+	mut l_i_row := i64(p_i_row)
+	_ = l_i_row
+	for {
+		return jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row)
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
+		_ = l_commonStrings
+		if (jexc != 0) {
+			return 0
+		}
+		jm_put_4__hSOSU(CellPositionFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("columns: ")), jm_getColumns_0(this)), jr_str(" rows: ")), jm_getRows_0(this)), jr_str(" col: ")), l_i_column), jr_str(" row: ")), l_i_row)), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
+		if (jexc != 0) {
+			return 0
+		}
+		return CellPositionFactory__uget_NONE(this)
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CellPositionFactory__m_createInstance_2__pII(this: i64, p_i_column: i64, p_i_row: i64): i64 {
+	mut l_i_column := i64(p_i_column)
+	_ = l_i_column
+	mut l_i_row := i64(p_i_row)
+	_ = l_i_row
+	mut l_cellPositionCanBeNull := i64(jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row))
+	_ = l_cellPositionCanBeNull
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_cellPositionCanBeNull == 0))) {
+		l_cellPositionCanBeNull = CellPosition__new_4(l_i_column, l_i_row, CellPositionFactory__uget_columns(this), CellPositionFactory__uget_rows(this))
+		if (jexc != 0) {
+			return 0
+		}
+		jr_aset(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row, l_cellPositionCanBeNull)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return l_cellPositionCanBeNull
+}
+fn CellPositionFactory__m_getColumns_0(this: i64): i64 {
+	return CellPositionFactory__uget_columns(this)
+}
+fn CellPositionFactory__m_getRows_0(this: i64): i64 {
+	return CellPositionFactory__uget_rows(this)
+}
+

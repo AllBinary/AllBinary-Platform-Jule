@@ -1,0 +1,531 @@
+// jpackage org.allbinary.game.configuration.feature
+// jclass GameFeatureUtil extends Object
+// jfield GameFeatureUtil logUtil tsUtil enumerationUtil ON_GAME_FEATURE_CHANGE GAME_FEATURE_CHANGED
+let mut GameFeatureUtil__sinit: i64 = i64(0)
+let mut GameFeatureUtil__sv_instance: i64 = i64(0)
+fn GameFeatureUtil__sget_instance(): i64 {
+	GameFeatureUtil__clinit()
+	return GameFeatureUtil__sv_instance
+}
+fn GameFeatureUtil__sset_instance(v: i64): i64 {
+	GameFeatureUtil__clinit()
+	GameFeatureUtil__sv_instance = v
+	return v
+}
+fn GameFeatureUtil__clinit(): i64 {
+	if (GameFeatureUtil__sinit != 0) {
+		return 0
+	}
+	GameFeatureUtil__sinit = 1
+	Object__clinit()
+	GameFeatureUtil__sv_instance = GameFeatureUtil__new_0()
+	return 0
+}
+fn GameFeatureUtil__initFields(this: i64): i64 {
+	GameFeatureUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	GameFeatureUtil__uset_tsUtil(this, TsUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	GameFeatureUtil__uset_enumerationUtil(this, EnumerationUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	GameFeatureUtil__uset_ON_GAME_FEATURE_CHANGE(this, jr_str("onGameFeatureChange"))
+	if (jexc != 0) {
+		return 0
+	}
+	GameFeatureUtil__uset_GAME_FEATURE_CHANGED(this, jr_str("Game Feature Changed: "))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GameFeatureUtil__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return GameFeatureUtil__initFields(this)
+}
+fn GameFeatureUtil__new_0(): i64 {
+	GameFeatureUtil__clinit()
+	mut this := i64(jnew(jcid_GameFeatureUtil, jsize_GameFeatureUtil))
+	_ = this
+	GameFeatureUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn GameFeatureUtil__s_getInstance_0(): i64 {
+	GameFeatureUtil__clinit()
+	return GameFeatureUtil__sget_instance()
+}
+fn GameFeatureUtil__m_setDefault_1__pO(this: i64, p_choiceGroup: i64): i64 {
+	mut l_choiceGroup := i64(p_choiceGroup)
+	_ = l_choiceGroup
+	mut l_stringBuffer := i64(StringMaker__new_0())
+	_ = l_stringBuffer
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_METHOD_NAME := i64(jr_str("setDefault"))
+	_ = l_METHOD_NAME
+	mut l_SELECTED_ARRAY_RETURN := i64(jr_str("selectedArray_return["))
+	_ = l_SELECTED_ARRAY_RETURN
+	mut l_SELECTED_SEP := i64(jr_str("] = "))
+	_ = l_SELECTED_SEP
+	mut l_selectedArray_return := i64(jr_newArray(jm_size_0(l_choiceGroup)))
+	_ = l_selectedArray_return
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_total := i64(jm_getSelectedFlags_1__hA(l_choiceGroup, l_selectedArray_return))
+	_ = l_total
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("Multiple Total Choices: "))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendint_1__hI(l_stringBuffer, l_total)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_features := i64(Features__s_getInstance_0())
+	_ = l_features
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N75207 := true
+		_ = jfirst_N75207
+		for {
+			if (!jfirst_N75207) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N75207 = false
+			if (!jt(jb((l_index < jr_alen(l_selectedArray_return))))) {
+				break
+			}
+			mut l_isSelected := i64(jr_aget(l_selectedArray_return, l_index))
+			_ = l_isSelected
+			if (jexc != 0) {
+				break
+			}
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, l_SELECTED_ARRAY_RETURN)
+			if (jexc != 0) {
+				break
+			}
+			jm_appendint_1__hI(l_stringBuffer, l_index)
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, l_SELECTED_SEP)
+			if (jexc != 0) {
+				break
+			}
+			jm_appendboolean_1__hZ(l_stringBuffer, l_isSelected)
+			if (jexc != 0) {
+				break
+			}
+			jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
+			if (jexc != 0) {
+				break
+			}
+			mut l_selectedChoiceLabel := i64(jm_getString_1__hI(l_choiceGroup, l_index))
+			_ = l_selectedChoiceLabel
+			if (jexc != 0) {
+				break
+			}
+			mut l_gameFeature := i64(Feature__s_getInstance_1__hS(l_selectedChoiceLabel))
+			_ = l_gameFeature
+			if (jexc != 0) {
+				break
+			}
+			if jt(jm_isDefault_1__hO(l_features, l_gameFeature)) {
+				jm_add_1__hO(l_features, l_gameFeature)
+				if (jexc != 0) {
+					break
+				}
+				jm_setSelectedIndex_2__hIZ(l_choiceGroup, l_index, 1)
+				if (jexc != 0) {
+					break
+				}
+			} else {
+				jm_remove_1__hO(l_features, l_gameFeature)
+				if (jexc != 0) {
+					break
+				}
+				jm_setSelectedIndex_2__hIZ(l_choiceGroup, l_index, 0)
+				if (jexc != 0) {
+					break
+				}
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GameFeatureUtil__m_updateMultiple_1__pO(this: i64, p_choiceGroup: i64): i64 {
+	mut l_choiceGroup := i64(p_choiceGroup)
+	_ = l_choiceGroup
+	mut l_stringBuffer := i64(StringMaker__new_0())
+	_ = l_stringBuffer
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_METHOD_NAME := i64(jr_str("updateMultiple"))
+	_ = l_METHOD_NAME
+	mut l_SELECTED_ARRAY_RETURN := i64(jr_str("selectedArray_return["))
+	_ = l_SELECTED_ARRAY_RETURN
+	mut l_SELECTED_SEP := i64(jr_str("] = "))
+	_ = l_SELECTED_SEP
+	mut l_selectedArray_return := i64(jr_newArray(jm_size_0(l_choiceGroup)))
+	_ = l_selectedArray_return
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_total := i64(jm_getSelectedFlags_1__hA(l_choiceGroup, l_selectedArray_return))
+	_ = l_total
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("Multiple Total Choices: "))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendint_1__hI(l_stringBuffer, l_total)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_features := i64(Features__s_getInstance_0())
+	_ = l_features
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N76309 := true
+		_ = jfirst_N76309
+		for {
+			if (!jfirst_N76309) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N76309 = false
+			if (!jt(jb((l_index < jr_alen(l_selectedArray_return))))) {
+				break
+			}
+			mut l_isSelected := i64(jr_aget(l_selectedArray_return, l_index))
+			_ = l_isSelected
+			if (jexc != 0) {
+				break
+			}
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, l_SELECTED_ARRAY_RETURN)
+			if (jexc != 0) {
+				break
+			}
+			jm_appendint_1__hI(l_stringBuffer, l_index)
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, l_SELECTED_SEP)
+			if (jexc != 0) {
+				break
+			}
+			jm_appendboolean_1__hZ(l_stringBuffer, l_isSelected)
+			if (jexc != 0) {
+				break
+			}
+			jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
+			if (jexc != 0) {
+				break
+			}
+			mut l_selectedChoiceLabel := i64(jm_getString_1__hI(l_choiceGroup, l_index))
+			_ = l_selectedChoiceLabel
+			if (jexc != 0) {
+				break
+			}
+			mut l_gameFeature := i64(Feature__s_getInstance_1__hS(l_selectedChoiceLabel))
+			_ = l_gameFeature
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((jt(jnot(l_isSelected)) && jt(jm_isFeature_1__hO(l_features, l_gameFeature))))) {
+				jm_remove_1__hO(l_features, l_gameFeature)
+				if (jexc != 0) {
+					break
+				}
+			} else if jt(jb((jt(l_isSelected) && jt(jnot(jm_isFeature_1__hO(l_features, l_gameFeature)))))) {
+				jm_add_1__hO(l_features, l_gameFeature)
+				if (jexc != 0) {
+					break
+				}
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO(this: i64, p_choiceGroup: i64): i64 {
+	mut l_choiceGroup := i64(p_choiceGroup)
+	_ = l_choiceGroup
+	mut l_stringBuffer := i64(StringMaker__new_0())
+	_ = l_stringBuffer
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_METHOD_NAME := i64(jr_str("updateExclusive"))
+	_ = l_METHOD_NAME
+	mut l_SELECTED_ARRAY_RETURN := i64(jr_str("selectedArray_return["))
+	_ = l_SELECTED_ARRAY_RETURN
+	mut l_SELECTED_SEP := i64(jr_str("] = "))
+	_ = l_SELECTED_SEP
+	mut l_selectedArray_return := i64(jr_newArray(jm_size_0(l_choiceGroup)))
+	_ = l_selectedArray_return
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_total := i64(jm_getSelectedFlags_1__hA(l_choiceGroup, l_selectedArray_return))
+	_ = l_total
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("Exclusive Total Choices: 1=="))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendint_1__hI(l_stringBuffer, l_total)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N77365 := true
+		_ = jfirst_N77365
+		for {
+			if (!jfirst_N77365) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N77365 = false
+			if (!jt(jb((l_index < jr_alen(l_selectedArray_return))))) {
+				break
+			}
+			mut l_isSelected := i64(jr_aget(l_selectedArray_return, l_index))
+			_ = l_isSelected
+			if (jexc != 0) {
+				break
+			}
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, l_SELECTED_ARRAY_RETURN)
+			if (jexc != 0) {
+				break
+			}
+			jm_appendint_1__hI(l_stringBuffer, l_index)
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, l_SELECTED_SEP)
+			if (jexc != 0) {
+				break
+			}
+			jm_appendboolean_1__hZ(l_stringBuffer, l_isSelected)
+			if (jexc != 0) {
+				break
+			}
+			jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
+			if (jexc != 0) {
+				break
+			}
+			if jt(l_isSelected) {
+				mut l_selectedChoiceLabel := i64(jm_getString_1__hI(l_choiceGroup, l_index))
+				_ = l_selectedChoiceLabel
+				if (jexc != 0) {
+					break
+				}
+				jm_updateExclusive_1__hS(this, l_selectedChoiceLabel)
+				if (jexc != 0) {
+					break
+				}
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GameFeatureUtil__m_isExclusive_1__pS(this: i64, p_itemLabel: i64): i64 {
+	mut l_itemLabel := i64(p_itemLabel)
+	_ = l_itemLabel
+	mut l_enumeration := i64(jm_keys_0(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0())))
+	_ = l_enumeration
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_name := i64(0)
+	_ = l_name
+	for jt(jm_hasMoreElements_1__hO(GameFeatureUtil__uget_enumerationUtil(this), l_enumeration)) {
+		l_name = jm_nextElement_1__hO(GameFeatureUtil__uget_enumerationUtil(this), l_enumeration)
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((jm_compareTo_2__hSS(GameFeatureUtil__uget_tsUtil(this), l_itemLabel, l_name) == 0))) {
+			return 1
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GameFeatureUtil__m_updateExclusive_1__pS(this: i64, p_selectedChoiceLabel: i64): i64 {
+	mut l_selectedChoiceLabel := i64(p_selectedChoiceLabel)
+	_ = l_selectedChoiceLabel
+	jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_ITEM_LABEL(CommonLabels__s_getInstance_0())), l_selectedChoiceLabel)), this, jr_str("updateExclusive"))
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_gameFeature := i64(Feature__s_getInstance_1__hS(l_selectedChoiceLabel))
+	_ = l_gameFeature
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_hashtable := i64(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0()))
+	_ = l_hashtable
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_objectArray := i64(jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable))
+	_ = l_objectArray
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_basicArrayList := i64(0)
+	_ = l_basicArrayList
+	mut l_anyType := i64(0)
+	_ = l_anyType
+	mut l_size := i64(jr_alen(l_objectArray))
+	_ = l_size
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N78590 := true
+		_ = jfirst_N78590
+		for {
+			if (!jfirst_N78590) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N78590 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			l_anyType = jr_aget(l_objectArray, l_index)
+			if (jexc != 0) {
+				break
+			}
+			l_basicArrayList = jm_get_1__hO(l_hashtable, l_anyType)
+			if (jexc != 0) {
+				break
+			}
+			jm_updateExclusiveList_2__hOO(this, l_gameFeature, l_basicArrayList)
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GameFeatureUtil__m_updateExclusiveList_2__pOO(this: i64, p_gameFeature: i64, p_list: i64): i64 {
+	mut l_gameFeature := i64(p_gameFeature)
+	_ = l_gameFeature
+	mut l_list := i64(p_list)
+	_ = l_list
+	if jt(jm_contains_1__hO(l_list, l_gameFeature)) {
+		mut l_features := i64(Features__s_getInstance_0())
+		_ = l_features
+		if (jexc != 0) {
+			return 0
+		}
+		mut l_addIndex := i64(jm_indexOf_1__hO(l_list, l_gameFeature))
+		_ = l_addIndex
+		if (jexc != 0) {
+			return 0
+		}
+		mut l_size := i64(jm_size_0(l_list))
+		_ = l_size
+		if (jexc != 0) {
+			return 0
+		}
+		{
+			mut l_index := i64(0)
+			_ = l_index
+			mut jfirst_N79033 := true
+			_ = jfirst_N79033
+			for {
+				if (!jfirst_N79033) {
+					l_index = ji((l_index + 1))
+				}
+				jfirst_N79033 = false
+				if (!jt(jb((l_index < l_size)))) {
+					break
+				}
+				if jt(jb((l_addIndex != l_index))) {
+					jm_remove_1__hO(l_features, jr_aget(jgetf_objectArray(l_list), l_index))
+					if (jexc != 0) {
+						break
+					}
+				} else {
+					jm_add_1__hO(l_features, jr_aget(jgetf_objectArray(l_list), l_index))
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+		}
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+

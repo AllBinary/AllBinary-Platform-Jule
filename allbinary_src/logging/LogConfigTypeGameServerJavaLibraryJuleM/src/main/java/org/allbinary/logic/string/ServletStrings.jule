@@ -1,0 +1,60 @@
+// jpackage org.allbinary.logic.string
+// jclass ServletStrings extends Object
+// jfield ServletStrings DOPOST DOGET REQUEST_EXCEPTION
+let mut ServletStrings__sinit: i64 = i64(0)
+let mut ServletStrings__sv_instance: i64 = i64(0)
+fn ServletStrings__sget_instance(): i64 {
+	ServletStrings__clinit()
+	return ServletStrings__sv_instance
+}
+fn ServletStrings__sset_instance(v: i64): i64 {
+	ServletStrings__clinit()
+	ServletStrings__sv_instance = v
+	return v
+}
+fn ServletStrings__clinit(): i64 {
+	if (ServletStrings__sinit != 0) {
+		return 0
+	}
+	ServletStrings__sinit = 1
+	Object__clinit()
+	ServletStrings__sv_instance = ServletStrings__new_0()
+	return 0
+}
+fn ServletStrings__initFields(this: i64): i64 {
+	ServletStrings__uset_DOPOST(this, jr_str("doPost"))
+	if (jexc != 0) {
+		return 0
+	}
+	ServletStrings__uset_DOGET(this, jr_str("doGet"))
+	if (jexc != 0) {
+		return 0
+	}
+	ServletStrings__uset_REQUEST_EXCEPTION(this, jr_str("Request Failed"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn ServletStrings__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return ServletStrings__initFields(this)
+}
+fn ServletStrings__new_0(): i64 {
+	ServletStrings__clinit()
+	mut this := i64(jnew(jcid_ServletStrings, jsize_ServletStrings))
+	_ = this
+	ServletStrings__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ServletStrings__s_getInstance_0(): i64 {
+	ServletStrings__clinit()
+	return ServletStrings__sget_instance()
+}
+

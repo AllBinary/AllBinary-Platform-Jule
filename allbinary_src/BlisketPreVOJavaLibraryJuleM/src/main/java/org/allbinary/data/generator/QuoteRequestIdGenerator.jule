@@ -1,0 +1,63 @@
+// jpackage org.allbinary.data.generator
+// jclass QuoteRequestIdGenerator extends UniqueIdGenerator
+// jfield QuoteRequestIdGenerator IDFILE
+let mut QuoteRequestIdGenerator__sinit: i64 = i64(0)
+fn QuoteRequestIdGenerator__clinit(): i64 {
+	if (QuoteRequestIdGenerator__sinit != 0) {
+		return 0
+	}
+	QuoteRequestIdGenerator__sinit = 1
+	UniqueIdGenerator__clinit()
+	return 0
+}
+fn QuoteRequestIdGenerator__initFields(this: i64): i64 {
+	QuoteRequestIdGenerator__uset_IDFILE(this, jr_str("quoterequestId"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn QuoteRequestIdGenerator__init_0(this: i64): i64 {
+	UniqueIdGenerator__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	QuoteRequestIdGenerator__initFields(this)
+	mut l_stringBuffer := i64(StringMaker__new_0())
+	_ = l_stringBuffer
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, QuoteRequestIdGenerator__uget_IDFILE(this))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, UniqueIdGenerator__sget_EXT())
+	if (jexc != 0) {
+		return 0
+	}
+	UniqueIdGenerator__m_setFile_2__hSS(this, jm_toString_0(l_stringBuffer), QuoteRequestIdGenerator__uget_IDFILE(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn QuoteRequestIdGenerator__new_0(): i64 {
+	QuoteRequestIdGenerator__clinit()
+	mut this := i64(jnew(jcid_QuoteRequestIdGenerator, jsize_QuoteRequestIdGenerator))
+	_ = this
+	QuoteRequestIdGenerator__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+

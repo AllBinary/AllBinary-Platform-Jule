@@ -1,0 +1,63 @@
+// jpackage org.allbinary.media.image.filter
+// jclass ImageFileFilter extends FileFilter
+let mut ImageFileFilter__sinit: i64 = i64(0)
+fn ImageFileFilter__clinit(): i64 {
+	if (ImageFileFilter__sinit != 0) {
+		return 0
+	}
+	ImageFileFilter__sinit = 1
+	FileFilter__clinit()
+	return 0
+}
+fn ImageFileFilter__initFields(this: i64): i64 {
+	return 0
+}
+fn ImageFileFilter__init_0(this: i64): i64 {
+	FileFilter__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return ImageFileFilter__initFields(this)
+}
+fn ImageFileFilter__new_0(): i64 {
+	ImageFileFilter__clinit()
+	mut this := i64(jnew(jcid_ImageFileFilter, jsize_ImageFileFilter))
+	_ = this
+	ImageFileFilter__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ImageFileFilter__m_accept_1__pO(this: i64, p_f: i64): i64 {
+	mut l_f := i64(p_f)
+	_ = l_f
+	if jt(jm_isDirectory_0(l_f)) {
+		return 1
+	}
+	mut l_s := i64(jm_getName_0(l_f))
+	_ = l_s
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_i := i64(String__m_lastIndexOfChar_1(l_s, 46))
+	_ = l_i
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((jt(jb((l_i > 0))) && jt(jb((l_i < ji((jm_length_0(l_s) - 1)))))))) {
+		mut l_ext := i64(jm_toLowerCase_0(jm_substring_1__hI(l_s, ji((l_i + 1)))))
+		_ = l_ext
+		if (jexc != 0) {
+			return 0
+		}
+		if jt(jb((jt(jm_equals_1__hS(l_ext, jr_str("jpg"))) || jt(jm_equals_1__hS(l_ext, jr_str("jpeg")))))) {
+			return 1
+		}
+	}
+	return 0
+}
+fn ImageFileFilter__m_getDescription_0(this: i64): i64 {
+	return jr_str("Accepts .jpg and .jpeg files")
+}
+

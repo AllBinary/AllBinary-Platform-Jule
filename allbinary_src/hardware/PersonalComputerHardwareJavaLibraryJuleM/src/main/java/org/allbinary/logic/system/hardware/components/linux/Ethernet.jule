@@ -1,0 +1,45 @@
+// jpackage org.allbinary.logic.system.hardware.components.linux
+// jclass Ethernet extends Object implements HardwareComponentInterface EthernetInterface
+// jfield Ethernet data
+let mut Ethernet__sinit: i64 = i64(0)
+fn Ethernet__clinit(): i64 {
+	if (Ethernet__sinit != 0) {
+		return 0
+	}
+	Ethernet__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn Ethernet__initFields(this: i64): i64 {
+	return 0
+}
+fn Ethernet__init_1(this: i64, p_data: i64): i64 {
+	mut l_data := i64(p_data)
+	_ = l_data
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	Ethernet__initFields(this)
+	Ethernet__uset_data(this, l_data)
+	return 0
+}
+fn Ethernet__new_1(p_data: i64): i64 {
+	Ethernet__clinit()
+	mut this := i64(jnew(jcid_Ethernet, jsize_Ethernet))
+	_ = this
+	Ethernet__init_1(this, p_data)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn Ethernet__m_compareTo_1__pO(this: i64, p_componentInterface: i64): i64 {
+	mut l_componentInterface := i64(p_componentInterface)
+	_ = l_componentInterface
+	return 1
+}
+fn Ethernet__m_toString_0(this: i64): i64 {
+	return Ethernet__uget_data(this)
+}
+

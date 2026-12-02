@@ -1,0 +1,51 @@
+// jpackage org.allbinary.logic.java.anyType.clazz.loader
+// jclass ClassLoaderUtil extends Object
+let mut ClassLoaderUtil__sinit: i64 = i64(0)
+fn ClassLoaderUtil__clinit(): i64 {
+	if (ClassLoaderUtil__sinit != 0) {
+		return 0
+	}
+	ClassLoaderUtil__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn ClassLoaderUtil__initFields(this: i64): i64 {
+	return 0
+}
+fn ClassLoaderUtil__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	ClassLoaderUtil__initFields(this)
+	return 0
+}
+fn ClassLoaderUtil__new_0(): i64 {
+	ClassLoaderUtil__clinit()
+	mut this := i64(jnew(jcid_ClassLoaderUtil, jsize_ClassLoaderUtil))
+	_ = this
+	ClassLoaderUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ClassLoaderUtil__s_getName_1__pO(p_anyType: i64): i64 {
+	ClassLoaderUtil__clinit()
+	mut l_anyType := i64(p_anyType)
+	_ = l_anyType
+	mut l_classLoader := i64(jm_getClassLoader_0(jr_classNameOf(l_anyType)))
+	_ = l_classLoader
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_classLoader != 0))) {
+		return jr_concat(jr_str("ClassLoader: "), jr_classNameOf(l_classLoader))
+	}
+	jthrow(Exception__new_1(jr_str("Unable to get ClassLoader")))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

@@ -1,0 +1,65 @@
+// jpackage org.allbinary.data.tables.user
+// jclass UserEntityFactory extends Object
+let mut UserEntityFactory__sinit: i64 = i64(0)
+fn UserEntityFactory__clinit(): i64 {
+	if (UserEntityFactory__sinit != 0) {
+		return 0
+	}
+	UserEntityFactory__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn UserEntityFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn UserEntityFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	UserEntityFactory__initFields(this)
+	return 0
+}
+fn UserEntityFactory__new_0(): i64 {
+	UserEntityFactory__clinit()
+	mut this := i64(jnew(jcid_UserEntityFactory, jsize_UserEntityFactory))
+	_ = this
+	UserEntityFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn UserEntityFactory__s_getInstance_0(): i64 {
+	UserEntityFactory__clinit()
+	mut l_logUtil := i64(LogUtil__s_getInstance_0())
+	_ = l_logUtil
+	if (jexc != 0) {
+		return 0
+	}
+	for {
+		return UserEntity__new_0()
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
+		_ = l_commonStrings
+		if (jexc != 0) {
+			return 0
+		}
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+			jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("UserEntityFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		return 0
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

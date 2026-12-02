@@ -1,0 +1,134 @@
+// jpackage org.allbinary.physics.movement
+// jclass ConstantVelocityNotifyViewChangeMovement extends Movement
+// jfield ConstantVelocityNotifyViewChangeMovement basicVelocityProperties speedBasicDecimal axisMathVectorUtil
+let mut ConstantVelocityNotifyViewChangeMovement__sinit: i64 = i64(0)
+fn ConstantVelocityNotifyViewChangeMovement__clinit(): i64 {
+	if (ConstantVelocityNotifyViewChangeMovement__sinit != 0) {
+		return 0
+	}
+	ConstantVelocityNotifyViewChangeMovement__sinit = 1
+	Movement__clinit()
+	return 0
+}
+fn ConstantVelocityNotifyViewChangeMovement__initFields(this: i64): i64 {
+	ConstantVelocityNotifyViewChangeMovement__uset_axisMathVectorUtil(this, AxisMathVectorUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn ConstantVelocityNotifyViewChangeMovement__init_0(this: i64): i64 {
+	Movement__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	ConstantVelocityNotifyViewChangeMovement__initFields(this)
+	ConstantVelocityNotifyViewChangeMovement__uset_speedBasicDecimal(this, BasicDecimal__sget_ZERO_BIGDECIMAL())
+	ConstantVelocityNotifyViewChangeMovement__uset_basicVelocityProperties(this, BasicVelocityProperties__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn ConstantVelocityNotifyViewChangeMovement__new_0(): i64 {
+	ConstantVelocityNotifyViewChangeMovement__clinit()
+	mut this := i64(jnew(jcid_ConstantVelocityNotifyViewChangeMovement, jsize_ConstantVelocityNotifyViewChangeMovement))
+	_ = this
+	ConstantVelocityNotifyViewChangeMovement__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ConstantVelocityNotifyViewChangeMovement__m_init_3__pOII(this: i64, p_speedBasicDecimal: i64, p_angle: i64, p_otherAngle: i64): i64 {
+	mut l_speedBasicDecimal := i64(p_speedBasicDecimal)
+	_ = l_speedBasicDecimal
+	mut l_angle := i64(p_angle)
+	_ = l_angle
+	mut l_otherAngle := i64(p_otherAngle)
+	_ = l_otherAngle
+	ConstantVelocityNotifyViewChangeMovement__uset_speedBasicDecimal(this, l_speedBasicDecimal)
+	mut l_angleFactory := i64(AngleFactory__s_getInstance_0())
+	_ = l_angleFactory
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setVelocityWithBigDecimal_3__hOUU(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this), l_speedBasicDecimal, jm_getAt_1__hI(l_angleFactory, l_angle), jm_getAt_1__hI(l_angleFactory, l_otherAngle))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn ConstantVelocityNotifyViewChangeMovement__m_moveOutsideRadius_4__pOLII(this: i64, p_layer: i64, p_radius: i64, p_angle: i64, p_otherAngle: i64): i64 {
+	mut l_layer := i64(p_layer)
+	_ = l_layer
+	mut l_radius := i64(p_radius)
+	_ = l_radius
+	mut l_angle := i64(p_angle)
+	_ = l_angle
+	mut l_otherAngle := i64(p_otherAngle)
+	_ = l_otherAngle
+	mut l_scaleFactorValue := i64(jm_getScaledFactorValue_0(ConstantVelocityNotifyViewChangeMovement__uget_speedBasicDecimal(this)))
+	_ = l_scaleFactorValue
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_xVector := i64(ji((jldiv(jm_calculateX_2__hLI(ConstantVelocityNotifyViewChangeMovement__uget_axisMathVectorUtil(this), l_radius, l_angle), l_scaleFactorValue))))
+	_ = l_xVector
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_yVector := i64(ji((jldiv(jm_calculateY_2__hLI(ConstantVelocityNotifyViewChangeMovement__uget_axisMathVectorUtil(this), l_radius, l_angle), l_scaleFactorValue))))
+	_ = l_yVector
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_zVector := i64(ji((jldiv(jm_calculateZ_2__hLI(ConstantVelocityNotifyViewChangeMovement__uget_axisMathVectorUtil(this), l_radius, l_otherAngle), l_scaleFactorValue))))
+	_ = l_zVector
+	if (jexc != 0) {
+		return 0
+	}
+	jm_moveDXYZ_3__hIII(l_layer, l_xVector, l_yVector, l_zVector)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn ConstantVelocityNotifyViewChangeMovement__m_process_1__pO(this: i64, p_layer: i64): i64 {
+	mut l_layer := i64(p_layer)
+	_ = l_layer
+	mut l_x := i64(jm_getScaled_0(jm_getVelocityXBasicDecimalP_0(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this))))
+	_ = l_x
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_y := i64(jm_getScaled_0(jm_getVelocityYBasicDecimalP_0(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this))))
+	_ = l_y
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_z := i64(jm_getScaled_0(jm_getVelocityZBasicDecimalP_0(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this))))
+	_ = l_z
+	if (jexc != 0) {
+		return 0
+	}
+	jm_moveDXYZ_3__hIII(l_layer, l_x, l_y, l_z)
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((jt(jb((jt(jb((l_x != 0))) || jt(jb((l_y != 0)))))) || jt(jb((l_z != 0)))))) {
+		jm_onViewPositionChangeEvent_0(l_layer)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn ConstantVelocityNotifyViewChangeMovement__m_stop_0(this: i64): i64 {
+	jm_zero_0(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

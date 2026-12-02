@@ -1,0 +1,101 @@
+// jpackage org.allbinary.animation.image.sprite
+// jclass AdjustedSpriteIndexedAnimation extends SpriteIndexedAnimation
+// jfield AdjustedSpriteIndexedAnimation dx dy
+let mut AdjustedSpriteIndexedAnimation__sinit: i64 = i64(0)
+fn AdjustedSpriteIndexedAnimation__clinit(): i64 {
+	if (AdjustedSpriteIndexedAnimation__sinit != 0) {
+		return 0
+	}
+	AdjustedSpriteIndexedAnimation__sinit = 1
+	SpriteIndexedAnimation__clinit()
+	return 0
+}
+fn AdjustedSpriteIndexedAnimation__initFields(this: i64): i64 {
+	return 0
+}
+fn AdjustedSpriteIndexedAnimation__init_6(this: i64, p_sprite: i64, p_image: i64, p_basicColorArray: i64, p_dx: i64, p_dy: i64, p_animationBehavior: i64): i64 {
+	mut l_sprite := i64(p_sprite)
+	_ = l_sprite
+	mut l_image := i64(p_image)
+	_ = l_image
+	mut l_basicColorArray := i64(p_basicColorArray)
+	_ = l_basicColorArray
+	mut l_dx := i64(p_dx)
+	_ = l_dx
+	mut l_dy := i64(p_dy)
+	_ = l_dy
+	mut l_animationBehavior := i64(p_animationBehavior)
+	_ = l_animationBehavior
+	SpriteIndexedAnimation__init_4(this, l_sprite, l_image, l_basicColorArray, l_animationBehavior)
+	if (jexc != 0) {
+		return 0
+	}
+	AdjustedSpriteIndexedAnimation__initFields(this)
+	AdjustedSpriteIndexedAnimation__uset_dx(this, l_dx)
+	AdjustedSpriteIndexedAnimation__uset_dy(this, l_dy)
+	return 0
+}
+fn AdjustedSpriteIndexedAnimation__new_6(p_sprite: i64, p_image: i64, p_basicColorArray: i64, p_dx: i64, p_dy: i64, p_animationBehavior: i64): i64 {
+	AdjustedSpriteIndexedAnimation__clinit()
+	mut this := i64(jnew(jcid_AdjustedSpriteIndexedAnimation, jsize_AdjustedSpriteIndexedAnimation))
+	_ = this
+	AdjustedSpriteIndexedAnimation__init_6(this, p_sprite, p_image, p_basicColorArray, p_dx, p_dy, p_animationBehavior)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII(this: i64, p_graphics: i64, p_frame: i64, p_x: i64, p_y: i64): i64 {
+	mut l_graphics := i64(p_graphics)
+	_ = l_graphics
+	mut l_frame := i64(p_frame)
+	_ = l_frame
+	mut l_x := i64(p_x)
+	_ = l_x
+	mut l_y := i64(p_y)
+	_ = l_y
+	jm_setFrame_1__hI(this, l_frame)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite(this), ji((l_x + AdjustedSpriteIndexedAnimation__uget_dx(this))), ji((l_y + AdjustedSpriteIndexedAnimation__uget_dy(this))))
+	if (jexc != 0) {
+		return 0
+	}
+	SpriteIndexedAnimation__m_paint_1__hO(this, l_graphics)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII(this: i64, p_g: i64, p_x: i64, p_y: i64): i64 {
+	mut l_g := i64(p_g)
+	_ = l_g
+	mut l_x := i64(p_x)
+	_ = l_x
+	mut l_y := i64(p_y)
+	_ = l_y
+	jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite(this), ji((l_x + AdjustedSpriteIndexedAnimation__uget_dx(this))), ji((l_y + AdjustedSpriteIndexedAnimation__uget_dy(this))))
+	if (jexc != 0) {
+		return 0
+	}
+	SpriteIndexedAnimation__m_paint_1__hO(this, l_g)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AdjustedSpriteIndexedAnimation__m_paint_1__pO(this: i64, p_g: i64): i64 {
+	mut l_g := i64(p_g)
+	_ = l_g
+	jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite(this), AdjustedSpriteIndexedAnimation__uget_dx(this), AdjustedSpriteIndexedAnimation__uget_dy(this))
+	if (jexc != 0) {
+		return 0
+	}
+	SpriteIndexedAnimation__m_paint_1__hO(this, l_g)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

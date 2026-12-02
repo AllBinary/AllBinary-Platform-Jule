@@ -1,0 +1,61 @@
+// jpackage org.allbinary.logic.io.path
+// jclass AbPathData extends Object
+// jfield AbPathData EXTENSION_SEP SEPARATORCHAR SEPARATOR
+let mut AbPathData__sinit: i64 = i64(0)
+let mut AbPathData__sv_instance: i64 = i64(0)
+fn AbPathData__sget_instance(): i64 {
+	AbPathData__clinit()
+	return AbPathData__sv_instance
+}
+fn AbPathData__sset_instance(v: i64): i64 {
+	AbPathData__clinit()
+	AbPathData__sv_instance = v
+	return v
+}
+fn AbPathData__clinit(): i64 {
+	if (AbPathData__sinit != 0) {
+		return 0
+	}
+	AbPathData__sinit = 1
+	Object__clinit()
+	AbPathData__sv_instance = AbPathData__new_0()
+	return 0
+}
+fn AbPathData__initFields(this: i64): i64 {
+	AbPathData__uset_EXTENSION_SEP(this, jgetf_PERIOD(CommonSeps__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	AbPathData__uset_SEPARATORCHAR(this, 47)
+	if (jexc != 0) {
+		return 0
+	}
+	AbPathData__uset_SEPARATOR(this, jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AbPathData__s_getInstance_0(): i64 {
+	AbPathData__clinit()
+	return AbPathData__sget_instance()
+}
+fn AbPathData__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	AbPathData__initFields(this)
+	return 0
+}
+fn AbPathData__new_0(): i64 {
+	AbPathData__clinit()
+	mut this := i64(jnew(jcid_AbPathData, jsize_AbPathData))
+	_ = this
+	AbPathData__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+

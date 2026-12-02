@@ -1,0 +1,97 @@
+// jpackage org.allbinary.business.init
+// jclass LicenseInitInfo extends Object
+// jfield LicenseInitInfo id serverVector
+let mut LicenseInitInfo__sinit: i64 = i64(0)
+fn LicenseInitInfo__clinit(): i64 {
+	if (LicenseInitInfo__sinit != 0) {
+		return 0
+	}
+	LicenseInitInfo__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn LicenseInitInfo__initFields(this: i64): i64 {
+	LicenseInitInfo__uset_id(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	LicenseInitInfo__uset_serverVector(this, BasicArrayListD__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn LicenseInitInfo__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	LicenseInitInfo__initFields(this)
+	return 0
+}
+fn LicenseInitInfo__new_0(): i64 {
+	LicenseInitInfo__clinit()
+	mut this := i64(jnew(jcid_LicenseInitInfo, jsize_LicenseInitInfo))
+	_ = this
+	LicenseInitInfo__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn LicenseInitInfo__m_getLicenseId_0(this: i64): i64 {
+	return LicenseInitInfo__uget_id(this)
+}
+fn LicenseInitInfo__m_getServer_1__pI(this: i64, p_index: i64): i64 {
+	mut l_index := i64(p_index)
+	_ = l_index
+	return jr_aget(jgetf_objectArray(LicenseInitInfo__uget_serverVector(this)), l_index)
+}
+fn LicenseInitInfo__m_getNumberOfServers_0(this: i64): i64 {
+	return jm_size_0(LicenseInitInfo__uget_serverVector(this))
+}
+fn LicenseInitInfo__m_setLicenseId_1__pS(this: i64, p_value: i64): i64 {
+	mut l_value := i64(p_value)
+	_ = l_value
+	LicenseInitInfo__uset_id(this, l_value)
+	return 0
+}
+fn LicenseInitInfo__m_clearServers_0(this: i64): i64 {
+	LicenseInitInfo__uset_serverVector(this, BasicArrayListD__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn LicenseInitInfo__m_setServer_2__pSI(this: i64, p_value: i64, p_index: i64): i64 {
+	mut l_value := i64(p_value)
+	_ = l_value
+	mut l_index := i64(p_index)
+	_ = l_index
+	jm_addAt_2__hIS(LicenseInitInfo__uget_serverVector(this), l_index, l_value)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn LicenseInitInfo__m_addServer_1__pS(this: i64, p_value: i64): i64 {
+	mut l_value := i64(p_value)
+	_ = l_value
+	jm_add_1__hS(LicenseInitInfo__uget_serverVector(this), l_value)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn LicenseInitInfo__m_getServerList_0(this: i64): i64 {
+	return LicenseInitInfo__uget_serverVector(this)
+}
+fn LicenseInitInfo__m_setServerList_1__pO(this: i64, p_servers: i64): i64 {
+	mut l_servers := i64(p_servers)
+	_ = l_servers
+	if jt(jb((DebugFactory__s_getInstance_0() == NoDebug__s_getInstance_0()))) {
+		LicenseInitInfo__uset_serverVector(this, l_servers)
+	}
+	return 0
+}
+

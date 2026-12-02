@@ -1,0 +1,61 @@
+// jpackage org.allbinary.time
+// jclass TimeStampUtil extends Object
+let mut TimeStampUtil__sinit: i64 = i64(0)
+let mut TimeStampUtil__sv_instance: i64 = i64(0)
+fn TimeStampUtil__sget_instance(): i64 {
+	TimeStampUtil__clinit()
+	return TimeStampUtil__sv_instance
+}
+fn TimeStampUtil__sset_instance(v: i64): i64 {
+	TimeStampUtil__clinit()
+	TimeStampUtil__sv_instance = v
+	return v
+}
+fn TimeStampUtil__clinit(): i64 {
+	if (TimeStampUtil__sinit != 0) {
+		return 0
+	}
+	TimeStampUtil__sinit = 1
+	Object__clinit()
+	TimeStampUtil__sv_instance = TimeStampUtil__new_0()
+	return 0
+}
+fn TimeStampUtil__initFields(this: i64): i64 {
+	return 0
+}
+fn TimeStampUtil__s_getInstance_0(): i64 {
+	TimeStampUtil__clinit()
+	return TimeStampUtil__sget_instance()
+}
+fn TimeStampUtil__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TimeStampUtil__initFields(this)
+	return 0
+}
+fn TimeStampUtil__new_0(): i64 {
+	TimeStampUtil__clinit()
+	mut this := i64(jnew(jcid_TimeStampUtil, jsize_TimeStampUtil))
+	_ = this
+	TimeStampUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TimeStampUtil__m_getAsString_0(this: i64): i64 {
+	mut l_simpleDataFormat := i64(DateTimeFormat__s_getFormat_1__hS(jr_str("yyyy-MM-dd HH:mm:ss.SSS")))
+	_ = l_simpleDataFormat
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_date := i64(Date__new_0())
+	_ = l_date
+	if (jexc != 0) {
+		return 0
+	}
+	return jm_format_1__hO(l_simpleDataFormat, l_date)
+}
+

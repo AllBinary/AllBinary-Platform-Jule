@@ -1,0 +1,72 @@
+// jpackage org.allbinary.game.layer.special
+// jclass CollidableCharacterNoDamageBehavior extends CollidableDestroyableDamageableBehavior
+let mut CollidableCharacterNoDamageBehavior__sinit: i64 = i64(0)
+fn CollidableCharacterNoDamageBehavior__clinit(): i64 {
+	if (CollidableCharacterNoDamageBehavior__sinit != 0) {
+		return 0
+	}
+	CollidableCharacterNoDamageBehavior__sinit = 1
+	CollidableDestroyableDamageableBehavior__clinit()
+	return 0
+}
+fn CollidableCharacterNoDamageBehavior__initFields(this: i64): i64 {
+	return 0
+}
+fn CollidableCharacterNoDamageBehavior__init_1(this: i64, p_collidable: i64): i64 {
+	mut l_collidable := i64(p_collidable)
+	_ = l_collidable
+	CollidableDestroyableDamageableBehavior__init_1(this, l_collidable)
+	if (jexc != 0) {
+		return 0
+	}
+	CollidableCharacterNoDamageBehavior__initFields(this)
+	return 0
+}
+fn CollidableCharacterNoDamageBehavior__new_1(p_collidable: i64): i64 {
+	CollidableCharacterNoDamageBehavior__clinit()
+	mut this := i64(jnew(jcid_CollidableCharacterNoDamageBehavior, jsize_CollidableCharacterNoDamageBehavior))
+	_ = this
+	CollidableCharacterNoDamageBehavior__init_1(this, p_collidable)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn CollidableCharacterNoDamageBehavior__m_collide_2__pOO(this: i64, p_ownerLayer: i64, p_collidableInterfaceCompositeInterface: i64): i64 {
+	mut l_ownerLayer := i64(p_ownerLayer)
+	_ = l_ownerLayer
+	mut l_collidableInterfaceCompositeInterface := i64(p_collidableInterfaceCompositeInterface)
+	_ = l_collidableInterfaceCompositeInterface
+	mut l_collisionTypeFactory := i64(CollisionTypeFactory__s_getInstance_0())
+	_ = l_collisionTypeFactory
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_collisionType := i64(jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer))
+	_ = l_collisionType
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_collisionType == jgetf_PICKUP(l_collisionTypeFactory)))) {
+		mut l_collidableDestroyableDamageableLayer := i64(l_ownerLayer)
+		_ = l_collidableDestroyableDamageableLayer
+		jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface)
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+	}
+	return 0
+}
+fn CollidableCharacterNoDamageBehavior__m_collideInterface_2__pOO(this: i64, p_ownerLayer: i64, p_collidableInterfaceCompositeInterface: i64): i64 {
+	mut l_ownerLayer := i64(p_ownerLayer)
+	_ = l_ownerLayer
+	mut l_collidableInterfaceCompositeInterface := i64(p_collidableInterfaceCompositeInterface)
+	_ = l_collidableInterfaceCompositeInterface
+	ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCharacterNoDamageBehavior__uget_commonStrings(this)), this)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

@@ -1,0 +1,82 @@
+// jpackage org.allbinary.logic.java.bool
+// jclass BooleanFactory extends Object
+// jfield BooleanFactory TRUE FALSE TRUE_STRING FALSE_STRING YES NO
+let mut BooleanFactory__sinit: i64 = i64(0)
+let mut BooleanFactory__sv_instance: i64 = i64(0)
+fn BooleanFactory__sget_instance(): i64 {
+	BooleanFactory__clinit()
+	return BooleanFactory__sv_instance
+}
+fn BooleanFactory__sset_instance(v: i64): i64 {
+	BooleanFactory__clinit()
+	BooleanFactory__sv_instance = v
+	return v
+}
+fn BooleanFactory__clinit(): i64 {
+	if (BooleanFactory__sinit != 0) {
+		return 0
+	}
+	BooleanFactory__sinit = 1
+	Object__clinit()
+	BooleanFactory__sv_instance = BooleanFactory__new_0()
+	return 0
+}
+fn BooleanFactory__initFields(this: i64): i64 {
+	BooleanFactory__uset_TRUE(this, Boolean__new_1(1))
+	if (jexc != 0) {
+		return 0
+	}
+	BooleanFactory__uset_FALSE(this, Boolean__new_1(0))
+	if (jexc != 0) {
+		return 0
+	}
+	BooleanFactory__uset_TRUE_STRING(this, jm_toString_0(BooleanFactory__uget_TRUE(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	BooleanFactory__uset_FALSE_STRING(this, jm_toString_0(BooleanFactory__uget_FALSE(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	BooleanFactory__uset_YES(this, jr_str("yes"))
+	if (jexc != 0) {
+		return 0
+	}
+	BooleanFactory__uset_NO(this, jr_str("no"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn BooleanFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return BooleanFactory__initFields(this)
+}
+fn BooleanFactory__new_0(): i64 {
+	BooleanFactory__clinit()
+	mut this := i64(jnew(jcid_BooleanFactory, jsize_BooleanFactory))
+	_ = this
+	BooleanFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn BooleanFactory__s_getInstance_0(): i64 {
+	BooleanFactory__clinit()
+	return BooleanFactory__sget_instance()
+}
+fn BooleanFactory__m_toStringb_1__pZ(this: i64, p_bool: i64): i64 {
+	mut l_bool := i64(p_bool)
+	_ = l_bool
+	if jt(l_bool) {
+		return BooleanFactory__uget_TRUE_STRING(this)
+	} else {
+		return BooleanFactory__uget_FALSE_STRING(this)
+	}
+	return 0
+}
+

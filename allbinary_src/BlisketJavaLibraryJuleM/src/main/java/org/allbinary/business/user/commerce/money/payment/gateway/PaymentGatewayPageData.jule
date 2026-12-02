@@ -1,0 +1,276 @@
+// jpackage org.allbinary.business.user.commerce.money.payment.gateway
+// jclass PaymentGatewayPageData extends Object
+// jfield PaymentGatewayPageData MAKEPAYMENT CHECKOUT SHIPPING SHIPPINGADDRESS SHIPPINGADDRESSACTION BILLINGADDRESS PAYMENT AUTHORIZE FINISH
+let mut PaymentGatewayPageData__sinit: i64 = i64(0)
+let mut PaymentGatewayPageData__sv_EXTENSION: i64 = i64(0)
+fn PaymentGatewayPageData__sget_EXTENSION(): i64 {
+	PaymentGatewayPageData__clinit()
+	return PaymentGatewayPageData__sv_EXTENSION
+}
+fn PaymentGatewayPageData__sset_EXTENSION(v: i64): i64 {
+	PaymentGatewayPageData__clinit()
+	PaymentGatewayPageData__sv_EXTENSION = v
+	return v
+}
+let mut PaymentGatewayPageData__sv_NAME: i64 = i64(0)
+fn PaymentGatewayPageData__sget_NAME(): i64 {
+	PaymentGatewayPageData__clinit()
+	return PaymentGatewayPageData__sv_NAME
+}
+fn PaymentGatewayPageData__sset_NAME(v: i64): i64 {
+	PaymentGatewayPageData__clinit()
+	PaymentGatewayPageData__sv_NAME = v
+	return v
+}
+let mut PaymentGatewayPageData__sv_FORWARDMAKEPAYMENT: i64 = i64(0)
+fn PaymentGatewayPageData__sget_FORWARDMAKEPAYMENT(): i64 {
+	PaymentGatewayPageData__clinit()
+	return PaymentGatewayPageData__sv_FORWARDMAKEPAYMENT
+}
+fn PaymentGatewayPageData__sset_FORWARDMAKEPAYMENT(v: i64): i64 {
+	PaymentGatewayPageData__clinit()
+	PaymentGatewayPageData__sv_FORWARDMAKEPAYMENT = v
+	return v
+}
+let mut PaymentGatewayPageData__sv_PAYMENTOPTIONS: i64 = i64(0)
+fn PaymentGatewayPageData__sget_PAYMENTOPTIONS(): i64 {
+	PaymentGatewayPageData__clinit()
+	return PaymentGatewayPageData__sv_PAYMENTOPTIONS
+}
+fn PaymentGatewayPageData__sset_PAYMENTOPTIONS(v: i64): i64 {
+	PaymentGatewayPageData__clinit()
+	PaymentGatewayPageData__sv_PAYMENTOPTIONS = v
+	return v
+}
+let mut PaymentGatewayPageData__sv_STARTCHECKOUT: i64 = i64(0)
+fn PaymentGatewayPageData__sget_STARTCHECKOUT(): i64 {
+	PaymentGatewayPageData__clinit()
+	return PaymentGatewayPageData__sv_STARTCHECKOUT
+}
+fn PaymentGatewayPageData__sset_STARTCHECKOUT(v: i64): i64 {
+	PaymentGatewayPageData__clinit()
+	PaymentGatewayPageData__sv_STARTCHECKOUT = v
+	return v
+}
+fn PaymentGatewayPageData__clinit(): i64 {
+	if (PaymentGatewayPageData__sinit != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__sinit = 1
+	Object__clinit()
+	PaymentGatewayPageData__sv_EXTENSION = jr_str(".jsp")
+	PaymentGatewayPageData__sv_NAME = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	PaymentGatewayPageData__sv_FORWARDMAKEPAYMENT = jr_str("MakePayment.jsp")
+	PaymentGatewayPageData__sv_PAYMENTOPTIONS = jr_concat(jr_str("PaymentOptions"), PaymentGatewayPageData__sget_EXTENSION())
+	PaymentGatewayPageData__sv_STARTCHECKOUT = jr_concat(jr_str("StartCheckout"), PaymentGatewayPageData__sget_EXTENSION())
+	return 0
+}
+fn PaymentGatewayPageData__initFields(this: i64): i64 {
+	return 0
+}
+fn PaymentGatewayPageData__init_2(this: i64, p_location: i64, p_paymentMethod: i64): i64 {
+	mut l_location := i64(p_location)
+	_ = l_location
+	mut l_paymentMethod := i64(p_paymentMethod)
+	_ = l_paymentMethod
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__initFields(this)
+	mut l_paymentMethodString := i64(jr_concat(PaymentGatewayPageData__sget_NAME(), l_paymentMethod))
+	_ = l_paymentMethodString
+	mut l_stringBuffer := i64(StringMaker__new_0())
+	_ = l_stringBuffer
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_location)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("MakePayment"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_MAKEPAYMENT(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_paymentMethodString)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("Checkout"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_CHECKOUT(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_paymentMethodString)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("Shipping"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_SHIPPING(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_paymentMethodString)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("ShippingAddress"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_SHIPPINGADDRESS(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_paymentMethodString)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("ShippingAddressAction"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_SHIPPINGADDRESSACTION(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_paymentMethodString)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("BillingAddress"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_BILLINGADDRESS(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_paymentMethodString)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("Payment"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_PAYMENT(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_paymentMethodString)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("Authorize"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_AUTHORIZE(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, l_paymentMethodString)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("PaymentFinish"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, PaymentGatewayPageData__sget_EXTENSION())
+	if (jexc != 0) {
+		return 0
+	}
+	PaymentGatewayPageData__uset_FINISH(this, jm_toString_0(l_stringBuffer))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PaymentGatewayPageData__new_2(p_location: i64, p_paymentMethod: i64): i64 {
+	PaymentGatewayPageData__clinit()
+	mut this := i64(jnew(jcid_PaymentGatewayPageData, jsize_PaymentGatewayPageData))
+	_ = this
+	PaymentGatewayPageData__init_2(this, p_location, p_paymentMethod)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+

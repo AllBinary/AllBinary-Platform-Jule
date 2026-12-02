@@ -1,0 +1,170 @@
+// jpackage org.allbinary.graphics.displayable.screen
+// jclass CommandForm extends Form implements MyCommandInterface MenuListener
+// jfield CommandForm logUtil commonStrings repaintProcessor commandStack
+let mut CommandForm__sinit: i64 = i64(0)
+let mut CommandForm__sv_NULL_COMMAND_FORM: i64 = i64(0)
+fn CommandForm__sget_NULL_COMMAND_FORM(): i64 {
+	CommandForm__clinit()
+	return CommandForm__sv_NULL_COMMAND_FORM
+}
+fn CommandForm__sset_NULL_COMMAND_FORM(v: i64): i64 {
+	CommandForm__clinit()
+	CommandForm__sv_NULL_COMMAND_FORM = v
+	return v
+}
+fn CommandForm__clinit(): i64 {
+	if (CommandForm__sinit != 0) {
+		return 0
+	}
+	CommandForm__sinit = 1
+	Form__clinit()
+	CommandForm__sv_NULL_COMMAND_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+}
+fn CommandForm__initFields(this: i64): i64 {
+	CommandForm__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	CommandForm__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	CommandForm__uset_repaintProcessor(this, jm_create_1__hO(ScreenRepaintProcessorFactory__s_getInstance_0(), this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__s_getNullCommandForm_0(): i64 {
+	CommandForm__clinit()
+	if jt(jb((CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())))) {
+		CommandForm__sset_NULL_COMMAND_FORM(CommandForm__new_4(NullCommandListener__sget_NULL_COMMAND_LISTENER(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return CommandForm__sget_NULL_COMMAND_FORM()
+}
+fn CommandForm__init_4(this: i64, p_commandListener: i64, p_formTitle: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
+	mut l_commandListener := i64(p_commandListener)
+	_ = l_commandListener
+	mut l_formTitle := i64(p_formTitle)
+	_ = l_formTitle
+	mut l_backgrounBasicColor := i64(p_backgrounBasicColor)
+	_ = l_backgrounBasicColor
+	mut l_foregroundBasicColor := i64(p_foregroundBasicColor)
+	_ = l_foregroundBasicColor
+	Form__init_1(this, l_formTitle)
+	if (jexc != 0) {
+		return 0
+	}
+	CommandForm__initFields(this)
+	CommandForm__uset_commandStack(this, jm_createStack_0(StdUtil__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	for {
+		jm_process_0(CommandForm__uget_repaintProcessor(this))
+		if (jexc != 0) {
+			break
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		mut l_e := i64(jexc)
+		_ = l_e
+		jexc = 0
+		jm_put_4__hSOSU(CommandForm__uget_logUtil(this), jgetf_EXCEPTION(CommandForm__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(CommandForm__uget_commonStrings(this)), l_e)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__new_4(p_commandListener: i64, p_formTitle: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
+	CommandForm__clinit()
+	mut this := i64(jnew(jcid_CommandForm, jsize_CommandForm))
+	_ = this
+	CommandForm__init_4(this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn CommandForm__m_initCommands_1__pO(this: i64, p_cmdListener: i64): i64 {
+	mut l_cmdListener := i64(p_cmdListener)
+	_ = l_cmdListener
+	return 0
+}
+fn CommandForm__m_open_0(this: i64): i64 {
+	jm_putF_3__hSOS(CommandForm__uget_logUtil(this), jgetf_START(CommandForm__uget_commonStrings(this)), this, jr_str("open"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__m_close_0(this: i64): i64 {
+	jm_putF_3__hSOS(CommandForm__uget_logUtil(this), jgetf_START(CommandForm__uget_commonStrings(this)), this, jgetf_CLOSE(CommandForm__uget_commonStrings(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__m_update_0(this: i64): i64 {
+	jm_process_0(CommandForm__uget_repaintProcessor(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__m_getSourceId_0(this: i64): i64 {
+	return 0
+}
+fn CommandForm__m_addCommand_1__pO(this: i64, p_command: i64): i64 {
+	mut l_command := i64(p_command)
+	_ = l_command
+	jm_push_1__hO(CommandForm__uget_commandStack(this), l_command)
+	if (jexc != 0) {
+		return 0
+	}
+	Form__m_addCommand_1__hO(this, l_command)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__m_removeAllCommands_0(this: i64): i64 {
+	mut l_size := i64(jm_size_0(CommandForm__uget_commandStack(this)))
+	_ = l_size
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N77903 := true
+		_ = jfirst_N77903
+		for {
+			if (!jfirst_N77903) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N77903 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			Form__m_removeCommand_1__hO(this, jm_pop_0(CommandForm__uget_commandStack(this)))
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

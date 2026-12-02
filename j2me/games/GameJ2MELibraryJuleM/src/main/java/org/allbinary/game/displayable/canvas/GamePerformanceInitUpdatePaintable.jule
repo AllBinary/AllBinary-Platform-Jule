@@ -1,0 +1,140 @@
+// jpackage org.allbinary.game.displayable.canvas
+// jclass GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements UpdateMyFontInterface
+// jfield GamePerformanceInitUpdatePaintable halfHeight yArray myFontProcessor baseRefreshHelperCharArray defaultStringWidth RED
+let mut GamePerformanceInitUpdatePaintable__sinit: i64 = i64(0)
+fn GamePerformanceInitUpdatePaintable__clinit(): i64 {
+	if (GamePerformanceInitUpdatePaintable__sinit != 0) {
+		return 0
+	}
+	GamePerformanceInitUpdatePaintable__sinit = 1
+	InitUpdatePaintable__clinit()
+	return 0
+}
+fn GamePerformanceInitUpdatePaintable__initFields(this: i64): i64 {
+	GamePerformanceInitUpdatePaintable__uset_halfHeight(this, jm_getLastHalfHeight_0(DisplayInfoSingleton__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	GamePerformanceInitUpdatePaintable__uset_yArray(this, jr_arrayOf([i64(ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30))), i64(ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30))), i64(ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 15))), i64(ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 15))), i64(ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 30))), i64(ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 30))), i64(ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 45))), i64(ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 45)))]))
+	if (jexc != 0) {
+		return 0
+	}
+	GamePerformanceInitUpdatePaintable__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc != 0) {
+		return 0
+	}
+	GamePerformanceInitUpdatePaintable__uset_baseRefreshHelperCharArray(this, jr_newArray2(0, 0))
+	if (jexc != 0) {
+		return 0
+	}
+	GamePerformanceInitUpdatePaintable__uset_RED(this, jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0())))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GamePerformanceInitUpdatePaintable__init_0(this: i64): i64 {
+	InitUpdatePaintable__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return GamePerformanceInitUpdatePaintable__initFields(this)
+}
+fn GamePerformanceInitUpdatePaintable__new_0(): i64 {
+	GamePerformanceInitUpdatePaintable__clinit()
+	mut this := i64(jnew(jcid_GamePerformanceInitUpdatePaintable, jsize_GamePerformanceInitUpdatePaintable))
+	_ = this
+	GamePerformanceInitUpdatePaintable__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO(this: i64, p_graphics: i64): i64 {
+	mut l_graphics := i64(p_graphics)
+	_ = l_graphics
+	mut l_font := i64(jm_getFont_0(l_graphics))
+	_ = l_font
+	if (jexc != 0) {
+		return 0
+	}
+	GamePerformanceInitUpdatePaintable__uset_defaultStringWidth(this, MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, 2))
+	if (jexc != 0) {
+		return 0
+	}
+	GamePerformanceInitUpdatePaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GamePerformanceInitUpdatePaintable__m_init_0(this: i64): i64 {
+	return 0
+}
+fn GamePerformanceInitUpdatePaintable__m_update_0(this: i64): i64 {
+	GamePerformanceInitUpdatePaintable__uset_baseRefreshHelperCharArray(this, jm_to2DCharArray_0(GameStatisticsFactory__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GamePerformanceInitUpdatePaintable__m_paint_1__pO(this: i64, p_graphics: i64): i64 {
+	mut l_graphics := i64(p_graphics)
+	_ = l_graphics
+	jm_process_1__hO(GamePerformanceInitUpdatePaintable__uget_myFontProcessor(this), l_graphics)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setColor_1__hI(l_graphics, GamePerformanceInitUpdatePaintable__uget_RED(this))
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_charArray := i64(0)
+	_ = l_charArray
+	mut l_charArray2 := i64(0)
+	_ = l_charArray2
+	mut l_size2 := i64(0)
+	_ = l_size2
+	mut l_size3 := i64(0)
+	_ = l_size3
+	mut l_size := i64(ji((jr_alen(GamePerformanceInitUpdatePaintable__uget_baseRefreshHelperCharArray(this)) - 2)))
+	_ = l_size
+	{
+		mut l_index := i64(l_size)
+		_ = l_index
+		mut jfirst_N71240 := true
+		_ = jfirst_N71240
+		for {
+			if (!jfirst_N71240) {
+				l_index = ji((l_index - 2))
+			}
+			jfirst_N71240 = false
+			if (!jt(jb((l_index >= 0)))) {
+				break
+			}
+			l_charArray = jr_aget(GamePerformanceInitUpdatePaintable__uget_baseRefreshHelperCharArray(this), l_index)
+			if (jexc != 0) {
+				break
+			}
+			l_charArray2 = jr_aget(GamePerformanceInitUpdatePaintable__uget_baseRefreshHelperCharArray(this), ji((l_index + 1)))
+			if (jexc != 0) {
+				break
+			}
+			l_size2 = jr_alen(l_charArray)
+			l_size3 = jr_alen(l_charArray2)
+			jm_drawChars_6__hAIIIII(l_graphics, l_charArray, 0, l_size2, 0, jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray(this), l_index), 0)
+			if (jexc != 0) {
+				break
+			}
+			jm_drawChars_6__hAIIIII(l_graphics, l_charArray2, 0, l_size3, ji((l_size2 * GamePerformanceInitUpdatePaintable__uget_defaultStringWidth(this))), jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray(this), ji((l_index + 1))), 0)
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

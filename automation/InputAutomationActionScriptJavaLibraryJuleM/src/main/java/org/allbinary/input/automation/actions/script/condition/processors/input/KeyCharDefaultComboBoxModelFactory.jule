@@ -1,0 +1,84 @@
+// jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+// jclass KeyCharDefaultComboBoxModelFactory extends Object
+let mut KeyCharDefaultComboBoxModelFactory__sinit: i64 = i64(0)
+fn KeyCharDefaultComboBoxModelFactory__clinit(): i64 {
+	if (KeyCharDefaultComboBoxModelFactory__sinit != 0) {
+		return 0
+	}
+	KeyCharDefaultComboBoxModelFactory__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn KeyCharDefaultComboBoxModelFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn KeyCharDefaultComboBoxModelFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	KeyCharDefaultComboBoxModelFactory__initFields(this)
+	return 0
+}
+fn KeyCharDefaultComboBoxModelFactory__new_0(): i64 {
+	KeyCharDefaultComboBoxModelFactory__clinit()
+	mut this := i64(jnew(jcid_KeyCharDefaultComboBoxModelFactory, jsize_KeyCharDefaultComboBoxModelFactory))
+	_ = this
+	KeyCharDefaultComboBoxModelFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn KeyCharDefaultComboBoxModelFactory__s_getInstance_0(): i64 {
+	KeyCharDefaultComboBoxModelFactory__clinit()
+	mut l_defaultComboBoxModel := i64(DefaultComboBoxModel__new_0())
+	_ = l_defaultComboBoxModel
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_keyArray := i64(KeySingletonFactory__s_getArray_0())
+	_ = l_keyArray
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N66921 := true
+		_ = jfirst_N66921
+		for {
+			if (!jfirst_N66921) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N66921 = false
+			if (!jt(jb((l_index < jr_alen(l_keyArray))))) {
+				break
+			}
+			mut l_nextKey := i64(jr_aget(l_keyArray, l_index))
+			_ = l_nextKey
+			if (jexc != 0) {
+				break
+			}
+			mut l_keyStroke := i64(KeyStroke__s_getKeyStroke_2__hII(jm_intValue_0(l_nextKey), 0))
+			_ = l_keyStroke
+			if (jexc != 0) {
+				break
+			}
+			mut l_keyChar := i64(KeyStrokeMap__s_getChar_1__hO(l_keyStroke))
+			_ = l_keyChar
+			if (jexc != 0) {
+				break
+			}
+			jm_addElement_1__hS(l_defaultComboBoxModel, jr_strOfChar(l_keyChar))
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return l_defaultComboBoxModel
+}
+

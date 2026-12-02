@@ -1,0 +1,94 @@
+// jpackage org.allbinary.game.behavior.topview
+// jclass PlayerTopViewCharacterBehavior extends TopViewCharacterBehavior
+// jfield PlayerTopViewCharacterBehavior logUtil
+let mut PlayerTopViewCharacterBehavior__sinit: i64 = i64(0)
+fn PlayerTopViewCharacterBehavior__clinit(): i64 {
+	if (PlayerTopViewCharacterBehavior__sinit != 0) {
+		return 0
+	}
+	PlayerTopViewCharacterBehavior__sinit = 1
+	TopViewCharacterBehavior__clinit()
+	return 0
+}
+fn PlayerTopViewCharacterBehavior__initFields(this: i64): i64 {
+	PlayerTopViewCharacterBehavior__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PlayerTopViewCharacterBehavior__init_0(this: i64): i64 {
+	TopViewCharacterBehavior__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return PlayerTopViewCharacterBehavior__initFields(this)
+}
+fn PlayerTopViewCharacterBehavior__new_0(): i64 {
+	PlayerTopViewCharacterBehavior__clinit()
+	mut this := i64(jnew(jcid_PlayerTopViewCharacterBehavior, jsize_PlayerTopViewCharacterBehavior))
+	_ = this
+	PlayerTopViewCharacterBehavior__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn PlayerTopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO(this: i64, p_layer: i64, p_direction: i64, p_x: i64, p_y: i64, p_geographicMapInterfaceArray: i64, p_geographicMapCellPosition: i64): i64 {
+	mut l_layer := i64(p_layer)
+	_ = l_layer
+	mut l_direction := i64(p_direction)
+	_ = l_direction
+	mut l_x := i64(p_x)
+	_ = l_x
+	mut l_y := i64(p_y)
+	_ = l_y
+	mut l_geographicMapInterfaceArray := i64(p_geographicMapInterfaceArray)
+	_ = l_geographicMapInterfaceArray
+	mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
+	_ = l_geographicMapCellPosition
+	jm_fireEvent_1__hU(TrackingEventHandler__s_getInstance_0(), jm_getNextInstance_1__hO(TrackingEventCircularStaticPool__s_getInstance_0(), l_layer))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII(this: i64, p_layer: i64, p_geographicMapInterfaceArray: i64, p_x: i64, p_y: i64): i64 {
+	mut l_layer := i64(p_layer)
+	_ = l_layer
+	mut l_geographicMapInterfaceArray := i64(p_geographicMapInterfaceArray)
+	_ = l_geographicMapInterfaceArray
+	mut l_x := i64(p_x)
+	_ = l_x
+	mut l_y := i64(p_y)
+	_ = l_y
+	mut l_basicGeographicMapUtil := i64(BasicGeographicMapUtil__s_getInstance_0())
+	_ = l_basicGeographicMapUtil
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setPosition_3__hAII(l_basicGeographicMapUtil, l_geographicMapInterfaceArray, l_x, l_y)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PlayerTopViewCharacterBehavior__m_moveIfOnScreen_3__pOII(this: i64, p_layer: i64, p_ax: i64, p_ay: i64): i64 {
+	mut l_layer := i64(p_layer)
+	_ = l_layer
+	mut l_ax := i64(p_ax)
+	_ = l_ax
+	mut l_ay := i64(p_ay)
+	_ = l_ay
+	return 0
+}
+fn PlayerTopViewCharacterBehavior__m_isTiledLayerMoveable_3__pOII(this: i64, p_terrainTiledLayer: i64, p_x: i64, p_y: i64): i64 {
+	mut l_terrainTiledLayer := i64(p_terrainTiledLayer)
+	_ = l_terrainTiledLayer
+	mut l_x := i64(p_x)
+	_ = l_x
+	mut l_y := i64(p_y)
+	_ = l_y
+	return jb((jt((jb((jt(jb((ji((jm_getXP_0(l_terrainTiledLayer) + jm_getLastWidth_0(DisplayInfoSingleton__s_getInstance_0()))) < jm_getWidth_0(l_terrainTiledLayer)))) || jt(jb((l_x < 0))))))) && jt((jb((jt(jb((jm_getXP_0(l_terrainTiledLayer) > 0))) || jt(jb((l_x > 0)))))))))
+}
+

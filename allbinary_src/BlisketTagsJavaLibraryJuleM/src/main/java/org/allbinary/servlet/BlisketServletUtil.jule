@@ -1,0 +1,69 @@
+// jpackage org.allbinary.servlet
+// jclass BlisketServletUtil extends Object
+let mut BlisketServletUtil__sinit: i64 = i64(0)
+let mut BlisketServletUtil__sv_instance: i64 = i64(0)
+fn BlisketServletUtil__sget_instance(): i64 {
+	BlisketServletUtil__clinit()
+	return BlisketServletUtil__sv_instance
+}
+fn BlisketServletUtil__sset_instance(v: i64): i64 {
+	BlisketServletUtil__clinit()
+	BlisketServletUtil__sv_instance = v
+	return v
+}
+fn BlisketServletUtil__clinit(): i64 {
+	if (BlisketServletUtil__sinit != 0) {
+		return 0
+	}
+	BlisketServletUtil__sinit = 1
+	Object__clinit()
+	BlisketServletUtil__sv_instance = BlisketServletUtil__new_0()
+	return 0
+}
+fn BlisketServletUtil__initFields(this: i64): i64 {
+	return 0
+}
+fn BlisketServletUtil__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return BlisketServletUtil__initFields(this)
+}
+fn BlisketServletUtil__new_0(): i64 {
+	BlisketServletUtil__clinit()
+	mut this := i64(jnew(jcid_BlisketServletUtil, jsize_BlisketServletUtil))
+	_ = this
+	BlisketServletUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn BlisketServletUtil__s_getInstance_0(): i64 {
+	BlisketServletUtil__clinit()
+	return BlisketServletUtil__sget_instance()
+}
+fn BlisketServletUtil__m_init_1__pO(this: i64, p_request: i64): i64 {
+	mut l_request := i64(p_request)
+	_ = l_request
+	mut l_urlGlobals := i64(AppUrlGlobals__new_0())
+	_ = l_urlGlobals
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setWebappPath_1__hU(l_urlGlobals, jm_getRealPath_1__hS(jm_getServletContext_0(l_request), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
+	if (jexc != 0) {
+		return 0
+	}
+	URLGLOBALS__s_init_1__hO(l_urlGlobals)
+	if (jexc != 0) {
+		return 0
+	}
+	WebappClassLoaderInfo__s_setLoader_1__hU(jm_getClassLoader_0(BlisketServletUtil__u_getClass_0(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

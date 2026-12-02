@@ -1,0 +1,47 @@
+// jpackage org.allbinary.animation.compound
+// jclass SimultaneousCompoundIndexedAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
+let mut SimultaneousCompoundIndexedAnimationInterfaceFactory__sinit: i64 = i64(0)
+fn SimultaneousCompoundIndexedAnimationInterfaceFactory__clinit(): i64 {
+	if (SimultaneousCompoundIndexedAnimationInterfaceFactory__sinit != 0) {
+		return 0
+	}
+	SimultaneousCompoundIndexedAnimationInterfaceFactory__sinit = 1
+	CompoundAnimationInterfaceFactory__clinit()
+	return 0
+}
+fn SimultaneousCompoundIndexedAnimationInterfaceFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn SimultaneousCompoundIndexedAnimationInterfaceFactory__init_2(this: i64, p_basicAnimationInterfaceFactoryInterfaceArray: i64, p_animationBehaviorFactory: i64): i64 {
+	mut l_basicAnimationInterfaceFactoryInterfaceArray := i64(p_basicAnimationInterfaceFactoryInterfaceArray)
+	_ = l_basicAnimationInterfaceFactoryInterfaceArray
+	mut l_animationBehaviorFactory := i64(p_animationBehaviorFactory)
+	_ = l_animationBehaviorFactory
+	CompoundAnimationInterfaceFactory__init_2(this, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory)
+	if (jexc != 0) {
+		return 0
+	}
+	SimultaneousCompoundIndexedAnimationInterfaceFactory__initFields(this)
+	return 0
+}
+fn SimultaneousCompoundIndexedAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFactoryInterfaceArray: i64, p_animationBehaviorFactory: i64): i64 {
+	SimultaneousCompoundIndexedAnimationInterfaceFactory__clinit()
+	mut this := i64(jnew(jcid_SimultaneousCompoundIndexedAnimationInterfaceFactory, jsize_SimultaneousCompoundIndexedAnimationInterfaceFactory))
+	_ = this
+	SimultaneousCompoundIndexedAnimationInterfaceFactory__init_2(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn SimultaneousCompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI(this: i64, p_size: i64): i64 {
+	mut l_size := i64(p_size)
+	_ = l_size
+	return jr_newArray(l_size)
+}
+fn SimultaneousCompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA(this: i64, p_animationArray: i64): i64 {
+	mut l_animationArray := i64(p_animationArray)
+	_ = l_animationArray
+	return SimultaneousCompoundIndexedAnimation__new_2(l_animationArray, jm_getOrCreateInstance_0(SimultaneousCompoundIndexedAnimationInterfaceFactory__uget_animationBehaviorFactory(this)))
+}
+

@@ -1,0 +1,70 @@
+// jpackage org.allbinary.layer
+// jclass AllBinaryLayerCircularPool extends BaseCircularPool
+let mut AllBinaryLayerCircularPool__sinit: i64 = i64(0)
+fn AllBinaryLayerCircularPool__clinit(): i64 {
+	if (AllBinaryLayerCircularPool__sinit != 0) {
+		return 0
+	}
+	AllBinaryLayerCircularPool__sinit = 1
+	BaseCircularPool__clinit()
+	return 0
+}
+fn AllBinaryLayerCircularPool__initFields(this: i64): i64 {
+	return 0
+}
+fn AllBinaryLayerCircularPool__init_0(this: i64): i64 {
+	BaseCircularPool__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	AllBinaryLayerCircularPool__initFields(this)
+	return 0
+}
+fn AllBinaryLayerCircularPool__new_0(): i64 {
+	AllBinaryLayerCircularPool__clinit()
+	mut this := i64(jnew(jcid_AllBinaryLayerCircularPool, jsize_AllBinaryLayerCircularPool))
+	_ = this
+	AllBinaryLayerCircularPool__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI(this: i64, p_allbinaryLayerFactoryInterface: i64, p_total: i64): i64 {
+	mut l_allbinaryLayerFactoryInterface := i64(p_allbinaryLayerFactoryInterface)
+	_ = l_allbinaryLayerFactoryInterface
+	mut l_total := i64(p_total)
+	_ = l_total
+	AllBinaryLayerCircularPool__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(l_total))
+	if (jexc != 0) {
+		return 0
+	}
+	AllBinaryLayerCircularPool__uset_OBJECT_ARRAY(this, jr_newArray(l_total))
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_localIndex := i64(0)
+		_ = l_localIndex
+		mut jfirst_N66933 := true
+		_ = jfirst_N66933
+		for {
+			if (!jfirst_N66933) {
+				l_localIndex = ji((l_localIndex + 1))
+			}
+			jfirst_N66933 = false
+			if (!jt(jb((l_localIndex < l_total)))) {
+				break
+			}
+			jr_aset(AllBinaryLayerCircularPool__uget_OBJECT_ARRAY(this), l_localIndex, jm_getInstance_0(l_allbinaryLayerFactoryInterface))
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

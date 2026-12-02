@@ -1,0 +1,60 @@
+// jclass AppTest extends Object
+let mut AppTest__sinit: i64 = i64(0)
+fn AppTest__clinit(): i64 {
+	if (AppTest__sinit != 0) {
+		return 0
+	}
+	AppTest__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn AppTest__initFields(this: i64): i64 {
+	return 0
+}
+fn AppTest__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return AppTest__initFields(this)
+}
+fn AppTest__new_0(): i64 {
+	AppTest__clinit()
+	mut this := i64(jnew(jcid_AppTest, jsize_AppTest))
+	_ = this
+	AppTest__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AppTest__m_testAddition_0(this: i64): i64 {
+	Assertions__s_assertEquals_2__hII(2, ji((1 + 1)))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AppTest__m_testStringEquality_0(this: i64): i64 {
+	mut l_expected := i64(jr_str("Hello World!"))
+	_ = l_expected
+	mut l_actual := i64(jr_str("Hello World!"))
+	_ = l_actual
+	Assertions__s_assertEquals_2__hSS(l_expected, l_actual)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AppTest__m_testBooleanAssertions_0(this: i64): i64 {
+	Assertions__s_assertTrue_1__hZ(1)
+	if (jexc != 0) {
+		return 0
+	}
+	Assertions__s_assertFalse_1__hZ(0)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

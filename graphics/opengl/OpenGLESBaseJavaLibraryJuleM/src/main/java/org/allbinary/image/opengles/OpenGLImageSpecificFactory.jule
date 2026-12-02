@@ -1,0 +1,69 @@
+// jpackage org.allbinary.image.opengles
+// jclass OpenGLImageSpecificFactory extends Object
+// jfield OpenGLImageSpecificFactory imageFactory updating
+let mut OpenGLImageSpecificFactory__sinit: i64 = i64(0)
+let mut OpenGLImageSpecificFactory__sv_instance: i64 = i64(0)
+fn OpenGLImageSpecificFactory__sget_instance(): i64 {
+	OpenGLImageSpecificFactory__clinit()
+	return OpenGLImageSpecificFactory__sv_instance
+}
+fn OpenGLImageSpecificFactory__sset_instance(v: i64): i64 {
+	OpenGLImageSpecificFactory__clinit()
+	OpenGLImageSpecificFactory__sv_instance = v
+	return v
+}
+fn OpenGLImageSpecificFactory__clinit(): i64 {
+	if (OpenGLImageSpecificFactory__sinit != 0) {
+		return 0
+	}
+	OpenGLImageSpecificFactory__sinit = 1
+	Object__clinit()
+	OpenGLImageSpecificFactory__sv_instance = OpenGLImageSpecificFactory__new_0()
+	return 0
+}
+fn OpenGLImageSpecificFactory__initFields(this: i64): i64 {
+	OpenGLImageSpecificFactory__uset_imageFactory(this, OpenGLImageFactory__sget_NULL_OPENGL_IMAGE_FACTORY())
+	if (jexc != 0) {
+		return 0
+	}
+	OpenGLImageSpecificFactory__uset_updating(this, 0)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn OpenGLImageSpecificFactory__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return OpenGLImageSpecificFactory__initFields(this)
+}
+fn OpenGLImageSpecificFactory__new_0(): i64 {
+	OpenGLImageSpecificFactory__clinit()
+	mut this := i64(jnew(jcid_OpenGLImageSpecificFactory, jsize_OpenGLImageSpecificFactory))
+	_ = this
+	OpenGLImageSpecificFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn OpenGLImageSpecificFactory__s_getInstance_0(): i64 {
+	OpenGLImageSpecificFactory__clinit()
+	return OpenGLImageSpecificFactory__sget_instance()
+}
+fn OpenGLImageSpecificFactory__m_setImageFactory_1__pO(this: i64, p_imageFactory: i64): i64 {
+	mut l_imageFactory := i64(p_imageFactory)
+	_ = l_imageFactory
+	OpenGLImageSpecificFactory__uset_imageFactory(this, l_imageFactory)
+	PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Selected Image Factory: ")), jm_toString_1__hO(StringUtil__s_getInstance_0(), OpenGLImageSpecificFactory__uget_imageFactory(this)))), this, jr_str("setImageFactory"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn OpenGLImageSpecificFactory__m_getImageFactory_0(this: i64): i64 {
+	return OpenGLImageSpecificFactory__uget_imageFactory(this)
+}
+

@@ -1,0 +1,128 @@
+// jpackage org.allbinary.android
+// jclass AndroidServicesUtil extends Object
+// jfield AndroidServicesUtil logUtil resourceUtil SERVICE_LIMIT_MAX IS_SERVICE_RUNNING SERVICE_NOT_FOUND_RUNNING
+let mut AndroidServicesUtil__sinit: i64 = i64(0)
+let mut AndroidServicesUtil__sv_instance: i64 = i64(0)
+fn AndroidServicesUtil__sget_instance(): i64 {
+	AndroidServicesUtil__clinit()
+	return AndroidServicesUtil__sv_instance
+}
+fn AndroidServicesUtil__sset_instance(v: i64): i64 {
+	AndroidServicesUtil__clinit()
+	AndroidServicesUtil__sv_instance = v
+	return v
+}
+fn AndroidServicesUtil__clinit(): i64 {
+	if (AndroidServicesUtil__sinit != 0) {
+		return 0
+	}
+	AndroidServicesUtil__sinit = 1
+	Object__clinit()
+	AndroidServicesUtil__sv_instance = AndroidServicesUtil__new_0()
+	return 0
+}
+fn AndroidServicesUtil__initFields(this: i64): i64 {
+	AndroidServicesUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	AndroidServicesUtil__uset_resourceUtil(this, ResourceUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	AndroidServicesUtil__uset_SERVICE_LIMIT_MAX(this, 1000)
+	if (jexc != 0) {
+		return 0
+	}
+	AndroidServicesUtil__uset_IS_SERVICE_RUNNING(this, jr_str("isServiceRunning"))
+	if (jexc != 0) {
+		return 0
+	}
+	AndroidServicesUtil__uset_SERVICE_NOT_FOUND_RUNNING(this, jr_str("Service not found Running: "))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AndroidServicesUtil__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return AndroidServicesUtil__initFields(this)
+}
+fn AndroidServicesUtil__new_0(): i64 {
+	AndroidServicesUtil__clinit()
+	mut this := i64(jnew(jcid_AndroidServicesUtil, jsize_AndroidServicesUtil))
+	_ = this
+	AndroidServicesUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AndroidServicesUtil__s_getInstance_0(): i64 {
+	AndroidServicesUtil__clinit()
+	return AndroidServicesUtil__sget_instance()
+}
+fn AndroidServicesUtil__m_isServiceRunning_1__pS(this: i64, p_name: i64): i64 {
+	mut l_name := i64(p_name)
+	_ = l_name
+	mut l_activityManager := i64(jm_getSystemService_1__hU(jm_getContext_0(AndroidServicesUtil__uget_resourceUtil(this)), Context__sget_ACTIVITY_SERVICE()))
+	_ = l_activityManager
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_runningServicesList := i64(jm_getRunningServices_1__hI(l_activityManager, AndroidServicesUtil__uget_SERVICE_LIMIT_MAX(this)))
+	_ = l_runningServicesList
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_runningServiceInfo := i64(0)
+	_ = l_runningServiceInfo
+	mut l_serviceComponent := i64(0)
+	_ = l_serviceComponent
+	mut l_serviceName := i64(0)
+	_ = l_serviceName
+	mut l_size := i64(jm_size_0(l_runningServicesList))
+	_ = l_size
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N77343 := true
+		_ = jfirst_N77343
+		for {
+			if (!jfirst_N77343) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N77343 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			l_runningServiceInfo = jm_get_1__hI(l_runningServicesList, l_index)
+			if (jexc != 0) {
+				break
+			}
+			l_serviceComponent = jgetf_service(l_runningServiceInfo)
+			l_serviceName = jm_toString_0(l_serviceComponent)
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((jm_indexOf_1__hS(l_serviceName, l_name) >= 0))) {
+				return 1
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	jm_putF_3__hSOS(AndroidServicesUtil__uget_logUtil(this), jr_concat(AndroidServicesUtil__uget_SERVICE_NOT_FOUND_RUNNING(this), l_name), this, AndroidServicesUtil__uget_IS_SERVICE_RUNNING(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

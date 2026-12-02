@@ -1,0 +1,79 @@
+// jpackage org.allbinary.animation.image
+// jclass ImageAnimationFactory extends BaseImageAnimationFactory
+let mut ImageAnimationFactory__sinit: i64 = i64(0)
+fn ImageAnimationFactory__clinit(): i64 {
+	if (ImageAnimationFactory__sinit != 0) {
+		return 0
+	}
+	ImageAnimationFactory__sinit = 1
+	BaseImageAnimationFactory__clinit()
+	return 0
+}
+fn ImageAnimationFactory__initFields(this: i64): i64 {
+	return 0
+}
+fn ImageAnimationFactory__s_createFactory_1__pO(p_image: i64): i64 {
+	ImageAnimationFactory__clinit()
+	mut l_image := i64(p_image)
+	_ = l_image
+	return ImageAnimationFactory__new_6(l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), 0, 0, AnimationBehaviorFactory__s_getInstance_0())
+}
+fn ImageAnimationFactory__init_6(this: i64, p_image: i64, p_width: i64, p_height: i64, p_dx: i64, p_dy: i64, p_animationBehaviorFactory: i64): i64 {
+	mut l_image := i64(p_image)
+	_ = l_image
+	mut l_width := i64(p_width)
+	_ = l_width
+	mut l_height := i64(p_height)
+	_ = l_height
+	mut l_dx := i64(p_dx)
+	_ = l_dx
+	mut l_dy := i64(p_dy)
+	_ = l_dy
+	mut l_animationBehaviorFactory := i64(p_animationBehaviorFactory)
+	_ = l_animationBehaviorFactory
+	BaseImageAnimationFactory__init_7(this, l_image, PrimitiveIntUtil__s_getArrayInstance_0(), l_width, l_height, l_dx, l_dy, l_animationBehaviorFactory)
+	if (jexc != 0) {
+		return 0
+	}
+	ImageAnimationFactory__initFields(this)
+	return 0
+}
+fn ImageAnimationFactory__new_6(p_image: i64, p_width: i64, p_height: i64, p_dx: i64, p_dy: i64, p_animationBehaviorFactory: i64): i64 {
+	ImageAnimationFactory__clinit()
+	mut this := i64(jnew(jcid_ImageAnimationFactory, jsize_ImageAnimationFactory))
+	_ = this
+	ImageAnimationFactory__init_6(this, p_image, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ImageAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+	mut l_instanceId := i64(p_instanceId)
+	_ = l_instanceId
+	mut l_scaledImage := i64(jm_createImage_5__hUIIII(ImageAnimationFactory__uget_animationFactoryImageScaleUtil(this), jm_getImage_0(this), jgetf_width(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_height(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_scaleWidth(ImageAnimationFactory__uget_scaleProperties(this)), jgetf_scaleHeight(ImageAnimationFactory__uget_scaleProperties(this))))
+	_ = l_scaledImage
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_openGLUtil := i64(OpenGLUtil__s_getInstance_0())
+	_ = l_openGLUtil
+	if (jexc != 0) {
+		return 0
+	}
+	l_scaledImage = jm_addImage_1__hO(l_openGLUtil, l_scaledImage)
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((jt(jb((jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0))) || jt(jb((jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)))))) {
+		jm_processAdjust_1__hO(ImageAnimationFactory__uget_animationFactoryImageScaleUtil(this), this)
+		if (jexc != 0) {
+			return 0
+		}
+		return AdjustedImageAnimation__new_4(l_scaledImage, jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory(this)))
+	} else {
+		return ImageAnimation__new_2(l_scaledImage, jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory(this)))
+	}
+	return 0
+}
+

@@ -1,0 +1,129 @@
+// jpackage org.allbinary.animation.image.sprite
+// jclass HackRotationSpriteIndexedAnimation extends RotationAnimation
+// jfield HackRotationSpriteIndexedAnimation sprite image
+let mut HackRotationSpriteIndexedAnimation__sinit: i64 = i64(0)
+fn HackRotationSpriteIndexedAnimation__clinit(): i64 {
+	if (HackRotationSpriteIndexedAnimation__sinit != 0) {
+		return 0
+	}
+	HackRotationSpriteIndexedAnimation__sinit = 1
+	RotationAnimation__clinit()
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__initFields(this: i64): i64 {
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__init_4(this: i64, p_sprite: i64, p_image: i64, p_angleInfo: i64, p_animationBehavior: i64): i64 {
+	mut l_sprite := i64(p_sprite)
+	_ = l_sprite
+	mut l_image := i64(p_image)
+	_ = l_image
+	mut l_angleInfo := i64(p_angleInfo)
+	_ = l_angleInfo
+	mut l_animationBehavior := i64(p_animationBehavior)
+	_ = l_animationBehavior
+	RotationAnimation__init_3(this, l_angleInfo, CircularIndexUtil__s_createInstance_1__hI(jidiv(360, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(l_angleInfo)))), l_animationBehavior)
+	if (jexc != 0) {
+		return 0
+	}
+	HackRotationSpriteIndexedAnimation__initFields(this)
+	HackRotationSpriteIndexedAnimation__uset_sprite(this, l_sprite)
+	HackRotationSpriteIndexedAnimation__uset_image(this, l_image)
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__new_4(p_sprite: i64, p_image: i64, p_angleInfo: i64, p_animationBehavior: i64): i64 {
+	HackRotationSpriteIndexedAnimation__clinit()
+	mut this := i64(jnew(jcid_HackRotationSpriteIndexedAnimation, jsize_HackRotationSpriteIndexedAnimation))
+	_ = this
+	HackRotationSpriteIndexedAnimation__init_4(this, p_sprite, p_image, p_angleInfo, p_animationBehavior)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn HackRotationSpriteIndexedAnimation__m_getAnimationSize_0(this: i64): i64 {
+	return jm_getSize_0(this)
+}
+fn HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII(this: i64, p_g: i64, p_frame: i64, p_x: i64, p_y: i64): i64 {
+	mut l_g := i64(p_g)
+	_ = l_g
+	mut l_frame := i64(p_frame)
+	_ = l_frame
+	mut l_x := i64(p_x)
+	_ = l_x
+	mut l_y := i64(p_y)
+	_ = l_y
+	jm_setFrame_1__hI(this, l_frame)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_paintXY_3__hOII(this, l_g, l_x, l_y)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII(this: i64, p_g: i64, p_x: i64, p_y: i64): i64 {
+	mut l_g := i64(p_g)
+	_ = l_g
+	mut l_x := i64(p_x)
+	_ = l_x
+	mut l_y := i64(p_y)
+	_ = l_y
+	jm_setPosition_2__hII(HackRotationSpriteIndexedAnimation__uget_sprite(this), l_x, l_y)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_paint_1__hO(this, l_g)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__m_paint_1__pO(this: i64, p_g: i64): i64 {
+	mut l_g := i64(p_g)
+	_ = l_g
+	jm_paint_1__hO(HackRotationSpriteIndexedAnimation__uget_sprite(this), l_g)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__m_nextRotation_0(this: i64): i64 {
+	jm_nextFrame_0(HackRotationSpriteIndexedAnimation__uget_sprite(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__m_previousRotation_0(this: i64): i64 {
+	jm_prevFrame_0(HackRotationSpriteIndexedAnimation__uget_sprite(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__m_getSize_0(this: i64): i64 {
+	return jm_getRawFrameCount_0(HackRotationSpriteIndexedAnimation__uget_sprite(this))
+}
+fn HackRotationSpriteIndexedAnimation__m_setFrame_1__pI(this: i64, p_frame: i64): i64 {
+	mut l_frame := i64(p_frame)
+	_ = l_frame
+	jm_setFrame_1__hI(HackRotationSpriteIndexedAnimation__uget_sprite(this), l_frame)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__m_getFrame_0(this: i64): i64 {
+	return jm_getFrame_0(HackRotationSpriteIndexedAnimation__uget_sprite(this))
+}
+fn HackRotationSpriteIndexedAnimation__m_setSequence_1__pA(this: i64, p_sequence: i64): i64 {
+	mut l_sequence := i64(p_sequence)
+	_ = l_sequence
+	return 0
+}
+fn HackRotationSpriteIndexedAnimation__m_getSequence_0(this: i64): i64 {
+	return PrimitiveIntUtil__s_getArrayInstance_0()
+}
+

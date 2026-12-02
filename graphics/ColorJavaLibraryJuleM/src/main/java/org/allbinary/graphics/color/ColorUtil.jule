@@ -1,0 +1,63 @@
+// jpackage org.allbinary.graphics.color
+// jclass ColorUtil extends Object
+let mut ColorUtil__sinit: i64 = i64(0)
+let mut ColorUtil__sv_instance: i64 = i64(0)
+fn ColorUtil__sget_instance(): i64 {
+	ColorUtil__clinit()
+	return ColorUtil__sv_instance
+}
+fn ColorUtil__sset_instance(v: i64): i64 {
+	ColorUtil__clinit()
+	ColorUtil__sv_instance = v
+	return v
+}
+fn ColorUtil__clinit(): i64 {
+	if (ColorUtil__sinit != 0) {
+		return 0
+	}
+	ColorUtil__sinit = 1
+	Object__clinit()
+	ColorUtil__sv_instance = ColorUtil__new_0()
+	return 0
+}
+fn ColorUtil__initFields(this: i64): i64 {
+	return 0
+}
+fn ColorUtil__init_0(this: i64): i64 {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return ColorUtil__initFields(this)
+}
+fn ColorUtil__new_0(): i64 {
+	ColorUtil__clinit()
+	mut this := i64(jnew(jcid_ColorUtil, jsize_ColorUtil))
+	_ = this
+	ColorUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ColorUtil__s_getInstance_0(): i64 {
+	ColorUtil__clinit()
+	return ColorUtil__sget_instance()
+}
+fn ColorUtil__m_isGreyishOrWhiteLike_1__pO(this: i64, p_color: i64): i64 {
+	mut l_color := i64(p_color)
+	_ = l_color
+	if jt(jb((jt(jb((jt(jb((jr_iabs(ji((jm_getRed_0(l_color) - jm_getGreen_0(l_color)))) > 20))) || jt(jb((jr_iabs(ji((jm_getRed_0(l_color) - jm_getBlue_0(l_color)))) > 20)))))) || jt(jb((jr_iabs(ji((jm_getGreen_0(l_color) - jm_getBlue_0(l_color)))) > 20)))))) {
+		return 0
+	}
+	return 1
+}
+fn ColorUtil__m_isDark_1__pO(this: i64, p_color: i64): i64 {
+	mut l_color := i64(p_color)
+	_ = l_color
+	if jt(jb((jt(jb((jt(jb((jm_getRed_0(l_color) < 119))) && jt(jb((jm_getRed_0(l_color) < 119)))))) && jt(jb((jm_getRed_0(l_color) < 119)))))) {
+		return 1
+	}
+	return 0
+}
+

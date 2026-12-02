@@ -1,0 +1,77 @@
+// jpackage org.allbinary.game.ag.ai.sequence
+// jclass ComboSequenceAI extends SequenceAI
+let mut ComboSequenceAI__sinit: i64 = i64(0)
+fn ComboSequenceAI__clinit(): i64 {
+	if (ComboSequenceAI__sinit != 0) {
+		return 0
+	}
+	ComboSequenceAI__sinit = 1
+	SequenceAI__clinit()
+	return 0
+}
+fn ComboSequenceAI__initFields(this: i64): i64 {
+	return 0
+}
+fn ComboSequenceAI__init_3(this: i64, p_artificialIntelligenceInterface: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+	mut l_artificialIntelligenceInterface := i64(p_artificialIntelligenceInterface)
+	_ = l_artificialIntelligenceInterface
+	mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
+	_ = l_ownerLayerInterface
+	mut l_gameInput := i64(p_gameInput)
+	_ = l_gameInput
+	SequenceAI__init_3(this, l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput)
+	if (jexc != 0) {
+		return 0
+	}
+	ComboSequenceAI__initFields(this)
+	return 0
+}
+fn ComboSequenceAI__new_3(p_artificialIntelligenceInterface: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+	ComboSequenceAI__clinit()
+	mut this := i64(jnew(jcid_ComboSequenceAI, jsize_ComboSequenceAI))
+	_ = this
+	ComboSequenceAI__init_3(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ComboSequenceAI__m_processAI_1__pO(this: i64, p_allBinaryLayerManager: i64): i64 {
+	mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
+	_ = l_allBinaryLayerManager
+	mut l_artificialIntelligenceInterfaceArray := i64(jm_getArtificialIntelligenceInterface_0(this))
+	_ = l_artificialIntelligenceInterfaceArray
+	if (jexc != 0) {
+		return 0
+	}
+	mut l_size := i64(jr_alen(l_artificialIntelligenceInterfaceArray))
+	_ = l_size
+	{
+		mut l_index := i64(0)
+		_ = l_index
+		mut jfirst_N70244 := true
+		_ = jfirst_N70244
+		for {
+			if (!jfirst_N70244) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N70244 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			jm_setIndex_1__hI(this, l_index)
+			if (jexc != 0) {
+				break
+			}
+			SequenceAI__m_processAI_1__hO(this, l_allBinaryLayerManager)
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+
