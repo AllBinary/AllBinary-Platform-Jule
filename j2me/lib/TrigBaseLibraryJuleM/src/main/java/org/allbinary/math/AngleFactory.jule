@@ -1,277 +1,291 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage org.allbinary.math
+
 // jclass AngleFactory extends Object
 // jfield AngleFactory logUtil TOTAL_ANGLE QUARTER_TOTAL_ANGLE angleArray NEGATIVE_ONE NOT_ANGLE DOWN UP LEFT RIGHT frameUtil
 let mut AngleFactory__sinit: i64 = i64(0)
 let mut AngleFactory__sv_instance: i64 = i64(0)
 fn AngleFactory__sget_instance(): i64 {
-	AngleFactory__clinit()
-	return AngleFactory__sv_instance
+    AngleFactory__clinit()
+    return AngleFactory__sv_instance
 }
 fn AngleFactory__sset_instance(v: i64): i64 {
-	AngleFactory__clinit()
-	AngleFactory__sv_instance = v
-	return v
+    AngleFactory__clinit()
+    AngleFactory__sv_instance = v
+    return v
 }
 fn AngleFactory__clinit(): i64 {
-	if (AngleFactory__sinit != 0) {
-		return 0
-	}
-	AngleFactory__sinit = 1
-	Object__clinit()
-	AngleFactory__sv_instance = AngleFactory__new_0()
-	return 0
+    if (AngleFactory__sinit != 0) {
+        return 0
+    }
+    AngleFactory__sinit = 1
+    Object__clinit()
+    AngleFactory__sv_instance = AngleFactory__new_0()
+    return 0
 }
 fn AngleFactory__initFields(this: i64): i64 {
-	AngleFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_TOTAL_ANGLE(this, 360)
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_QUARTER_TOTAL_ANGLE(this, 90)
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_angleArray(this, jr_newArray(AngleFactory__uget_TOTAL_ANGLE(this)))
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_NEGATIVE_ONE(this, jr_i16((-1)))
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_NOT_ANGLE(this, NamedAngle__new_2(AngleFactory__uget_NEGATIVE_ONE(this), jgetf_EMPTY(CommonStrings__s_getInstance_0())))
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_frameUtil(this, FrameUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    AngleFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    AngleFactory__uset_TOTAL_ANGLE(this, 360)
+    if (jexc != 0) {
+        return 0
+    }
+    AngleFactory__uset_QUARTER_TOTAL_ANGLE(this, 90)
+    if (jexc != 0) {
+        return 0
+    }
+    AngleFactory__uset_angleArray(this, jr_newArray(AngleFactory__uget_TOTAL_ANGLE(this)))
+    if (jexc != 0) {
+        return 0
+    }
+    AngleFactory__uset_NEGATIVE_ONE(this, jr_i16((-1)))
+    if (jexc != 0) {
+        return 0
+    }
+    AngleFactory__uset_NOT_ANGLE(this, NamedAngle__new_2(AngleFactory__uget_NEGATIVE_ONE(this), jgetf_EMPTY(CommonStrings__s_getInstance_0())))
+    if (jexc != 0) {
+        return 0
+    }
+    AngleFactory__uset_frameUtil(this, FrameUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    return 0
 }
 fn AngleFactory__s_getInstance_0(): i64 {
-	AngleFactory__clinit()
-	return AngleFactory__sget_instance()
+    AngleFactory__clinit()
+        return AngleFactory__sget_instance()
 }
 fn AngleFactory__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__initFields(this)
-	mut l_commonPhoneStrings := i64(CommonPhoneStrings__s_getInstance_0())
-	_ = l_commonPhoneStrings
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_total := i64(jr_i16(jr_alen(AngleFactory__uget_angleArray(this))))
-	_ = l_total
-	AngleFactory__uset_UP(this, NamedAngle__new_2(jr_i16(0), jgetf_UP(l_commonPhoneStrings)))
-	if (jexc != 0) {
-		return 0
-	}
-	jr_aset(AngleFactory__uget_angleArray(this), 0, AngleFactory__uget_UP(this))
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index := i64(1)
-		_ = l_index
-		mut jfirst_N68529 := true
-		_ = jfirst_N68529
-		for {
-			if (!jfirst_N68529) {
-				l_index = ji((l_index + 1))
-			}
-			jfirst_N68529 = false
-			if (!jt(jb((l_index < 90)))) {
-				break
-			}
-			jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_RIGHT(this, NamedAngle__new_2(jr_i16(90), jgetf_RIGHT(l_commonPhoneStrings)))
-	if (jexc != 0) {
-		return 0
-	}
-	jr_aset(AngleFactory__uget_angleArray(this), 90, AngleFactory__uget_RIGHT(this))
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index_d1 := i64(91)
-		_ = l_index_d1
-		mut jfirst_N68764 := true
-		_ = jfirst_N68764
-		for {
-			if (!jfirst_N68764) {
-				l_index_d1 = ji((l_index_d1 + 1))
-			}
-			jfirst_N68764 = false
-			if (!jt(jb((l_index_d1 < 180)))) {
-				break
-			}
-			jr_aset(AngleFactory__uget_angleArray(this), l_index_d1, Angle__new_1(jr_i16(l_index_d1)))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_DOWN(this, NamedAngle__new_2(jr_i16(180), jgetf_DOWN(l_commonPhoneStrings)))
-	if (jexc != 0) {
-		return 0
-	}
-	jr_aset(AngleFactory__uget_angleArray(this), 180, AngleFactory__uget_DOWN(this))
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index_d2 := i64(181)
-		_ = l_index_d2
-		mut jfirst_N68999 := true
-		_ = jfirst_N68999
-		for {
-			if (!jfirst_N68999) {
-				l_index_d2 = ji((l_index_d2 + 1))
-			}
-			jfirst_N68999 = false
-			if (!jt(jb((l_index_d2 < 270)))) {
-				break
-			}
-			jr_aset(AngleFactory__uget_angleArray(this), l_index_d2, Angle__new_1(jr_i16(l_index_d2)))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	AngleFactory__uset_LEFT(this, NamedAngle__new_2(jr_i16(270), jgetf_LEFT(l_commonPhoneStrings)))
-	if (jexc != 0) {
-		return 0
-	}
-	jr_aset(AngleFactory__uget_angleArray(this), 270, AngleFactory__uget_LEFT(this))
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index_d3 := i64(271)
-		_ = l_index_d3
-		mut jfirst_N69234 := true
-		_ = jfirst_N69234
-		for {
-			if (!jfirst_N69234) {
-				l_index_d3 = ji((l_index_d3 + 1))
-			}
-			jfirst_N69234 = false
-			if (!jt(jb((l_index_d3 < l_total)))) {
-				break
-			}
-			jr_aset(AngleFactory__uget_angleArray(this), l_index_d3, Angle__new_1(jr_i16(l_index_d3)))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    AngleFactory__initFields(this)
+        mut l_commonPhoneStrings := i64(CommonPhoneStrings__s_getInstance_0())
+        _ = l_commonPhoneStrings
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_total := i64(jr_i16(jr_alen(AngleFactory__uget_angleArray(this))))
+        _ = l_total
+        AngleFactory__uset_UP(this, NamedAngle__new_2(jr_i16(0), jgetf_UP(l_commonPhoneStrings)))
+        if (jexc != 0) {
+    return 0
+    }
+        jr_aset(AngleFactory__uget_angleArray(this), 0, AngleFactory__uget_UP(this))
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(1)
+        _ = l_index
+            mut jfirst_N68529 := true
+_ = jfirst_N68529
+            for {
+                if (!jfirst_N68529) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N68529 = false
+                if (!jt(jb(l_index < 90))) {
+                    break
+                }
+            jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        AngleFactory__uset_RIGHT(this, NamedAngle__new_2(jr_i16(90), jgetf_RIGHT(l_commonPhoneStrings)))
+        if (jexc != 0) {
+    return 0
+    }
+        jr_aset(AngleFactory__uget_angleArray(this), 90, AngleFactory__uget_RIGHT(this))
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(91)
+        _ = l_index
+            mut jfirst_N68764 := true
+_ = jfirst_N68764
+            for {
+                if (!jfirst_N68764) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N68764 = false
+                if (!jt(jb(l_index < 180))) {
+                    break
+                }
+            jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        AngleFactory__uset_DOWN(this, NamedAngle__new_2(jr_i16(180), jgetf_DOWN(l_commonPhoneStrings)))
+        if (jexc != 0) {
+    return 0
+    }
+        jr_aset(AngleFactory__uget_angleArray(this), 180, AngleFactory__uget_DOWN(this))
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(181)
+        _ = l_index
+            mut jfirst_N68999 := true
+_ = jfirst_N68999
+            for {
+                if (!jfirst_N68999) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N68999 = false
+                if (!jt(jb(l_index < 270))) {
+                    break
+                }
+            jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        AngleFactory__uset_LEFT(this, NamedAngle__new_2(jr_i16(270), jgetf_LEFT(l_commonPhoneStrings)))
+        if (jexc != 0) {
+    return 0
+    }
+        jr_aset(AngleFactory__uget_angleArray(this), 270, AngleFactory__uget_LEFT(this))
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(271)
+        _ = l_index
+            mut jfirst_N69234 := true
+_ = jfirst_N69234
+            for {
+                if (!jfirst_N69234) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N69234 = false
+                if (!jt(jb(l_index < l_total))) {
+                    break
+                }
+            jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn AngleFactory__new_0(): i64 {
-	AngleFactory__clinit()
-	mut this := i64(jnew(jcid_AngleFactory, jsize_AngleFactory))
-	_ = this
-	AngleFactory__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    AngleFactory__clinit()
+    mut this := i64(jnew(jcid_AngleFactory, jsize_AngleFactory))
+    _ = this
+    AngleFactory__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
 fn AngleFactory__m_getAt_1__pI(this: i64, p_index: i64): i64 {
-	mut l_index := i64(p_index)
-	_ = l_index
-	mut l_adjustedIndex := i64(jm_adjustAngleToFrameAngle_1__hI(AngleFactory__uget_frameUtil(this), l_index))
-	_ = l_adjustedIndex
-	if (jexc != 0) {
-		return 0
-	}
-	return jr_aget(AngleFactory__uget_angleArray(this), l_adjustedIndex)
+    mut l_index := i64(p_index)
+    _ = l_index
+        mut l_adjustedIndex := i64(jm_adjustAngleToFrameAngle_1__hI(AngleFactory__uget_frameUtil(this), l_index))
+        _ = l_adjustedIndex
+        if (jexc != 0) {
+    return 0
+    }
+        return jr_aget(AngleFactory__uget_angleArray(this), l_adjustedIndex)
 }
 fn AngleFactory__m_getClosestDirection_1__pI(this: i64, p_angle: i64): i64 {
-	mut l_angle := i64(p_angle)
-	_ = l_angle
-	if jt(jb((jt((jb((jt(jb((l_angle >= 315))) && jt(jb((l_angle < 360))))))) || jt((jb((jt(jb((l_angle >= 0))) && jt(jb((l_angle < 45)))))))))) {
-		return AngleFactory__uget_UP(this)
-	} else if jt(jb((jt(jb((l_angle >= 45))) && jt(jb((l_angle < 135)))))) {
-		return AngleFactory__uget_RIGHT(this)
-	} else if jt(jb((jt(jb((l_angle >= 135))) && jt(jb((l_angle < 225)))))) {
-		return AngleFactory__uget_DOWN(this)
-	} else if jt(jb((jt(jb((l_angle >= 225))) && jt(jb((l_angle < 315)))))) {
-		return AngleFactory__uget_LEFT(this)
-	}
-	jthrow(RuntimeException__new_0())
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    mut l_angle := i64(p_angle)
+    _ = l_angle
+        if jt(jb(jt((jb(jt(jb(l_angle >= 315)) && jt(jb(l_angle < 360))))) || jt((jb(jt(jb(l_angle >= 0)) && jt(jb(l_angle < 45))))))) {
+            return AngleFactory__uget_UP(this)
+        } else if jt(jb(jt(jb(l_angle >= 45)) && jt(jb(l_angle < 135)))) {
+            return AngleFactory__uget_RIGHT(this)
+        } else if jt(jb(jt(jb(l_angle >= 135)) && jt(jb(l_angle < 225)))) {
+            return AngleFactory__uget_DOWN(this)
+        } else if jt(jb(jt(jb(l_angle >= 225)) && jt(jb(l_angle < 315)))) {
+            return AngleFactory__uget_LEFT(this)
+        }
+        jthrow(RuntimeException__new_0())
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn AngleFactory__m_getGeneralDirection_0(this: i64): i64 {
-	return AngleFactory__uget_NOT_ANGLE(this)
+        return AngleFactory__uget_NOT_ANGLE(this)
 }
 fn AngleFactory__s_main_1__pA(p_args: i64): i64 {
-	AngleFactory__clinit()
-	mut l_args := i64(p_args)
-	_ = l_args
-	mut l_stringMaker := i64(StringMaker__new_0())
-	_ = l_stringMaker
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_angleFactory := i64(AngleFactory__s_getInstance_0())
-	_ = l_angleFactory
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index := i64(0)
-		_ = l_index
-		mut jfirst_N70150 := true
-		_ = jfirst_N70150
-		for {
-			if (!jfirst_N70150) {
-				l_index = ji((l_index + 1))
-			}
-			jfirst_N70150 = false
-			if (!jt(jb((l_index < 360)))) {
-				break
-			}
-			jm_append_1__hS(jm_appendshort_1__hI(jm_append_1__hS(jm_appendint_1__hI(l_stringMaker, l_index), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0())), jm_getValue_0(jm_getClosestDirection_1__hI(l_angleFactory, l_index))), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	jm_putF_3__hSSS(LogUtil__s_getInstance_0(), jm_toString_0(l_stringMaker), jr_str("main"), jr_str("main"))
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    AngleFactory__clinit()
+    mut l_args := i64(p_args)
+    _ = l_args
+        mut l_stringMaker := i64(StringMaker__new_0())
+        _ = l_stringMaker
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_angleFactory := i64(AngleFactory__s_getInstance_0())
+        _ = l_angleFactory
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N70150 := true
+_ = jfirst_N70150
+            for {
+                if (!jfirst_N70150) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N70150 = false
+                if (!jt(jb(l_index < 360))) {
+                    break
+                }
+            jm_append_1__hS(jm_appendshort_1__hI(jm_append_1__hS(jm_appendint_1__hI(l_stringMaker, l_index), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0())), jm_getValue_0(jm_getClosestDirection_1__hI(l_angleFactory, l_index))), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        jm_putF_3__hSSS(LogUtil__s_getInstance_0(), jm_toString_0(l_stringMaker), jr_str("main"), jr_str("main"))
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 

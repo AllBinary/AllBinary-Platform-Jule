@@ -1,166 +1,180 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//   
+// Generated Code Do Not Modify
 // jpackage org.allbinary.logic.visual.dhtml.style
+
 // jclass StylesValidationFactory extends Object
 // jfield StylesValidationFactory logUtil
 let mut StylesValidationFactory__sinit: i64 = i64(0)
 let mut StylesValidationFactory__sv_instance: i64 = i64(0)
 fn StylesValidationFactory__sget_instance(): i64 {
-	StylesValidationFactory__clinit()
-	return StylesValidationFactory__sv_instance
+    StylesValidationFactory__clinit()
+    return StylesValidationFactory__sv_instance
 }
 fn StylesValidationFactory__sset_instance(v: i64): i64 {
-	StylesValidationFactory__clinit()
-	StylesValidationFactory__sv_instance = v
-	return v
+    StylesValidationFactory__clinit()
+    StylesValidationFactory__sv_instance = v
+    return v
 }
 fn StylesValidationFactory__clinit(): i64 {
-	if (StylesValidationFactory__sinit != 0) {
-		return 0
-	}
-	StylesValidationFactory__sinit = 1
-	Object__clinit()
-	StylesValidationFactory__sv_instance = StylesValidationFactory__new_0()
-	return 0
+    if (StylesValidationFactory__sinit != 0) {
+        return 0
+    }
+    StylesValidationFactory__sinit = 1
+    Object__clinit()
+    StylesValidationFactory__sv_instance = StylesValidationFactory__new_0()
+    return 0
 }
 fn StylesValidationFactory__initFields(this: i64): i64 {
-	StylesValidationFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    StylesValidationFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    return 0
 }
 fn StylesValidationFactory__s_getInstance_0(): i64 {
-	StylesValidationFactory__clinit()
-	return StylesValidationFactory__sget_instance()
+    StylesValidationFactory__clinit()
+        return StylesValidationFactory__sget_instance()
 }
 fn StylesValidationFactory__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	StylesValidationFactory__initFields(this)
-	return 0
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    StylesValidationFactory__initFields(this)
+    return 0
 }
 fn StylesValidationFactory__new_0(): i64 {
-	StylesValidationFactory__clinit()
-	mut this := i64(jnew(jcid_StylesValidationFactory, jsize_StylesValidationFactory))
-	_ = this
-	StylesValidationFactory__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    StylesValidationFactory__clinit()
+    mut this := i64(jnew(jcid_StylesValidationFactory, jsize_StylesValidationFactory))
+    _ = this
+    StylesValidationFactory__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
-fn StylesValidationFactory__m_getInstance_1__pO(this: i64, p_document: i64): i64 {
-	mut l_document := i64(p_document)
-	_ = l_document
-	mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
-	_ = l_commonStrings
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_nodeList := i64(jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(StylesData__s_getInstance_0())))
-	_ = l_nodeList
-	if (jexc != 0) {
-		return 0
-	}
-	if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-		jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_concat(jr_str("Style Present: "), XmlDocumentHelper__s_toString_1__hO(l_document)), this, jgetf_GET_INSTANCE(l_commonStrings))
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-		jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_concat(jr_str("Styles Present: "), jr_strOf(jm_getLength_0(l_nodeList))), this, jgetf_GET_INSTANCE(l_commonStrings))
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	{
-		mut l_index := i64(0)
-		_ = l_index
-		mut jfirst_N70095 := true
-		_ = jfirst_N70095
-		for {
-			if (!jfirst_N70095) {
-				l_index = ji((l_index + 1))
-			}
-			jfirst_N70095 = false
-			if (!jt(jb((l_index < jm_getLength_0(l_nodeList))))) {
-				break
-			}
-			mut l_stylesNode := i64(jm_item_1__hI(l_nodeList, l_index))
-			_ = l_stylesNode
-			if (jexc != 0) {
-				break
-			}
-			mut l_styleNodeList := i64(DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(StyleData__s_getInstance_0()), jm_getChildNodes_0(l_stylesNode)))
-			_ = l_styleNodeList
-			if (jexc != 0) {
-				break
-			}
-			if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-				jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_concat(jr_str("Number Of Style Nodes Present: "), jr_strOfLong(jm_size_0(l_styleNodeList))), this, jgetf_GET_INSTANCE(l_commonStrings))
-				if (jexc != 0) {
-					break
-				}
-			}
-			{
-				mut l_styleNodesIndex := i64(0)
-				_ = l_styleNodesIndex
-				mut jfirst_N70379 := true
-				_ = jfirst_N70379
-				for {
-					if (!jfirst_N70379) {
-						l_styleNodesIndex = ji((l_styleNodesIndex + 1))
-					}
-					jfirst_N70379 = false
-					if (!jt(jb((l_styleNodesIndex < jm_size_0(l_styleNodeList))))) {
-						break
-					}
-					mut l_styleNode := i64(jm_get_1__hI(l_styleNodeList, l_styleNodesIndex))
-					_ = l_styleNode
-					if (jexc != 0) {
-						break
-					}
-					mut l_cssElementStyleNodeList := i64(DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(CssElementData__s_getInstance_0()), jm_getChildNodes_0(l_styleNode)))
-					_ = l_cssElementStyleNodeList
-					if (jexc != 0) {
-						break
-					}
-					if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-						jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_concat(jr_str("Number Of Element Nodes Present: "), jr_strOfLong(jm_size_0(l_cssElementStyleNodeList))), this, jgetf_GET_INSTANCE(l_commonStrings))
-						if (jexc != 0) {
-							break
-						}
-					}
-					return CssElementsValidationFactory__s_getInstance_1__hO(l_cssElementStyleNodeList)
-				}
-			}
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-		jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_str("No Style Present"), this, jgetf_GET_INSTANCE(l_commonStrings))
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	return BasicArrayListD__new_0()
+fn StylesValidationFactory__m_getInstance_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    mut l_document := i64(p_document)
+    _ = l_document
+        mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
+        _ = l_commonStrings
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_nodeList := i64(jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(StylesData__s_getInstance_0())))
+        _ = l_nodeList
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_concat(jr_str("Style Present: "), XmlDocumentHelper__s_toString_1__hO__xDocument(l_document)), this, jgetf_GET_INSTANCE(l_commonStrings))
+            if (jexc != 0) {
+    return 0
+    }
+        }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_concat(jr_str("Styles Present: "), jr_strOfLong(jm_getLength_0(l_nodeList))), this, jgetf_GET_INSTANCE(l_commonStrings))
+            if (jexc != 0) {
+    return 0
+    }
+        }
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N71892 := true
+_ = jfirst_N71892
+            for {
+                if (!jfirst_N71892) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N71892 = false
+                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                    break
+                }
+            mut l_stylesNode := i64(jm_item_1__hI(l_nodeList, l_index))
+            _ = l_stylesNode
+            if (jexc != 0) {
+    break
+    }
+            mut l_styleNodeList := i64(DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(StyleData__s_getInstance_0()), jm_getChildNodes_0(l_stylesNode)))
+            _ = l_styleNodeList
+            if (jexc != 0) {
+    break
+    }
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_concat(jr_str("Number Of Style Nodes Present: "), jr_strOfLong(jm_size_0(l_styleNodeList))), this, jgetf_GET_INSTANCE(l_commonStrings))
+                if (jexc != 0) {
+    break
+    }
+            }
+            {
+                mut l_styleNodesIndex := i64(0)
+            _ = l_styleNodesIndex
+                mut jfirst_N72176 := true
+_ = jfirst_N72176
+                for {
+                    if (!jfirst_N72176) {
+                        l_styleNodesIndex = ji(l_styleNodesIndex + 1)
+                    }
+                    jfirst_N72176 = false
+                    if (!jt(jb(l_styleNodesIndex < jm_size_0(l_styleNodeList)))) {
+                        break
+                    }
+                mut l_styleNode := i64(jm_get_1__hI(l_styleNodeList, l_styleNodesIndex))
+                _ = l_styleNode
+                if (jexc != 0) {
+    break
+    }
+                mut l_cssElementStyleNodeList := i64(DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(CssElementData__s_getInstance_0()), jm_getChildNodes_0(l_styleNode)))
+                _ = l_cssElementStyleNodeList
+                if (jexc != 0) {
+    break
+    }
+                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                    jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_concat(jr_str("Number Of Element Nodes Present: "), jr_strOfLong(jm_size_0(l_cssElementStyleNodeList))), this, jgetf_GET_INSTANCE(l_commonStrings))
+                    if (jexc != 0) {
+    break
+    }
+                }
+                return CssElementsValidationFactory__s_getInstance_1__hO__xBasicArrayList(l_cssElementStyleNodeList)
+                }
+            }
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil(this), jr_str("No Style Present"), this, jgetf_GET_INSTANCE(l_commonStrings))
+            if (jexc != 0) {
+    return 0
+    }
+        }
+        return BasicArrayListD__new_0()
 }
-fn StylesValidationFactory__s_getInstance_1__pO(p_hashMap: i64): i64 {
-	StylesValidationFactory__clinit()
-	mut l_hashMap := i64(p_hashMap)
-	_ = l_hashMap
-	mut l_stylesDocument := i64(jm_get_1__hS(l_hashMap, NameSpaceRequestParamData__sget_DOCUMENT()))
-	_ = l_stylesDocument
-	if (jexc != 0) {
-		return 0
-	}
-	return jm_getInstance_1__hO(StylesValidationFactory__s_getInstance_0(), l_stylesDocument)
+fn StylesValidationFactory__s_getInstance_1__pO__xHashMap(p_hashMap: i64): i64 {
+    StylesValidationFactory__clinit()
+    mut l_hashMap := i64(p_hashMap)
+    _ = l_hashMap
+        mut l_stylesDocument := i64(jm_get_1__hS(l_hashMap, NameSpaceRequestParamData__sget_DOCUMENT()))
+        _ = l_stylesDocument
+        if (jexc != 0) {
+    return 0
+    }
+        return jm_getInstance_1__hO__xDocument(StylesValidationFactory__s_getInstance_0(), l_stylesDocument)
 }
 

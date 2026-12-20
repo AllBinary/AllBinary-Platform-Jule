@@ -1,120 +1,134 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage org.allbinary.logic.system.hardware
+
 // jclass SystemHardwareFactory extends Object
 // jfield SystemHardwareFactory logUtil commonStrings hardwareInterface
 let mut SystemHardwareFactory__sinit: i64 = i64(0)
 let mut SystemHardwareFactory__sv_instance: i64 = i64(0)
 fn SystemHardwareFactory__sget_instance(): i64 {
-	SystemHardwareFactory__clinit()
-	return SystemHardwareFactory__sv_instance
+    SystemHardwareFactory__clinit()
+    return SystemHardwareFactory__sv_instance
 }
 fn SystemHardwareFactory__sset_instance(v: i64): i64 {
-	SystemHardwareFactory__clinit()
-	SystemHardwareFactory__sv_instance = v
-	return v
+    SystemHardwareFactory__clinit()
+    SystemHardwareFactory__sv_instance = v
+    return v
 }
 fn SystemHardwareFactory__clinit(): i64 {
-	if (SystemHardwareFactory__sinit != 0) {
-		return 0
-	}
-	SystemHardwareFactory__sinit = 1
-	Object__clinit()
-	SystemHardwareFactory__sv_instance = SystemHardwareFactory__new_0()
-	return 0
+    if (SystemHardwareFactory__sinit != 0) {
+        return 0
+    }
+    SystemHardwareFactory__sinit = 1
+    Object__clinit()
+    SystemHardwareFactory__sv_instance = SystemHardwareFactory__new_0()
+    return 0
 }
 fn SystemHardwareFactory__initFields(this: i64): i64 {
-	SystemHardwareFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	SystemHardwareFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	SystemHardwareFactory__uset_hardwareInterface(this, NoHardware__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    SystemHardwareFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    SystemHardwareFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    SystemHardwareFactory__uset_hardwareInterface(this, NoHardware__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    return 0
 }
 fn SystemHardwareFactory__s_getInstance_0(): i64 {
-	SystemHardwareFactory__clinit()
-	return SystemHardwareFactory__sget_instance()
+    SystemHardwareFactory__clinit()
+        return SystemHardwareFactory__sget_instance()
 }
 fn SystemHardwareFactory__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	SystemHardwareFactory__initFields(this)
-	return 0
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    SystemHardwareFactory__initFields(this)
+    return 0
 }
 fn SystemHardwareFactory__new_0(): i64 {
-	SystemHardwareFactory__clinit()
-	mut this := i64(jnew(jcid_SystemHardwareFactory, jsize_SystemHardwareFactory))
-	_ = this
-	SystemHardwareFactory__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    SystemHardwareFactory__clinit()
+    mut this := i64(jnew(jcid_SystemHardwareFactory, jsize_SystemHardwareFactory))
+    _ = this
+    SystemHardwareFactory__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
-fn SystemHardwareFactory__m_getInstance_1__pO(this: i64, p_operatingSystemInterface: i64): i64 {
-	mut l_operatingSystemInterface := i64(p_operatingSystemInterface)
-	_ = l_operatingSystemInterface
-	for {
-		if jt(jb((SystemHardwareFactory__uget_hardwareInterface(this) == NoHardware__s_getInstance_0()))) {
-			SystemHardwareFactory__uset_hardwareInterface(this, jm_getInstance_1__hO(HardwareFactory__s_getInstance_0(), l_operatingSystemInterface))
-			if (jexc != 0) {
-				break
-			}
-		}
-		jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil(this), jr_str("Found Hardware"), this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this)))
-		if (jexc != 0) {
-			break
-		}
-		break
-	}
-	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
-		mut l_e := i64(jexc)
-		_ = l_e
-		jexc = 0
-		jm_put_4__hSOSU(SystemHardwareFactory__uget_logUtil(this), jgetf_EXCEPTION(SystemHardwareFactory__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this)), l_e)
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return SystemHardwareFactory__uget_hardwareInterface(this)
+fn SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: i64, p_operatingSystemInterface: i64): i64 {
+    mut l_operatingSystemInterface := i64(p_operatingSystemInterface)
+    _ = l_operatingSystemInterface
+        for {
+            if jt(jb(SystemHardwareFactory__uget_hardwareInterface(this) == NoHardware__s_getInstance_0())) {
+                SystemHardwareFactory__uset_hardwareInterface(this, jm_getInstance_1__hO__xGenericOperatingSystem(HardwareFactory__s_getInstance_0(), l_operatingSystemInterface))
+                if (jexc != 0) {
+    break
+    }
+            }
+            jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil(this), jr_str("Found Hardware"), this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this)))
+            if (jexc != 0) {
+    break
+    }
+            break
+        }
+        if (jexc != 0 && (jr_catch(jcid_Exception))) {
+            mut l_e := i64(jexc)
+_ = l_e
+            jexc = 0
+            jm_put_4__hSOSU(SystemHardwareFactory__uget_logUtil(this), jgetf_EXCEPTION(SystemHardwareFactory__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this)), l_e)
+            if (jexc != 0) {
+    return 0
+    }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        return SystemHardwareFactory__uget_hardwareInterface(this)
 }
 fn SystemHardwareFactory__s_static_toString_0(): i64 {
-	SystemHardwareFactory__clinit()
-	mut l_systemHardwareFactory := i64(SystemHardwareFactory__s_getInstance_0())
-	_ = l_systemHardwareFactory
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_osBuffer := i64(StringMaker__new_0())
-	_ = l_osBuffer
-	if (jexc != 0) {
-		return 0
-	}
-	jm_append_1__hS(l_osBuffer, jr_str("Hardware Info: \x0a"))
-	if (jexc != 0) {
-		return 0
-	}
-	if jt(jb((jgetf_hardwareInterface(l_systemHardwareFactory) != 0))) {
-		jm_append_1__hS(l_osBuffer, jm_toString_0(jgetf_hardwareInterface(l_systemHardwareFactory)))
-		if (jexc != 0) {
-			return 0
-		}
-	} else {
-		jm_append_1__hS(l_osBuffer, jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	return jm_toString_0(l_osBuffer)
+    SystemHardwareFactory__clinit()
+        mut l_systemHardwareFactory := i64(SystemHardwareFactory__s_getInstance_0())
+        _ = l_systemHardwareFactory
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_osBuffer := i64(StringMaker__new_0())
+        _ = l_osBuffer
+        if (jexc != 0) {
+    return 0
+    }
+        jm_append_1__hS(l_osBuffer, jr_str("Hardware Info: \x0a"))
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jgetf_hardwareInterface(l_systemHardwareFactory) != 0)) {
+            jm_append_1__hS(l_osBuffer, jm_toString_0(jgetf_hardwareInterface(l_systemHardwareFactory)))
+            if (jexc != 0) {
+    return 0
+    }
+        } else {
+            jm_append_1__hS(l_osBuffer, jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
+            if (jexc != 0) {
+    return 0
+    }
+        }
+        return jm_toString_0(l_osBuffer)
 }
 

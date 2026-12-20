@@ -1,147 +1,161 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage taghelpers
+
 // jclass ViewHelper extends Object implements TransformInterface
 // jfield ViewHelper logUtil commonStrings abeClientInformation componentInterface NO_TYPE
 let mut ViewHelper__sinit: i64 = i64(0)
 fn ViewHelper__clinit(): i64 {
-	if (ViewHelper__sinit != 0) {
-		return 0
-	}
-	ViewHelper__sinit = 1
-	Object__clinit()
-	return 0
+    if (ViewHelper__sinit != 0) {
+        return 0
+    }
+    ViewHelper__sinit = 1
+    Object__clinit()
+    return 0
 }
 fn ViewHelper__initFields(this: i64): i64 {
-	ViewHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	ViewHelper__uset_commonStrings(this, CommonStrings__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	ViewHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	ViewHelper__uset_NO_TYPE(this, 0)
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    ViewHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    ViewHelper__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    ViewHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    ViewHelper__uset_NO_TYPE(this, 0)
+    if (jexc != 0) {
+        return 0
+    }
+    return 0
 }
 fn ViewHelper__init_2(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
-	mut l_hashMap := i64(p_hashMap)
-	_ = l_hashMap
-	mut l_pageContext := i64(p_pageContext)
-	_ = l_pageContext
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	ViewHelper__initFields(this)
-	ViewHelper__uset_componentInterface(this, jm_getInstance_3__hOOO(TransformFactory__s_getInstance_0(), ViewHelper__uget_abeClientInformation(this), l_hashMap, l_pageContext))
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    mut l_hashMap := i64(p_hashMap)
+    _ = l_hashMap
+    mut l_pageContext := i64(p_pageContext)
+    _ = l_pageContext
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    ViewHelper__initFields(this)
+        ViewHelper__uset_componentInterface(this, jm_getInstance_3__hOOO(TransformFactory__s_getInstance_0(), ViewHelper__uget_abeClientInformation(this), l_hashMap, l_pageContext))
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn ViewHelper__new_2(p_hashMap: i64, p_pageContext: i64): i64 {
-	ViewHelper__clinit()
-	mut this := i64(jnew(jcid_ViewHelper, jsize_ViewHelper))
-	_ = this
-	ViewHelper__init_2(this, p_hashMap, p_pageContext)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    ViewHelper__clinit()
+    mut this := i64(jnew(jcid_ViewHelper, jsize_ViewHelper))
+    _ = this
+    ViewHelper__init_2(this, p_hashMap, p_pageContext)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
 fn ViewHelper__m_getTypeId_0(this: i64): i64 {
-	return ViewHelper__uget_NO_TYPE(this)
+        return ViewHelper__uget_NO_TYPE(this)
 }
 fn ViewHelper__m_view_0(this: i64): i64 {
-	for {
-		return jm_view_0(ViewHelper__uget_componentInterface(this))
-	}
-	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
-		mut l_e := i64(jexc)
-		_ = l_e
-		jexc = 0
-		mut l_error := i64(jr_str("Failed to View: "))
-		_ = l_error
-		if jt(jb((ViewHelper__uget_componentInterface(this) != 0))) {
-			l_error = jr_concat(l_error, jr_classNameOf(ViewHelper__uget_componentInterface(this)))
-			if (jexc != 0) {
-				return 0
-			}
-		} else {
-			l_error = jr_concat(l_error, jr_str("Unknown"))
-		}
-		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-			jm_put_4__hSOSU(ViewHelper__uget_logUtil(this), jgetf_EXCEPTION(ViewHelper__uget_commonStrings(this)), this, jr_str("view()"), l_e)
-			if (jexc != 0) {
-				return 0
-			}
-		}
-		jthrow(l_e)
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+        for {
+            return jm_view_0(ViewHelper__uget_componentInterface(this))
+        }
+        if (jexc != 0 && (jr_catch(jcid_Exception))) {
+            mut l_e := i64(jexc)
+_ = l_e
+            jexc = 0
+            mut l_error := i64(jr_str("Failed to View: "))
+            _ = l_error
+            if jt(jb(ViewHelper__uget_componentInterface(this) != 0)) {
+                l_error = jr_concat(l_error, jr_classNameOf(ViewHelper__uget_componentInterface(this)))
+            if (jexc != 0) {
+    return 0
+    }
+            } else {
+                l_error = jr_concat(l_error, jr_str("Unknown"))
+            }
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_put_4__hSOSU(ViewHelper__uget_logUtil(this), jgetf_EXCEPTION(ViewHelper__uget_commonStrings(this)), this, jr_str("view()"), l_e)
+                if (jexc != 0) {
+    return 0
+    }
+            }
+            jthrow(l_e)
+            if (jexc != 0) {
+    return 0
+    }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn ViewHelper__m_toXmlDoc_0(this: i64): i64 {
-	for {
-		jthrow(Exception__new_1(jr_concat(jr_str("Hmm: "), jr_strOf(jm_getDoc_0(jm_getTransformDocumentInterface_0(ViewHelper__uget_componentInterface(this)))))))
-		if (jexc != 0) {
-			break
-		}
-		break
-	}
-	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
-		mut l_e := i64(jexc)
-		_ = l_e
-		jexc = 0
-		mut l_error := i64(jr_str("Failed to View: "))
-		_ = l_error
-		if jt(jb((ViewHelper__uget_componentInterface(this) != 0))) {
-			l_error = jr_concat(l_error, jr_classNameOf(ViewHelper__uget_componentInterface(this)))
-			if (jexc != 0) {
-				return 0
-			}
-		} else {
-			l_error = jr_concat(l_error, jr_str("Unknown"))
-		}
-		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-			jm_put_4__hSOSU(ViewHelper__uget_logUtil(this), jgetf_EXCEPTION(ViewHelper__uget_commonStrings(this)), this, jr_str("view()"), l_e)
-			if (jexc != 0) {
-				return 0
-			}
-		}
-		jthrow(l_e)
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+        for {
+            jthrow(Exception__new_1(jr_concat(jr_str("Hmm: "), jr_strOf(jm_getDoc_0(jm_getTransformDocumentInterface_0(ViewHelper__uget_componentInterface(this)))))))
+            if (jexc != 0) {
+    break
+    }
+            break
+        }
+        if (jexc != 0 && (jr_catch(jcid_Exception))) {
+            mut l_e := i64(jexc)
+_ = l_e
+            jexc = 0
+            mut l_error := i64(jr_str("Failed to View: "))
+            _ = l_error
+            if jt(jb(ViewHelper__uget_componentInterface(this) != 0)) {
+                l_error = jr_concat(l_error, jr_classNameOf(ViewHelper__uget_componentInterface(this)))
+            if (jexc != 0) {
+    return 0
+    }
+            } else {
+                l_error = jr_concat(l_error, jr_str("Unknown"))
+            }
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_put_4__hSOSU(ViewHelper__uget_logUtil(this), jgetf_EXCEPTION(ViewHelper__uget_commonStrings(this)), this, jr_str("view()"), l_e)
+                if (jexc != 0) {
+    return 0
+    }
+            }
+            jthrow(l_e)
+            if (jexc != 0) {
+    return 0
+    }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn ViewHelper__m_getViewObject_0(this: i64): i64 {
-	return ViewHelper__uget_componentInterface(this)
+        return ViewHelper__uget_componentInterface(this)
 }
 fn ViewHelper__m_getTransformInfoInterface_0(this: i64): i64 {
-	return jm_getTransformInfoInterface_0(ViewHelper__uget_componentInterface(this))
+        return jm_getTransformInfoInterface_0(ViewHelper__uget_componentInterface(this))
 }
 fn ViewHelper__m_getTransformDocumentInterface_0(this: i64): i64 {
-	return 0
+        return 0
 }
-fn ViewHelper__m_setTransformDocumentInterface_1__pO(this: i64, p_viewDocumentInterface: i64): i64 {
-	mut l_viewDocumentInterface := i64(p_viewDocumentInterface)
-	_ = l_viewDocumentInterface
-	return 0
+fn ViewHelper__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface(this: i64, p_viewDocumentInterface: i64): i64 {
+    mut l_viewDocumentInterface := i64(p_viewDocumentInterface)
+    _ = l_viewDocumentInterface
+        return 0
 }
 

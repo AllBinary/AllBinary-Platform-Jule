@@ -1,429 +1,443 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage org.allbinary.game.rand
+
 // jclass MyRandomFactory extends Object
 // jfield MyRandomFactory mathUtil rand
 let mut MyRandomFactory__sinit: i64 = i64(0)
 let mut MyRandomFactory__sv_instance: i64 = i64(0)
 fn MyRandomFactory__sget_instance(): i64 {
-	MyRandomFactory__clinit()
-	return MyRandomFactory__sv_instance
+    MyRandomFactory__clinit()
+    return MyRandomFactory__sv_instance
 }
 fn MyRandomFactory__sset_instance(v: i64): i64 {
-	MyRandomFactory__clinit()
-	MyRandomFactory__sv_instance = v
-	return v
+    MyRandomFactory__clinit()
+    MyRandomFactory__sv_instance = v
+    return v
 }
 fn MyRandomFactory__clinit(): i64 {
-	if (MyRandomFactory__sinit != 0) {
-		return 0
-	}
-	MyRandomFactory__sinit = 1
-	Object__clinit()
-	MyRandomFactory__sv_instance = MyRandomFactory__new_0()
-	return 0
+    if (MyRandomFactory__sinit != 0) {
+        return 0
+    }
+    MyRandomFactory__sinit = 1
+    Object__clinit()
+    MyRandomFactory__sv_instance = MyRandomFactory__new_0()
+    return 0
 }
 fn MyRandomFactory__initFields(this: i64): i64 {
-	MyRandomFactory__uset_mathUtil(this, MathUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    MyRandomFactory__uset_mathUtil(this, MathUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    return 0
 }
 fn MyRandomFactory__s_getInstance_0(): i64 {
-	MyRandomFactory__clinit()
-	return MyRandomFactory__sget_instance()
+    MyRandomFactory__clinit()
+        return MyRandomFactory__sget_instance()
 }
 fn MyRandomFactory__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	MyRandomFactory__initFields(this)
-	MyRandomFactory__uset_rand(this, Random__new_1(System__s_currentTimeMillis_0()))
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    MyRandomFactory__initFields(this)
+        MyRandomFactory__uset_rand(this, Random__new_1(System__s_currentTimeMillis_0()))
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn MyRandomFactory__new_0(): i64 {
-	MyRandomFactory__clinit()
-	mut this := i64(jnew(jcid_MyRandomFactory, jsize_MyRandomFactory))
-	_ = this
-	MyRandomFactory__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    MyRandomFactory__clinit()
+    mut this := i64(jnew(jcid_MyRandomFactory, jsize_MyRandomFactory))
+    _ = this
+    MyRandomFactory__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
 fn MyRandomFactory__m_setSeed_1__pL(this: i64, p_seed: i64): i64 {
-	mut l_seed := i64(p_seed)
-	_ = l_seed
-	MyRandomFactory__uset_rand(this, Random__new_1(l_seed))
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    mut l_seed := i64(p_seed)
+    _ = l_seed
+        MyRandomFactory__uset_rand(this, Random__new_1(l_seed))
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn MyRandomFactory__m_getNextInt_1__pI(this: i64, p_range: i64): i64 {
-	mut l_range := i64(p_range)
-	_ = l_range
-	mut l_div := i64(ji(((jidiv(Integer__sget_MAX_VALUE(), l_range)) + 1)))
-	_ = l_div
-	return (jidiv(jm_nextInt_0(MyRandomFactory__uget_rand(this)), l_div))
+    mut l_range := i64(p_range)
+    _ = l_range
+        mut l_div := i64(ji((jidiv(Integer__sget_MAX_VALUE(), l_range)) + 1))
+        _ = l_div
+        return (jidiv(jm_nextInt_0(MyRandomFactory__uget_rand(this)), l_div))
 }
 fn MyRandomFactory__m_getAbsoluteNextInt_1__pI(this: i64, p_range: i64): i64 {
-	mut l_range := i64(p_range)
-	_ = l_range
-	return jm_abs_1__hI(MyRandomFactory__uget_mathUtil(this), jm_getNextInt_1__hI(this, l_range))
+    mut l_range := i64(p_range)
+    _ = l_range
+        return jm_abs_1__hI(MyRandomFactory__uget_mathUtil(this), jm_getNextInt_1__hI(this, l_range))
 }
 fn MyRandomFactory__m_getAbsoluteNextIntAllowZero_1__pI(this: i64, p_range: i64): i64 {
-	mut l_range := i64(p_range)
-	_ = l_range
-	if jt(jb((l_range == 0))) {
-		return 0
-	} else {
-		return jm_abs_1__hI(MyRandomFactory__uget_mathUtil(this), jm_getNextInt_1__hI(this, l_range))
-	}
-	return 0
+    mut l_range := i64(p_range)
+    _ = l_range
+        if jt(jb(l_range == 0)) {
+            return 0
+        } else {
+            return jm_abs_1__hI(MyRandomFactory__uget_mathUtil(this), jm_getNextInt_1__hI(this, l_range))
+        }
+    return 0
 }
-fn MyRandomFactory__m_shuffle_1__pA(this: i64, p_intArray: i64): i64 {
-	mut l_intArray := i64(p_intArray)
-	_ = l_intArray
-	jm_shuffleTotal_2__hAI(this, l_intArray, ji((jr_alen(l_intArray) * 7)))
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+fn MyRandomFactory__m_shuffle_1__pA__xintA(this: i64, p_intArray: i64): i64 {
+    mut l_intArray := i64(p_intArray)
+    _ = l_intArray
+        jm_shuffleTotal_2__hAI__xintA_int(this, l_intArray, ji(jr_alen(l_intArray) * 7))
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
-fn MyRandomFactory__m_shuffleTotal_2__pAI(this: i64, p_intArray: i64, p_shuffleTotal: i64): i64 {
-	mut l_intArray := i64(p_intArray)
-	_ = l_intArray
-	mut l_shuffleTotal := i64(p_shuffleTotal)
-	_ = l_shuffleTotal
-	mut l_size := i64(jr_alen(l_intArray))
-	_ = l_size
-	mut l_randomIndex := i64(0)
-	_ = l_randomIndex
-	mut l_randomIndex2 := i64(0)
-	_ = l_randomIndex2
-	mut l_value := i64(0)
-	_ = l_value
-	{
-		mut l_index := i64(0)
-		_ = l_index
-		mut jfirst_N68038 := true
-		_ = jfirst_N68038
-		for {
-			if (!jfirst_N68038) {
-				l_index = ji((l_index + 1))
-			}
-			jfirst_N68038 = false
-			if (!jt(jb((l_index < l_shuffleTotal)))) {
-				break
-			}
-			l_randomIndex = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
-			if (jexc != 0) {
-				break
-			}
-			l_randomIndex2 = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
-			if (jexc != 0) {
-				break
-			}
-			l_value = jr_aget(l_intArray, l_randomIndex)
-			if (jexc != 0) {
-				break
-			}
-			jr_aset(l_intArray, l_randomIndex, jr_aget(l_intArray, l_randomIndex2))
-			if (jexc != 0) {
-				break
-			}
-			jr_aset(l_intArray, l_randomIndex2, l_value)
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+fn MyRandomFactory__m_shuffleTotal_2__pAI__xintA_int(this: i64, p_intArray: i64, p_shuffleTotal: i64): i64 {
+    mut l_intArray := i64(p_intArray)
+    _ = l_intArray
+    mut l_shuffleTotal := i64(p_shuffleTotal)
+    _ = l_shuffleTotal
+        mut l_size := i64(jr_alen(l_intArray))
+        _ = l_size
+        mut l_randomIndex := i64(0)
+        _ = l_randomIndex
+        mut l_randomIndex2 := i64(0)
+        _ = l_randomIndex2
+        mut l_value := i64(0)
+        _ = l_value
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N68541 := true
+_ = jfirst_N68541
+            for {
+                if (!jfirst_N68541) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N68541 = false
+                if (!jt(jb(l_index < l_shuffleTotal))) {
+                    break
+                }
+            l_randomIndex = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
+            if (jexc != 0) {
+    break
+    }
+            l_randomIndex2 = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
+            if (jexc != 0) {
+    break
+    }
+            l_value = jr_aget(l_intArray, l_randomIndex)
+            if (jexc != 0) {
+    break
+    }
+            jr_aset(l_intArray, l_randomIndex, jr_aget(l_intArray, l_randomIndex2))
+            if (jexc != 0) {
+    break
+    }
+            jr_aset(l_intArray, l_randomIndex2, l_value)
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
-fn MyRandomFactory__m_shuffle2_2__pAA(this: i64, p_intArray: i64, p_intArray2: i64): i64 {
-	mut l_intArray := i64(p_intArray)
-	_ = l_intArray
-	mut l_intArray2 := i64(p_intArray2)
-	_ = l_intArray2
-	jm_shuffle2Total_3__hAAI(this, l_intArray, l_intArray2, ji((jr_alen(l_intArray) * 7)))
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+fn MyRandomFactory__m_shuffle2_2__pAA__xintA_intA(this: i64, p_intArray: i64, p_intArray2: i64): i64 {
+    mut l_intArray := i64(p_intArray)
+    _ = l_intArray
+    mut l_intArray2 := i64(p_intArray2)
+    _ = l_intArray2
+        jm_shuffle2Total_3__hAAI__xintA_intA_int(this, l_intArray, l_intArray2, ji(jr_alen(l_intArray) * 7))
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
-fn MyRandomFactory__m_shuffle2Total_3__pAAI(this: i64, p_intArray: i64, p_intArray2: i64, p_shuffleTotal: i64): i64 {
-	mut l_intArray := i64(p_intArray)
-	_ = l_intArray
-	mut l_intArray2 := i64(p_intArray2)
-	_ = l_intArray2
-	mut l_shuffleTotal := i64(p_shuffleTotal)
-	_ = l_shuffleTotal
-	mut l_size := i64(jr_alen(l_intArray))
-	_ = l_size
-	mut l_randomIndex := i64(0)
-	_ = l_randomIndex
-	mut l_randomIndex2 := i64(0)
-	_ = l_randomIndex2
-	mut l_value := i64(0)
-	_ = l_value
-	mut l_value2 := i64(0)
-	_ = l_value2
-	{
-		mut l_index := i64(0)
-		_ = l_index
-		mut jfirst_N68683 := true
-		_ = jfirst_N68683
-		for {
-			if (!jfirst_N68683) {
-				l_index = ji((l_index + 1))
-			}
-			jfirst_N68683 = false
-			if (!jt(jb((l_index < l_shuffleTotal)))) {
-				break
-			}
-			l_randomIndex = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
-			if (jexc != 0) {
-				break
-			}
-			l_randomIndex2 = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
-			if (jexc != 0) {
-				break
-			}
-			l_value = jr_aget(l_intArray, l_randomIndex)
-			if (jexc != 0) {
-				break
-			}
-			l_value2 = jr_aget(l_intArray2, l_randomIndex)
-			if (jexc != 0) {
-				break
-			}
-			jr_aset(l_intArray, l_randomIndex, jr_aget(l_intArray, l_randomIndex2))
-			if (jexc != 0) {
-				break
-			}
-			jr_aset(l_intArray, l_randomIndex2, l_value)
-			if (jexc != 0) {
-				break
-			}
-			jr_aset(l_intArray2, l_randomIndex, jr_aget(l_intArray2, l_randomIndex2))
-			if (jexc != 0) {
-				break
-			}
-			jr_aset(l_intArray2, l_randomIndex2, l_value2)
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+fn MyRandomFactory__m_shuffle2Total_3__pAAI__xintA_intA_int(this: i64, p_intArray: i64, p_intArray2: i64, p_shuffleTotal: i64): i64 {
+    mut l_intArray := i64(p_intArray)
+    _ = l_intArray
+    mut l_intArray2 := i64(p_intArray2)
+    _ = l_intArray2
+    mut l_shuffleTotal := i64(p_shuffleTotal)
+    _ = l_shuffleTotal
+        mut l_size := i64(jr_alen(l_intArray))
+        _ = l_size
+        mut l_randomIndex := i64(0)
+        _ = l_randomIndex
+        mut l_randomIndex2 := i64(0)
+        _ = l_randomIndex2
+        mut l_value := i64(0)
+        _ = l_value
+        mut l_value2 := i64(0)
+        _ = l_value2
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N69186 := true
+_ = jfirst_N69186
+            for {
+                if (!jfirst_N69186) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N69186 = false
+                if (!jt(jb(l_index < l_shuffleTotal))) {
+                    break
+                }
+            l_randomIndex = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
+            if (jexc != 0) {
+    break
+    }
+            l_randomIndex2 = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
+            if (jexc != 0) {
+    break
+    }
+            l_value = jr_aget(l_intArray, l_randomIndex)
+            if (jexc != 0) {
+    break
+    }
+            l_value2 = jr_aget(l_intArray2, l_randomIndex)
+            if (jexc != 0) {
+    break
+    }
+            jr_aset(l_intArray, l_randomIndex, jr_aget(l_intArray, l_randomIndex2))
+            if (jexc != 0) {
+    break
+    }
+            jr_aset(l_intArray, l_randomIndex2, l_value)
+            if (jexc != 0) {
+    break
+    }
+            jr_aset(l_intArray2, l_randomIndex, jr_aget(l_intArray2, l_randomIndex2))
+            if (jexc != 0) {
+    break
+    }
+            jr_aset(l_intArray2, l_randomIndex2, l_value2)
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn MyRandomFactory__s_main_1__pA(p_args: i64): i64 {
-	MyRandomFactory__clinit()
-	mut l_args := i64(p_args)
-	_ = l_args
-	mut l_randomFactory := i64(MyRandomFactory__s_getInstance_0())
-	_ = l_randomFactory
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_stringBuilder := i64(StringMaker__new_0())
-	_ = l_stringBuilder
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
-	_ = l_commonSeps
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_size2 := i64(100)
-	_ = l_size2
-	{
-		mut l_index := i64(0)
-		_ = l_index
-		mut jfirst_N69370 := true
-		_ = jfirst_N69370
-		for {
-			if (!jfirst_N69370) {
-				l_index = ji((l_index + 1))
-			}
-			jfirst_N69370 = false
-			if (!jt(jb((l_index < l_size2)))) {
-				break
-			}
-			jm_append_1__hS(jm_appendint_1__hI(l_stringBuilder, jm_getAbsoluteNextInt_1__hI(l_randomFactory, 3)), jgetf_COMMA(l_commonSeps))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	jr_println(jm_toString_0(l_stringBuilder))
-	if (jexc != 0) {
-		return 0
-	}
-	jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_intArray := i64(jr_newArray(52))
-	_ = l_intArray
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_intArray2 := i64(jr_newArray(52))
-	_ = l_intArray2
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_size := i64(jr_alen(l_intArray))
-	_ = l_size
-	{
-		mut l_index_d1 := i64(0)
-		_ = l_index_d1
-		mut jfirst_N69761 := true
-		_ = jfirst_N69761
-		for {
-			if (!jfirst_N69761) {
-				l_index_d1 = ji((l_index_d1 + 1))
-			}
-			jfirst_N69761 = false
-			if (!jt(jb((l_index_d1 < l_size)))) {
-				break
-			}
-			jr_aset(l_intArray, l_index_d1, l_index_d1)
-			if (jexc != 0) {
-				break
-			}
-			jr_aset(l_intArray2, l_index_d1, l_index_d1)
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	jm_shuffle2_2__hAA(l_randomFactory, l_intArray, l_intArray2)
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index_d2 := i64(0)
-		_ = l_index_d2
-		mut jfirst_N69948 := true
-		_ = jfirst_N69948
-		for {
-			if (!jfirst_N69948) {
-				l_index_d2 = ji((l_index_d2 + 1))
-			}
-			jfirst_N69948 = false
-			if (!jt(jb((l_index_d2 < l_size)))) {
-				break
-			}
-			jm_append_1__hS(jm_appendint_1__hI(l_stringBuilder, jr_aget(l_intArray, l_index_d2)), jgetf_COMMA(l_commonSeps))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	jr_println(jm_toString_0(l_stringBuilder))
-	if (jexc != 0) {
-		return 0
-	}
-	jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index_d3 := i64(0)
-		_ = l_index_d3
-		mut jfirst_N70182 := true
-		_ = jfirst_N70182
-		for {
-			if (!jfirst_N70182) {
-				l_index_d3 = ji((l_index_d3 + 1))
-			}
-			jfirst_N70182 = false
-			if (!jt(jb((l_index_d3 < l_size)))) {
-				break
-			}
-			jm_append_1__hS(jm_appendint_1__hI(l_stringBuilder, jr_aget(l_intArray2, l_index_d3)), jgetf_COMMA(l_commonSeps))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	jr_println(jm_toString_0(l_stringBuilder))
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_found := i64(0)
-	_ = l_found
-	{
-		mut l_index_d4 := i64(0)
-		_ = l_index_d4
-		mut jfirst_N70400 := true
-		_ = jfirst_N70400
-		for {
-			if (!jfirst_N70400) {
-				l_index_d4 = ji((l_index_d4 + 1))
-			}
-			jfirst_N70400 = false
-			if (!jt(jb((l_index_d4 < l_size)))) {
-				break
-			}
-			l_found = 0
-			{
-				mut l_index2 := i64(0)
-				_ = l_index2
-				mut jfirst_N70429 := true
-				_ = jfirst_N70429
-				for {
-					if (!jfirst_N70429) {
-						l_index2 = ji((l_index2 + 1))
-					}
-					jfirst_N70429 = false
-					if (!jt(jb((l_index2 < l_size)))) {
-						break
-					}
-					if jt(jb((jr_aget(l_intArray, l_index2) == l_index_d4))) {
-						l_found = 1
-					}
-				}
-			}
-			if (jexc != 0) {
-				break
-			}
-			if jt(jnot(l_found)) {
-				jthrow(RuntimeException__new_0())
-				if (jexc != 0) {
-					break
-				}
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    MyRandomFactory__clinit()
+    mut l_args := i64(p_args)
+    _ = l_args
+        mut l_randomFactory := i64(MyRandomFactory__s_getInstance_0())
+        _ = l_randomFactory
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_stringBuilder := i64(StringMaker__new_0())
+        _ = l_stringBuilder
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
+        _ = l_commonSeps
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_size2 := i64(100)
+        _ = l_size2
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N69873 := true
+_ = jfirst_N69873
+            for {
+                if (!jfirst_N69873) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N69873 = false
+                if (!jt(jb(l_index < l_size2))) {
+                    break
+                }
+            jm_append_1__hS(jm_appendint_1__hI(l_stringBuilder, jm_getAbsoluteNextInt_1__hI(l_randomFactory, 3)), jgetf_COMMA(l_commonSeps))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        jr_println(jm_toString_0(l_stringBuilder))
+        if (jexc != 0) {
+    return 0
+    }
+        jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_intArray := i64(jr_newArray(52))
+        _ = l_intArray
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_intArray2 := i64(jr_newArray(52))
+        _ = l_intArray2
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_size := i64(jr_alen(l_intArray))
+        _ = l_size
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N70264 := true
+_ = jfirst_N70264
+            for {
+                if (!jfirst_N70264) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N70264 = false
+                if (!jt(jb(l_index < l_size))) {
+                    break
+                }
+            jr_aset(l_intArray, l_index, l_index)
+            if (jexc != 0) {
+    break
+    }
+            jr_aset(l_intArray2, l_index, l_index)
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        jm_shuffle2_2__hAA__xintA_intA(l_randomFactory, l_intArray, l_intArray2)
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N70451 := true
+_ = jfirst_N70451
+            for {
+                if (!jfirst_N70451) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N70451 = false
+                if (!jt(jb(l_index < l_size))) {
+                    break
+                }
+            jm_append_1__hS(jm_appendint_1__hI(l_stringBuilder, jr_aget(l_intArray, l_index)), jgetf_COMMA(l_commonSeps))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        jr_println(jm_toString_0(l_stringBuilder))
+        if (jexc != 0) {
+    return 0
+    }
+        jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N70685 := true
+_ = jfirst_N70685
+            for {
+                if (!jfirst_N70685) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N70685 = false
+                if (!jt(jb(l_index < l_size))) {
+                    break
+                }
+            jm_append_1__hS(jm_appendint_1__hI(l_stringBuilder, jr_aget(l_intArray2, l_index)), jgetf_COMMA(l_commonSeps))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        jr_println(jm_toString_0(l_stringBuilder))
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_found := i64(0)
+        _ = l_found
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N70903 := true
+_ = jfirst_N70903
+            for {
+                if (!jfirst_N70903) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N70903 = false
+                if (!jt(jb(l_index < l_size))) {
+                    break
+                }
+            l_found = 0
+            {
+                mut l_index2 := i64(0)
+            _ = l_index2
+                mut jfirst_N70932 := true
+_ = jfirst_N70932
+                for {
+                    if (!jfirst_N70932) {
+                        l_index2 = ji(l_index2 + 1)
+                    }
+                    jfirst_N70932 = false
+                    if (!jt(jb(l_index2 < l_size))) {
+                        break
+                    }
+                if jt(jb(jr_aget(l_intArray, l_index2) == l_index)) {
+                    l_found = 1
+                }
+                }
+            }
+            if (jexc != 0) {
+    break
+    }
+            if jt(jnot(l_found)) {
+                jthrow(RuntimeException__new_0())
+            if (jexc != 0) {
+    break
+    }
+            }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 

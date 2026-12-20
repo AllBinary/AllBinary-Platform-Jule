@@ -1,191 +1,205 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//   
+// Generated Code Do Not Modify
 // jpackage views.admin.customizers
+
 // jclass CustomizersView extends HttpStoreComponentView implements DomNodeInterface
 // jfield CustomizersView logUtil commonStrings customizersVector
 let mut CustomizersView__sinit: i64 = i64(0)
 fn CustomizersView__clinit(): i64 {
-	if (CustomizersView__sinit != 0) {
-		return 0
-	}
-	CustomizersView__sinit = 1
-	HttpStoreComponentView__clinit()
-	return 0
+    if (CustomizersView__sinit != 0) {
+        return 0
+    }
+    CustomizersView__sinit = 1
+    HttpStoreComponentView__clinit()
+    return 0
 }
 fn CustomizersView__initFields(this: i64): i64 {
-	CustomizersView__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	CustomizersView__uset_commonStrings(this, CommonStrings__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    CustomizersView__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    CustomizersView__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    return 0
 }
 fn CustomizersView__init_1(this: i64, p_transformInfoInterface: i64): i64 {
-	mut l_transformInfoInterface := i64(p_transformInfoInterface)
-	_ = l_transformInfoInterface
-	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
-	if (jexc != 0) {
-		return 0
-	}
-	CustomizersView__initFields(this)
-	CustomizersView__uset_customizersVector(this, jm_getNames_1__hS(TransformInfoEntityBuilder__s_getInstance_0(), jm_getStoreName_0(jm_getWeblisketSession_0(this))))
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    mut l_transformInfoInterface := i64(p_transformInfoInterface)
+    _ = l_transformInfoInterface
+        HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+        if (jexc != 0) {
+    return 0
+    }
+        CustomizersView__initFields(this)
+        CustomizersView__uset_customizersVector(this, jm_getNames_1__hS(TransformInfoEntityBuilder__s_getInstance_0(), jm_getStoreName_0(jm_getWeblisketSession_0(this))))
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn CustomizersView__new_1(p_transformInfoInterface: i64): i64 {
-	CustomizersView__clinit()
-	mut this := i64(jnew(jcid_CustomizersView, jsize_CustomizersView))
-	_ = this
-	CustomizersView__init_1(this, p_transformInfoInterface)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    CustomizersView__clinit()
+    mut this := i64(jnew(jcid_CustomizersView, jsize_CustomizersView))
+    _ = this
+    CustomizersView__init_1(this, p_transformInfoInterface)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
-fn CustomizersView__m_toXmlNode_1__pO(this: i64, p_document: i64): i64 {
-	mut l_document := i64(p_document)
-	_ = l_document
-	for {
-		mut l_node := i64(jm_createElement_1__hS(l_document, TransformTemplateCustomizersData__sget_NAME()))
-		_ = l_node
-		if (jexc != 0) {
-			break
-		}
-		mut l_unsortedCustomizerViewVector := i64(BasicArrayListD__new_0())
-		_ = l_unsortedCustomizerViewVector
-		if (jexc != 0) {
-			break
-		}
-		mut l_size := i64(jm_size_0(CustomizersView__uget_customizersVector(this)))
-		_ = l_size
-		if (jexc != 0) {
-			break
-		}
-		{
-			mut l_index := i64(0)
-			_ = l_index
-			mut jfirst_N73153 := true
-			_ = jfirst_N73153
-			for {
-				if (!jfirst_N73153) {
-					l_index = ji((l_index + 1))
-				}
-				jfirst_N73153 = false
-				if (!jt(jb((l_index < l_size)))) {
-					break
-				}
-				mut l_viewName := i64(jm_get_1__hI(CustomizersView__uget_customizersVector(this), l_index))
-				_ = l_viewName
-				if (jexc != 0) {
-					break
-				}
-				if jt(jb((jt(jb((jt(jb((jt(jb((jm_indexOf_1__hS(l_viewName, CustomizerTransformInfoData__sget_NAME()) > 0))) && jt(jb((jm_indexOf_1__hS(l_viewName, GLOBALS2__sget_EDIT()) > 0)))))) && jt(jb((jm_indexOf_1__hS(l_viewName, jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0())) > 0)))))) && jt(jb((jm_indexOf_1__hS(l_viewName, jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0())) > 0)))))) {
-					jm_add_1__hS(l_unsortedCustomizerViewVector, l_viewName)
-					if (jexc != 0) {
-						break
-					}
-				}
-			}
-		}
-		if (jexc != 0) {
-			break
-		}
-		mut l_objectArray := i64(jm_toArray_0(l_unsortedCustomizerViewVector))
-		_ = l_objectArray
-		if (jexc != 0) {
-			break
-		}
-		Arrays__s_sort_2__hAO(l_objectArray, StringComparator__new_0())
-		if (jexc != 0) {
-			break
-		}
-		{
-			mut l_index_d1 := i64(0)
-			_ = l_index_d1
-			mut jfirst_N73675 := true
-			_ = jfirst_N73675
-			for {
-				if (!jfirst_N73675) {
-					l_index_d1 = ji((l_index_d1 + 1))
-				}
-				jfirst_N73675 = false
-				if (!jt(jb((l_index_d1 < jr_alen(l_objectArray))))) {
-					break
-				}
-				mut l_viewName_d1 := i64(jr_aget(l_objectArray, l_index_d1))
-				_ = l_viewName_d1
-				if (jexc != 0) {
-					break
-				}
-				mut l_viewNameNode := i64(ModDomHelper__s_createNameValueNodes_4__hOSSS(l_document, TransformTemplateCustomizerData__sget_NAME(), l_viewName_d1, jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0(), l_viewName_d1, jm_getStoreName_0(jm_getWeblisketSession_0(this)))))
-				_ = l_viewNameNode
-				if (jexc != 0) {
-					break
-				}
-				jm_appendChild_1__hO(l_node, l_viewNameNode)
-				if (jexc != 0) {
-					break
-				}
-			}
-		}
-		if (jexc != 0) {
-			break
-		}
-		return l_node
-	}
-	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
-		mut l_e := i64(jexc)
-		_ = l_e
-		jexc = 0
-		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-			jm_put_4__hSOSU(CustomizersView__uget_logUtil(this), jgetf_FAILURE(CustomizersView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
-			if (jexc != 0) {
-				return 0
-			}
-		}
-		return 0
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+fn CustomizersView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    mut l_document := i64(p_document)
+    _ = l_document
+        for {
+            mut l_node := i64(jm_createElement_1__hS(l_document, TransformTemplateCustomizersData__sget_NAME()))
+            _ = l_node
+            if (jexc != 0) {
+    break
+    }
+            mut l_unsortedCustomizerViewVector := i64(BasicArrayListD__new_0())
+            _ = l_unsortedCustomizerViewVector
+            if (jexc != 0) {
+    break
+    }
+            mut l_size := i64(jm_size_0(CustomizersView__uget_customizersVector(this)))
+            _ = l_size
+            if (jexc != 0) {
+    break
+    }
+            {
+                mut l_index := i64(0)
+            _ = l_index
+                mut jfirst_N76752 := true
+_ = jfirst_N76752
+                for {
+                    if (!jfirst_N76752) {
+                        l_index = ji(l_index + 1)
+                    }
+                    jfirst_N76752 = false
+                    if (!jt(jb(l_index < l_size))) {
+                        break
+                    }
+                mut l_viewName := i64(jm_get_1__hI(CustomizersView__uget_customizersVector(this), l_index))
+                _ = l_viewName
+                if (jexc != 0) {
+    break
+    }
+                if jt(jb(jt(jb(jt(jb(jt(jb(jm_indexOf_1__hS(l_viewName, CustomizerTransformInfoData__sget_NAME()) > 0)) && jt(jb(jm_indexOf_1__hS(l_viewName, GLOBALS2__sget_EDIT()) > 0)))) && jt(jb(jm_indexOf_1__hS(l_viewName, jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0())) > 0)))) && jt(jb(jm_indexOf_1__hS(l_viewName, jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0())) > 0)))) {
+                    jm_add_1__hS(l_unsortedCustomizerViewVector, l_viewName)
+                    if (jexc != 0) {
+    break
+    }
+                }
+                }
+            }
+            if (jexc != 0) {
+    break
+    }
+            mut l_objectArray := i64(jm_toArray_0(l_unsortedCustomizerViewVector))
+            _ = l_objectArray
+            if (jexc != 0) {
+    break
+    }
+            Arrays__s_sort_2__hAO__xAnyA_StringComparator(l_objectArray, StringComparator__new_0())
+            if (jexc != 0) {
+    break
+    }
+            {
+                mut l_index := i64(0)
+            _ = l_index
+                mut jfirst_N77274 := true
+_ = jfirst_N77274
+                for {
+                    if (!jfirst_N77274) {
+                        l_index = ji(l_index + 1)
+                    }
+                    jfirst_N77274 = false
+                    if (!jt(jb(l_index < jr_alen(l_objectArray)))) {
+                        break
+                    }
+                mut l_viewName := i64(jr_aget(l_objectArray, l_index))
+                _ = l_viewName
+                if (jexc != 0) {
+    break
+    }
+                mut l_viewNameNode := i64(ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String(l_document, TransformTemplateCustomizerData__sget_NAME(), l_viewName, jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0(), l_viewName, jm_getStoreName_0(jm_getWeblisketSession_0(this)))))
+                _ = l_viewNameNode
+                if (jexc != 0) {
+    break
+    }
+                jm_appendChild_1__hO__xNode(l_node, l_viewNameNode)
+                if (jexc != 0) {
+    break
+    }
+                }
+            }
+            if (jexc != 0) {
+    break
+    }
+            return l_node
+        }
+        if (jexc != 0 && (jr_catch(jcid_Exception))) {
+            mut l_e := i64(jexc)
+_ = l_e
+            jexc = 0
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_put_4__hSOSU(CustomizersView__uget_logUtil(this), jgetf_FAILURE(CustomizersView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
+                if (jexc != 0) {
+    return 0
+    }
+            }
+            return 0
+        }
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn CustomizersView__m_addDomNodeInterfaces_0(this: i64): i64 {
-	jm_addDomNodeInterface_1__hO(this, this)
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+        jm_addDomNodeInterface_1__hO__xDomNodeInterface(this, this)
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 fn CustomizersView__m_view_0(this: i64): i64 {
-	for {
-		jm_addDomNodeInterfaces_0(this)
-		if (jexc != 0) {
-			break
-		}
-		return HttpStoreComponentView__m_view_0(this)
-	}
-	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
-		mut l_e := i64(jexc)
-		_ = l_e
-		jexc = 0
-		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-			jm_put_4__hSOSU(CustomizersView__uget_logUtil(this), jgetf_EXCEPTION(CustomizersView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
-			if (jexc != 0) {
-				return 0
-			}
-		}
-		jthrow(l_e)
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+        for {
+            jm_addDomNodeInterfaces_0(this)
+            if (jexc != 0) {
+    break
+    }
+            return HttpStoreComponentView__m_view_0(this)
+        }
+        if (jexc != 0 && (jr_catch(jcid_Exception))) {
+            mut l_e := i64(jexc)
+_ = l_e
+            jexc = 0
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_put_4__hSOSU(CustomizersView__uget_logUtil(this), jgetf_EXCEPTION(CustomizersView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
+                if (jexc != 0) {
+    return 0
+    }
+            }
+            jthrow(l_e)
+            if (jexc != 0) {
+    return 0
+    }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+    return 0
 }
 

@@ -1,94 +1,108 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage org.allbinary.business.user
+
 // jclass NewUserFactory extends Object
 let mut NewUserFactory__sinit: i64 = i64(0)
 fn NewUserFactory__clinit(): i64 {
-	if (NewUserFactory__sinit != 0) {
-		return 0
-	}
-	NewUserFactory__sinit = 1
-	Object__clinit()
-	return 0
+    if (NewUserFactory__sinit != 0) {
+        return 0
+    }
+    NewUserFactory__sinit = 1
+    Object__clinit()
+    return 0
 }
 fn NewUserFactory__initFields(this: i64): i64 {
-	return 0
+    return 0
 }
 fn NewUserFactory__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	NewUserFactory__initFields(this)
-	return 0
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    NewUserFactory__initFields(this)
+    return 0
 }
 fn NewUserFactory__new_0(): i64 {
-	NewUserFactory__clinit()
-	mut this := i64(jnew(jcid_NewUserFactory, jsize_NewUserFactory))
-	_ = this
-	NewUserFactory__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    NewUserFactory__clinit()
+    mut this := i64(jnew(jcid_NewUserFactory, jsize_NewUserFactory))
+    _ = this
+    NewUserFactory__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
 fn NewUserFactory__s_getInstance_0(): i64 {
-	NewUserFactory__clinit()
-	return User__new_0()
+    NewUserFactory__clinit()
+        return User__new_0()
 }
 fn NewUserFactory__s_getInstance_1__pO(p_transformInfoInterface: i64): i64 {
-	NewUserFactory__clinit()
-	mut l_transformInfoInterface := i64(p_transformInfoInterface)
-	_ = l_transformInfoInterface
-	mut l_httpTransformInfoInterface := i64(l_transformInfoInterface)
-	_ = l_httpTransformInfoInterface
-	mut l_httpServletRequest := i64(jm_getRequest_0(jm_getPageContext_0(l_httpTransformInfoInterface)))
-	_ = l_httpServletRequest
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_hashMap := i64(jm_toHashMap_0(RequestParams__new_1(l_httpServletRequest)))
-	_ = l_hashMap
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_role := i64(jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_toString_0(UserRoleData__sget_NAME())))
-	_ = l_role
-	if (jexc != 0) {
-		return 0
-	}
-	jm_put_2__hSS(l_hashMap, jm_toString_0(UserRoleData__sget_NAME()), l_role)
-	if (jexc != 0) {
-		return 0
-	}
-	return CreateUserFactory__s_getInstance_1__hO(l_hashMap)
+    NewUserFactory__clinit()
+    mut l_transformInfoInterface := i64(p_transformInfoInterface)
+    _ = l_transformInfoInterface
+        mut l_httpTransformInfoInterface := i64(l_transformInfoInterface)
+        _ = l_httpTransformInfoInterface
+        mut l_httpServletRequest := i64(jm_getRequest_0(jm_getPageContext_0(l_httpTransformInfoInterface)))
+        _ = l_httpServletRequest
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_hashMap := i64(jm_toHashMap_0(RequestParams__new_1(l_httpServletRequest)))
+        _ = l_hashMap
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_role := i64(jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_toString_0(UserRoleData__sget_NAME())))
+        _ = l_role
+        if (jexc != 0) {
+    return 0
+    }
+        jm_put_2__hSS(l_hashMap, jm_toString_0(UserRoleData__sget_NAME()), l_role)
+        if (jexc != 0) {
+    return 0
+    }
+        return CreateUserFactory__s_getInstance_1__hO__xHashMap(l_hashMap)
 }
 fn NewUserFactory__s_getInstance_2__pOO(p_httpServletRequest: i64, p_propertiesHashMap: i64): i64 {
-	NewUserFactory__clinit()
-	mut l_httpServletRequest := i64(p_httpServletRequest)
-	_ = l_httpServletRequest
-	mut l_propertiesHashMap := i64(p_propertiesHashMap)
-	_ = l_propertiesHashMap
-	if jt(jb((l_propertiesHashMap != 0))) {
-		mut l_requestHashMap := i64(jm_toHashMap_0(RequestParams__new_1(l_httpServletRequest)))
-		_ = l_requestHashMap
-		if (jexc != 0) {
-			return 0
-		}
-		mut l_roleString := i64(jm_get_1__hS(l_propertiesHashMap, jm_toString_0(UserRoleData__sget_NAME())))
-		_ = l_roleString
-		if (jexc != 0) {
-			return 0
-		}
-		jm_put_2__hSS(l_requestHashMap, jm_toString_0(UserRoleData__sget_NAME()), l_roleString)
-		if (jexc != 0) {
-			return 0
-		}
-		return CreateUserFactory__s_getInstance_1__hO(l_requestHashMap)
-	} else {
-		jthrow(Exception__new_1(jr_str("Null HashMap")))
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	return 0
+    NewUserFactory__clinit()
+    mut l_httpServletRequest := i64(p_httpServletRequest)
+    _ = l_httpServletRequest
+    mut l_propertiesHashMap := i64(p_propertiesHashMap)
+    _ = l_propertiesHashMap
+        if jt(jb(l_propertiesHashMap != 0)) {
+            mut l_requestHashMap := i64(jm_toHashMap_0(RequestParams__new_1(l_httpServletRequest)))
+            _ = l_requestHashMap
+            if (jexc != 0) {
+    return 0
+    }
+            mut l_roleString := i64(jm_get_1__hS(l_propertiesHashMap, jm_toString_0(UserRoleData__sget_NAME())))
+            _ = l_roleString
+            if (jexc != 0) {
+    return 0
+    }
+            jm_put_2__hSS(l_requestHashMap, jm_toString_0(UserRoleData__sget_NAME()), l_roleString)
+            if (jexc != 0) {
+    return 0
+    }
+            return CreateUserFactory__s_getInstance_1__hO__xHashMap(l_requestHashMap)
+        } else {
+            jthrow(Exception__new_1(jr_str("Null HashMap")))
+            if (jexc != 0) {
+    return 0
+    }
+        }
+    return 0
 }
 

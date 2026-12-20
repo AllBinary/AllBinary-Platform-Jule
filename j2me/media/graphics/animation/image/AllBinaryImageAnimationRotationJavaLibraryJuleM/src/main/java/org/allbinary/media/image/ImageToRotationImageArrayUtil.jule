@@ -1,95 +1,109 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage org.allbinary.media.image
+
 // jclass ImageToRotationImageArrayUtil extends Object
 let mut ImageToRotationImageArrayUtil__sinit: i64 = i64(0)
 let mut ImageToRotationImageArrayUtil__sv_instance: i64 = i64(0)
 fn ImageToRotationImageArrayUtil__sget_instance(): i64 {
-	ImageToRotationImageArrayUtil__clinit()
-	return ImageToRotationImageArrayUtil__sv_instance
+    ImageToRotationImageArrayUtil__clinit()
+    return ImageToRotationImageArrayUtil__sv_instance
 }
 fn ImageToRotationImageArrayUtil__sset_instance(v: i64): i64 {
-	ImageToRotationImageArrayUtil__clinit()
-	ImageToRotationImageArrayUtil__sv_instance = v
-	return v
+    ImageToRotationImageArrayUtil__clinit()
+    ImageToRotationImageArrayUtil__sv_instance = v
+    return v
 }
 fn ImageToRotationImageArrayUtil__clinit(): i64 {
-	if (ImageToRotationImageArrayUtil__sinit != 0) {
-		return 0
-	}
-	ImageToRotationImageArrayUtil__sinit = 1
-	Object__clinit()
-	ImageToRotationImageArrayUtil__sv_instance = ImageToRotationImageArrayUtil__new_0()
-	return 0
+    if (ImageToRotationImageArrayUtil__sinit != 0) {
+        return 0
+    }
+    ImageToRotationImageArrayUtil__sinit = 1
+    Object__clinit()
+    ImageToRotationImageArrayUtil__sv_instance = ImageToRotationImageArrayUtil__new_0()
+    return 0
 }
 fn ImageToRotationImageArrayUtil__initFields(this: i64): i64 {
-	return 0
+    return 0
 }
 fn ImageToRotationImageArrayUtil__s_getInstance_0(): i64 {
-	ImageToRotationImageArrayUtil__clinit()
-	return ImageToRotationImageArrayUtil__sget_instance()
+    ImageToRotationImageArrayUtil__clinit()
+        return ImageToRotationImageArrayUtil__sget_instance()
 }
 fn ImageToRotationImageArrayUtil__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	ImageToRotationImageArrayUtil__initFields(this)
-	return 0
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    ImageToRotationImageArrayUtil__initFields(this)
+    return 0
 }
 fn ImageToRotationImageArrayUtil__new_0(): i64 {
-	ImageToRotationImageArrayUtil__clinit()
-	mut this := i64(jnew(jcid_ImageToRotationImageArrayUtil, jsize_ImageToRotationImageArrayUtil))
-	_ = this
-	ImageToRotationImageArrayUtil__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    ImageToRotationImageArrayUtil__clinit()
+    mut this := i64(jnew(jcid_ImageToRotationImageArrayUtil, jsize_ImageToRotationImageArrayUtil))
+    _ = this
+    ImageToRotationImageArrayUtil__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
-fn ImageToRotationImageArrayUtil__m_generate_3__pOII(this: i64, p_image: i64, p_angleIncrement: i64, p_totalAngle: i64): i64 {
-	mut l_image := i64(p_image)
-	_ = l_image
-	mut l_angleIncrement := i64(p_angleIncrement)
-	_ = l_angleIncrement
-	mut l_totalAngle := i64(p_totalAngle)
-	_ = l_totalAngle
-	mut l_imageRotationUtil := i64(ImageRotationUtil__s_getInstance_0())
-	_ = l_imageRotationUtil
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_totalFrames := i64(jidiv(l_totalAngle, l_angleIncrement))
-	_ = l_totalFrames
-	mut l_imageArray := i64(jr_newArray(l_totalFrames))
-	_ = l_imageArray
-	if (jexc != 0) {
-		return 0
-	}
-	jr_aset(l_imageArray, 0, l_image)
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index := i64(1)
-		_ = l_index
-		mut jfirst_N70815 := true
-		_ = jfirst_N70815
-		for {
-			if (!jfirst_N70815) {
-				l_index = ji((l_index + 1))
-			}
-			jfirst_N70815 = false
-			if (!jt(jb((l_index < l_totalFrames)))) {
-				break
-			}
-			jr_aset(l_imageArray, l_index, jm_createRotatedImage_2__hOI(l_imageRotationUtil, l_image, ji((l_index * l_angleIncrement))))
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return l_imageArray
+fn ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int(this: i64, p_image: i64, p_angleIncrement: i64, p_totalAngle: i64): i64 {
+    mut l_image := i64(p_image)
+    _ = l_image
+    mut l_angleIncrement := i64(p_angleIncrement)
+    _ = l_angleIncrement
+    mut l_totalAngle := i64(p_totalAngle)
+    _ = l_totalAngle
+        mut l_imageRotationUtil := i64(ImageRotationUtil__s_getInstance_0())
+        _ = l_imageRotationUtil
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_totalFrames := i64(jidiv(l_totalAngle, l_angleIncrement))
+        _ = l_totalFrames
+        mut l_imageArray := i64(jr_newArray(l_totalFrames))
+        _ = l_imageArray
+        if (jexc != 0) {
+    return 0
+    }
+        jr_aset(l_imageArray, 0, l_image)
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(1)
+        _ = l_index
+            mut jfirst_N70850 := true
+_ = jfirst_N70850
+            for {
+                if (!jfirst_N70850) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N70850 = false
+                if (!jt(jb(l_index < l_totalFrames))) {
+                    break
+                }
+            jr_aset(l_imageArray, l_index, jm_createRotatedImage_2__hOI__xImage_int(l_imageRotationUtil, l_image, ji(l_index * l_angleIncrement)))
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        return l_imageArray
 }
 

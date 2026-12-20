@@ -1,65 +1,79 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage org.allbinary
+
 // jclass AndroidUtil extends Object
 let mut AndroidUtil__sinit: i64 = i64(0)
 let mut AndroidUtil__sv_NULL_ACTIVITY: i64 = i64(0)
 fn AndroidUtil__sget_NULL_ACTIVITY(): i64 {
-	AndroidUtil__clinit()
-	return AndroidUtil__sv_NULL_ACTIVITY
+    AndroidUtil__clinit()
+    return AndroidUtil__sv_NULL_ACTIVITY
 }
 fn AndroidUtil__sset_NULL_ACTIVITY(v: i64): i64 {
-	AndroidUtil__clinit()
-	AndroidUtil__sv_NULL_ACTIVITY = v
-	return v
+    AndroidUtil__clinit()
+    AndroidUtil__sv_NULL_ACTIVITY = v
+    return v
 }
 let mut AndroidUtil__sv_version: i64 = i64(0)
 fn AndroidUtil__sget_version(): i64 {
-	AndroidUtil__clinit()
-	return AndroidUtil__sv_version
+    AndroidUtil__clinit()
+    return AndroidUtil__sv_version
 }
 fn AndroidUtil__sset_version(v: i64): i64 {
-	AndroidUtil__clinit()
-	AndroidUtil__sv_version = v
-	return v
+    AndroidUtil__clinit()
+    AndroidUtil__sv_version = v
+    return v
 }
 fn AndroidUtil__clinit(): i64 {
-	if (AndroidUtil__sinit != 0) {
-		return 0
-	}
-	AndroidUtil__sinit = 1
-	Object__clinit()
-	AndroidUtil__sv_NULL_ACTIVITY = Activity__new_0()
-	AndroidUtil__sv_version = Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION()))
-	return 0
+    if (AndroidUtil__sinit != 0) {
+        return 0
+    }
+    AndroidUtil__sinit = 1
+    Object__clinit()
+    AndroidUtil__sv_NULL_ACTIVITY = Activity__new_0()
+    AndroidUtil__sv_version = Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION()))
+    return 0
 }
 fn AndroidUtil__initFields(this: i64): i64 {
-	return 0
+    return 0
 }
 fn AndroidUtil__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return AndroidUtil__initFields(this)
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return AndroidUtil__initFields(this)
 }
 fn AndroidUtil__new_0(): i64 {
-	AndroidUtil__clinit()
-	mut this := i64(jnew(jcid_AndroidUtil, jsize_AndroidUtil))
-	_ = this
-	AndroidUtil__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    AndroidUtil__clinit()
+    mut this := i64(jnew(jcid_AndroidUtil, jsize_AndroidUtil))
+    _ = this
+    AndroidUtil__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
 fn AndroidUtil__s_isMemoryRestrictive_0(): i64 {
-	AndroidUtil__clinit()
-	if jt(jb((AndroidUtil__sget_version() < 30))) {
-		return 1
-	}
-	return 0
+    AndroidUtil__clinit()
+        if jt(jb(AndroidUtil__sget_version() < 30)) {
+            return 1
+        }
+        return 0
 }
 fn AndroidUtil__s_isAndroid_0(): i64 {
-	AndroidUtil__clinit()
-	return 1
+    AndroidUtil__clinit()
+        return 1
 }
 

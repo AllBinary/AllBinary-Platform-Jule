@@ -1,105 +1,119 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage org.allbinary.logic.java.anyType
+
 // jclass MethodUtil extends Object
 let mut MethodUtil__sinit: i64 = i64(0)
 fn MethodUtil__clinit(): i64 {
-	if (MethodUtil__sinit != 0) {
-		return 0
-	}
-	MethodUtil__sinit = 1
-	Object__clinit()
-	return 0
+    if (MethodUtil__sinit != 0) {
+        return 0
+    }
+    MethodUtil__sinit = 1
+    Object__clinit()
+    return 0
 }
 fn MethodUtil__initFields(this: i64): i64 {
-	return 0
+    return 0
 }
 fn MethodUtil__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	MethodUtil__initFields(this)
-	return 0
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    MethodUtil__initFields(this)
+    return 0
 }
 fn MethodUtil__new_0(): i64 {
-	MethodUtil__clinit()
-	mut this := i64(jnew(jcid_MethodUtil, jsize_MethodUtil))
-	_ = this
-	MethodUtil__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    MethodUtil__clinit()
+    mut this := i64(jnew(jcid_MethodUtil, jsize_MethodUtil))
+    _ = this
+    MethodUtil__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
 fn MethodUtil__s_viewAll_2__pOS(p_myClass: i64, p_lineBreak: i64): i64 {
-	MethodUtil__clinit()
-	mut l_myClass := i64(p_myClass)
-	_ = l_myClass
-	mut l_lineBreak := i64(p_lineBreak)
-	_ = l_lineBreak
-	mut l_stringBuffer := i64(StringMaker__new_0())
-	_ = l_stringBuffer
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_method := i64(jm_getMethods_0(l_myClass))
-	_ = l_method
-	if (jexc != 0) {
-		return 0
-	}
-	jm_append_1__hS(l_stringBuffer, jr_str("Methods: "))
-	if (jexc != 0) {
-		return 0
-	}
-	jm_append_1__hS(l_stringBuffer, l_lineBreak)
-	if (jexc != 0) {
-		return 0
-	}
-	{
-		mut l_index := i64(0)
-		_ = l_index
-		mut jfirst_N67152 := true
-		_ = jfirst_N67152
-		for {
-			if (!jfirst_N67152) {
-				l_index = ji((l_index + 1))
-			}
-			jfirst_N67152 = false
-			if (!jt(jb((l_index < jr_alen(l_method))))) {
-				break
-			}
-			jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getReturnType_0(jr_aget(l_method, l_index))))
-			if (jexc != 0) {
-				break
-			}
-			jm_append_1__hS(l_stringBuffer, jr_str(" "))
-			if (jexc != 0) {
-				break
-			}
-			jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_method, l_index)))
-			if (jexc != 0) {
-				break
-			}
-			jm_append_1__hS(l_stringBuffer, jr_str("("))
-			if (jexc != 0) {
-				break
-			}
-			ParamsUtil__s_viewParams_1__hU(jm_getParameterTypes_0(jr_aget(l_method, l_index)))
-			if (jexc != 0) {
-				break
-			}
-			jm_append_1__hS(l_stringBuffer, jr_str(")"))
-			if (jexc != 0) {
-				break
-			}
-			jm_append_1__hS(l_stringBuffer, l_lineBreak)
-			if (jexc != 0) {
-				break
-			}
-		}
-	}
-	if (jexc != 0) {
-		return 0
-	}
-	return jm_toString_0(l_stringBuffer)
+    MethodUtil__clinit()
+    mut l_myClass := i64(p_myClass)
+    _ = l_myClass
+    mut l_lineBreak := i64(p_lineBreak)
+    _ = l_lineBreak
+        mut l_stringBuffer := i64(StringMaker__new_0())
+        _ = l_stringBuffer
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_method := i64(jm_getMethods_0(l_myClass))
+        _ = l_method
+        if (jexc != 0) {
+    return 0
+    }
+        jm_append_1__hS(l_stringBuffer, jr_str("Methods: "))
+        if (jexc != 0) {
+    return 0
+    }
+        jm_append_1__hS(l_stringBuffer, l_lineBreak)
+        if (jexc != 0) {
+    return 0
+    }
+        {
+            mut l_index := i64(0)
+        _ = l_index
+            mut jfirst_N67638 := true
+_ = jfirst_N67638
+            for {
+                if (!jfirst_N67638) {
+                    l_index = ji(l_index + 1)
+                }
+                jfirst_N67638 = false
+                if (!jt(jb(l_index < jr_alen(l_method)))) {
+                    break
+                }
+            jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getReturnType_0(jr_aget(l_method, l_index))))
+            if (jexc != 0) {
+    break
+    }
+            jm_append_1__hS(l_stringBuffer, jr_str(" "))
+            if (jexc != 0) {
+    break
+    }
+            jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_method, l_index)))
+            if (jexc != 0) {
+    break
+    }
+            jm_append_1__hS(l_stringBuffer, jr_str("("))
+            if (jexc != 0) {
+    break
+    }
+            ParamsUtil__s_viewParams_1__hU(jm_getParameterTypes_0(jr_aget(l_method, l_index)))
+            if (jexc != 0) {
+    break
+    }
+            jm_append_1__hS(l_stringBuffer, jr_str(")"))
+            if (jexc != 0) {
+    break
+    }
+            jm_append_1__hS(l_stringBuffer, l_lineBreak)
+            if (jexc != 0) {
+    break
+    }
+            }
+        }
+        if (jexc != 0) {
+    return 0
+    }
+        return jm_toString_0(l_stringBuffer)
 }
 

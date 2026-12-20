@@ -1,147 +1,161 @@
+//
+// AllBinary Open License Version 1
+// Copyright (c) 2011 AllBinary
+// 
+// By agreeing to this license you and any business entity you represent are
+// legally bound to the AllBinary Open License Version 1 legal agreement.
+// 
+// You may obtain the AllBinary Open License Version 1 legal agreement from
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// 
+// Created By: Travis Berthelot
+//  
+// Generated Code Do Not Modify
 // jpackage org.allbinary.media.image
+
 // jclass ImageCopyUtil extends Object
 // jfield ImageCopyUtil logUtil imageCreationUtil anchor
 let mut ImageCopyUtil__sinit: i64 = i64(0)
 let mut ImageCopyUtil__sv_instance: i64 = i64(0)
 fn ImageCopyUtil__sget_instance(): i64 {
-	ImageCopyUtil__clinit()
-	return ImageCopyUtil__sv_instance
+    ImageCopyUtil__clinit()
+    return ImageCopyUtil__sv_instance
 }
 fn ImageCopyUtil__sset_instance(v: i64): i64 {
-	ImageCopyUtil__clinit()
-	ImageCopyUtil__sv_instance = v
-	return v
+    ImageCopyUtil__clinit()
+    ImageCopyUtil__sv_instance = v
+    return v
 }
 fn ImageCopyUtil__clinit(): i64 {
-	if (ImageCopyUtil__sinit != 0) {
-		return 0
-	}
-	ImageCopyUtil__sinit = 1
-	Object__clinit()
-	ImageCopyUtil__sv_instance = ImageCopyUtil__new_0()
-	return 0
+    if (ImageCopyUtil__sinit != 0) {
+        return 0
+    }
+    ImageCopyUtil__sinit = 1
+    Object__clinit()
+    ImageCopyUtil__sv_instance = ImageCopyUtil__new_0()
+    return 0
 }
 fn ImageCopyUtil__initFields(this: i64): i64 {
-	ImageCopyUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	ImageCopyUtil__uset_imageCreationUtil(this, ImageCreationUtil__s_getInstance_0())
-	if (jexc != 0) {
-		return 0
-	}
-	ImageCopyUtil__uset_anchor(this, Anchor__sget_TOP_LEFT())
-	if (jexc != 0) {
-		return 0
-	}
-	return 0
+    ImageCopyUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    ImageCopyUtil__uset_imageCreationUtil(this, ImageCreationUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    ImageCopyUtil__uset_anchor(this, Anchor__sget_TOP_LEFT())
+    if (jexc != 0) {
+        return 0
+    }
+    return 0
 }
 fn ImageCopyUtil__s_getInstance_0(): i64 {
-	ImageCopyUtil__clinit()
-	return ImageCopyUtil__sget_instance()
+    ImageCopyUtil__clinit()
+        return ImageCopyUtil__sget_instance()
 }
 fn ImageCopyUtil__init_0(this: i64): i64 {
-	Object__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	ImageCopyUtil__initFields(this)
-	return 0
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    ImageCopyUtil__initFields(this)
+    return 0
 }
 fn ImageCopyUtil__new_0(): i64 {
-	ImageCopyUtil__clinit()
-	mut this := i64(jnew(jcid_ImageCopyUtil, jsize_ImageCopyUtil))
-	_ = this
-	ImageCopyUtil__init_0(this)
-	if (jexc != 0) {
-		return 0
-	}
-	return this
+    ImageCopyUtil__clinit()
+    mut this := i64(jnew(jcid_ImageCopyUtil, jsize_ImageCopyUtil))
+    _ = this
+    ImageCopyUtil__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
 }
-fn ImageCopyUtil__m_createImageForRotation_1__pO(this: i64, p_originalImage: i64): i64 {
-	mut l_originalImage := i64(p_originalImage)
-	_ = l_originalImage
-	return jm_createImage_1__hO(this, l_originalImage)
+fn ImageCopyUtil__m_createImageForRotation_1__pO__xImage(this: i64, p_originalImage: i64): i64 {
+    mut l_originalImage := i64(p_originalImage)
+    _ = l_originalImage
+        return jm_createImage_1__hO__xImage(this, l_originalImage)
 }
-fn ImageCopyUtil__m_createImage_1__pO(this: i64, p_originalImage: i64): i64 {
-	mut l_originalImage := i64(p_originalImage)
-	_ = l_originalImage
-	mut l_image := i64(jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage)))
-	_ = l_image
-	if (jexc != 0) {
-		return 0
-	}
-	if jt(jm_isMutable_0(l_image)) {
-		jm_drawImage_4__hOIII(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageCopyUtil__uget_anchor(this))
-		if (jexc != 0) {
-			return 0
-		}
-		return l_image
-	} else {
-		jthrow(Exception__new_1(jr_str("Not Mutable")))
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	return 0
+fn ImageCopyUtil__m_createImage_1__pO__xImage(this: i64, p_originalImage: i64): i64 {
+    mut l_originalImage := i64(p_originalImage)
+    _ = l_originalImage
+        mut l_image := i64(jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage)))
+        _ = l_image
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jm_isMutable_0(l_image)) {
+            jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageCopyUtil__uget_anchor(this))
+            if (jexc != 0) {
+    return 0
+    }
+            return l_image
+        } else {
+            jthrow(Exception__new_1(jr_str("Not Mutable")))
+            if (jexc != 0) {
+    return 0
+    }
+        }
+    return 0
 }
-fn ImageCopyUtil__m_createImageScale_3__pODZ(this: i64, p_originalImage: i64, p_canvasScale: i64, p_resize: i64): i64 {
-	mut l_originalImage := i64(p_originalImage)
-	_ = l_originalImage
-	mut l_canvasScale := i64(p_canvasScale)
-	_ = l_canvasScale
-	mut l_resize := i64(p_resize)
-	_ = l_resize
-	mut l_newWidth := i64(jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0(l_originalImage)))) * jf(l_canvasScale)))))))
-	_ = l_newWidth
-	if (jexc != 0) {
-		return 0
-	}
-	mut l_newHeight := i64(jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getHeight_0(l_originalImage)))) * jf(l_canvasScale)))))))
-	_ = l_newHeight
-	if (jexc != 0) {
-		return 0
-	}
-	if jt(l_resize) {
-		if jt(jb((l_newWidth < l_newHeight))) {
-			l_newWidth = l_newHeight
-		}
-		if jt(jb((l_newHeight < l_newWidth))) {
-			l_newHeight = l_newWidth
-		}
-	}
-	mut l_image := i64(jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), l_newWidth, l_newHeight))
-	_ = l_image
-	if (jexc != 0) {
-		return 0
-	}
-	if jt(jm_isMutable_0(l_image)) {
-		mut l_halfWidthDelta := i64(jidiv((ji((l_newWidth - jm_getWidth_0(l_originalImage)))), 2))
-		_ = l_halfWidthDelta
-		if (jexc != 0) {
-			return 0
-		}
-		mut l_halfHeightDelta := i64(jidiv((ji((l_newHeight - jm_getHeight_0(l_originalImage)))), 2))
-		_ = l_halfHeightDelta
-		if (jexc != 0) {
-			return 0
-		}
-		mut l_graphics := i64(jm_getGraphics_0(l_image))
-		_ = l_graphics
-		if (jexc != 0) {
-			return 0
-		}
-		jm_drawImage_4__hOIII(l_graphics, l_originalImage, l_halfWidthDelta, l_halfHeightDelta, ImageCopyUtil__uget_anchor(this))
-		if (jexc != 0) {
-			return 0
-		}
-		return l_image
-	} else {
-		jthrow(Exception__new_1(jr_str("Not Mutable")))
-		if (jexc != 0) {
-			return 0
-		}
-	}
-	return 0
+fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_originalImage: i64, p_canvasScale: i64, p_resize: i64): i64 {
+    mut l_originalImage := i64(p_originalImage)
+    _ = l_originalImage
+    mut l_canvasScale := i64(p_canvasScale)
+    _ = l_canvasScale
+    mut l_resize := i64(p_resize)
+    _ = l_resize
+        mut l_newWidth := i64(jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getWidth_0(l_originalImage)))) * jf(l_canvasScale))))))
+        _ = l_newWidth
+        if (jexc != 0) {
+    return 0
+    }
+        mut l_newHeight := i64(jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getHeight_0(l_originalImage)))) * jf(l_canvasScale))))))
+        _ = l_newHeight
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(l_resize) {
+            if jt(jb(l_newWidth < l_newHeight)) {
+                l_newWidth = l_newHeight
+            }
+            if jt(jb(l_newHeight < l_newWidth)) {
+                l_newHeight = l_newWidth
+            }
+        }
+        mut l_image := i64(jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), l_newWidth, l_newHeight))
+        _ = l_image
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jm_isMutable_0(l_image)) {
+            mut l_halfWidthDelta := i64(jidiv((ji(l_newWidth - jm_getWidth_0(l_originalImage))), 2))
+            _ = l_halfWidthDelta
+            if (jexc != 0) {
+    return 0
+    }
+            mut l_halfHeightDelta := i64(jidiv((ji(l_newHeight - jm_getHeight_0(l_originalImage))), 2))
+            _ = l_halfHeightDelta
+            if (jexc != 0) {
+    return 0
+    }
+            mut l_graphics := i64(jm_getGraphics_0(l_image))
+            _ = l_graphics
+            if (jexc != 0) {
+    return 0
+    }
+            jm_drawImage_4__hOIII__xImage_int_int_int(l_graphics, l_originalImage, l_halfWidthDelta, l_halfHeightDelta, ImageCopyUtil__uget_anchor(this))
+            if (jexc != 0) {
+    return 0
+    }
+            return l_image
+        } else {
+            jthrow(Exception__new_1(jr_str("Not Mutable")))
+            if (jexc != 0) {
+    return 0
+    }
+        }
+    return 0
 }
 
