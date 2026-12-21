@@ -107,15 +107,18 @@ fn AdjustedCircleAnimation__m_initXY_2__pII(this: i64, p_xAdjustment: i64, p_yAd
 fn AdjustedCircleAnimation__m_init_1__pI(this: i64, p_innerWidth: i64): i64 {
     mut l_innerWidth := i64(p_innerWidth)
     _ = l_innerWidth
-        if jt(AndroidUtil__s_isAndroid_0()) {
+        if jr_test(AndroidUtil__s_isAndroid_0()) {
             mut l_widthPortion := i64((jidiv((ji((jidiv(l_innerWidth, 3)) * 10)), 7)))
             _ = l_widthPortion
             AdjustedCircleAnimation__uset_xAdjustment(this, ji(0 - (ji((jishr(AdjustedCircleAnimation__uget_width(this), 1)) - l_widthPortion))))
             AdjustedCircleAnimation__uset_yAdjustment(this, AdjustedCircleAnimation__uget_xAdjustment(this))
-        } else {
+        } else if jexc == 0 {
             AdjustedCircleAnimation__uset_xAdjustment(this, ji(0 - (ji((jishr(AdjustedCircleAnimation__uget_width(this), 1)) - l_innerWidth))))
             AdjustedCircleAnimation__uset_yAdjustment(this, AdjustedCircleAnimation__uget_xAdjustment(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
@@ -129,7 +132,7 @@ fn AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_gr
         if (jexc != 0) {
     return 0
     }
-        jm_drawArc_6__hIIUUIU(l_graphics, ji(l_x + AdjustedCircleAnimation__uget_xAdjustment(this)), ji(l_y + AdjustedCircleAnimation__uget_yAdjustment(this)), AdjustedCircleAnimation__uget_width(this), AdjustedCircleAnimation__uget_height(this), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE(this))
+        jm_drawArc_6__hIIIIII(l_graphics, ji(l_x + AdjustedCircleAnimation__uget_xAdjustment(this)), ji(l_y + AdjustedCircleAnimation__uget_yAdjustment(this)), AdjustedCircleAnimation__uget_width(this), AdjustedCircleAnimation__uget_height(this), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE(this))
         if (jexc != 0) {
     return 0
     }

@@ -72,7 +72,7 @@ _ = jfirst_N70471
                     l_index = ji(l_index + 1)
                 }
                 jfirst_N70471 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                     break
                 }
             mut l_childNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -80,7 +80,7 @@ _ = jfirst_N70471
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_TYPE()) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_TYPE()) == 0)) {
                 mut l_nextImageTypeString := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode))
                 _ = l_nextImageTypeString
                 if (jexc != 0) {
@@ -90,12 +90,15 @@ _ = jfirst_N70471
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_str("ImageTypes Unknown Node")))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -125,17 +128,17 @@ fn ImageTypes__s_valueOf_1__pA(p_anyType: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70899 := true
-_ = jfirst_N70899
+            mut jfirst_N70910 := true
+_ = jfirst_N70910
             for {
-                if (!jfirst_N70899) {
+                if (!jfirst_N70910) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70899 = false
-                if (!jt(jb(l_index < jr_alen(l_anyType)))) {
+                jfirst_N70910 = false
+                if (!jr_test(jb(l_index < jr_alen(l_anyType)))) {
                     break
                 }
-            mut l_imageType := i64(InputImageType__s_getInstance_1__hO__xString(jr_aget(l_anyType, l_index)))
+            mut l_imageType := i64(InputImageType__s_getInstance_1__hS(jr_aget(l_anyType, l_index)))
             _ = l_imageType
             if (jexc != 0) {
     break
@@ -170,14 +173,14 @@ fn ImageTypes__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71336 := true
-_ = jfirst_N71336
+            mut jfirst_N71359 := true
+_ = jfirst_N71359
             for {
-                if (!jfirst_N71336) {
+                if (!jfirst_N71359) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71336 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71359 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_imageType := i64(jm_get_1__hI(ImageTypes__uget_vector(this), l_index))
@@ -214,14 +217,14 @@ fn ImageTypes__m_toString_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71756 := true
-_ = jfirst_N71756
+            mut jfirst_N71788 := true
+_ = jfirst_N71788
             for {
-                if (!jfirst_N71756) {
+                if (!jfirst_N71788) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71756 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71788 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_imageType := i64(jm_get_1__hI(ImageTypes__uget_vector(this), l_index))
@@ -233,7 +236,7 @@ _ = jfirst_N71756
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_index < ji(l_size - 1))) {
+            if jr_test(jb(l_index < ji(l_size - 1))) {
                 jm_append_1__hS(l_stringBuffer, jr_str(", "))
             if (jexc != 0) {
     break

@@ -130,14 +130,14 @@ fn SpriteSplitterImageJPanel__m_initComponents_0(this: i64): i64 {
         {
             mut l_index := i64(1)
         _ = l_index
-            mut jfirst_N80806 := true
-_ = jfirst_N80806
+            mut jfirst_N80863 := true
+_ = jfirst_N80863
             for {
-                if (!jfirst_N80806) {
+                if (!jfirst_N80863) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N80806 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N80863 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(l_animationStringArray2, ji(l_index - 1), jr_strOfLong(l_index))
@@ -169,14 +169,14 @@ _ = jfirst_N80806
         {
             mut l_index := i64(1)
         _ = l_index
-            mut jfirst_N81137 := true
-_ = jfirst_N81137
+            mut jfirst_N81210 := true
+_ = jfirst_N81210
             for {
-                if (!jfirst_N81137) {
+                if (!jfirst_N81210) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81137 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N81210 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(l_animationStringArray, ji(l_index - 1), jr_strOfLong(l_index))
@@ -387,11 +387,11 @@ fn SpriteSplitterImageJPanel__m_spriteTypeJComboBoxActionPerformed_1__pO__xActio
         if (jexc != 0) {
     return 0
     }
-        jm_setText_1__hU(SpriteSplitterImageJPanel__uget_jLabel1(this), jr_aget(jgetf_ANIMATIONS_LABELS(l_spriteSplitterUtil), jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(this))))
+        jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel1(this), jr_aget(jgetf_ANIMATIONS_LABELS(l_spriteSplitterUtil), jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(this))))
         if (jexc != 0) {
     return 0
     }
-        jm_setText_1__hU(SpriteSplitterImageJPanel__uget_jLabel2(this), jr_aget(jgetf_ANIMATIONS_LABELS(l_spriteSplitterUtil), ji(jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(this)) + 1)))
+        jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel2(this), jr_aget(jgetf_ANIMATIONS_LABELS(l_spriteSplitterUtil), ji(jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox(this)) + 1)))
         if (jexc != 0) {
     return 0
     }
@@ -447,7 +447,7 @@ fn SpriteSplitterImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int(this: i
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isSelected_0(SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox(this)))) {
+        if jr_test(jnot(jm_isSelected_0(SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox(this)))) {
             mut l_filePath := i64(jm_getAbsolutePath_0(l_file))
             _ = l_filePath
             if (jexc != 0) {
@@ -467,6 +467,9 @@ fn SpriteSplitterImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int(this: i
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_isWritten := i64(ImageIO__s_write_3__hOSO__xRenderedImage_String_File(SpriteSplitterImageJPanel__uget_result(this), jgetf_PNG(SpriteSplitterImageJPanel__uget_imageStrings(this)), l_file))
         _ = l_isWritten
         if (jexc != 0) {
@@ -519,37 +522,37 @@ fn SpriteSplitterImageJPanel_1__m_run_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                    mut l_totalFrames := i64(Integer__s_valueOf_1__hO__xString(jm_getSelectedItem_0(SpriteSplitterImageJPanel_1__uget_totalFramesJComboBox(this))))
+                    mut l_totalFrames := i64(Integer__s_valueOfString_1(jm_getSelectedItem_0(SpriteSplitterImageJPanel_1__uget_totalFramesJComboBox(this))))
                     _ = l_totalFrames
                     if (jexc != 0) {
     break
     }
-                    mut l_totalAnimations := i64(Integer__s_valueOf_1__hO__xString(jm_getSelectedItem_0(SpriteSplitterImageJPanel_1__uget_totalAnimationsJComboBox(this))))
+                    mut l_totalAnimations := i64(Integer__s_valueOfString_1(jm_getSelectedItem_0(SpriteSplitterImageJPanel_1__uget_totalAnimationsJComboBox(this))))
                     _ = l_totalAnimations
                     if (jexc != 0) {
     break
     }
-                    mut l_widthReduction := i64(Integer__s_valueOfString_1(jm_getText_0(SpriteSplitterImageJPanel_1__uget_widthReductionTextField(this))))
+                    mut l_widthReduction := i64(jm_intValue_0(Integer__s_valueOfString_1(jm_getText_0(SpriteSplitterImageJPanel_1__uget_widthReductionTextField(this)))))
                     _ = l_widthReduction
                     if (jexc != 0) {
     break
     }
-                    mut l_heightReduction := i64(Integer__s_valueOfString_1(jm_getText_0(SpriteSplitterImageJPanel_1__uget_heightReductionTextField(this))))
+                    mut l_heightReduction := i64(jm_intValue_0(Integer__s_valueOfString_1(jm_getText_0(SpriteSplitterImageJPanel_1__uget_heightReductionTextField(this)))))
                     _ = l_heightReduction
                     if (jexc != 0) {
     break
     }
-                    mut l_increaseWidth := i64(Integer__s_valueOfString_1(jm_getText_0(SpriteSplitterImageJPanel_1__uget_increaseWidthTextField(this))))
+                    mut l_increaseWidth := i64(jm_intValue_0(Integer__s_valueOfString_1(jm_getText_0(SpriteSplitterImageJPanel_1__uget_increaseWidthTextField(this)))))
                     _ = l_increaseWidth
                     if (jexc != 0) {
     break
     }
-                    mut l_increaseHeight := i64(Integer__s_valueOfString_1(jm_getText_0(SpriteSplitterImageJPanel_1__uget_increaseHeightTextField(this))))
+                    mut l_increaseHeight := i64(jm_intValue_0(Integer__s_valueOfString_1(jm_getText_0(SpriteSplitterImageJPanel_1__uget_increaseHeightTextField(this)))))
                     _ = l_increaseHeight
                     if (jexc != 0) {
     break
     }
-                    jm_process_9__hUOOIIIISO(l_spriteSplitterUtil, jm_getImageProcessorInput_0(SpriteSplitterImageJPanel_1__uget_jouter(this)), l_totalFrames, l_totalAnimations, l_widthReduction, l_heightReduction, l_increaseWidth, l_increaseHeight, l_spriteType, SpriteSplitterImageJPanel_1__uget_jouter(this))
+                    jm_process_9__hUIIIIIISO(l_spriteSplitterUtil, jm_getImageProcessorInput_0(SpriteSplitterImageJPanel_1__uget_jouter(this)), jm_intValue_0(l_totalFrames), jm_intValue_0(l_totalAnimations), l_widthReduction, l_heightReduction, l_increaseWidth, l_increaseHeight, l_spriteType, SpriteSplitterImageJPanel_1__uget_jouter(this))
                     if (jexc != 0) {
     break
     }
@@ -596,12 +599,15 @@ fn SpriteSplitterImageJPanel_2__new_1(p_jouter: i64): i64 {
 fn SpriteSplitterImageJPanel_2__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-                if jt(jb(SpriteSplitterImageJPanel_2__uget_result(this) != 0)) {
+                if jr_test(jb(SpriteSplitterImageJPanel_2__uget_result(this) != 0)) {
                     jm_drawImage_6__hUIIIIN(l_graphics, SpriteSplitterImageJPanel_2__uget_result(this), 0, 0, jm_getWidth_1__hN(SpriteSplitterImageJPanel_2__uget_result(this), 0), jm_getHeight_1__hN(SpriteSplitterImageJPanel_2__uget_result(this), 0), 0)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

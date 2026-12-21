@@ -55,7 +55,7 @@ fn TimeIntervalActionScriptCondition__init_1(this: i64, p_node: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_actionNode != 0)) {
+        if jr_test(jb(l_actionNode != 0)) {
             mut l_nodeList := i64(jm_getChildNodes_0(l_actionNode))
             _ = l_nodeList
             if (jexc != 0) {
@@ -64,14 +64,14 @@ fn TimeIntervalActionScriptCondition__init_1(this: i64, p_node: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N76370 := true
-_ = jfirst_N76370
+                mut jfirst_N76373 := true
+_ = jfirst_N76373
                 for {
-                    if (!jfirst_N76370) {
+                    if (!jfirst_N76373) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76370 = false
-                    if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                    jfirst_N76373 = false
+                    if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                         break
                     }
                 mut l_childNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -79,22 +79,25 @@ _ = jfirst_N76370
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), TimeIntervalActionScriptConditionData__sget_TIME()) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), TimeIntervalActionScriptConditionData__sget_TIME()) == 0)) {
                     mut l_interval := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode))
                     _ = l_interval
                     if (jexc != 0) {
     break
     }
-                    jm_setTimeDelayHelper_1__hO__xTimeDelayHelper(this, TimeDelayHelper__new_1(Integer__s_valueOfString_1(l_interval)))
+                    jm_setTimeDelayHelper_1__hO__xTimeDelayHelper(this, TimeDelayHelper__new_1(jm_intValue_0(Integer__s_valueOfString_1(l_interval))))
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jthrow(Exception__new_1(jr_str("Time Interval Action Script Condition Unknown Node")))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -216,13 +219,16 @@ fn TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isTimeTNT_0(l_timeHelper)) {
+        if jr_test(jm_isTimeTNT_0(l_timeHelper)) {
             jm_setStartTimeTNT_0(l_timeHelper)
             if (jexc != 0) {
     return 0
     }
             return BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong(this, l_frame)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 

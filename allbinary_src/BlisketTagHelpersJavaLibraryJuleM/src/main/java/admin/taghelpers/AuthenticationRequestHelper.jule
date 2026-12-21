@@ -93,13 +93,13 @@ fn AuthenticationRequestHelper__new_b_2(p_hashMap: i64, p_httpServletRequest: i6
     return this
 }
 fn AuthenticationRequestHelper__m_generateNewPassword_0(this: i64): i64 {
-        if jt(jb(jt(jb(AuthenticationRequestHelper__uget_weblisketSession(this) != 0)) && jt(jb(jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this)) != 0)))) {
+        if jr_test(jb(jt(jb(AuthenticationRequestHelper__uget_weblisketSession(this) != 0)) && jt(jb(jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this)) != 0)))) {
             mut l_startIndex := i64(jm_length_0(jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this))))
             _ = l_startIndex
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_startIndex >= 8)) {
+            if jr_test(jb(l_startIndex >= 8)) {
                 return jm_substring_1__hI(jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this)), ji(l_startIndex - 8))
             } else {
                 jthrow(Exception__new_1(jr_str("Error Generating New Password")))
@@ -107,12 +107,15 @@ fn AuthenticationRequestHelper__m_generateNewPassword_0(this: i64): i64 {
     return 0
     }
             }
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("No Session Available For Generating New Password")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AuthenticationRequestHelper__m_newPassword_0(this: i64): i64 {
@@ -127,12 +130,15 @@ fn AuthenticationRequestHelper__m_newPassword_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_concat(jr_str("Generating New Password For: "), l_userName), this, jr_str("newPassword()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_userEntityInterface := i64(UserEntityFactory__s_getInstance_0())
             _ = l_userEntityInterface
             if (jexc != 0) {
@@ -143,17 +149,31 @@ fn AuthenticationRequestHelper__m_newPassword_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getMainEmail_0(l_userInterface), l_email) != 0)) {
-                if jt(jb(jt(jb(jm_getSecondaryEmail_0(l_userInterface) != 0)) && jt(jb(jm_compareTo_1__hS(jm_getSecondaryEmail_0(l_userInterface), l_email) != 0)))) {
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getMainEmail_0(l_userInterface), l_email) != 0)) {
+                if jr_test(jb(jt(jb(jm_getSecondaryEmail_0(l_userInterface) != 0)) && jt(jb(jm_compareTo_1__hS(jm_getSecondaryEmail_0(l_userInterface), l_email) != 0)))) {
+                    if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                         jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_str("Requested Email Is Not In User Profile"), this, jr_str("newPassword()"))
                         if (jexc != 0) {
     break
     }
                     }
-                    return 0
+                    if (jexc != 0) {
+    break
+    }
+                    mut jret_N74569 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N74569
+if (jexc != 0) {
+    break
+    }
+return jret_N74569
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_newPassword := i64(jm_generateNewPassword_0(this))
             _ = l_newPassword
             if (jexc != 0) {
@@ -176,25 +196,36 @@ fn AuthenticationRequestHelper__m_newPassword_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_concat(jr_str("Generated New Password For: "), l_userName), this, jr_str("newPassword()"))
                 if (jexc != 0) {
     break
     }
             }
-            return 1
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N74935 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N74935
+if (jexc != 0) {
+    break
+    }
+return jret_N74935
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AuthenticationRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings(this)), this, jr_str("newPassword()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -223,35 +254,60 @@ fn AuthenticationRequestHelper__m_changePassword_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_concat(jr_str("Changing Password For User: "), l_userName), this, jr_str("changePassword()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_password := i64(Password__new_1(l_newPassword))
             _ = l_password
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_booleanValue_0(jm_isValid_0(l_password)))) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jnot(jm_booleanValue_0(jm_isValid_0(l_password)))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_str("New Password Is Not Valid"), this, jr_str("changePassword()"))
                     if (jexc != 0) {
     break
     }
                 }
-                return 0
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N75744 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N75744
+if (jexc != 0) {
+    break
+    }
+return jret_N75744
             }
-            if jt(jb(jm_compareTo_1__hS(l_newPassword, l_newReenteredPassword) != 0)) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jm_compareTo_1__hS(l_newPassword, l_newReenteredPassword) != 0)) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_str("New Password Fields Do Not Match"), this, jr_str("changePassword()"))
                     if (jexc != 0) {
     break
     }
                 }
-                return 0
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N75915 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N75915
+if (jexc != 0) {
+    break
+    }
+return jret_N75915
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_sessionPassword := i64(jm_getPassword_0(AuthenticationRequestHelper__uget_weblisketSession(this)))
             _ = l_sessionPassword
             if (jexc != 0) {
@@ -272,13 +328,16 @@ fn AuthenticationRequestHelper__m_changePassword_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0)) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jb(jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0)) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_str("Authentication Successful"), this, jr_str("changePassword()"))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 mut l_newPasswordHashMap := i64(jm_toHashMap_1__hN(l_password, 0))
                 _ = l_newPasswordHashMap
                 if (jexc != 0) {
@@ -292,27 +351,46 @@ fn AuthenticationRequestHelper__m_changePassword_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                return 1
+                mut jret_N76460 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N76460
+if (jexc != 0) {
+    break
+    }
+return jret_N76460
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_str("Authentication Failed"), this, jr_str("changePassword()"))
                 if (jexc != 0) {
     break
     }
             }
-            return 0
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N76583 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N76583
+if (jexc != 0) {
+    break
+    }
+return jret_N76583
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AuthenticationRequestHelper__uget_logUtil(this), jr_str("Authentication Failed"), this, jr_str("changePassword()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -337,15 +415,26 @@ fn AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArray
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getRole_0(l_userInterface) == 0)) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jb(jm_getRole_0(l_userInterface) == 0)) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Role is null: "), jr_strOf(jm_getRole_0(l_userInterface))), jr_str(" Valid Roles: ")), jm_toString_0(l_roles)), this, jr_str("isRoleValid()"))
                     if (jexc != 0) {
     break
     }
                 }
-                return 0
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N77089 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N77089
+if (jexc != 0) {
+    break
+    }
+return jret_N77089
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_basicUserRoleArray := i64(jm_toArray_0(l_roles))
             _ = l_basicUserRoleArray
             if (jexc != 0) {
@@ -356,14 +445,14 @@ fn AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArray
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77137 := true
-_ = jfirst_N77137
+                mut jfirst_N77216 := true
+_ = jfirst_N77216
                 for {
-                    if (!jfirst_N77137) {
+                    if (!jfirst_N77216) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77137 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N77216 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_nextRole := i64(jr_aget(l_basicUserRoleArray, l_index))
@@ -371,7 +460,7 @@ _ = jfirst_N77137
                 if (jexc != 0) {
     break
     }
-                if jt(jm_equals_1__hO__xBasicUserRole(jm_getBasicUserRole_0(jm_getRole_0(l_userInterface)), l_nextRole)) {
+                if jr_test(jm_equals_1__hO__xBasicUserRole(jm_getBasicUserRole_0(jm_getRole_0(l_userInterface)), l_nextRole)) {
                     jm_validateSession_1__hO__xWeblisketSessionInterface(l_userInterface, AuthenticationRequestHelper__uget_weblisketSession(this))
                     if (jexc != 0) {
     break
@@ -384,14 +473,22 @@ _ = jfirst_N77137
                     if (jexc != 0) {
     break
     }
-                    return 1
+                    mut jret_N77473 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N77473
+if (jexc != 0) {
+    break
+    }
+return jret_N77473
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_stringBuffer := i64(StringMaker__new_0())
                 _ = l_stringBuffer
                 if (jexc != 0) {
@@ -418,19 +515,30 @@ _ = jfirst_N77137
     break
     }
             }
-            return 0
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N77861 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N77861
+if (jexc != 0) {
+    break
+    }
+return jret_N77861
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AuthenticationRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings(this)), this, jr_str("isRoleValid()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0

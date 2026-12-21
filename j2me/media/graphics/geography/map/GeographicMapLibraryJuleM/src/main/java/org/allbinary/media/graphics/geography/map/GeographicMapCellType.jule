@@ -64,7 +64,7 @@ fn GeographicMapCellType__init_2(this: i64, p_type: i64, p_reset: i64): i64 {
     }
     GeographicMapCellType__initFields(this)
         GeographicMapCellType__uset_type(this, l_type)
-        if jt(jb(l_type != Integer__sget_MIN_VALUE())) {
+        if jr_test(jb(l_type != Integer__sget_MIN_VALUE())) {
             mut l_geographicMapCellTypeFactory := i64(GeographicMapCellTypeFactory__s_getInstance_0())
             _ = l_geographicMapCellTypeFactory
             if (jexc != 0) {
@@ -75,20 +75,26 @@ fn GeographicMapCellType__init_2(this: i64, p_type: i64, p_reset: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jb(jr_aget(l_geographicMapCellTypeArray, l_type) == 0)) || jt(jb(l_reset == 1)))) {
+            if jr_test(jb(jt(jb(jr_aget(l_geographicMapCellTypeArray, l_type) == 0)) || jt(jb(l_reset == 1)))) {
                 jr_aset(l_geographicMapCellTypeArray, l_type, this)
                 if (jexc != 0) {
     return 0
     }
-            } else {
-                if jt(jb(l_reset != (-1))) {
+            } else if jexc == 0 {
+                if jr_test(jb(l_reset != (-1))) {
                     jthrow(RuntimeException__new_0())
                     if (jexc != 0) {
     return 0
     }
                 }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GeographicMapCellType__new_2(p_type: i64, p_reset: i64): i64 {

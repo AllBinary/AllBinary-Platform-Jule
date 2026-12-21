@@ -75,14 +75,20 @@ fn TextFieldItemValidator__m_isValid_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt((jb(jt(jb(l_textLength == 0)) && jt(TextFieldItemValidator__uget_allowOnEmpty(this))))) || jt(jb(jt(jb(l_textLength > TextFieldItemValidator__uget_min(this))) && jt(jb(l_textLength < TextFieldItemValidator__uget_max(this))))))) {
-        } else {
-            if jt(jb(l_textLength < TextFieldItemValidator__uget_min(this))) {
+        if jr_test(jb(jt((jb(jt(jb(l_textLength == 0)) && jt(TextFieldItemValidator__uget_allowOnEmpty(this))))) || jt(jb(jt(jb(l_textLength > TextFieldItemValidator__uget_min(this))) && jt(jb(l_textLength < TextFieldItemValidator__uget_max(this))))))) {
+        } else if jexc == 0 {
+            if jr_test(jb(l_textLength < TextFieldItemValidator__uget_min(this))) {
                 l_result = jgetf_FALSE(l_booleanFactory)
-            } else if jt(jb(l_textLength > TextFieldItemValidator__uget_max(this))) {
+            } else if jr_test(jb(l_textLength > TextFieldItemValidator__uget_max(this))) {
                 l_result = jgetf_FALSE(l_booleanFactory)
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_result
 }
 fn TextFieldItemValidator__m_toList_0(this: i64): i64 {
@@ -101,8 +107,8 @@ fn TextFieldItemValidator__m_toList_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_textLength > TextFieldItemValidator__uget_min(this))) && jt(jb(l_textLength < TextFieldItemValidator__uget_max(this))))) {
-        } else {
+        if jr_test(jb(jt(jb(l_textLength > TextFieldItemValidator__uget_min(this))) && jt(jb(l_textLength < TextFieldItemValidator__uget_max(this))))) {
+        } else if jexc == 0 {
             mut l_label := i64(jm_getLabel_0(TextFieldItemValidator__uget_textFieldItem(this)))
             _ = l_label
             if (jexc != 0) {
@@ -113,18 +119,24 @@ fn TextFieldItemValidator__m_toList_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_textLength < TextFieldItemValidator__uget_min(this))) {
+            if jr_test(jb(l_textLength < TextFieldItemValidator__uget_min(this))) {
                 jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(" is to short"))))
                 if (jexc != 0) {
     return 0
     }
-            } else if jt(jb(l_textLength > TextFieldItemValidator__uget_max(this))) {
+            } else if jr_test(jb(l_textLength > TextFieldItemValidator__uget_max(this))) {
                 jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(" is to long"))))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_list
 }
 

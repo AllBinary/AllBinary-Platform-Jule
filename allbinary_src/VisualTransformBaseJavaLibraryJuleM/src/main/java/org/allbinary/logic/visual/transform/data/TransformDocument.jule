@@ -56,24 +56,30 @@ fn TransformDocument__init_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hOOS(TransformDocument__uget_logUtil(this), jm_log_0(this), this, jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings(this)))
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(TransformDocument__uget_logUtil(this), jm_log_0(this), this, jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(TransformDocument__uget_logUtil(this), jgetf_EXCEPTION(TransformDocument__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -106,7 +112,7 @@ fn TransformDocument__m_log_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(TransformDocument__uget_baseNode(this) != 0)) {
+        if jr_test(jb(TransformDocument__uget_baseNode(this) != 0)) {
             jm_append_1__hS(l_stringBuffer, jr_str("BaseNode: "))
             if (jexc != 0) {
     return 0
@@ -115,12 +121,15 @@ fn TransformDocument__m_log_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_append_1__hS(l_stringBuffer, jr_str("Log-Error: BaseNode is Null"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_append_1__hS(l_stringBuffer, jr_str("\x0aDocument: "))
         if (jexc != 0) {
     return 0

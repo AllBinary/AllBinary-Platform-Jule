@@ -96,14 +96,14 @@ fn TerrainPatrolAI__m_changeDirectionIfCliffReached_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71688 := true
-_ = jfirst_N71688
+            mut jfirst_N71695 := true
+_ = jfirst_N71695
             for {
-                if (!jfirst_N71688) {
+                if (!jfirst_N71695) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71688 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71695 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_terrainEvent := i64(jm_removeAt_1__hI(l_list, l_index))
@@ -121,19 +121,25 @@ _ = jfirst_N71688
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_angle == TerrainPatrolAI__uget_DOWN(this))) {
+            if jr_test(jb(l_angle == TerrainPatrolAI__uget_DOWN(this))) {
                 jm_nextDirection_0(this)
                 if (jexc != 0) {
     break
     }
-                if jt(jnot(TerrainPatrolAI__uget_isFollowLimitedByTerrain(this))) {
+                if jr_test(jnot(TerrainPatrolAI__uget_isFollowLimitedByTerrain(this))) {
                     jm_putF_3__hSOS(TerrainPatrolAI__uget_logUtil(this), jr_str("Following Limited"), this, jr_str("onTerrainEvent"))
                     if (jexc != 0) {
     break
     }
                     TerrainPatrolAI__uset_isFollowLimitedByTerrain(this, 1)
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

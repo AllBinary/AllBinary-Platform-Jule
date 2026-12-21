@@ -69,24 +69,30 @@ fn BasicOptionItemsEntity__m_insert_1__pO__xBasicArrayList(this: i64, p_values: 
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOU(BasicOptionItemsEntity__uget_logUtil(this), jgetf_SUCCESS(BasicOptionItemsEntity__uget_commonStrings(this)), this, BasicOptionItemsEntity__uget_INSERT(this))
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(BasicOptionItemsEntity__uget_logUtil(this), jgetf_SUCCESS(BasicOptionItemsEntity__uget_commonStrings(this)), this, BasicOptionItemsEntity__uget_INSERT(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_put_4__hSOUU(BasicOptionItemsEntity__uget_logUtil(this), jgetf_FAILURE(BasicOptionItemsEntity__uget_commonStrings(this)), this, BasicOptionItemsEntity__uget_INSERT(this), l_e)
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_put_4__hSOSU(BasicOptionItemsEntity__uget_logUtil(this), jgetf_FAILURE(BasicOptionItemsEntity__uget_commonStrings(this)), this, BasicOptionItemsEntity__uget_INSERT(this), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -101,24 +107,30 @@ fn BasicOptionItemsEntity__m_delete_1__pS(this: i64, p_value: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(BasicOptionItemsEntity__uget_logUtil(this), jgetf_SUCCESS(BasicOptionItemsEntity__uget_commonStrings(this)), this, jgetf_delete(BasicOptionItemsEntity__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicOptionItemsEntity__uget_logUtil(this), jgetf_FAILURE(BasicOptionItemsEntity__uget_commonStrings(this)), this, jgetf_delete(BasicOptionItemsEntity__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -146,12 +158,12 @@ fn BasicOptionItemsEntity__m_createTableStatement_0(this: i64): i64 {
         return jm_toString_0(l_stringBuffer)
 }
 fn BasicOptionItemsEntity__m_createTable_0(this: i64): i64 {
-        return AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+        return AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this))
 }
 fn BasicOptionItemsEntity__m_update_1__pO__xHashMap(this: i64, p_updatedValues: i64): i64 {
     mut l_updatedValues := i64(p_updatedValues)
     _ = l_updatedValues
-        AbSqlBean__m_updateWhere_3__hSOO__xString_String_HashMap(this, jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(this)), jm_get_1__hS(l_updatedValues, jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(this))), l_updatedValues)
+        AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this, jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(this)), jm_get_1__hS(l_updatedValues, jgetf_ID(BasicOptionItemsEntity__uget_basicItemData(this))), l_updatedValues)
         if (jexc != 0) {
     return 0
     }

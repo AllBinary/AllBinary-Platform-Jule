@@ -66,10 +66,13 @@ fn TimeDelayHelper__m_isTimeTNT_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
+        if jr_test(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
             TimeDelayHelper__uset_startTime(this, l_currentTime)
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn TimeDelayHelper__m_isTimeSinceTNT_1__pI(this: i64, p_delay: i64): i64 {
@@ -80,27 +83,36 @@ fn TimeDelayHelper__m_isTimeSinceTNT_1__pI(this: i64, p_delay: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > l_delay)) {
+        if jr_test(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > l_delay)) {
             TimeDelayHelper__uset_startTime(this, l_currentTime)
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn TimeDelayHelper__m_isTime_1__pL(this: i64, p_currentTime: i64): i64 {
     mut l_currentTime := i64(p_currentTime)
     _ = l_currentTime
-        if jt(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
+        if jr_test(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
             TimeDelayHelper__uset_startTime(this, l_currentTime)
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn TimeDelayHelper__m_isTimeWithoutReset_1__pL(this: i64, p_currentTime: i64): i64 {
     mut l_currentTime := i64(p_currentTime)
     _ = l_currentTime
-        if jt(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
+        if jr_test(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn TimeDelayHelper__m_isTimeSince_2__pIL(this: i64, p_delay: i64, p_currentTime: i64): i64 {
@@ -108,10 +120,13 @@ fn TimeDelayHelper__m_isTimeSince_2__pIL(this: i64, p_delay: i64, p_currentTime:
     _ = l_delay
     mut l_currentTime := i64(p_currentTime)
     _ = l_currentTime
-        if jt(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
+        if jr_test(jb(jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
             TimeDelayHelper__uset_startTime(this, l_currentTime)
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn TimeDelayHelper__m_getElapsedTNT_0(this: i64): i64 {
@@ -127,21 +142,27 @@ fn TimeDelayHelper__m_isElapsed_2__pLL(this: i64, p_currentTime: i64, p_time: i6
     _ = l_currentTime
     mut l_time := i64(p_time)
     _ = l_time
-        if jt(jb(jm_getElapsed_1__hL(this, l_currentTime) > l_time)) {
+        if jr_test(jb(jm_getElapsed_1__hL(this, l_currentTime) > l_time)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TimeDelayHelper__m_isElapsedTNT_1__pL(this: i64, p_time: i64): i64 {
     mut l_time := i64(p_time)
     _ = l_time
-        if jt(jb(jm_getElapsedTNT_0(this) > l_time)) {
+        if jr_test(jb(jm_getElapsedTNT_0(this) > l_time)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TimeDelayHelper__m_setStartTime_1__pL(this: i64, p_startTime: i64): i64 {
@@ -169,7 +190,7 @@ fn TimeDelayHelper__m_pause_0(this: i64): i64 {
     return 0
 }
 fn TimeDelayHelper__m_resume_0(this: i64): i64 {
-        if jt(jb(TimeDelayHelper__uget_elapsedTimeAtPause(this) != Long__sget_MIN_VALUE())) {
+        if jr_test(jb(TimeDelayHelper__uget_elapsedTimeAtPause(this) != Long__sget_MIN_VALUE())) {
             TimeDelayHelper__uset_startTime(this, jladd(System__s_currentTimeMillis_0(), TimeDelayHelper__uget_elapsedTimeAtPause(this)))
             if (jexc != 0) {
     return 0
@@ -181,6 +202,9 @@ fn TimeDelayHelper__m_resume_0(this: i64): i64 {
     }
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn TimeDelayHelper__m_toStringAt_1__pL(this: i64, p_currentTime: i64): i64 {
@@ -191,7 +215,7 @@ fn TimeDelayHelper__m_toStringAt_1__pL(this: i64, p_currentTime: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_elapsed > 0)) {
+        if jr_test(jb(l_elapsed > 0)) {
             mut l_commonLabels := i64(CommonLabels__s_getInstance_0())
             _ = l_commonLabels
             if (jexc != 0) {
@@ -219,7 +243,7 @@ fn TimeDelayHelper__m_toString_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_elapsed > 0)) {
+        if jr_test(jb(l_elapsed > 0)) {
             mut l_commonLabels := i64(CommonLabels__s_getInstance_0())
             _ = l_commonLabels
             if (jexc != 0) {

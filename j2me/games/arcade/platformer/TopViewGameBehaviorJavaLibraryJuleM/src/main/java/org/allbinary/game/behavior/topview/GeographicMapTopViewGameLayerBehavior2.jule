@@ -74,7 +74,7 @@ fn GeographicMapTopViewGameLayerBehavior2__m_gravity_4__pOAAO__xVelocityProperti
     _ = l_geographicMapCellTypeArray
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
-        if jt(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(GeographicMapTopViewGameLayerBehavior2__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_geographicMapCellPosition)
             if (jexc != 0) {
     return 0
@@ -84,7 +84,7 @@ fn GeographicMapTopViewGameLayerBehavior2__m_gravity_4__pOAAO__xVelocityProperti
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(l_hasSolidBlock)) {
+            if jr_test(jnot(l_hasSolidBlock)) {
                 jm_process_2__hOI__xVelocityProperties_int(GeographicMapTopViewGameLayerBehavior2__uget_gravityUtil(this), l_velocityProperties, jgetf_GAME_GRAVITY_VELOCITY(GeographicMapTopViewGameLayerBehavior2__uget_gravityUtil(this)))
                 if (jexc != 0) {
     return 0
@@ -100,6 +100,9 @@ fn GeographicMapTopViewGameLayerBehavior2__m_gravity_4__pOAAO__xVelocityProperti
             } else {
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GeographicMapTopViewGameLayerBehavior2__m_getPositionTopLeft_4__pAOII__xBasicGeographicMapA_AllBinaryLayer_int_int(this: i64, p_geographicMapInterfaceArray: i64, p_layer: i64, p_x: i64, p_y: i64): i64 {
@@ -244,9 +247,12 @@ fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSo
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_topRightGeographicMapCellPosition := i64(jm_getPositionTopRight_4__hAOII__xBasicGeographicMapA_AllBinaryLayer_int_int(this, l_geographicMapInterfaceArray, l_layer, l_x, l_y))
         _ = l_topRightGeographicMapCellPosition
         if (jexc != 0) {
@@ -256,9 +262,12 @@ fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSo
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_bottomLeftGeographicMapCellPosition := i64(jm_getPositionBottomLeft_4__hAOII__xBasicGeographicMapA_AllBinaryLayer_int_int(this, l_geographicMapInterfaceArray, l_layer, l_x, l_y))
         _ = l_bottomLeftGeographicMapCellPosition
         if (jexc != 0) {
@@ -268,9 +277,12 @@ fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSo
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_bottomRightGeographicMapCellPosition := i64(jm_getPositionBottomRight_4__hAOII__xBasicGeographicMapA_AllBinaryLayer_int_int(this, l_geographicMapInterfaceArray, l_layer, l_x, l_y))
         _ = l_bottomRightGeographicMapCellPosition
         if (jexc != 0) {
@@ -280,9 +292,12 @@ fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSo
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
-        } else {
+        if jr_test(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_geographicMapCellPosition
 }
 fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__pAAOOO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition_VelocityProperties_AllBinaryLayer(this: i64, p_geographicMapInterfaceArray: i64, p_geographicMapCellTypeArray: i64, p_geographicMapCellPosition: i64, p_velocityProperties: i64, p_layer: i64): i64 {
@@ -296,7 +311,7 @@ fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSo
     _ = l_velocityProperties
     mut l_layer := i64(p_layer)
     _ = l_layer
-        if jt(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             mut l_possibleStepGeographicMapCellPosition := i64(l_geographicMapCellPosition)
             _ = l_possibleStepGeographicMapCellPosition
             mut l_tiledLayer := i64(jm_getAllBinaryTiledLayer_0(jr_aget(l_geographicMapInterfaceArray, 0)))
@@ -304,7 +319,7 @@ fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSo
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jb(jt(jb(jt(jb(jm_getColumn_0(l_possibleStepGeographicMapCellPosition) > 0)) && jt(jb(jm_getRow_0(l_possibleStepGeographicMapCellPosition) > 0)))) && jt(jb(jm_getColumn_0(l_possibleStepGeographicMapCellPosition) < jm_getColumns_0(l_tiledLayer))))) && jt(jb(jm_getRow_0(l_possibleStepGeographicMapCellPosition) < jm_getRows_0(l_tiledLayer))))) {
+            if jr_test(jb(jt(jb(jt(jb(jt(jb(jm_getColumn_0(l_possibleStepGeographicMapCellPosition) > 0)) && jt(jb(jm_getRow_0(l_possibleStepGeographicMapCellPosition) > 0)))) && jt(jb(jm_getColumn_0(l_possibleStepGeographicMapCellPosition) < jm_getColumns_0(l_tiledLayer))))) && jt(jb(jm_getRow_0(l_possibleStepGeographicMapCellPosition) < jm_getRows_0(l_tiledLayer))))) {
                 jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(GeographicMapTopViewGameLayerBehavior2__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition)
                 if (jexc != 0) {
     return 0
@@ -319,7 +334,7 @@ fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSo
                 if (jexc != 0) {
     return 0
     }
-                if jt(jb(jt(l_hasSolidBlock) || jt(l_hasOffMap))) {
+                if jr_test(jb(jt(l_hasSolidBlock) || jt(l_hasOffMap))) {
                     GeographicMapTopViewGameLayerBehavior2__uset_previousGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
                     return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
                 } else {
@@ -327,8 +342,14 @@ fn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSo
                     return l_possibleStepGeographicMapCellPosition
                 }
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
         GeographicMapTopViewGameLayerBehavior2__uset_previousGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
         return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
 }
@@ -347,15 +368,18 @@ fn GeographicMapTopViewGameLayerBehavior2__m_moveAndLand_7__pAAOOOII__xBasicGeog
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        if jt(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             mut l_topViewCharacterInterface := i64((l_layer))
             _ = l_topViewCharacterInterface
             jm_terrainMove_4__hAAII__xBasicGeographicMapA_GeographicMapCellTypeA_int_int(l_topViewCharacterInterface, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_x, l_y)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GeographicMapTopViewGameLayerBehavior2__m_move_6__pAAOOII__xBasicGeographicMapA_GeographicMapCellTypeA_VelocityProperties_AllBinaryLayer_int_int(this: i64, p_geographicMapInterfaceArray: i64, p_geographicMapCellTypeArray: i64, p_velocityProperties: i64, p_layer: i64, p_x: i64, p_y: i64): i64 {
@@ -380,11 +404,14 @@ fn GeographicMapTopViewGameLayerBehavior2__m_move_6__pAAOOII__xBasicGeographicMa
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             return 0
-        } else {
+        } else if jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GeographicMapTopViewGameLayerBehavior2__m_left_4__pAAOO__xBasicGeographicMapA_GeographicMapCellTypeA_VelocityProperties_AllBinaryLayer(this: i64, p_geographicMapInterfaceArray: i64, p_geographicMapCellTypeArray: i64, p_velocityProperties: i64, p_layer: i64): i64 {
@@ -401,7 +428,7 @@ fn GeographicMapTopViewGameLayerBehavior2__m_left_4__pAAOO__xBasicGeographicMapA
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             mut l_possibleStepGeographicMapCellPosition := i64(jm_getAt_2__hII(jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0)), jm_getColumn_0(l_geographicMapCellPosition), ji(jm_getRow_0(l_geographicMapCellPosition) - 1)))
             _ = l_possibleStepGeographicMapCellPosition
             if (jexc != 0) {
@@ -416,20 +443,23 @@ fn GeographicMapTopViewGameLayerBehavior2__m_left_4__pAAOO__xBasicGeographicMapA
             if (jexc != 0) {
     return 0
     }
-            if jt(l_hasSolidBlock) {
-                if jt(GeographicMapTopViewGameLayerBehavior2__uget_autoStepBlocks(this)) {
+            if jr_test(l_hasSolidBlock) {
+                if jr_test(GeographicMapTopViewGameLayerBehavior2__uget_autoStepBlocks(this)) {
                     mut l_topViewCharacterInterface := i64((l_layer))
                     _ = l_topViewCharacterInterface
                     jm_leftp_0(l_topViewCharacterInterface)
                     if (jexc != 0) {
     return 0
     }
-                } else {
+                } else if jexc == 0 {
                     jm_setint_1__hI(jm_getVelocityXBasicDecimalP_0(l_velocityProperties), 0)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             } else {
                 mut l_topViewCharacterInterface := i64((l_layer))
                 _ = l_topViewCharacterInterface
@@ -439,6 +469,9 @@ fn GeographicMapTopViewGameLayerBehavior2__m_left_4__pAAOO__xBasicGeographicMapA
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GeographicMapTopViewGameLayerBehavior2__m_right_4__pAAOO__xBasicGeographicMapA_GeographicMapCellTypeA_VelocityProperties_AllBinaryLayer(this: i64, p_geographicMapInterfaceArray: i64, p_geographicMapCellTypeArray: i64, p_velocityProperties: i64, p_layer: i64): i64 {
@@ -455,7 +488,7 @@ fn GeographicMapTopViewGameLayerBehavior2__m_right_4__pAAOO__xBasicGeographicMap
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             mut l_possibleStepGeographicMapCellPosition := i64(jm_getAt_2__hII(jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0)), jm_getColumn_0(l_geographicMapCellPosition), ji(jm_getRow_0(l_geographicMapCellPosition) - 1)))
             _ = l_possibleStepGeographicMapCellPosition
             if (jexc != 0) {
@@ -470,20 +503,23 @@ fn GeographicMapTopViewGameLayerBehavior2__m_right_4__pAAOO__xBasicGeographicMap
             if (jexc != 0) {
     return 0
     }
-            if jt(l_hasSolidBlock) {
-                if jt(GeographicMapTopViewGameLayerBehavior2__uget_autoStepBlocks(this)) {
+            if jr_test(l_hasSolidBlock) {
+                if jr_test(GeographicMapTopViewGameLayerBehavior2__uget_autoStepBlocks(this)) {
                     mut l_topViewCharacterInterface := i64((l_layer))
                     _ = l_topViewCharacterInterface
                     jm_rightp_0(l_topViewCharacterInterface)
                     if (jexc != 0) {
     return 0
     }
-                } else {
+                } else if jexc == 0 {
                     jm_setint_1__hI(jm_getVelocityXBasicDecimalP_0(l_velocityProperties), 0)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             } else {
                 mut l_topViewCharacterInterface := i64((l_layer))
                 _ = l_topViewCharacterInterface
@@ -493,6 +529,9 @@ fn GeographicMapTopViewGameLayerBehavior2__m_right_4__pAAOO__xBasicGeographicMap
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

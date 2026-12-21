@@ -48,12 +48,15 @@ fn GameInputMotionEventProcessorAPI5__initFields(this: i64): i64 {
 }
 fn GameInputMotionEventProcessorAPI5__s_getInstance_0(): i64 {
     GameInputMotionEventProcessorAPI5__clinit()
-        if jt(jb(GameInputMotionEventProcessorAPI5__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(GameInputMotionEventProcessorAPI5__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             GameInputMotionEventProcessorAPI5__sset_instance(GameInputMotionEventProcessorAPI5__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return GameInputMotionEventProcessorAPI5__sget_instance()
 }
 fn GameInputMotionEventProcessorAPI5__init_0(this: i64): i64 {
@@ -75,14 +78,14 @@ fn GameInputMotionEventProcessorAPI5__init_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69629 := true
-_ = jfirst_N69629
+            mut jfirst_N69638 := true
+_ = jfirst_N69638
             for {
-                if (!jfirst_N69629) {
+                if (!jfirst_N69638) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69629 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N69638 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(this), l_index, AllMotionRecognizer__new_0())
@@ -109,7 +112,7 @@ fn GameInputMotionEventProcessorAPI5__new_0(): i64 {
 fn GameInputMotionEventProcessorAPI5__m_isValid_1__pI(this: i64, p_pointerId: i64): i64 {
     mut l_pointerId := i64(p_pointerId)
     _ = l_pointerId
-        if jt(jb(l_pointerId > GameInputMotionEventProcessorAPI5__uget_TOTAL_MINUS_ONE(this))) {
+        if jr_test(jb(l_pointerId > GameInputMotionEventProcessorAPI5__uget_TOTAL_MINUS_ONE(this))) {
             mut l_message := i64(jr_str("Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: "))
             _ = l_message
             ForcedLogUtil__s_log_2__hSO(jr_concat(l_message, jr_strOfLong(l_pointerId)), this)
@@ -117,9 +120,12 @@ fn GameInputMotionEventProcessorAPI5__m_isValid_1__pI(this: i64, p_pointerId: i6
     return 0
     }
             return 0
-        } else {
+        } else if jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent(this: i64, p_motionEvent: i64): i64 {
@@ -133,12 +139,12 @@ fn GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent(this: i64, p
     }
             mut l_total := i64(jr_alen(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(this)))
             _ = l_total
-            if jt(jb(l_total > jm_getPointerCount_0(l_motionEvent))) {
-                l_total = jm_getPointerCount_0(l_motionEvent)
+            if jr_test(jb(l_total > jm_getPointerCount_0(l_motionEvent))) {
+                l_total = jr_keep(l_total, jm_getPointerCount_0(l_motionEvent))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 mut l_message := i64(jr_str("Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): "))
                 _ = l_message
                 ForcedLogUtil__s_log_2__hSO(jr_concat(l_message, jr_strOf(jm_getPointerCount_0(l_motionEvent))), this)
@@ -146,20 +152,23 @@ fn GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent(this: i64, p
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_totalMinusOne := i64(ji(l_total - 1))
             _ = l_totalMinusOne
-            if jt(jb(l_action == MotionEvent__sget_ACTION_DOWN())) {
+            if jr_test(jb(l_action == MotionEvent__sget_ACTION_DOWN())) {
                 {
                     mut l_pointerIndex := i64(l_totalMinusOne)
                 _ = l_pointerIndex
-                    mut jfirst_N71572 := true
-_ = jfirst_N71572
+                    mut jfirst_N71665 := true
+_ = jfirst_N71665
                     for {
-                        if (!jfirst_N71572) {
+                        if (!jfirst_N71665) {
                             l_pointerIndex = ji(l_pointerIndex - 1)
                         }
-                        jfirst_N71572 = false
-                        if (!jt(jb(l_pointerIndex >= 0))) {
+                        jfirst_N71665 = false
+                        if (!jr_test(jb(l_pointerIndex >= 0))) {
                             break
                         }
                     mut l_pointerId := i64(jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex))
@@ -167,18 +176,18 @@ _ = jfirst_N71572
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_isValid_1__hI(this, l_pointerId)) {
+                    if jr_test(jm_isValid_1__hI(this, l_pointerId)) {
                         mut l_scalableListener := i64(jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))
                         _ = l_scalableListener
                         if (jexc != 0) {
     break
     }
-                        mut l_x := i64(ji((jd2f(jd(jf((ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
+                        mut l_x := i64(jr_d2i((jd2f(jd(jf((ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
                         _ = l_x
                         if (jexc != 0) {
     break
     }
-                        mut l_y := i64(ji((jd2f(jd(jf((ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
+                        mut l_y := i64(jr_d2i((jd2f(jd(jf((ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
                         _ = l_y
                         if (jexc != 0) {
     break
@@ -188,23 +197,26 @@ _ = jfirst_N71572
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jt(jb(l_action == MotionEvent__sget_ACTION_UP())) || jt(jb(l_action == MotionEvent__sget_ACTION_CANCEL())))) {
+            } else if jr_test(jb(jt(jb(l_action == MotionEvent__sget_ACTION_UP())) || jt(jb(l_action == MotionEvent__sget_ACTION_CANCEL())))) {
                 {
                     mut l_pointerIndex := i64(l_totalMinusOne)
                 _ = l_pointerIndex
-                    mut jfirst_N70985 := true
-_ = jfirst_N70985
+                    mut jfirst_N71052 := true
+_ = jfirst_N71052
                     for {
-                        if (!jfirst_N70985) {
+                        if (!jfirst_N71052) {
                             l_pointerIndex = ji(l_pointerIndex - 1)
                         }
-                        jfirst_N70985 = false
-                        if (!jt(jb(l_pointerIndex >= 0))) {
+                        jfirst_N71052 = false
+                        if (!jr_test(jb(l_pointerIndex >= 0))) {
                             break
                         }
                     mut l_pointerId := i64(jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex))
@@ -212,18 +224,18 @@ _ = jfirst_N70985
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_isValid_1__hI(this, l_pointerId)) {
+                    if jr_test(jm_isValid_1__hI(this, l_pointerId)) {
                         mut l_scalableListener := i64(jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))
                         _ = l_scalableListener
                         if (jexc != 0) {
     break
     }
-                        mut l_x := i64(ji((jd2f(jd(jf((ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
+                        mut l_x := i64(jr_d2i((jd2f(jd(jf((ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
                         _ = l_x
                         if (jexc != 0) {
     break
     }
-                        mut l_y := i64(ji((jd2f(jd(jf((ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
+                        mut l_y := i64(jr_d2i((jd2f(jd(jf((ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
                         _ = l_y
                         if (jexc != 0) {
     break
@@ -233,23 +245,26 @@ _ = jfirst_N70985
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_action == MotionEvent__sget_ACTION_MOVE())) {
+            } else if jr_test(jb(l_action == MotionEvent__sget_ACTION_MOVE())) {
                 {
                     mut l_pointerIndex := i64(l_totalMinusOne)
                 _ = l_pointerIndex
-                    mut jfirst_N70406 := true
-_ = jfirst_N70406
+                    mut jfirst_N70447 := true
+_ = jfirst_N70447
                     for {
-                        if (!jfirst_N70406) {
+                        if (!jfirst_N70447) {
                             l_pointerIndex = ji(l_pointerIndex - 1)
                         }
-                        jfirst_N70406 = false
-                        if (!jt(jb(l_pointerIndex >= 0))) {
+                        jfirst_N70447 = false
+                        if (!jr_test(jb(l_pointerIndex >= 0))) {
                             break
                         }
                     mut l_pointerId := i64(jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex))
@@ -257,18 +272,18 @@ _ = jfirst_N70406
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_isValid_1__hI(this, l_pointerId)) {
+                    if jr_test(jm_isValid_1__hI(this, l_pointerId)) {
                         mut l_scalableListener := i64(jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))
                         _ = l_scalableListener
                         if (jexc != 0) {
     break
     }
-                        mut l_x := i64(ji((jd2f(jd(jf((ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
+                        mut l_x := i64(jr_d2i((jd2f(jd(jf((ji(jm_getX_1__hI(l_motionEvent, l_pointerIndex) - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
                         _ = l_x
                         if (jexc != 0) {
     break
     }
-                        mut l_y := i64(ji((jd2f(jd(jf((ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
+                        mut l_y := i64(jr_d2i((jd2f(jd(jf((ji(jm_getY_1__hI(l_motionEvent, l_pointerIndex) - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this)))))))))
                         _ = l_y
                         if (jexc != 0) {
     break
@@ -278,12 +293,18 @@ _ = jfirst_N70406
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {

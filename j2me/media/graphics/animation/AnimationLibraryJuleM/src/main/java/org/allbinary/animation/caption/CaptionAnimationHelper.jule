@@ -72,20 +72,26 @@ fn CaptionAnimationHelper__new_5(p_captionAnimation: i64, p_captionDx: i64, p_ca
     return this
 }
 fn CaptionAnimationHelper__m_isShowing_0(this: i64): i64 {
-        if jt(jb(CaptionAnimationHelper__uget_animation(this) == CaptionAnimationHelper__uget_captionAnimation(this))) {
+        if jr_test(jb(CaptionAnimationHelper__uget_animation(this) == CaptionAnimationHelper__uget_captionAnimation(this))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CaptionAnimationHelper__m_tick_0(this: i64): i64 {
-        if jt(jm_isTime_1__hL(CaptionAnimationHelper__uget_timeHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
+        if jr_test(jm_isTime_1__hL(CaptionAnimationHelper__uget_timeHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
             CaptionAnimationHelper__uset_animation(this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CaptionAnimationHelper__m_update_2__pSO__xString_BasicColor(this: i64, p_message: i64, p_basicColor: i64): i64 {

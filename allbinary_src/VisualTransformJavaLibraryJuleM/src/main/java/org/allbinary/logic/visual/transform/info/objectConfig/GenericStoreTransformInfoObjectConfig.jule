@@ -117,7 +117,7 @@ fn GenericStoreTransformInfoObjectConfig__new_4(p_abeClientInformation: i64, p_t
 fn GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument(this: i64, p_objectConfigDocument: i64): i64 {
     mut l_objectConfigDocument := i64(p_objectConfigDocument)
     _ = l_objectConfigDocument
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -127,22 +127,28 @@ fn GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument(this: i64,
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jm_getTransformInfoInterface_0(this) != 0)) {
+            if jr_test(jb(jm_getTransformInfoInterface_0(this) != 0)) {
                 jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getTransformInfoInterface_0(this)))
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jr_str("No Owner!?#@"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_putF_3__hSOS(GenericStoreTransformInfoObjectConfig__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("generate()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_transformInfoHttpStoreInterface := i64(jm_getTransformInfoInterface_0(this))
         _ = l_transformInfoHttpStoreInterface
         if (jexc != 0) {
@@ -215,17 +221,20 @@ fn GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfo
         if (jexc != 0) {
     return 0
     }
-        mut l_templateNameOverride := i64(jm_getNonNull_1__hO__xString(StringUtil__s_getInstance_0(), jm_get_1__hS(l_propertiesHashMap, jgetf_PARTIAL(TransformInfoData__s_getInstance_0()))))
+        mut l_templateNameOverride := i64(jm_getNonNull_1__hS(StringUtil__s_getInstance_0(), jm_get_1__hS(l_propertiesHashMap, jgetf_PARTIAL(TransformInfoData__s_getInstance_0()))))
         _ = l_templateNameOverride
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(GenericStoreTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("TemplateNameOverride: "), l_templateNameOverride), this, jr_str("generate()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_templateNameStringBuffer := i64(StringMaker__new_0())
         _ = l_templateNameStringBuffer
         if (jexc != 0) {
@@ -252,7 +261,7 @@ fn GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfo
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_indexOf_1__hS(l_objectConfigDocumentString, l_templateNameKey) != (-1))) {
+        if jr_test(jb(jm_indexOf_1__hS(l_objectConfigDocumentString, l_templateNameKey) != (-1))) {
             mut l_templateInterface := i64(jm_getInstance_4__hOSUU(TransformTemplateFactory__s_getInstance_0(), GenericStoreTransformInfoObjectConfig__uget_abeClientInformation(this), jm_toString_0(l_templateNameStringBuffer), jm_getPropertiesHashMap_0(l_transformInfoHttpStoreInterface), jm_getPageContext_0(l_transformInfoHttpStoreInterface)))
             _ = l_templateInterface
             if (jexc != 0) {
@@ -268,6 +277,9 @@ fn GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfo
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_hashMap
 }
 fn GenericStoreTransformInfoObjectConfig__m_generate_2__pSO__xString_HashMap(this: i64, p_objectConfigDocumentString: i64, p_hashMap: i64): i64 {
@@ -285,12 +297,15 @@ fn GenericStoreTransformInfoObjectConfig__m_generate_2__pSO__xString_HashMap(thi
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(GenericStoreTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("Final ObjectConfig: "), XmlDocumentHelper__s_toString_1__hO__xDocument(l_newObjectConfigDocument)), this, jr_str("generate()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_newObjectConfigDocument
 }
 

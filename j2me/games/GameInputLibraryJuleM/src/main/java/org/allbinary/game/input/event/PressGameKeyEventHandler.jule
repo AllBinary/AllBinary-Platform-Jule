@@ -67,12 +67,15 @@ fn PressGameKeyEventHandler__new_0(): i64 {
 fn PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput(this: i64, p_playerGameInput: i64): i64 {
     mut l_playerGameInput := i64(p_playerGameInput)
     _ = l_playerGameInput
-        if jt(jnot(jm_contains_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list(this), l_playerGameInput))) {
+        if jr_test(jnot(jm_contains_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list(this), l_playerGameInput))) {
             jm_add_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list(this), l_playerGameInput)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PressGameKeyEventHandler__m_removeAllListeners_0(this: i64): i64 {
@@ -105,11 +108,11 @@ fn PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64,
         {
             mut l_index := i64(jm_size_0(PressGameKeyEventHandler__uget_list(this)))
         _ = l_index
-            mut jfirst_N68945 := true
-_ = jfirst_N68945
+            mut jfirst_N68949 := true
+_ = jfirst_N68949
             for {
-                jfirst_N68945 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N68949 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             for {

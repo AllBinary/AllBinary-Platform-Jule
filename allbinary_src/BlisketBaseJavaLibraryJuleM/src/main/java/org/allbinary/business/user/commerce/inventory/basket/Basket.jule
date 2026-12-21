@@ -54,7 +54,7 @@ fn Basket__m_addItem_2__pSS(this: i64, p_id: i64, p_num: i64): i64 {
     _ = l_id
     mut l_num := i64(p_num)
     _ = l_num
-        if jt(jm_containsKey_1__hS(Basket__uget_items(this), l_id)) {
+        if jr_test(jm_containsKey_1__hS(Basket__uget_items(this), l_id)) {
             mut l_oldNumStr := i64(jr_newString1(jm_get_1__hS(Basket__uget_items(this), l_id)))
             _ = l_oldNumStr
             if (jexc != 0) {
@@ -79,12 +79,15 @@ fn Basket__m_addItem_2__pSS(this: i64, p_id: i64, p_num: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_put_2__hSS(Basket__uget_items(this), l_id, l_num)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Basket__m_removeItem_1__pS(this: i64, p_id: i64): i64 {
@@ -101,17 +104,20 @@ fn Basket__m_adjustItem_2__pSS(this: i64, p_id: i64, p_num: i64): i64 {
     _ = l_id
     mut l_num := i64(p_num)
     _ = l_num
-        if jt(jb(jm_intValue_0(Integer__s_valueOfString_1(l_num)) > 0)) {
+        if jr_test(jb(jm_intValue_0(Integer__s_valueOfString_1(l_num)) > 0)) {
             jm_put_2__hSS(Basket__uget_items(this), l_id, l_num)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_remove_1__hS(Basket__uget_items(this), l_id)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Basket__m_getTotalWeight_0(this: i64): i64 {
@@ -125,7 +131,7 @@ fn Basket__m_getTotalWeight_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(l_itemsAndNumberInBasket) > 0)) {
+        if jr_test(jb(jm_size_0(l_itemsAndNumberInBasket) > 0)) {
             mut l_items := i64(jm_keySet_0(l_itemsAndNumberInBasket))
             _ = l_items
             if (jexc != 0) {
@@ -145,14 +151,14 @@ fn Basket__m_getTotalWeight_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N74234 := true
-_ = jfirst_N74234
+                mut jfirst_N74260 := true
+_ = jfirst_N74260
                 for {
-                    if (!jfirst_N74234) {
+                    if (!jfirst_N74260) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N74234 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N74260 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 l_product = jr_newString1(jr_aget(l_itemArray, l_index))
@@ -177,6 +183,9 @@ _ = jfirst_N74234
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_toString_0(l_totalWeight)
 }
 fn Basket__m_getNumberOfItems_0(this: i64): i64 {
@@ -214,7 +223,7 @@ fn Basket__m_getSubTotal_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(l_itemsAndNumberInBasket) > 0)) {
+        if jr_test(jb(jm_size_0(l_itemsAndNumberInBasket) > 0)) {
             mut l_items := i64(jm_keySet_0(l_itemsAndNumberInBasket))
             _ = l_items
             if (jexc != 0) {
@@ -240,14 +249,14 @@ fn Basket__m_getSubTotal_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N75310 := true
-_ = jfirst_N75310
+                mut jfirst_N75364 := true
+_ = jfirst_N75364
                 for {
-                    if (!jfirst_N75310) {
+                    if (!jfirst_N75364) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N75310 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N75364 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_product := i64(jr_newString1(jr_aget(l_itemArray, l_index)))
@@ -279,6 +288,9 @@ _ = jfirst_N75310
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_subTotal
 }
 

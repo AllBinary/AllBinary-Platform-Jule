@@ -97,14 +97,14 @@ fn DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: i64, p
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74077 := true
-_ = jfirst_N74077
+            mut jfirst_N74084 := true
+_ = jfirst_N74084
             for {
-                if (!jfirst_N74077) {
+                if (!jfirst_N74084) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74077 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N74084 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_layerInterfaceCanBeNull := i64(jr_aget(jgetf_objectArray(l_list), l_index))
@@ -112,7 +112,7 @@ _ = jfirst_N74077
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_layerInterfaceCanBeNull != 0)) {
+            if jr_test(jb(l_layerInterfaceCanBeNull != 0)) {
                 l_layerInterface = l_layerInterfaceCanBeNull
                 jm_remove_1__hO__xAllBinaryLayer(l_allBinaryLayerManager, l_layerInterface)
                 if (jexc != 0) {
@@ -123,6 +123,10 @@ _ = jfirst_N74077
     break
     }
                 jm_fireEvent_1__hO__xDestroyedEvent(l_destroyedEventHandler, l_destroyedEvent)
+                if (jexc != 0) {
+    break
+    }
+                jm_release_0(l_layerInterface)
                 if (jexc != 0) {
     break
     }

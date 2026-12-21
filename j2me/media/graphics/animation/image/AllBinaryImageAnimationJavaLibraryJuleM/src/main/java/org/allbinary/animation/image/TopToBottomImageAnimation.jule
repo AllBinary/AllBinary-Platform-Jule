@@ -44,12 +44,15 @@ fn TopToBottomImageAnimation__init_3(this: i64, p_image: i64, p_sequenceArray: i
     }
         TopToBottomImageAnimation__initFields(this)
         TopToBottomImageAnimation__uset_currentHeight(this, 0)
-        if jt(jb(jr_aget(jm_getSequence_0(this), 0) == (-1))) {
+        if jr_test(jb(jr_aget(jm_getSequence_0(this), 0) == (-1))) {
             jm_setFrame_1__hI(this, ji(jm_getSize_0(this) - 1))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TopToBottomImageAnimation__new_3(p_image: i64, p_sequenceArray: i64, p_animationBehavior: i64): i64 {
@@ -63,17 +66,20 @@ fn TopToBottomImageAnimation__new_3(p_image: i64, p_sequenceArray: i64, p_animat
     return this
 }
 fn TopToBottomImageAnimation__m_nextFrame_0(this: i64): i64 {
-        if jt(jb(jr_aget(jm_getSequence_0(this), 0) == (-1))) {
+        if jr_test(jb(jr_aget(jm_getSequence_0(this), 0) == (-1))) {
             ImageSegmentAnimation__m_previousFrame_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             ImageSegmentAnimation__m_nextFrame_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_update_0(this)
         if (jexc != 0) {
     return 0
@@ -81,17 +87,20 @@ fn TopToBottomImageAnimation__m_nextFrame_0(this: i64): i64 {
     return 0
 }
 fn TopToBottomImageAnimation__m_previousFrame_0(this: i64): i64 {
-        if jt(jb(jr_aget(jm_getSequence_0(this), 0) == (-1))) {
+        if jr_test(jb(jr_aget(jm_getSequence_0(this), 0) == (-1))) {
             ImageSegmentAnimation__m_nextFrame_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             ImageSegmentAnimation__m_previousFrame_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_update_0(this)
         if (jexc != 0) {
     return 0

@@ -85,15 +85,18 @@ fn HudTimer__m_update_0(this: i64): i64 {
         _ = l_lastLowerTime
         mut l_currentTime := i64((jlsub((jladd(HudTimer__uget_modifier(this), jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper(this)))), HudTimer__uget_startTime(this))))
         _ = l_currentTime
-        if jt(jb(l_currentTime < 0)) {
+        if jr_test(jb(l_currentTime < 0)) {
             l_currentTime = 0
         }
         HudTimer__uset_hundredthTime(this, jldiv(l_currentTime, 100))
-        if jt(jb(HudTimer__uget_hundredthTime(this) >= HudTimer__uget_maxTime(this))) {
-            if jt(jb(HudTimer__uget_startTime(this) > 0)) {
+        if jr_test(jb(HudTimer__uget_hundredthTime(this) >= HudTimer__uget_maxTime(this))) {
+            if jr_test(jb(HudTimer__uget_startTime(this) > 0)) {
                 HudTimer__uset_hundrethsString(this, HudTimer__uget_MAX(this))
             }
-        } else if jt(jb(l_lastLowerTime != HudTimer__uget_hundredthTime(this))) {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jr_test(jb(l_lastLowerTime != HudTimer__uget_hundredthTime(this))) {
             HudTimer__uset_hundrethsString(this, jm_getCharArray_1__hI(HudTimer__uget_primitiveLongUtil(this), ji(HudTimer__uget_hundredthTime(this))))
             if (jexc != 0) {
     return 0
@@ -103,6 +106,9 @@ fn HudTimer__m_update_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HudTimer__m_reduce_1__pI(this: i64, p_value: i64): i64 {

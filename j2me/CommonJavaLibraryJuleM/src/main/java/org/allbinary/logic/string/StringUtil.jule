@@ -107,19 +107,22 @@ fn StringUtil__m_count_2__pSC(this: i64, p_string: i64, p_aChar: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N66891 := true
-_ = jfirst_N66891
+            mut jfirst_N66899 := true
+_ = jfirst_N66899
             for {
-                if (!jfirst_N66891) {
+                if (!jfirst_N66899) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66891 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N66899 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            if jt(jb(jm_charAt_1__hI(l_string, l_index) == l_aChar)) {
+            if jr_test(jb(jm_charAt_1__hI(l_string, l_index) == l_aChar)) {
                 l_count = ji(l_count + 1)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -130,7 +133,7 @@ _ = jfirst_N66891
 fn StringUtil__m_toString_1__pO__xAny(this: i64, p_anyType: i64): i64 {
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        if jt(jb(l_anyType != 0)) {
+        if jr_test(jb(l_anyType != 0)) {
             return jm_toString_0(l_anyType)
         } else {
             return StringUtil__uget_NULL_STRING(this)

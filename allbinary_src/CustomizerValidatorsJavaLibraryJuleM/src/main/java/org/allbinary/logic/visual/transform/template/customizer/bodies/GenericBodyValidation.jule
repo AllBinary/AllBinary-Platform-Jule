@@ -69,14 +69,14 @@ fn GenericBodyValidation__init_1(this: i64, p_document: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71921 := true
-_ = jfirst_N71921
+            mut jfirst_N71925 := true
+_ = jfirst_N71925
             for {
-                if (!jfirst_N71921) {
+                if (!jfirst_N71925) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71921 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N71925 = false
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                     break
                 }
             mut l_aBodyNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -145,36 +145,54 @@ fn GenericBodyValidation__m_getFormData_1__pO__xHashMap(this: i64, p_hashMap: i6
 }
 fn GenericBodyValidation__m_isValid_0(this: i64): i64 {
         for {
-            mut l_isValid := i64(1)
+            mut l_isValid := i64(Boolean__s_valueOf_1__hZ(1))
             _ = l_isValid
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(GenericBodyValidation__uget_logUtil(this), jgetf_START(GenericBodyValidation__uget_commonStrings(this)), this, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0(), GenericBodyValidation__uget_body(this), jgetf_MIN(BodyData__s_getInstance_0()), AbSqlData__sget_MAXBLOB()))) {
-                l_isValid = 0
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0(), GenericBodyValidation__uget_body(this), jgetf_MIN(BodyData__s_getInstance_0()), AbSqlData__sget_MAXBLOB()))) {
+                l_isValid = jr_keep(l_isValid, Boolean__s_valueOf_1__hZ(0))
+                if (jexc != 0) {
+    break
+    }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(GenericBodyValidation__uget_logUtil(this), jr_concat(jr_str("BodyValidation: "), jr_strOf(l_isValid)), this, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_isValid
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(GenericBodyValidation__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -206,18 +224,26 @@ fn GenericBodyValidation__m_validationInfo_0(this: i64): i64 {
     break
     }
             }
-            return jm_toString_0(l_stringBuffer)
+            mut jret_N73332 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N73332
+if (jexc != 0) {
+    break
+    }
+return jret_N73332
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(GenericBodyValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_str("Error Validating Form")
         }
         if (jexc != 0) {

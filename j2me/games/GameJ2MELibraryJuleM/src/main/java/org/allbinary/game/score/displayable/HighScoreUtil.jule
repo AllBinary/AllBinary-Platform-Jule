@@ -122,7 +122,7 @@ fn HighScoreUtil__m_saveHighScore_0(this: i64): i64 {
     }
         mut l_size := i64(jr_alen(HighScoreUtil__uget_highScoresArray(this)))
         _ = l_size
-        if jt(jb(jt(HighScoreUtil__uget_firstTime(this)) && jt(jb(l_size == 0)))) {
+        if jr_test(jb(jt(HighScoreUtil__uget_firstTime(this)) && jt(jb(l_size == 0)))) {
             jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this), jr_str("Games canvas did not give us any HighScores"), this, jr_str("saveHighScore"))
             if (jexc != 0) {
     return 0
@@ -133,6 +133,9 @@ fn HighScoreUtil__m_saveHighScore_0(this: i64): i64 {
     }
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_highScores := i64(0)
         _ = l_highScores
         mut l_highScoresAsString := i64(0)
@@ -140,14 +143,14 @@ fn HighScoreUtil__m_saveHighScore_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N80190 := true
-_ = jfirst_N80190
+            mut jfirst_N80211 := true
+_ = jfirst_N80211
             for {
-                if (!jfirst_N80190) {
+                if (!jfirst_N80211) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N80190 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N80211 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_highScores = jr_aget(HighScoreUtil__uget_highScoresArray(this), l_index)

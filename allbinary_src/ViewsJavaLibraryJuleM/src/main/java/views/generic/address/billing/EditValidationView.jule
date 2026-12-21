@@ -52,9 +52,12 @@ fn EditValidationView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn EditValidationView__m_isValid_0(this: i64): i64 {
-        if jt(jb(jm_getUserName_0(jm_getWeblisketSession_0(this)) != 0)) {
-            return 0
+        if jr_test(jb(jm_getUserName_0(jm_getWeblisketSession_0(this)) != 0)) {
+            return Boolean__s_valueOf_1__hZ(0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_billingAddressesEntity := i64(BillingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this))))
         _ = l_billingAddressesEntity
         if (jexc != 0) {
@@ -64,9 +67,12 @@ fn EditValidationView__m_isValid_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(EditValidationView__uget_streetAddress(this) == 0)) {
-            return 0
+        if jr_test(jb(EditValidationView__uget_streetAddress(this) == 0)) {
+            return Boolean__s_valueOf_1__hZ(0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_isValid_0(EditValidationView__uget_streetAddress(this))
 }
 fn EditValidationView__m_validationInfo_0(this: i64): i64 {

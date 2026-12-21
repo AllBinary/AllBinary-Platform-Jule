@@ -51,11 +51,14 @@ fn TransactionType__new_1(p_name: i64): i64 {
 fn TransactionType__m_isEqual_1__pO__xTransactionType(this: i64, p_transactionType: i64): i64 {
     mut l_transactionType := i64(p_transactionType)
     _ = l_transactionType
-        if jt(jb(jm_compareTo_1__hS(jm_toString_0(this), jm_toString_0(l_transactionType)) == 0)) {
+        if jr_test(jb(jm_compareTo_1__hS(jm_toString_0(this), jm_toString_0(l_transactionType)) == 0)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TransactionType__m_toString_0(this: i64): i64 {

@@ -76,18 +76,21 @@ fn MultipassNoCacheWaypoint__m_getPathFindingInfo_1__pO__xGeographicMapCellPosit
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_endGeographicMapCellPosition == 0)) {
+        if jr_test(jb(l_endGeographicMapCellPosition == 0)) {
             return PathFindingInfo__sget_NULL_PATH_FINDING_INFO()
         }
-        if jt(jb(l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
-            if jt(jm_shouldHandleStartSameAsEnd_0(MultipassNoCacheWaypoint__uget_ownerLayer(this))) {
+        if jr_test(jb(l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
+            if jr_test(jm_shouldHandleStartSameAsEnd_0(MultipassNoCacheWaypoint__uget_ownerLayer(this))) {
                 return PathFindingInfo__sget_NULL_PATH_FINDING_INFO()
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_concat(jr_str("Start should not be End: "), jr_strOf(l_endGeographicMapCellPosition))))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         mut l_geographicMapCompositeInterface := i64(MultipassNoCacheWaypoint__uget_allBinaryGameLayerManagerP(this))
         _ = l_geographicMapCompositeInterface
@@ -140,12 +143,17 @@ fn MultipassNoCacheWaypoint__m_getPathsList_3__pOOO__xGeographicMapCellPosition_
     mut l_multipassState := i64(p_multipassState)
     _ = l_multipassState
         for {
-            if jt(jb(l_pathFindingInfo == 0)) {
+            if jr_test(jb(l_pathFindingInfo == 0)) {
                 jm_putF_3__hSOS(MultipassNoCacheWaypoint__uget_logUtil(this), jr_concat(jr_str("pathFindingInfo: "), jr_strOf(l_pathFindingInfo)), this, jr_str("getPathsList"))
                 if (jexc != 0) {
     break
     }
-                return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+                mut jret_N81193 := i64(jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+_ = jret_N81193
+if (jexc != 0) {
+    break
+    }
+return jret_N81193
             }
             mut l_geographicMapCompositeInterface := i64(MultipassNoCacheWaypoint__uget_allBinaryGameLayerManagerP(this))
             _ = l_geographicMapCompositeInterface
@@ -159,16 +167,27 @@ fn MultipassNoCacheWaypoint__m_getPathsList_3__pOOO__xGeographicMapCellPosition_
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_list != 0)) && jt(jb(l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))))) {
-                if jt(jb(jm_size_0(l_list) < 1)) {
+            if jr_test(jb(jt(jb(l_list != 0)) && jt(jb(l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))))) {
+                if jr_test(jb(jm_size_0(l_list) < 1)) {
                     jthrow(Exception__new_1(jr_str("Path may have been cleared by clearing caching")))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 return l_list
             }
-            return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N81586 := i64(jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+_ = jret_N81586
+if (jexc != 0) {
+    break
+    }
+return jret_N81586
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -203,25 +222,25 @@ fn MultipassNoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO__xGeographi
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
+        if jr_test(jb(l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
             {
                 mut l_index := i64(ji(jm_size_0(l_endList) - 1))
             _ = l_index
-                mut jfirst_N82035 := true
-_ = jfirst_N82035
+                mut jfirst_N82072 := true
+_ = jfirst_N82072
                 for {
-                    if (!jfirst_N82035) {
+                    if (!jfirst_N82072) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N82035 = false
-                    if (!jt(jb(l_index >= 0))) {
+                    jfirst_N82072 = false
+                    if (!jr_test(jb(l_index >= 0))) {
                         break
                     }
                 l_endGeographicMapCellPosition = jm_get_1__hI(l_endList, l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_startGeographicMapCellPosition != l_endGeographicMapCellPosition)) {
+                if jr_test(jb(l_startGeographicMapCellPosition != l_endGeographicMapCellPosition)) {
                     break
                 }
                 }
@@ -256,32 +275,35 @@ fn MultipassNoCacheWaypoint__m_reset_0(this: i64): i64 {
 fn MultipassNoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface(this: i64, p_unitLayer: i64): i64 {
     mut l_unitLayer := i64(p_unitLayer)
     _ = l_unitLayer
-        if jt(jb(jr_aget(jm_getGroupInterface_0(l_unitLayer), 0) != jr_aget(jm_getGroupInterface_0(MultipassNoCacheWaypoint__uget_ownerLayer(this)), 0))) {
+        if jr_test(jb(jr_aget(jm_getGroupInterface_0(l_unitLayer), 0) != jr_aget(jm_getGroupInterface_0(MultipassNoCacheWaypoint__uget_ownerLayer(this)), 0))) {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_size := i64(jm_size_0(jm_getConnectedWaypointList_0(this)))
         _ = l_size
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_size > 0)) {
+        if jr_test(jb(l_size > 0)) {
             mut l_unitWaypointBehavior := i64(jm_getWaypointBehavior_0(l_unitLayer))
             _ = l_unitWaypointBehavior
             if (jexc != 0) {
     return 0
     }
-            for jt(jb(jm_size_0(jm_getConnectedWaypointList_0(this)) > 0)) {
+            for jr_test(jb(jm_size_0(jm_getConnectedWaypointList_0(this)) > 0)) {
                 mut l_rtsLayer := i64(jm_get_1__hI(jm_getConnectedWaypointList_0(this), 0))
                 _ = l_rtsLayer
                 if (jexc != 0) {
     break
     }
-                if jt(jm_isDestroyed_0(l_rtsLayer)) {
+                if jr_test(jm_isDestroyed_0(l_rtsLayer)) {
                     jm_remove_1__hO__xCollidableDestroyableDamageableLayer(jm_getConnectedWaypointList_0(this), l_rtsLayer)
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_handleCost_1__hO(l_unitLayer, MultipassNoCacheWaypoint__uget_ownerLayer(this))
                     if (jexc != 0) {
     break
@@ -292,6 +314,9 @@ fn MultipassNoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface(this: i64
     }
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             if (jexc != 0) {
     return 0

@@ -103,12 +103,15 @@ _ = l_e
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CustomLoaderTag__uget_logUtil(this), jgetf_EXCEPTION(CustomLoaderTag__uget_commonStrings(this)), this, jr_str("setCustomLoaderWebappPath()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -117,24 +120,33 @@ _ = l_e
 }
 fn CustomLoaderTag__m_doStartTag_0(this: i64): i64 {
         for {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CustomLoaderTag__uget_logUtil(this), jgetf_START(CustomLoaderTag__uget_commonStrings(this)), this, jgetf_DO_START_TAG(CustomLoaderTag__uget_tagStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jb(CustomLoaderTag__uget_command(this) != 0)) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(CustomLoaderTag__uget_command(this) != 0)) {
                 CustomLoaderTag__uset_propertiesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hS(CustomLoaderTag__uget_command(this), GLOBALS2__sget_SET()) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(CustomLoaderTag__uget_command(this), GLOBALS2__sget_SET()) == 0)) {
                     jm_setCustomLoaderWebappPath_0(this)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             return CustomLoaderTag__uget_SKIP_BODY(this)
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {

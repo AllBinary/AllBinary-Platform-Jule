@@ -53,18 +53,18 @@ fn BasicGeographicMapExtractedPathsCacheFactory__m_init_2__pII(this: i64, p_maxC
     _ = l_maxConcurrentPaths
     mut l_maxPaths := i64(p_maxPaths)
     _ = l_maxPaths
-        if jt(jb(l_maxConcurrentPaths != BasicGeographicMapExtractedPathsCacheFactory__uget_maxConcurrentPaths(this))) {
+        if jr_test(jb(l_maxConcurrentPaths != BasicGeographicMapExtractedPathsCacheFactory__uget_maxConcurrentPaths(this))) {
             {
                 mut l_index := i64(l_maxConcurrentPaths)
             _ = l_index
-                mut jfirst_N66640 := true
-_ = jfirst_N66640
+                mut jfirst_N66643 := true
+_ = jfirst_N66643
                 for {
-                    if (!jfirst_N66640) {
+                    if (!jfirst_N66643) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N66640 = false
-                    if (!jt(jb(l_index >= BasicGeographicMapExtractedPathsCacheFactory__uget_maxConcurrentPaths(this)))) {
+                    jfirst_N66643 = false
+                    if (!jr_test(jb(l_index >= BasicGeographicMapExtractedPathsCacheFactory__uget_maxConcurrentPaths(this)))) {
                         break
                     }
                 jm_add_1__hO__xBasicArrayListS(BasicGeographicMapExtractedPathsCacheFactory__uget_list(this), BasicArrayListS__new_1(l_maxPaths))
@@ -78,15 +78,21 @@ _ = jfirst_N66640
     }
             BasicGeographicMapExtractedPathsCacheFactory__uset_maxConcurrentPaths(this, l_maxConcurrentPaths)
         }
+        if (jexc != 0) {
+    return 0
+    }
         BasicGeographicMapExtractedPathsCacheFactory__uset_maxPaths(this, l_maxPaths)
     return 0
 }
 fn BasicGeographicMapExtractedPathsCacheFactory__m_getPaths_0(this: i64): i64 {
-        if jt(jb(jm_size_0(BasicGeographicMapExtractedPathsCacheFactory__uget_list(this)) > 0)) {
+        if jr_test(jb(jm_size_0(BasicGeographicMapExtractedPathsCacheFactory__uget_list(this)) > 0)) {
             return jm_removeAt_1__hI(BasicGeographicMapExtractedPathsCacheFactory__uget_list(this), 0)
-        } else {
+        } else if jexc == 0 {
             return BasicArrayListS__new_1(BasicGeographicMapExtractedPathsCacheFactory__uget_maxPaths(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
@@ -95,14 +101,14 @@ fn BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO__xBasicArrayLis
         {
             mut l_index := i64(ji(jm_size_0(l_list) - 1))
         _ = l_index
-            mut jfirst_N67035 := true
-_ = jfirst_N67035
+            mut jfirst_N67055 := true
+_ = jfirst_N67055
             for {
-                if (!jfirst_N67035) {
+                if (!jfirst_N67055) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67035 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N67055 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jm_release_1__hO__xBasicArrayList(BasicGeographicMapExtractedPathCacheFactory__s_getInstance_0(), jm_get_1__hI(l_list, l_index))

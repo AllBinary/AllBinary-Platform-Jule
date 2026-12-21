@@ -94,13 +94,19 @@ fn AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface(this: i64, p_ab
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(l_abeClientInformation))) && jt(jnot(jm_isSameId_1__hS(l_abeClientInformation, l_licenseId))))) {
+            if jr_test(jb(jt(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(l_abeClientInformation))) && jt(jnot(jm_isSameId_1__hS(l_abeClientInformation, l_licenseId))))) {
                 l_isNewLicenseId = 1
             }
-            if jt(jb(jt(jb(jm_size_0(l_servers) >= AbeLicenseClient__uget_MINSERVERS(this))) && jt(jm_isLargerOrDifferentServerList_1__hO__xBasicArrayList(l_abeClientInformation, l_servers)))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jt(jb(jm_size_0(l_servers) >= AbeLicenseClient__uget_MINSERVERS(this))) && jt(jm_isLargerOrDifferentServerList_1__hO__xBasicArrayList(l_abeClientInformation, l_servers)))) {
                 l_isBetterServerList = 1
             }
-            if jt(jb(jt(l_isBetterServerList) || jt(l_isNewLicenseId))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jt(l_isBetterServerList) || jt(l_isNewLicenseId))) {
                 mut l_initInfo := i64(jm_read_0(LicenseInitInfoUtil__s_getInstance_0()))
                 _ = l_initInfo
                 if (jexc != 0) {

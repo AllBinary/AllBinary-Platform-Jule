@@ -91,15 +91,21 @@ fn ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper(this: i64
     _ = l_timeDelayHelper
         mut l_playnImage := i64(l_image)
         _ = l_playnImage
-        if jt(jb(jt(jnot(jm_isReady_0(jm_getImage_0(l_playnImage)))) && jt(jb(jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0)))) {
-            if jt(jm_isTime_0(l_timeDelayHelper)) {
+        if jr_test(jb(jt(jnot(jm_isReady_0(jm_getImage_0(l_playnImage)))) && jt(jb(jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0)))) {
+            if jr_test(jm_isTime_0(l_timeDelayHelper)) {
                 jthrow(Exception__new_1(jr_concat(jr_str("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), l_name)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 1
 }
 fn ImageCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper(this: i64, p_image: i64, p_name: i64, p_timeDelayHelper: i64): i64 {
@@ -111,13 +117,16 @@ fn ImageCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper(this
     _ = l_timeDelayHelper
         mut l_playnImage := i64(l_image)
         _ = l_playnImage
-        for jt(jb(jt(jnot(jm_isReady_0(jm_getImage_0(l_playnImage)))) && jt(jb(jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0)))) {
-            if jt(jm_isTime_0(l_timeDelayHelper)) {
+        for jr_test(jb(jt(jnot(jm_isReady_0(jm_getImage_0(l_playnImage)))) && jt(jb(jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0)))) {
+            if jr_test(jm_isTime_0(l_timeDelayHelper)) {
                 jthrow(Exception__new_1(jr_concat(jr_str("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), l_name)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
         }
         if (jexc != 0) {
     return 0
@@ -148,17 +157,17 @@ fn ImageCompleteUtil__m_waitForAll_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72998 := true
-_ = jfirst_N72998
+            mut jfirst_N73055 := true
+_ = jfirst_N73055
             for {
-                if (!jfirst_N72998) {
+                if (!jfirst_N73055) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72998 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N73055 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            jm_waitForATime_3__hOOO(this, jm_get_1__hO(l_hashtable, jr_aget(l_objectArray, l_index)), jr_aget(l_objectArray, l_index), ImageCompleteUtil__uget_allTimeDelayHelper(this))
+            jm_waitForATime_3__hOSO(this, jm_get_1__hO(l_hashtable, jr_aget(l_objectArray, l_index)), jr_aget(l_objectArray, l_index), ImageCompleteUtil__uget_allTimeDelayHelper(this))
             if (jexc != 0) {
     break
     }

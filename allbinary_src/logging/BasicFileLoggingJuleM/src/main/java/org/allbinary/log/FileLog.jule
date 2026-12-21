@@ -180,19 +180,19 @@ fn FileLog__s_createLogFile_0(): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jnot(FileLog__sget_firstTime())) {
+            if jr_test(jnot(FileLog__sget_firstTime())) {
                 FileLog__sset_fileOut(BufferedWriter__new_1(FileWriter__new_1(FileLog__uget_logFile(0))))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 FileLog__sset_firstTime(0)
                 mut l_raFile := i64(RandomAccessFile__new_2(FileLog__uget_logFile(0), jr_str("rw")))
                 _ = l_raFile
                 if (jexc != 0) {
     break
     }
-                jm_seek_1__hI(l_raFile, jm_length_0(l_raFile))
+                jm_seek_1__hL(l_raFile, jm_length_0(l_raFile))
                 if (jexc != 0) {
     break
     }
@@ -201,6 +201,9 @@ fn FileLog__s_createLogFile_0(): i64 {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_canWrite := i64(jm_canWrite_0(FileLog__sget_logFile()))
             _ = l_canWrite
             if (jexc != 0) {
@@ -235,7 +238,7 @@ fn FileLog__s_createLogFileBackup_0(): i64 {
             if (jexc != 0) {
     break
     }
-            for jt(jm_isFile_0(FileLog__sget_logFileBak())) {
+            for jr_test(jm_isFile_0(FileLog__sget_logFileBak())) {
                 FileLog__sset_backupIndex(ji(FileLog__sget_backupIndex() + 1))
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
@@ -264,8 +267,8 @@ fn FileLog__s_createLogFileBackup_0(): i64 {
             if (jexc != 0) {
     break
     }
-            for jt(jm_ready_0(l_tmpIn)) {
-                l_line = jm_readLine_0(l_tmpIn)
+            for jr_test(jm_ready_0(l_tmpIn)) {
+                l_line = jr_keep(l_line, jm_readLine_0(l_tmpIn))
                 if (jexc != 0) {
     break
     }
@@ -335,48 +338,73 @@ fn FileLog__s_put_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_functionName
     mut l_exception := i64(p_exception)
     _ = l_exception
         for {
-            if jt(jb(FileLog__sget_firstTime() == 1)) {
+            if jr_test(jb(FileLog__sget_firstTime() == 1)) {
                 FileLog__s_createLogFileBackup_0()
                 if (jexc != 0) {
     break
     }
-                if jt(jb(FileLog__s_createLogFile_0() == 0)) {
-                    return jr_newString1(jr_str("Log File Creation Error"))
+                if jr_test(jb(FileLog__s_createLogFile_0() == 0)) {
+                    mut jret_N71703 := i64(jr_newString1(jr_str("Log File Creation Error")))
+_ = jret_N71703
+if (jexc != 0) {
+    break
+    }
+return jret_N71703
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_length := i64(jm_length_0(FileLog__sget_logFile()))
             _ = l_length
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_length > FileLog__sget_logLength())) {
-                if jt(jb(jt(jnot((FileLog__s_createLogFileBackup_0()))) || jt(jb(FileLog__s_createLogFile_0() == 0)))) {
-                    return jr_newString1(jr_str("Couldn't Create a Backup file"))
+            if jr_test(jb(l_length > FileLog__sget_logLength())) {
+                if jr_test(jb(jt(jnot((FileLog__s_createLogFileBackup_0()))) || jt(jb(FileLog__s_createLogFile_0() == 0)))) {
+                    mut jret_N71874 := i64(jr_newString1(jr_str("Couldn't Create a Backup file")))
+_ = jret_N71874
+if (jexc != 0) {
+    break
+    }
+return jret_N71874
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_className := i64(jr_newString1(jgetf_NULL_STRING(FileLog__uget_stringUtil(0))))
             _ = l_className
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_functionName == 0)) {
-                l_functionName = jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil()))
+            if jr_test(jb(l_functionName == 0)) {
+                l_functionName = jr_keep(l_functionName, jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil())))
             if (jexc != 0) {
     break
     }
             }
-            if jt(jb(l_specialMessage == 0)) {
-                l_specialMessage = jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil()))
+            if jr_test(jb(l_specialMessage == 0)) {
+                l_specialMessage = jr_keep(l_specialMessage, jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil())))
             if (jexc != 0) {
     break
     }
             }
-            if jt(jb(jr_classNameOf(l_anyType) != 0)) {
-                l_className = jr_newString1(jr_classNameOf(l_anyType))
+            if jr_test(jb(jr_classNameOf(l_anyType) != 0)) {
+                l_className = jr_keep(l_className, jr_newString1(jr_classNameOf(l_anyType)))
             if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_message := i64(jm_get_4__hSSSO__xString_String_String_Throwable(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception))
             _ = l_message
             if (jexc != 0) {
@@ -394,7 +422,12 @@ fn FileLog__s_put_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_functionName
             if (jexc != 0) {
     break
     }
-            return jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY(), l_message))
+            mut jret_N72441 := i64(jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY(), l_message)))
+_ = jret_N72441
+if (jexc != 0) {
+    break
+    }
+return jret_N72441
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -428,33 +461,55 @@ fn FileLog__s_put_4__pSSSO(p_specialMessage: i64, p_className: i64, p_functionNa
     mut l_exception := i64(p_exception)
     _ = l_exception
         for {
-            if jt(jb(FileLog__sget_firstTime() == 1)) {
+            if jr_test(jb(FileLog__sget_firstTime() == 1)) {
                 FileLog__s_createLogFileBackup_0()
                 if (jexc != 0) {
     break
     }
-                if jt(jb(FileLog__s_createLogFile_0() == 0)) {
-                    return jr_newString1(jr_str("Log File Creation Error"))
+                if jr_test(jb(FileLog__s_createLogFile_0() == 0)) {
+                    mut jret_N72932 := i64(jr_newString1(jr_str("Log File Creation Error")))
+_ = jret_N72932
+if (jexc != 0) {
+    break
+    }
+return jret_N72932
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_length := i64(jm_length_0(FileLog__sget_logFile()))
             _ = l_length
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_length > FileLog__sget_logLength())) {
-                if jt(jb(jt(jnot((FileLog__s_createLogFileBackup_0()))) || jt(jb(FileLog__s_createLogFile_0() == 0)))) {
-                    return jr_newString1(jr_str("Couldn't Create a Backup file"))
+            if jr_test(jb(l_length > FileLog__sget_logLength())) {
+                if jr_test(jb(jt(jnot((FileLog__s_createLogFileBackup_0()))) || jt(jb(FileLog__s_createLogFile_0() == 0)))) {
+                    mut jret_N73103 := i64(jr_newString1(jr_str("Couldn't Create a Backup file")))
+_ = jret_N73103
+if (jexc != 0) {
+    break
+    }
+return jret_N73103
                 }
+                if (jexc != 0) {
+    break
+    }
             }
-            if jt(jb(l_functionName == 0)) {
-                l_functionName = jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil()))
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(l_functionName == 0)) {
+                l_functionName = jr_keep(l_functionName, jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil())))
             if (jexc != 0) {
     break
     }
             }
-            if jt(jb(l_specialMessage == 0)) {
-                l_specialMessage = jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil()))
+            if jr_test(jb(l_specialMessage == 0)) {
+                l_specialMessage = jr_keep(l_specialMessage, jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil())))
             if (jexc != 0) {
     break
     }
@@ -476,7 +531,12 @@ fn FileLog__s_put_4__pSSSO(p_specialMessage: i64, p_className: i64, p_functionNa
             if (jexc != 0) {
     break
     }
-            return jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY(), l_message))
+            mut jret_N73512 := i64(jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY(), l_message)))
+_ = jret_N73512
+if (jexc != 0) {
+    break
+    }
+return jret_N73512
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)

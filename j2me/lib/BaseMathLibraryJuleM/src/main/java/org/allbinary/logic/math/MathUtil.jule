@@ -56,7 +56,7 @@ fn MathUtil__m_getTotalDigits_1__pI(this: i64, p_digits: i64): i64 {
     _ = l_digits
         mut l_total := i64(0)
         _ = l_total
-        for jt(jb(l_digits > 0)) {
+        for jr_test(jb(l_digits > 0)) {
             l_digits = jidiv(l_digits, 10)
             l_total = ji(l_total + 1)
         }
@@ -65,32 +65,41 @@ fn MathUtil__m_getTotalDigits_1__pI(this: i64, p_digits: i64): i64 {
 fn MathUtil__m_sqrt_1__pI(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
-        if jt(jb(l_value <= 1)) {
+        if jr_test(jb(l_value <= 1)) {
             return l_value
         }
         mut l_accumulated := i64(jishr(l_value, 1))
         _ = l_accumulated
         mut l_result := i64(jishr((ji(l_accumulated + (jidiv(l_value, l_accumulated)))), 1))
         _ = l_result
-        mut jfirst_N66096 := true
-_ = jfirst_N66096
+        if (jexc != 0) {
+    return 0
+    }
+        mut jfirst_N66118 := true
+_ = jfirst_N66118
         for {
-            if (!jfirst_N66096 && !jt(jb(l_accumulated > l_result))) {
+            if (!jfirst_N66118 && !jr_test(jb(l_accumulated > l_result))) {
                 break
             }
-            jfirst_N66096 = false
+            jfirst_N66118 = false
             l_accumulated = l_result
             l_result = jishr((ji(l_accumulated + (jidiv(l_value, l_accumulated)))), 1)
+            if (jexc != 0) {
+    break
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_accumulated
 }
 fn MathUtil__m_sqrtd_1__pI(this: i64, p_x: i64): i64 {
     mut l_x := i64(p_x)
     _ = l_x
-        if jt(jb(l_x == 0)) {
+        if jr_test(jb(l_x == 0)) {
             return jd(0.0)
         }
-        if jt(jb(l_x < 0)) {
+        if jr_test(jb(l_x < 0)) {
             return jd(0.0 - jf(jd(1.0)))
         }
         mut l_result := i64(jl2d(l_x))
@@ -98,43 +107,49 @@ fn MathUtil__m_sqrtd_1__pI(this: i64, p_x: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N66452 := true
-_ = jfirst_N66452
+            mut jfirst_N66500 := true
+_ = jfirst_N66500
             for {
-                if (!jfirst_N66452) {
+                if (!jfirst_N66500) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66452 = false
-                if (!jt(jb(l_index < MathUtil__uget_ACCURACY(this)))) {
+                jfirst_N66500 = false
+                if (!jr_test(jb(l_index < MathUtil__uget_ACCURACY(this)))) {
                     break
                 }
             l_result = jd(jf((jd(jf(l_result) + jf((jd(jf(jl2d(l_x)) / jf(l_result))))))) / jf(jd(2.0)))
+            if (jexc != 0) {
+    break
+    }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_result
 }
 fn MathUtil__m_abs_1__pI(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
-        return fn(): i64 { if jt((jb(l_value < 0))) { return i64(ji(0 - l_value)) }; return i64(l_value) }()
+        return fn(): i64 { if jr_test((jb(l_value < 0))) { return i64(ji(0 - l_value)) }; return i64(l_value) }()
 }
 fn MathUtil__m_abslong_1__pL(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
-        return fn(): i64 { if jt((jb(l_value < 0))) { return i64(jlneg(l_value)) }; return i64(l_value) }()
+        return fn(): i64 { if jr_test((jb(l_value < 0))) { return i64(jlneg(l_value)) }; return i64(l_value) }()
 }
 fn MathUtil__m_min_2__pII(this: i64, p_value: i64, p_value2: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
     mut l_value2 := i64(p_value2)
     _ = l_value2
-        return fn(): i64 { if jt((jb(l_value <= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
+        return fn(): i64 { if jr_test((jb(l_value <= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
 }
 fn MathUtil__m_max_2__pII(this: i64, p_value: i64, p_value2: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
     mut l_value2 := i64(p_value2)
     _ = l_value2
-        return fn(): i64 { if jt((jb(l_value >= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
+        return fn(): i64 { if jr_test((jb(l_value >= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
 }
 

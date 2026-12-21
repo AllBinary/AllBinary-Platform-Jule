@@ -116,27 +116,27 @@ fn CellPositionFactory__m_init_2__pII(this: i64, p_columns: i64, p_rows: i64): i
         {
             mut l_column := i64(0)
         _ = l_column
-            mut jfirst_N68153 := true
-_ = jfirst_N68153
+            mut jfirst_N68173 := true
+_ = jfirst_N68173
             for {
-                if (!jfirst_N68153) {
+                if (!jfirst_N68173) {
                     l_column = ji(l_column + 1)
                 }
-                jfirst_N68153 = false
-                if (!jt(jb(l_column < l_columns))) {
+                jfirst_N68173 = false
+                if (!jr_test(jb(l_column < l_columns))) {
                     break
                 }
             {
                 mut l_row := i64(0)
             _ = l_row
-                mut jfirst_N68161 := true
-_ = jfirst_N68161
+                mut jfirst_N68181 := true
+_ = jfirst_N68181
                 for {
-                    if (!jfirst_N68161) {
+                    if (!jfirst_N68181) {
                         l_row = ji(l_row + 1)
                     }
-                    jfirst_N68161 = false
-                    if (!jt(jb(l_row < l_rows))) {
+                    jfirst_N68181 = false
+                    if (!jr_test(jb(l_row < l_rows))) {
                         break
                     }
                 jm_createInstance_2__hII(this, l_column, l_row)
@@ -161,7 +161,12 @@ fn CellPositionFactory__m_getInstanceColRow_2__pII(this: i64, p_i_column: i64, p
     mut l_i_row := i64(p_i_row)
     _ = l_i_row
         for {
-            return jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row)
+            mut jret_N68437 := i64(jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row))
+_ = jret_N68437
+if (jexc != 0) {
+    break
+    }
+return jret_N68437
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -193,7 +198,7 @@ fn CellPositionFactory__m_createInstance_2__pII(this: i64, p_i_column: i64, p_i_
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_cellPositionCanBeNull == 0)) {
+        if jr_test(jb(l_cellPositionCanBeNull == 0)) {
             l_cellPositionCanBeNull = CellPosition__new_4(l_i_column, l_i_row, CellPositionFactory__uget_columns(this), CellPositionFactory__uget_rows(this))
             if (jexc != 0) {
     return 0

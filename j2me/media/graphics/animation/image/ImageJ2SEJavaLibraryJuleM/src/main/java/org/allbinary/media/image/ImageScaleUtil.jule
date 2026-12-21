@@ -118,11 +118,17 @@ fn ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_fl
     }
         mut l_scaleX := i64(jd2f(jd(jf(l_scaleNominatorX) / jf(l_scaleDenominatorX))))
         _ = l_scaleX
+        if (jexc != 0) {
+    return 0
+    }
         mut l_scaleY := i64(jd2f(jd(jf(l_scaleNominatorY) / jf(l_scaleDenominatorY))))
         _ = l_scaleY
+        if (jexc != 0) {
+    return 0
+    }
         mut l_image := i64(0)
         _ = l_image
-        if jt(l_cached) {
+        if jr_test(l_cached) {
             l_image = jm_get_3__hSII(l_imageCache, jr_classNameOf(this), jr_d2i((jd2f(jd(jf(jd2f(jl2d(l_width))) * jf(l_scaleX))))), jr_d2i((jd2f(jd(jf(jd2f(jl2d(l_height))) * jf(l_scaleY))))))
             if (jexc != 0) {
     return 0
@@ -156,12 +162,15 @@ fn ImageScaleUtil__m_scale2_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_f
     _ = l_maxScaleX
     mut l_maxScaleY := i64(p_maxScaleY)
     _ = l_maxScaleY
-        if jt(jb(jt(jb(jf(jd2f(jd(jf(l_maxScaleX) * jf(jd2f(jl2d(jm_getWidth_0(l_originalImage))))))) > jf(jd2f(jl2d(jm_getWidth_0(jr_aget(l_originalImageArray, 0))))))) || jt(jb(jf(jd2f(jd(jf(l_maxScaleY) * jf(jd2f(jl2d(jm_getHeight_0(l_originalImage))))))) > jf(jd2f(jl2d(jm_getHeight_0(jr_aget(l_originalImageArray, 0))))))))) {
+        if jr_test(jb(jt(jb(jf(jd2f(jd(jf(l_maxScaleX) * jf(jd2f(jl2d(jm_getWidth_0(l_originalImage))))))) > jf(jd2f(jl2d(jm_getWidth_0(jr_aget(l_originalImageArray, 0))))))) || jt(jb(jf(jd2f(jd(jf(l_maxScaleY) * jf(jd2f(jl2d(jm_getHeight_0(l_originalImage))))))) > jf(jd2f(jl2d(jm_getHeight_0(jr_aget(l_originalImageArray, 0))))))))) {
             jr_aset(l_originalImageArray, 0, jm_createImage_4__hIIDD(ImageScaleUtil__uget_imageCreationUtil(this), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage), l_maxScaleX, l_maxScaleY))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_scale_5__hOODDZ(this, l_originalImage, jr_aget(l_originalImageArray, 0), l_scaleX, l_scaleY, 0)
         if (jexc != 0) {
     return 0
@@ -199,7 +208,7 @@ fn ImageScaleUtil__m_scale_5__pOODDZ__xImage_Image_float_float_boolean(this: i64
         if (jexc != 0) {
     return 0
     }
-        if jt(l_clear) {
+        if jr_test(l_clear) {
             jm_setBackground_1__hU(l_g, jgetf_TRANSPARENT_COLOR(ImageScaleUtil__uget_imageJ2SEUtil(this)))
             if (jexc != 0) {
     return 0

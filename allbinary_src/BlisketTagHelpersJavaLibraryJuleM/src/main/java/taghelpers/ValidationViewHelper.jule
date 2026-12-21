@@ -45,12 +45,15 @@ fn ValidationViewHelper__init_2(this: i64, p_hashMap: i64, p_pageContext: i64): 
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(ValidationViewHelper__uget_logUtil(this), jgetf_START(ValidationViewHelper__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(ValidationViewHelper__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ValidationViewHelper__new_2(p_hashMap: i64, p_pageContext: i64): i64 {
@@ -65,25 +68,36 @@ fn ValidationViewHelper__new_2(p_hashMap: i64, p_pageContext: i64): i64 {
 }
 fn ValidationViewHelper__m_isValid_0(this: i64): i64 {
         for {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(ValidationViewHelper__uget_logUtil(this), jr_str("Started"), this, jgetf_IS_VALID(ValidationViewHelper__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
-            return jm_isValid_0(ValidationViewHelper__uget_viewInterface(this))
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N71528 := i64(jm_isValid_0(ValidationViewHelper__uget_viewInterface(this)))
+_ = jret_N71528
+if (jexc != 0) {
+    break
+    }
+return jret_N71528
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil(this), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings(this)), this, jgetf_IS_VALID(ValidationViewHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -92,18 +106,26 @@ _ = l_e
 }
 fn ValidationViewHelper__m_validationInfo_0(this: i64): i64 {
         for {
-            return jm_validationInfo_0(ValidationViewHelper__uget_viewInterface(this))
+            mut jret_N71787 := i64(jm_validationInfo_0(ValidationViewHelper__uget_viewInterface(this)))
+_ = jret_N71787
+if (jexc != 0) {
+    break
+    }
+return jret_N71787
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil(this), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings(this)), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_str("Unknown Validation Error")
         }
         if (jexc != 0) {
@@ -113,18 +135,26 @@ _ = l_e
 }
 fn ValidationViewHelper__m_toValidationInfoDoc_0(this: i64): i64 {
         for {
-            return jm_toValidationInfoDoc_0(ValidationViewHelper__uget_viewInterface(this))
+            mut jret_N72019 := i64(jm_toValidationInfoDoc_0(ValidationViewHelper__uget_viewInterface(this)))
+_ = jret_N72019
+if (jexc != 0) {
+    break
+    }
+return jret_N72019
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil(this), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings(this)), this, jr_str("toValidationInfoDoc()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -136,18 +166,26 @@ fn ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_do
     mut l_document := i64(p_document)
     _ = l_document
         for {
-            return jm_toValidationInfoNode_1__hO__xDocument(ValidationViewHelper__uget_viewInterface(this), l_document)
+            mut jret_N72249 := i64(jm_toValidationInfoNode_1__hO__xDocument(ValidationViewHelper__uget_viewInterface(this), l_document))
+_ = jret_N72249
+if (jexc != 0) {
+    break
+    }
+return jret_N72249
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil(this), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings(this)), this, jr_str("toValidationInfoNode()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

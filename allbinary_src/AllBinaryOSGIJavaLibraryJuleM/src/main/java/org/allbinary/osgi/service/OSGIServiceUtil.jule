@@ -74,7 +74,7 @@ fn OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceRefe
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_serviceReferences != 0)) {
+        if jr_test(jb(l_serviceReferences != 0)) {
             mut l_size := i64(jr_alen(l_serviceReferences))
             _ = l_size
             jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil(this), jr_concat(jr_str("Service References: "), jr_strOfLong(l_size)), this, jr_str("getServicesObjectVector"))
@@ -84,14 +84,14 @@ fn OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceRefe
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69478 := true
-_ = jfirst_N69478
+                mut jfirst_N69484 := true
+_ = jfirst_N69484
                 for {
-                    if (!jfirst_N69478) {
+                    if (!jfirst_N69484) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69478 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N69484 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_serviceReference := i64(jr_aget(l_serviceReferences, l_index))
@@ -99,13 +99,13 @@ _ = jfirst_N69478
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_serviceReference != 0)) {
+                if jr_test(jb(l_serviceReference != 0)) {
                     mut l_osgiServiceInterface := i64(jm_getService_1__hO__xServiceReference(l_bundleContext, l_serviceReference))
                     _ = l_osgiServiceInterface
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(l_osgiServiceInterface == 0)) {
+                    if jr_test(jb(l_osgiServiceInterface == 0)) {
                         jthrow(Exception__new_1(jr_str("No Service For Reference")))
                         if (jexc != 0) {
     break

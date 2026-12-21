@@ -135,12 +135,12 @@ fn UnitRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDama
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jr_aget(UnitRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this), l_itemIndex) == CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
+        if jr_test(jb(jr_aget(UnitRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this), l_itemIndex) == CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
             jr_aset(UnitRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this), l_itemIndex, jm_getInstance_3__hOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition(this, l_layerManager, l_item, l_geographicMapCellPosition))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             mut l_selectedCellPoint := i64(jm_getPoint_0(l_geographicMapCellPosition))
             _ = l_selectedCellPoint
             if (jexc != 0) {
@@ -167,6 +167,9 @@ fn UnitRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDama
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_cellPoint := i64(jm_getMidPoint_0(l_geographicMapCellPosition))
         _ = l_cellPoint
         if (jexc != 0) {
@@ -241,7 +244,7 @@ fn UnitRTSFormInput__m_attemptBuild_5__pOOOOI__xRTSLayer_RTSPlayerLayerInterface
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_cost <= jm_getTotalMoney_0(l_capital))) {
+        if jr_test(jb(l_cost <= jm_getTotalMoney_0(l_capital))) {
             jm_construct_1__hO__xRTSPlayerLayerInterface(l_layerInterface, l_rtsPlayerLayerInterface)
             if (jexc != 0) {
     return 0
@@ -277,24 +280,33 @@ fn UnitRTSFormInput__m_attemptBuild_5__pOOOOI__xRTSLayer_RTSPlayerLayerInterface
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
+            if jr_test(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
                 jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), UnitRTSFormInput__uget_newUnitGameNotificationEvent(this))
                 if (jexc != 0) {
     return 0
     }
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0())
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
+            if jr_test(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
                 jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), UnitRTSFormInput__uget_noMoneyGameNotificationEvent(this))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

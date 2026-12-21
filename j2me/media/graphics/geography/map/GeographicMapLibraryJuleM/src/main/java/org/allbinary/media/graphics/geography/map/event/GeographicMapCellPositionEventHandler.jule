@@ -67,12 +67,15 @@ fn GeographicMapCellPositionEventHandler__new_0(): i64 {
 fn GeographicMapCellPositionEventHandler__m_addListener_1__pO__xMiniMapLayer(this: i64, p_miniMapLayer: i64): i64 {
     mut l_miniMapLayer := i64(p_miniMapLayer)
     _ = l_miniMapLayer
-        if jt(jnot(jm_contains_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer))) {
+        if jr_test(jnot(jm_contains_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer))) {
             jm_add_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GeographicMapCellPositionEventHandler__m_removeAllListeners_0(this: i64): i64 {
@@ -105,11 +108,11 @@ fn GeographicMapCellPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObje
         {
             mut l_index := i64(jm_size_0(GeographicMapCellPositionEventHandler__uget_list(this)))
         _ = l_index
-            mut jfirst_N70535 := true
-_ = jfirst_N70535
+            mut jfirst_N70545 := true
+_ = jfirst_N70545
             for {
-                jfirst_N70535 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N70545 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             for {
@@ -155,11 +158,11 @@ fn GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO__xAllBinaryEve
         {
             mut l_index := i64(jm_size_0(GeographicMapCellPositionEventHandler__uget_list(this)))
         _ = l_index
-            mut jfirst_N70974 := true
-_ = jfirst_N70974
+            mut jfirst_N70991 := true
+_ = jfirst_N70991
             for {
-                jfirst_N70974 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N70991 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             for {
@@ -203,18 +206,18 @@ _ = l_e
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71382 := true
-_ = jfirst_N71382
+            mut jfirst_N71407 := true
+_ = jfirst_N71407
             for {
-                if (!jfirst_N71382) {
+                if (!jfirst_N71407) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71382 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71407 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             for {
-                l_eventListenerInterface = jm_get_1__hI(l_list, l_index)
+                l_eventListenerInterface = jr_keep(l_eventListenerInterface, jm_get_1__hI(l_list, l_index))
                 if (jexc != 0) {
     break
     }

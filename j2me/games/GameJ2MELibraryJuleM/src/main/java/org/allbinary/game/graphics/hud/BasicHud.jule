@@ -125,7 +125,7 @@ fn BasicHud__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i
             if (jexc != 0) {
     break
     }
-            jm_setY_1__hU(this, jm_getY_0(jm_getPoint_0(BasicHud__uget_hudGraphicsPosition(this))))
+            jm_setY_1__hI(this, jm_getY_0(jm_getPoint_0(BasicHud__uget_hudGraphicsPosition(this))))
             if (jexc != 0) {
     break
     }
@@ -180,35 +180,38 @@ fn BasicHud__m_getHudGraphicsPositionWH_4__pIIII(this: i64, p_width: i64, p_heig
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jgetf_BOTTOMLEFT(l_basicHudFactory) == jm_getLocation_0(this))) {
+        if jr_test(jb(jgetf_BOTTOMLEFT(l_basicHudFactory) == jm_getLocation_0(this))) {
             l_x = ji(BasicHud__uget_bufferZone(this) + 2)
             l_y = ji(ji(l_height - l_maxHeight) - BasicHud__uget_bufferZone(this))
             l_anchor = (Graphics__sget_BOTTOM() & Graphics__sget_LEFT())
-        } else if jt(jb(jgetf_BOTTOMRIGHT(l_basicHudFactory) == jm_getLocation_0(this))) {
+        } else if jr_test(jb(jgetf_BOTTOMRIGHT(l_basicHudFactory) == jm_getLocation_0(this))) {
             l_x = ji(l_width - l_maxWidth)
             l_y = ji(ji(l_height - l_maxHeight) - BasicHud__uget_bufferZone(this))
             l_anchor = (Graphics__sget_BOTTOM() & Graphics__sget_RIGHT())
-        } else if jt(jb(jgetf_TOPLEFT(l_basicHudFactory) == jm_getLocation_0(this))) {
+        } else if jr_test(jb(jgetf_TOPLEFT(l_basicHudFactory) == jm_getLocation_0(this))) {
             l_x = ji(BasicHud__uget_bufferZone(this) + 2)
             l_y = BasicHud__uget_bufferZoneY(this)
             l_anchor = Anchor__sget_TOP_LEFT()
-        } else if jt(jb(jgetf_TOPRIGHT(l_basicHudFactory) == jm_getLocation_0(this))) {
+        } else if jr_test(jb(jgetf_TOPRIGHT(l_basicHudFactory) == jm_getLocation_0(this))) {
             l_x = ji(l_width - l_maxWidth)
             l_y = BasicHud__uget_bufferZoneY(this)
             l_anchor = (Graphics__sget_TOP() & Graphics__sget_RIGHT())
-        } else if jt(jb(jgetf_TOPCENTER(l_basicHudFactory) == jm_getLocation_0(this))) {
+        } else if jr_test(jb(jgetf_TOPCENTER(l_basicHudFactory) == jm_getLocation_0(this))) {
             l_x = (jidiv((ji(l_width - l_maxWidth)), 2))
             l_y = BasicHud__uget_bufferZoneY(this)
             l_anchor = (Graphics__sget_TOP() & Graphics__sget_HCENTER())
-        } else if jt(jb(jgetf_BOTTOMCENTER(l_basicHudFactory) == jm_getLocation_0(this))) {
+        } else if jr_test(jb(jgetf_BOTTOMCENTER(l_basicHudFactory) == jm_getLocation_0(this))) {
             l_x = (jidiv((ji(l_width - l_maxWidth)), 2))
             l_y = ji(ji(l_height - l_maxHeight) - BasicHud__uget_bufferZone(this))
             l_anchor = (Graphics__sget_BOTTOM() & Graphics__sget_HCENTER())
-        } else if jt(jb(jgetf_ABSOLUTE(l_basicHudFactory) == jm_getLocation_0(this))) {
+        } else if jr_test(jb(jgetf_ABSOLUTE(l_basicHudFactory) == jm_getLocation_0(this))) {
             l_x = l_maxHeight
             l_y = l_maxWidth
             l_anchor = 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         return HudGraphicsPosition__new_2(jm_getPoint_2__hII(this, l_x, l_y), l_anchor)
 }
 fn BasicHud__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
@@ -240,11 +243,14 @@ fn BasicHud__m_setBufferZone_1__pI(this: i64, p_bufferZone: i64): i64 {
     mut l_bufferZone := i64(p_bufferZone)
     _ = l_bufferZone
         BasicHud__uset_bufferZone(this, l_bufferZone)
-        if jt(J2MEUtil__s_isHTML_0()) {
+        if jr_test(J2MEUtil__s_isHTML_0()) {
             BasicHud__uset_bufferZoneY(this, BasicHud__uget_bufferZone(this))
-        } else {
+        } else if jexc == 0 {
             BasicHud__uset_bufferZoneY(this, ji(BasicHud__uget_bufferZone(this) + 5))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicHud__m_setLocation_1__pI(this: i64, p_location: i64): i64 {

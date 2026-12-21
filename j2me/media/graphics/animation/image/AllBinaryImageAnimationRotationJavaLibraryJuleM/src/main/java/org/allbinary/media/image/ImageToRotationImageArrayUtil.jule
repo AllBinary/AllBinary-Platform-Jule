@@ -73,6 +73,9 @@ fn ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int(this: i64, 
     }
         mut l_totalFrames := i64(jidiv(l_totalAngle, l_angleIncrement))
         _ = l_totalFrames
+        if (jexc != 0) {
+    return 0
+    }
         mut l_imageArray := i64(jr_newArray(l_totalFrames))
         _ = l_imageArray
         if (jexc != 0) {
@@ -85,14 +88,14 @@ fn ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int(this: i64, 
         {
             mut l_index := i64(1)
         _ = l_index
-            mut jfirst_N70850 := true
-_ = jfirst_N70850
+            mut jfirst_N70897 := true
+_ = jfirst_N70897
             for {
-                if (!jfirst_N70850) {
+                if (!jfirst_N70897) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70850 = false
-                if (!jt(jb(l_index < l_totalFrames))) {
+                jfirst_N70897 = false
+                if (!jr_test(jb(l_index < l_totalFrames))) {
                     break
                 }
             jr_aset(l_imageArray, l_index, jm_createRotatedImage_2__hOI__xImage_int(l_imageRotationUtil, l_image, ji(l_index * l_angleIncrement)))

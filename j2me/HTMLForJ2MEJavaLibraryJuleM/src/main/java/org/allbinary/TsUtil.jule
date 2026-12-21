@@ -103,7 +103,7 @@ fn TsUtil__m_getRecord_2__pOI__xAny_int(this: i64, p_anyType: i64, p_recordId: i
     return 0
     }
         }
-        return fn(): i64 { if jt(jb(jr_alen(l_data) < 1)) { return i64(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())) }; return i64(l_data) }()
+        return fn(): i64 { if jr_test(jb(jr_alen(l_data) < 1)) { return i64(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())) }; return i64(l_data) }()
 }
 fn TsUtil__m_compareTo_2__pSS(this: i64, p_a: i64, p_b: i64): i64 {
     mut l_a := i64(p_a)
@@ -144,7 +144,7 @@ fn TsUtil__m_getByteArray_1__pS(this: i64, p_string: i64): i64 {
 fn TsUtil__m_isItemListener_1__pO__xDisplayable(this: i64, p_owner: i64): i64 {
     mut l_owner := i64(p_owner)
     _ = l_owner
-        if jt(jb(jisa(jclass(l_owner), jcid_Form))) {
+        if jr_test(jb(jisa(jclass(l_owner), jcid_Form))) {
             return 1
         } else {
             return 0

@@ -70,14 +70,14 @@ fn NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable_Artif
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71315 := true
-_ = jfirst_N71315
+            mut jfirst_N71322 := true
+_ = jfirst_N71322
             for {
-                if (!jfirst_N71315) {
+                if (!jfirst_N71322) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71315 = false
-                if (!jt(jb(l_index < jr_alen(l_integerArray)))) {
+                jfirst_N71322 = false
+                if (!jr_test(jb(l_index < jr_alen(l_integerArray)))) {
                     break
                 }
             mut l_integerCanBeNull := i64(jm_get_1__hO__xAny(l_hashtable, jr_aget(l_integerArray, l_index)))
@@ -85,7 +85,7 @@ _ = jfirst_N71315
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_integerCanBeNull == 0)) {
+            if jr_test(jb(l_integerCanBeNull == 0)) {
                 break
             }
             jm_add_1__hO__xAny(l_list, l_integerCanBeNull)
@@ -131,18 +131,24 @@ _ = jfirst_N71315
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(ji(jr_alen(l_artificialIntelligenceInterface) - 1) > jm_size_0(l_list))) {
+        if jr_test(jb(ji(jr_alen(l_artificialIntelligenceInterface) - 1) > jm_size_0(l_list))) {
             jthrow(Exception__new_1(jr_str("Not enough AI properties.")))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(ji(jr_alen(l_artificialIntelligenceInterface) - 1) < jm_size_0(l_list))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(ji(jr_alen(l_artificialIntelligenceInterface) - 1) < jm_size_0(l_list))) {
             jthrow(Exception__new_1(jr_str("Too Many AI properties.")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_numberOnSameTeam := i64(jr_newArray(jm_size_0(l_list)))
         _ = l_numberOnSameTeam
         if (jexc != 0) {
@@ -151,14 +157,14 @@ _ = jfirst_N71315
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72079 := true
-_ = jfirst_N72079
+            mut jfirst_N72113 := true
+_ = jfirst_N72113
             for {
-                if (!jfirst_N72079) {
+                if (!jfirst_N72113) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72079 = false
-                if (!jt(jb(l_index < jr_alen(l_numberOnSameTeam)))) {
+                jfirst_N72113 = false
+                if (!jr_test(jb(l_index < jr_alen(l_numberOnSameTeam)))) {
                     break
                 }
             jr_aset(l_numberOnSameTeam, l_index, jr_aget(jgetf_objectArray(l_list), l_index))

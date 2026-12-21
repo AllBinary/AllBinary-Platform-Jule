@@ -72,7 +72,7 @@ fn AbCryptUtil__m_decrypt_2__pOS__xInputStream_String(this: i64, p_inputStream: 
         mut l_outputStream := i64(0)
         _ = l_outputStream
         for {
-            l_outputStream = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(AbCryptUtil__uget_streamUtil(this), l_inputStream, ByteArrayOutputStream__new_0(), jr_newArray(16384))
+            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(AbCryptUtil__uget_streamUtil(this), l_inputStream, ByteArrayOutputStream__new_0(), jr_newArray(16384)))
             if (jexc != 0) {
     break
     }
@@ -85,7 +85,22 @@ fn AbCryptUtil__m_decrypt_2__pOS__xInputStream_String(this: i64, p_inputStream: 
             if (jexc != 0) {
     break
     }
-            return jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream))
+            mut jret_N68932 := i64(jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream)))
+_ = jret_N68932
+if (jexc != 0) {
+    break
+    }
+    {
+            jm_close_1__hO__xByteArrayOutputStream(AbCryptUtil__uget_streamUtil(this), l_outputStream)
+            if (jexc != 0) {
+    return 0
+    }
+            jm_close_1__hO__xInputStream(AbCryptUtil__uget_streamUtil(this), l_inputStream)
+            if (jexc != 0) {
+    return 0
+    }
+    }
+return jret_N68932
         }
         {
             mut jsave_N68650 := i64(jexc)

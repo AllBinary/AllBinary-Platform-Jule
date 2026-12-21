@@ -74,11 +74,11 @@ fn ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(this: i64, p_images
         {
             mut l_index := i64(jr_alen(l_images))
         _ = l_index
-            mut jfirst_N70350 := true
-_ = jfirst_N70350
+            mut jfirst_N70394 := true
+_ = jfirst_N70394
             for {
-                jfirst_N70350 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N70394 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             jr_aset(l_scaledImages, l_index, jm_scale_3__hOII(this, jr_aget(l_images, l_index), l_width, l_height))
@@ -125,8 +125,14 @@ fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: i64, p_image: i64, 
     }
         mut l_heightRatioFactor := i64(jidiv((ji(8 * l_sourceHeight)), l_height))
         _ = l_heightRatioFactor
+        if (jexc != 0) {
+    return 0
+    }
         mut l_widthRatioFactor := i64(jidiv((ji(8 * l_sourceWidth)), l_width))
         _ = l_widthRatioFactor
+        if (jexc != 0) {
+    return 0
+    }
         mut l_scaledIndex := i64(ji(jr_alen(l_scaledData) - 1))
         _ = l_scaledIndex
         mut l_dx := i64(0)
@@ -136,22 +142,22 @@ fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: i64, p_image: i64, 
         {
             mut l_index := i64(l_height)
         _ = l_index
-            mut jfirst_N71193 := true
-_ = jfirst_N71193
+            mut jfirst_N71276 := true
+_ = jfirst_N71276
             for {
-                jfirst_N71193 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N71276 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             l_dy = jishr((ji(l_index * l_heightRatioFactor)), 3)
             {
                 mut l_index2 := i64(l_width)
             _ = l_index2
-                mut jfirst_N71252 := true
-_ = jfirst_N71252
+                mut jfirst_N71342 := true
+_ = jfirst_N71342
                 for {
-                    jfirst_N71252 = false
-                    if (!jt(jb(jr_predec(&l_index2) >= 0))) {
+                    jfirst_N71342 = false
+                    if (!jr_test(jb(jr_predec(&l_index2) >= 0))) {
                         break
                     }
                 l_dx = jishr((ji(l_index2 * l_widthRatioFactor)), 3)

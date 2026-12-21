@@ -106,14 +106,14 @@ fn AndroidServicesUtil__m_isServiceRunning_1__pS(this: i64, p_name: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N77695 := true
-_ = jfirst_N77695
+            mut jfirst_N77697 := true
+_ = jfirst_N77697
             for {
-                if (!jfirst_N77695) {
+                if (!jfirst_N77697) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77695 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N77697 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_runningServiceInfo = jm_get_1__hI(l_runningServicesList, l_index)
@@ -125,9 +125,12 @@ _ = jfirst_N77695
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_indexOf_1__hS(l_serviceName, l_name) >= 0)) {
+            if jr_test(jb(jm_indexOf_1__hS(l_serviceName, l_name) >= 0)) {
                 return 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

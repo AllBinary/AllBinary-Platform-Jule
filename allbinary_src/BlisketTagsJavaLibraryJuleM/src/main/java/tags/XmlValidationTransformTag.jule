@@ -66,18 +66,26 @@ fn XmlValidationTransformTag__m_isValid_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jm_booleanValue_0(l_result)
+            mut jret_N70351 := i64(jm_booleanValue_0(l_result))
+_ = jret_N70351
+if (jexc != 0) {
+    break
+    }
+return jret_N70351
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(XmlValidationTransformTag__uget_logUtil(this), jgetf_EXCEPTION(XmlValidationTransformTag__uget_commonStrings(this)), this, jgetf_IS_VALID(XmlValidationTransformTag__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -94,19 +102,32 @@ fn XmlValidationTransformTag__m_doStartTag_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_isValid_0(this)) {
+            if jr_test(jm_isValid_0(this)) {
                 TransformTag__m_doStartTag_0(this)
                 if (jexc != 0) {
     break
     }
-                return XmlValidationTransformTag__uget_EVAL_BODY_INCLUDE(this)
-            } else {
+                mut jret_N70692 := i64(XmlValidationTransformTag__uget_EVAL_BODY_INCLUDE(this))
+_ = jret_N70692
+if (jexc != 0) {
+    break
+    }
+return jret_N70692
+            } else if jexc == 0 {
                 TransformTag__m_doStartTag_0(this)
                 if (jexc != 0) {
     break
     }
-                return XmlValidationTransformTag__uget_SKIP_BODY(this)
+                mut jret_N70654 := i64(XmlValidationTransformTag__uget_SKIP_BODY(this))
+_ = jret_N70654
+if (jexc != 0) {
+    break
+    }
+return jret_N70654
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {

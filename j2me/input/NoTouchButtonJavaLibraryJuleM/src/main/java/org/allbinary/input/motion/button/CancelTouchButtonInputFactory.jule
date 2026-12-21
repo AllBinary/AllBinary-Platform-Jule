@@ -44,12 +44,15 @@ fn CancelTouchButtonInputFactory__initFields(this: i64): i64 {
 }
 fn CancelTouchButtonInputFactory__s_getInstance_0(): i64 {
     CancelTouchButtonInputFactory__clinit()
-        if jt(jb(CancelTouchButtonInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(CancelTouchButtonInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             CancelTouchButtonInputFactory__sset_instance(CancelTouchButtonInputFactory__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return CancelTouchButtonInputFactory__sget_instance()
 }
 fn CancelTouchButtonInputFactory__init_0(this: i64): i64 {
@@ -66,14 +69,14 @@ fn CancelTouchButtonInputFactory__init_0(this: i64): i64 {
         {
             mut l_index := i64(ji(jr_alen(CancelTouchButtonInputFactory__uget_cancelInputArray(this)) - 1))
         _ = l_index
-            mut jfirst_N67580 := true
-_ = jfirst_N67580
+            mut jfirst_N67583 := true
+_ = jfirst_N67583
             for {
-                if (!jfirst_N67580) {
+                if (!jfirst_N67583) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67580 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N67583 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jr_aset(CancelTouchButtonInputFactory__uget_cancelInputArray(this), l_index, jgetf_NONE(l_basicTouchInputFactory))

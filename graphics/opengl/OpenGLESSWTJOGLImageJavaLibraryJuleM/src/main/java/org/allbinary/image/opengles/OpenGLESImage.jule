@@ -118,10 +118,10 @@ fn OpenGLESImage__new_3(p_image: i64, p_bitmapFactory: i64, p_textureFactory: i6
     return this
 }
 fn OpenGLESImage__m_getHeight_0(this: i64): i64 {
-        return ji((jd2f(jd(jf(jm_getHeight_0(OpenGLESImage__uget_openGLBitmap(this))) * jf(jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties(this)))))))
+        return jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getHeight_0(OpenGLESImage__uget_openGLBitmap(this))))) * jf(jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties(this)))))))
 }
 fn OpenGLESImage__m_getWidth_0(this: i64): i64 {
-        return ji((jd2f(jd(jf(jm_getWidth_0(OpenGLESImage__uget_openGLBitmap(this))) * jf(jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties(this)))))))
+        return jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getWidth_0(OpenGLESImage__uget_openGLBitmap(this))))) * jf(jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties(this)))))))
 }
 fn OpenGLESImage__m_set_1__pO__xGL(this: i64, p_gl: i64): i64 {
     mut l_gl := i64(p_gl)
@@ -135,7 +135,7 @@ fn OpenGLESImage__m_set_1__pO__xGL(this: i64, p_gl: i64): i64 {
 fn OpenGLESImage__m_initTexture_1__pO__xGL10(this: i64, p_gl: i64): i64 {
     mut l_gl := i64(p_gl)
     _ = l_gl
-        if jt(jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList(), this))) {
+        if jr_test(jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList(), this))) {
             jm_add_1__hO(OpenGLESImage__sget_texture2dList(), this)
             if (jexc != 0) {
     return 0
@@ -149,7 +149,7 @@ fn OpenGLESImage__m_initTexture_1__pO__xGL10(this: i64, p_gl: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)) != (-1))) {
+            if jr_test(jb(jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)) != (-1))) {
                 jr_aset(l_textures, 0, jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)))
                 if (jexc != 0) {
     return 0
@@ -159,6 +159,9 @@ fn OpenGLESImage__m_initTexture_1__pO__xGL10(this: i64, p_gl: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_glGenTextures_3__hIAI__xint_intA_int(l_gl, 1, l_textures, 0)
             if (jexc != 0) {
     return 0
@@ -171,20 +174,23 @@ fn OpenGLESImage__m_initTexture_1__pO__xGL10(this: i64, p_gl: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            jm_glTexParameterf_3__hIII(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_MIN_FILTER(), GL10__sget_GL_NEAREST())
+            jm_glTexParameterf_3__hIID(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_MIN_FILTER(), jd2f(jl2d(GL10__sget_GL_NEAREST())))
             if (jexc != 0) {
     return 0
     }
-            jm_glTexParameterf_3__hIII(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_S(), GL10__sget_GL_CLAMP_TO_EDGE())
+            jm_glTexParameterf_3__hIID(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_S(), jd2f(jl2d(GL10__sget_GL_CLAMP_TO_EDGE())))
             if (jexc != 0) {
     return 0
     }
-            jm_glTexParameterf_3__hIII(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_T(), GL10__sget_GL_CLAMP_TO_EDGE())
+            jm_glTexParameterf_3__hIID(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_T(), jd2f(jl2d(GL10__sget_GL_CLAMP_TO_EDGE())))
             if (jexc != 0) {
     return 0
     }
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn OpenGLESImage__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int(this: i64, p_gl: i64, p_viewHeight: i64, p_x_src: i64, p_y_src: i64, p_width: i64, p_height: i64, p_x: i64, p_y: i64, p_z: i64): i64 {

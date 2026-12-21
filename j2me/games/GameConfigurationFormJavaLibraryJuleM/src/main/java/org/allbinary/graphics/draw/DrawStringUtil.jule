@@ -124,14 +124,14 @@ fn DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_int_int
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69130 := true
-_ = jfirst_N69130
+            mut jfirst_N69151 := true
+_ = jfirst_N69151
             for {
-                if (!jfirst_N69130) {
+                if (!jfirst_N69151) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69130 = false
-                if (!jt(jb(l_index < jr_alen(l_stringArray)))) {
+                jfirst_N69151 = false
+                if (!jr_test(jb(l_index < jr_alen(l_stringArray)))) {
                     break
                 }
             mut l_string := i64(jr_aget(l_stringArray, l_index))
@@ -139,7 +139,7 @@ _ = jfirst_N69130
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_string != DrawStringUtil__uget_EMPTY_STRING(this))) {
+            if jr_test(jb(l_string != DrawStringUtil__uget_EMPTY_STRING(this))) {
                 mut l_width := i64(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_string))
                 _ = l_width
                 if (jexc != 0) {
@@ -147,8 +147,11 @@ _ = jfirst_N69130
     }
                 mut l_minTotalLines := i64(1)
                 _ = l_minTotalLines
-                if jt(jb(l_width > l_maxWidth)) {
+                if jr_test(jb(l_width > l_maxWidth)) {
                     l_minTotalLines = ji((jidiv(l_width, l_maxWidth)) + 1)
+                    if (jexc != 0) {
+    break
+    }
                 }
                 mut l_linePortion := i64(jidiv(jm_length_0(l_string), l_minTotalLines))
                 _ = l_linePortion
@@ -164,18 +167,18 @@ _ = jfirst_N69130
                 if (jexc != 0) {
     break
     }
-                for jt(jb(l_offset < l_size)) {
-                    if jt(jb(ji(l_offset + l_currentLength) > l_size)) {
+                for jr_test(jb(l_offset < l_size)) {
+                    if jr_test(jb(ji(l_offset + l_currentLength) > l_size)) {
                         l_currentLength = ji(l_size - l_offset)
                     }
-                    if jt(jb(ji(l_offset + l_currentLength) != l_size)) {
-                        for jt(jb(jt(jb(l_currentLength > 0)) && jt(jb(jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ji(l_offset + l_currentLength)) != 32)))) {
+                    if jr_test(jb(ji(l_offset + l_currentLength) != l_size)) {
+                        for jr_test(jb(jt(jb(l_currentLength > 0)) && jt(jb(jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ji(l_offset + l_currentLength)) != 32)))) {
                             l_currentLength = ji(l_currentLength - 1)
                         }
                         if (jexc != 0) {
     break
     }
-                        if jt(jb(l_currentLength <= 4)) {
+                        if jr_test(jb(l_currentLength <= 4)) {
                             l_currentLength = l_linePortion
                         }
                     }
@@ -191,6 +194,9 @@ _ = jfirst_N69130
     }
                 l_extraLines = ji(l_extraLines - 1)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

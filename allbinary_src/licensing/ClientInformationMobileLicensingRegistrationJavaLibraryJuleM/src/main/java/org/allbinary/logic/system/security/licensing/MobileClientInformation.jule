@@ -72,28 +72,34 @@ fn MobileClientInformation__init_4(this: i64, p_name: i64, p_version: i64, p_spe
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(Integer__s_getInteger_1__hS(l_number) == 0)) {
+        if jr_test(jb(Integer__s_getInteger_1__hS(l_number) == 0)) {
             jm_setHardSale_1__hZ(this, 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isHardSale_0(this)) {
+        if jr_test(jm_isHardSale_0(this)) {
             jm_putF_3__hSOS(MobileClientInformation__uget_logUtil(this), jr_str("Use Hard Coded Selling"), this, jgetf_CONSTRUCTOR(l_commonStrings))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(MobileClientInformation__uget_logUtil(this), jr_str("Don't Use Hard Coded Selling"), this, jgetf_CONSTRUCTOR(l_commonStrings))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MobileClientInformation__new_4(p_name: i64, p_version: i64, p_specialName: i64, p_shortName: i64): i64 {

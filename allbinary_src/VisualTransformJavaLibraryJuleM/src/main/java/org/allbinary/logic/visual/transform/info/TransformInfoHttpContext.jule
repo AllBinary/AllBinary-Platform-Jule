@@ -43,7 +43,7 @@ fn TransformInfoHttpContext__init_3(this: i64, p_databaseHashMap: i64, p_propert
     return 0
     }
         TransformInfoHttpContext__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -70,6 +70,9 @@ fn TransformInfoHttpContext__init_3(this: i64, p_databaseHashMap: i64, p_propert
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setStoreName_1__hS(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
     return 0
@@ -96,12 +99,15 @@ fn TransformInfoHttpContext__init_2(this: i64, p_propertiesHashMap: i64, p_pageC
     return 0
     }
         TransformInfoHttpContext__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(TransformInfoHttpContext__uget_logUtil(this), jr_concat(jr_str("Properties HashMap: "), jm_toString_0(l_propertiesHashMap)), this, jgetf_CONSTRUCTOR(TransformInfoHttpContext__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setStoreName_1__hS(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
     return 0
@@ -136,7 +142,7 @@ fn TransformInfoHttpContext__m_getPath_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hU(l_stringBuffer, jm_getStoreName_0(this))
+        jm_append_1__hS(l_stringBuffer, jm_getStoreName_0(this))
         if (jexc != 0) {
     return 0
     }

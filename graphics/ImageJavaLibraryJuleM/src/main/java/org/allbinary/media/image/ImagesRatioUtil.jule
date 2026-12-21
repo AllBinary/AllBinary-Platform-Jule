@@ -75,9 +75,12 @@ fn ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int(this: i64, p_bufferedI
     _ = l_totalImages
         mut l_end := i64(l_totalImages)
         _ = l_end
-        if jt(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) {
+        if jr_test(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) {
             l_end = jr_alen(l_bufferedImageArray)
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_ratio := i64((jd(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, 0)))) / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, 0)))))))
         _ = l_ratio
         if (jexc != 0) {
@@ -86,19 +89,22 @@ fn ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int(this: i64, p_bufferedI
         {
             mut l_index := i64(1)
         _ = l_index
-            mut jfirst_N70081 := true
-_ = jfirst_N70081
+            mut jfirst_N70097 := true
+_ = jfirst_N70097
             for {
-                if (!jfirst_N70081) {
+                if (!jfirst_N70097) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70081 = false
-                if (!jt(jb(l_index < l_end))) {
+                jfirst_N70097 = false
+                if (!jr_test(jb(l_index < l_end))) {
                     break
                 }
-            if jt(jb(jf(l_ratio) != jf((jd(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))) / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))))))))) {
+            if jr_test(jb(jf(l_ratio) != jf((jd(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))) / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))))))))) {
                 return 0
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -115,20 +121,23 @@ fn ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int(this: i64, p_buffer
         _ = l_ratio
         mut l_end := i64(l_totalImages)
         _ = l_end
-        if jt(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) {
+        if jr_test(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) {
             l_end = jr_alen(l_bufferedImageArray)
         }
+        if (jexc != 0) {
+    return 0
+    }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70470 := true
-_ = jfirst_N70470
+            mut jfirst_N70511 := true
+_ = jfirst_N70511
             for {
-                if (!jfirst_N70470) {
+                if (!jfirst_N70511) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70470 = false
-                if (!jt(jb(l_index < l_end))) {
+                jfirst_N70511 = false
+                if (!jr_test(jb(l_index < l_end))) {
                     break
                 }
             l_ratio = jd(jf(l_ratio) + jf((jd(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))) / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))))))))
@@ -167,7 +176,7 @@ fn ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double(this: i64, p_bufferedI
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jf(l_ratio) > jf(l_imageRatio))) {
+        if jr_test(jb(jf(l_ratio) > jf(l_imageRatio))) {
             l_newWidth = jr_d2i((jd(jf(jl2d(jm_getHeight_0(l_bufferedImage))) * jf(l_ratio))))
             if (jexc != 0) {
     return 0
@@ -205,7 +214,7 @@ fn ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double(this: i64, p_bufferedI
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jgetf_x(l_point) > 0)) {
+        if jr_test(jb(jgetf_x(l_point) > 0)) {
             mut l_firstColumnBufferedImage := i64(jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, 1, jm_getHeight_0(l_bufferedImage)))
             _ = l_firstColumnBufferedImage
             if (jexc != 0) {
@@ -223,14 +232,14 @@ fn ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double(this: i64, p_bufferedI
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N71859 := true
-_ = jfirst_N71859
+                mut jfirst_N71989 := true
+_ = jfirst_N71989
                 for {
-                    if (!jfirst_N71859) {
+                    if (!jfirst_N71989) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71859 = false
-                    if (!jt(jb(l_index < jgetf_x(l_point)))) {
+                    jfirst_N71989 = false
+                    if (!jr_test(jb(l_index < jgetf_x(l_point)))) {
                         break
                     }
                 jm_drawImage_4__hOIIN(l_g, l_firstColumnBufferedImage, l_index, 0, 0)
@@ -247,7 +256,10 @@ _ = jfirst_N71859
     return 0
     }
         }
-        if jt(jb(jgetf_y(l_point) > 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jgetf_y(l_point) > 0)) {
             mut l_firstRowBufferedImage := i64(jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, jm_getWidth_0(l_bufferedImage), 1))
             _ = l_firstRowBufferedImage
             if (jexc != 0) {
@@ -265,14 +277,14 @@ _ = jfirst_N71859
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N72300 := true
-_ = jfirst_N72300
+                mut jfirst_N72447 := true
+_ = jfirst_N72447
                 for {
-                    if (!jfirst_N72300) {
+                    if (!jfirst_N72447) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72300 = false
-                    if (!jt(jb(l_index < jgetf_y(l_point)))) {
+                    jfirst_N72447 = false
+                    if (!jr_test(jb(l_index < jgetf_y(l_point)))) {
                         break
                     }
                 jm_drawImage_4__hOIIN(l_g, l_firstRowBufferedImage, 0, l_index, 0)
@@ -289,6 +301,9 @@ _ = jfirst_N72300
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_drawImage_6__hOIIIIN(l_g, l_bufferedImage, jgetf_x(l_point), jgetf_y(l_point), jm_getWidth_0(l_bufferedImage), jm_getHeight_0(l_bufferedImage), 0)
         if (jexc != 0) {
     return 0
@@ -304,9 +319,12 @@ fn ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double(this: i64, p_buf
     _ = l_ratio
         mut l_end := i64(l_totalImages)
         _ = l_end
-        if jt(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) {
+        if jr_test(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) {
             l_end = jr_alen(l_bufferedImageArray)
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_fudgedBufferedImageArray := i64(jr_newArray(l_end))
         _ = l_fudgedBufferedImageArray
         if (jexc != 0) {
@@ -315,14 +333,14 @@ fn ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double(this: i64, p_buf
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72845 := true
-_ = jfirst_N72845
+            mut jfirst_N73019 := true
+_ = jfirst_N73019
             for {
-                if (!jfirst_N72845) {
+                if (!jfirst_N73019) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72845 = false
-                if (!jt(jb(l_index < l_end))) {
+                jfirst_N73019 = false
+                if (!jr_test(jb(l_index < l_end))) {
                     break
                 }
             jr_aset(l_fudgedBufferedImageArray, l_index, ImagesRatioUtil__u_fudge_2__hOD(this, jr_aget(l_bufferedImageArray, l_index), l_ratio))

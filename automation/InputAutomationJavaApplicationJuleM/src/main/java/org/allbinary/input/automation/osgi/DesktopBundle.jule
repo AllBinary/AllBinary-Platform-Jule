@@ -49,7 +49,7 @@ fn DesktopBundle__init_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_bundleContext != 0)) {
+        if jr_test(jb(l_bundleContext != 0)) {
             mut l_bundleArray := i64(jm_getBundles_0(l_bundleContext))
             _ = l_bundleArray
             if (jexc != 0) {
@@ -58,14 +58,14 @@ fn DesktopBundle__init_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N70960 := true
-_ = jfirst_N70960
+                mut jfirst_N70962 := true
+_ = jfirst_N70962
                 for {
-                    if (!jfirst_N70960) {
+                    if (!jfirst_N70962) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70960 = false
-                    if (!jt(jb(l_index < jr_alen(l_bundleArray)))) {
+                    jfirst_N70962 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_bundleArray)))) {
                         break
                     }
                 mut l_bundle := i64(jr_aget(l_bundleArray, l_index))
@@ -78,9 +78,12 @@ _ = jfirst_N70960
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hS(l_symbolicName, DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME()) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(l_symbolicName, DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME()) == 0)) {
                     DesktopBundle__uset_bundle(this, l_bundle)
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {

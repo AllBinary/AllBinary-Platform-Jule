@@ -70,11 +70,11 @@ fn EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig(this: i64,
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) {
+        if jr_test(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) {
             for {
                 mut l_WAIT_FOR_EMULATOR := i64(jr_str("Waiting on Emulator Initialization"))
                 _ = l_WAIT_FOR_EMULATOR
-                for jt(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) {
+                for jr_test(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) {
                     PreLogUtil__s_put_3__hSOS(l_WAIT_FOR_EMULATOR, this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)))
                     if (jexc != 0) {
     break
@@ -102,6 +102,9 @@ _ = l_e
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

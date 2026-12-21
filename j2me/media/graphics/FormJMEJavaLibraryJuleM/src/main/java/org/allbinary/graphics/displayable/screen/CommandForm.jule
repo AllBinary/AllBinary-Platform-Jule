@@ -52,12 +52,15 @@ fn CommandForm__initFields(this: i64): i64 {
 }
 fn CommandForm__s_getNullCommandForm_0(): i64 {
     CommandForm__clinit()
-        if jt(jb(CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             CommandForm__sset_NULL_COMMAND_FORM(CommandForm__new_4(NullCommandListener__sget_NULL_COMMAND_LISTENER(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return CommandForm__sget_NULL_COMMAND_FORM()
 }
 fn CommandForm__init_4(this: i64, p_commandListener: i64, p_formTitle: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
@@ -160,14 +163,14 @@ fn CommandForm__m_removeAllCommands_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N79336 := true
-_ = jfirst_N79336
+            mut jfirst_N79345 := true
+_ = jfirst_N79345
             for {
-                if (!jfirst_N79336) {
+                if (!jfirst_N79345) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N79336 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N79345 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             Form__m_removeCommand_1__hO__xCommand(this, jm_pop_0(CommandForm__uget_commandStack(this)))

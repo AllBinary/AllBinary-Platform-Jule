@@ -94,14 +94,14 @@ fn TestInputAutomationActionWorker__m_process_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71988 := true
-_ = jfirst_N71988
+            mut jfirst_N71997 := true
+_ = jfirst_N71997
             for {
-                if (!jfirst_N71988) {
+                if (!jfirst_N71997) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71988 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71997 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_inputTypeNameString := i64(jr_aget(l_inputTypeNameArray, l_index))
@@ -114,12 +114,15 @@ _ = jfirst_N71988
             if (jexc != 0) {
     break
     }
-            if jt(jb(TestInputAutomationActionWorker__uget_sleep(this) > 0)) {
+            if jr_test(jb(TestInputAutomationActionWorker__uget_sleep(this) > 0)) {
                 Thread__s_sleep_1__hI(TestInputAutomationActionWorker__uget_sleep(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

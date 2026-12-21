@@ -98,12 +98,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to Send Email."))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicTextEmailTag__uget_logUtil(this), jgetf_EXCEPTION(BasicTextEmailTag__uget_commonStrings(this)), this, jr_str("send()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {
@@ -113,7 +116,7 @@ _ = l_e
 }
 fn BasicTextEmailTag__m_doStartTag_0(this: i64): i64 {
         for {
-            jm_print_1__hO(jm_getOut_0(BasicTextEmailTag__uget_pageContext(this)), jm_send_0(this))
+            jm_print_1__hS(jm_getOut_0(BasicTextEmailTag__uget_pageContext(this)), jm_send_0(this))
             if (jexc != 0) {
     break
     }

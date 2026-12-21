@@ -150,24 +150,30 @@ fn BasePatrolAI__m_changeDirectionIfReachedPacingAreaMax_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_totalDistance > BasePatrolAI__uget_currentDistance(this))) {
+        if jr_test(jb(l_totalDistance > BasePatrolAI__uget_currentDistance(this))) {
             jm_nextDirection_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasePatrolAI__m_nextDirection_0(this: i64): i64 {
-        if jt(jb(BasePatrolAI__uget_lastKeyDirection(this) == Canvas__sget_LEFT())) {
+        if jr_test(jb(BasePatrolAI__uget_lastKeyDirection(this) == Canvas__sget_LEFT())) {
             BasePatrolAI__uset_keyDirection(this, Canvas__sget_RIGHT())
             BasePatrolAI__uset_lastKeyDirection(this, BasePatrolAI__uget_keyDirection(this))
             BasePatrolAI__uset_xTotalDistance(this, 0)
-        } else if jt(jb(BasePatrolAI__uget_lastKeyDirection(this) == Canvas__sget_RIGHT())) {
+        } else if jr_test(jb(BasePatrolAI__uget_lastKeyDirection(this) == Canvas__sget_RIGHT())) {
             BasePatrolAI__uset_keyDirection(this, Canvas__sget_LEFT())
             BasePatrolAI__uset_lastKeyDirection(this, BasePatrolAI__uget_keyDirection(this))
             BasePatrolAI__uset_xTotalDistance(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasePatrolAI__m_disable_0(this: i64): i64 {

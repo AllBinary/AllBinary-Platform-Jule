@@ -95,39 +95,39 @@ fn VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int(this: i64, p_points:
             {
                 mut l_frame := i64(0)
             _ = l_frame
-                mut jfirst_N68710 := true
-_ = jfirst_N68710
+                mut jfirst_N68713 := true
+_ = jfirst_N68713
                 for {
-                    if (!jfirst_N68710) {
+                    if (!jfirst_N68713) {
                         l_frame = ji(l_frame + 1)
                     }
-                    jfirst_N68710 = false
-                    if (!jt(jb(l_frame < l_size))) {
+                    jfirst_N68713 = false
+                    if (!jr_test(jb(l_frame < l_size))) {
                         break
                     }
-                l_nextPoints = jr_aget(l_points, l_frame)
+                l_nextPoints = jr_keep(l_nextPoints, jr_aget(l_points, l_frame))
                 if (jexc != 0) {
     break
     }
                 l_size2 = jr_alen(l_nextPoints)
-                l_pointBasicArrayList = BasicArrayListS__new_1(l_size2)
+                l_pointBasicArrayList = jr_keep(l_pointBasicArrayList, BasicArrayListS__new_1(l_size2))
                 if (jexc != 0) {
     break
     }
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N68828 := true
-_ = jfirst_N68828
+                    mut jfirst_N68841 := true
+_ = jfirst_N68841
                     for {
-                        if (!jfirst_N68828) {
+                        if (!jfirst_N68841) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N68828 = false
-                        if (!jt(jb(l_index < l_size2))) {
+                        jfirst_N68841 = false
+                        if (!jr_test(jb(l_index < l_size2))) {
                             break
                         }
-                    jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hUU(l_pointFactory, jr_aget(jr_aget(l_nextPoints, l_index), 0), jr_aget(jr_aget(l_nextPoints, l_index), 1)))
+                    jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hII(l_pointFactory, jr_aget(jr_aget(l_nextPoints, l_index), 0), jr_aget(jr_aget(l_nextPoints, l_index), 1)))
                     if (jexc != 0) {
     break
     }
@@ -148,14 +148,14 @@ _ = jfirst_N68828
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69097 := true
-_ = jfirst_N69097
+                mut jfirst_N69130 := true
+_ = jfirst_N69130
                 for {
-                    if (!jfirst_N69097) {
+                    if (!jfirst_N69130) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69097 = false
-                    if (!jt(jb(l_index < jr_alen(l_points)))) {
+                    jfirst_N69130 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_points)))) {
                         break
                     }
                 jm_add_1__hU(l_pointsBasicArrayList, jm_getInstance_2__hOI__xBasicArrayList_int(this, jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_index), l_width))

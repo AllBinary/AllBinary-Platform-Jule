@@ -62,11 +62,14 @@ fn ArtificialIntelligenceLayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerMan
 fn ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i64): i64 {
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
-        if jt(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_layerInterface)) {
+        if jr_test(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_layerInterface)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

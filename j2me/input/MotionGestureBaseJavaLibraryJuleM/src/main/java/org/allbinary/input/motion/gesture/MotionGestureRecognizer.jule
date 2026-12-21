@@ -73,15 +73,15 @@ fn MotionGestureRecognizer__init_1(this: i64, p_id: i64): i64 {
         mut l_scrolledMotionGesturesHandler := i64(l_motionGesturesHandler)
         _ = l_scrolledMotionGesturesHandler
         for {
-            l_motionGesturesHandler = BasicMotionGesturesHandler__s_getInstance_0()
+            l_motionGesturesHandler = jr_keep(l_motionGesturesHandler, BasicMotionGesturesHandler__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            l_movedMotionGesturesHandler = MovedMotionGesturesHandler__s_getInstance_0()
+            l_movedMotionGesturesHandler = jr_keep(l_movedMotionGesturesHandler, MovedMotionGesturesHandler__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            l_scrolledMotionGesturesHandler = ScrolledMotionGesturesHandler__s_getInstance_0()
+            l_scrolledMotionGesturesHandler = jr_keep(l_scrolledMotionGesturesHandler, ScrolledMotionGesturesHandler__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -180,11 +180,14 @@ fn MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int
     _ = l_deviceId
     mut l_buttonMask := i64(p_buttonMask)
     _ = l_buttonMask
-        if jt(jb(jt(jb(MotionGestureRecognizer__uget_previous(this) == MotionGestureRecognizer__uget_origin(this))) || jt(jb(MotionGestureRecognizer__uget_intermediate(this) == MotionGestureRecognizer__uget_origin(this))))) {
+        if jr_test(jb(jt(jb(MotionGestureRecognizer__uget_previous(this) == MotionGestureRecognizer__uget_origin(this))) || jt(jb(MotionGestureRecognizer__uget_intermediate(this) == MotionGestureRecognizer__uget_origin(this))))) {
             MotionGestureRecognizer__uset_previous(this, l_current)
             MotionGestureRecognizer__uset_intermediate(this, l_current)
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setP1_1__hO(MotionGestureRecognizer__uget_line(this), MotionGestureRecognizer__uget_previous(this))
         if (jexc != 0) {
     return 0
@@ -198,16 +201,19 @@ fn MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this)))) < l_minimumMotionGesture)) && jt(jb(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this)))) < l_minimumMotionGesture)))) {
+        if jr_test(jb(jt(jb(jf(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))))) < jf(jd2f(jl2d(l_minimumMotionGesture))))) && jt(jb(jf(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this))))) < jf(jd2f(jl2d(l_minimumMotionGesture))))))) {
             MotionGestureRecognizer__uset_intermediate(this, l_current)
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_gradient := i64(jm_getGradient_0(MotionGestureRecognizer__uget_line(this)))
         _ = l_gradient
         if (jexc != 0) {
     return 0
     }
-        mut l_absGradient := i64(jl2d(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(l_gradient))))
+        mut l_absGradient := i64(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(l_gradient)))
         _ = l_absGradient
         if (jexc != 0) {
     return 0
@@ -228,7 +234,7 @@ fn MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int
         _ = l_diagonalToleranceHigher
         mut l_diagonalToleranceLower := i64(jd(12.0))
         _ = l_diagonalToleranceLower
-        if jt(jm_isDiagonalMotionGestureAllowed_0(l_conf)) {
+        if jr_test(jm_isDiagonalMotionGestureAllowed_0(l_conf)) {
             l_diagonalToleranceHigher = jl2d((ji(90 - jm_getDiagonalTolerance_0(l_conf))))
             if (jexc != 0) {
     return 0
@@ -238,35 +244,56 @@ fn MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int
     return 0
     }
         }
-        if jt(jb(jf(l_absGradient) > jf(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceHigher))))) {
-            if jt(jb(jf(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jf(l_absGradient) > jf(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceHigher))))) {
+            if jr_test(jb(jf(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
                 l_newMotionGesture = jgetf_UP(l_touchMotionGestureFactory)
-            } else {
+            } else if jexc == 0 {
                 l_newMotionGesture = jgetf_DOWN(l_touchMotionGestureFactory)
             }
-        } else {
-            if jt(jb(jf(l_absGradient) < jf(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceLower))))) {
-                if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
+            if jr_test(jb(jf(l_absGradient) < jf(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceLower))))) {
+                if jr_test(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
                     l_newMotionGesture = jgetf_LEFT(l_touchMotionGestureFactory)
-                } else {
+                } else if jexc == 0 {
                     l_newMotionGesture = jgetf_RIGHT(l_touchMotionGestureFactory)
                 }
-            } else {
-                if jt(jb(jf(l_gradient) > jf(jd(0.0)))) {
-                    if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
+                if jr_test(jb(jf(l_gradient) > jf(jd(0.0)))) {
+                    if jr_test(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
                         l_newMotionGesture = jgetf_DIAGONAL_UP_LEFT(l_touchMotionGestureFactory)
-                    } else {
+                    } else if jexc == 0 {
                         l_newMotionGesture = jgetf_DIAGONAL_DOWN_RIGHT(l_touchMotionGestureFactory)
                     }
+                    if (jexc != 0) {
+    return 0
+    }
                 } else {
-                    if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
+                    if jr_test(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
                         l_newMotionGesture = jgetf_DIAGONAL_DOWN_LEFT(l_touchMotionGestureFactory)
-                    } else {
+                    } else if jexc == 0 {
                         l_newMotionGesture = jgetf_DIAGONAL_UP_RIGHT(l_touchMotionGestureFactory)
                     }
+                    if (jexc != 0) {
+    return 0
+    }
                 }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         MotionGestureRecognizer__uset_previous(this, l_current)
         MotionGestureRecognizer__uset_intermediate(this, l_current)
         mut l_event := i64(jm_getInstance_1__hO__xMotionGestureInput(MotionGestureRecognizer__uget_motionEventCircularPool(this), l_newMotionGesture))
@@ -328,9 +355,9 @@ fn MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_in
     }
         mut l_newMotionGesture := i64(jgetf_NO_MOTION(l_touchMotionGestureFactory))
         _ = l_newMotionGesture
-        if jt(jb(l_button > 0)) {
+        if jr_test(jb(l_button > 0)) {
             l_newMotionGesture = jgetf_SCROLL_UP(l_touchMotionGestureFactory)
-        } else if jt(jb(l_button < 0)) {
+        } else if jr_test(jb(l_button < 0)) {
             l_newMotionGesture = jgetf_SCROLL_DOWN(l_touchMotionGestureFactory)
         }
         mut l_event := i64(jm_getInstance_1__hO__xMotionGestureInput(MotionGestureRecognizer__uget_motionEventCircularPool(this), l_newMotionGesture))

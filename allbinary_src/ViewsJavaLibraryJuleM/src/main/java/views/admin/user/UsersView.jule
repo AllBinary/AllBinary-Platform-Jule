@@ -68,14 +68,14 @@ fn UsersView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N73431 := true
-_ = jfirst_N73431
+                mut jfirst_N73433 := true
+_ = jfirst_N73433
                 for {
-                    if (!jfirst_N73431) {
+                    if (!jfirst_N73433) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N73431 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N73433 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_userInterface := i64(jm_get_1__hI(UsersView__uget_userVector(this), l_index))
@@ -83,7 +83,7 @@ _ = jfirst_N73431
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_userInterface != 0)) {
+                if jr_test(jb(l_userInterface != 0)) {
                     mut l_node := i64(jm_toXmlNode_1__hO__xDocument(UserDomNode__new_1(l_userInterface), l_document))
                     _ = l_node
                     if (jexc != 0) {
@@ -110,12 +110,15 @@ _ = jfirst_N73431
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(UsersView__uget_logUtil(this), jgetf_FAILURE(UsersView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -136,18 +139,26 @@ fn UsersView__m_view_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return HttpContextView__m_view_0(this)
+            mut jret_N74062 := i64(HttpContextView__m_view_0(this))
+_ = jret_N74062
+if (jexc != 0) {
+    break
+    }
+return jret_N74062
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(UsersView__uget_logUtil(this), jgetf_EXCEPTION(UsersView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0

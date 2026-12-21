@@ -115,7 +115,7 @@ fn GameConfiguration__new_4(p_name: i64, p_defaultValue: i64, p_minValue: i64, p
 fn GameConfiguration__m_setValue_1__pO__xInteger(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
-        if jt(jb(GameConfiguration__uget_value(this) != l_value)) {
+        if jr_test(jb(GameConfiguration__uget_value(this) != l_value)) {
             mut l_oldValue := i64(GameConfiguration__uget_value(this))
             _ = l_oldValue
             GameConfiguration__uset_value(this, l_value)
@@ -124,6 +124,9 @@ fn GameConfiguration__m_setValue_1__pO__xInteger(this: i64, p_value: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameConfiguration__m_getValue_0(this: i64): i64 {

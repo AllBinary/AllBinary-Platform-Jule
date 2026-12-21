@@ -183,70 +183,82 @@ fn BasicStoreFront__new_1(p_storeHashMap: i64): i64 {
     return this
 }
 fn BasicStoreFront__m_getTestHtmlPath_0(this: i64): i64 {
-        return jladd(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this))
+        return jr_concat(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this))
 }
 fn BasicStoreFront__m_getCurrentHostName_0(this: i64): i64 {
         mut l_location := i64(0)
         _ = l_location
-        if jt(URLGLOBALS__s_isTestingMode_0()) {
+        if jr_test(URLGLOBALS__s_isTestingMode_0()) {
             l_location = jm_getTestHostName_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_location = jm_getHostName_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_location
 }
 fn BasicStoreFront__m_getCurrentHostNamePath_0(this: i64): i64 {
         mut l_location := i64(0)
         _ = l_location
-        if jt(URLGLOBALS__s_isTestingMode_0()) {
+        if jr_test(URLGLOBALS__s_isTestingMode_0()) {
             l_location = jm_getTestHostNamePath_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_location = jm_getHostNamePath_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_location
 }
 fn BasicStoreFront__m_getCurrentHomeHostName_0(this: i64): i64 {
         mut l_location := i64(0)
         _ = l_location
-        if jt(URLGLOBALS__s_isTestingMode_0()) {
+        if jr_test(URLGLOBALS__s_isTestingMode_0()) {
             l_location = jm_getTestHomeHostName_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_location = jm_getHomeHostName_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_location
 }
 fn BasicStoreFront__m_getCurrentHomeHostNamePath_0(this: i64): i64 {
         mut l_location := i64(0)
         _ = l_location
-        if jt(URLGLOBALS__s_isTestingMode_0()) {
+        if jr_test(URLGLOBALS__s_isTestingMode_0()) {
             l_location = jm_getTestHomeHostNamePath_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_location = jm_getHomeHostNamePath_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_location
 }
 fn BasicStoreFront__m_getName_0(this: i64): i64 {

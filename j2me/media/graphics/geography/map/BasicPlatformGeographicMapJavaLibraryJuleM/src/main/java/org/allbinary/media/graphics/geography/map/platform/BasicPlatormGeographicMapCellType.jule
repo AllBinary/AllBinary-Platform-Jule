@@ -72,14 +72,14 @@ fn BasicPlatormGeographicMapCellType__init_1(this: i64, p_types: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67208 := true
-_ = jfirst_N67208
+            mut jfirst_N67213 := true
+_ = jfirst_N67213
             for {
-                if (!jfirst_N67208) {
+                if (!jfirst_N67213) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67208 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N67213 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_typeAsInteger = (jm_get_1__hI(l_types, l_index))
@@ -129,19 +129,22 @@ fn BasicPlatormGeographicMapCellType__m_hasType_1__pI(this: i64, p_type: i64): i
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67657 := true
-_ = jfirst_N67657
+            mut jfirst_N67684 := true
+_ = jfirst_N67684
             for {
-                if (!jfirst_N67657) {
+                if (!jfirst_N67684) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67657 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N67684 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            if jt(jb(jr_aget(BasicPlatormGeographicMapCellType__uget_types(this), l_index) == l_type)) {
+            if jr_test(jb(jr_aget(BasicPlatormGeographicMapCellType__uget_types(this), l_index) == l_type)) {
                 return 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

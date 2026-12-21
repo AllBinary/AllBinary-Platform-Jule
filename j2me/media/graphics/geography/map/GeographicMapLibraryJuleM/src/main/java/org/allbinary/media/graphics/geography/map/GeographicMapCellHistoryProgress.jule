@@ -79,14 +79,14 @@ fn GeographicMapCellHistoryProgress__m_isAnyProgress_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67496 := true
-_ = jfirst_N67496
+            mut jfirst_N67508 := true
+_ = jfirst_N67508
             for {
-                if (!jfirst_N67496) {
+                if (!jfirst_N67508) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67496 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N67508 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_totalVisited = jm_getTotalVisited_0(jr_aget(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this), l_index))
@@ -97,7 +97,7 @@ _ = jfirst_N67496
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_currentTotalVisited < l_totalVisited)) {
+            if jr_test(jb(l_currentTotalVisited < l_totalVisited)) {
                 l_isProgressing = 1
                 jr_aset(GeographicMapCellHistoryProgress__uget_totalVisitedArray(this), l_index, l_totalVisited)
                 if (jexc != 0) {

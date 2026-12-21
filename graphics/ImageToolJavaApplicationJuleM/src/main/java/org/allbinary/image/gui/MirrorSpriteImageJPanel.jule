@@ -307,17 +307,17 @@ fn MirrorSpriteImageJPanel_1__m_run_0(this: i64): i64 {
                     {
                         mut l_index := i64(0)
                     _ = l_index
-                        mut jfirst_N77267 := true
-_ = jfirst_N77267
+                        mut jfirst_N77269 := true
+_ = jfirst_N77269
                         for {
-                            if (!jfirst_N77267) {
+                            if (!jfirst_N77269) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N77267 = false
-                            if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                            jfirst_N77269 = false
+                            if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                                 break
                             }
-                        l_generatedBufferedImageArray = jm_getImages_3__hOZZ(MirrorImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_verticleJCheckBox(this)), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_horizontalJCheckBox(this)))
+                        l_generatedBufferedImageArray = jr_keep(l_generatedBufferedImageArray, jm_getImages_3__hOZZ(MirrorImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_verticleJCheckBox(this)), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_horizontalJCheckBox(this))))
                         if (jexc != 0) {
     break
     }
@@ -334,7 +334,7 @@ _ = jfirst_N77267
                         if (jexc != 0) {
     break
     }
-                        if jt(jnot(jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox(this)))) {
+                        if jr_test(jnot(jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox(this)))) {
                             mut l_filePath := i64(jm_getAbsolutePath_0(l_file))
                             _ = l_filePath
                             if (jexc != 0) {
@@ -345,7 +345,7 @@ _ = jfirst_N77267
                             if (jexc != 0) {
     break
     }
-                            l_filePath = jr_concat(jr_concat(jm_substring_2__hII(l_filePath, 0, l_extensionIndex), jr_str("_mirror")), jgetf_PNG_EXTENSION(MirrorSpriteImageJPanel_1__uget_imageStrings(this)))
+                            l_filePath = jr_keep(l_filePath, jr_concat(jr_concat(jm_substring_2__hII(l_filePath, 0, l_extensionIndex), jr_str("_mirror")), jgetf_PNG_EXTENSION(MirrorSpriteImageJPanel_1__uget_imageStrings(this))))
                             if (jexc != 0) {
     break
     }
@@ -353,11 +353,14 @@ _ = jfirst_N77267
                             if (jexc != 0) {
     break
     }
-                            l_file = File__new_1(l_filePath)
+                            l_file = jr_keep(l_file, File__new_1(l_filePath))
                             if (jexc != 0) {
     break
     }
                         }
+                        if (jexc != 0) {
+    break
+    }
                         mut l_isWritten := i64(ImageIO__s_write_3__hOSO__xRenderedImage_String_File(MirrorSpriteImageJPanel_1__uget_result(this), jgetf_PNG(MirrorSpriteImageJPanel_1__uget_imageStrings(this)), l_file))
                         _ = l_isWritten
                         if (jexc != 0) {
@@ -415,12 +418,15 @@ fn MirrorSpriteImageJPanel_2__new_1(p_jouter: i64): i64 {
 fn MirrorSpriteImageJPanel_2__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-                if jt(jb(MirrorSpriteImageJPanel_2__uget_result(this) != 0)) {
+                if jr_test(jb(MirrorSpriteImageJPanel_2__uget_result(this) != 0)) {
                     jm_drawImage_6__hUIIIIN(l_graphics, MirrorSpriteImageJPanel_2__uget_result(this), 0, 0, jm_getWidth_1__hN(MirrorSpriteImageJPanel_2__uget_result(this), 0), jm_getHeight_1__hN(MirrorSpriteImageJPanel_2__uget_result(this), 0), 0)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

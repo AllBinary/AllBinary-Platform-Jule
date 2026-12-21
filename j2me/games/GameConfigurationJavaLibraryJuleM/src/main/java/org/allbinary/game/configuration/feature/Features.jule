@@ -48,12 +48,15 @@ fn Features__initFields(this: i64): i64 {
 }
 fn Features__s_getInstance_0(): i64 {
     Features__clinit()
-        if jt(jb(Features__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(Features__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             Features__sset_SINGLETON(Features__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return Features__sget_SINGLETON()
 }
 fn Features__init_0(this: i64): i64 {
@@ -93,18 +96,21 @@ fn Features__m_addDefault_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_contains_1__hO__xFeature(Features__uget_defaultList(this), l_gameFeature))) {
+        if jr_test(jnot(jm_contains_1__hO__xFeature(Features__uget_defaultList(this), l_gameFeature))) {
             jm_add_1__hO__xFeature(Features__uget_defaultList(this), l_gameFeature)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Features__m_add_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
     mut l_gameFeature := i64(p_gameFeature)
     _ = l_gameFeature
-        if jt(jnot(jm_contains_1__hO__xFeature(Features__uget_list(this), l_gameFeature))) {
+        if jr_test(jnot(jm_contains_1__hO__xFeature(Features__uget_list(this), l_gameFeature))) {
             jm_putF_3__hSOS(Features__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_toString_0(l_gameFeature))), this, jgetf_ADD(Features__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
@@ -118,6 +124,9 @@ fn Features__m_add_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Features__m_removeDefault_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
@@ -140,7 +149,7 @@ fn Features__m_removeDefault_1__pO__xFeature(this: i64, p_gameFeature: i64): i64
 fn Features__m_remove_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
     mut l_gameFeature := i64(p_gameFeature)
     _ = l_gameFeature
-        if jt(jm_contains_1__hO__xFeature(Features__uget_list(this), l_gameFeature)) {
+        if jr_test(jm_contains_1__hO__xFeature(Features__uget_list(this), l_gameFeature)) {
             jm_putF_3__hSOS(Features__uget_logUtil(this), jgetf_START(Features__uget_commonStrings(this)), this, jgetf_REMOVE(Features__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
@@ -154,6 +163,9 @@ fn Features__m_remove_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Features__m_init_0(this: i64): i64 {
@@ -215,7 +227,7 @@ fn Features__m_init_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_isOverScan_0(l_operatingSystemInterface)) {
+            if jr_test(jm_isOverScan_0(l_operatingSystemInterface)) {
                 jm_addDefault_1__hU(this, jgetf_NO_ORIENTATION(l_sensorFeatureFactory))
                 if (jexc != 0) {
     break
@@ -224,7 +236,7 @@ fn Features__m_init_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_addDefault_1__hU(this, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory))
                 if (jexc != 0) {
     break
@@ -234,6 +246,9 @@ fn Features__m_init_0(this: i64): i64 {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_addDefault_1__hU(this, jgetf_TOUCH_ENABLED(l_touchFeatureFactory))
             if (jexc != 0) {
     break
@@ -275,17 +290,20 @@ fn Features__m_isFeature_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
 fn Features__m_toggle_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
     mut l_gameFeature := i64(p_gameFeature)
     _ = l_gameFeature
-        if jt(jm_isFeature_1__hO__xFeature(this, l_gameFeature)) {
+        if jr_test(jm_isFeature_1__hO__xFeature(this, l_gameFeature)) {
             jm_remove_1__hO__xFeature(this, l_gameFeature)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_add_1__hO__xFeature(this, l_gameFeature)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

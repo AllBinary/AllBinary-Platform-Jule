@@ -77,11 +77,14 @@ fn MotionEventFactory__m_getInstance_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_input == jgetf_NO_INPUT(l_inputFactory))) {
+        if jr_test(jb(l_input == jgetf_NO_INPUT(l_inputFactory))) {
             return MotionGestureEvent__new_3(MotionEventFactory__uget_source(this), MotionEventFactory__uget_id(this), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()))
-        } else {
+        } else if jexc == 0 {
             return MotionGestureEvent__new_3(MotionEventFactory__uget_source(this), MotionEventFactory__uget_id(this), l_input)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

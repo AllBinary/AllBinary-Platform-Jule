@@ -50,7 +50,7 @@ fn BasketReview__new_0(): i64 {
     return this
 }
 fn BasketReview__m_isValid_0(this: i64): i64 {
-        return 1
+        return Boolean__s_valueOf_1__hZ(1)
 }
 fn BasketReview__m_addItem_1__pO__xItem(this: i64, p_item: i64): i64 {
     mut l_item := i64(p_item)
@@ -77,14 +77,14 @@ fn BasketReview__m_removeItem_1__pS(this: i64, p_id: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74619 := true
-_ = jfirst_N74619
+            mut jfirst_N74623 := true
+_ = jfirst_N74623
             for {
-                if (!jfirst_N74619) {
+                if (!jfirst_N74623) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74619 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N74623 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jr_aget(l_itemArray, l_index))
@@ -92,12 +92,15 @@ _ = jfirst_N74619
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0)) {
                 jm_remove_1__hO__xItem(BasketReview__uget_items(this), l_item)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -120,14 +123,14 @@ fn BasketReview__m_adjustItem_2__pSS(this: i64, p_id: i64, p_num: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74990 := true
-_ = jfirst_N74990
+            mut jfirst_N75009 := true
+_ = jfirst_N75009
             for {
-                if (!jfirst_N74990) {
+                if (!jfirst_N75009) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74990 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75009 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jr_aget(l_itemArray, l_index))
@@ -135,12 +138,15 @@ _ = jfirst_N74990
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0)) {
                 jm_setNumber_1__hS(l_item, l_num)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -161,14 +167,14 @@ fn BasketReview__m_getTotalWeight_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75402 := true
-_ = jfirst_N75402
+            mut jfirst_N75436 := true
+_ = jfirst_N75436
             for {
-                if (!jfirst_N75402) {
+                if (!jfirst_N75436) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75402 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75436 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jr_aget(l_itemArray, l_index))
@@ -206,14 +212,14 @@ fn BasketReview__m_getIds_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75867 := true
-_ = jfirst_N75867
+            mut jfirst_N75918 := true
+_ = jfirst_N75918
             for {
-                if (!jfirst_N75867) {
+                if (!jfirst_N75918) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75867 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75918 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jr_aget(l_itemArray, l_index))
@@ -245,14 +251,14 @@ fn BasketReview__m_getNumberOf_1__pS(this: i64, p_id: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76197 := true
-_ = jfirst_N76197
+            mut jfirst_N76260 := true
+_ = jfirst_N76260
             for {
-                if (!jfirst_N76197) {
+                if (!jfirst_N76260) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76197 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N76260 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jr_aget(l_itemArray, l_index))
@@ -260,9 +266,12 @@ _ = jfirst_N76197
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0)) {
                 return Integer__new_1(jm_getNumber_0(l_item))
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -288,14 +297,14 @@ fn BasketReview__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76659 := true
-_ = jfirst_N76659
+            mut jfirst_N76738 := true
+_ = jfirst_N76738
             for {
-                if (!jfirst_N76659) {
+                if (!jfirst_N76738) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76659 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N76738 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jr_aget(l_itemArray, l_index))

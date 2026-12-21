@@ -69,12 +69,15 @@ fn CategoryRequestHelper__init_2(this: i64, p_hashMap: i64, p_pageContext: i64):
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CategoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(CategoryRequestHelper__uget_commonStrings(this)), this, jr_str("CategoryRequestHelper()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -115,7 +118,7 @@ fn CategoryRequestHelper__m_getXmlData_0(this: i64): i64 {
     }
             mut l_size := i64(jr_alen(l_keyArray))
             _ = l_size
-            if jt(jb(l_size > 0)) {
+            if jr_test(jb(l_size > 0)) {
                 mut l_xmlRequest := i64(jr_aget(l_keyArray, 0))
                 _ = l_xmlRequest
                 if (jexc != 0) {
@@ -123,24 +126,30 @@ fn CategoryRequestHelper__m_getXmlData_0(this: i64): i64 {
     }
                 mut l_index := i64(1)
                 _ = l_index
-                for jt(jb(jt(jb(l_index < l_size)) && jt(jnot(jm_startsWith_1__hS(l_xmlRequest, CategoryRequestHelper__sget_categoryRequest()))))) {
-                    l_xmlRequest = jr_aget(l_keyArray, l_index)
+                for jr_test(jb(jt(jb(l_index < l_size)) && jt(jnot(jm_startsWith_1__hS(l_xmlRequest, CategoryRequestHelper__sget_categoryRequest()))))) {
+                    l_xmlRequest = jr_keep(l_xmlRequest, jr_aget(l_keyArray, l_index))
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_startsWith_1__hS(l_xmlRequest, CategoryRequestHelper__sget_categoryRequest())) {
+                    if jr_test(jm_startsWith_1__hS(l_xmlRequest, CategoryRequestHelper__sget_categoryRequest())) {
                         break
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), l_xmlRequest, this, jr_str("getXmlData()"))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 mut l_document := i64(DomDocumentHelper__s_create_1__hS(l_xmlRequest))
                 _ = l_document
                 if (jexc != 0) {
@@ -151,12 +160,15 @@ fn CategoryRequestHelper__m_getXmlData_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), XmlDocumentHelper__s_toString_1__hO__xDocument(l_document), this, jr_str("getXmlData()"))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_setCategoryLoader_1__hO__xNode(this, l_requestNode)
                 if (jexc != 0) {
     break
@@ -179,7 +191,7 @@ fn CategoryRequestHelper__m_getXmlData_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_log_0(CategoryRequestHelper__uget_categoryInterface(this))
                     if (jexc != 0) {
     break
@@ -189,23 +201,29 @@ fn CategoryRequestHelper__m_getXmlData_0(this: i64): i64 {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 mut l_childCategoryNode := i64(DomSearchHelper__s_getNodeNoThrow_2__hSU(jgetf_NAME(l_categoryData), jm_getChildNodes_0(l_requestNode)))
                 _ = l_childCategoryNode
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_childCategoryNode != 0)) {
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jb(l_childCategoryNode != 0)) {
+                    if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                         jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), jr_str("Loading Child Category"), this, jr_str("getXmlData()"))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     CategoryRequestHelper__uset_childCategoryInterface(this, jm_getInstance_1__hO__xNode(StoreCategoryFactory__new_1(CategoryRequestHelper__uget_transformInfoInterface(this)), l_childCategoryNode))
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
+                    if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) {
                         jm_log_0(CategoryRequestHelper__uget_childCategoryInterface(this))
                         if (jexc != 0) {
     break
@@ -215,6 +233,9 @@ fn CategoryRequestHelper__m_getXmlData_0(this: i64): i64 {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 } else {
                     CategoryRequestHelper__uset_childCategoryInterface(this, CategoryRequestHelper__uget_categoryInterface(this))
                 }
@@ -225,12 +246,15 @@ fn CategoryRequestHelper__m_getXmlData_0(this: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CategoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(CategoryRequestHelper__uget_commonStrings(this)), this, jr_str("getXmlData()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -245,13 +269,13 @@ fn CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode(this: i64, p_requestN
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_storeNameNode != 0)) {
+        if jr_test(jb(l_storeNameNode != 0)) {
             mut l_storeName := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_storeNameNode))
             _ = l_storeName
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_storeName != 0)) {
+            if jr_test(jb(l_storeName != 0)) {
                 mut l_storeFrontInterface := i64(StoreFrontFactory__s_getInstance_1__hS(l_storeName))
                 _ = l_storeFrontInterface
                 if (jexc != 0) {
@@ -261,12 +285,15 @@ fn CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode(this: i64, p_requestN
                 if (jexc != 0) {
     return 0
     }
-                if jt(jb(CategoryRequestHelper__uget_transformInfoInterface(this) == 0)) {
+                if jr_test(jb(CategoryRequestHelper__uget_transformInfoInterface(this) == 0)) {
                     jthrow(Exception__new_1(jr_str("TransformInfo null")))
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
                 mut l_storeCategoryFactory := i64(StoreCategoryFactory__new_1(CategoryRequestHelper__uget_transformInfoInterface(this)))
                 _ = l_storeCategoryFactory
                 if (jexc != 0) {
@@ -289,22 +316,28 @@ fn CategoryRequestHelper__m_insert_0(this: i64): i64 {
         for {
             mut l_success := i64(jr_str("Successfully Added the following to the Category table"))
             _ = l_success
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), jr_str("inserting"), this, jr_str("insert()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_insert_2__hOO(CategoryRequestHelper__uget_categoryLoaderInterface(this), CategoryRequestHelper__uget_categoryInterface(this), CategoryRequestHelper__uget_childCategoryInterface(this))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), l_success, this, jr_str("insert()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_success
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -313,12 +346,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to add item to Category"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CategoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(CategoryRequestHelper__uget_commonStrings(this)), this, jr_str("insert()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {
@@ -333,22 +369,28 @@ fn CategoryRequestHelper__m_delete_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), jr_str("Deleting"), this, jr_str("delete()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_delete_2__hOO(CategoryRequestHelper__uget_categoryLoaderInterface(this), CategoryRequestHelper__uget_categoryInterface(this), CategoryRequestHelper__uget_childCategoryInterface(this))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_success
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -361,12 +403,15 @@ _ = l_e
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_put_4__hSOSU(CategoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(CategoryRequestHelper__uget_commonStrings(this)), this, jr_str("delete()"), l_e)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 return l_error
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -375,12 +420,15 @@ _ = l_e2
                 jexc = 0
                 mut l_error := i64(jr_str("Failed to remove category and show the path of the failed category"))
                 _ = l_error
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_put_4__hSOSU(CategoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(CategoryRequestHelper__uget_commonStrings(this)), this, jr_str("delete()"), l_e2)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
                 return l_error
             }
             if (jexc != 0) {
@@ -404,12 +452,15 @@ fn CategoryRequestHelper__m_viewCategory_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), l_xmlString, this, jr_str("viewCategory()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_xmlString
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -418,12 +469,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to get Category"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CategoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(CategoryRequestHelper__uget_commonStrings(this)), this, jr_str("viewCategory()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {
@@ -438,12 +492,15 @@ fn CategoryRequestHelper__m_viewCategories_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), l_success, this, jr_str("viewCategories()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_success
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -452,12 +509,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to view Categories table"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CategoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(CategoryRequestHelper__uget_commonStrings(this)), this, jr_str("viewCategories()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {
@@ -469,12 +529,15 @@ fn CategoryRequestHelper__m_update_0(this: i64): i64 {
         for {
             mut l_success := i64(jr_str("New Item Successfully added"))
             _ = l_success
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil(this), l_success, this, jr_str("update()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_success
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -483,12 +546,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to add Item"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CategoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(CategoryRequestHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {

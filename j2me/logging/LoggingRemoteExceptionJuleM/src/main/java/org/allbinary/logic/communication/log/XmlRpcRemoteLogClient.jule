@@ -70,7 +70,7 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: i64, p_anyType: i64): i64 {
             if (jexc != 0) {
     break
     }
-            l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), jr_str("logservssl.php"))
+            l_serverUrl = jr_keep(l_serverUrl, jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), jr_str("logservssl.php")))
             if (jexc != 0) {
     break
     }
@@ -93,7 +93,7 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: i64, p_anyType: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_result := i64(jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this)))
+            mut l_result := i64(jm_executeWithCrypt_3__hSOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this)))
             _ = l_result
             if (jexc != 0) {
     break
@@ -112,14 +112,17 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this)))) {
+            if jr_test(jnot(jm_startsWith_1__hS(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this)))) {
                 return jm_tryAnother_1__hO__xAny(this, l_anyType)
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         } else if (jexc != 0 && (jr_catch(jcid_XmlRpcException))) {
             mut l_e := i64(jexc)
 _ = l_e

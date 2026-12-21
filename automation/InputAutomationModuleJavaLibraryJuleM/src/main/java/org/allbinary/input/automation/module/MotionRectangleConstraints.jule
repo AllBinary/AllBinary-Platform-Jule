@@ -54,31 +54,40 @@ fn MotionRectangleConstraints__m_getMaxDimension_0(this: i64): i64 {
 fn MotionRectangleConstraints__m_isTooSmall_1__pO__xRectangle(this: i64, p_rectangle: i64): i64 {
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
-        if jt(jb(jt(jb(jgetf_width(l_rectangle) < jgetf_width(jm_getMinDimension_0(this)))) || jt(jb(jgetf_height(l_rectangle) < jgetf_height(jm_getMinDimension_0(this)))))) {
+        if jr_test(jb(jt(jb(jgetf_width(l_rectangle) < jgetf_width(jm_getMinDimension_0(this)))) || jt(jb(jgetf_height(l_rectangle) < jgetf_height(jm_getMinDimension_0(this)))))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MotionRectangleConstraints__m_isAreaTooSmall_1__pO__xRectangle(this: i64, p_rectangle: i64): i64 {
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
-        if jt(jb(ji(jgetf_width(l_rectangle) * jgetf_height(l_rectangle)) < jm_getMinArea_0(this))) {
+        if jr_test(jb(ji(jgetf_width(l_rectangle) * jgetf_height(l_rectangle)) < jm_getMinArea_0(this))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MotionRectangleConstraints__m_isTooBig_1__pO__xRectangle(this: i64, p_rectangle: i64): i64 {
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
-        if jt(jb(jt(jb(jgetf_width(l_rectangle) > jgetf_width(jm_getMaxDimension_0(this)))) || jt(jb(jgetf_height(l_rectangle) > jgetf_height(jm_getMaxDimension_0(this)))))) {
+        if jr_test(jb(jt(jb(jgetf_width(l_rectangle) > jgetf_width(jm_getMaxDimension_0(this)))) || jt(jb(jgetf_height(l_rectangle) > jgetf_height(jm_getMaxDimension_0(this)))))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MotionRectangleConstraints__m_isValid_3__pOOO__xLong_BufferedImage_Rectangle(this: i64, p_frame: i64, p_bufferedImage: i64, p_rectangle: i64): i64 {

@@ -91,6 +91,9 @@ fn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(thi
             _ = l_totalAngle
             mut l_angleIncrement := i64(jidiv(l_totalAngle, l_frames))
             _ = l_angleIncrement
+            if (jexc != 0) {
+    break
+    }
             mut l_pointsBasicArrayList := i64(BasicArrayListS__new_1(jidiv(l_totalAngle, l_angleIncrement)))
             _ = l_pointsBasicArrayList
             if (jexc != 0) {
@@ -111,17 +114,17 @@ fn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(thi
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69311 := true
-_ = jfirst_N69311
+                mut jfirst_N69327 := true
+_ = jfirst_N69327
                 for {
-                    if (!jfirst_N69311) {
+                    if (!jfirst_N69327) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69311 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N69327 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
-                jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hUU(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)))
+                jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hII(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)))
                 if (jexc != 0) {
     break
     }
@@ -132,7 +135,7 @@ _ = jfirst_N69311
     }
             mut l_index := i64(0)
             _ = l_index
-            for jt(jb(l_index < l_totalAngle)) {
+            for jr_test(jb(l_index < l_totalAngle)) {
                 jm_add_1__hO(l_pointsBasicArrayList, jm_getListAtAngle_4__hIIOU(this, l_width, l_height, l_pointBasicArrayList, jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory(this), l_index)))
                 if (jexc != 0) {
     break

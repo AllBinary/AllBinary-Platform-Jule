@@ -74,11 +74,14 @@ fn LicenseTypeFactory__s_getInstance_0(): i64 {
 fn LicenseTypeFactory__m_getInstance_1__pS(this: i64, p_name: i64): i64 {
     mut l_name := i64(p_name)
     _ = l_name
-        if jt(jb(jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_DEMO(this)), l_name) == 0)) {
+        if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_DEMO(this)), l_name) == 0)) {
             return LicenseTypeFactory__uget_DEMO(this)
-        } else if jt(jb(jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_NORMAL(this)), l_name) == 0)) {
+        } else if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_NORMAL(this)), l_name) == 0)) {
             return LicenseTypeFactory__uget_NORMAL(this)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return LicenseTypeFactory__uget_UNKNOWN(this)
 }
 

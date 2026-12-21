@@ -66,15 +66,18 @@ fn OnDemandLoader__m_init_3__pOIS__xImageCache_int_String(this: i64, p_imageCach
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0()))) {
-            if jt(jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this))) {
+        if jr_test(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0()))) {
+            if jr_test(jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this))) {
                 return 0
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_initAll_2__hOS__xImageCache_String(this, l_imageCache, l_loadingString)
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_level != jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))) {
+        } else if jr_test(jb(l_level != jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))) {
             mut l_layerPlacementInterfaceBasicArrayListFactoryInterface := i64(jm_getInstance_1__hI(OnDemandLoader__uget_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory(this), l_level))
             _ = l_layerPlacementInterfaceBasicArrayListFactoryInterface
             if (jexc != 0) {
@@ -85,6 +88,9 @@ fn OnDemandLoader__m_init_3__pOIS__xImageCache_int_String(this: i64, p_imageCach
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn OnDemandLoader__m_initAll_2__pOS__xImageCache_String(this: i64, p_imageCache: i64, p_loadingString: i64): i64 {
@@ -101,23 +107,26 @@ fn OnDemandLoader__m_initAll_2__pOS__xImageCache_String(this: i64, p_imageCache:
         {
             mut l_onDemandIndex := i64(jm_size_0(OnDemandLoader__uget_onDemandResourcesFactory(this)))
         _ = l_onDemandIndex
-            mut jfirst_N70827 := true
-_ = jfirst_N70827
+            mut jfirst_N70836 := true
+_ = jfirst_N70836
             for {
-                jfirst_N70827 = false
-                if (!jt(jb(jr_predec(&l_onDemandIndex) >= 0))) {
+                jfirst_N70836 = false
+                if (!jr_test(jb(jr_predec(&l_onDemandIndex) >= 0))) {
                     break
                 }
             l_onDemandResources = jm_remove_1__hI(OnDemandLoader__uget_onDemandResourcesFactory(this), l_onDemandIndex)
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES())) {
+            if jr_test(jb(l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES())) {
                 l_index = jm_initAt_5__hOOISI(l_onDemandResources, l_imageCache, OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this), l_portion, l_loadingString, l_index)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -157,23 +166,26 @@ fn OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListF
         {
             mut l_onDemandIndex := i64(jr_alen(l_onDemandArray))
         _ = l_onDemandIndex
-            mut jfirst_N71451 := true
-_ = jfirst_N71451
+            mut jfirst_N71477 := true
+_ = jfirst_N71477
             for {
-                jfirst_N71451 = false
-                if (!jt(jb(jr_predec(&l_onDemandIndex) >= 0))) {
+                jfirst_N71477 = false
+                if (!jr_test(jb(jr_predec(&l_onDemandIndex) >= 0))) {
                     break
                 }
             l_onDemandResources = jm_remove_1__hI(OnDemandLoader__uget_onDemandResourcesFactory(this), jr_aget(l_onDemandArray, l_onDemandIndex))
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES())) {
+            if jr_test(jb(l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES())) {
                 l_index = jm_initAt_5__hOOISI(l_onDemandResources, l_imageCache, OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this), l_portion, l_loadingString, l_index)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

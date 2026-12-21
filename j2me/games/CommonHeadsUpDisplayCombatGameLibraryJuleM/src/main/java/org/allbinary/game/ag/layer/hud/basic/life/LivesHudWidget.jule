@@ -84,14 +84,14 @@ fn LivesHudWidget__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69809 := true
-_ = jfirst_N69809
+            mut jfirst_N69825 := true
+_ = jfirst_N69825
             for {
-                if (!jfirst_N69809) {
+                if (!jfirst_N69825) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69809 = false
-                if (!jt(jb(l_index < l_maxLives))) {
+                jfirst_N69825 = false
+                if (!jr_test(jb(l_index < l_maxLives))) {
                     break
                 }
             jr_aset(LivesHudWidget__uget_xArray(this), l_index, ji(jm_getX_0(this) + (ji(l_index * 16))))
@@ -135,11 +135,11 @@ fn LivesHudWidget__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
         {
             mut l_index := i64(jm_get_0(jm_getLifeInterface_0(this)))
         _ = l_index
-            mut jfirst_N70275 := true
-_ = jfirst_N70275
+            mut jfirst_N70306 := true
+_ = jfirst_N70306
             for {
-                jfirst_N70275 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N70306 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             jm_paintXY_3__hOII__xGraphics_int_int(LivesHudWidget__uget_animationInterface(this), l_graphics, jr_aget(LivesHudWidget__uget_xArray(this), l_index), jm_getY_0(this))

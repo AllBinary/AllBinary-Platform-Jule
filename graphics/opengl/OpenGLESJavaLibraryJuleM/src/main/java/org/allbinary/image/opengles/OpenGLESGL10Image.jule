@@ -111,7 +111,7 @@ fn OpenGLESGL10Image__m_set_1__pO__xGL(this: i64, p_gl: i64): i64 {
     _ = l_gl
         mut l_gl10 := i64(l_gl)
         _ = l_gl10
-        if jt(OpenGLESImage__m_initTexture_1__hO__xGL10(this, l_gl10)) {
+        if jr_test(OpenGLESImage__m_initTexture_1__hO__xGL10(this, l_gl10)) {
             jm_load_6__hOIIOIZ(OpenGLESGL10Image__uget_textureFactory(this), l_gl10, GL10__sget_GL_TEXTURE_2D(), 0, this, 0, 1)
             if (jexc != 0) {
     return 0
@@ -126,6 +126,9 @@ fn OpenGLESGL10Image__m_set_1__pO__xGL(this: i64, p_gl: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn OpenGLESGL10Image__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int(this: i64, p_gl: i64, p_viewHeight: i64, p_x_src: i64, p_y_src: i64, p_width: i64, p_height: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
@@ -257,7 +260,7 @@ fn OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_
             if (jexc != 0) {
     return 0
     }
-            jr_aset(OpenGLESGL10Image_1__uget_regionRectangleFloatArray(this), 1, ji(jr_aget(OpenGLESGL10Image_1__uget_regionRectangleFloatArray(this), 7) - l_height))
+            jr_aset(OpenGLESGL10Image_1__uget_regionRectangleFloatArray(this), 1, jd2f(jd(jf(jr_aget(OpenGLESGL10Image_1__uget_regionRectangleFloatArray(this), 7)) - jf(l_height))))
             if (jexc != 0) {
     return 0
     }
@@ -277,15 +280,15 @@ fn OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_
             if (jexc != 0) {
     return 0
     }
-            jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 0, jidiv(l_x_src, l_imageWidth))
+            jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 0, jd2f(jd(jf(l_x_src) / jf(jd2f(jl2d(l_imageWidth))))))
             if (jexc != 0) {
     return 0
     }
-            jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 1, jidiv((ji(l_y_src + l_height)), l_imageHeight))
+            jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 1, jd2f(jd(jf((jd2f(jd(jf(l_y_src) + jf(l_height))))) / jf(jd2f(jl2d(l_imageHeight))))))
             if (jexc != 0) {
     return 0
     }
-            jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 2, jidiv((ji(l_x_src + l_width)), l_imageWidth))
+            jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 2, jd2f(jd(jf((jd2f(jd(jf(l_x_src) + jf(l_width))))) / jf(jd2f(jl2d(l_imageWidth))))))
             if (jexc != 0) {
     return 0
     }
@@ -297,7 +300,7 @@ fn OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_
             if (jexc != 0) {
     return 0
     }
-            jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 5, jidiv(l_y_src, l_imageHeight))
+            jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 5, jd2f(jd(jf(l_y_src) / jf(jd2f(jl2d(l_imageHeight))))))
             if (jexc != 0) {
     return 0
     }
@@ -309,12 +312,12 @@ fn OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_
             if (jexc != 0) {
     return 0
     }
-            mut l_u_center := i64(jd2f(jd(jf((jladd(jr_aget(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 0), jr_aget(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 2)))) / jf(jd(2.0)))))
+            mut l_u_center := i64(jd2f(jd(jf((jd2f(jd(jf(jr_aget(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 0)) + jf(jr_aget(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 2)))))) / jf(jd(2.0)))))
             _ = l_u_center
             if (jexc != 0) {
     return 0
     }
-            mut l_v_center := i64(jd2f(jd(jf((jladd(jr_aget(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 5), jr_aget(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 1)))) / jf(jd(2.0)))))
+            mut l_v_center := i64(jd2f(jd(jf((jd2f(jd(jf(jr_aget(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 5)) + jf(jr_aget(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray(this), 1)))))) / jf(jd(2.0)))))
             _ = l_v_center
             if (jexc != 0) {
     return 0
@@ -430,7 +433,7 @@ fn OpenGLESGL10Image_1__m_draw_4__pOIII__xGL10_int_int_int(this: i64, p_gl: i64,
             if (jexc != 0) {
     return 0
     }
-            jr_aset(OpenGLESGL10Image_1__uget_regionRectangleFloatArray(this), 1, ji(jr_aget(OpenGLESGL10Image_1__uget_regionRectangleFloatArray(this), 7) - l_height))
+            jr_aset(OpenGLESGL10Image_1__uget_regionRectangleFloatArray(this), 1, jd2f(jd(jf(jr_aget(OpenGLESGL10Image_1__uget_regionRectangleFloatArray(this), 7)) - jf(jd2f(jl2d(l_height))))))
             if (jexc != 0) {
     return 0
     }

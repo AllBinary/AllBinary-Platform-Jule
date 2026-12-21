@@ -77,7 +77,7 @@ fn KeyboardActionScriptInputJPanel__init_1(this: i64, p_keyActionScriptInputInte
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isNormal_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) {
+        if jr_test(jm_isNormal_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) {
             jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 1)
             if (jexc != 0) {
     return 0
@@ -90,7 +90,7 @@ fn KeyboardActionScriptInputJPanel__init_1(this: i64, p_keyActionScriptInputInte
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jm_isPress_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) {
+        } else if jr_test(jm_isPress_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) {
             jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 0)
             if (jexc != 0) {
     return 0
@@ -103,7 +103,7 @@ fn KeyboardActionScriptInputJPanel__init_1(this: i64, p_keyActionScriptInputInte
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jm_isRelease_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) {
+        } else if jr_test(jm_isRelease_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) {
             jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 0)
             if (jexc != 0) {
     return 0
@@ -117,6 +117,9 @@ fn KeyboardActionScriptInputJPanel__init_1(this: i64, p_keyActionScriptInputInte
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_set_0(this)
         if (jexc != 0) {
     return 0
@@ -172,12 +175,15 @@ fn KeyboardActionScriptInputJPanel__m_updateInputType_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) {
             jm_setInputRobotInterface_1__hU(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this), jm_get_1__hS(InputRobotFactory__s_getInstance_0(), l_selectedItem))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn KeyboardActionScriptInputJPanel__m_getSelectedKey_0(this: i64): i64 {
@@ -191,9 +197,12 @@ fn KeyboardActionScriptInputJPanel__m_getSelectedKey_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) {
             return jm_get_1__hS(KeySingletonFactory__s_getHashtable_0(), l_selectedItem)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn KeyboardActionScriptInputJPanel__m_updateKeys_0(this: i64): i64 {
@@ -536,7 +545,7 @@ fn KeyboardActionScriptInputJPanel__m_initComponents_0(this: i64): i64 {
 fn KeyboardActionScriptInputJPanel__m_prependText_1__pO__xInteger(this: i64, p_integer: i64): i64 {
     mut l_integer := i64(p_integer)
     _ = l_integer
-        if jt(jb(l_integer != 0)) {
+        if jr_test(jb(l_integer != 0)) {
             mut l_newKey := i64(jr_concat(jr_concat(jr_str("&#"), jm_toString_0(l_integer)), jr_str(";")))
             _ = l_newKey
             if (jexc != 0) {
@@ -565,7 +574,7 @@ fn KeyboardActionScriptInputJPanel__m_keyIntegerJComboBoxActionPerformed_1__pO__
 fn KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
     mut l_evt := i64(p_evt)
     _ = l_evt
-        if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this))) {
+        if jr_test(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this))) {
             jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_delayJTextField(this), jgetf_ONE(CommonPhoneStrings__s_getInstance_0()))
             if (jexc != 0) {
     return 0
@@ -575,12 +584,15 @@ fn KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_1__pO_
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
     mut l_evt := i64(p_evt)
     _ = l_evt
-        if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this))) {
+        if jr_test(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this))) {
             jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_delayJTextField(this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
             if (jexc != 0) {
     return 0
@@ -590,6 +602,9 @@ fn KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerformed_1_
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn KeyboardActionScriptInputJPanel__m_keyNameJComboBoxActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
@@ -650,7 +665,7 @@ fn KeyboardActionScriptInputJPanel__m_keyActionJButtonActionPerformed_1__pO__xAc
 fn KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
     mut l_evt := i64(p_evt)
     _ = l_evt
-        if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this))) {
+        if jr_test(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this))) {
             jm_setNormal_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))
             if (jexc != 0) {
     return 0
@@ -664,12 +679,15 @@ fn KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1__pO__x
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
     mut l_evt := i64(p_evt)
     _ = l_evt
-        if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this))) {
+        if jr_test(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this))) {
             jm_setRelease_1__hZ(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this), 1)
             if (jexc != 0) {
     return 0
@@ -687,12 +705,15 @@ fn KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1__pO__
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
     mut l_evt := i64(p_evt)
     _ = l_evt
-        if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this))) {
+        if jr_test(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this))) {
             jm_setPress_1__hZ(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this), 1)
             if (jexc != 0) {
     return 0
@@ -710,6 +731,9 @@ fn KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__pO__xA
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

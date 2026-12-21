@@ -37,17 +37,20 @@ fn OrientationToGameKeyEvent__init_0(this: i64): i64 {
         return 0
     }
     OrientationToGameKeyEvent__initFields(this)
-        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_NO_ORIENTATION(SensorFeatureFactory__s_getInstance_0()))) {
+        if jr_test(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_NO_ORIENTATION(SensorFeatureFactory__s_getInstance_0()))) {
             OrientationToGameKeyEvent__uset_allBinaryGyroSensor(this, NoGyroSensor__new_0())
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Such Feature")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn OrientationToGameKeyEvent__new_0(): i64 {

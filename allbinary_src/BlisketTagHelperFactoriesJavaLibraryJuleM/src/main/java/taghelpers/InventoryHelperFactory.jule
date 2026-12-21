@@ -55,13 +55,18 @@ fn InventoryHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64,
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
         for {
-            return InventoryHelper__new_2(l_hashMap, l_pageContext)
+            mut jret_N70092 := i64(InventoryHelper__new_2(l_hashMap, l_pageContext))
+_ = jret_N70092
+if (jexc != 0) {
+    break
+    }
+return jret_N70092
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
@@ -72,6 +77,9 @@ _ = l_e
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

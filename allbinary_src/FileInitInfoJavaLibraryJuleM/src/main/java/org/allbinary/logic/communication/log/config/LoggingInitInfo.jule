@@ -167,14 +167,14 @@ fn LoggingInitInfo__s_read_0(): i64 {
             {
                 mut l_i := i64(0)
             _ = l_i
-                mut jfirst_N73374 := true
-_ = jfirst_N73374
+                mut jfirst_N73385 := true
+_ = jfirst_N73385
                 for {
-                    if (!jfirst_N73374) {
+                    if (!jfirst_N73385) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N73374 = false
-                    if (!jt(jb(l_i < l_size))) {
+                    jfirst_N73385 = false
+                    if (!jr_test(jb(l_i < l_size))) {
                         break
                     }
                 mut l_node := i64(jm_get_1__hI(l_logConfigNodeVector, l_i))
@@ -221,19 +221,25 @@ fn LoggingInitInfo__s_setHasRead_1__pZ(p_value: i64): i64 {
 }
 fn LoggingInitInfo__s_updateIfNeeded_0(): i64 {
     LoggingInitInfo__clinit()
-        if jt(jnot(LoggingInitInfo__sget_hasRead())) {
+        if jr_test(jnot(LoggingInitInfo__sget_hasRead())) {
             LoggingInitInfo__s_read_0()
             if (jexc != 0) {
     return 0
     }
             LoggingInitInfo__sset_hasRead(1)
-            if jt(jb(LoggingInitInfo__sget_logConfigInfoList() == 0)) {
+            if jr_test(jb(LoggingInitInfo__sget_logConfigInfoList() == 0)) {
                 jthrow(Exception__new_1(jr_str("Read Failed")))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn LoggingInitInfo__m_isValid_0(this: i64): i64 {
@@ -282,14 +288,14 @@ fn LoggingInitInfo__s_getTypeNameList_0(): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74333 := true
-_ = jfirst_N74333
+            mut jfirst_N74360 := true
+_ = jfirst_N74360
             for {
-                if (!jfirst_N74333) {
+                if (!jfirst_N74360) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74333 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N74360 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_logConfigInfo := i64(jr_aget(jgetf_objectArray(LoggingInitInfo__sget_logConfigInfoList()), l_index))
@@ -302,12 +308,15 @@ _ = jfirst_N74333
             if (jexc != 0) {
     break
     }
-            if jt(jm_isEnabled_0(l_logConfigInfo)) {
+            if jr_test(jm_isEnabled_0(l_logConfigInfo)) {
                 jm_addAllList_1__hO__xBasicArrayList(l_allLogTypeVector, l_logTypeVector)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -334,14 +343,14 @@ fn LoggingInitInfo__s_getTypeList_0(): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74767 := true
-_ = jfirst_N74767
+            mut jfirst_N74804 := true
+_ = jfirst_N74804
             for {
-                if (!jfirst_N74767) {
+                if (!jfirst_N74804) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74767 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N74804 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_logConfigInfo := i64(jr_aget(jgetf_objectArray(LoggingInitInfo__sget_logConfigInfoList()), l_index))
@@ -354,12 +363,15 @@ _ = jfirst_N74767
             if (jexc != 0) {
     break
     }
-            if jt(jm_isEnabled_0(l_logConfigInfo)) {
+            if jr_test(jm_isEnabled_0(l_logConfigInfo)) {
                 jm_addAllList_1__hO__xBasicArrayList(l_allLogTypeVector, l_logTypeVector)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -377,7 +389,12 @@ fn LoggingInitInfo__m_toString_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return XmlDocumentHelper__s_toString_1__hO__xDocument(l_document)
+            mut jret_N75258 := i64(XmlDocumentHelper__s_toString_1__hO__xDocument(l_document))
+_ = jret_N75258
+if (jexc != 0) {
+    break
+    }
+return jret_N75258
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)

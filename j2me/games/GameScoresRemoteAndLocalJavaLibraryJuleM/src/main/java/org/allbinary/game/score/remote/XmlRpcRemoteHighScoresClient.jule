@@ -81,7 +81,7 @@ fn XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface(this: i64, p_
             if (jexc != 0) {
     break
     }
-            l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), XmlRpcRemoteHighScoresClient__uget_page(this))
+            l_serverUrl = jr_keep(l_serverUrl, jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), XmlRpcRemoteHighScoresClient__uget_page(this)))
             if (jexc != 0) {
     break
     }
@@ -90,7 +90,7 @@ fn XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface(this: i64, p_
             if (jexc != 0) {
     break
     }
-            jm_append_1__hU(l_stringBuffer, XmlRpcRemoteHighScoresClient__uget_TRYING(this))
+            jm_append_1__hS(l_stringBuffer, XmlRpcRemoteHighScoresClient__uget_TRYING(this))
             if (jexc != 0) {
     break
     }
@@ -98,7 +98,7 @@ fn XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface(this: i64, p_
             if (jexc != 0) {
     break
     }
-            jm_append_1__hU(l_stringBuffer, XmlRpcRemoteHighScoresClient__uget_SEP(this))
+            jm_append_1__hS(l_stringBuffer, XmlRpcRemoteHighScoresClient__uget_SEP(this))
             if (jexc != 0) {
     break
     }
@@ -125,7 +125,7 @@ fn XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface(this: i64, p_
     }
             mut l_hashtable := i64(l_anyType)
             _ = l_hashtable
-            jm_putF_3__hSOS(XmlRpcRemoteHighScoresClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcRemoteHighScoresClient__uget_CLIENT_INFO(this)), jm_toString_0(l_hashtable)), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)))
+            jm_putF_3__hSOS(XmlRpcRemoteHighScoresClient__uget_logUtil(this), jr_concat(XmlRpcRemoteHighScoresClient__uget_CLIENT_INFO(this), jm_toString_0(l_hashtable)), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -133,12 +133,12 @@ fn XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface(this: i64, p_
             if (jexc != 0) {
     break
     }
-            mut l_result := i64(jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface))
+            mut l_result := i64(jm_executeWithCrypt_3__hSOO__xString_BasicArrayList_CryptInterface(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface))
             _ = l_result
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(XmlRpcRemoteHighScoresClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcRemoteHighScoresClient__uget_RESULT(this)), jm_toString_0(l_result)), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)))
+            jm_putF_3__hSOS(XmlRpcRemoteHighScoresClient__uget_logUtil(this), jr_concat(XmlRpcRemoteHighScoresClient__uget_RESULT(this), jm_toString_0(l_result)), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -149,23 +149,26 @@ fn XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface(this: i64, p_
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hSOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcRemoteHighScoresClient__uget_TRYING_OTHER_SERVERS(this)), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e)), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)), l_e)
+            jm_put_4__hSOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this), jr_concat(XmlRpcRemoteHighScoresClient__uget_TRYING_OTHER_SERVERS(this), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e)), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED(this)))) {
+            if jr_test(jnot(jm_startsWith_1__hS(jm_getMessage_0(l_e), XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED(this)))) {
                 return jm_tryAnother_1__hO__xAny(this, l_anyType)
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED_MSG(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         } else if (jexc != 0 && (jr_catch(jcid_XmlRpcException))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hUOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this), XmlRpcRemoteHighScoresClient__uget_SERVER_REPORTED_ERROR(this), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)), l_e)
+            jm_put_4__hSOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this), XmlRpcRemoteHighScoresClient__uget_SERVER_REPORTED_ERROR(this), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
     }
@@ -174,7 +177,7 @@ _ = l_e
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hUOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this), XmlRpcRemoteHighScoresClient__uget_UNKNOWN_ERROR(this), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)), l_e)
+            jm_put_4__hSOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this), XmlRpcRemoteHighScoresClient__uget_UNKNOWN_ERROR(this), this, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
     }

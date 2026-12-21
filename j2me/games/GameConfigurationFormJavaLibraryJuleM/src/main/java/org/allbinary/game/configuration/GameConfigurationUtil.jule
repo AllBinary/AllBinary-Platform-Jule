@@ -126,7 +126,7 @@ fn GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge(this: i64, p_g
         if (jexc != 0) {
     return 0
     }
-        mut l_value := i64(jm_getAt_1__hU(l_smallIntegerSingletonFactory, ji(jm_getValue_0(l_gauge) + jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
+        mut l_value := i64(jm_getAt_1__hI(l_smallIntegerSingletonFactory, ji(jm_getValue_0(l_gauge) + jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
         _ = l_value
         if (jexc != 0) {
     return 0
@@ -233,7 +233,7 @@ fn GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfigu
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_gameConfiguration == jgetf_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
+        if jr_test(jb(l_gameConfiguration == jgetf_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
             jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this), jgetf_START(GameConfigurationUtil__uget_commonStrings(this)), this, jr_str("updateChallange"))
             if (jexc != 0) {
     return 0
@@ -262,14 +262,14 @@ fn GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfigu
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N81066 := true
-_ = jfirst_N81066
+                mut jfirst_N81090 := true
+_ = jfirst_N81090
                 for {
-                    if (!jfirst_N81066) {
+                    if (!jfirst_N81090) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N81066 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N81090 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_item := i64(jm_get_1__hI(l_gameOptionsForm, l_index))
@@ -277,7 +277,7 @@ _ = jfirst_N81066
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jisa(jclass(l_item), jcid_GameConfigurationGauge))) {
+                if jr_test(jb(jisa(jclass(l_item), jcid_GameConfigurationGauge))) {
                     mut l_gauge := i64(l_item)
                     _ = l_gauge
                     mut l_name := i64(jm_getLabel_0(l_item))
@@ -290,34 +290,43 @@ _ = jfirst_N81066
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(l_nextGameConfiguration == jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) {
+                    if jr_test(jb(l_nextGameConfiguration == jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) {
                         jm_setValue_1__hI(l_gauge, ji(jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))))
                         if (jexc != 0) {
     break
     }
-                    } else if jt(jb(l_nextGameConfiguration == jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
+                    } else if jr_test(jb(l_nextGameConfiguration == jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
                         jm_setValue_1__hI(l_gauge, ji(jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))))
                         if (jexc != 0) {
     break
     }
-                    } else if jt(jb(l_nextGameConfiguration == jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
+                    } else if jr_test(jb(l_nextGameConfiguration == jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
                         jm_setValue_1__hI(l_gauge, ji(jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))))
                         if (jexc != 0) {
     break
     }
-                    } else if jt(jb(l_nextGameConfiguration == jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
+                    } else if jr_test(jb(l_nextGameConfiguration == jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
                         jm_setValue_1__hI(l_gauge, ji(jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameConfigurationUtil__m_updateCompetitionValue_0(this: i64): i64 {

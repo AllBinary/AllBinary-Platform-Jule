@@ -44,12 +44,15 @@ fn SpriteIndexedAnimation__init_4(this: i64, p_sprite: i64, p_image: i64, p_basi
         SpriteIndexedAnimation__uset_sprite(this, l_sprite)
         SpriteIndexedAnimation__uset_image(this, l_image)
         SpriteIndexedAnimation__uset_basicColorArray(this, l_basicColorArray)
-        if jt(jb(jt(jb(jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)) != 0)) && jt(jb(jm_getSize_0(this) != jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)))))) {
+        if jr_test(jb(jt(jb(jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)) != 0)) && jt(jb(jm_getSize_0(this) != jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)))))) {
             jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())), jm_getSize_0(this)), jr_str("!=")), jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this))))))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn SpriteIndexedAnimation__new_4(p_sprite: i64, p_image: i64, p_basicColorArray: i64, p_animationBehavior: i64): i64 {
@@ -71,23 +74,26 @@ fn SpriteIndexedAnimation__m_setBasicColorP_1__pO__xBasicColor(this: i64, p_basi
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73797 := true
-_ = jfirst_N73797
+            mut jfirst_N73855 := true
+_ = jfirst_N73855
             for {
-                if (!jfirst_N73797) {
+                if (!jfirst_N73855) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73797 = false
-                if (!jt(jb(l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this))))) {
+                jfirst_N73855 = false
+                if (!jr_test(jb(l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this))))) {
                     break
                 }
-            if jt(jb(l_basicColor == jr_aget(SpriteIndexedAnimation__uget_basicColorArray(this), l_index))) {
+            if jr_test(jb(l_basicColor == jr_aget(SpriteIndexedAnimation__uget_basicColorArray(this), l_index))) {
                 jm_setFrame_1__hI(this, l_index)
                 if (jexc != 0) {
     break
     }
                 break
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -96,11 +102,14 @@ _ = jfirst_N73797
     return 0
 }
 fn SpriteIndexedAnimation__m_getBasicColorP_0(this: i64): i64 {
-        if jt(jb(jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)) < jm_getFrame_0(this))) {
+        if jr_test(jb(jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)) < jm_getFrame_0(this))) {
             return jr_aget(SpriteIndexedAnimation__uget_basicColorArray(this), jm_getFrame_0(this))
-        } else {
+        } else if jexc == 0 {
             return jgetf_WHITE(BasicColorFactory__s_getInstance_0())
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn SpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int(this: i64, p_graphics: i64, p_frame: i64, p_x: i64, p_y: i64): i64 {
@@ -182,11 +191,14 @@ fn SpriteIndexedAnimation__m_getFrame_0(this: i64): i64 {
         return jm_getFrame_0(SpriteIndexedAnimation__uget_sprite(this))
 }
 fn SpriteIndexedAnimation__m_isLastFrame_0(this: i64): i64 {
-        if jt(jb(jm_getFrame_0(SpriteIndexedAnimation__uget_sprite(this)) == ji(jm_getSize_0(this) - 1))) {
+        if jr_test(jb(jm_getFrame_0(SpriteIndexedAnimation__uget_sprite(this)) == ji(jm_getSize_0(this) - 1))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn SpriteIndexedAnimation__m_getLastFrame_0(this: i64): i64 {

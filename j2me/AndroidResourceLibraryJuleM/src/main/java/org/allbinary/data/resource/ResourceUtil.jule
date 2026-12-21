@@ -110,12 +110,15 @@ fn ResourceUtil__m_getResourceId_1__pS(this: i64, p_resource: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(DebugFactory__s_getInstance_0() != NoDebug__s_getInstance_0())) {
+        if jr_test(jb(DebugFactory__s_getInstance_0() != NoDebug__s_getInstance_0())) {
             PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_resource), jgetf_COLON(CommonSeps__s_getInstance_0())), jm_toString_0(l_value))), this, jr_str("getResourceId"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_value
 }
 fn ResourceUtil__m_addResource_2__pSO__xString_Integer(this: i64, p_resource: i64, p_value: i64): i64 {
@@ -123,18 +126,24 @@ fn ResourceUtil__m_addResource_2__pSO__xString_Integer(this: i64, p_resource: i6
     _ = l_resource
     mut l_value := i64(p_value)
     _ = l_value
-        if jt(jb(DebugFactory__s_getInstance_0() != NoDebug__s_getInstance_0())) {
+        if jr_test(jb(DebugFactory__s_getInstance_0() != NoDebug__s_getInstance_0())) {
             PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_resource), jgetf_COLON(CommonSeps__s_getInstance_0())), jm_toString_0(l_value))), this, jr_str("addResource"))
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_containsDuplicate_2__hSO__xString_Integer(this, l_resource, l_value)) {
+            if jr_test(jm_containsDuplicate_2__hSO__xString_Integer(this, l_resource, l_value)) {
                 ForcedLogUtil__s_log_2__hSO(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Found Duplicate Resource: ")), l_resource)), this)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_put_2__hSO__xString_Integer(ResourceUtil__uget_hashMap(this), l_resource, l_value)
         if (jexc != 0) {
     return 0
@@ -154,11 +163,11 @@ fn ResourceUtil__m_containsDuplicate_2__pSO__xString_Integer(this: i64, p_resour
         {
             mut l_index := i64(jr_alen(l_objectArray))
         _ = l_index
-            mut jfirst_N74658 := true
-_ = jfirst_N74658
+            mut jfirst_N74676 := true
+_ = jfirst_N74676
             for {
-                jfirst_N74658 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N74676 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             mut l_integer := i64(jm_get_1__hO__xAny(ResourceUtil__uget_hashMap(this), jr_aget(l_objectArray, l_index)))
@@ -166,13 +175,19 @@ _ = jfirst_N74658
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_resource != jr_aget(l_objectArray, l_index))) {
-                if jt(jb(l_value != l_integer)) {
-                    if jt(jb(jm_intValue_0(l_value) == jm_intValue_0(l_integer))) {
+            if jr_test(jb(l_resource != jr_aget(l_objectArray, l_index))) {
+                if jr_test(jb(l_value != l_integer)) {
+                    if jr_test(jb(jm_intValue_0(l_value) == jm_intValue_0(l_integer))) {
                         return 1
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -210,7 +225,7 @@ fn ResourceUtil__m_getResourceAsStream_1__pS(this: i64, p_resource: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_inputStream != 0)) {
+        if jr_test(jb(l_inputStream != 0)) {
             return l_inputStream
         }
         return l_inputStream

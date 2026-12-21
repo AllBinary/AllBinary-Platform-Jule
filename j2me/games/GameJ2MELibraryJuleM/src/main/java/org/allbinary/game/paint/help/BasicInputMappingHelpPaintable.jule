@@ -91,14 +91,14 @@ fn BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input(this: i64, p_
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69665 := true
-_ = jfirst_N69665
+            mut jfirst_N69672 := true
+_ = jfirst_N69672
             for {
-                if (!jfirst_N69665) {
+                if (!jfirst_N69672) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69665 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N69672 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_gameInputMapping = jr_aget(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(this), l_index)
@@ -117,7 +117,7 @@ _ = jfirst_N69665
             if (jexc != 0) {
     break
     }
-            jr_aset(l_keyInfo, l_index, jm_toString_0(jm_append_1__hO(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_getName_0(l_gameInputMapping)), l_EQUAL), jm_get_1__hO__xBasicArrayList(this, l_list))))
+            jr_aset(l_keyInfo, l_index, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_getName_0(l_gameInputMapping)), l_EQUAL), jm_get_1__hO__xBasicArrayList(this, l_list))))
             if (jexc != 0) {
     break
     }
@@ -157,14 +157,14 @@ fn BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList(this: i64, p_key
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70340 := true
-_ = jfirst_N70340
+            mut jfirst_N70365 := true
+_ = jfirst_N70365
             for {
-                if (!jfirst_N70340) {
+                if (!jfirst_N70365) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70340 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N70365 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_key = jr_aget(jgetf_objectArray(l_keyList), l_index)
@@ -175,14 +175,14 @@ _ = jfirst_N70340
             if (jexc != 0) {
     break
     }
-            if jt(jb(ji(l_index + 1) < jm_size_0(l_keyList))) {
-                if jt(jb(jm_size_0(l_keyList) == 2)) {
+            if jr_test(jb(ji(l_index + 1) < jm_size_0(l_keyList))) {
+                if jr_test(jb(jm_size_0(l_keyList) == 2)) {
                     jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps)), l_AND)
                     if (jexc != 0) {
     break
     }
-                } else {
-                    if jt(jb(ji(l_index + 2) == jm_size_0(l_keyList))) {
+                } else if jexc == 0 {
+                    if jr_test(jb(ji(l_index + 2) == jm_size_0(l_keyList))) {
                         jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
                         if (jexc != 0) {
     break
@@ -191,14 +191,23 @@ _ = jfirst_N70340
                         if (jexc != 0) {
     break
     }
-                    } else {
+                    } else if jexc == 0 {
                         jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

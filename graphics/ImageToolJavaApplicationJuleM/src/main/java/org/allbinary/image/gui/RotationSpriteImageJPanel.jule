@@ -287,27 +287,27 @@ fn RotationSpriteImageJPanel_1__m_run_0(this: i64): i64 {
                     {
                         mut l_index := i64(0)
                     _ = l_index
-                        mut jfirst_N78023 := true
-_ = jfirst_N78023
+                        mut jfirst_N78024 := true
+_ = jfirst_N78024
                         for {
-                            if (!jfirst_N78023) {
+                            if (!jfirst_N78024) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N78023 = false
-                            if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                            jfirst_N78024 = false
+                            if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                                 break
                             }
-                        mut l_totalFrames := i64(Integer__s_valueOf_1__hO__xString(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalFramesJComboBox(this))))
+                        mut l_totalFrames := i64(Integer__s_valueOfString_1(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalFramesJComboBox(this))))
                         _ = l_totalFrames
                         if (jexc != 0) {
     break
     }
-                        mut l_totalAngle := i64(Integer__s_valueOf_1__hO__xString(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalAngleJComboBox(this))))
+                        mut l_totalAngle := i64(Integer__s_valueOfString_1(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalAngleJComboBox(this))))
                         _ = l_totalAngle
                         if (jexc != 0) {
     break
     }
-                        l_generatedBufferedImageArray = jm_getRotatedImages_3__hOOO(ImageJ2SERotationUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), l_totalFrames, l_totalAngle)
+                        l_generatedBufferedImageArray = jr_keep(l_generatedBufferedImageArray, jm_getRotatedImages_3__hOII(ImageJ2SERotationUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_intValue_0(l_totalFrames), jm_intValue_0(l_totalAngle)))
                         if (jexc != 0) {
     break
     }
@@ -324,7 +324,7 @@ _ = jfirst_N78023
                         if (jexc != 0) {
     break
     }
-                        if jt(jnot(jm_isSelected_0(RotationSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox(this)))) {
+                        if jr_test(jnot(jm_isSelected_0(RotationSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox(this)))) {
                             mut l_filePath := i64(jm_getAbsolutePath_0(l_file))
                             _ = l_filePath
                             if (jexc != 0) {
@@ -335,7 +335,7 @@ _ = jfirst_N78023
                             if (jexc != 0) {
     break
     }
-                            l_filePath = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_substring_2__hII(l_filePath, 0, l_extensionIndex)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), jr_str("sprite")), jgetf_PNG_EXTENSION(RotationSpriteImageJPanel_1__uget_imageStrings(this))))
+                            l_filePath = jr_keep(l_filePath, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_substring_2__hII(l_filePath, 0, l_extensionIndex)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), jr_str("sprite")), jgetf_PNG_EXTENSION(RotationSpriteImageJPanel_1__uget_imageStrings(this)))))
                             if (jexc != 0) {
     break
     }
@@ -343,11 +343,14 @@ _ = jfirst_N78023
                             if (jexc != 0) {
     break
     }
-                            l_file = File__new_1(l_filePath)
+                            l_file = jr_keep(l_file, File__new_1(l_filePath))
                             if (jexc != 0) {
     break
     }
                         }
+                        if (jexc != 0) {
+    break
+    }
                         mut l_isWritten := i64(ImageIO__s_write_3__hOSO__xRenderedImage_String_File(RotationSpriteImageJPanel_1__uget_result(this), jgetf_PNG(RotationSpriteImageJPanel_1__uget_imageStrings(this)), l_file))
                         _ = l_isWritten
                         if (jexc != 0) {
@@ -405,12 +408,15 @@ fn RotationSpriteImageJPanel_2__new_1(p_jouter: i64): i64 {
 fn RotationSpriteImageJPanel_2__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-                if jt(jb(RotationSpriteImageJPanel_2__uget_result(this) != 0)) {
+                if jr_test(jb(RotationSpriteImageJPanel_2__uget_result(this) != 0)) {
                     jm_drawImage_6__hUIIIIN(l_graphics, RotationSpriteImageJPanel_2__uget_result(this), 0, 0, jm_getWidth_1__hN(RotationSpriteImageJPanel_2__uget_result(this), 0), jm_getHeight_1__hN(RotationSpriteImageJPanel_2__uget_result(this), 0), 0)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

@@ -83,7 +83,7 @@ fn NumberTextFieldItemValidator__m_isValid_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_textLength > 0)) && jt(jb(l_textLength < NumberTextFieldItemValidator__uget_maxChars(this))))) {
+        if jr_test(jb(jt(jb(l_textLength > 0)) && jt(jb(l_textLength < NumberTextFieldItemValidator__uget_maxChars(this))))) {
             for {
                 Integer__s_parseInt_1__hS(jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this)))
                 if (jexc != 0) {
@@ -103,19 +103,25 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-        } else {
-            if jt(jb(l_textLength < 1)) {
+        } else if jexc == 0 {
+            if jr_test(jb(l_textLength < 1)) {
                 l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0())
                 if (jexc != 0) {
     return 0
     }
-            } else if jt(jb(l_textLength > NumberTextFieldItemValidator__uget_maxChars(this))) {
+            } else if jr_test(jb(l_textLength > NumberTextFieldItemValidator__uget_maxChars(this))) {
                 l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0())
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_result
 }
 fn NumberTextFieldItemValidator__m_toList_0(this: i64): i64 {
@@ -154,14 +160,14 @@ fn NumberTextFieldItemValidator__m_toList_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_textLength > 0)) && jt(jb(l_textLength < NumberTextFieldItemValidator__uget_maxChars(this))))) {
+        if jr_test(jb(jt(jb(l_textLength > 0)) && jt(jb(l_textLength < NumberTextFieldItemValidator__uget_maxChars(this))))) {
             for {
                 mut l_number := i64(jm_createInstance_1__hI(l_smallIntegerSingletonFactory, Integer__s_parseInt_1__hS(jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this)))))
                 _ = l_number
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_min(this))) {
+                if jr_test(jb(jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_min(this))) {
                     jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                     if (jexc != 0) {
     break
@@ -170,7 +176,7 @@ fn NumberTextFieldItemValidator__m_toList_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_max(this))) {
+                } else if jr_test(jb(jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_max(this))) {
                     jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                     if (jexc != 0) {
     break
@@ -180,6 +186,9 @@ fn NumberTextFieldItemValidator__m_toList_0(this: i64): i64 {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_NumberFormatException))) {
@@ -198,8 +207,8 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-        } else {
-            if jt(jb(l_textLength < 1)) {
+        } else if jexc == 0 {
+            if jr_test(jb(l_textLength < 1)) {
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
     return 0
@@ -208,7 +217,7 @@ _ = l_e
                 if (jexc != 0) {
     return 0
     }
-            } else if jt(jb(l_textLength > NumberTextFieldItemValidator__uget_maxChars(this))) {
+            } else if jr_test(jb(l_textLength > NumberTextFieldItemValidator__uget_maxChars(this))) {
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
     return 0
@@ -218,7 +227,13 @@ _ = l_e
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_list
 }
 

@@ -93,24 +93,30 @@ fn UserEntity__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOU(UserEntity__uget_logUtil(this), jgetf_SUCCESS(UserEntity__uget_commonStrings(this)), this, UserEntity__uget_INSERT(this))
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_putF_3__hSOS(UserEntity__uget_logUtil(this), jgetf_SUCCESS(UserEntity__uget_commonStrings(this)), this, UserEntity__uget_INSERT(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_put_4__hSOUU(UserEntity__uget_logUtil(this), jgetf_FAILURE(UserEntity__uget_commonStrings(this)), this, UserEntity__uget_INSERT(this), l_e)
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                jm_put_4__hSOSU(UserEntity__uget_logUtil(this), jgetf_FAILURE(UserEntity__uget_commonStrings(this)), this, UserEntity__uget_INSERT(this), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -154,14 +160,14 @@ fn UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface(this: i64, p_store
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N79960 := true
-_ = jfirst_N79960
+            mut jfirst_N79974 := true
+_ = jfirst_N79974
             for {
-                if (!jfirst_N79960) {
+                if (!jfirst_N79974) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N79960 = false
-                if (!jt(jb(l_i < l_size))) {
+                jfirst_N79974 = false
+                if (!jr_test(jb(l_i < l_size))) {
                     break
                 }
             mut l_userHashMap := i64(jm_get_1__hI(l_usersHashMapVector, l_i))
@@ -169,7 +175,7 @@ _ = jfirst_N79960
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_userHashMap != 0)) {
+            if jr_test(jb(l_userHashMap != 0)) {
                 jm_add_1__hO__xUser(l_usersVector, User__new_1(l_userHashMap))
             if (jexc != 0) {
     break
@@ -215,14 +221,14 @@ fn UserEntity__m_getUsersWithRole_1__pO__xUserRole(this: i64, p_userRole: i64): 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N80570 := true
-_ = jfirst_N80570
+            mut jfirst_N80596 := true
+_ = jfirst_N80596
             for {
-                if (!jfirst_N80570) {
+                if (!jfirst_N80596) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N80570 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N80596 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_userHashMap := i64(jm_get_1__hI(l_usersHashMapVector, l_index))
@@ -230,7 +236,7 @@ _ = jfirst_N80570
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_userHashMap != 0)) {
+            if jr_test(jb(l_userHashMap != 0)) {
                 jm_add_1__hO__xUser(l_usersVector, User__new_1(l_userHashMap))
             if (jexc != 0) {
     break
@@ -273,14 +279,14 @@ fn UserEntity__m_getUsers_1__pO__xStoreFrontInterface(this: i64, p_storeFrontInt
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N81097 := true
-_ = jfirst_N81097
+            mut jfirst_N81134 := true
+_ = jfirst_N81134
             for {
-                if (!jfirst_N81097) {
+                if (!jfirst_N81134) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81097 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N81134 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_userHashMap := i64(jm_get_1__hI(l_usersHashMapVector, l_index))
@@ -288,7 +294,7 @@ _ = jfirst_N81097
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_userHashMap != 0)) {
+            if jr_test(jb(l_userHashMap != 0)) {
                 jm_add_1__hO__xUser(l_usersVector, User__new_1(l_userHashMap))
             if (jexc != 0) {
     break
@@ -318,7 +324,7 @@ fn UserEntity__m_getUser_1__pS(this: i64, p_userName: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_userHashMap != 0)) {
+        if jr_test(jb(l_userHashMap != 0)) {
             return CreateUserFactory__s_getInstance_1__hO__xHashMap(l_userHashMap)
         } else {
             return 0
@@ -335,24 +341,30 @@ fn UserEntity__m_deleteWhere_2__pSS(this: i64, p_key: i64, p_value: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(UserEntity__uget_logUtil(this), jgetf_SUCCESS(UserEntity__uget_commonStrings(this)), this, jr_str("deleteWhere"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(UserEntity__uget_logUtil(this), jgetf_FAILURE(UserEntity__uget_commonStrings(this)), this, jr_str("deleteWhere"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -377,22 +389,33 @@ fn UserEntity__m_login_2__pSS(this: i64, p_userName: i64, p_password: i64): i64 
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_encryption != 0)) && jt(jb(jm_compareTo_1__hS(l_encryption, jgetf_EMPTY_STRING(UserEntity__uget_stringUtil(this))) != 0)))) {
-                l_isUserNameAndPasswordCorrect = jm_compareTo_1__hU(l_result, jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(l_encryption))), l_password))
+            if jr_test(jb(jt(jb(l_encryption != 0)) && jt(jb(jm_compareTo_1__hS(l_encryption, jgetf_EMPTY_STRING(UserEntity__uget_stringUtil(this))) != 0)))) {
+                l_isUserNameAndPasswordCorrect = jr_keep(l_isUserNameAndPasswordCorrect, jm_compareTo_1__hS(l_result, jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(l_encryption))), l_password)))
             if (jexc != 0) {
     break
     }
-            } else {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            } else if jexc == 0 {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(UserEntity__uget_logUtil(this), jr_concat(jr_concat(jr_str("Command Success but login failed for user: "), l_userName), jr_str(" because user did not exist")), this, jr_str("login"))
                     if (jexc != 0) {
     break
     }
                 }
-                return GLOBALS2__sget_LOGINFAILED()
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N82505 := i64(GLOBALS2__sget_LOGINFAILED())
+_ = jret_N82505
+if (jexc != 0) {
+    break
+    }
+return jret_N82505
             }
-            if jt(jb(l_isUserNameAndPasswordCorrect == 0)) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(l_isUserNameAndPasswordCorrect == 0)) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                     mut l_stringBuffer := i64(StringMaker__new_0())
                     _ = l_stringBuffer
                     if (jexc != 0) {
@@ -427,9 +450,17 @@ fn UserEntity__m_login_2__pSS(this: i64, p_userName: i64, p_password: i64): i64 
     break
     }
                 }
-                return GLOBALS2__sget_LOGINSUCCESS()
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N83494 := i64(GLOBALS2__sget_LOGINSUCCESS())
+_ = jret_N83494
+if (jexc != 0) {
+    break
+    }
+return jret_N83494
             } else {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                     mut l_stringBuffer := i64(StringMaker__new_0())
                     _ = l_stringBuffer
                     if (jexc != 0) {
@@ -447,7 +478,7 @@ fn UserEntity__m_login_2__pSS(this: i64, p_userName: i64, p_password: i64): i64 
                     if (jexc != 0) {
     break
     }
-                    jm_append_1__hU(l_stringBuffer, jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(l_encryption))), l_password))
+                    jm_append_1__hS(l_stringBuffer, jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(l_encryption))), l_password))
                     if (jexc != 0) {
     break
     }
@@ -468,7 +499,15 @@ fn UserEntity__m_login_2__pSS(this: i64, p_userName: i64, p_password: i64): i64 
     break
     }
                 }
-                return GLOBALS2__sget_LOGINFAILED()
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N83113 := i64(GLOBALS2__sget_LOGINFAILED())
+_ = jret_N83113
+if (jexc != 0) {
+    break
+    }
+return jret_N83113
             }
             break
         }
@@ -476,12 +515,15 @@ fn UserEntity__m_login_2__pSS(this: i64, p_userName: i64, p_password: i64): i64 
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(UserEntity__uget_logUtil(this), jgetf_FAILURE(UserEntity__uget_commonStrings(this)), this, jr_str("login"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_str("Error")
         }
         if (jexc != 0) {
@@ -521,7 +563,7 @@ fn UserEntity__m_createTableStatement_0(this: i64): i64 {
         return jm_toString_0(l_stringBuffer)
 }
 fn UserEntity__m_createTable_0(this: i64): i64 {
-        return AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+        return AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this))
 }
 fn UserEntity__m_dropTable_0(this: i64): i64 {
         return AbSqlBean__m_dropTable_0(this)

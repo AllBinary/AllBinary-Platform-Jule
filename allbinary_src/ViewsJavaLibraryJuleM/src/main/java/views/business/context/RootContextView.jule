@@ -39,12 +39,15 @@ fn RootContextView__init_1(this: i64, p_transformInfoInterface: i64): i64 {
     return 0
     }
         RootContextView__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(RootContextView__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("RootContextView()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RootContextView__new_1(p_transformInfoInterface: i64): i64 {
@@ -59,12 +62,15 @@ fn RootContextView__new_1(p_transformInfoInterface: i64): i64 {
 }
 fn RootContextView__m_view_0(this: i64): i64 {
         for {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(RootContextView__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(jm_getTransformInfoInterface_0(this))), this, jr_str("view()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_viewName := i64(jm_getName_0(this))
             _ = l_viewName
             if (jexc != 0) {
@@ -75,18 +81,26 @@ fn RootContextView__m_view_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jm_view_0(l_componentInterface)
+            mut jret_N71247 := i64(jm_view_0(l_componentInterface))
+_ = jret_N71247
+if (jexc != 0) {
+    break
+    }
+return jret_N71247
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RootContextView__uget_logUtil(this), jgetf_EXCEPTION(RootContextView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -109,18 +123,24 @@ fn RootContextView__m_getName_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_size_0(l_componentsVector) == 0)) {
+            if jr_test(jb(jm_size_0(l_componentsVector) == 0)) {
                 jthrow(Exception__new_1(jr_str("Template View Not Set - No Components")))
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jb(jm_size_0(l_componentsVector) > 1)) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jm_size_0(l_componentsVector) > 1)) {
                 jthrow(Exception__new_1(jr_concat(jr_str("To Many Root Template Views: "), jr_strOfLong(jm_size_0(l_componentsVector)))))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_transformInfoInterface := i64(jm_get_1__hI(l_componentsVector, 0))
             _ = l_transformInfoInterface
             if (jexc != 0) {
@@ -131,30 +151,39 @@ fn RootContextView__m_getName_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(RootContextView__uget_logUtil(this), jr_concat(jr_str("Root Template With View Name: "), l_viewName), this, jr_str("getName()"))
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_viewName)) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_viewName)) {
                 jthrow(Exception__new_1(jr_str("Template View Not Set - No View Name")))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_viewName
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RootContextView__uget_logUtil(this), jgetf_EXCEPTION(RootContextView__uget_commonStrings(this)), this, jr_str("getName()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0

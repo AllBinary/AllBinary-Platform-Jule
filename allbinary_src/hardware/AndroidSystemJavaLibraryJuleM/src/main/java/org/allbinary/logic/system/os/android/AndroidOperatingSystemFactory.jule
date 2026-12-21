@@ -82,24 +82,30 @@ fn AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this: i64): i64
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil(this), l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) == 0)) {
-                l_GenericOperatingSystem = AndroidOS__new_0()
+            if jr_test(jb(jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil(this), l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) == 0)) {
+                l_GenericOperatingSystem = jr_keep(l_GenericOperatingSystem, AndroidOS__new_0())
                 if (jexc != 0) {
     break
     }
-            } else {
-                if jt(jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0())) {
-                    l_GenericOperatingSystem = AndroidOS__new_0()
+            } else if jexc == 0 {
+                if jr_test(jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0())) {
+                    l_GenericOperatingSystem = jr_keep(l_GenericOperatingSystem, AndroidOS__new_0())
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jthrow(Exception__new_1(jr_concat(jr_str("Specific Android OS Not Supported: "), l_osName)))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_GenericOperatingSystem
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {

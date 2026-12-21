@@ -89,13 +89,16 @@ fn RootStoreCategoryProperties__init_2(this: i64, p_transformInfoInterface: i64,
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this))) {
+        if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this))) {
             RootStoreCategoryProperties__uset_isRealRoot(this, 1)
             RootStoreCategoryProperties__uset_category(this, jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0()))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_initPath_0(this)
         if (jexc != 0) {
     return 0
@@ -140,13 +143,16 @@ fn RootStoreCategoryProperties__init_b_2(this: i64, p_transformInfoInterface: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this))) {
+        if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this))) {
             RootStoreCategoryProperties__uset_isRealRoot(this, 1)
             RootStoreCategoryProperties__uset_category(this, jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0()))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_initPath_0(this)
         if (jexc != 0) {
     return 0
@@ -191,13 +197,16 @@ fn RootStoreCategoryProperties__init_c_2(this: i64, p_transformInfoInterface: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this))) {
+        if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this))) {
             RootStoreCategoryProperties__uset_isRealRoot(this, 1)
             RootStoreCategoryProperties__uset_category(this, jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0()))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_initPath_0(this)
         if (jexc != 0) {
     return 0
@@ -282,7 +291,7 @@ fn RootStoreCategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(thi
         return RootStoreCategoryProperties__uget_abPath(this)
 }
 fn RootStoreCategoryProperties__m_getFileName_0(this: i64): i64 {
-        return jr_concat(jr_concat(jr_strOf(jm_getValue_0(this)), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
+        return jr_concat(jr_concat(jm_getValue_0(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
 }
 fn RootStoreCategoryProperties__m_setValue_1__pS(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
@@ -291,7 +300,7 @@ fn RootStoreCategoryProperties__m_setValue_1__pS(this: i64, p_value: i64): i64 {
     return 0
 }
 fn RootStoreCategoryProperties__m_isValid_0(this: i64): i64 {
-        return 1
+        return Boolean__s_valueOf_1__hZ(1)
 }
 fn RootStoreCategoryProperties__m_toHashMap_0(this: i64): i64 {
         mut l_categoryHashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
@@ -299,7 +308,7 @@ fn RootStoreCategoryProperties__m_toHashMap_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_put_2__hSO(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), jm_getValue_0(this))
+        jm_put_2__hSS(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), jm_getValue_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -311,7 +320,7 @@ fn RootStoreCategoryProperties__m_toVector_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_add_1__hO(l_categoryVector, jm_getValue_0(this))
+        jm_add_1__hS(l_categoryVector, jm_getValue_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -329,12 +338,15 @@ fn RootStoreCategoryProperties__m_validationInfo_0(this: i64): i64 {
         return 0
 }
 fn RootStoreCategoryProperties__m_log_0(this: i64): i64 {
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(RootStoreCategoryProperties__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("filePath = ")), jm_toString_0(RootStoreCategoryProperties__uget_fileAbPath(this))), jr_str("\x0apath = ")), jm_toString_0(RootStoreCategoryProperties__uget_abPath(this))), jr_str("\x0acategory = ")), RootStoreCategoryProperties__uget_category(this))), this, jr_str("log()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

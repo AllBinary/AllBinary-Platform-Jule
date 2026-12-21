@@ -110,11 +110,14 @@ fn CompositeGroup__m_add_1__pO__xGroup(this: i64, p_groupInterface: i64): i64 {
 fn CompositeGroup__m_isInGroup_1__pO__xGroup(this: i64, p_groupInterface: i64): i64 {
     mut l_groupInterface := i64(p_groupInterface)
     _ = l_groupInterface
-        if jt(jm_contains_1__hO__xGroup(CompositeGroup__uget_list(this), l_groupInterface)) {
+        if jr_test(jm_contains_1__hO__xGroup(CompositeGroup__uget_list(this), l_groupInterface)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CompositeGroup__m_getGroup_0(this: i64): i64 {

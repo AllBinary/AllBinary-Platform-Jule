@@ -64,7 +64,12 @@ fn OrderHistoryFactory__s_getInstance_1__pS(p_id: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jm_getOrder_1__hS(l_orderHistoryEntityInterface, l_id)
+            mut jret_N73181 := i64(jm_getOrder_1__hS(l_orderHistoryEntityInterface, l_id))
+_ = jret_N73181
+if (jexc != 0) {
+    break
+    }
+return jret_N73181
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -75,12 +80,15 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("OrderHistoryFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

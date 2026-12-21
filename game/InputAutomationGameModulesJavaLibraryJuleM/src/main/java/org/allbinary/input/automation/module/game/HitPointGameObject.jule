@@ -61,22 +61,28 @@ fn HitPointGameObject__init_4(this: i64, p_bufferedImage: i64, p_minX: i64, p_ma
     return 0
     }
         HitPointGameObject__initFields(this)
-        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) < jf(jd(1.0)))) {
+        if jr_test(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) < jf(jd(1.0)))) {
             jm_setDamaged_1__hZ(this, 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setDamaged_1__hZ(this, 0)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(0.25)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(0.25)))) {
             HitPointGameObject__uset_closeDeath(this, 0)
-        } else {
+        } else if jexc == 0 {
             HitPointGameObject__uset_closeDeath(this, 1)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HitPointGameObject__new_4(p_bufferedImage: i64, p_minX: i64, p_maxX: i64, p_y: i64): i64 {
@@ -92,11 +98,14 @@ fn HitPointGameObject__new_4(p_bufferedImage: i64, p_minX: i64, p_maxX: i64, p_y
 fn HitPointGameObject__m_isMoreThan_1__pD(this: i64, p_aFloat: i64): i64 {
     mut l_aFloat := i64(p_aFloat)
     _ = l_aFloat
-        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(jm_getRatios_0(this)) - 1)))) > jf(l_aFloat))) {
+        if jr_test(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(jm_getRatios_0(this)) - 1)))) > jf(l_aFloat))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HitPointGameObject__m_isCloseDeath_0(this: i64): i64 {

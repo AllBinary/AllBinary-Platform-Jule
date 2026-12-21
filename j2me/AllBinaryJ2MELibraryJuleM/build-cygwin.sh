@@ -14,16 +14,21 @@
 # within JULE_RUN_TIMEOUT seconds (default 600) and its last two non-empty stdout lines (CR stripped) must be exactly the key
 # line and the count line, with N the generator's count and K the number of reset lines; anything else (crash, panic,
 # nonzero exit, exit inside an initializer, timeout, missing or fake lines) fails the project.
-# Limits (Jule integration s2): julec build (front end + g++) has JULE_BUILD_TIMEOUT seconds (default 2700); a memory guard
-# (PowerShell, every 2 s) watches every process whose command line names this build's executable (julec, g++, cc1plus,
-# collect2/ld and the run) and stops them all when one passes JULE_MEM_LIMIT_MB (default 3700) of working set or private
+# Back end (Jule integration s3): clang (zig c++, MinGW target), the default back end of Jule. Java evaluates operands and
+# arguments left to right; Jule leaves the order to the C++ compiler: g++ goes right to left (SWT Path
+# moveTo(points[j++], points[j++]) got y, x), clang left to right (probes: llmtools.jule.JuleOrderProbe and
+# llmtools.systemverilog.SemanticsProbe). julec -t writes dist/ir.cpp with its type check, then zig c++ builds it with the
+# options julec names in the file ("Recommended Compile Command"). A --compiler gcc flag fails the project.
+# Limits (Jule integration s2): julec -t and the clang build each have JULE_BUILD_TIMEOUT seconds (default 2700); a memory guard
+# (PowerShell, every 2 s) watches every process whose command line names this build's executable (julec, zig with
+# its clang and lld children: the C++ file has the name of the executable, and the run) and stops them all when one passes JULE_MEM_LIMIT_MB (default 3700) of working set or private
 # memory. A build timeout, a guard stop, a guard that does not start or ends early fails the project; on exit the guard
-# stops whatever such process is left (a timed out julec leaves its g++). A program over the generator's line limit (the
-# swt program: one g++ translation unit passes 4 GB) is type checked whole by julec -t and built and run pruned (below).
+# stops whatever such process is left (a timed out build). A program over the generator's line limit (the
+# swt program: one C++ translation unit passes 4 GB with g++) is type checked whole by julec -t and built and run pruned (below).
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
-# JULE_EXE in the environment overrides the compiler (julec.exe can move). The flags name the back-end C++ compiler
-# (--compiler gcc --compiler-path .../g++.exe); without them MinGW g++ C:/AIOGnuCOBOL/mingw64/bin/g++.exe is used.
+# JULE_EXE in the environment overrides the compiler (julec.exe can move). The flags name the back end
+# (--compiler clang --compiler-path .../zig.exe); without them the zig.exe below is used. MinGW gives libsynchronization.a.
 
 set -uo pipefail
 
@@ -155,14 +160,18 @@ expected="${expected##* }"
 stubbed="$(echo "$generated" | grep -c -E '^Jule (missing class|unresolved):')"
 [ "$stubbed" = "0" ] || failed "$stubbed missing classes or unresolved members"
 
-# The back-end C++ compiler: --compiler-path of the flags, else MinGW g++ (its folder goes on the PATH for as and ld)
-cxx="C:/AIOGnuCOBOL/mingw64/bin/g++.exe"
+# The back end: zig.exe (--compiler-path of the flags, else the installed one)
+cxx="C:/ProgramData/chocolatey/lib/zig/tools/zig-x86_64-windows-0.17.0/zig.exe"
 for index in "${!native_flags[@]}"; do
     if [ "${native_flags[$index]}" = "--compiler-path" ]; then
         cxx="${native_flags[$((index + 1))]}"
     fi
+    [ "${native_flags[$index]}" = "gcc" ] && failed "--compiler gcc: g++ evaluates arguments right to left (Java: left to right), use clang"
 done
-cxx_dir="$(dirname "$(cygpath -u "$cxx")")"
+cxx="$(cygpath -u "$cxx")"
+[ -f "$cxx" ] || failed "no zig.exe at $cxx"
+sync_library="C:/AIOGnuCOBOL/mingw64/x86_64-w64-mingw32/lib/libsynchronization.a"
+[ -f "$(cygpath -u "$sync_library")" ] || failed "no $sync_library"
 exe="allbinary_jule_${artifact}_clinits"
 
 # The memory guard (see the top): started before julec, alive until the end of the run
@@ -205,12 +214,12 @@ check_guard() {
     kill -0 "$guard_pid" 2>/dev/null || { cat "$guard_dir/guard.out"; failed "the memory guard ended during the $1"; }
 }
 
-# One julec step (julec parses and type checks every function of the package, called or not, writes C++ and, without -t,
-# builds it): any error line, a reported error count, a nonzero exit, a timeout or a guard stop fails the project
+# One julec step (julec parses and type checks every function of the package, called or not, writes C++; not
+# compiled here: -t): any error line, a reported error count, a nonzero exit, a timeout or a guard stop fails the project
 julec_step() {
     local label="$1"
     shift
-    PATH="$cxx_dir:$PATH" timeout -k 10 "$build_timeout" "$compiler" build "$@" > build.out 2>&1
+    timeout -k 10 "$build_timeout" "$compiler" build "$@" > build.out 2>&1
     build_status=$?
     perl -pe 's/\x1b\[[0-9;]*m//g; s/\r//g' build.out > build.txt
     check_guard "$label"
@@ -237,15 +246,26 @@ julec_step() {
 build_package=jprog
 if echo "$generated" | grep -q -E '^Jule pruned program: '; then
     [ -f jprune/main.jule ] || failed "the generator reported a pruned program but wrote no jprune/main.jule"
-    julec_step "type check of the full program" -t --compiler gcc --compiler-path "$cxx" -o "$exe" jprog
+    julec_step "type check of the full program" -t --compiler clang -o "$exe" jprog
     echo "Jule full program type checked: $artifact"
     build_package=jprune
 fi
-julec_step "build" --compiler gcc --compiler-path "$cxx" -o "$exe" "$build_package"
+julec_step "build" -t --compiler clang -o "$exe" "$build_package"
+[ -s dist/ir.cpp ] || failed "julec -t wrote no dist/ir.cpp"
+mv dist/ir.cpp "$exe.cpp"
+# The C++ build; the caches of zig stay in the temporary folder of this machine (its own libc++ and MinGW runtime objects)
+zig_cache="$(cygpath -m "${JULE_ZIG_CACHE:-/tmp/allbinary_jule_zig}")"
+ZIG_GLOBAL_CACHE_DIR="$zig_cache" ZIG_LOCAL_CACHE_DIR="$zig_cache" timeout -k 10 "$build_timeout" "$cxx" c++ -target x86_64-windows-gnu -Wno-everything --std=c++20 -fwrapv -fno-fast-math -O0 -fno-strict-aliasing -fno-sanitize=undefined -Wa,-mbig-obj -o "$exe.exe" "$exe.cpp" "$sync_library" -lws2_32 -lshell32 -liphlpapi > cxx.out 2>&1
+build_status=$?
+check_guard "C++ build"
+if [ "$build_status" != "0" ]; then
+    tr -d "\r" < cxx.out | tail -20
+    failed "C++ build exit $build_status (124 = timeout)"
+fi
 [ -f "$exe.exe" ] && exe="$exe.exe"
 if [ ! -f "$exe" ]; then
     grep -v -E '^[[:space:]]*$' build.txt | tail -20
-    failed "julec build wrote no executable"
+    failed "the C++ build wrote no executable"
 fi
 
 # The run: every static initializer with this build's key

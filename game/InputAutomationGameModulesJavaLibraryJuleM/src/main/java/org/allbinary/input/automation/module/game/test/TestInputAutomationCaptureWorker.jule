@@ -87,7 +87,7 @@ fn TestInputAutomationCaptureWorker__m_processDataWorkerResults_0(this: i64): i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(jm_keySet_0(l_cacheInterface)) > 0)) {
+        if jr_test(jb(jm_size_0(jm_keySet_0(l_cacheInterface)) > 0)) {
             jm_putF_3__hSOS(TestInputAutomationCaptureWorker__uget_logUtil(this), TestInputAutomationCaptureWorker__uget_IMAGE_AVAILABLE_SO_PROCESSING(this), this, TestInputAutomationCaptureWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
             if (jexc != 0) {
     return 0
@@ -117,14 +117,14 @@ fn TestInputAutomationCaptureWorker__m_processDataWorkerResults_0(this: i64): i6
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77157 := true
-_ = jfirst_N77157
+                mut jfirst_N77169 := true
+_ = jfirst_N77169
                 for {
-                    if (!jfirst_N77157) {
+                    if (!jfirst_N77169) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77157 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N77169 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_actionNameString := i64(jr_aget(l_actionNameArray, l_index))
@@ -156,12 +156,15 @@ _ = jfirst_N77157
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(TestInputAutomationCaptureWorker__uget_logUtil(this), TestInputAutomationCaptureWorker__uget_IMAGE_NOT_AVAILABLE(this), this, TestInputAutomationCaptureWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TestInputAutomationCaptureWorker__m_process_0(this: i64): i64 {

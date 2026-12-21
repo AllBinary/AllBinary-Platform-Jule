@@ -109,7 +109,7 @@ fn ToolFactory__m_getSelectedToolFactory_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(ToolFactory__uget_tool(this) != 0)) {
+        if jr_test(jb(ToolFactory__uget_tool(this) != 0)) {
             ToolFactory__uset_selectedTool(this, jm_getInstance_1__hS(GraphicItemFactory__s_getInstance_0(), ToolFactory__uget_tool(this)))
             if (jexc != 0) {
     return 0
@@ -119,9 +119,12 @@ fn ToolFactory__m_getSelectedToolFactory_0(this: i64): i64 {
     return 0
     }
             return ToolFactory__uget_selectedTool(this)
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

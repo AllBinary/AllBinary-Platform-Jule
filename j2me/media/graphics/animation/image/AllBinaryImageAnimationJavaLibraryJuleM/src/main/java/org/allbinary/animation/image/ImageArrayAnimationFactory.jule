@@ -68,11 +68,14 @@ fn ImageArrayAnimationFactory__new_4(p_imageArray: i64, p_dx: i64, p_dy: i64, p_
 fn ImageArrayAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
-        if jt(jb(jt(jb(ImageArrayAnimationFactory__uget_dx(this) != 0)) || jt(jb(ImageArrayAnimationFactory__uget_dy(this) != 0)))) {
+        if jr_test(jb(jt(jb(ImageArrayAnimationFactory__uget_dx(this) != 0)) || jt(jb(ImageArrayAnimationFactory__uget_dy(this) != 0)))) {
             return AdjustedImageArrayAnimation__new_4(ImageArrayAnimationFactory__uget_imageArray(this), ImageArrayAnimationFactory__uget_dx(this), ImageArrayAnimationFactory__uget_dy(this), jm_getOrCreateInstance_0(ImageArrayAnimationFactory__uget_animationBehaviorFactory(this)))
-        } else {
+        } else if jexc == 0 {
             return ImageArrayAnimation__new_2(ImageArrayAnimationFactory__uget_imageArray(this), AnimationBehavior__s_getInstance_0())
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageArrayAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {

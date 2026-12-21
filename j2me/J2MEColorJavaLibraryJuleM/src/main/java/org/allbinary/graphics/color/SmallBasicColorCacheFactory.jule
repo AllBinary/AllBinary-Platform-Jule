@@ -98,19 +98,22 @@ fn SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI(this: i64, p_colorAsInt: 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N66862 := true
-_ = jfirst_N66862
+            mut jfirst_N66875 := true
+_ = jfirst_N66875
             for {
-                if (!jfirst_N66862) {
+                if (!jfirst_N66875) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66862 = false
-                if (!jt(jb(l_index < SmallBasicColorCacheFactory__uget_SIZE(this)))) {
+                jfirst_N66875 = false
+                if (!jr_test(jb(l_index < SmallBasicColorCacheFactory__uget_SIZE(this)))) {
                     break
                 }
-            if jt(jb(jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this), l_index) == l_colorAsInt)) {
+            if jr_test(jb(jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this), l_index) == l_colorAsInt)) {
                 return jr_aget(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY(this), l_index)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

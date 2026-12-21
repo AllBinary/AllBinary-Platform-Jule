@@ -226,17 +226,20 @@ fn GameMidlet__m_pauseAppBackground_1__pZ(this: i64, p_background: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this) != NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
+        if jr_test(jb(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this) != NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
             jm_pause_0(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("<<<<<< Null"), this, GameMidlet__uget_PAUSE_APP_BACKGROUND(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_shutdown_0(AllBinarySensorManager__s_getInstance_0())
         if (jexc != 0) {
     return 0
@@ -272,17 +275,20 @@ fn GameMidlet__m_unPauseAppBackground_1__pZ(this: i64, p_background: i64): i64 {
     }
         mut l_gameCanvasRunnableInterface := i64(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this))
         _ = l_gameCanvasRunnableInterface
-        if jt(jb(l_gameCanvasRunnableInterface != NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
+        if jr_test(jb(l_gameCanvasRunnableInterface != NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
             jm_unPause_0(l_gameCanvasRunnableInterface)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("<<<<<< Null"), this, GameMidlet__uget_UN_PAUSE_APP_BACKGROUND(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameMidlet__m_destroyAppInRunnable_2__pZZ(this: i64, p_unconditional: i64, p_isProgress: i64): i64 {
@@ -295,7 +301,7 @@ fn GameMidlet__m_destroyAppInRunnable_2__pZZ(this: i64, p_unconditional: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(l_isProgress) {
+        if jr_test(l_isProgress) {
             jm_start_0(l_progressCanvas)
             if (jexc != 0) {
     return 0
@@ -309,7 +315,7 @@ fn GameMidlet__m_destroyAppInRunnable_2__pZZ(this: i64, p_unconditional: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(l_isProgress) {
+        if jr_test(l_isProgress) {
             jm_end_0(l_progressCanvas)
             if (jexc != 0) {
     return 0
@@ -336,7 +342,7 @@ fn GameMidlet__m_destroyApp_1__pZ(this: i64, p_unconditional: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_isDestroyed_0(this))) {
+            if jr_test(jnot(jm_isDestroyed_0(this))) {
                 jm_stopGameCanvasRunnableInterface_0(this)
                 if (jexc != 0) {
     break
@@ -349,12 +355,15 @@ fn GameMidlet__m_destroyApp_1__pZ(this: i64, p_unconditional: i64): i64 {
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("Midlet Managment Error: Midlet Should Only Be Destroyed Once"), this, l_METHOD_NAME)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             ProgressMidlet__m_destroyApp_1__hZ(this, 1)
             if (jexc != 0) {
     break
@@ -402,7 +411,7 @@ fn GameMidlet__m_startApp_0(this: i64): i64 {
     }
             mut l_gameCanvasRunnableInterface := i64(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this))
             _ = l_gameCanvasRunnableInterface
-            if jt(jb(l_gameCanvasRunnableInterface == NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
+            if jr_test(jb(l_gameCanvasRunnableInterface == NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
                 jm_setCurrentGameState_1__hU(GameMidlet__uget_gameMidletStateFactory(this), jgetf_NO_GAME_STATE(GameMidlet__uget_gameStateFactory(this)))
                 if (jexc != 0) {
     break
@@ -411,23 +420,29 @@ fn GameMidlet__m_startApp_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("GameCanvasRunnableInterface is available"), this, l_START_APP)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_gameCanvasRunnableInterface == jm_getCurrentDisplayable_0(this))) {
+                if jr_test(jb(l_gameCanvasRunnableInterface == jm_getCurrentDisplayable_0(this))) {
                     jm_unPauseAppBackground_1__hZ(this, 0)
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("GameCanvasRunnableInterface is not current displayable"), this, l_START_APP)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -460,16 +475,16 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
         for {
             mut l_displayableAsString := i64(GameMidlet__uget_NO_DISPLAYABLE(this))
             _ = l_displayableAsString
-            if jt(jb(l_displayable != 0)) {
-                l_displayableAsString = jm_toString_0(l_displayable)
+            if jr_test(jb(l_displayable != 0)) {
+                l_displayableAsString = jr_keep(l_displayableAsString, jm_toString_0(l_displayable))
                 if (jexc != 0) {
     break
     }
             }
             mut l_label := i64(GameMidlet__uget_NO_COMMAND(this))
             _ = l_label
-            if jt(jb(l_command != 0)) {
-                l_label = jm_getLabel_0(l_command)
+            if jr_test(jb(l_command != 0)) {
+                l_label = jr_keep(l_label, jm_getLabel_0(l_command))
                 if (jexc != 0) {
     break
     }
@@ -487,18 +502,21 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
             _ = l_allbinaryGameCanvasRunnableInterface
             mut l_gameCanvasRunnableInterface := i64(l_allbinaryGameCanvasRunnableInterface)
             _ = l_gameCanvasRunnableInterface
-            if jt(jb(l_command == jgetf_SHOW_GAME_CANVAS(l_gameCommandsFactory))) {
-                if jt(jb(jt(jb(jm_getCurrent_0(jm_getDisplay_0(this)) != l_gameCanvasRunnableInterface)) && jt(jb(jm_getType_0(l_allbinaryGameCanvasRunnableInterface) != jm_getType_0(NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()))))) {
+            if jr_test(jb(l_command == jgetf_SHOW_GAME_CANVAS(l_gameCommandsFactory))) {
+                if jr_test(jb(jt(jb(jm_getCurrent_0(jm_getDisplay_0(this)) != l_gameCanvasRunnableInterface)) && jt(jb(jm_getType_0(l_allbinaryGameCanvasRunnableInterface) != jm_getType_0(NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()))))) {
                     jm_setDisplay_1__hO__xDisplayable(this, l_gameCanvasRunnableInterface)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_unPauseAppBackground_1__hZ(this, 0)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory))) {
                 mut l_menuListener := i64(l_displayable)
                 _ = l_menuListener
                 jm_close_0(l_menuListener)
@@ -513,31 +531,34 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_EXIT_COMMAND(l_gameCommandsFactory))) {
-                if jt(jb(jm_size_0(jm_getEventListenerInterfaceListP_0(GameMidletEventHandler__s_getInstance_0())) == 0)) {
+            } else if jr_test(jb(l_command == jgetf_EXIT_COMMAND(l_gameCommandsFactory))) {
+                if jr_test(jb(jm_size_0(jm_getEventListenerInterfaceListP_0(GameMidletEventHandler__s_getInstance_0())) == 0)) {
                     jm_exitProgress_1__hZ(this, 1)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_fireEvent_1__hO__xDemoGameMidletEvent(GameMidletEventHandler__s_getInstance_0(), DemoGameMidletEvent__new_2(this, jgetf_NONE(DemoGameMidletStateFactory__s_getInstance_0())))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(l_gameCommandsFactory))) {
                 jm_exitProgress_1__hZ(this, 0)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jt(jb(jt(jb(l_command == jgetf_START_COMMAND(l_gameCommandsFactory))) || jt(jb(l_command == jgetf_RESTART_COMMAND(l_gameCommandsFactory))))) || jt(jb(l_command == jgetf_CONTINUE_COMMAND(l_gameCommandsFactory))))) {
-                if jt(jb(jt(jb(jm_getCurrentGameState_0(GameMidlet__uget_gameMidletStateFactory(this)) != jgetf_PLAYING_GAME_STATE(GameMidlet__uget_gameStateFactory(this)))) || jt(jb(l_command == jgetf_RESTART_COMMAND(l_gameCommandsFactory))))) {
-                    if jt(jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper(this))) {
-                        if jt(jb(jt(jb(l_command == jgetf_START_COMMAND(l_gameCommandsFactory))) && jt(jm_isDemoLoading_0(this)))) {
+            } else if jr_test(jb(jt(jb(jt(jb(l_command == jgetf_START_COMMAND(l_gameCommandsFactory))) || jt(jb(l_command == jgetf_RESTART_COMMAND(l_gameCommandsFactory))))) || jt(jb(l_command == jgetf_CONTINUE_COMMAND(l_gameCommandsFactory))))) {
+                if jr_test(jb(jt(jb(jm_getCurrentGameState_0(GameMidlet__uget_gameMidletStateFactory(this)) != jgetf_PLAYING_GAME_STATE(GameMidlet__uget_gameStateFactory(this)))) || jt(jb(l_command == jgetf_RESTART_COMMAND(l_gameCommandsFactory))))) {
+                    if jr_test(jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper(this))) {
+                        if jr_test(jb(jt(jb(l_command == jgetf_START_COMMAND(l_gameCommandsFactory))) && jt(jm_isDemoLoading_0(this)))) {
                             jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("Trying to Start Game Before Loading Complete"), this, jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings(this)))
                             if (jexc != 0) {
     break
     }
-                        } else {
+                        } else if jexc == 0 {
                             GameMidlet__uset_startedBefore(this, 1)
                             jm_createGame_0(this)
                             if (jexc != 0) {
@@ -548,19 +569,28 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
     break
     }
                         }
-                    } else {
+                        if (jexc != 0) {
+    break
+    }
+                    } else if jexc == 0 {
                         jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("Starting Game Too Often"), this, jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings(this)))
                         if (jexc != 0) {
     break
     }
                     }
-                } else {
+                    if (jexc != 0) {
+    break
+    }
+                } else if jexc == 0 {
                     jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("Already in playing state"), this, GameMidlet__uget_COMMAND_ACTION(this))
                     if (jexc != 0) {
     break
     }
                 }
-            } else if jt(jb(l_command == jgetf_BUY_COMMAND(l_gameCommandsFactory))) {
+                if (jexc != 0) {
+    break
+    }
+            } else if jr_test(jb(l_command == jgetf_BUY_COMMAND(l_gameCommandsFactory))) {
                 mut l_inApplicationPurchaseFactory := i64(InApplicationPurchaseFactory__s_getInstance_0())
                 _ = l_inApplicationPurchaseFactory
                 if (jexc != 0) {
@@ -576,20 +606,23 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jb(jm_size_0(l_list) > 0)) && jt(jnot(jm_isPurchased_1__hO__xLockableFeature(l_inApplicationPurchaseFactory, l_lockableFeature))))) {
+                if jr_test(jb(jt(jb(jm_size_0(l_list) > 0)) && jt(jnot(jm_isPurchased_1__hO__xLockableFeature(l_inApplicationPurchaseFactory, l_lockableFeature))))) {
                     jm_purchase_1__hO__xLockableFeature(l_inApplicationPurchaseFactory, l_lockableFeature)
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_fireSuccess_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str("Already Purchased"))
                     if (jexc != 0) {
     break
     }
                 }
-            } else if jt(jb(l_command == jgetf_QUIT_COMMAND(l_gameCommandsFactory))) {
-                if jt(jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper(this))) {
-                    if jt(jb(jisa(jclass(l_displayable), jcid_HighScoreTextBox))) {
+                if (jexc != 0) {
+    break
+    }
+            } else if jr_test(jb(l_command == jgetf_QUIT_COMMAND(l_gameCommandsFactory))) {
+                if jr_test(jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper(this))) {
+                    if jr_test(jb(jisa(jclass(l_displayable), jcid_HighScoreTextBox))) {
                         mut l_menuListener := i64(l_displayable)
                         _ = l_menuListener
                         jm_close_0(l_menuListener)
@@ -610,17 +643,20 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
     break
     }
                 }
-            } else if jt(jb(l_command == jgetf_RESUME_COMMAND(GameMidlet__uget_myCommandsFactory(this)))) {
+                if (jexc != 0) {
+    break
+    }
+            } else if jr_test(jb(l_command == jgetf_RESUME_COMMAND(GameMidlet__uget_myCommandsFactory(this)))) {
                 jm_unPauseAppBackground_1__hZ(this, 0)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_PAUSE_COMMAND(GameMidlet__uget_myCommandsFactory(this)))) {
+            } else if jr_test(jb(l_command == jgetf_PAUSE_COMMAND(GameMidlet__uget_myCommandsFactory(this)))) {
                 jm_pauseAppBackground_1__hZ(this, 0)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_SET_DISPLAYABLE(GameMidlet__uget_myCommandsFactory(this)))) {
+            } else if jr_test(jb(l_command == jgetf_SET_DISPLAYABLE(GameMidlet__uget_myCommandsFactory(this)))) {
                 jm_pauseAppBackground_1__hZ(this, 0)
                 if (jexc != 0) {
     break
@@ -629,7 +665,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory))) {
                 jm_pauseAppBackground_1__hZ(this, 0)
                 if (jexc != 0) {
     break
@@ -644,7 +680,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_START_TRACE(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_START_TRACE(l_gameCommandsFactory))) {
                 jm_start_0(GameMidlet__uget_debugInterface(this))
                 if (jexc != 0) {
     break
@@ -659,7 +695,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_STOP_TRACE(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_STOP_TRACE(l_gameCommandsFactory))) {
                 jm_pauseAppBackground_1__hZ(this, 0)
                 if (jexc != 0) {
     break
@@ -682,19 +718,19 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_DEFAULT_OPTIONS(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_DEFAULT_OPTIONS(l_gameCommandsFactory))) {
                 mut l_tempDisplayable := i64(l_displayable)
                 _ = l_tempDisplayable
-                if jt(jb(jisa(jclass(l_tempDisplayable), jcid_GameOptionsForm))) {
+                if jr_test(jb(jisa(jclass(l_tempDisplayable), jcid_GameOptionsForm))) {
                     jm_setDefault_1__hO__xCommandForm(GameFeatureFormUtil__s_getInstance_0(), l_tempDisplayable)
                     if (jexc != 0) {
     break
     }
                 }
-            } else if jt(jb(l_command == GameInputMappingInstructionsCanvas__sget_DISPLAY())) {
+            } else if jr_test(jb(l_command == GameInputMappingInstructionsCanvas__sget_DISPLAY())) {
                 mut l_tempDisplayable := i64(l_displayable)
                 _ = l_tempDisplayable
-                if jt(jb(jisa(jclass(l_tempDisplayable), jcid_GameInputMappingCanvas))) {
+                if jr_test(jb(jisa(jclass(l_tempDisplayable), jcid_GameInputMappingCanvas))) {
                     mut l_gameInputMappingCanvas := i64(l_tempDisplayable)
                     _ = l_gameInputMappingCanvas
                     jm_update_0(l_gameInputMappingCanvas)
@@ -706,10 +742,10 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jm_isHighScoreCommand_1__hO__xCommand(HighScoreCommandsFactory__s_getInstance_0(), l_command)) {
+            } else if jr_test(jm_isHighScoreCommand_1__hO__xCommand(HighScoreCommandsFactory__s_getInstance_0(), l_command)) {
                 mut l_tempDisplayable := i64(l_displayable)
                 _ = l_tempDisplayable
-                if jt(jb(jisa(jclass(l_tempDisplayable), jcid_HighScoresCanvas))) {
+                if jr_test(jb(jisa(jclass(l_tempDisplayable), jcid_HighScoresCanvas))) {
                     mut l_highScoresCanvas := i64(l_tempDisplayable)
                     _ = l_highScoresCanvas
                     jm_updateCommand_1__hO__xCommand(l_highScoresCanvas, l_command)
@@ -717,12 +753,12 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
     break
     }
                 }
-            } else if jt(jb(l_command == jgetf_DISPLAY(HighScoreCommands__s_getInstance_0()))) {
+            } else if jr_test(jb(l_command == jgetf_DISPLAY(HighScoreCommands__s_getInstance_0()))) {
                 jm_commandAction_2__hUO(this, jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory), jm_createHighScoresCanvas_0(this))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == GameInputMappingInstructionsCanvas__sget_CLOSE())) {
+            } else if jr_test(jb(l_command == GameInputMappingInstructionsCanvas__sget_CLOSE())) {
                 mut l_menuListener := i64(l_displayable)
                 _ = l_menuListener
                 jm_close_0(l_menuListener)
@@ -733,21 +769,24 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == GameInputMappingCanvas__sget_DISPLAY())) {
-                if jt(J2MEUtil__s_isHTML_0()) {
+            } else if jr_test(jb(l_command == GameInputMappingCanvas__sget_DISPLAY())) {
+                if jr_test(J2MEUtil__s_isHTML_0()) {
                     jm_pauseAppBackground_1__hZ(this, 0)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_commandAction_2__hUO(this, jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory), jm_getInputMappingCanvas_0(this))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == GameInputMappingCanvas__sget_DEFAULT())) {
+            } else if jr_test(jb(l_command == GameInputMappingCanvas__sget_DEFAULT())) {
                 mut l_tempDisplayable := i64(l_displayable)
                 _ = l_tempDisplayable
-                if jt(jb(jisa(jclass(l_tempDisplayable), jcid_GameInputMappingCanvas))) {
+                if jr_test(jb(jisa(jclass(l_tempDisplayable), jcid_GameInputMappingCanvas))) {
                     mut l_gameInputMappingCanvas := i64(l_tempDisplayable)
                     _ = l_gameInputMappingCanvas
                     jm_setDefault_0(l_gameInputMappingCanvas)
@@ -755,7 +794,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
     break
     }
                 }
-            } else if jt(jb(l_command == InGameOptionsForm__sget_DISPLAY())) {
+            } else if jr_test(jb(l_command == InGameOptionsForm__sget_DISPLAY())) {
                 jm_pauseAppBackground_1__hZ(this, 0)
                 if (jexc != 0) {
     break
@@ -796,7 +835,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == InGameOptionsForm__sget_DEFAULT())) {
+            } else if jr_test(jb(l_command == InGameOptionsForm__sget_DEFAULT())) {
                 mut l_inGameOptionsForm := i64(jm_get_0(InGameOptionsFormFactory__s_getInstance_0()))
                 _ = l_inGameOptionsForm
                 if (jexc != 0) {
@@ -806,7 +845,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_DISPLAY_OPTIONS(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_DISPLAY_OPTIONS(l_gameCommandsFactory))) {
                 AllBinaryMediaManager__s_setMuted_1__hZ(1)
                 if (jexc != 0) {
     break
@@ -836,7 +875,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_CLOSE_OPTIONS(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_CLOSE_OPTIONS(l_gameCommandsFactory))) {
                 jm_fireEvent_1__hZ(ResizableListenerHandler__s_getInstance_0(), 0)
                 if (jexc != 0) {
     break
@@ -874,17 +913,20 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jm_isResized_0(this)) || jt(jm_isScreenChange_1__hZ(GameMidlet__uget_fullScreenUtil(this), GameMidlet__uget_isFullScreen(this))))) {
+                if jr_test(jb(jt(jm_isResized_0(this)) || jt(jm_isScreenChange_1__hZ(GameMidlet__uget_fullScreenUtil(this), GameMidlet__uget_isFullScreen(this))))) {
                     jm_updateFullScreen_0(this)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 AllBinaryMediaManager__s_setMuted_1__hZ(0)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_DISPLAY_LOAD_FORM(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_DISPLAY_LOAD_FORM(l_gameCommandsFactory))) {
                 jm_pauseAppBackground_1__hZ(this, 0)
                 if (jexc != 0) {
     break
@@ -902,7 +944,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getLoadGameForm_0(this) == CommandForm__s_getNullCommandForm_0())) {
+                if jr_test(jb(jm_getLoadGameForm_0(this) == CommandForm__s_getNullCommandForm_0())) {
                     mut l_layerManager := i64(jm_createGameLayerManager_0(this))
                     _ = l_layerManager
                     if (jexc != 0) {
@@ -912,17 +954,20 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_update_0(jm_getLoadGameForm_0(this))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_commandAction_2__hUO(this, jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory), jm_getLoadGameForm_0(this))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_LOAD_FILE(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_LOAD_FILE(l_gameCommandsFactory))) {
                 mut l_loadGameForm := i64(jm_getLoadGameForm_0(this))
                 _ = l_loadGameForm
                 if (jexc != 0) {
@@ -933,7 +978,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_index != (-1))) {
+                if jr_test(jb(l_index != (-1))) {
                     mut l_keyValuePersistance := i64(GamePersistanceSingleton__s_getInstance_0())
                     _ = l_keyValuePersistance
                     if (jexc != 0) {
@@ -965,7 +1010,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
     break
     }
                 }
-            } else if jt(jb(l_command == jgetf_DELETE_FILE(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_DELETE_FILE(l_gameCommandsFactory))) {
                 mut l_loadGameForm := i64(jm_getLoadGameForm_0(this))
                 _ = l_loadGameForm
                 if (jexc != 0) {
@@ -976,7 +1021,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_index != (-1))) {
+                if jr_test(jb(l_index != (-1))) {
                     mut l_keyValuePersistance := i64(GamePersistanceSingleton__s_getInstance_0())
                     _ = l_keyValuePersistance
                     if (jexc != 0) {
@@ -999,7 +1044,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
     break
     }
                 }
-            } else if jt(jb(l_command == jgetf_SAVE(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_SAVE(l_gameCommandsFactory))) {
                 mut l_keyValuePersistance := i64(GamePersistanceSingleton__s_getInstance_0())
                 _ = l_keyValuePersistance
                 if (jexc != 0) {
@@ -1017,12 +1062,12 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND())) {
+            } else if jr_test(jb(l_command == HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND())) {
                 jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("Submitted Score"), this, GameMidlet__uget_COMMAND_ACTION(this))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jisa(jclass(l_displayable), jcid_HighScoreTextBox))) {
+                if jr_test(jb(jisa(jclass(l_displayable), jcid_HighScoreTextBox))) {
                     mut l_highScoreTextBox := i64(l_displayable)
                     _ = l_highScoreTextBox
                     jsetf_submitted(l_highScoreTextBox, 1)
@@ -1035,17 +1080,17 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_DISPLAY_ABOUT(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_DISPLAY_ABOUT(l_gameCommandsFactory))) {
                 jm_process_3__hOUO(GameMidlet__uget_aboutCommandProcessor(this), this, jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory), jm_getAboutCanvas_0(this))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_OPEN_WEB_URL(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_OPEN_WEB_URL(l_gameCommandsFactory))) {
                 jm_process_3__hOUU(GameMidlet__uget_webCommandProcessor(this), this, jgetf_OPEN_WEB_URL(l_gameCommandsFactory), NullCanvas__sget_NULL_CANVAS())
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_command == jgetf_TOGGLE_KEYBOARD(l_gameCommandsFactory))) {
+            } else if jr_test(jb(l_command == jgetf_TOGGLE_KEYBOARD(l_gameCommandsFactory))) {
                 mut l_virtualKeyboardEventHandler := i64(VirtualKeyboardEventHandler__s_getInstance_0())
                 _ = l_virtualKeyboardEventHandler
                 if (jexc != 0) {
@@ -1055,7 +1100,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_2__hSS(GameMidlet__uget_tsUtil(this), jm_getLabel_0(l_command), jm_getLabel_0(jgetf_TOGGLE_FULLSCREEN(l_gameCommandsFactory))) == 0)) {
+            } else if jr_test(jb(jm_compareTo_2__hSS(GameMidlet__uget_tsUtil(this), jm_getLabel_0(l_command), jm_getLabel_0(jgetf_TOGGLE_FULLSCREEN(l_gameCommandsFactory))) == 0)) {
                 mut l_mainFeatureFactory := i64(MainFeatureFactory__s_getInstance_0())
                 _ = l_mainFeatureFactory
                 if (jexc != 0) {
@@ -1066,7 +1111,7 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
                 if (jexc != 0) {
     break
     }
-                if jt(l_isFullScreen) {
+                if jr_test(l_isFullScreen) {
                     jm_removeDefault_1__hU(GameMidlet__uget_features(this), jgetf_FULL_SCREEN(l_mainFeatureFactory))
                     if (jexc != 0) {
     break
@@ -1082,6 +1127,9 @@ fn GameMidlet__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_command
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -1092,12 +1140,15 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_command != jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0()))) {
+            if jr_test(jb(l_command != jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0()))) {
                 jm_exitProgress_1__hZ(this, 0)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -1120,7 +1171,7 @@ fn GameMidlet__m_updateFullScreen_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jisa(jclass(l_displayable), jcid_Canvas))) {
+        if jr_test(jb(jisa(jclass(l_displayable), jcid_Canvas))) {
             mut l_canvas := i64(l_displayable)
             _ = l_canvas
             jm_setFullScreenMode_1__hZ(l_canvas, l_isFullScreen)
@@ -1205,7 +1256,7 @@ fn GameMidlet__m_stopGameCanvasRunnableInterface_0(this: i64): i64 {
     }
         mut l_gameCanvasRunnableInterface := i64(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this))
         _ = l_gameCanvasRunnableInterface
-        if jt(jb(l_gameCanvasRunnableInterface != NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
+        if jr_test(jb(l_gameCanvasRunnableInterface != NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
             jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Set Running False: ")), jm_toString_0(l_gameCanvasRunnableInterface))), this, jgetf_STOP_GAME_CANVAS_RUNNABLE_INTERFACE(GameMidlet__uget_gameStrings(this)))
             if (jexc != 0) {
     return 0
@@ -1214,12 +1265,15 @@ fn GameMidlet__m_stopGameCanvasRunnableInterface_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("StopGame - Could Not Stop"), this, jgetf_STOP_GAME_CANVAS_RUNNABLE_INTERFACE(GameMidlet__uget_gameStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_join_1__hO(ThreadUtil__s_getInstance_0(), GameMidlet__uget_thread(this))
         if (jexc != 0) {
     return 0
@@ -1229,17 +1283,20 @@ fn GameMidlet__m_stopGameCanvasRunnableInterface_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFeature_1__hU(GameMidlet__uget_features(this), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0()))) {
+        if jr_test(jm_isFeature_1__hU(GameMidlet__uget_features(this), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0()))) {
             jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str("Stopped Game Runnable"))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str("Stopped Main Runnable"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jgetf_END(GameMidlet__uget_commonStrings(this)), this, jgetf_STOP_GAME_CANVAS_RUNNABLE_INTERFACE(GameMidlet__uget_gameStrings(this)))
         if (jexc != 0) {
     return 0
@@ -1272,7 +1329,7 @@ fn GameMidlet__m_getGameOptionsForm_0(this: i64): i64 {
         return jm_init_4__hOSUU(GameOptionsFormFactory__s_getInstance_0(), this, jr_str("Game Options"), jm_getBackgroundBasicColor_0(l_layerManager), jm_getForegroundBasicColor_0(l_layerManager))
 }
 fn GameMidlet__m_save_0(this: i64): i64 {
-        jm_putF_3__hSOU(GameMidlet__uget_logUtil(this), jgetf_START(GameMidlet__uget_commonStrings(this)), this, jgetf_SAVE(GameMidlet__uget_commonStrings(this)))
+        jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jgetf_START(GameMidlet__uget_commonStrings(this)), this, jgetf_SAVE(GameMidlet__uget_commonStrings(this)))
         if (jexc != 0) {
     return 0
     }
@@ -1297,7 +1354,7 @@ fn GameMidlet__m_getCurrentStateHashtable_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this) != NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
+        if jr_test(jb(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this) != NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) {
             mut l_currentHashtable := i64(jm_getCurrentStateHashtable_0(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this)))
             _ = l_currentHashtable
             if (jexc != 0) {
@@ -1310,7 +1367,7 @@ fn GameMidlet__m_getCurrentStateHashtable_0(this: i64): i64 {
     }
             mut l_key := i64(0)
             _ = l_key
-            for jt(jm_hasMoreElements_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil(this), l_enumeration)) {
+            for jr_test(jm_hasMoreElements_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil(this), l_enumeration)) {
                 l_key = jm_nextElement_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil(this), l_enumeration)
                 if (jexc != 0) {
     break
@@ -1324,6 +1381,9 @@ fn GameMidlet__m_getCurrentStateHashtable_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_hashtable
 }
 fn GameMidlet__m_setLoadGameForm_1__pO__xLoadGameForm(this: i64, p_loadGameForm: i64): i64 {
@@ -1345,20 +1405,26 @@ fn GameMidlet__m_isResized_0(this: i64): i64 {
         return GameMidlet__uget_resized(this)
 }
 fn GameMidlet__m_isDemoLoading_0(this: i64): i64 {
-        if jt(GameMidlet__uget_startedBefore(this)) {
+        if jr_test(GameMidlet__uget_startedBefore(this)) {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_displayable := i64(jm_getCurrent_0(jm_getDisplay_0(this)))
         _ = l_displayable
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jisa(jclass(l_displayable), jcid_DemoCanvas))) {
+        if jr_test(jb(jisa(jclass(l_displayable), jcid_DemoCanvas))) {
             mut l_demoCanvas := i64(l_displayable)
             _ = l_demoCanvas
-            if jt(jm_isDemoLoading_0(l_demoCanvas)) {
+            if jr_test(jm_isDemoLoading_0(l_demoCanvas)) {
                 return 1
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         return 0
 }

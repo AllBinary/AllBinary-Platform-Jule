@@ -83,14 +83,14 @@ fn ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO__xBasi
         {
             mut l_index := i64(ji(l_size - 1))
         _ = l_index
-            mut jfirst_N69522 := true
-_ = jfirst_N69522
+            mut jfirst_N69524 := true
+_ = jfirst_N69524
             for {
-                if (!jfirst_N69522) {
+                if (!jfirst_N69524) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69522 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N69524 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_association := i64(jr_aget(jgetf_objectArray(l_commandActionsList), l_index))
@@ -98,7 +98,7 @@ _ = jfirst_N69522
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_isMotionGestureArrayEquals_1__hO__xBasicArrayList(l_association, l_list) == 1)) {
+            if jr_test(jb(jm_isMotionGestureArrayEquals_1__hO__xBasicArrayList(l_association, l_list) == 1)) {
                 mut l_completeMotionGestureInputEvent := i64(jm_getCommandAction_0(l_association))
                 _ = l_completeMotionGestureInputEvent
                 if (jexc != 0) {
@@ -110,6 +110,9 @@ _ = jfirst_N69522
     }
                 break
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

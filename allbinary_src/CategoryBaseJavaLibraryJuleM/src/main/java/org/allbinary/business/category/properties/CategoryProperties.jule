@@ -146,52 +146,67 @@ fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: i64, p
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(this != jm_getProperties_0(l_nextParentCategoryInterface))) {
+        if jr_test(jb(this != jm_getProperties_0(l_nextParentCategoryInterface))) {
             mut l_depthIndex := i64(0)
             _ = l_depthIndex
-            for jt(jb(l_nextParentCategoryInterface != 0)) {
-                if jt(jm_isRealRoot_0(jm_getProperties_0(l_nextParentCategoryInterface))) {
+            for jr_test(jb(l_nextParentCategoryInterface != 0)) {
+                if jr_test(jm_isRealRoot_0(jm_getProperties_0(l_nextParentCategoryInterface))) {
                     break
                 }
-                if jt(jm_isRoot_0(jm_getProperties_0(l_nextParentCategoryInterface))) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jm_isRoot_0(jm_getProperties_0(l_nextParentCategoryInterface))) {
                     jm_addAt_2__hIS(l_list, 0, jm_toString_0(jm_getPath_0(l_nextParentCategoryInterface)))
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_delete_2__hII(l_pathStringBuffer, 0, jm_length_0(l_pathStringBuffer))
                     if (jexc != 0) {
     break
     }
-                    jm_addAt_2__hIS(l_list, 0, jm_toString_0(jm_append_1__hU(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jm_getValue_0(jm_getProperties_0(l_nextParentCategoryInterface)))))
+                    jm_addAt_2__hIS(l_list, 0, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jm_getValue_0(jm_getProperties_0(l_nextParentCategoryInterface)))))
                     if (jexc != 0) {
     break
     }
                 }
-                if jt(jb(l_nextParentCategoryInterface == jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface)))) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jb(l_nextParentCategoryInterface == jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface)))) {
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
                 l_nextParentCategoryInterface = jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface))
                 if (jexc != 0) {
     break
     }
                 l_depthIndex = ji(l_depthIndex + 1)
-                if jt(jb(l_depthIndex > CategoryProperties__sget_MAXDEPTH())) {
+                if jr_test(jb(l_depthIndex > CategoryProperties__sget_MAXDEPTH())) {
                     jthrow(Exception__new_1(jr_str("Probably Major Error")))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_delete_2__hII(l_pathStringBuffer, 0, jm_length_0(l_pathStringBuffer))
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hO(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jm_getValue_0(this))
+        jm_append_1__hS(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jm_getValue_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -203,17 +218,17 @@ fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: i64, p
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74402 := true
-_ = jfirst_N74402
+            mut jfirst_N74434 := true
+_ = jfirst_N74434
             for {
-                if (!jfirst_N74402) {
+                if (!jfirst_N74434) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74402 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N74434 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            jm_append_1__hO__xString(l_pathStringBuffer, jm_get_1__hI(l_list, l_index))
+            jm_append_1__hS(l_pathStringBuffer, jm_get_1__hI(l_list, l_index))
             if (jexc != 0) {
     break
     }
@@ -226,16 +241,19 @@ _ = jfirst_N74402
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CategoryProperties__uget_logUtil(this), jr_concat(jr_str("path = "), jm_toString_0(l_pathStringBuffer)), this, jr_str("getPath"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return AbPath__new_2(jm_toString_0(l_pathStringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn CategoryProperties__m_getFileName_0(this: i64): i64 {
-        return jr_concat(jr_concat(jr_strOf(jm_getValue_0(this)), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
+        return jr_concat(jr_concat(jm_getValue_0(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
 }
 fn CategoryProperties__m_getWebAppPath_0(this: i64): i64 {
         jthrow(Exception__new_1(jr_str("Not Root")))
@@ -251,11 +269,20 @@ fn CategoryProperties__m_setValue_1__pS(this: i64, p_value: i64): i64 {
     return 0
 }
 fn CategoryProperties__m_isValid_0(this: i64): i64 {
-        mut l_returnBoolean := i64(0)
+        mut l_returnBoolean := i64(Boolean__s_valueOf_1__hZ(0))
         _ = l_returnBoolean
-        if jt(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), CategoryProperties__uget_category(this), 1, AbSqlData__sget_MAXSTRING())) {
-            l_returnBoolean = 1
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), CategoryProperties__uget_category(this), 1, AbSqlData__sget_MAXSTRING())) {
+            l_returnBoolean = Boolean__s_valueOf_1__hZ(1)
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_returnBoolean
 }
 fn CategoryProperties__m_toHashMap_0(this: i64): i64 {

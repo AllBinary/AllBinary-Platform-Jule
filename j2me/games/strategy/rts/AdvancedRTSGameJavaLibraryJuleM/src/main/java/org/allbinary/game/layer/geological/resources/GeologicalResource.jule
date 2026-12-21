@@ -64,33 +64,39 @@ fn GeologicalResource__m_add_1__pI(this: i64, p_value: i64): i64 {
     _ = l_value
         mut l_max := i64(Integer__sget_MAX_VALUE())
         _ = l_max
-        if jt(jb(ji(jm_getTotal_0(this) + l_value) > l_max)) {
+        if jr_test(jb(ji(jm_getTotal_0(this) + l_value) > l_max)) {
             jm_setTotal_1__hI(this, l_max)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setTotal_1__hI(this, ji(jm_getTotal_0(this) + l_value))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GeologicalResource__m_remove_1__pI(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
-        if jt(jb(ji(jm_getTotal_0(this) - l_value) < 0)) {
+        if jr_test(jb(ji(jm_getTotal_0(this) - l_value) < 0)) {
             jm_setTotal_1__hI(this, 0)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setTotal_1__hI(this, ji(jm_getTotal_0(this) - l_value))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GeologicalResource__m_getTotal_0(this: i64): i64 {

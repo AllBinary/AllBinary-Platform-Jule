@@ -47,15 +47,21 @@ fn BasicColor__init_3(this: i64, p_alphaValue: i64, p_value: i64, p_name: i64): 
         if (jexc != 0) {
     return 0
     }
-        if jt(jgetf_isAlpha(l_basicColorUtil)) {
-            if jt(jgetf_ffOpaque(l_basicColorUtil)) {
+        if jr_test(jgetf_isAlpha(l_basicColorUtil)) {
+            if jr_test(jgetf_ffOpaque(l_basicColorUtil)) {
                 l_tempValue = (l_alphaValue | l_value)
-            } else {
+            } else if jexc == 0 {
                 l_tempValue = (0 | l_value)
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             l_tempValue = l_value
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_alphaInt := i64((((jishr(l_tempValue, 24)) & 255)))
         _ = l_alphaInt
         BasicColor__uset_alpha(this, jr_i16(l_alphaInt))

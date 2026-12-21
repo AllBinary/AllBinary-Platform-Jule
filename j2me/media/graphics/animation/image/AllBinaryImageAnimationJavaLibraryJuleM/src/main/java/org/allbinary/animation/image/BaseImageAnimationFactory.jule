@@ -107,11 +107,14 @@ fn BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i6
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
         BaseImageAnimationFactory__uset_scaleProperties(this, l_scaleProperties)
-        if jt(jgetf_shouldScale(BaseImageAnimationFactory__uget_scaleProperties(this))) {
+        if jr_test(jgetf_shouldScale(BaseImageAnimationFactory__uget_scaleProperties(this))) {
             jsetf_scaleWidth(BaseImageAnimationFactory__uget_scaleProperties(this), jr_d2i((jd2f(jd(jf(jd2f(jl2d(jgetf_width(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor(this))))) * jf(jgetf_scaleX(BaseImageAnimationFactory__uget_scaleProperties(this))))))))
             jsetf_scaleHeight(BaseImageAnimationFactory__uget_scaleProperties(this), jr_d2i((jd2f(jd(jf(jd2f(jl2d(jgetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor(this))))) * jf(jgetf_scaleY(BaseImageAnimationFactory__uget_scaleProperties(this))))))))
-        } else {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BaseImageAnimationFactory__m_getAnimationFactoryInitializationVisitorP_0(this: i64): i64 {

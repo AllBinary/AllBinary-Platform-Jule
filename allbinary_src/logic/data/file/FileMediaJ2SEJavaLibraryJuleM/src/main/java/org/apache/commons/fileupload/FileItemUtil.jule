@@ -78,20 +78,20 @@ fn FileItemUtil__m_getBytes_1__pO__xFileItemStream(this: i64, p_fileItem: i64): 
         mut l_outputStream := i64(0)
         _ = l_outputStream
         for {
-            l_inputStream = jm_openStream_0(l_fileItem)
+            l_inputStream = jr_keep(l_inputStream, jm_openStream_0(l_fileItem))
             if (jexc != 0) {
     break
     }
-            l_outputStream = ByteArrayOutputStream__new_0()
+            l_outputStream = jr_keep(l_outputStream, ByteArrayOutputStream__new_0())
             if (jexc != 0) {
     break
     }
-            if jt(jm_isFormField_0(l_fileItem)) {
+            if jr_test(jm_isFormField_0(l_fileItem)) {
                 jm_putF_3__hSOS(FileItemUtil__uget_logUtil(this), jr_concat(jr_str("FileItemStream FieldName: "), jr_strOf(jm_getFieldName_0(l_fileItem))), this, jr_str("write()"))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 mut l_stringBuffer := i64(StringMaker__new_0())
                 _ = l_stringBuffer
                 if (jexc != 0) {
@@ -118,15 +118,33 @@ fn FileItemUtil__m_getBytes_1__pO__xFileItemStream(this: i64, p_fileItem: i64): 
     break
     }
             }
-            l_outputStream = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384))
             if (jexc != 0) {
     break
     }
-            return jm_toByteArray_0(l_outputStream)
+            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384)))
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N70977 := i64(jm_toByteArray_0(l_outputStream))
+_ = jret_N70977
+if (jexc != 0) {
+    break
+    }
+    {
+            jm_close_1__hO__xByteArrayOutputStream(l_streamUtil, l_outputStream)
+            if (jexc != 0) {
+    return 0
+    }
+            jm_close_1__hO__xInputStream(l_streamUtil, l_inputStream)
+            if (jexc != 0) {
+    return 0
+    }
+    }
+return jret_N70977
         }
         {
-            mut jsave_N70432 := i64(jexc)
-_ = jsave_N70432
+            mut jsave_N70438 := i64(jexc)
+_ = jsave_N70438
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(l_streamUtil, l_outputStream)
             if (jexc != 0) {
@@ -137,7 +155,7 @@ _ = jsave_N70432
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N70432
+    jexc = jsave_N70438
     }
         }
         if (jexc != 0) {

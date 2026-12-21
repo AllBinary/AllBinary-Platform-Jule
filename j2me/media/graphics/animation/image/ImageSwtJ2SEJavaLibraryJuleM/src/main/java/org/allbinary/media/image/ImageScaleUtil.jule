@@ -118,13 +118,16 @@ fn ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_fl
     _ = l_cached
     mut l_mutable := i64(p_mutable)
     _ = l_mutable
-        if jt(jnot(jm_isFeature_1__hU(ImageScaleUtil__uget_features(this), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageScaleUtil__uget_gameFeatureFactory(this))))) {
+        if jr_test(jnot(jm_isFeature_1__hU(ImageScaleUtil__uget_features(this), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageScaleUtil__uget_gameFeatureFactory(this))))) {
             jm_putF_3__hSOS(ImageScaleUtil__uget_logUtil(this), ImageScaleUtil__uget_NO_COPY(this), this, jgetf_CONSTRUCTOR(ImageScaleUtil__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
             return l_originalImage
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_width := i64(jm_getWidth_0(l_originalImage))
         _ = l_width
         if (jexc != 0) {
@@ -137,8 +140,14 @@ fn ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_fl
     }
         mut l_scaleX := i64(jd2f(jd(jf(l_scaleNominatorX) / jf(l_scaleDenominatorX))))
         _ = l_scaleX
+        if (jexc != 0) {
+    return 0
+    }
         mut l_scaleY := i64(jd2f(jd(jf(l_scaleNominatorY) / jf(l_scaleDenominatorY))))
         _ = l_scaleY
+        if (jexc != 0) {
+    return 0
+    }
         mut l_scaledImage := i64(jm_createImageWH_4__hOIIZ__xImage_int_int_boolean(ImageScaleUtil__uget_imageCopyUtil(this), l_originalImage, jr_d2i((jd2f(jd(jf(l_scaleX) * jf(jd2f(jl2d(l_width))))))), jr_d2i((jd2f(jd(jf(l_scaleY) * jf(jd2f(jl2d(l_height))))))), l_mutable))
         _ = l_scaledImage
         if (jexc != 0) {

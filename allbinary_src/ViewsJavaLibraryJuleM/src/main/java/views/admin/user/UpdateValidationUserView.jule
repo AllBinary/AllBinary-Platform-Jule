@@ -57,31 +57,58 @@ fn UpdateValidationUserView__new_1(p_transformInfoInterface: i64): i64 {
 }
 fn UpdateValidationUserView__m_isValid_0(this: i64): i64 {
         for {
-            if jt(jb(jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(UpdateValidationUserView__uget_user(this))) == 0)) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jb(jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(UpdateValidationUserView__uget_user(this))) == 0)) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(UpdateValidationUserView__uget_logUtil(this), jr_str("User does not exist"), this, jgetf_IS_VALID(UpdateValidationUserView__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
                 }
-                return 0
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N72839 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N72839
+if (jexc != 0) {
+    break
+    }
+return jret_N72839
             }
-            if jt(jb(jm_isValid_0(UpdateValidationUserView__uget_user(this)) == 0)) {
-                return 0
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jm_isValid_0(UpdateValidationUserView__uget_user(this)) == Boolean__s_valueOf_1__hZ(0))) {
+                mut jret_N72911 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N72911
+if (jexc != 0) {
+    break
+    }
+return jret_N72911
             }
-            return 1
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N72934 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N72934
+if (jexc != 0) {
+    break
+    }
+return jret_N72934
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(UpdateValidationUserView__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(UpdateValidationUserView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -95,36 +122,53 @@ fn UpdateValidationUserView__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(UpdateValidationUserView__uget_user(this))) == 0)) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jb(jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(UpdateValidationUserView__uget_user(this))) == 0)) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(UpdateValidationUserView__uget_logUtil(this), jr_str("User does not exist"), this, jr_str("validationInfo()"))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_append_1__hS(l_stringBuffer, jr_str("Unable to update user that does not exist.<br />"))
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jb(jm_isValid_0(UpdateValidationUserView__uget_user(this)) == 0)) {
-                jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(UpdateValidationUserView__uget_user(this)))
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jm_isValid_0(UpdateValidationUserView__uget_user(this)) == Boolean__s_valueOf_1__hZ(0))) {
+                jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(UpdateValidationUserView__uget_user(this)))
                 if (jexc != 0) {
     break
     }
             }
-            return jm_toString_0(l_stringBuffer)
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N73498 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N73498
+if (jexc != 0) {
+    break
+    }
+return jret_N73498
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(UpdateValidationUserView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_str("Error Getting Validation Info")
         }
         if (jexc != 0) {

@@ -127,18 +127,21 @@ fn CountedLayerInterfaceFactoryPart__m_getInstance_4__pOIII__xABHashtable_int_in
     _ = l_y
     mut l_z := i64(p_z)
     _ = l_z
-        if jt(jb(CountedLayerInterfaceFactoryPart__uget_total(this) > 0)) {
+        if jr_test(jb(CountedLayerInterfaceFactoryPart__uget_total(this) > 0)) {
             jm_setTotal_1__hI(this, ji(CountedLayerInterfaceFactoryPart__uget_total(this) - 1))
             if (jexc != 0) {
     return 0
     }
             return jm_getNextInstance_4__hOIII__xABHashtable_int_int_int(jm_getCountedPickedUpLayerInterfaceFactory_0(this), l_hashtable, l_x, l_y, l_z)
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("No more left. Could use a listener to automatically remove")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CountedLayerInterfaceFactoryPart__m_getTotal_0(this: i64): i64 {

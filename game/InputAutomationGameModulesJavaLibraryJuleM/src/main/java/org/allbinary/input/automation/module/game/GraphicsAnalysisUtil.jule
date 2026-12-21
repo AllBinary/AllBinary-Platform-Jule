@@ -75,7 +75,7 @@ _ = jfirst_N68170
                     l_index = ji(l_index - 1)
                 }
                 jfirst_N68170 = false
-                if (!jt(jb(l_index > jm_intValue_0(l_min_x)))) {
+                if (!jr_test(jb(l_index > jm_intValue_0(l_min_x)))) {
                     break
                 }
             mut l_colorInteger := i64(Integer__s_valueOf_1__hI(jm_getRGB_2__hII(l_bufferedImage, l_index, jm_intValue_0(l_y))))
@@ -98,10 +98,13 @@ _ = jfirst_N68170
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(jt(jb(jm_getRed_0(l_color) < GraphicsAnalysisUtil__sget_MAX())) && jt(jb(jm_getGreen_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) && jt(jb(jm_getBlue_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) {
-            } else {
+            if jr_test(jb(jt(jb(jt(jb(jm_getRed_0(l_color) < GraphicsAnalysisUtil__sget_MAX())) && jt(jb(jm_getGreen_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) && jt(jb(jm_getBlue_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) {
+            } else if jexc == 0 {
                 return jl2d(ji(l_index - jm_intValue_0(l_min_x)))
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

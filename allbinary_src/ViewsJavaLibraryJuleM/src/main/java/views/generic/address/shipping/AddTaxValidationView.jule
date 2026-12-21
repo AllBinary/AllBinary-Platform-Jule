@@ -67,12 +67,25 @@ fn AddTaxValidationView__m_isValid_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_taxInterface == 0)) {
-                return 0
+            if jr_test(jb(l_taxInterface == 0)) {
+                mut jret_N76526 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N76526
+if (jexc != 0) {
+    break
+    }
+return jret_N76526
             }
-            if jt(jb(jm_isValid_2__hUO(l_taxInterface, AddTaxValidationView__uget_streetAddress(this), l_storeFrontInterface) == 0)) {
-                return 0
+            if jr_test(jb(jm_isValid_2__hUO(l_taxInterface, AddTaxValidationView__uget_streetAddress(this), l_storeFrontInterface) == Boolean__s_valueOf_1__hZ(0))) {
+                mut jret_N76617 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N76617
+if (jexc != 0) {
+    break
+    }
+return jret_N76617
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_billingAddressesEntity := i64(ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this))))
             _ = l_billingAddressesEntity
             if (jexc != 0) {
@@ -83,8 +96,13 @@ fn AddTaxValidationView__m_isValid_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_streetAddressList == 0)) {
-                return 0
+            if jr_test(jb(l_streetAddressList == 0)) {
+                mut jret_N76774 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N76774
+if (jexc != 0) {
+    break
+    }
+return jret_N76774
             }
             mut l_size := i64(jm_size_0(l_streetAddressList))
             _ = l_size
@@ -94,14 +112,14 @@ fn AddTaxValidationView__m_isValid_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N76838 := true
-_ = jfirst_N76838
+                mut jfirst_N76844 := true
+_ = jfirst_N76844
                 for {
-                    if (!jfirst_N76838) {
+                    if (!jfirst_N76844) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76838 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N76844 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_aStreetAddress := i64(jm_get_1__hI(l_streetAddressList, l_index))
@@ -109,27 +127,43 @@ _ = jfirst_N76838
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hU(jm_getName_0(l_aStreetAddress), ShippingAddressData__sget_TAX()) == 0)) {
-                    return 0
+                if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_aStreetAddress), ShippingAddressData__sget_TAX()) == 0)) {
+                    mut jret_N76983 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N76983
+if (jexc != 0) {
+    break
+    }
+return jret_N76983
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     break
     }
-            return 1
+            mut jret_N77077 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N77077
+if (jexc != 0) {
+    break
+    }
+return jret_N77077
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AddTaxValidationView__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(AddTaxValidationView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -153,18 +187,21 @@ fn AddTaxValidationView__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_taxInterface == 0)) {
+            if jr_test(jb(l_taxInterface == 0)) {
                 jm_append_1__hS(l_stringBuffer, jr_str("Unable to Load Tax Component<br/>"))
                 if (jexc != 0) {
     break
     }
             } else {
-                if jt(jb(jm_isValid_2__hUO(l_taxInterface, AddTaxValidationView__uget_streetAddress(this), l_storeFrontInterface) == 0)) {
+                if jr_test(jb(jm_isValid_2__hUO(l_taxInterface, AddTaxValidationView__uget_streetAddress(this), l_storeFrontInterface) == Boolean__s_valueOf_1__hZ(0))) {
                     jm_append_1__hS(l_stringBuffer, jr_str("Unable to validate address with Tax Component<br/>"))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             mut l_billingAddressesEntity := i64(ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this))))
             _ = l_billingAddressesEntity
@@ -184,14 +221,14 @@ fn AddTaxValidationView__m_validationInfo_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77795 := true
-_ = jfirst_N77795
+                mut jfirst_N77818 := true
+_ = jfirst_N77818
                 for {
-                    if (!jfirst_N77795) {
+                    if (!jfirst_N77818) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77795 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N77818 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_aStreetAddress := i64(jm_get_1__hI(l_streetAddressList, l_index))
@@ -199,29 +236,40 @@ _ = jfirst_N77795
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hU(jm_getName_0(l_aStreetAddress), ShippingAddressData__sget_TAX()) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_aStreetAddress), ShippingAddressData__sget_TAX()) == 0)) {
                     jm_append_1__hS(l_stringBuffer, jr_str("Not a valid tax location<br/>"))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(l_stringBuffer)
+            mut jret_N78058 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N78058
+if (jexc != 0) {
+    break
+    }
+return jret_N78058
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AddTaxValidationView__uget_logUtil(this), jr_str("Failed to create validateInfo"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_str("Error Creating ValidationInfo")
         }
         if (jexc != 0) {

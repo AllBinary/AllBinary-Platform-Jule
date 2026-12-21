@@ -95,7 +95,7 @@ fn TextAnimation__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i6
     }
         mut l_adjustedFontHeight := i64(jr_d2i(jd(0.0 - jf((jd(jf(jl2d(TextAnimation__uget_fontHeight(this))) * jf(jd(2.0))))))))
         _ = l_adjustedFontHeight
-        TextAnimation__uset_offsetY(this, fn(): i64 { if jt(jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0())) { return i64(l_adjustedFontHeight) }; return i64(0) }())
+        TextAnimation__uset_offsetY(this, fn(): i64 { if jr_test(jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0())) { return i64(l_adjustedFontHeight) }; return i64(0) }())
         if (jexc != 0) {
     return 0
     }
@@ -149,14 +149,14 @@ fn TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int(this: i64, p_grap
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N77379 := true
-_ = jfirst_N77379
+            mut jfirst_N77498 := true
+_ = jfirst_N77498
             for {
-                if (!jfirst_N77379) {
+                if (!jfirst_N77498) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77379 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N77498 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jm_drawString_4__hSIII(l_graphics, jr_aget(TextAnimation__uget_textArrayP(this), l_index), l_x, ji(ji(l_y + TextAnimation__uget_offsetY(this)) + (ji(l_index * TextAnimation__uget_fontHeight(this)))), TextAnimation__uget_anchor(this))
@@ -190,21 +190,21 @@ fn TextAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_length_0(l_text) > 0)) {
+        if jr_test(jb(jm_length_0(l_text) > 0)) {
             mut l_index := i64(0)
             _ = l_index
             mut l_startIndex := i64(0)
             _ = l_startIndex
             mut l_endIndex := i64(0)
             _ = l_endIndex
-            for jt(jb(l_index >= 0)) {
+            for jr_test(jb(l_index >= 0)) {
                 l_startIndex = l_index
                 l_index = String__m_indexOfChar_2(l_text, 10, l_startIndex)
                 if (jexc != 0) {
     break
     }
                 l_endIndex = l_index
-                if jt(jb(l_index < 0)) {
+                if jr_test(jb(l_index < 0)) {
                     l_endIndex = jm_length_0(l_text)
                     if (jexc != 0) {
     break
@@ -214,7 +214,7 @@ fn TextAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_index < 0)) {
+                if jr_test(jb(l_index < 0)) {
                     break
                 }
                 l_index = ji(l_index + 1)
@@ -223,7 +223,10 @@ fn TextAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
     return 0
     }
         }
-        if jt(jb(jm_size_0(l_list) > 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_size_0(l_list) > 0)) {
             mut l_textArray := i64(jr_newArray(jm_size_0(l_list)))
             _ = l_textArray
             if (jexc != 0) {
@@ -237,14 +240,14 @@ fn TextAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N78452 := true
-_ = jfirst_N78452
+                mut jfirst_N78629 := true
+_ = jfirst_N78629
                 for {
-                    if (!jfirst_N78452) {
+                    if (!jfirst_N78629) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N78452 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N78629 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 jr_aset(l_textArray, l_index, jm_get_1__hI(l_list, l_index))
@@ -257,12 +260,15 @@ _ = jfirst_N78452
     return 0
     }
             TextAnimation__uset_textArrayP(this, l_textArray)
-        } else {
+        } else if jexc == 0 {
             TextAnimation__uset_textArrayP(this, jgetf_ONE_EMPTY_STRING_ARRAY(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         TextAnimation__uset_myFontProcessor(this, TextAnimation__uget_updateMyFontProcessor(this))
     return 0
 }

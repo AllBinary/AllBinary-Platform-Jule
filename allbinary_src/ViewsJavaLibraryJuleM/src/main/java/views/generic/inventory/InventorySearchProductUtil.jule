@@ -89,7 +89,7 @@ fn InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterf
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_itemInterface != 0)) {
+            if jr_test(jb(l_itemInterface != 0)) {
                 mut l_viewDocumentInterface := i64(TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest(l_searchRequest))
                 _ = l_viewDocumentInterface
                 if (jexc != 0) {
@@ -111,7 +111,12 @@ fn InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterf
     }
                 return l_outputStr
             } else {
-                return InventorySearchProductUtil__uget_ITEM_NOT_FOUND(this)
+                mut jret_N75985 := i64(InventorySearchProductUtil__uget_ITEM_NOT_FOUND(this))
+_ = jret_N75985
+if (jexc != 0) {
+    break
+    }
+return jret_N75985
             }
             break
         }
@@ -119,12 +124,15 @@ fn InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterf
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventorySearchProductUtil__uget_logUtil(this), jgetf_FAILURE(InventorySearchProductUtil__uget_commonStrings(this)), this, jr_str("getProduct"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(Exception__new_1(jr_str("Failed to getProduct")))
             if (jexc != 0) {
     return 0

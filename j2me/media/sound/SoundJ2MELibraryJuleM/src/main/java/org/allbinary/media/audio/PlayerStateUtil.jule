@@ -86,17 +86,20 @@ fn PlayerStateUtil__s_getInstance_0(): i64 {
 fn PlayerStateUtil__m_convert_1__pI(this: i64, p_state: i64): i64 {
     mut l_state := i64(p_state)
     _ = l_state
-        if jt(jb(l_state == Player__sget_UNREALIZED())) {
+        if jr_test(jb(l_state == Player__sget_UNREALIZED())) {
             return PlayerStateUtil__uget_UNREALIZED(this)
-        } else if jt(jb(l_state == Player__sget_REALIZED())) {
+        } else if jr_test(jb(l_state == Player__sget_REALIZED())) {
             return PlayerStateUtil__uget_REALIZED(this)
-        } else if jt(jb(l_state == Player__sget_PREFETCHED())) {
+        } else if jr_test(jb(l_state == Player__sget_PREFETCHED())) {
             return PlayerStateUtil__uget_PREFETCHED(this)
-        } else if jt(jb(l_state == Player__sget_STARTED())) {
+        } else if jr_test(jb(l_state == Player__sget_STARTED())) {
             return PlayerStateUtil__uget_STARTED(this)
-        } else if jt(jb(l_state == Player__sget_CLOSED())) {
+        } else if jr_test(jb(l_state == Player__sget_CLOSED())) {
             return PlayerStateUtil__uget_CLOSED(this)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jgetf_UNKNOWN(PlayerStateUtil__uget_commonStrings(this))
 }
 

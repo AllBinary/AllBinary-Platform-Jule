@@ -99,28 +99,34 @@ fn MouseActionScriptInputJPanel__m_set_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON1_MASK())) != 0)) {
+        if jr_test(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON1_MASK())) != 0)) {
             jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button1JCheckBox(this), 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button1JCheckBox(this), 0)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON2_MASK())) != 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON2_MASK())) != 0)) {
             jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button2JCheckBox(this), 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button2JCheckBox(this), 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setText_1__hS(MouseActionScriptInputJPanel__uget_mouseDelayJTextField(this), jr_strOfLong(jm_getTime_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this))))
         if (jexc != 0) {
     return 0
@@ -150,12 +156,15 @@ fn MouseActionScriptInputJPanel__m_updateInputType_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) {
             jm_setInputRobotInterface_1__hU(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this), jm_get_1__hS(InputRobotFactory__s_getInstance_0(), l_selectedItem))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MouseActionScriptInputJPanel__m_update_0(this: i64): i64 {
@@ -163,7 +172,7 @@ fn MouseActionScriptInputJPanel__m_update_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_setTime_1__hU(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this), Integer__s_valueOfString_1(jm_getText_0(MouseActionScriptInputJPanel__uget_mouseDelayJTextField(this))))
+        jm_setTime_1__hI(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this), jm_intValue_0(Integer__s_valueOfString_1(jm_getText_0(MouseActionScriptInputJPanel__uget_mouseDelayJTextField(this)))))
         if (jexc != 0) {
     return 0
     }
@@ -171,8 +180,8 @@ fn MouseActionScriptInputJPanel__m_update_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isSelected_0(MouseActionScriptInputJPanel__uget_button1JCheckBox(this))) {
-            if jt(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON1_MASK())) == 0)) {
+        if jr_test(jm_isSelected_0(MouseActionScriptInputJPanel__uget_button1JCheckBox(this))) {
+            if jr_test(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON1_MASK())) == 0)) {
                 jm_setButtonClicks_1__hI(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this), (jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) | InputEvent__sget_BUTTON1_MASK()))
                 if (jexc != 0) {
     return 0
@@ -182,8 +191,11 @@ fn MouseActionScriptInputJPanel__m_update_0(this: i64): i64 {
     return 0
     }
             }
-        } else {
-            if jt(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON1_MASK())) != 0)) {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
+            if jr_test(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON1_MASK())) != 0)) {
                 jm_setButtonClicks_1__hI(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this), (jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) ^ InputEvent__sget_BUTTON1_MASK()))
                 if (jexc != 0) {
     return 0
@@ -193,9 +205,15 @@ fn MouseActionScriptInputJPanel__m_update_0(this: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
-        if jt(jm_isSelected_0(MouseActionScriptInputJPanel__uget_button2JCheckBox(this))) {
-            if jt(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON2_MASK())) == 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_isSelected_0(MouseActionScriptInputJPanel__uget_button2JCheckBox(this))) {
+            if jr_test(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON2_MASK())) == 0)) {
                 jm_setButtonClicks_1__hI(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this), (jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) | InputEvent__sget_BUTTON2_MASK()))
                 if (jexc != 0) {
     return 0
@@ -205,8 +223,11 @@ fn MouseActionScriptInputJPanel__m_update_0(this: i64): i64 {
     return 0
     }
             }
-        } else {
-            if jt(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON2_MASK())) != 0)) {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
+            if jr_test(jb(((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) & InputEvent__sget_BUTTON2_MASK())) != 0)) {
                 jm_setButtonClicks_1__hI(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this), (jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) ^ InputEvent__sget_BUTTON2_MASK()))
                 if (jexc != 0) {
     return 0
@@ -216,29 +237,41 @@ fn MouseActionScriptInputJPanel__m_update_0(this: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_mouseXString := i64(jm_getText_0(MouseActionScriptInputJPanel__uget_mouseXJTextField(this)))
         _ = l_mouseXString
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseXString))) && jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseXString)))) {
+        if jr_test(jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseXString))) && jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseXString)))) {
             jsetf_x(jm_getPoint_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)), Integer__s_parseInt_1__hS(l_mouseXString))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_mouseYString := i64(jm_getText_0(MouseActionScriptInputJPanel__uget_mouseYJTextField(this)))
         _ = l_mouseYString
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseYString))) && jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseYString)))) {
+        if jr_test(jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseYString))) && jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseYString)))) {
             jsetf_y(jm_getPoint_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)), Integer__s_parseInt_1__hS(l_mouseYString))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_log_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this))
         if (jexc != 0) {
     return 0

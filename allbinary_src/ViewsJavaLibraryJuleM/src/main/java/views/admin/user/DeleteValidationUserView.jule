@@ -53,12 +53,15 @@ fn DeleteValidationUserView__init_1(this: i64, p_transformInfoInterface: i64): i
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(DeleteValidationUserView__uget_logUtil(this), jr_concat(jr_str("User Name: "), DeleteValidationUserView__uget_userName(this)), this, jgetf_CONSTRUCTOR(DeleteValidationUserView__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn DeleteValidationUserView__new_1(p_transformInfoInterface: i64): i64 {
@@ -73,30 +76,54 @@ fn DeleteValidationUserView__new_1(p_transformInfoInterface: i64): i64 {
 }
 fn DeleteValidationUserView__m_isValid_0(this: i64): i64 {
         for {
-            if jt(jb(jm_isValid_1__hS(UserName__s_getInstance_0(), DeleteValidationUserView__uget_userName(this)) == 1)) {
+            if jr_test(jb(jm_isValid_1__hS(UserName__s_getInstance_0(), DeleteValidationUserView__uget_userName(this)) == Boolean__s_valueOf_1__hZ(1))) {
                 DeleteValidationUserView__uset_user(this, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), DeleteValidationUserView__uget_userName(this)))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(DeleteValidationUserView__uget_user(this) == 0)) {
-                    return 0
+                if jr_test(jb(DeleteValidationUserView__uget_user(this) == 0)) {
+                    mut jret_N73845 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N73845
+if (jexc != 0) {
+    break
+    }
+return jret_N73845
                 }
-            } else {
-                return 0
+                if (jexc != 0) {
+    break
+    }
+            } else if jexc == 0 {
+                mut jret_N73731 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N73731
+if (jexc != 0) {
+    break
+    }
+return jret_N73731
             }
-            return 1
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N73871 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N73871
+if (jexc != 0) {
+    break
+    }
+return jret_N73871
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(DeleteValidationUserView__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(DeleteValidationUserView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -110,35 +137,49 @@ fn DeleteValidationUserView__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_isValid_1__hS(UserName__s_getInstance_0(), DeleteValidationUserView__uget_userName(this)) == 1)) {
+            if jr_test(jb(jm_isValid_1__hS(UserName__s_getInstance_0(), DeleteValidationUserView__uget_userName(this)) == Boolean__s_valueOf_1__hZ(1))) {
                 DeleteValidationUserView__uset_user(this, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), DeleteValidationUserView__uget_userName(this)))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(DeleteValidationUserView__uget_user(this) == 0)) {
+                if jr_test(jb(DeleteValidationUserView__uget_user(this) == 0)) {
                     jm_append_1__hS(l_stringBuffer, jr_str("User does not exist.<br />"))
                 if (jexc != 0) {
     break
     }
                 }
-            } else {
+                if (jexc != 0) {
+    break
+    }
+            } else if jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jr_str("User Name is not valid.<br />"))
                 if (jexc != 0) {
     break
     }
             }
-            return jm_toString_0(l_stringBuffer)
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N74362 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N74362
+if (jexc != 0) {
+    break
+    }
+return jret_N74362
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(DeleteValidationUserView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_str("Error Validating Form")
         }
         if (jexc != 0) {

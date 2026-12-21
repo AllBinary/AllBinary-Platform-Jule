@@ -53,7 +53,7 @@ fn DomNodeHelper__s_getFirstChildElement_1__pO(p_parentNode: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_node != 0)) && jt(jb(jm_getNodeType_0(l_node) != Node__sget_ELEMENT_NODE())))) {
+        if jr_test(jb(jt(jb(l_node != 0)) && jt(jb(jm_getNodeType_0(l_node) != Node__sget_ELEMENT_NODE())))) {
             mut l_nodeList := i64(jm_getChildNodes_0(l_parentNode))
             _ = l_nodeList
             if (jexc != 0) {
@@ -62,29 +62,35 @@ fn DomNodeHelper__s_getFirstChildElement_1__pO(p_parentNode: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N68393 := true
-_ = jfirst_N68393
+                mut jfirst_N68396 := true
+_ = jfirst_N68396
                 for {
-                    if (!jfirst_N68393) {
+                    if (!jfirst_N68396) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68393 = false
-                    if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                    jfirst_N68396 = false
+                    if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                         break
                     }
                 l_node = jm_item_1__hI(l_nodeList, l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getNodeType_0(l_node) == 1)) {
+                if jr_test(jb(jm_getNodeType_0(l_node) == 1)) {
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_node
 }
 fn DomNodeHelper__s_getTextNodeValue_1__pO(p_node: i64): i64 {
@@ -96,7 +102,7 @@ fn DomNodeHelper__s_getTextNodeValue_1__pO(p_node: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_nodeTextNode != 0)) {
+        if jr_test(jb(l_nodeTextNode != 0)) {
             return jm_getNodeValue_0(l_nodeTextNode)
         } else {
             return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
@@ -133,14 +139,14 @@ fn DomNodeHelper__s_getTextNodesValue_1__pO(p_node: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69067 := true
-_ = jfirst_N69067
+            mut jfirst_N69081 := true
+_ = jfirst_N69081
             for {
-                if (!jfirst_N69067) {
+                if (!jfirst_N69081) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69067 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N69081 = false
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                     break
                 }
             mut l_nodeTextNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -148,14 +154,17 @@ _ = jfirst_N69067
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getNodeType_0(l_nodeTextNode) == Node__sget_TEXT_NODE())) {
-                if jt(jb(l_nodeTextNode != 0)) {
+            if jr_test(jb(jm_getNodeType_0(l_nodeTextNode) == Node__sget_TEXT_NODE())) {
+                if jr_test(jb(l_nodeTextNode != 0)) {
                     jm_append_1__hU(l_stringBuffer, jm_getNodeValue_0(l_nodeTextNode))
                     if (jexc != 0) {
     break
     }
                 }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

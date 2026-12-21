@@ -70,13 +70,16 @@ fn AbstractInputAutomationWorker__m_setRunning_1__pZ(this: i64, p_running: i64):
     return 0
 }
 fn AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0(this: i64): i64 {
-        if jt(jb(jt(jb(AbstractInputAutomationWorker__uget_captureThread(this) != 0)) && jt((jb(jt(jb(jt(jb(jt(jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread(this))) || jt(jm_isRunning_0(jm_getCaptureWorker_0(this))))) || jt(jm_isRunning_0(jm_getMotionRectanglesWorker_0(this))))) || jt(jm_isRunning_0(jm_getImageComparisonWorker_0(this)))))))) {
+        if jr_test(jb(jt(jb(AbstractInputAutomationWorker__uget_captureThread(this) != 0)) && jt((jb(jt(jb(jt(jb(jt(jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread(this))) || jt(jm_isRunning_0(jm_getCaptureWorker_0(this))))) || jt(jm_isRunning_0(jm_getMotionRectanglesWorker_0(this))))) || jt(jm_isRunning_0(jm_getImageComparisonWorker_0(this)))))))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn AbstractInputAutomationWorker__m_startDataWorkers_0(this: i64): i64 {
-        if jt(jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this))) {
+        if jr_test(jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this))) {
             AbstractInputAutomationWorker__uset_captureThread(this, Thread__new_1(jm_getCaptureWorker_0(this)))
             if (jexc != 0) {
     return 0
@@ -90,10 +93,13 @@ fn AbstractInputAutomationWorker__m_startDataWorkers_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbstractInputAutomationWorker__m_waitForDataWorkers_0(this: i64): i64 {
-        for jt(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this)) {
+        for jr_test(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this)) {
             jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this), jr_str("Waiting"), this, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)))
             if (jexc != 0) {
     break
@@ -137,7 +143,7 @@ fn AbstractInputAutomationWorker__m_run_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            for jt(jm_isRunning_0(this)) {
+            for jr_test(jm_isRunning_0(this)) {
                 jm_setStartTimeTNT_0(l_timeHelper)
                 if (jexc != 0) {
     break

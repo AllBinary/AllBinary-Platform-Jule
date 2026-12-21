@@ -71,7 +71,7 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: i64, p_origi
     _ = l_image
     mut l_totalAngle := i64(p_totalAngle)
     _ = l_totalAngle
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             mut l_j2seImage := i64(l_image)
             _ = l_j2seImage
             mut l_newBufferedImage := i64(jm_getImage_0(l_j2seImage))
@@ -81,14 +81,14 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: i64, p_origi
     }
             mut l_originalAwtImage := i64(0)
             _ = l_originalAwtImage
-            if jt(jm_isMutable_0(l_originalImage)) {
+            if jr_test(jm_isMutable_0(l_originalImage)) {
                 mut l_originalJ2SEImage := i64(l_originalImage)
                 _ = l_originalJ2SEImage
                 l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage)
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 mut l_originalJ2SEImage := i64(l_originalImage)
                 _ = l_originalJ2SEImage
                 l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage)
@@ -96,16 +96,22 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: i64, p_origi
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_rotateImage_3__hOOI__xImage_BufferedImage_int(ImageRotationUtil__uget_imageJ2SERotationUtil(this), l_originalAwtImage, l_newBufferedImage, l_totalAngle)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             PreLogUtil__s_putOE_4__hSOSO(jr_str("Not Mutable"), this, jr_str("getRotatedImage"), Exception__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_originalImage: i64, p_rotationInDegrees: i64): i64 {
@@ -118,17 +124,17 @@ fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_origi
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             mut l_originalAwtImage := i64(0)
             _ = l_originalAwtImage
-            if jt(jm_isMutable_0(l_originalImage)) {
+            if jr_test(jm_isMutable_0(l_originalImage)) {
                 mut l_originalJ2SEImage := i64(l_originalImage)
                 _ = l_originalJ2SEImage
                 l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage)
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 mut l_originalJ2SEImage := i64(l_originalImage)
                 _ = l_originalJ2SEImage
                 l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage)
@@ -136,6 +142,9 @@ fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_origi
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             mut l_j2seImage := i64(l_image)
             _ = l_j2seImage
             mut l_newBufferedImage := i64(jm_getImage_0(l_j2seImage))
@@ -149,12 +158,15 @@ fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_origi
     return 0
     }
             return l_image
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

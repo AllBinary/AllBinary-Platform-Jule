@@ -94,12 +94,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to retrieve current location"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StoreFrontTag__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontTag__uget_commonStrings(this)), this, jr_str("getCurrentLocation()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {
@@ -140,12 +143,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to retrieve current home location"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StoreFrontTag__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontTag__uget_commonStrings(this)), this, jr_str("getCurrentHomeLocation()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {
@@ -155,7 +161,7 @@ _ = l_e
 }
 fn StoreFrontTag__m_doStartTag_0(this: i64): i64 {
         for {
-            if jt(jb(StoreFrontTag__uget_command(this) != 0)) {
+            if jr_test(jb(StoreFrontTag__uget_command(this) != 0)) {
                 StoreFrontTag__uset_propertiesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
@@ -164,18 +170,24 @@ fn StoreFrontTag__m_doStartTag_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hS(StoreFrontTag__uget_command(this), GLOBALS2__sget_GETCURRENTLOCATION()) == 0)) {
-                    jm_print_1__hO(jm_getOut_0(StoreFrontTag__uget_pageContext(this)), jm_getCurrentLocation_0(this))
+                if jr_test(jb(jm_compareTo_1__hS(StoreFrontTag__uget_command(this), GLOBALS2__sget_GETCURRENTLOCATION()) == 0)) {
+                    jm_print_1__hS(jm_getOut_0(StoreFrontTag__uget_pageContext(this)), jm_getCurrentLocation_0(this))
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(StoreFrontTag__uget_command(this), GLOBALS2__sget_GETCURRENTHOMELOCATION()) == 0)) {
-                    jm_print_1__hO(jm_getOut_0(StoreFrontTag__uget_pageContext(this)), jm_getCurrentHomeLocation_0(this))
+                } else if jr_test(jb(jm_compareTo_1__hS(StoreFrontTag__uget_command(this), GLOBALS2__sget_GETCURRENTHOMELOCATION()) == 0)) {
+                    jm_print_1__hS(jm_getOut_0(StoreFrontTag__uget_pageContext(this)), jm_getCurrentHomeLocation_0(this))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             return StoreFrontTag__uget_SKIP_BODY(this)
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {

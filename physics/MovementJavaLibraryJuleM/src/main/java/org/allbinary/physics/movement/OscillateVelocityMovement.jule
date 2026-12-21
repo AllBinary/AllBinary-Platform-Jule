@@ -60,24 +60,30 @@ fn OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(OscillateVelocityMovement__uget_oscillate(this) < OscillateVelocityMovement__uget_oscillateMin(this))) {
+        if jr_test(jb(OscillateVelocityMovement__uget_oscillate(this) < OscillateVelocityMovement__uget_oscillateMin(this))) {
             OscillateVelocityMovement__uset_oscillatePositive(this, 1)
-        } else if jt(jb(OscillateVelocityMovement__uget_oscillate(this) > OscillateVelocityMovement__uget_oscillateMax(this))) {
+        } else if jr_test(jb(OscillateVelocityMovement__uget_oscillate(this) > OscillateVelocityMovement__uget_oscillateMax(this))) {
             OscillateVelocityMovement__uset_oscillatePositive(this, 0)
         }
-        if jt(OscillateVelocityMovement__uget_oscillatePositive(this)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(OscillateVelocityMovement__uget_oscillatePositive(this)) {
             OscillateVelocityMovement__uset_oscillate(this, ji(OscillateVelocityMovement__uget_oscillate(this) + 1))
             jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 2000)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             OscillateVelocityMovement__uset_oscillate(this, ji(OscillateVelocityMovement__uget_oscillate(this) - 1))
             jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 2000)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

@@ -93,19 +93,22 @@ fn ResourceLoadingLevelFactory__m_getLevelString_1__pI(this: i64, p_level: i64):
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N66737 := true
-_ = jfirst_N66737
+            mut jfirst_N66747 := true
+_ = jfirst_N66747
             for {
-                if (!jfirst_N66737) {
+                if (!jfirst_N66747) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66737 = false
-                if (!jt(jb(l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this))))) {
+                jfirst_N66747 = false
+                if (!jr_test(jb(l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this))))) {
                     break
                 }
-            if jt(jb(l_level == jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index)))) {
+            if jr_test(jb(l_level == jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index)))) {
                 return jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index))
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

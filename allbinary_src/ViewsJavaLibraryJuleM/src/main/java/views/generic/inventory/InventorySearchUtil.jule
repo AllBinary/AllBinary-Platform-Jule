@@ -98,12 +98,15 @@ fn InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest(this: i64, 
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil(this), jr_concat(jr_str("Number Of Items Found: "), jr_strOfLong(jm_size_0(l_column))), this, jr_str("search"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_subStoreVector := i64(jm_getSubStores_0(l_storeFrontInterface))
         _ = l_subStoreVector
         if (jexc != 0) {
@@ -117,14 +120,14 @@ fn InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest(this: i64, 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N79854 := true
-_ = jfirst_N79854
+            mut jfirst_N79860 := true
+_ = jfirst_N79860
             for {
-                if (!jfirst_N79854) {
+                if (!jfirst_N79860) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N79854 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N79860 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_subStore := i64(jm_get_1__hI(l_subStoreVector, l_index))
@@ -146,12 +149,15 @@ _ = jfirst_N79854
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil(this), jr_concat(jr_str("Number Of Items Found Including SubStores: "), jr_strOfLong(jm_size_0(l_column))), this, jr_str("search"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_column
 }
 fn InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node(this: i64, p_viewDocumentInterface: i64, p_inventoryNode: i64): i64 {
@@ -172,12 +178,15 @@ fn InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node(
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil(this), jr_concat(jr_str("No Results Xml: "), l_success), this, jr_str("search"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_success
 }
 fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(this: i64, p_abeClientInformation: i64, p_searchRequest: i64, p_column: i64): i64 {
@@ -220,21 +229,24 @@ fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchR
             if (jexc != 0) {
     break
     }
-            mut l_keyword := i64(jm_all_1__hO__xString(Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_get_1__hS(l_columnValueHashMap, jgetf_KEYWORDS(InventorySearchUtil__uget_basicItemData(this)))))
+            mut l_keyword := i64(jm_all_1__hS(Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_get_1__hS(l_columnValueHashMap, jgetf_KEYWORDS(InventorySearchUtil__uget_basicItemData(this)))))
             _ = l_keyword
             if (jexc != 0) {
     break
     }
-            if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_keyword)) {
+            if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_keyword)) {
                 return 0
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_startPage >= 0)) {
-                if jt(jb(l_pageLength == 0)) {
+            if jr_test(jb(l_startPage >= 0)) {
+                if jr_test(jb(l_pageLength == 0)) {
                     l_pageLength = SearchData__sget_DEFAULT_PAGE_LENGTH()
                 }
                 mut l_MAXPAGES := i64(100)
@@ -254,7 +266,7 @@ fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchR
                 if (jexc != 0) {
     break
     }
-                l_keyword = jm_toUpperCase_0(l_keyword)
+                l_keyword = jr_keep(l_keyword, jm_toUpperCase_0(l_keyword))
                 if (jexc != 0) {
     break
     }
@@ -282,12 +294,15 @@ fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchR
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getFileBaseName_0(l_searchRequest) != 0)) {
+                if jr_test(jb(jm_getFileBaseName_0(l_searchRequest) != 0)) {
                     jm_appendChild_1__hU(l_inventoryNode, jm_getFileBaseNameNode_1__hU(l_searchRequest, jm_getDoc_0(l_viewDocumentInterface)))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 mut l_currentPage := i64((-1))
                 _ = l_currentPage
                 mut l_size := i64(jm_size_0(l_column))
@@ -298,14 +313,14 @@ fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchR
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N82185 := true
-_ = jfirst_N82185
+                    mut jfirst_N82248 := true
+_ = jfirst_N82248
                     for {
-                        if (!jfirst_N82185) {
+                        if (!jfirst_N82248) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N82185 = false
-                        if (!jt(jb(l_index < l_size))) {
+                        jfirst_N82248 = false
+                        if (!jr_test(jb(l_index < l_size))) {
                             break
                         }
                     mut l_product := i64(jr_newString1(jm_get_1__hI(l_column, l_index)))
@@ -323,12 +338,12 @@ _ = jfirst_N82185
                     if (jexc != 0) {
     break
     }
-                    l_keywords = jm_toUpperCase_0(l_keywords)
+                    l_keywords = jr_keep(l_keywords, jm_toUpperCase_0(l_keywords))
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jm_indexOf_1__hS(l_keywords, l_keyword) != (-1))) {
-                        if jt(jb(jt(jb(ji(l_currentPage + 1) >= l_startPage)) && jt(jb(ji(l_currentPage + 1) <= l_endPage)))) {
+                    if jr_test(jb(jm_indexOf_1__hS(l_keywords, l_keyword) != (-1))) {
+                        if jr_test(jb(jt(jb(ji(l_currentPage + 1) >= l_startPage)) && jt(jb(ji(l_currentPage + 1) <= l_endPage)))) {
                             mut l_itemNode := i64(jm_toXmlNode_1__hU(BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()), jm_getDoc_0(l_viewDocumentInterface)))
                             _ = l_itemNode
                             if (jexc != 0) {
@@ -343,10 +358,13 @@ _ = jfirst_N82185
     break
     }
                         }
-                        l_currentPage = ji((jidiv((ji(l_numberOfResults + 1)), l_pageLength)) - 1)
+                        l_currentPage = jr_keep(l_currentPage, ji((jidiv((ji(l_numberOfResults + 1)), l_pageLength)) - 1))
+                        if (jexc != 0) {
+    break
+    }
                         l_numberOfResultsOnCurrentPage = ji(l_numberOfResultsOnCurrentPage + 1)
-                        if jt(jb(l_lastPage < l_currentPage)) {
-                            if jt(jb(jt(jb(l_currentPage >= l_startPage)) && jt(jb(l_currentPage <= l_endPage)))) {
+                        if jr_test(jb(l_lastPage < l_currentPage)) {
+                            if jr_test(jb(jt(jb(l_currentPage >= l_startPage)) && jt(jb(l_currentPage <= l_endPage)))) {
                                 jm_appendChild_1__hU(l_inventoryNode, ModDomHelper__s_createNameValueNodes_3__hUSS(jm_getDoc_0(l_viewDocumentInterface), SearchData__sget_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE(), jm_toString_0(Integer__new_1(l_numberOfResultsOnCurrentPage))))
                                 if (jexc != 0) {
     break
@@ -360,11 +378,11 @@ _ = jfirst_N82185
     break
     }
                                 l_savedPagesInRange = ji(l_savedPagesInRange + 1)
-                                l_viewDocumentInterface = TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest(l_searchRequest)
+                                l_viewDocumentInterface = jr_keep(l_viewDocumentInterface, TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest(l_searchRequest))
                                 if (jexc != 0) {
     break
     }
-                                l_inventoryNode = jm_createElement_1__hS(jm_getDoc_0(l_viewDocumentInterface), InventoryData__sget_INVENTORY())
+                                l_inventoryNode = jr_keep(l_inventoryNode, jm_createElement_1__hS(jm_getDoc_0(l_viewDocumentInterface), InventoryData__sget_INVENTORY()))
                                 if (jexc != 0) {
     break
     }
@@ -376,27 +394,33 @@ _ = jfirst_N82185
                                 if (jexc != 0) {
     break
     }
-                                if jt(jb(jm_getFileBaseName_0(l_searchRequest) != 0)) {
+                                if jr_test(jb(jm_getFileBaseName_0(l_searchRequest) != 0)) {
                                     jm_appendChild_1__hU(l_inventoryNode, jm_getFileBaseNameNode_1__hU(l_searchRequest, jm_getDoc_0(l_viewDocumentInterface)))
                                     if (jexc != 0) {
     break
     }
                                 }
+                                if (jexc != 0) {
+    break
+    }
                             }
                             l_lastPage = l_currentPage
                             l_numberOfResultsOnCurrentPage = 0
                         }
                         l_numberOfResults = ji(l_numberOfResults + 1)
-                        if jt(jb(l_lastPage >= ji(l_MAXPAGES - 1))) {
+                        if jr_test(jb(l_lastPage >= ji(l_MAXPAGES - 1))) {
                             break
                         }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jb(l_numberOfResultsOnCurrentPage > 0)) && jt((jb(jt(jb(ji(l_currentPage + 1) >= l_startPage)) && jt(jb(ji(l_currentPage + 1) <= l_endPage))))))) {
+                if jr_test(jb(jt(jb(l_numberOfResultsOnCurrentPage > 0)) && jt((jb(jt(jb(ji(l_currentPage + 1) >= l_startPage)) && jt(jb(ji(l_currentPage + 1) <= l_endPage))))))) {
                     jm_appendChild_1__hU(l_inventoryNode, ModDomHelper__s_createNameValueNodes_3__hUSS(jm_getDoc_0(l_viewDocumentInterface), SearchData__sget_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE(), jm_toString_0(Integer__new_1(ji(l_numberOfResultsOnCurrentPage - 1)))))
                     if (jexc != 0) {
     break
@@ -411,26 +435,26 @@ _ = jfirst_N82185
     }
                     l_savedPagesInRange = ji(l_savedPagesInRange + 1)
                 }
-                if jt(jb(l_numberOfResultsOnCurrentPage > 0)) {
+                if jr_test(jb(l_numberOfResultsOnCurrentPage > 0)) {
                     l_lastPage = ji(l_lastPage + 1)
                 }
-                if jt(jb(l_endPage > ji(l_MAXPAGES - 1))) {
+                if jr_test(jb(l_endPage > ji(l_MAXPAGES - 1))) {
                     l_endPage = ji(l_MAXPAGES - 1)
                 }
                 {
                     mut l_index := i64(l_startPage)
                 _ = l_index
-                    mut jfirst_N84147 := true
-_ = jfirst_N84147
+                    mut jfirst_N84325 := true
+_ = jfirst_N84325
                     for {
-                        if (!jfirst_N84147) {
+                        if (!jfirst_N84325) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N84147 = false
-                        if (!jt(jb(l_index <= l_endPage))) {
+                        jfirst_N84325 = false
+                        if (!jr_test(jb(l_index <= l_endPage))) {
                             break
                         }
-                    if jt(jb(l_index <= l_lastPage)) {
+                    if jr_test(jb(l_index <= l_lastPage)) {
                         mut l_tempDocument := i64(jr_aget(l_documents, l_index))
                         _ = l_tempDocument
                         if (jexc != 0) {
@@ -447,14 +471,14 @@ _ = jfirst_N84147
                         {
                             mut l_pageIndex := i64(0)
                         _ = l_pageIndex
-                            mut jfirst_N84462 := true
-_ = jfirst_N84462
+                            mut jfirst_N84656 := true
+_ = jfirst_N84656
                             for {
-                                if (!jfirst_N84462) {
+                                if (!jfirst_N84656) {
                                     l_pageIndex = ji(l_pageIndex + 1)
                                 }
-                                jfirst_N84462 = false
-                                if (!jt(jb(l_pageIndex <= l_lastPage))) {
+                                jfirst_N84656 = false
+                                if (!jr_test(jb(l_pageIndex <= l_lastPage))) {
                                     break
                                 }
                             jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
@@ -465,8 +489,8 @@ _ = jfirst_N84462
                             if (jexc != 0) {
     break
     }
-                            if jt(jb(jm_length_0(l_stringBuffer) > 0)) {
-                                if jt(jb(l_pageIndex != 0)) {
+                            if jr_test(jb(jm_length_0(l_stringBuffer) > 0)) {
+                                if jr_test(jb(l_pageIndex != 0)) {
                                     jm_append_1__hS(l_stringBuffer, jr_strOfLong(l_pageIndex))
                                     if (jexc != 0) {
     break
@@ -476,12 +500,15 @@ _ = jfirst_N84462
                                 if (jexc != 0) {
     break
     }
-                            } else {
+                            } else if jexc == 0 {
                                 jm_appendChild_1__hU(jr_aget(l_inventoryNodes, l_index), ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String(l_tempDocument, SearchData__sget_PAGE_INFO(), jr_strOfLong(l_pageIndex), SearchData__sget_SEARCH()))
                                 if (jexc != 0) {
     break
     }
                             }
+                            if (jexc != 0) {
+    break
+    }
                             }
                         }
                         if (jexc != 0) {
@@ -502,7 +529,7 @@ _ = jfirst_N84462
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_savedPagesInRange == 0)) {
+                if jr_test(jb(l_savedPagesInRange == 0)) {
                     mut l_result := i64(jm_getNoResults_2__hOO__xTransformDocumentInterface_Node(this, l_viewDocumentInterface, l_inventoryNode))
                     _ = l_result
                     if (jexc != 0) {
@@ -523,12 +550,15 @@ _ = jfirst_N84462
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventorySearchUtil__uget_logUtil(this), jgetf_FAILURE(InventorySearchUtil__uget_commonStrings(this)), this, jr_str("search"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

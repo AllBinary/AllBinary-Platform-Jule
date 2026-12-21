@@ -73,11 +73,11 @@ fn PooledThread__m_run_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        for jt(1) {
+        for jr_test(1) {
             mut l_task2 := i64(jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this)))
             _ = l_task2
             for {
-                l_task2 = jm_getTask_0(PooledThread__uget_threadPool(this))
+                l_task2 = jr_keep(l_task2, jm_getTask_0(PooledThread__uget_threadPool(this)))
                 if (jexc != 0) {
     break
     }
@@ -106,9 +106,12 @@ _ = l_ex
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this)))) {
+            if jr_test(jb(l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this)))) {
                 break
             }
+            if (jexc != 0) {
+    break
+    }
             for {
                 jm_run_0(l_task2)
                 if (jexc != 0) {

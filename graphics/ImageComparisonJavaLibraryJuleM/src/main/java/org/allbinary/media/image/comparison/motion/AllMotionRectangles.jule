@@ -77,14 +77,14 @@ fn AllMotionRectangles__m_createMotionRectangles_1__pO__xImageComparisonResult(t
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68443 := true
-_ = jfirst_N68443
+            mut jfirst_N68445 := true
+_ = jfirst_N68445
             for {
-                if (!jfirst_N68443) {
+                if (!jfirst_N68445) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68443 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N68445 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_pixelDelta := i64(jm_get_1__hI(l_vector, l_index))
@@ -119,14 +119,14 @@ fn AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO__xPixelDe
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68760 := true
-_ = jfirst_N68760
+            mut jfirst_N68769 := true
+_ = jfirst_N68769
             for {
-                if (!jfirst_N68760) {
+                if (!jfirst_N68769) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68760 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N68769 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_motionRectangle := i64(jm_get_1__hI(l_vector, l_index))
@@ -134,7 +134,7 @@ _ = jfirst_N68760
             if (jexc != 0) {
     break
     }
-            if jt(AllMotionRectangles__u_shouldPixelDeltaPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta(this, l_motionRectangle, l_pixelDelta)) {
+            if jr_test(AllMotionRectangles__u_shouldPixelDeltaPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta(this, l_motionRectangle, l_pixelDelta)) {
                 mut l_newWidth := i64(ji(jm_getX_0(jm_getPoint_0(l_pixelDelta)) - jgetf_x(jm_getRectangle_0(l_motionRectangle))))
                 _ = l_newWidth
                 if (jexc != 0) {
@@ -145,24 +145,33 @@ _ = jfirst_N68760
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_newWidth < jgetf_width(jm_getRectangle_0(l_motionRectangle)))) {
+                if jr_test(jb(l_newWidth < jgetf_width(jm_getRectangle_0(l_motionRectangle)))) {
                     l_newWidth = jgetf_width(jm_getRectangle_0(l_motionRectangle))
                     if (jexc != 0) {
     break
     }
                 }
-                if jt(jb(l_newHeight < jgetf_height(jm_getRectangle_0(l_motionRectangle)))) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jb(l_newHeight < jgetf_height(jm_getRectangle_0(l_motionRectangle)))) {
                     l_newHeight = jgetf_height(jm_getRectangle_0(l_motionRectangle))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_setSize_2__hII(jm_getRectangle_0(l_motionRectangle), l_newWidth, l_newHeight)
                 if (jexc != 0) {
     break
     }
                 return 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -173,7 +182,7 @@ _ = jfirst_N68760
 fn AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDelta(this: i64, p_pixelDelta: i64): i64 {
     mut l_pixelDelta := i64(p_pixelDelta)
     _ = l_pixelDelta
-        if jt(jnot(AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO__xPixelDelta(this, l_pixelDelta))) {
+        if jr_test(jnot(AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO__xPixelDelta(this, l_pixelDelta))) {
             mut l_newRectangle := i64(Rectangle__new_4(jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), 1, 1))
             _ = l_newRectangle
             if (jexc != 0) {
@@ -193,6 +202,9 @@ fn AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDelta(thi
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta(this: i64, p_motionRectangle: i64, p_pixelDelta: i64): i64 {
@@ -202,16 +214,22 @@ fn AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionR
     _ = l_pixelDelta
         mut l_isPixelLeftOfTheRectangle := i64(0)
         _ = l_isPixelLeftOfTheRectangle
-        if jt(jb(jgetf_y(jm_getRectangle_0(l_motionRectangle)) > jm_getY_0(jm_getPoint_0(l_pixelDelta)))) {
+        if jr_test(jb(jgetf_y(jm_getRectangle_0(l_motionRectangle)) > jm_getY_0(jm_getPoint_0(l_pixelDelta)))) {
             jthrow(Exception__new_1(jr_str("PixelAboveTheRectangle")))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jgetf_x(jm_getRectangle_0(l_motionRectangle)) > jm_getX_0(jm_getPoint_0(l_pixelDelta)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jgetf_x(jm_getRectangle_0(l_motionRectangle)) > jm_getX_0(jm_getPoint_0(l_pixelDelta)))) {
             l_isPixelLeftOfTheRectangle = 1
         }
-        if jt(jnot(l_isPixelLeftOfTheRectangle)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(l_isPixelLeftOfTheRectangle)) {
             return jm_isPixelDeltaLikelyPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta(this, l_motionRectangle, l_pixelDelta)
         }
         return 0
@@ -241,9 +259,12 @@ fn AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO__xMotio
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_horizontalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this))) && jt(jb(l_verticalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this))))) {
+        if jr_test(jb(jt(jb(l_horizontalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this))) && jt(jb(l_verticalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this))))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 

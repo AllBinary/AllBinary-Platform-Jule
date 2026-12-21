@@ -160,22 +160,25 @@ fn StartIntermissionPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i
         {
             mut l_index := i64(ji(jr_alen(StartIntermissionPaintable__uget_lineYOffsetArray(this)) - 1))
         _ = l_index
-            mut jfirst_N83816 := true
-_ = jfirst_N83816
+            mut jfirst_N83836 := true
+_ = jfirst_N83836
             for {
-                if (!jfirst_N83816) {
+                if (!jfirst_N83836) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N83816 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N83836 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
-            if jt(StartIntermissionPaintable__uget_hasChanged(this)) {
+            if jr_test(StartIntermissionPaintable__uget_hasChanged(this)) {
                 jr_aset(StartIntermissionPaintable__uget_lastWidth(this), l_index, (jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), jr_aget(StartIntermissionPaintable__uget_stringArray(this), l_index)), 1)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             l_beginWidth = jr_aget(StartIntermissionPaintable__uget_lastWidth(this), l_index)
             if (jexc != 0) {
     break
@@ -209,14 +212,14 @@ fn StartIntermissionPaintable__m_update_0(this: i64): i64 {
         {
             mut l_index := i64(ji(jr_alen(StartIntermissionPaintable__uget_stringArray(this)) - 1))
         _ = l_index
-            mut jfirst_N84562 := true
-_ = jfirst_N84562
+            mut jfirst_N84627 := true
+_ = jfirst_N84627
             for {
-                if (!jfirst_N84562) {
+                if (!jfirst_N84627) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N84562 = false
-                if (!jt(jb(l_index >= 1))) {
+                jfirst_N84627 = false
+                if (!jr_test(jb(l_index >= 1))) {
                     break
                 }
             jr_aset(StartIntermissionPaintable__uget_stringArray(this), l_index, StartIntermissionPaintable__uget_EMPTY_STRING(this))

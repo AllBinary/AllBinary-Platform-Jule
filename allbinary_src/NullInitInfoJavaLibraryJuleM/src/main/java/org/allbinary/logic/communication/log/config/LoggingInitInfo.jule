@@ -114,19 +114,25 @@ fn LoggingInitInfo__s_setHasRead_1__pZ(p_value: i64): i64 {
 }
 fn LoggingInitInfo__s_updateIfNeeded_0(): i64 {
     LoggingInitInfo__clinit()
-        if jt(jnot(LoggingInitInfo__sget_hasRead())) {
+        if jr_test(jnot(LoggingInitInfo__sget_hasRead())) {
             LoggingInitInfo__s_read_0()
             if (jexc != 0) {
     return 0
     }
             LoggingInitInfo__sset_hasRead(1)
-            if jt(jb(LoggingInitInfo__sget_logConfigInfoList() == 0)) {
+            if jr_test(jb(LoggingInitInfo__sget_logConfigInfoList() == 0)) {
                 jthrow(Exception__new_1(jr_str("Read Failed")))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn LoggingInitInfo__m_isValid_0(this: i64): i64 {
@@ -175,14 +181,14 @@ fn LoggingInitInfo__s_getTypeList_0(): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67803 := true
-_ = jfirst_N67803
+            mut jfirst_N67814 := true
+_ = jfirst_N67814
             for {
-                if (!jfirst_N67803) {
+                if (!jfirst_N67814) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67803 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N67814 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_logConfigInfo := i64(jr_aget(jgetf_objectArray(LoggingInitInfo__sget_logConfigInfoList()), l_index))
@@ -195,12 +201,15 @@ _ = jfirst_N67803
             if (jexc != 0) {
     break
     }
-            if jt(jm_isEnabled_0(l_logConfigInfo)) {
+            if jr_test(jm_isEnabled_0(l_logConfigInfo)) {
                 jm_addAllList_1__hO__xBasicArrayList(l_allLogTypeVector, l_logTypeVector)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

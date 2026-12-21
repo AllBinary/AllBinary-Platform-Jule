@@ -81,7 +81,7 @@ fn StoreUriResolver__m_resolve_2__pSS(this: i64, p_href: i64, p_base: i64): i64 
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                 if (jexc != 0) {
     break
@@ -135,7 +135,15 @@ fn StoreUriResolver__m_resolve_2__pSS(this: i64, p_href: i64, p_base: i64): i64 
     break
     }
             }
-            return StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath))
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N72032 := i64(StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath)))
+_ = jret_N72032
+if (jexc != 0) {
+    break
+    }
+return jret_N72032
         }
         if (jexc != 0 && (jr_catch(jcid_TransformerException))) {
             mut l_e := i64(jexc)
@@ -161,7 +169,12 @@ _ = l_e
 }
 fn StoreUriResolver__m_toString_0(this: i64): i64 {
         for {
-            return jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str("{Store Name if Any}/{import url}"))
+            mut jret_N72322 := i64(jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str("{Store Name if Any}/{import url}")))
+_ = jret_N72322
+if (jexc != 0) {
+    break
+    }
+return jret_N72322
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)

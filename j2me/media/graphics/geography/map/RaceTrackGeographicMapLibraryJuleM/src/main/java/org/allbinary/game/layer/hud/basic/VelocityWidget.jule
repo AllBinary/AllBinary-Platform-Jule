@@ -129,27 +129,36 @@ fn VelocityWidget__m_set_1__pI(this: i64, p_value: i64): i64 {
         mut l_lastVelocity := i64(VelocityWidget__uget_velocity(this))
         _ = l_lastVelocity
         VelocityWidget__uset_velocity(this, l_value)
-        if jt(jb(VelocityWidget__uget_velocity(this) > VelocityWidget__uget_maxVelocity(this))) {
+        if jr_test(jb(VelocityWidget__uget_velocity(this) > VelocityWidget__uget_maxVelocity(this))) {
             VelocityWidget__uset_velocity(this, 0)
         }
-        if jt(jb(l_lastVelocity != VelocityWidget__uget_velocity(this))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(l_lastVelocity != VelocityWidget__uget_velocity(this))) {
             VelocityWidget__uset_string(this, jm_getCharArray_1__hI(VelocityWidget__uget_primitiveLongUtil(this), ji(VelocityWidget__uget_velocity(this) * 18)))
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) {
+            if jr_test(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) {
                 VelocityWidget__uset_totalDigits(this, ji(jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil(this)) + 1))
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 VelocityWidget__uset_totalDigits(this, jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             VelocityWidget__uset_myFontProcessor(this, VelocityWidget__uget_updateMyFontProcessor(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn VelocityWidget__m_reduce_1__pI(this: i64, p_value: i64): i64 {

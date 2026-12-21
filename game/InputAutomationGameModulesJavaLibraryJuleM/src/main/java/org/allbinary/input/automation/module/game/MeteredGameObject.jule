@@ -77,21 +77,21 @@ fn MeteredGameObject__init_4(this: i64, p_bufferedImage: i64, p_minX: i64, p_max
         if (jexc != 0) {
     return 0
     }
-        jm_setSize_1__hU(this, jlsub(l_maxX, l_minX))
+        jm_setSize_1__hO(this, Integer__s_valueOf_1__hI(ji(jm_intValue_0(l_maxX) - jm_intValue_0(l_minX))))
         if (jexc != 0) {
     return 0
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68025 := true
-_ = jfirst_N68025
+            mut jfirst_N68053 := true
+_ = jfirst_N68053
             for {
-                if (!jfirst_N68025) {
+                if (!jfirst_N68053) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68025 = false
-                if (!jt(jb(l_index < jr_alen(l_bufferedImage)))) {
+                jfirst_N68053 = false
+                if (!jr_test(jb(l_index < jr_alen(l_bufferedImage)))) {
                     break
                 }
             mut l_nominator := i64(GraphicsAnalysisUtil__s_getNominator_4__hOOOO(jr_aget(l_bufferedImage, l_index), jm_getMinX_0(this), jm_getMaxX_0(this), jm_getY_0(this)))
@@ -99,7 +99,7 @@ _ = jfirst_N68025
             if (jexc != 0) {
     break
     }
-            jr_aset(jm_getRatios_0(this), l_index, Double__new_1(jd(jf(l_nominator) / jf(jm_getSize_0(this)))))
+            jr_aset(jm_getRatios_0(this), l_index, Double__new_1(jd(jf(l_nominator) / jf(jl2d(jm_intValue_0(jm_getSize_0(this)))))))
             if (jexc != 0) {
     break
     }
@@ -108,28 +108,34 @@ _ = jfirst_N68025
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(0.93)))) {
+        if jr_test(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(0.93)))) {
             jm_setGood_1__hZ(this, 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setGood_1__hZ(this, 0)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), 0))))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), 0))))) {
             jm_setDropping_1__hZ(this, 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setDropping_1__hZ(this, 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MeteredGameObject__new_4(p_bufferedImage: i64, p_minX: i64, p_maxX: i64, p_y: i64): i64 {
@@ -185,26 +191,29 @@ fn MeteredGameObject__m_toString_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69082 := true
-_ = jfirst_N69082
+            mut jfirst_N69154 := true
+_ = jfirst_N69154
             for {
-                if (!jfirst_N69082) {
+                if (!jfirst_N69154) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69082 = false
-                if (!jt(jb(l_index < jr_alen(jm_getRatios_0(this))))) {
+                jfirst_N69154 = false
+                if (!jr_test(jb(l_index < jr_alen(jm_getRatios_0(this))))) {
                     break
                 }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(jr_aget(jm_getRatios_0(this), l_index)))
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_index < ji(jr_alen(jm_getRatios_0(this)) - 1))) {
+            if jr_test(jb(l_index < ji(jr_alen(jm_getRatios_0(this)) - 1))) {
                 jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

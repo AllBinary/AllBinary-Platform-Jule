@@ -53,7 +53,7 @@ fn SelectAdvancedRTSLayerVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64)
     _ = l_anyType
         mut l_selectedLayer := i64(l_anyType)
         _ = l_selectedLayer
-        if jt(jb(jt(jb(l_selectedLayer != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) && jt(jb(jm_getType_0(l_selectedLayer) == BuildingLayer__s_getStaticType_0())))) {
+        if jr_test(jb(jt(jb(l_selectedLayer != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) && jt(jb(jm_getType_0(l_selectedLayer) == BuildingLayer__s_getStaticType_0())))) {
             mut l_rtsGameLayer := i64(l_selectedLayer)
             _ = l_rtsGameLayer
             mut l_assignWaypointsUtil := i64(AssignWaypointsUtil__s_getInstance_0())
@@ -73,21 +73,21 @@ fn SelectAdvancedRTSLayerVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64)
             {
                 mut l_index := i64(ji(jm_size_0(l_list) - 1))
             _ = l_index
-                mut jfirst_N78945 := true
-_ = jfirst_N78945
+                mut jfirst_N78956 := true
+_ = jfirst_N78956
                 for {
-                    if (!jfirst_N78945) {
+                    if (!jfirst_N78956) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N78945 = false
-                    if (!jt(jb(l_index >= 0))) {
+                    jfirst_N78956 = false
+                    if (!jr_test(jb(l_index >= 0))) {
                         break
                     }
                 l_currentRTSLayer = jm_get_1__hI(l_list, l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getType_0(l_currentRTSLayer) == UnitLayer__s_getStaticType_0())) {
+                if jr_test(jb(jm_getType_0(l_currentRTSLayer) == UnitLayer__s_getStaticType_0())) {
                     l_unitLayer = l_currentRTSLayer
                     jm_setParentLayer_1__hO__xAdvancedRTSGameLayer(l_unitLayer, l_rtsGameLayer)
                     if (jexc != 0) {
@@ -98,12 +98,18 @@ _ = jfirst_N78945
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
 }
 

@@ -37,7 +37,7 @@ fn EmailServerConfiguration__init_0(this: i64): i64 {
         return 0
     }
     EmailServerConfiguration__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
@@ -48,6 +48,9 @@ fn EmailServerConfiguration__init_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setSmtpServer_1__hS(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
     return 0
@@ -72,7 +75,7 @@ fn EmailServerConfiguration__init_1(this: i64, p_hashMap: i64): i64 {
         return 0
     }
     EmailServerConfiguration__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
@@ -83,15 +86,18 @@ fn EmailServerConfiguration__init_1(this: i64, p_hashMap: i64): i64 {
     return 0
     }
         }
-        jm_setAccountName_1__hO__xString(this, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_ACCOUNT()))
         if (jexc != 0) {
     return 0
     }
-        jm_setPassword_1__hO__xString(this, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_PASSWORD()))
+        jm_setAccountName_1__hS(this, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_ACCOUNT()))
         if (jexc != 0) {
     return 0
     }
-        jm_setSmtpServer_1__hO__xString(this, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_SERVER()))
+        jm_setPassword_1__hS(this, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_PASSWORD()))
+        if (jexc != 0) {
+    return 0
+    }
+        jm_setSmtpServer_1__hS(this, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_SERVER()))
         if (jexc != 0) {
     return 0
     }
@@ -123,7 +129,7 @@ fn EmailServerConfiguration__init_3(this: i64, p_account: i64, p_password: i64, 
         return 0
     }
     EmailServerConfiguration__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
@@ -134,6 +140,9 @@ fn EmailServerConfiguration__init_3(this: i64, p_account: i64, p_password: i64, 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setAccountName_1__hS(this, l_account)
         if (jexc != 0) {
     return 0
@@ -190,15 +199,18 @@ fn EmailServerConfiguration__m_setPassword_1__pS(this: i64, p_password: i64): i6
     return 0
 }
 fn EmailServerConfiguration__m_log_0(this: i64): i64 {
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil(this), jm_toString_0(this), this, jr_str("EmailServerConfiguration"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn EmailServerConfiguration__m_toString_0(this: i64): i64 {
-        return jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Email Server Configuration:\x0a"), jr_str("Smtp Server: \x0a")), jr_strOf(jm_getSmtpServer_0(this))), jr_str("\x0aAccount Name: ")), jr_strOf(jm_getAccountName_0(this))), jr_str("\x0aPassword: ")), jr_strOf(jm_getPassword_0(this)))
+        return jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Email Server Configuration:\x0a"), jr_str("Smtp Server: \x0a")), jm_getSmtpServer_0(this)), jr_str("\x0aAccount Name: ")), jm_getAccountName_0(this)), jr_str("\x0aPassword: ")), jm_getPassword_0(this))
 }
 

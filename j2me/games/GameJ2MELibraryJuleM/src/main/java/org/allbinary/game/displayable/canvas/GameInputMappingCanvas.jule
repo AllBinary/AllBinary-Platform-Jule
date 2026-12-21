@@ -94,7 +94,7 @@ fn GameInputMappingCanvas__init_4(this: i64, p_abeClientInformation: i64, p_comm
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_helpPaintable == 0)) {
+        if jr_test(jb(l_helpPaintable == 0)) {
             jthrow(Exception__new_1(jr_str("Help Paintable Exception")))
             if (jexc != 0) {
     return 0
@@ -280,17 +280,20 @@ fn GameInputMappingCanvas__m_processInputMapping_2__pOO__xGameKey_Input(this: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(GameInputMappingCanvas__uget_selectedGameKey(this) != GameInputMappingCanvas__uget_NONE(this))) {
+        if jr_test(jb(GameInputMappingCanvas__uget_selectedGameKey(this) != GameInputMappingCanvas__uget_NONE(this))) {
             jm_gameActionCrud_2__hOO__xGameKey_Input(this, l_gameKey, l_input)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setSelectedAction_1__hO__xGameKey(this, l_gameKey)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInputMappingCanvas__m_setSelectedAction_1__pO__xGameKey(this: i64, p_gameKey: i64): i64 {
@@ -342,7 +345,7 @@ fn GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(GameInputMappingCanvas__uget_selectedInput(this) == GameInputMappingCanvas__uget_NONE(this))) {
+        if jr_test(jb(GameInputMappingCanvas__uget_selectedInput(this) == GameInputMappingCanvas__uget_NONE(this))) {
             mut l_list := i64(jm_getMappedInput_1__hO(jm_getInputMapping_0(GameInputMappingCanvas__uget_inputMapping(this)), GameInputMappingCanvas__uget_selectedGameKey(this)))
             _ = l_list
             if (jexc != 0) {
@@ -353,7 +356,7 @@ fn GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input(this: i64, p_
             if (jexc != 0) {
     return 0
     }
-            if jt(l_isInputAlreadyMappedToSelectedAction) {
+            if jr_test(l_isInputAlreadyMappedToSelectedAction) {
                 jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Already Mapped Input: ")), jm_toString_1__hO__xInput(GameInputMappingCanvas__uget_stringUtil(this), l_input))), this, jr_str("gameActionCrud"))
                 if (jexc != 0) {
     return 0
@@ -373,17 +376,20 @@ fn GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input(this: i64, p_
     return 0
     }
             }
-        } else if jt(jm_isDelete_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping(this), l_input)) {
+        } else if jr_test(jm_isDelete_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping(this), l_input)) {
             jm_deleteCurrentMapping_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setSelectedAction_1__hO__xGameKey(this, l_gameKey)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input(this: i64, p_gameKey: i64, p_input: i64): i64 {
@@ -402,7 +408,7 @@ fn GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input(this: i64, p_g
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jnot(l_isInputAlreadyMapped)) && jt(jnot(jm_isSystemInput_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping(this), l_input))))) {
+        if jr_test(jb(jt(jnot(l_isInputAlreadyMapped)) && jt(jnot(jm_isSystemInput_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping(this), l_input))))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -437,7 +443,7 @@ fn GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input(this: i64, p_g
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(this), jr_str("Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to"), this, l_METHOD_NAME)
             if (jexc != 0) {
     return 0
@@ -447,6 +453,9 @@ fn GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input(this: i64, p_g
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInputMappingCanvas__m_deleteCurrentMapping_0(this: i64): i64 {
@@ -457,7 +466,7 @@ fn GameInputMappingCanvas__m_deleteCurrentMapping_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(l_list) > 1)) {
+        if jr_test(jb(jm_size_0(l_list) > 1)) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -496,12 +505,15 @@ fn GameInputMappingCanvas__m_deleteCurrentMapping_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(this), jr_str("Can't Remove Last Key Mapping"), this, l_METHOD_NAME)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInputMappingCanvas__m_setDefault_0(this: i64): i64 {

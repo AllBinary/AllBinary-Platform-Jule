@@ -88,19 +88,22 @@ fn ImageCache__m_getIndex_1__pO__xAny(this: i64, p_key: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75611 := true
-_ = jfirst_N75611
+            mut jfirst_N75655 := true
+_ = jfirst_N75655
             for {
-                if (!jfirst_N75611) {
+                if (!jfirst_N75655) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75611 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75655 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            if jt(jb(jr_aget(l_resourceStringArray, l_index) == l_key)) {
+            if jr_test(jb(jr_aget(l_resourceStringArray, l_index) == l_key)) {
                 return l_index
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -133,20 +136,23 @@ fn ImageCache__m_get_3__pSII(this: i64, p_caller: i64, p_width: i64, p_height: i
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_image == NullImage__sget_NULL_IMAGE())) {
-            ImageCache__uset_volume(this, jladd(ImageCache__uget_volume(this), ji(l_width * l_height)))
-            if jt(jb(ImageCache__uget_volume(this) > 32000)) {
+        if jr_test(jb(l_image == NullImage__sget_NULL_IMAGE())) {
+            ImageCache__uset_volume(this, ji(ImageCache__uget_volume(this) + ji(l_width * l_height)))
+            if jr_test(jb(ImageCache__uget_volume(this) > 32000)) {
                 jm_gc_0(ImageCache__uget_tsUtil(this))
                 if (jexc != 0) {
     return 0
     }
                 ImageCache__uset_volume(this, 0)
             }
+            if (jexc != 0) {
+    return 0
+    }
             l_image = jm_createImage_3__hSII(this, l_caller, l_width, l_height)
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_foundIndex == (-1))) {
+            if jr_test(jb(l_foundIndex == (-1))) {
                 l_foundIndex = ImageCache__uget_nextIndex(this)
                 jr_aset(ImageCache__uget_widths(this), ImageCache__uget_nextIndex(this), l_width)
                 if (jexc != 0) {
@@ -163,6 +169,9 @@ fn ImageCache__m_get_3__pSII(this: i64, p_caller: i64, p_width: i64, p_height: i
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_image
 }
 fn ImageCache__m_getWithKey_1__pO__xAny(this: i64, p_key: i64): i64 {
@@ -173,7 +182,7 @@ fn ImageCache__m_getWithKey_1__pO__xAny(this: i64, p_key: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        mut l_resourceId := i64(jm_getResourceId_1__hO__xString(l_resourceUtil, l_key))
+        mut l_resourceId := i64(jm_getResourceId_1__hS(l_resourceUtil, l_key))
         _ = l_resourceId
         if (jexc != 0) {
     return 0
@@ -183,8 +192,8 @@ fn ImageCache__m_getWithKey_1__pO__xAny(this: i64, p_key: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_image == NullImage__sget_NULL_IMAGE())) {
-            mut l_inputStream := i64(jm_getResourceAsStream_1__hO__xString(l_resourceUtil, l_key))
+        if jr_test(jb(l_image == NullImage__sget_NULL_IMAGE())) {
+            mut l_inputStream := i64(jm_getResourceAsStream_1__hS(l_resourceUtil, l_key))
             _ = l_inputStream
             if (jexc != 0) {
     return 0
@@ -194,7 +203,7 @@ fn ImageCache__m_getWithKey_1__pO__xAny(this: i64, p_key: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                l_image = jm_createImageFromInputStream_2__hOO__xAny_InputStream(this, l_key, l_inputStream)
+                l_image = jr_keep(l_image, jm_createImageFromInputStream_2__hOO__xAny_InputStream(this, l_key, l_inputStream))
                 if (jexc != 0) {
     break
     }
@@ -245,6 +254,9 @@ _ = l_e
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_image
 }
 fn ImageCache__m_runTask_0(this: i64): i64 {

@@ -54,7 +54,7 @@ fn TextItemUserIdentifierVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64)
     _ = l_anyType
         mut l_value := i64(l_anyType)
         _ = l_value
-        if jt(jb(jm_length_0(l_value) < 2)) {
+        if jr_test(jb(jm_length_0(l_value) < 2)) {
             mut l_charValue := i64(jm_charAt_1__hI(l_value, 0))
             _ = l_charValue
             if (jexc != 0) {
@@ -65,11 +65,11 @@ fn TextItemUserIdentifierVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64)
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_isNumber_1__hS(l_stringValidationUtil, l_value)) {
+            if jr_test(jm_isNumber_1__hS(l_stringValidationUtil, l_value)) {
                 return jgetf_TRUE(BooleanFactory__s_getInstance_0())
-            } else if jt(jm_isLetter_1__hC(this, l_charValue)) {
+            } else if jr_test(jm_isLetter_1__hC(this, l_charValue)) {
                 return jgetf_TRUE(BooleanFactory__s_getInstance_0())
-            } else {
+            } else if jexc == 0 {
                 for {
                     jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str("Only Letters & Numbers Allowed"))
                     if (jexc != 0) {
@@ -96,9 +96,15 @@ _ = l_e
     }
                 return jgetf_FALSE(BooleanFactory__s_getInstance_0())
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             return jgetf_FALSE(BooleanFactory__s_getInstance_0())
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TextItemUserIdentifierVisitor__m_isLetter_1__pC(this: i64, p_charValue: i64): i64 {

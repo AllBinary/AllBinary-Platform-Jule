@@ -90,14 +90,14 @@ fn ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangl
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70718 := true
-_ = jfirst_N70718
+            mut jfirst_N70722 := true
+_ = jfirst_N70722
             for {
-                if (!jfirst_N70718) {
+                if (!jfirst_N70722) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70718 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N70722 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_avoidRectangle := i64(jm_get_1__hI(l_avoidVector, l_index))
@@ -105,9 +105,12 @@ _ = jfirst_N70718
             if (jexc != 0) {
     break
     }
-            if jt(RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_Rectangle(l_avoidRectangle, l_rectangle)) {
+            if jr_test(RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_Rectangle(l_avoidRectangle, l_rectangle)) {
                 l_isCollsionWithAvoidRectangles = 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -133,14 +136,14 @@ fn ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint(t
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71105 := true
-_ = jfirst_N71105
+            mut jfirst_N71120 := true
+_ = jfirst_N71120
             for {
-                if (!jfirst_N71105) {
+                if (!jfirst_N71120) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71105 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71120 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_avoidRectangle := i64(jm_get_1__hI(l_avoidVector, l_index))
@@ -148,10 +151,13 @@ _ = jfirst_N71105
             if (jexc != 0) {
     break
     }
-            if jt(RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_GPoint(l_avoidRectangle, l_point)) {
+            if jr_test(RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_GPoint(l_avoidRectangle, l_point)) {
                 l_isCollsionWithAvoidRectangles = 1
                 break
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -179,11 +185,14 @@ fn ImageComparatorConstraints__m_isFrameAllowed_1__pI(this: i64, p_frame: i64): 
     _ = l_frame
         mut l_remainder := i64((jirem((ji(l_frame + 1)), ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this))))
         _ = l_remainder
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(ImageComparatorConstraints__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(" Frame: "), jr_strOfLong(l_frame)), jr_str(" remainder: ")), jr_strOfLong(l_remainder)), jr_str(" this.doImageComparisonEveryNthFrame: ")), jr_strOfLong(ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this))), this, jr_str("isCollisionWithAvoidRectangles"))
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_remainder == 0)) {
+        if jr_test(jb(l_remainder == 0)) {
             return 1
         } else {
             return 0
@@ -213,14 +222,14 @@ fn ImageComparatorConstraints__m_log_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71978 := true
-_ = jfirst_N71978
+            mut jfirst_N72024 := true
+_ = jfirst_N72024
             for {
-                if (!jfirst_N71978) {
+                if (!jfirst_N72024) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71978 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N72024 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_avoidRectangle := i64(jm_get_1__hI(l_avoidVector, l_index))

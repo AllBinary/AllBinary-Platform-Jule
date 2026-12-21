@@ -103,12 +103,12 @@ fn HighScoresCanvas__init_6(this: i64, p_commandListener: i64, p_allBinaryGameLa
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jr_alen(jm_getHighScoresArray_0(HighScoresCanvas__uget_highScoresHelper(this))) == jr_alen(jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0())))) {
+        if jr_test(jb(jr_alen(jm_getHighScoresArray_0(HighScoresCanvas__uget_highScoresHelper(this))) == jr_alen(jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0())))) {
             jm_setPaintable_1__hO(this, HighScoresCanvas__uget_waitPaintable(this))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(HighScoresCanvas__uget_logUtil(this), jr_str("Show HighScores that are already loaded"), this, jgetf_CONSTRUCTOR(HighScoresCanvas__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
@@ -122,6 +122,9 @@ fn HighScoresCanvas__init_6(this: i64, p_commandListener: i64, p_allBinaryGameLa
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_runTask_1__hO__xHighScoreRunnable(SecondaryThreadPool__s_getInstance_0(), HighScoreRunnable__new_1(this))
         if (jexc != 0) {
     return 0
@@ -188,12 +191,15 @@ fn HighScoresCanvas__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(HighScoresCanvas__uget_waitPaintable(this) != HighScoresCanvas__uget_paintable(this))) {
+        if jr_test(jb(HighScoresCanvas__uget_waitPaintable(this) != HighScoresCanvas__uget_paintable(this))) {
             jm_paint_1__hO__xGraphics(HighScoresCanvas__uget_highScoresCanvasInputProcessor(this), l_graphics)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         GameCommandCanvas__m_paint_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
     return 0
@@ -230,7 +236,7 @@ fn HighScoresCanvas__m_setHighScoresArray_1__pA__xHighScoresA(this: i64, p_highS
     mut l_highScoresArray := i64(p_highScoresArray)
     _ = l_highScoresArray
         for {
-            if jt(jb(l_highScoresArray != 0)) {
+            if jr_test(jb(l_highScoresArray != 0)) {
                 jm_putF_3__hSOS(HighScoresCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_START(HighScoresCanvas__uget_commonStrings(this))), jr_alen(l_highScoresArray))), this, jr_str("setHighScoresArray"))
                 if (jexc != 0) {
     break
@@ -281,7 +287,7 @@ fn HighScoresCanvas__m_updateCommand_1__pO__xCommand(this: i64, p_command: i64):
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isHighScoreCommand_1__hO__xCommand(HighScoresCanvas__uget_highScoreCommandsFactory(this), l_command)) {
+        if jr_test(jm_isHighScoreCommand_1__hO__xCommand(HighScoresCanvas__uget_highScoreCommandsFactory(this), l_command)) {
             mut l_index := i64(jm_getIndex_1__hO__xCommand(HighScoresCanvas__uget_highScoreCommandsFactory(this), l_command))
             _ = l_index
             if (jexc != 0) {
@@ -294,21 +300,27 @@ fn HighScoresCanvas__m_updateCommand_1__pO__xCommand(this: i64, p_command: i64):
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_nextIndex >= jr_alen(l_highScoresArray))) {
+            if jr_test(jb(l_nextIndex >= jr_alen(l_highScoresArray))) {
                 l_nextIndex = 0
             }
-            if jt(jb(jr_alen(l_highScoresArray) > 0)) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jb(jr_alen(l_highScoresArray) > 0)) {
                 jm_setHighScores_1__hO(jm_getHighScoresPaintable_0(this), jr_aget(l_highScoresArray, l_index))
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 jm_setHighScores_1__hU(jm_getHighScoresPaintable_0(this), NullHighScoresSingletonFactory__s_getInstance_0())
                 if (jexc != 0) {
     return 0
     }
             }
-            if jt(jb(l_index != l_nextIndex)) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jb(l_index != l_nextIndex)) {
                 jm_removeAllCommands_0(this)
                 if (jexc != 0) {
     return 0
@@ -323,6 +335,9 @@ fn HighScoresCanvas__m_updateCommand_1__pO__xCommand(this: i64, p_command: i64):
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
         HighScoresCanvas__uset_currentCommand(this, l_command)
         jm_close_0(this)
         if (jexc != 0) {

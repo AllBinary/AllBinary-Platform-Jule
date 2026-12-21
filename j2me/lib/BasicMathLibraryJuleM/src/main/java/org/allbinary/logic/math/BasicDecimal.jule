@@ -213,6 +213,9 @@ fn BasicDecimal__m_divideint_1__pI(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
         BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), l_value))
+        if (jexc != 0) {
+    return 0
+    }
         jm_updateScaled_0(this)
         if (jexc != 0) {
     return 0
@@ -223,6 +226,9 @@ fn BasicDecimal__m_dividelong_1__pL(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
         BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), l_value))
+        if (jexc != 0) {
+    return 0
+    }
         jm_updateScaled_0(this)
         if (jexc != 0) {
     return 0
@@ -247,6 +253,9 @@ fn BasicDecimal__m_getUnscaled_0(this: i64): i64 {
 }
 fn BasicDecimal__m_updateScaled_0(this: i64): i64 {
         BasicDecimal__uset_scaled(this, ji((jldiv(BasicDecimal__uget_units(this), BasicDecimal__uget_factorValue(this)))))
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicDecimal__m_getScaled_0(this: i64): i64 {

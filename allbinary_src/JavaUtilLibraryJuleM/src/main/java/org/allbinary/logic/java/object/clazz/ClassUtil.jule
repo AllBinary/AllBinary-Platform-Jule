@@ -50,7 +50,7 @@ fn ClassUtil__s_viewAll_2__pOS__xAny_String(p_anyType: i64, p_lineBreak: i64): i
     _ = l_anyType
     mut l_lineBreak := i64(p_lineBreak)
     _ = l_lineBreak
-        if jt(jb(l_anyType != 0)) {
+        if jr_test(jb(l_anyType != 0)) {
             return ClassUtil__s_viewAll_2__hUS(jr_classNameOf(l_anyType), l_lineBreak)
         } else {
             return jr_str("Object Null")
@@ -63,7 +63,7 @@ fn ClassUtil__s_viewAll_2__pOS__xClass_String(p_myClass: i64, p_lineBreak: i64):
     _ = l_myClass
     mut l_lineBreak := i64(p_lineBreak)
     _ = l_lineBreak
-        if jt(jb(l_myClass != 0)) {
+        if jr_test(jb(l_myClass != 0)) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -117,14 +117,14 @@ fn ClassUtil__s_viewAll_2__pOS__xClass_String(p_myClass: i64, p_lineBreak: i64):
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N67262 := true
-_ = jfirst_N67262
+                mut jfirst_N67274 := true
+_ = jfirst_N67274
                 for {
-                    if (!jfirst_N67262) {
+                    if (!jfirst_N67274) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N67262 = false
-                    if (!jt(jb(l_index < jr_alen(l_classes)))) {
+                    jfirst_N67274 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_classes)))) {
                         break
                     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Class: "))
@@ -144,7 +144,7 @@ _ = jfirst_N67262
             if (jexc != 0) {
     return 0
     }
-            jm_append_1__hU(l_stringBuffer, InterfaceUtil__s_viewAll_2__hOS__xClass_String(l_myClass, l_lineBreak))
+            jm_append_1__hS(l_stringBuffer, InterfaceUtil__s_viewAll_2__hOS__xClass_String(l_myClass, l_lineBreak))
             if (jexc != 0) {
     return 0
     }
@@ -152,7 +152,7 @@ _ = jfirst_N67262
             if (jexc != 0) {
     return 0
     }
-            jm_append_1__hU(l_stringBuffer, ConstructorUtil__s_viewAll_2__hOS__xClass_String(l_myClass, l_lineBreak))
+            jm_append_1__hS(l_stringBuffer, ConstructorUtil__s_viewAll_2__hOS__xClass_String(l_myClass, l_lineBreak))
             if (jexc != 0) {
     return 0
     }
@@ -160,7 +160,7 @@ _ = jfirst_N67262
             if (jexc != 0) {
     return 0
     }
-            jm_append_1__hU(l_stringBuffer, MethodUtil__s_viewAll_2__hOS__xClass_String(l_myClass, l_lineBreak))
+            jm_append_1__hS(l_stringBuffer, MethodUtil__s_viewAll_2__hOS__xClass_String(l_myClass, l_lineBreak))
             if (jexc != 0) {
     return 0
     }

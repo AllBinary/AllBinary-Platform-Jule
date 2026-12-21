@@ -84,13 +84,16 @@ fn GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_even
 fn GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent(this: i64, p_gameNotificationEvent: i64): i64 {
     mut l_gameNotificationEvent := i64(p_gameNotificationEvent)
     _ = l_gameNotificationEvent
-        if jt(jb(GameNotificationHud__uget_lastGameNotificationEvent(this) != l_gameNotificationEvent)) {
+        if jr_test(jb(GameNotificationHud__uget_lastGameNotificationEvent(this) != l_gameNotificationEvent)) {
             GameNotificationHud__uset_lastGameNotificationEvent(this, l_gameNotificationEvent)
             jm_putF_3__hSOS(GameNotificationHud__uget_logUtil(this), jm_getString_0(l_gameNotificationEvent), this, GameNotificationHud__uget_METHOD_NAME(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_add_4__hSUUU(this, jm_getString_0(l_gameNotificationEvent), jm_getSeconds_0(l_gameNotificationEvent), jm_getBasicColorP_0(l_gameNotificationEvent), jm_getPermanent_0(l_gameNotificationEvent))
         if (jexc != 0) {
     return 0

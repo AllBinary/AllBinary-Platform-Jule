@@ -121,7 +121,7 @@ fn InputMapping__m_remove_2__pOO__xInput_Input(this: i64, p_input: i64, p_mapped
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hO__xInput(l_list, l_mappedToInput)) {
+        if jr_test(jm_contains_1__hO__xInput(l_list, l_mappedToInput)) {
             jm_remove_1__hO__xInput(l_list, l_mappedToInput)
             if (jexc != 0) {
     return 0
@@ -154,7 +154,7 @@ fn InputMapping__m_remove_2__pOO__xInput_Input(this: i64, p_input: i64, p_mapped
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
             if (jexc != 0) {
     return 0
@@ -180,6 +180,9 @@ fn InputMapping__m_remove_2__pOO__xInput_Input(this: i64, p_input: i64, p_mapped
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn InputMapping__m_addMapping_1__pO__xInputToGameKeyMapping(this: i64, p_inputToGameKeyMapping: i64): i64 {
@@ -201,7 +204,7 @@ fn InputMapping__m_add_2__pOO__xInput_Input(this: i64, p_input: i64, p_mappedToI
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_contains_1__hO__xInput(l_list, l_mappedToInput))) {
+        if jr_test(jnot(jm_contains_1__hO__xInput(l_list, l_mappedToInput))) {
             jm_add_1__hO__xInput(l_list, l_mappedToInput)
             if (jexc != 0) {
     return 0
@@ -211,6 +214,9 @@ fn InputMapping__m_add_2__pOO__xInput_Input(this: i64, p_input: i64, p_mappedToI
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn InputMapping__m_isMapped_1__pO__xInput(this: i64, p_input: i64): i64 {
@@ -226,7 +232,7 @@ fn InputMapping__m_getMappedInput_1__pO__xInput(this: i64, p_id: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_mappingInputCanBeNullList == 0)) {
+        if jr_test(jb(l_mappingInputCanBeNullList == 0)) {
             mut l_list := i64(BasicArrayListD__new_0())
             _ = l_list
             if (jexc != 0) {

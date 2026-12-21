@@ -57,11 +57,14 @@ fn BasicGameInfoFactory__m_init_1__pI(this: i64, p_total: i64): i64 {
     return 0
 }
 fn BasicGameInfoFactory__m_isPeaked_0(this: i64): i64 {
-        if jt(jb(BasicGameInfoFactory__uget_currentDestroyIndex(this) >= BasicGameInfoFactory__uget_total(this))) {
+        if jr_test(jb(BasicGameInfoFactory__uget_currentDestroyIndex(this) >= BasicGameInfoFactory__uget_total(this))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicGameInfoFactory__m_howManyLeft_0(this: i64): i64 {

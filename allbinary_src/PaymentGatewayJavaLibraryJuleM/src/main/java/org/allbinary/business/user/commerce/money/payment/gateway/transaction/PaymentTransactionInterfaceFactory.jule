@@ -73,7 +73,7 @@ fn PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory(this: 
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_gatewayName != 0)) {
+            if jr_test(jb(l_gatewayName != 0)) {
                 mut l_paymentType := i64(jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName))
                 _ = l_paymentType
                 if (jexc != 0) {
@@ -101,7 +101,7 @@ fn PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory(this: 
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
@@ -112,6 +112,9 @@ _ = l_e
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0

@@ -69,12 +69,15 @@ fn StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterfa
     _ = l_abeClientInformation
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil(this), jr_concat(jr_str("Generating Modified Views For: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("generateModifiedViews()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_customizerUtil := i64(CustomizerUtil__s_getInstance_0())
         _ = l_customizerUtil
         if (jexc != 0) {
@@ -93,14 +96,14 @@ fn StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterfa
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70667 := true
-_ = jfirst_N70667
+            mut jfirst_N70671 := true
+_ = jfirst_N70671
             for {
-                if (!jfirst_N70667) {
+                if (!jfirst_N70671) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70667 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N70671 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_nextTransformInfoInterface := i64(jm_get_1__hI(l_allCustomizedViews, l_index))
@@ -113,12 +116,15 @@ _ = jfirst_N70667
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil(this), jr_concat(jr_str("View or component that was modified by a Customizer: "), jm_getName_0(l_nextTransformInfoInterface)), this, jr_str("generateModifiedViews()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_generate_3__hOOO__xAbeClientInformationInterface_TransformInfoInterface_BasicArrayList(this, l_abeClientInformation, l_transformInfoInterface, l_allViewsToBeModified)
             if (jexc != 0) {
     break
@@ -150,14 +156,14 @@ fn StoreCustomizerComponentUtil__m_generate_3__pOOO__xAbeClientInformationInterf
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71244 := true
-_ = jfirst_N71244
+            mut jfirst_N71259 := true
+_ = jfirst_N71259
             for {
-                if (!jfirst_N71244) {
+                if (!jfirst_N71259) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71244 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71259 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_nextTransformInfoInterface := i64(jm_get_1__hI(l_allViewsToBeModifiedVector, l_index))
@@ -170,12 +176,15 @@ _ = jfirst_N71244
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil(this), jr_concat(jr_str("Retrieved: "), jm_getName_0(l_specifiedTransformInfoInterface)), this, jr_str("generateModifiedViews()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_generate_3__hOOO__xAbeClientInformationInterface_TransformInfo_TransformInfoInterface(TransformGeneratorUtil__s_getInstance_0(), l_abeClientInformation, l_nextTransformInfoInterface, l_specifiedTransformInfoInterface)
             if (jexc != 0) {
     break

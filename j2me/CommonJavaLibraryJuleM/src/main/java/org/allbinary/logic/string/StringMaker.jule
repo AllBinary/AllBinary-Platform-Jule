@@ -83,14 +83,14 @@ fn StringMaker__m_appendCharArray_3__pAII__xcharA_int_int(this: i64, p_charArray
         {
             mut l_index := i64(l_start)
         _ = l_index
-            mut jfirst_N67455 := true
-_ = jfirst_N67455
+            mut jfirst_N67484 := true
+_ = jfirst_N67484
             for {
-                if (!jfirst_N67455) {
+                if (!jfirst_N67484) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67455 = false
-                if (!jt(jb(l_index < l_end))) {
+                jfirst_N67484 = false
+                if (!jr_test(jb(l_index < l_end))) {
                     break
                 }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), jr_aget(l_charArray, l_index))
@@ -152,7 +152,7 @@ fn StringMaker__m_appendfloat_1__pD(this: i64, p_f: i64): i64 {
 fn StringMaker__m_appendboolean_1__pZ(this: i64, p_bool: i64): i64 {
     mut l_bool := i64(p_bool)
     _ = l_bool
-        if jt(l_bool) {
+        if jr_test(l_bool) {
             jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + 4))
             if (jexc != 0) {
     return 0
@@ -206,10 +206,10 @@ fn StringMaker__m_ensureCapacity_1__pI(this: i64, p_minSize: i64): i64 {
     _ = l_minSize
         mut l_oldCapacity := i64(jr_alen(StringMaker__uget_charArray(this)))
         _ = l_oldCapacity
-        if jt(jb(l_minSize > l_oldCapacity)) {
+        if jr_test(jb(l_minSize > l_oldCapacity)) {
             mut l_newCapacity := i64(ji(l_oldCapacity * 3))
             _ = l_newCapacity
-            if jt(jb(l_newCapacity < l_minSize)) {
+            if jr_test(jb(l_newCapacity < l_minSize)) {
                 l_newCapacity = l_minSize
             }
             mut l_copy := i64(jr_newArray(l_newCapacity))
@@ -235,7 +235,7 @@ fn StringMaker__m_min_2__pII(this: i64, p_value: i64, p_value2: i64): i64 {
     _ = l_value
     mut l_value2 := i64(p_value2)
     _ = l_value2
-        return fn(): i64 { if jt((jb(l_value <= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
+        return fn(): i64 { if jr_test((jb(l_value <= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
 }
 fn StringMaker__m_delete_2__pII(this: i64, p_start: i64, p_end: i64): i64 {
     mut l_start := i64(p_start)

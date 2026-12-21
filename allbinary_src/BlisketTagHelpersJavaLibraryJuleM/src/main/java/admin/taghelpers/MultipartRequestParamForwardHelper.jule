@@ -69,7 +69,7 @@ fn MultipartRequestParamForwardHelper__new_5(p_parentHelperTag: i64, p_page: i64
 }
 fn MultipartRequestParamForwardHelper__m_forward_0(this: i64): i64 {
         for {
-            if jt(jm_shouldForward_0(this)) {
+            if jr_test(jm_shouldForward_0(this)) {
                 mut l_params := i64(jm_getParams_0(this))
                 _ = l_params
                 if (jexc != 0) {
@@ -93,6 +93,9 @@ fn MultipartRequestParamForwardHelper__m_forward_0(this: i64): i64 {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -104,12 +107,15 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(MultipartRequestParamForwardHelper__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("forward()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -146,14 +152,14 @@ fn MultipartRequestParamForwardHelper__m_getParams_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71790 := true
-_ = jfirst_N71790
+            mut jfirst_N71807 := true
+_ = jfirst_N71807
             for {
-                if (!jfirst_N71790) {
+                if (!jfirst_N71807) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71790 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71807 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_key := i64(jm_get_1__hI(MultipartRequestParamForwardHelper__uget_paramVector(this), l_index))
@@ -166,7 +172,7 @@ _ = jfirst_N71790
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_index != 0)) {
+            if jr_test(jb(l_index != 0)) {
                 jm_append_1__hS(l_stringBuffer, l_AMP)
                 if (jexc != 0) {
     break
@@ -207,9 +213,12 @@ fn MultipartRequestParamForwardHelper__m_shouldForward_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), MultipartRequestParamForwardHelper__uget_command(this))) || jt((jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_requestCommand))) && jt(jb(jm_compareTo_1__hS(MultipartRequestParamForwardHelper__uget_command(this), l_requestCommand) == 0))))))) {
+        if jr_test(jb(jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), MultipartRequestParamForwardHelper__uget_command(this))) || jt((jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_requestCommand))) && jt(jb(jm_compareTo_1__hS(MultipartRequestParamForwardHelper__uget_command(this), l_requestCommand) == 0))))))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 

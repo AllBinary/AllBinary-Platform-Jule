@@ -176,9 +176,12 @@ fn ReleaseControlledMotionGestureListener__m_released_1__pO__xMotionGestureEvent
     mut l_ev := i64(p_ev)
     _ = l_ev
         for {
-            if jt(jb(ReleaseControlledMotionGestureListener__uget_isMouseGestureOccurring(this) == 0)) {
+            if jr_test(jb(ReleaseControlledMotionGestureListener__uget_isMouseGestureOccurring(this) == 0)) {
                 return 0
             }
+            if (jexc != 0) {
+    break
+    }
             ReleaseControlledMotionGestureListener__uset_isMouseGestureOccurring(this, 0)
             jm_onMotionGestureCompleted_1__hO(ReleaseControlledMotionGestureListener__uget_signed(this), ReleaseControlledMotionGestureListener__uget_motionGestureCollection(this))
             if (jexc != 0) {
@@ -207,33 +210,42 @@ _ = l_e
 fn ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent(this: i64, p_ev: i64): i64 {
     mut l_ev := i64(p_ev)
     _ = l_ev
-        if jt(jb(ReleaseControlledMotionGestureListener__uget_isMouseGestureOccurring(this) == 0)) {
+        if jr_test(jb(ReleaseControlledMotionGestureListener__uget_isMouseGestureOccurring(this) == 0)) {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_motionGestureInput := i64(jm_getMotionGesture_0(l_ev))
         _ = l_motionGestureInput
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_motionGestureInput == jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0()))) {
+        if jr_test(jb(l_motionGestureInput == jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0()))) {
             jm_onPressedMotionGestureEvent_1__hO__xMotionGestureEvent(this, l_ev)
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_motionGestureInput == jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0()))) {
+        } else if jr_test(jb(l_motionGestureInput == jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0()))) {
             jm_released_1__hO__xMotionGestureEvent(this, l_ev)
             if (jexc != 0) {
     return 0
     }
-        } else {
-            if jt(jb(ReleaseControlledMotionGestureListener__uget_currentMotionGesture(this) != l_motionGestureInput)) {
+        } else if jexc == 0 {
+            if jr_test(jb(ReleaseControlledMotionGestureListener__uget_currentMotionGesture(this) != l_motionGestureInput)) {
                 ReleaseControlledMotionGestureListener__uset_currentMotionGesture(this, l_motionGestureInput)
                 jm_add_1__hU(ReleaseControlledMotionGestureListener__uget_motionGestureCollection(this), jm_getMotionGesture_0(l_ev))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

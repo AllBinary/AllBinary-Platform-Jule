@@ -65,24 +65,30 @@ fn AdvertisementCampaignInternalEntity__m_delete_1__pS(this: i64, p_value: i64):
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(AdvertisementCampaignInternalEntity__uget_logUtil(this), jgetf_SUCCESS(AdvertisementCampaignInternalEntity__uget_commonStrings(this)), this, jgetf_delete(AdvertisementCampaignInternalEntity__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AdvertisementCampaignInternalEntity__uget_logUtil(this), jgetf_FAILURE(AdvertisementCampaignInternalEntity__uget_commonStrings(this)), this, jgetf_delete(AdvertisementCampaignInternalEntity__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -119,14 +125,14 @@ fn AdvertisementCampaignInternalEntity__m_getCampaignsInStore_1__pS(this: i64, p
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74955 := true
-_ = jfirst_N74955
+            mut jfirst_N74967 := true
+_ = jfirst_N74967
             for {
-                if (!jfirst_N74955) {
+                if (!jfirst_N74967) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74955 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N74967 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_hashMap := i64(jm_get_1__hI(l_hashMapVector, l_index))
@@ -134,7 +140,7 @@ _ = jfirst_N74955
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_hashMap != 0)) {
+            if jr_test(jb(l_hashMap != 0)) {
                 jm_add_1__hO__xAdvertisementCampaignInterface(l_vector, AdvertisementCampaign__new_1(l_hashMap))
                 if (jexc != 0) {
     break
@@ -170,7 +176,7 @@ fn AdvertisementCampaignInternalEntity__m_get_2__pSS(this: i64, p_storeName: i64
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_hashMap != 0)) {
+        if jr_test(jb(l_hashMap != 0)) {
             return AdvertisementCampaign__new_1(l_hashMap)
         } else {
             return 0
@@ -180,7 +186,7 @@ fn AdvertisementCampaignInternalEntity__m_get_2__pSS(this: i64, p_storeName: i64
 fn AdvertisementCampaignInternalEntity__m_update_1__pO__xHashMap(this: i64, p_updatedValues: i64): i64 {
     mut l_updatedValues := i64(p_updatedValues)
     _ = l_updatedValues
-        AbSqlBean__m_updateWhere_3__hSOO__xString_String_HashMap(this, jgetf_ID(jm_getInstance_0(EntryData__s_getInstance_0())), jm_get_1__hS(l_updatedValues, jgetf_ID(jm_getInstance_0(EntryData__s_getInstance_0()))), l_updatedValues)
+        AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this, jgetf_ID(jm_getInstance_0(EntryData__s_getInstance_0())), jm_get_1__hS(l_updatedValues, jgetf_ID(jm_getInstance_0(EntryData__s_getInstance_0()))), l_updatedValues)
         if (jexc != 0) {
     return 0
     }
@@ -206,7 +212,7 @@ fn AdvertisementCampaignInternalEntity__m_createTableStatement_0(this: i64): i64
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hU(l_stringBuffer, jm_getTableName_0(this))
+        jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -221,7 +227,7 @@ fn AdvertisementCampaignInternalEntity__m_createTableStatement_0(this: i64): i64
         return jm_toString_0(l_stringBuffer)
 }
 fn AdvertisementCampaignInternalEntity__m_createTable_0(this: i64): i64 {
-        mut l_returnStr := i64(AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this)))
+        mut l_returnStr := i64(AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this)))
         _ = l_returnStr
         if (jexc != 0) {
     return 0

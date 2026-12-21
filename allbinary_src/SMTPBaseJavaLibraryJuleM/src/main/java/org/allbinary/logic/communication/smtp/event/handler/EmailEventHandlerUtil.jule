@@ -71,7 +71,7 @@ fn EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterf
     _ = l_userEmailEventNameData
     mut l_userVector := i64(p_userVector)
     _ = l_userVector
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -94,6 +94,9 @@ fn EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterf
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_userEmailEventHandler := i64(UserEmailEventHandler__new_0())
         _ = l_userEmailEventHandler
         if (jexc != 0) {
@@ -111,14 +114,14 @@ fn EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterf
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72001 := true
-_ = jfirst_N72001
+            mut jfirst_N72005 := true
+_ = jfirst_N72005
             for {
-                if (!jfirst_N72001) {
+                if (!jfirst_N72005) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72001 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N72005 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_userInterface := i64(jm_get_1__hI(l_userVector, l_index))

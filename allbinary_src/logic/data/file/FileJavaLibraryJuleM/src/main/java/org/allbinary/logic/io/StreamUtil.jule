@@ -73,12 +73,12 @@ fn StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA(this: i64, p_input
     _ = l_buffer
         mut l_len := i64(0)
         _ = l_len
-        for jt(1) {
+        for jr_test(1) {
             l_len = jm_read_3__hAII__xbyteA_int_int(l_inputStream, l_buffer, 0, jr_alen(l_buffer))
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_len != (-1))) {
+            if jr_test(jb(l_len != (-1))) {
             } else {
                 break
             }
@@ -106,7 +106,18 @@ fn StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA(
             if (jexc != 0) {
     break
     }
-            return jm_toByteArray_0(l_outputStream)
+            mut jret_N69414 := i64(jm_toByteArray_0(l_outputStream))
+_ = jret_N69414
+if (jexc != 0) {
+    break
+    }
+    {
+            jm_close_1__hO__xByteArrayOutputStream(this, l_outputStream)
+            if (jexc != 0) {
+    return 0
+    }
+    }
+return jret_N69414
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -118,15 +129,15 @@ _ = l_e
     }
         }
         {
-            mut jsave_N69318 := i64(jexc)
-_ = jsave_N69318
+            mut jsave_N69329 := i64(jexc)
+_ = jsave_N69329
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(this, l_outputStream)
             if (jexc != 0) {
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N69318
+    jexc = jsave_N69329
     }
         }
         if (jexc != 0) {
@@ -138,7 +149,7 @@ fn StreamUtil__m_close_1__pO__xCloseable(this: i64, p_closeable: i64): i64 {
     mut l_closeable := i64(p_closeable)
     _ = l_closeable
         for {
-            if jt(jb(l_closeable != 0)) {
+            if jr_test(jb(l_closeable != 0)) {
                 jm_close_0(l_closeable)
                 if (jexc != 0) {
     break

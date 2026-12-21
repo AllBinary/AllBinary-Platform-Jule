@@ -68,12 +68,15 @@ fn AllBinaryMidlet__initFields(this: i64): i64 {
 }
 fn AllBinaryMidlet__s_getNullInstance_0(): i64 {
     AllBinaryMidlet__clinit()
-        if jt(jb(AllBinaryMidlet__sget_NULL_ALLBINARY_MIDLET() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(AllBinaryMidlet__sget_NULL_ALLBINARY_MIDLET() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             AllBinaryMidlet__sset_NULL_ALLBINARY_MIDLET(AllBinaryMidlet__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return AllBinaryMidlet__sget_NULL_ALLBINARY_MIDLET()
 }
 fn AllBinaryMidlet__init_0(this: i64): i64 {
@@ -106,7 +109,7 @@ fn AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable(this: i64, p_newDisplay: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_newDisplay != NullCanvas__sget_NULL_CANVAS())) {
+        if jr_test(jb(l_newDisplay != NullCanvas__sget_NULL_CANVAS())) {
             l_title = jm_getTitle_0(l_newDisplay)
             if (jexc != 0) {
     return 0
@@ -116,6 +119,9 @@ fn AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable(this: i64, p_newDisplay: i6
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_display := i64(jm_getDisplay_0(this))
         _ = l_display
         if (jexc != 0) {

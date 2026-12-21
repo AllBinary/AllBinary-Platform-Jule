@@ -152,12 +152,15 @@ fn HtmlTable__new_4(p_before: i64, p_cellpadding: i64, p_cellspacing: i64, p_aft
 fn HtmlTable__m_addRow_1__pO__xHtmlRow(this: i64, p_htmlRow: i64): i64 {
     mut l_htmlRow := i64(p_htmlRow)
     _ = l_htmlRow
-        if jt(jb(HtmlTable__uget_numberOfColumns(this) < jm_getNumberOfColumns_0(l_htmlRow))) {
+        if jr_test(jb(HtmlTable__uget_numberOfColumns(this) < jm_getNumberOfColumns_0(l_htmlRow))) {
             HtmlTable__uset_numberOfColumns(this, jm_getNumberOfColumns_0(l_htmlRow))
         if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_add_1__hO__xHtmlRow(HtmlTable__uget_htmlRowsVector(this), l_htmlRow)
         if (jexc != 0) {
     return 0
@@ -183,14 +186,14 @@ fn HtmlTable__m_toString_0(this: i64): i64 {
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N70198 := true
-_ = jfirst_N70198
+            mut jfirst_N70235 := true
+_ = jfirst_N70235
             for {
-                if (!jfirst_N70198) {
+                if (!jfirst_N70235) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N70198 = false
-                if (!jt(jb(l_i < jr_alen(l_attributeKeys)))) {
+                jfirst_N70235 = false
+                if (!jr_test(jb(l_i < jr_alen(l_attributeKeys)))) {
                     break
                 }
             mut l_key := i64(jr_aget(l_attributeKeys, l_i))
@@ -203,12 +206,15 @@ _ = jfirst_N70198
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_value != 0)) && jt(jb(jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))) {
+            if jr_test(jb(jt(jb(l_value != 0)) && jt(jb(jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))) {
                 l_result = jr_concat(l_result, l_key)
                 l_result = jr_concat(l_result, jr_str("=\""))
                 l_result = jr_concat(l_result, l_value)
                 l_result = jr_concat(l_result, jr_str("\" "))
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -223,14 +229,14 @@ _ = jfirst_N70198
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N70650 := true
-_ = jfirst_N70650
+            mut jfirst_N70719 := true
+_ = jfirst_N70719
             for {
-                if (!jfirst_N70650) {
+                if (!jfirst_N70719) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N70650 = false
-                if (!jt(jb(l_i < l_size))) {
+                jfirst_N70719 = false
+                if (!jr_test(jb(l_i < l_size))) {
                     break
                 }
             l_result = jr_concat(l_result, jm_toString_0(jm_get_1__hI(HtmlTable__uget_htmlRowsVector(this), l_i)))

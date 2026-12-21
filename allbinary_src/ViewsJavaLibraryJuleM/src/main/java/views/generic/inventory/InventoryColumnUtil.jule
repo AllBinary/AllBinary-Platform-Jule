@@ -96,14 +96,14 @@ fn InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_St
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72392 := true
-_ = jfirst_N72392
+            mut jfirst_N72395 := true
+_ = jfirst_N72395
             for {
-                if (!jfirst_N72392) {
+                if (!jfirst_N72395) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72392 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N72395 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_hashMap := i64(jm_get_1__hI(l_vectorOfHashMaps, l_index))
@@ -116,12 +116,15 @@ _ = jfirst_N72392
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_categoryName))) && jt(jm_startsWith_1__hS(l_categoryName, l_category)))) {
+            if jr_test(jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_categoryName))) && jt(jm_startsWith_1__hS(l_categoryName, l_category)))) {
                 jm_add_1__hU(l_keywords, jm_get_1__hS(l_hashMap, l_column))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

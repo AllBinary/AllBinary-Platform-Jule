@@ -95,7 +95,7 @@ fn RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInfo
         if (jexc != 0) {
     return 0
     }
-        jm_put_2__hUS(l_hashtable, jgetf_ORIENTATION(l_displayInfoSingleton), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0(), jm_isPortrait_0(l_displayInfoSingleton)))
+        jm_put_2__hSS(l_hashtable, jgetf_ORIENTATION(l_displayInfoSingleton), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0(), jm_isPortrait_0(l_displayInfoSingleton)))
         if (jexc != 0) {
     return 0
     }
@@ -103,7 +103,7 @@ fn RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInfo
         if (jexc != 0) {
     return 0
     }
-        if jt(XmlRpcAbeClient__sget_isOnline()) {
+        if jr_test(XmlRpcAbeClient__sget_isOnline()) {
             mut l_resultHashtable := i64(jm_get_2__hOO(XmlRpcRemoteHighScoresClient__new_3(l_abeClientInformation, jr_str("highscoresservicessl.php"), jr_str("HighScoresService.process")), l_hashtable, RemoteHighScoresProcessor__uget_noCrypt(this)))
             _ = l_resultHashtable
             if (jexc != 0) {
@@ -114,6 +114,9 @@ fn RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInfo
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

@@ -78,7 +78,7 @@ fn ImageArrayBaseRotationAnimation__m_getAnimationSize_0(this: i64): i64 {
 fn ImageArrayBaseRotationAnimation__m_setAlpha_1__pI(this: i64, p_alpha: i64): i64 {
     mut l_alpha := i64(p_alpha)
     _ = l_alpha
-        if jt(jb(ImageArrayBaseRotationAnimation__uget_alphaP(this) != l_alpha)) {
+        if jr_test(jb(ImageArrayBaseRotationAnimation__uget_alphaP(this) != l_alpha)) {
             RotationAnimation__m_setAlpha_1__hI(this, l_alpha)
             if (jexc != 0) {
     return 0
@@ -92,11 +92,14 @@ fn ImageArrayBaseRotationAnimation__m_setAlpha_1__pI(this: i64, p_alpha: i64): i
             if (jexc != 0) {
     return 0
     }
-            jm_setAlpha_4__hOOIU(ImageArrayBaseRotationAnimation__uget_imageModifierUtil(this), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index), l_index, ImageArrayBaseRotationAnimation__uget_alphaP(this))
+            jm_setAlpha_4__hOOII(ImageArrayBaseRotationAnimation__uget_imageModifierUtil(this), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index), l_index, ImageArrayBaseRotationAnimation__uget_alphaP(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageArrayBaseRotationAnimation__m_nextRotation_0(this: i64): i64 {
@@ -109,7 +112,7 @@ fn ImageArrayBaseRotationAnimation__m_nextRotation_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_setAlpha_4__hOOIU(ImageArrayBaseRotationAnimation__uget_imageModifierUtil(this), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index), l_index, ImageArrayBaseRotationAnimation__uget_alphaP(this))
+        jm_setAlpha_4__hOOII(ImageArrayBaseRotationAnimation__uget_imageModifierUtil(this), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index), l_index, ImageArrayBaseRotationAnimation__uget_alphaP(this))
         if (jexc != 0) {
     return 0
     }
@@ -129,7 +132,7 @@ fn ImageArrayBaseRotationAnimation__m_previousRotation_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_setAlpha_4__hOOIU(ImageArrayBaseRotationAnimation__uget_imageModifierUtil(this), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index), l_index, ImageArrayBaseRotationAnimation__uget_alphaP(this))
+        jm_setAlpha_4__hOOII(ImageArrayBaseRotationAnimation__uget_imageModifierUtil(this), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index), l_index, ImageArrayBaseRotationAnimation__uget_alphaP(this))
         if (jexc != 0) {
     return 0
     }
@@ -151,7 +154,7 @@ fn ImageArrayBaseRotationAnimation__m_setFrame_1__pI(this: i64, p_index2: i64): 
         if (jexc != 0) {
     return 0
     }
-        jm_setAlpha_4__hOOIU(ImageArrayBaseRotationAnimation__uget_imageModifierUtil(this), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index), l_index, ImageArrayBaseRotationAnimation__uget_alphaP(this))
+        jm_setAlpha_4__hOOII(ImageArrayBaseRotationAnimation__uget_imageModifierUtil(this), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index), l_index, ImageArrayBaseRotationAnimation__uget_alphaP(this))
         if (jexc != 0) {
     return 0
     }
@@ -204,14 +207,14 @@ fn ImageArrayBaseRotationAnimation__m_close_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75190 := true
-_ = jfirst_N75190
+            mut jfirst_N75296 := true
+_ = jfirst_N75296
             for {
-                if (!jfirst_N75190) {
+                if (!jfirst_N75296) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75190 = false
-                if (!jt(jb(l_index < l_size2))) {
+                jfirst_N75296 = false
+                if (!jr_test(jb(l_index < l_size2))) {
                     break
                 }
             jm_disposeImage_1__hO(l_disposalUtil, jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index))
@@ -228,14 +231,14 @@ _ = jfirst_N75190
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75359 := true
-_ = jfirst_N75359
+            mut jfirst_N75474 := true
+_ = jfirst_N75474
             for {
-                if (!jfirst_N75359) {
+                if (!jfirst_N75474) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75359 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75474 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jm_disposeImage_1__hO(l_disposalUtil, jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index))
@@ -264,14 +267,14 @@ fn ImageArrayBaseRotationAnimation__m_finalize_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75648 := true
-_ = jfirst_N75648
+            mut jfirst_N75772 := true
+_ = jfirst_N75772
             for {
-                if (!jfirst_N75648) {
+                if (!jfirst_N75772) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75648 = false
-                if (!jt(jb(l_index < l_size2))) {
+                jfirst_N75772 = false
+                if (!jr_test(jb(l_index < l_size2))) {
                     break
                 }
             jm_disposeImage_1__hO(l_disposalUtil, jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray(this), l_index))
@@ -288,14 +291,14 @@ _ = jfirst_N75648
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75817 := true
-_ = jfirst_N75817
+            mut jfirst_N75950 := true
+_ = jfirst_N75950
             for {
-                if (!jfirst_N75817) {
+                if (!jfirst_N75950) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75817 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75950 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jm_disposeImage_1__hO(l_disposalUtil, jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray(this), l_index))

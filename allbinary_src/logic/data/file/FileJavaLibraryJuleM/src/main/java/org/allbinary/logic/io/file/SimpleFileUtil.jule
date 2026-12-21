@@ -118,7 +118,7 @@ fn SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_i
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_inputStream == 0)) {
+        if jr_test(jb(l_inputStream == 0)) {
             return l_stringList
         }
         mut l_byteArray := i64(jgetf_NULL_BYTE_ARRAY(SimpleFileUtil__uget_nullUtil(this)))
@@ -129,7 +129,7 @@ fn SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_i
             if (jexc != 0) {
     break
     }
-            l_byteArray = jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(SimpleFileUtil__uget_streamUtil(this), l_inputStream, l_outputStream2, l_byteArray1)
+            l_byteArray = jr_keep(l_byteArray, jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(SimpleFileUtil__uget_streamUtil(this), l_inputStream, l_outputStream2, l_byteArray1))
             if (jexc != 0) {
     break
     }
@@ -155,7 +155,7 @@ _ = l_e
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_byteArray == 0)) {
+        if jr_test(jb(l_byteArray == 0)) {
             return l_stringList
         }
         mut l_size := i64(jr_alen(l_byteArray))
@@ -166,20 +166,23 @@ _ = l_e
         _ = l_startIndex
         mut l_returnLine := i64(0)
         _ = l_returnLine
-        for jt(jb(l_index < l_size)) {
+        for jr_test(jb(l_index < l_size)) {
             l_startIndex = l_index
-            for jt(jb(jt(jb(l_index < ji(l_size - 1))) && jt(jb(jr_aget(l_byteArray, l_index) != jr_i8(10))))) {
+            for jr_test(jb(jt(jb(l_index < ji(l_size - 1))) && jt(jb(jr_aget(l_byteArray, l_index) != jr_i8(10))))) {
                 l_index = ji(l_index + 1)
             }
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_includeReturnLine == 0)) {
-                if jt(jb(jt(jb(l_index > 0)) && jt(jb(jr_aget(l_byteArray, ji(l_index - 1)) == jr_i8(13))))) {
+            if jr_test(jb(l_includeReturnLine == 0)) {
+                if jr_test(jb(jt(jb(l_index > 0)) && jt(jb(jr_aget(l_byteArray, ji(l_index - 1)) == jr_i8(13))))) {
                     l_returnLine = 1
-                } else {
+                } else if jexc == 0 {
                     l_returnLine = 0
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             mut l_s := i64(jr_newString3(l_byteArray, l_startIndex, (ji(ji(ji(l_index + l_includeReturnLine) - l_returnLine) - l_startIndex))))
             _ = l_s
@@ -210,14 +213,14 @@ fn SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA(this: i64, p
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73602 := true
-_ = jfirst_N73602
+            mut jfirst_N73669 := true
+_ = jfirst_N73669
             for {
-                if (!jfirst_N73602) {
+                if (!jfirst_N73669) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73602 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N73669 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jm_append_1__hS(l_stringMaker, jr_aget(l_stringArray, l_index))

@@ -68,14 +68,14 @@ fn LayerPlacer__m_processList_1__pO__xBasicArrayList(this: i64, p_list: i64): i6
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70112 := true
-_ = jfirst_N70112
+            mut jfirst_N70119 := true
+_ = jfirst_N70119
             for {
-                if (!jfirst_N70112) {
+                if (!jfirst_N70119) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70112 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N70119 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_layerPlacementInterface = jr_aget(jgetf_objectArray(l_list), l_index)
@@ -128,7 +128,7 @@ fn LayerPlacer__m_process_1__pO__xLayerPlacementInterface(this: i64, p_layerPlac
         _ = l_z
         mut l_layerInterface := i64(0)
         _ = l_layerInterface
-        for jt(jm_hasMoreElements_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration)) {
+        for jr_test(jm_hasMoreElements_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration)) {
             l_point = jm_nextElement_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration)
             if (jexc != 0) {
     break
@@ -176,7 +176,7 @@ fn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface(this: i64, p_layerPla
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_layerPlacementType == jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0()))) {
+        if jr_test(jb(l_layerPlacementType == jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0()))) {
             mut l_width := i64(jm_getWidth_0(l_layerPlacementInterface))
             _ = l_width
             if (jexc != 0) {
@@ -198,7 +198,7 @@ fn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface(this: i64, p_layerPla
     return 0
     }
             return jm_createXY_2__hII(l_pointFactory, l_x, l_y)
-        } else if jt(jb(l_layerPlacementType == jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0()))) {
+        } else if jr_test(jb(l_layerPlacementType == jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0()))) {
             mut l_width := i64(jm_getWidth_0(l_layerPlacementInterface))
             _ = l_width
             if (jexc != 0) {
@@ -217,12 +217,15 @@ fn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface(this: i64, p_layerPla
             mut l_y := i64(ji(0 - l_height))
             _ = l_y
             return jm_createXY_2__hII(l_pointFactory, l_x, l_y)
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("PlacementType Not Recognized")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

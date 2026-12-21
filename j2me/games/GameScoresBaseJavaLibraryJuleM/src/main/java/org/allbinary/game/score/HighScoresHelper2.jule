@@ -79,13 +79,16 @@ fn HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA(this: i64, p_high
     return 0
 }
 fn HighScoresHelper2__m_selectHighScores_0(this: i64): i64 {
-        if jt(jb(jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)) == 0)) {
+        if jr_test(jb(jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)) == 0)) {
             jm_setSelectedHighScores_1__hU(this, NullHighScoresSingletonFactory__s_getInstance_0())
             if (jexc != 0) {
     return 0
     }
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this))
         if (jexc != 0) {
     return 0
@@ -97,7 +100,7 @@ fn HighScoresHelper2__m_selectHighScores_0(this: i64): i64 {
     }
         mut l_index := i64(0)
         _ = l_index
-        for jt(jb(jt(jb(jm_getTotal_0(l_highScores) < 1)) && jt(jb(l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)))))) {
+        for jr_test(jb(jt(jb(jm_getTotal_0(l_highScores) < 1)) && jt(jb(l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)))))) {
             l_highScores = jr_aget(HighScoresHelper2__uget_highScoresArrayP(this), jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this)))
             if (jexc != 0) {
     break

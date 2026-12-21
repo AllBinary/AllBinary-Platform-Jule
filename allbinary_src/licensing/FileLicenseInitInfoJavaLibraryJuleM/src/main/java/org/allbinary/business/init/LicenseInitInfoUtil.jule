@@ -92,12 +92,15 @@ fn LicenseInitInfoUtil__m_setFilePath_1__pS(this: i64, p_filePath: i64): i64 {
 fn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo(this: i64, p_initData: i64): i64 {
     mut l_initData := i64(p_initData)
     _ = l_initData
-        if jt(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) {
+        if jr_test(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) {
             LicenseInitInfoUtil__uset_filePath(this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         for {
             mut l_tsUtil := i64(TsUtil__s_getInstance_0())
             _ = l_tsUtil
@@ -109,7 +112,7 @@ fn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo(this: i64, p_initData: i
             if (jexc != 0) {
     break
     }
-            mut l_licenseIdCrypted := i64(jm_getByteArray_1__hU(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getLicenseId_0(l_initData))))
+            mut l_licenseIdCrypted := i64(jm_getByteArray_1__hS(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getLicenseId_0(l_initData))))
             _ = l_licenseIdCrypted
             if (jexc != 0) {
     break
@@ -132,17 +135,17 @@ fn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo(this: i64, p_initData: i
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N72039 := true
-_ = jfirst_N72039
+                mut jfirst_N72060 := true
+_ = jfirst_N72060
                 for {
-                    if (!jfirst_N72039) {
+                    if (!jfirst_N72060) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72039 = false
-                    if (!jt(jb(l_index < l_numberOfLicenseServers))) {
+                    jfirst_N72060 = false
+                    if (!jr_test(jb(l_index < l_numberOfLicenseServers))) {
                         break
                     }
-                l_licenseServerCrypted = jm_getByteArray_1__hU(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getServer_1__hI(l_initData, l_index)))
+                l_licenseServerCrypted = jr_keep(l_licenseServerCrypted, jm_getByteArray_1__hS(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getServer_1__hI(l_initData, l_index))))
                 if (jexc != 0) {
     break
     }
@@ -187,12 +190,15 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: i64, p_initializeCounter: i64): 
     _ = l_initializeCounter
         mut l_METHOD_NAME := i64(jr_str("readAgain"))
         _ = l_METHOD_NAME
-        if jt(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) {
+        if jr_test(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) {
             LicenseInitInfoUtil__uset_filePath(this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         for {
             jm_putF_3__hSOS(LicenseInitInfoUtil__uget_logUtil(this), jr_concat(jr_str("LicenseInitInfo File: "), LicenseInitInfoUtil__uget_INITFILENAME(this)), this, l_METHOD_NAME)
             if (jexc != 0) {
@@ -208,7 +214,7 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: i64, p_initializeCounter: i64): 
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_iFile != 0)) {
+            if jr_test(jb(l_iFile != 0)) {
                 mut l_iData := i64(AbDataInputStream__new_1(l_iFile))
                 _ = l_iData
                 if (jexc != 0) {
@@ -229,7 +235,7 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: i64, p_initializeCounter: i64): 
                 if (jexc != 0) {
     break
     }
-                jm_setLicenseId_1__hU(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_licenseIdDecoded))
+                jm_setLicenseId_1__hS(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_licenseIdDecoded))
                 if (jexc != 0) {
     break
     }
@@ -248,25 +254,25 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: i64, p_initializeCounter: i64): 
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N73422 := true
-_ = jfirst_N73422
+                    mut jfirst_N73485 := true
+_ = jfirst_N73485
                     for {
-                        if (!jfirst_N73422) {
+                        if (!jfirst_N73485) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N73422 = false
-                        if (!jt(jb(l_index < l_numberOfLicenseServers))) {
+                        jfirst_N73485 = false
+                        if (!jr_test(jb(l_index < l_numberOfLicenseServers))) {
                             break
                         }
-                    l_decodedByteArray = DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))
+                    l_decodedByteArray = jr_keep(l_decodedByteArray, DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
                     if (jexc != 0) {
     break
     }
-                    l_licenseServerDecoded = jr_newString1(l_decodedByteArray)
+                    l_licenseServerDecoded = jr_keep(l_licenseServerDecoded, jr_newString1(l_decodedByteArray))
                     if (jexc != 0) {
     break
     }
-                    jm_setServer_2__hUI(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_licenseServerDecoded), l_index)
+                    jm_setServer_2__hSI(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_licenseServerDecoded), l_index)
                     if (jexc != 0) {
     break
     }

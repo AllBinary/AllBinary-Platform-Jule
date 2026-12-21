@@ -90,31 +90,43 @@ fn ImageComparisonResult__init_6(this: i64, p_name: i64, p_bufferedImage: i64, p
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getHeight_0(l_bufferedImage) != jm_getHeight_0(l_bufferedImage2))) {
+        if jr_test(jb(jm_getHeight_0(l_bufferedImage) != jm_getHeight_0(l_bufferedImage2))) {
             ImageComparisonResult__uset_isSameHeight(this, 0)
-            if jt(jb(l_imageHeight > jm_getHeight_0(l_bufferedImage2))) {
+            if jr_test(jb(l_imageHeight > jm_getHeight_0(l_bufferedImage2))) {
                 l_imageHeight = jm_getHeight_0(l_bufferedImage2)
                 if (jexc != 0) {
     return 0
     }
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             ImageComparisonResult__uset_isSameHeight(this, 1)
         }
-        if jt(jb(jm_getWidth_0(l_bufferedImage) != jm_getWidth_0(l_bufferedImage2))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getWidth_0(l_bufferedImage) != jm_getWidth_0(l_bufferedImage2))) {
             ImageComparisonResult__uset_isSameWidth(this, 0)
-            if jt(jb(l_imageWidth > jm_getWidth_0(l_bufferedImage2))) {
+            if jr_test(jb(l_imageWidth > jm_getWidth_0(l_bufferedImage2))) {
                 l_imageWidth = jm_getWidth_0(l_bufferedImage2)
                 if (jexc != 0) {
     return 0
     }
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             ImageComparisonResult__uset_isSameWidth(this, 1)
         }
+        if (jexc != 0) {
+    return 0
+    }
         ImageComparisonResult__uset_imageWidth(this, l_imageWidth)
         ImageComparisonResult__uset_imageHeight(this, l_imageHeight)
-        if jt(jb(jt(jnot(ImageComparisonResult__uget_isSameWidth(this))) || jt(jnot(ImageComparisonResult__uget_isSameHeight(this))))) {
+        if jr_test(jb(jt(jnot(ImageComparisonResult__uget_isSameWidth(this))) || jt(jnot(ImageComparisonResult__uget_isSameHeight(this))))) {
             mut l_imageUtil := i64(ImageUtil__s_getInstance_0())
             _ = l_imageUtil
             if (jexc != 0) {
@@ -133,6 +145,9 @@ fn ImageComparisonResult__init_6(this: i64, p_name: i64, p_bufferedImage: i64, p
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageComparisonResult__new_6(p_name: i64, p_bufferedImage: i64, p_bufferedImage2: i64, p_frameOne: i64, p_frameTwo: i64, p_tolerance: i64): i64 {
@@ -146,9 +161,15 @@ fn ImageComparisonResult__new_6(p_name: i64, p_bufferedImage: i64, p_bufferedIma
     return this
 }
 fn ImageComparisonResult__m_getMatchingPercent_0(this: i64): i64 {
-        if jt(jb(jf(ImageComparisonResult__uget_matchingPercent(this)) == jf(jd2f(jl2d((-1)))))) {
+        if jr_test(jb(jf(ImageComparisonResult__uget_matchingPercent(this)) == jf(jd2f(jl2d((-1)))))) {
             ImageComparisonResult__uset_matchingPercent(this, jd2f(jd(jf(jd2f(jl2d(ImageComparisonResult__uget_pixelsThatMatch(this)))) / jf(jd2f(jl2d((ji(ImageComparisonResult__uget_imageWidth(this) * ImageComparisonResult__uget_imageHeight(this)))))))))
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return ImageComparisonResult__uget_matchingPercent(this)
 }
 fn ImageComparisonResult__m_add_1__pO__xPixelDelta(this: i64, p_pixel: i64): i64 {

@@ -138,7 +138,7 @@ fn InputAutomationJFrame__m_init_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_inputAutomationModuleConfigurationList == 0)) {
+        if jr_test(jb(l_inputAutomationModuleConfigurationList == 0)) {
         } else {
             InputAutomationJFrame__uset_inputAutomationModuleConfigurations(this, InputAutomationModuleConfigurations__new_1(l_inputAutomationModuleConfigurationList))
             if (jexc != 0) {
@@ -627,18 +627,24 @@ fn InputAutomationJFrame__m_formWindowLostFocus_1__pO__xAwtWindowEvent(this: i64
 fn InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent(this: i64, p_evt: i64): i64 {
     mut l_evt := i64(p_evt)
     _ = l_evt
-        if jt(jm_isSelected_0(InputAutomationJFrame__uget_stopOnFocusJCheckBoxMenuItem(this))) {
+        if jr_test(jm_isSelected_0(InputAutomationJFrame__uget_stopOnFocusJCheckBoxMenuItem(this))) {
             jm_putF_3__hSOS(InputAutomationJFrame__uget_logUtil(this), jr_str("Stopping"), this, jr_str("focusGained"))
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(InputAutomationJFrame__uget_runnableInterface(this) != 0)) {
+            if jr_test(jb(InputAutomationJFrame__uget_runnableInterface(this) != 0)) {
                 jm_setRunning_1__hZ(InputAutomationJFrame__uget_runnableInterface(this), 0)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn InputAutomationJFrame__m_formFocusLost_1__pO__xAwtFocusEvent(this: i64, p_evt: i64): i64 {
@@ -660,7 +666,7 @@ fn InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO__xListS
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_gameAutomationRobotModuleNameString != 0)) {
+            if jr_test(jb(l_gameAutomationRobotModuleNameString != 0)) {
                 InputAutomationJFrame__uset_inputAutomationModuleInterface(this, jm_getInstance_1__hS(InputAutomationJFrame__uget_inputAutomationModuleFactory(this), l_gameAutomationRobotModuleNameString))
                 if (jexc != 0) {
     break
@@ -719,12 +725,12 @@ _ = l_e
 fn InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
     mut l_evt := i64(p_evt)
     _ = l_evt
-        if jt(jb(InputAutomationJFrame__uget_runnableInterface(this) != 0)) {
+        if jr_test(jb(InputAutomationJFrame__uget_runnableInterface(this) != 0)) {
             jm_setRunning_1__hZ(InputAutomationJFrame__uget_runnableInterface(this), 0)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setVisible_1__hZ(InputAutomationJFrame__uget_noModuleSelectedJDialog(this), 1)
             if (jexc != 0) {
     return 0
@@ -734,6 +740,9 @@ fn InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO__xActionEvent(thi
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
@@ -744,12 +753,12 @@ fn InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent(th
             if (jexc != 0) {
     break
     }
-            if jt(jb(InputAutomationJFrame__uget_inputAutomationModuleInterface(this) != 0)) {
+            if jr_test(jb(InputAutomationJFrame__uget_inputAutomationModuleInterface(this) != 0)) {
                 InputAutomationJFrame__uset_runnableInterface(this, jm_getInstance_0(InputAutomationJFrame__uget_inputAutomationModuleInterface(this)))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(InputAutomationJFrame__uget_runnableInterface(this) != 0)) {
+                if jr_test(jb(InputAutomationJFrame__uget_runnableInterface(this) != 0)) {
                     InputAutomationJFrame__uset_thread(this, Thread__new_1(InputAutomationJFrame__uget_runnableInterface(this)))
                     if (jexc != 0) {
     break
@@ -762,7 +771,7 @@ fn InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent(th
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_putF_3__hSOS(InputAutomationJFrame__uget_logUtil(this), jr_str("Runnnable was null"), this, jr_str("startJMenuItemActionPerformed"))
                     if (jexc != 0) {
     break
@@ -776,7 +785,10 @@ fn InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent(th
     break
     }
                 }
-            } else {
+                if (jexc != 0) {
+    break
+    }
+            } else if jexc == 0 {
                 jm_putF_3__hSOS(InputAutomationJFrame__uget_logUtil(this), jr_str("InputAutomationModuleInterface was null"), this, jr_str("startJMenuItemActionPerformed"))
                 if (jexc != 0) {
     break
@@ -790,6 +802,9 @@ fn InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent(th
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -974,7 +989,7 @@ fn InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationConfigurationModuleC
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_inputAutomationModuleConfigurationList == 0)) {
+            if jr_test(jb(l_inputAutomationModuleConfigurationList == 0)) {
                 mut l_logUtil := i64(LogUtil__s_getInstance_0())
                 _ = l_logUtil
                 if (jexc != 0) {
@@ -1486,7 +1501,7 @@ fn InputAutomationJFrame_13__m_run_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(InputAutomationJFrame_13__uget_c_inputAutomationBundleActivatorListenerInterface(this) != 0)) {
+                    if jr_test(jb(InputAutomationJFrame_13__uget_c_inputAutomationBundleActivatorListenerInterface(this) != 0)) {
                         jm_registerAsService_0(InputAutomationJFrame_13__uget_c_inputAutomationBundleActivatorListenerInterface(this))
                         if (jexc != 0) {
     break

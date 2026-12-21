@@ -57,7 +57,7 @@ fn TempExplosionWeaponLayer__new_6(p_name: i64, p_movement: i64, p_animationInte
 fn TempExplosionWeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
-        if jt(jm_isTime_1__hL(TempExplosionWeaponLayer__uget_timeDelayHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
+        if jr_test(jm_isTime_1__hL(TempExplosionWeaponLayer__uget_timeDelayHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
             jm_collide_2__hOO(jm_getCollidableInferface_0(this), this, this)
             if (jexc != 0) {
     return 0
@@ -67,6 +67,9 @@ fn TempExplosionWeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager(this: i
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         SimpleWeaponLayer__m_processTick_1__hO__xAllBinaryLayerManager(this, l_allBinaryLayerManager)
         if (jexc != 0) {
     return 0

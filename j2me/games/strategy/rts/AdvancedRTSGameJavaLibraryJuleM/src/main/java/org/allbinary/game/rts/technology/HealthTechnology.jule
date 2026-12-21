@@ -76,11 +76,14 @@ fn HealthTechnology__m_getUpgradeCost_0(this: i64): i64 {
         return ji((ji(jm_getLevel_0(this) * jm_getLevel_0(this))) * 1000)
 }
 fn HealthTechnology__m_isUpgradeable_0(this: i64): i64 {
-        if jt(jb(jm_getLevel_0(this) < jm_getMaxLevel_0(this))) {
+        if jr_test(jb(jm_getLevel_0(this) < jm_getMaxLevel_0(this))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HealthTechnology__m_upgrade_0(this: i64): i64 {

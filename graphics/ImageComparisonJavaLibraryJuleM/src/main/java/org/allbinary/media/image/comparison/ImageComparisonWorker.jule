@@ -80,12 +80,15 @@ fn ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEve
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(ImageComparisonWorker__uget_bufferedImageVector(this)) > 1)) {
+        if jr_test(jb(jm_size_0(ImageComparisonWorker__uget_bufferedImageVector(this)) > 1)) {
             jm_run_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageComparisonWorker__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_allBinaryEventObject: i64): i64 {
@@ -116,7 +119,7 @@ fn ImageComparisonWorker__m_run_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_isFrameAllowed_1__hI(ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this), ImageComparisonWorker__uget_index2(this))) {
+            if jr_test(jm_isFrameAllowed_1__hI(ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this), ImageComparisonWorker__uget_index2(this))) {
                 mut l_capturedImageWorkerResultsEvent := i64(jr_newArray(2))
                 _ = l_capturedImageWorkerResultsEvent
                 if (jexc != 0) {
@@ -130,7 +133,7 @@ fn ImageComparisonWorker__m_run_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jm_isImageValid_1__hU(ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this), jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 0)))) && jt(jm_isImageValid_1__hU(ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this), jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 1)))))) {
+                if jr_test(jb(jt(jm_isImageValid_1__hU(ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this), jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 0)))) && jt(jm_isImageValid_1__hU(ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this), jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 1)))))) {
                     mut l_imageComparisonResult := i64(jm_compare_5__hUUUUI(ImageComparisonWorker__uget_imageComparator(this), jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 0)), jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 1)), jm_getFrame_0(jr_aget(l_capturedImageWorkerResultsEvent, 0)), jm_getFrame_0(jr_aget(l_capturedImageWorkerResultsEvent, 1)), 0))
                     _ = l_imageComparisonResult
                     if (jexc != 0) {
@@ -154,18 +157,24 @@ fn ImageComparisonWorker__m_run_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                    jm_putF_3__hSOS(ImageComparisonWorker__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hO__xLong(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Image Comparison Result: ")), jm_toString_0(l_imageComparisonResult)), jr_str(" for frame: ")), l_frame)), this, jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)))
+                    jm_putF_3__hSOS(ImageComparisonWorker__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Image Comparison Result: ")), jm_toString_0(l_imageComparisonResult)), jr_str(" for frame: ")), jm_longValue_0(l_frame))), this, jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_putF_3__hSOS(ImageComparisonWorker__uget_logUtil(this), jr_str("An Image Was Not Valid: Image Worker Event Processing terminated"), this, jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
-            jm_remove_1__hI(ImageComparisonWorker__uget_bufferedImageVector(this), 0)
+            if (jexc != 0) {
+    break
+    }
+            jm_remove_1__hO__xString(ImageComparisonWorker__uget_bufferedImageVector(this), Integer__s_valueOf_1__hI(0))
             if (jexc != 0) {
     break
     }

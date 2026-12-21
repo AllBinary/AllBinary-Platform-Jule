@@ -98,14 +98,14 @@ fn VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExp
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67412 := true
-_ = jfirst_N67412
+            mut jfirst_N67415 := true
+_ = jfirst_N67415
             for {
-                if (!jfirst_N67412) {
+                if (!jfirst_N67415) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67412 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N67415 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_point = jr_aget(jgetf_objectArray(l_list), l_index)
@@ -176,12 +176,12 @@ fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_Vector
             _ = l_tempBasicArrayList
             mut l_pointBasicArrayList := i64(0)
             _ = l_pointBasicArrayList
-            for jt(jb(l_frameIndex < l_howMuch)) {
-                l_tempBasicArrayList = jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_frameIndex)
+            for jr_test(jb(l_frameIndex < l_howMuch)) {
+                l_tempBasicArrayList = jr_keep(l_tempBasicArrayList, jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_frameIndex))
                 if (jexc != 0) {
     break
     }
-                l_pointBasicArrayList = jm_createListFromPoints_4__hOAIO__xBasicArrayList_intAA_int_VectorExplosionType(this, l_tempBasicArrayList, l_points, l_howMuch, l_type)
+                l_pointBasicArrayList = jr_keep(l_pointBasicArrayList, jm_createListFromPoints_4__hOAIO__xBasicArrayList_intAA_int_VectorExplosionType(this, l_tempBasicArrayList, l_points, l_howMuch, l_type))
                 if (jexc != 0) {
     break
     }
@@ -194,7 +194,7 @@ fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_Vector
             if (jexc != 0) {
     break
     }
-            if jt(jnot(l_startFrame)) {
+            if jr_test(jnot(l_startFrame)) {
                 jm_removeAt_1__hI(l_pointsBasicArrayList, 0)
                 if (jexc != 0) {
     break
@@ -234,20 +234,23 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
     }
         mut l_sectionBasicArrayList := i64(0)
         _ = l_sectionBasicArrayList
-        for jt(jb(l_index < jr_alen(l_points))) {
+        for jr_test(jb(l_index < jr_alen(l_points))) {
             l_sectionBasicArrayList = BasicArrayListD__new_0()
             if (jexc != 0) {
     break
     }
-            for jt(jb(jr_aget(jr_aget(l_points, l_index), 0) != 1000)) {
+            for jr_test(jb(jr_aget(jr_aget(l_points, l_index), 0) != 1000)) {
                 jm_add_1__hU(l_sectionBasicArrayList, jr_aget(jgetf_objectArray(l_tempBasicArrayList), l_index))
                 if (jexc != 0) {
     break
     }
                 l_index = ji(l_index + 1)
-                if jt(jb(l_index >= jr_alen(l_points))) {
+                if jr_test(jb(l_index >= jr_alen(l_points))) {
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             if (jexc != 0) {
     break
@@ -256,12 +259,15 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_type == VectorExplosionGenerator__uget_ROTATION(this))) {
+            if jr_test(jb(l_type == VectorExplosionGenerator__uget_ROTATION(this))) {
                 l_sectionBasicArrayList = jm_getInstanceList_2__hOI__xBasicArrayList_int(VectorExplosionGenerator__uget_randomRotationFactory(this), l_sectionBasicArrayList, l_howMuch)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_size := i64(jm_size_0(l_sectionBasicArrayList))
             _ = l_size
             if (jexc != 0) {
@@ -270,14 +276,14 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N69374 := true
-_ = jfirst_N69374
+                mut jfirst_N69437 := true
+_ = jfirst_N69437
                 for {
-                    if (!jfirst_N69374) {
+                    if (!jfirst_N69437) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N69374 = false
-                    if (!jt(jb(l_index2 < l_size))) {
+                    jfirst_N69437 = false
+                    if (!jr_test(jb(l_index2 < l_size))) {
                         break
                     }
                 jm_add_1__hU(l_pointBasicArrayList, jr_aget(jgetf_objectArray(l_sectionBasicArrayList), l_index2))
@@ -289,15 +295,18 @@ _ = jfirst_N69374
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_index >= jr_alen(l_points))) {
+            if jr_test(jb(l_index >= jr_alen(l_points))) {
                 break
-            } else if jt(jb(jr_aget(jr_aget(l_points, l_index), 0) == 1000)) {
+            } else if jr_test(jb(jr_aget(jr_aget(l_points, l_index), 0) == 1000)) {
                 jm_add_1__hU(l_pointBasicArrayList, jr_aget(jgetf_objectArray(l_tempBasicArrayList), l_index))
                 if (jexc != 0) {
     break
     }
                 l_index = ji(l_index + 1)
             }
+            if (jexc != 0) {
+    break
+    }
         }
         if (jexc != 0) {
     return 0
@@ -307,12 +316,15 @@ _ = jfirst_N69374
 fn VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA(this: i64, p_points: i64): i64 {
     mut l_points := i64(p_points)
     _ = l_points
-        if jt(jb(jr_alen(l_points) == 0)) {
+        if jr_test(jb(jr_alen(l_points) == 0)) {
             jthrow(Exception__new_1(jr_str("Not Points Provided")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_firstPointBasicArrayList := i64(BasicArrayListS__new_1(jr_alen(l_points)))
         _ = l_firstPointBasicArrayList
         if (jexc != 0) {
@@ -326,17 +338,17 @@ fn VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA(this: i6
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70022 := true
-_ = jfirst_N70022
+            mut jfirst_N70116 := true
+_ = jfirst_N70116
             for {
-                if (!jfirst_N70022) {
+                if (!jfirst_N70116) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70022 = false
-                if (!jt(jb(l_index < jr_alen(l_points)))) {
+                jfirst_N70116 = false
+                if (!jr_test(jb(l_index < jr_alen(l_points)))) {
                     break
                 }
-            jm_add_1__hU(l_firstPointBasicArrayList, jm_createXY_2__hUU(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)))
+            jm_add_1__hU(l_firstPointBasicArrayList, jm_createXY_2__hII(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)))
             if (jexc != 0) {
     break
     }

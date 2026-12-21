@@ -84,9 +84,9 @@ fn BasicEventHandler__m_toString_0(this: i64): i64 {
         _ = l_eventListenerInterface
         mut l_index := i64(0)
         _ = l_index
-        for jt(jb(l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this)))) {
+        for jr_test(jb(l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this)))) {
             for {
-                l_eventListenerInterface = jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this)), l_index)
+                l_eventListenerInterface = jr_keep(l_eventListenerInterface, jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this)), l_index))
                 if (jexc != 0) {
     break
     }
@@ -134,23 +134,29 @@ fn BasicEventHandler__m_removeAllListeners_0(this: i64): i64 {
 fn BasicEventHandler__m_addListenerSingleThreaded_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
-        if jt(jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
+        if jr_test(jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
             jm_add_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicEventHandler__m_addListenerInterface_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
-        if jt(jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
+        if jr_test(jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
             jm_add_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
@@ -178,9 +184,9 @@ fn BasicEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64, p_even
         _ = l_index
         mut l_eventListenerInterface := i64(0)
         _ = l_eventListenerInterface
-        for jt(jb(l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this)))) {
+        for jr_test(jb(l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this)))) {
             for {
-                l_eventListenerInterface = jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this)), l_index)
+                l_eventListenerInterface = jr_keep(l_eventListenerInterface, jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this)), l_index))
                 if (jexc != 0) {
     break
     }

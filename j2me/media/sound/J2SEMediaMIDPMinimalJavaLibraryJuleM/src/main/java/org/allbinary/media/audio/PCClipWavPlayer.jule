@@ -50,15 +50,15 @@ fn PCClipWavPlayer__init_1(this: i64, p_inputStream: i64): i64 {
     return 0
     }
         for {
-            l_audioInputStream = AudioSystem__s_getAudioInputStream_1__hO__xInputStream(l_inputStream)
+            l_audioInputStream = jr_keep(l_audioInputStream, AudioSystem__s_getAudioInputStream_1__hO__xInputStream(l_inputStream))
             if (jexc != 0) {
     break
     }
-            l_clip = jm_create_1__hO__xAudioInputStream(this, l_audioInputStream)
+            l_clip = jr_keep(l_clip, jm_create_1__hO__xAudioInputStream(this, l_audioInputStream))
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_clip == 0)) {
+            if jr_test(jb(l_clip == 0)) {
                 jm_put_4__hSOSO(PCClipWavPlayer__uget_logUtil(this), jr_str("Clip was null"), this, jgetf_CONSTRUCTOR(PCClipWavPlayer__uget_commonStrings(this)), Exception__new_0())
                 if (jexc != 0) {
     break
@@ -213,7 +213,7 @@ fn PCClipWavPlayer__m_getVolume_0(this: i64): i64 {
 fn PCClipWavPlayer__m_setVolumeF_1__pD(this: i64, p_volume: i64): i64 {
     mut l_volume := i64(p_volume)
     _ = l_volume
-        if jt(jb(jt(jb(jf(l_volume) < jf(jd(0.0)))) || jt(jb(jf(l_volume) > jf(jd(1.0)))))) {
+        if jr_test(jb(jt(jb(jf(l_volume) < jf(jd(0.0)))) || jt(jb(jf(l_volume) > jf(jd(1.0)))))) {
             jthrow(IllegalArgumentException__new_1(jr_concat(jr_str("Volume: "), jr_strOfFloat(l_volume))))
             if (jexc != 0) {
     return 0
@@ -236,7 +236,7 @@ fn PCClipWavPlayer__m_getDuration_0(this: i64): i64 {
 fn PCClipWavPlayer__m_update_1__pO__xLineEvent(this: i64, p_event: i64): i64 {
     mut l_event := i64(p_event)
     _ = l_event
-        if jt(jm_equals_1__hU(jm_getType_0(l_event), jgetf_STOP(LineEvent__sget_Type()))) {
+        if jr_test(jm_equals_1__hU(jm_getType_0(l_event), jgetf_STOP(LineEvent__sget_Type()))) {
             mut l_size := i64(jm_size_0(PCClipWavPlayer__uget_listenersList(this)))
             _ = l_size
             if (jexc != 0) {
@@ -245,14 +245,14 @@ fn PCClipWavPlayer__m_update_1__pO__xLineEvent(this: i64, p_event: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N86614 := true
-_ = jfirst_N86614
+                mut jfirst_N86779 := true
+_ = jfirst_N86779
                 for {
-                    if (!jfirst_N86614) {
+                    if (!jfirst_N86779) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N86614 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N86779 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_listener := i64(jm_get_1__hI(PCClipWavPlayer__uget_listenersList(this), l_size))
@@ -270,6 +270,9 @@ _ = jfirst_N86614
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

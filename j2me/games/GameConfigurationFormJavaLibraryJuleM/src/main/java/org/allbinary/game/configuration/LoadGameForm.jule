@@ -109,19 +109,22 @@ fn LoadGameForm__m_update_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(l_list) > 0)) {
+        if jr_test(jb(jm_size_0(l_list) > 0)) {
             jm_add_3__hOSI__xBasicArrayList_String_int(this, l_list, jr_str("Select A Saved Game"), Choice__sget_EXCLUSIVE())
             if (jexc != 0) {
     return 0
     }
             LoadGameForm__uset_areChoices(this, 1)
-        } else {
+        } else if jexc == 0 {
             jm_appendItem_2__hOO(LoadGameForm__uget_meUtil(this), this, StringItem__new_3(jr_str("No Saved Games"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), LcduiItem__sget_PLAIN()))
             if (jexc != 0) {
     return 0
     }
             LoadGameForm__uset_areChoices(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         CommandForm__m_update_0(this)
         if (jexc != 0) {
     return 0
@@ -140,12 +143,15 @@ fn LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int(this: i64, p_list: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(l_list) > 0)) {
+        if jr_test(jb(jm_size_0(l_list) > 0)) {
             jm_setSelectedIndex_2__hIZ(l_choiceGroup, 0, 1)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_appendItem_2__hOO(LoadGameForm__uget_meUtil(this), this, l_choiceGroup)
         if (jexc != 0) {
     return 0
@@ -176,14 +182,14 @@ fn LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int(this: i64,
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N81257 := true
-_ = jfirst_N81257
+            mut jfirst_N81280 := true
+_ = jfirst_N81280
             for {
-                if (!jfirst_N81257) {
+                if (!jfirst_N81280) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81257 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N81280 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_anyType := i64(jr_aget(jgetf_objectArray(l_list), l_index))
@@ -207,20 +213,23 @@ _ = jfirst_N81257
         return l_choiceGroup
 }
 fn LoadGameForm__m_getSelectedId_0(this: i64): i64 {
-        if jt(LoadGameForm__uget_areChoices(this)) {
+        if jr_test(LoadGameForm__uget_areChoices(this)) {
             mut l_choiceGroup := i64(jm_get_1__hI(this, 0))
             _ = l_choiceGroup
             if (jexc != 0) {
     return 0
     }
             return jm_getSelectedIndex_0(l_choiceGroup)
-        } else {
+        } else if jexc == 0 {
             return (-1)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn LoadGameForm__m_getSelectedText_0(this: i64): i64 {
-        if jt(LoadGameForm__uget_areChoices(this)) {
+        if jr_test(LoadGameForm__uget_areChoices(this)) {
             mut l_choiceGroup := i64(jm_get_1__hI(this, 0))
             _ = l_choiceGroup
             if (jexc != 0) {
@@ -232,9 +241,12 @@ fn LoadGameForm__m_getSelectedText_0(this: i64): i64 {
     return 0
     }
             return l_value
-        } else {
+        } else if jexc == 0 {
             return (-1)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

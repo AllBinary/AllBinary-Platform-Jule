@@ -74,7 +74,7 @@ fn LurchRotationAI__m_reverse_0(this: i64): i64 {
     return 0
 }
 fn LurchRotationAI__m_update_0(this: i64): i64 {
-        if jt(jb(LurchRotationAI__uget_currentRelativeAngle(this) == 0)) {
+        if jr_test(jb(LurchRotationAI__uget_currentRelativeAngle(this) == 0)) {
             mut l_rotationAnimationInterface := i64(LurchRotationAI__uget_rotationAnimationInterface(this))
             _ = l_rotationAnimationInterface
             mut l_angleIncrementInfo := i64(jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface)))
@@ -91,7 +91,7 @@ fn LurchRotationAI__m_update_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(LurchRotationAI__uget_currentRelativeAngle(this) == 180)) {
+        } else if jr_test(jb(LurchRotationAI__uget_currentRelativeAngle(this) == 180)) {
             mut l_rotationAnimationInterface := i64(LurchRotationAI__uget_rotationAnimationInterface(this))
             _ = l_rotationAnimationInterface
             mut l_angleIncrementInfo := i64(jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface)))
@@ -109,6 +109,9 @@ fn LurchRotationAI__m_update_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

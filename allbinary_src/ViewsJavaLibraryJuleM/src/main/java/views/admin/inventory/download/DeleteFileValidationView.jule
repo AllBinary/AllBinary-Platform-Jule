@@ -57,7 +57,7 @@ fn DeleteFileValidationView__m_getFormData_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_hashMap == 0)) {
+        if jr_test(jb(l_hashMap == 0)) {
             jthrow(Exception__new_1(jr_str("No Request Params Found")))
             if (jexc != 0) {
     return 0
@@ -75,41 +75,70 @@ fn DeleteFileValidationView__m_getFormData_0(this: i64): i64 {
 }
 fn DeleteFileValidationView__m_isValid_0(this: i64): i64 {
         for {
-            if jt(jb(jt(jb(DeleteFileValidationView__uget_id(this) == 0)) || jt(jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this)))))) {
-                return 0
+            if jr_test(jb(jt(jb(DeleteFileValidationView__uget_id(this) == 0)) || jt(jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this)))))) {
+                mut jret_N76215 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N76215
+if (jexc != 0) {
+    break
+    }
+return jret_N76215
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_inventoryEntity := i64(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
             _ = l_inventoryEntity
             if (jexc != 0) {
     break
     }
-            DeleteFileValidationView__uset_itemInterface(this, jm_getItem_1__hU(l_inventoryEntity, DeleteFileValidationView__uget_id(this)))
+            DeleteFileValidationView__uset_itemInterface(this, jm_getItem_1__hS(l_inventoryEntity, DeleteFileValidationView__uget_id(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jb(DeleteFileValidationView__uget_itemInterface(this) == 0)) {
-                return 0
+            if jr_test(jb(DeleteFileValidationView__uget_itemInterface(this) == 0)) {
+                mut jret_N76368 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N76368
+if (jexc != 0) {
+    break
+    }
+return jret_N76368
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_downloadItemsEntity := i64(jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0()))
             _ = l_downloadItemsEntity
             if (jexc != 0) {
     break
     }
-            mut l_vector := i64(jm_getForItem_2__hUS(l_downloadItemsEntity, DeleteFileValidationView__uget_id(this), DeleteFileValidationView__uget_downloadItemId(this)))
+            mut l_vector := i64(jm_getForItem_2__hSS(l_downloadItemsEntity, DeleteFileValidationView__uget_id(this), DeleteFileValidationView__uget_downloadItemId(this)))
             _ = l_vector
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_size_0(l_vector) != 1)) {
-                return 0
+            if jr_test(jb(jm_size_0(l_vector) != 1)) {
+                mut jret_N76547 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N76547
+if (jexc != 0) {
+    break
+    }
+return jret_N76547
             }
-            return 1
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N76570 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N76570
+if (jexc != 0) {
+    break
+    }
+return jret_N76570
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            return 0
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -131,41 +160,58 @@ fn DeleteFileValidationView__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(DeleteFileValidationView__uget_id(this) == 0)) || jt(jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this)))))) {
+            if jr_test(jb(jt(jb(DeleteFileValidationView__uget_id(this) == 0)) || jt(jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this)))))) {
                 jm_append_1__hS(l_stringBuffer, jr_str("Id is not valid.<br />"))
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jb(jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), DeleteFileValidationView__uget_id(this)) == 0)) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), DeleteFileValidationView__uget_id(this)) == 0)) {
                 jm_append_1__hS(l_stringBuffer, jr_str("Item does not exist.<br />"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_downloadItemsEntity := i64(jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0()))
             _ = l_downloadItemsEntity
             if (jexc != 0) {
     break
     }
-            mut l_vector := i64(jm_getForItem_2__hUS(l_downloadItemsEntity, DeleteFileValidationView__uget_id(this), DeleteFileValidationView__uget_downloadItemId(this)))
+            mut l_vector := i64(jm_getForItem_2__hSS(l_downloadItemsEntity, DeleteFileValidationView__uget_id(this), DeleteFileValidationView__uget_downloadItemId(this)))
             _ = l_vector
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_size_0(l_vector) == 0)) {
+            if jr_test(jb(jm_size_0(l_vector) == 0)) {
                 jm_append_1__hS(l_stringBuffer, jr_str("DownloadItem does not exist.<br />"))
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jb(jm_size_0(l_vector) > 1)) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jm_size_0(l_vector) > 1)) {
                 jm_append_1__hS(l_stringBuffer, jr_str("To Many DownloadItems exist.<br />"))
                 if (jexc != 0) {
     break
     }
             }
-            return jm_toString_0(l_stringBuffer)
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N77271 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N77271
+if (jexc != 0) {
+    break
+    }
+return jret_N77271
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)

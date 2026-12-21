@@ -67,17 +67,20 @@ fn LicenseServerInitFileUtil__m_init_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), l_filePath)) {
+            if jr_test(jm_isFile_1__hS(FileFactory__s_getInstance_0(), l_filePath)) {
                 jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this), jr_str("Using Existing License File"), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_write_0(this)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -122,7 +125,7 @@ fn LicenseServerInitFileUtil__m_write_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath)
+            l_fileOutputStream = jr_keep(l_fileOutputStream, jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath))
             if (jexc != 0) {
     break
     }
@@ -130,12 +133,12 @@ fn LicenseServerInitFileUtil__m_write_0(this: i64): i64 {
             _ = l_b
             mut l_index := i64(0)
             _ = l_index
-            for jt(1) {
-                l_b = jm_read_0(l_inputStream)
+            for jr_test(1) {
+                l_b = jr_keep(l_b, jm_read_0(l_inputStream))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_b == (-1))) {
+                if jr_test(jb(l_b == (-1))) {
                     break
                 }
                 jm_write_1__hI(l_fileOutputStream, l_b)
@@ -167,15 +170,15 @@ _ = l_e
     }
         }
         {
-            mut jsave_N72714 := i64(jexc)
-_ = jsave_N72714
+            mut jsave_N72721 := i64(jexc)
+_ = jsave_N72721
             jexc = 0
             jm_close_1__hO__xOutputStream(StreamUtil__s_getInstance_0(), l_fileOutputStream)
             if (jexc != 0) {
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N72714
+    jexc = jsave_N72721
     }
         }
         if (jexc != 0) {

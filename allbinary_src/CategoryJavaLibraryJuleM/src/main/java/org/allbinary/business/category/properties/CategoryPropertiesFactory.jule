@@ -105,7 +105,12 @@ fn CategoryPropertiesFactory__new_c_1(p_categoryPropertiesHashMap: i64): i64 {
 }
 fn CategoryPropertiesFactory__m_getInstance_0(this: i64): i64 {
         for {
-            return CategoryPropertiesFactory__uget_categoryPropertiesInterface(this)
+            mut jret_N71379 := i64(CategoryPropertiesFactory__uget_categoryPropertiesInterface(this))
+_ = jret_N71379
+if (jexc != 0) {
+    break
+    }
+return jret_N71379
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -116,12 +121,15 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CategoryPropertiesFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

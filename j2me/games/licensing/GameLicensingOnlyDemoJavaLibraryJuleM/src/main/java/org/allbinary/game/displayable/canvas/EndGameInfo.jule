@@ -69,7 +69,7 @@ fn EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas(this: i64, p_gameInfo: i64, 
     _ = l_gameInfo
     mut l_myCanvas := i64(p_myCanvas)
     _ = l_myCanvas
-        if jt(jm_isLastLevel_0(l_gameInfo)) {
+        if jr_test(jm_isLastLevel_0(l_gameInfo)) {
             jm_setWinStr_1__hS(this, EndGameInfo__uget_TEASER_DEMO_GAME_END_LAST_LEVEL(this))
             if (jexc != 0) {
     return 0
@@ -78,7 +78,7 @@ fn EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas(this: i64, p_gameInfo: i64, 
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setWinStr_1__hS(this, EndGameInfo__uget_NORMAL_GAME_OVER_WIN(this))
             if (jexc != 0) {
     return 0
@@ -88,6 +88,9 @@ fn EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas(this: i64, p_gameInfo: i64, 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn EndGameInfo__m_getGameOverStr_0(this: i64): i64 {

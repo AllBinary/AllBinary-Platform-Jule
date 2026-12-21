@@ -67,8 +67,8 @@ fn HttpFileUploadUtil__new_0(): i64 {
 fn HttpFileUploadUtil__m_isValid_1__pO__xAny(this: i64, p_anyType: i64): i64 {
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        if jt(jb(jt(jb(l_anyType != 0)) && jt(jnot((jb(jisa(jclass(l_anyType), jcid_String))))))) {
-            if jt(jb(jisa(jclass(l_anyType), jcid_FileItem))) {
+        if jr_test(jb(jt(jb(l_anyType != 0)) && jt(jnot((jb(jisa(jclass(l_anyType), jcid_String))))))) {
+            if jr_test(jb(jisa(jclass(l_anyType), jcid_FileItem))) {
                 return 1
             } else {
                 jthrow(Exception__new_1(jr_concat(jr_str("Object Not Instance Of FileItem but is: "), ClassUtil__s_viewAll_2__hOS__xAny_String(l_anyType, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))))
@@ -150,12 +150,15 @@ fn HttpFileUploadUtil__s_log_1__pO__xFileItemStream(p_fileItem: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(l_logUtil, jm_toString_0(l_stringBuffer), HttpFileUploadUtil__s_getInstance_0(), jr_str("log()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HttpFileUploadUtil__s_log_1__pO__xFileItem(p_fileItem: i64): i64 {
@@ -229,12 +232,15 @@ fn HttpFileUploadUtil__s_log_1__pO__xFileItem(p_fileItem: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(l_logUtil, jm_toString_0(l_stringBuffer), HttpFileUploadUtil__s_getInstance_0(), jr_str("log()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

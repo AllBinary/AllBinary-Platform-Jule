@@ -61,17 +61,25 @@ fn NumberStringHudFactory__new_0(): i64 {
 }
 fn NumberStringHudFactory__s_getInstance_0(): i64 {
     NumberStringHudFactory__clinit()
-        if jt(jb(NumberStringHudFactory__sget_instance() == NullUtil__s_getInstance_0())) {
+        if jr_test(jb(NumberStringHudFactory__sget_instance() == NullUtil__s_getInstance_0())) {
             NumberStringHudFactory__sset_instance(NumberStringHudFactory__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return NumberStringHudFactory__sget_instance()
 }
 fn NumberStringHudFactory__m_createHud_0(this: i64): i64 {
         for {
-            return NumberStringHud__new_6(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 9, jgetf_ABSOLUTE(BasicHudFactory__s_getInstance_0()), 1, 0, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0()))
+            mut jret_N69441 := i64(NumberStringHud__new_6(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 9, jgetf_ABSOLUTE(BasicHudFactory__s_getInstance_0()), 1, 0, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0())))
+_ = jret_N69441
+if (jexc != 0) {
+    break
+    }
+return jret_N69441
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)

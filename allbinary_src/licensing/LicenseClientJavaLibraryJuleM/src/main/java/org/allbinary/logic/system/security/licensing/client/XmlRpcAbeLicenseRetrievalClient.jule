@@ -67,7 +67,7 @@ fn XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface(this: i64,
             if (jexc != 0) {
     break
     }
-            jm_append_1__hU(l_stringBuffer, XmlRpcAbeLicenseRetrievalClient__uget_TRYING(this))
+            jm_append_1__hS(l_stringBuffer, XmlRpcAbeLicenseRetrievalClient__uget_TRYING(this))
             if (jexc != 0) {
     break
     }
@@ -75,7 +75,7 @@ fn XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface(this: i64,
             if (jexc != 0) {
     break
     }
-            jm_append_1__hU(l_stringBuffer, XmlRpcAbeLicenseRetrievalClient__uget_SEP(this))
+            jm_append_1__hS(l_stringBuffer, XmlRpcAbeLicenseRetrievalClient__uget_SEP(this))
             if (jexc != 0) {
     break
     }
@@ -110,7 +110,7 @@ fn XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface(this: i64,
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_CLIENT_INFO(this)), jm_toString_0(l_hashtable)), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)))
+            jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), jr_concat(XmlRpcAbeLicenseRetrievalClient__uget_CLIENT_INFO(this), jm_toString_0(l_hashtable)), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -118,24 +118,32 @@ fn XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface(this: i64,
             if (jexc != 0) {
     break
     }
-            mut l_result := i64(jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface))
+            mut l_result := i64(jm_executeWithCrypt_3__hSOO__xString_BasicArrayList_CryptInterface(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface))
             _ = l_result
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_RESULT(this)), jm_toString_0(l_result)), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)))
+            jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), jr_concat(XmlRpcAbeLicenseRetrievalClient__uget_RESULT(this), jm_toString_0(l_result)), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
             mut l_resultHashtable := i64(l_result)
             _ = l_resultHashtable
-            if jt(jnot(AbeClientLicense__s_hasRequiredKeys_1__hO__xABHashtable(l_resultHashtable))) {
-                jm_putF_3__hUOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), XmlRpcAbeLicenseRetrievalClient__uget_INVALID(this), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)))
+            if jr_test(jnot(AbeClientLicense__s_hasRequiredKeys_1__hO__xABHashtable(l_resultHashtable))) {
+                jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), XmlRpcAbeLicenseRetrievalClient__uget_INVALID(this), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
-                return jm_tryAnother_1__hO__xAny(this, l_anyType)
+                mut jret_N72351 := i64(jm_tryAnother_1__hO__xAny(this, l_anyType))
+_ = jret_N72351
+if (jexc != 0) {
+    break
+    }
+return jret_N72351
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_abeLicenseInterface := i64(AbeClientLicense__new_1(l_resultHashtable))
             _ = l_abeLicenseInterface
             if (jexc != 0) {
@@ -152,28 +160,31 @@ fn XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface(this: i64,
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hUOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), XmlRpcAbeLicenseRetrievalClient__uget_EXCEPTION_IN_CLIENT(this), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)), l_e)
+            jm_put_4__hSOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), XmlRpcAbeLicenseRetrievalClient__uget_EXCEPTION_IN_CLIENT(this), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
     }
-            jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_TRYING_OTHER_SERVERS(this)), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e)), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)))
+            jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), jr_concat(XmlRpcAbeLicenseRetrievalClient__uget_TRYING_OTHER_SERVERS(this), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e)), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED(this)))) {
+            if jr_test(jnot(jm_startsWith_1__hS(jm_getMessage_0(l_e), XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED(this)))) {
                 return jm_tryAnother_1__hO__xAny(this, l_anyType)
-            } else {
+            } else if jexc == 0 {
                 XmlRpcAbeLicenseRetrievalClient__uset_isOnline(this, 0)
                 jthrow(Exception__new_1(XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED_MSG(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         } else if (jexc != 0 && (jr_catch(jcid_XmlRpcException))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hUOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), XmlRpcAbeLicenseRetrievalClient__uget_SERVER_REPORTED_ERROR(this), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)), l_e)
+            jm_put_4__hSOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), XmlRpcAbeLicenseRetrievalClient__uget_SERVER_REPORTED_ERROR(this), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
     }
@@ -182,7 +193,7 @@ _ = l_e
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hUOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), XmlRpcAbeLicenseRetrievalClient__uget_UNKNOWN_ERROR(this), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)), l_e)
+            jm_put_4__hSOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this), XmlRpcAbeLicenseRetrievalClient__uget_UNKNOWN_ERROR(this), this, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
     }

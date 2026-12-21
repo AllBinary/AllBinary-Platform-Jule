@@ -86,9 +86,12 @@ fn RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCe
     }
         mut l_raceTrackGeographicMapCellTypeFactory := i64(RaceTrackDropCellPositionGenerator__uget_raceTrackGeographicMapCellTypeFactory(this))
         _ = l_raceTrackGeographicMapCellTypeFactory
-        if jt(jb(jt(jb(l_raceTrackGeographicMapCellType == jgetf_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE(l_raceTrackGeographicMapCellTypeFactory))) || jt(jb(l_raceTrackGeographicMapCellType == jgetf_VERTICAL_STRAIGHT_ROAD_CELL_TYPE(l_raceTrackGeographicMapCellTypeFactory))))) {
+        if jr_test(jb(jt(jb(l_raceTrackGeographicMapCellType == jgetf_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE(l_raceTrackGeographicMapCellTypeFactory))) || jt(jb(l_raceTrackGeographicMapCellType == jgetf_VERTICAL_STRAIGHT_ROAD_CELL_TYPE(l_raceTrackGeographicMapCellTypeFactory))))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap(this: i64, p_allBinaryGameLayerManager: i64, p_geographicMapInterface: i64): i64 {
@@ -131,14 +134,14 @@ fn RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManag
         {
             mut l_index := i64(l_lastIndex)
         _ = l_index
-            mut jfirst_N72918 := true
-_ = jfirst_N72918
+            mut jfirst_N72923 := true
+_ = jfirst_N72923
             for {
-                if (!jfirst_N72918) {
+                if (!jfirst_N72923) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N72918 = false
-                if (!jt(jb(l_index > 0))) {
+                jfirst_N72923 = false
+                if (!jr_test(jb(l_index > 0))) {
                     break
                 }
             l_geographicMapCellPosition = jm_get_1__hI(l_trackedList, l_index)
@@ -147,17 +150,20 @@ _ = jfirst_N72918
     }
             l_total = 0
             l_ahead = l_index
-            for jt(jm_isDropAllowedAt_1__hO__xGeographicMapCellPosition(this, jm_get_1__hI(l_trackedList, l_ahead))) {
+            for jr_test(jm_isDropAllowedAt_1__hO__xGeographicMapCellPosition(this, jm_get_1__hI(l_trackedList, l_ahead))) {
                 l_total = ji(l_total + 1)
-                if jt(jb(l_total > RaceTrackDropCellPositionGenerator__uget_STRAIGHTAWAY(this))) {
+                if jr_test(jb(l_total > RaceTrackDropCellPositionGenerator__uget_STRAIGHTAWAY(this))) {
                     jm_add_1__hO__xGeographicMapCellPosition(RaceTrackDropCellPositionGenerator__uget_list(this), l_geographicMapCellPosition)
                     if (jexc != 0) {
     break
     }
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
                 l_ahead = ji(l_ahead + 1)
-                if jt(jb(l_ahead > l_lastIndex)) {
+                if jr_test(jb(l_ahead > l_lastIndex)) {
                     break
                 }
             }
@@ -177,14 +183,14 @@ _ = jfirst_N72918
         {
             mut l_index := i64(ji(l_size - 1))
         _ = l_index
-            mut jfirst_N73353 := true
-_ = jfirst_N73353
+            mut jfirst_N73383 := true
+_ = jfirst_N73383
             for {
-                if (!jfirst_N73353) {
+                if (!jfirst_N73383) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N73353 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N73383 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jm_drop_2__hOI__xAllBinaryGameLayerManager_int(this, l_allBinaryGameLayerManager, l_index)
@@ -201,7 +207,7 @@ _ = jfirst_N73353
 fn RaceTrackDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
-        if jt(jm_isTime_1__hL(RaceTrackDropCellPositionGenerator__uget_timeDelayHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
+        if jr_test(jm_isTime_1__hL(RaceTrackDropCellPositionGenerator__uget_timeDelayHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
             mut l_index := i64(jm_getRandomIndex_1__hO(RaceTrackDropCellPositionGenerator__uget_basicArrayListUtil(this), RaceTrackDropCellPositionGenerator__uget_list(this)))
             _ = l_index
             if (jexc != 0) {
@@ -212,6 +218,9 @@ fn RaceTrackDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManag
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RaceTrackDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int(this: i64, p_allBinaryLayerManager: i64, p_index: i64): i64 {

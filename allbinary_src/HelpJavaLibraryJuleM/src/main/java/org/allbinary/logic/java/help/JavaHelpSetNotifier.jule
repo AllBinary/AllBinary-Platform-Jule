@@ -83,14 +83,14 @@ fn JavaHelpSetNotifier__s_isNotified_1__pO(p_helpSet: i64): i64 {
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N67181 := true
-_ = jfirst_N67181
+            mut jfirst_N67183 := true
+_ = jfirst_N67183
             for {
-                if (!jfirst_N67181) {
+                if (!jfirst_N67183) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N67181 = false
-                if (!jt(jb(l_i < l_size))) {
+                jfirst_N67183 = false
+                if (!jr_test(jb(l_i < l_size))) {
                     break
                 }
             mut l_nextURL := i64(jr_aget(l_urlArray, l_i))
@@ -98,9 +98,12 @@ _ = jfirst_N67181
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_toString_0(l_url), jm_toString_0(l_nextURL)) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_toString_0(l_url), jm_toString_0(l_nextURL)) == 0)) {
                 l_isNotified = 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

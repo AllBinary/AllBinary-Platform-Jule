@@ -66,7 +66,7 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: i64, p_origi
     _ = l_image
     mut l_totalAngle := i64(p_totalAngle)
     _ = l_totalAngle
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             mut l_htmlImage := i64(l_image)
             _ = l_htmlImage
             mut l_canvasImage := i64(jm_getImage_0(l_htmlImage))
@@ -93,9 +93,12 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: i64, p_origi
     return 0
     }
             return l_image2
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Image_CanvasSurface_int(this: i64, p_originalImage: i64, p_image: i64, p_canvasSurface: i64, p_totalAngle: i64): i64 {
@@ -107,7 +110,7 @@ fn ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Image_Can
     _ = l_canvasSurface
     mut l_totalAngle := i64(p_totalAngle)
     _ = l_totalAngle
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             jm_translate_2__hII(l_canvasSurface, jidiv(ji(0 - jm_getWidth_0(l_originalImage)), 2), jidiv(ji(0 - jm_getHeight_0(l_originalImage)), 2))
             if (jexc != 0) {
     return 0
@@ -121,9 +124,12 @@ fn ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Image_Can
     return 0
     }
             return jm_rotateImageCanvasSurface_4__hOOOI__xImage_Image_CanvasSurface_int(this, l_originalImage, l_image, l_canvasSurface, l_totalAngle)
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI__xImage_Image_CanvasSurface_int(this: i64, p_originalImage: i64, p_image: i64, p_canvasSurface: i64, p_totalAngle: i64): i64 {
@@ -135,15 +141,18 @@ fn ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI__xImage_Image_CanvasSu
     _ = l_canvasSurface
     mut l_totalAngle := i64(p_totalAngle)
     _ = l_totalAngle
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             jm_rotate_1__hD(l_canvasSurface, jd2f(Math__s_toRadians_1(jl2d(l_totalAngle))))
             if (jexc != 0) {
     return 0
     }
             return l_image
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageRotationUtil__m_drawImage_3__pOOO__xImage_Image_CanvasSurface(this: i64, p_originalImage: i64, p_image: i64, p_canvasSurface: i64): i64 {
@@ -155,14 +164,14 @@ fn ImageRotationUtil__m_drawImage_3__pOOO__xImage_Image_CanvasSurface(this: i64,
     _ = l_canvasSurface
         mut l_originalPlayNImage := i64(0)
         _ = l_originalPlayNImage
-        if jt(jm_isMutable_0(l_originalImage)) {
+        if jr_test(jm_isMutable_0(l_originalImage)) {
             mut l_originalHTMLImage := i64(l_originalImage)
             _ = l_originalHTMLImage
             l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             mut l_originalHTMLImage := i64(l_originalImage)
             _ = l_originalHTMLImage
             l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
@@ -170,6 +179,9 @@ fn ImageRotationUtil__m_drawImage_3__pOOO__xImage_Image_CanvasSurface(this: i64,
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_drawImage_3__hOII__xImage_int_int(l_canvasSurface, l_originalPlayNImage, jidiv(ji(0 - jm_getWidth_0(l_originalImage)), 2), jidiv(ji(0 - jm_getHeight_0(l_originalImage)), 2))
         if (jexc != 0) {
     return 0
@@ -191,7 +203,7 @@ fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_origi
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_rotatedImage == 0)) {
+        if jr_test(jb(l_rotatedImage == 0)) {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
     return 0

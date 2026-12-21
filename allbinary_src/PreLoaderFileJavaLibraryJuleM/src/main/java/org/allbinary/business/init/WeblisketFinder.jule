@@ -91,7 +91,12 @@ fn WeblisketFinder__m_findAll_1__pS(this: i64, p_path: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jm_search_2__hSU(WeblisketFinder__uget_subDirectory(this), WeblisketFinder__sget_KEY(), AbFile__s_createAbFile_1__hS(l_path))
+            mut jret_N70617 := i64(jm_search_2__hSU(WeblisketFinder__uget_subDirectory(this), WeblisketFinder__sget_KEY(), AbFile__s_createAbFile_1__hS(l_path)))
+_ = jret_N70617
+if (jexc != 0) {
+    break
+    }
+return jret_N70617
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -101,12 +106,15 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("findAll"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -128,21 +136,29 @@ fn WeblisketFinder__m_getInstallationPath_1__pO__xAbFile(this: i64, p_file: i64)
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_end < 0)) {
+            if jr_test(jb(l_end < 0)) {
                 return 0
             }
-            return jm_substring_2__hII(l_filePath, 0, l_end)
+            mut jret_N71114 := i64(jm_substring_2__hII(l_filePath, 0, l_end))
+_ = jret_N71114
+if (jexc != 0) {
+    break
+    }
+return jret_N71114
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("getInstallationPath"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

@@ -78,12 +78,15 @@ fn ZipFileUtil__m_create_2__pSO__xString_BasicArrayList(this: i64, p_outFilename
             if (jexc != 0) {
     break
     }
-            if jt(jm_exists_0(l_zipFile)) {
+            if jr_test(jm_exists_0(l_zipFile)) {
                 jm_delete_0(l_zipFile)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_createNewFile_0(l_zipFile)
             if (jexc != 0) {
     break
@@ -120,14 +123,14 @@ fn ZipFileUtil__m_create_2__pSO__xString_BasicArrayList(this: i64, p_outFilename
             {
                 mut l_i := i64(0)
             _ = l_i
-                mut jfirst_N73762 := true
-_ = jfirst_N73762
+                mut jfirst_N73768 := true
+_ = jfirst_N73768
                 for {
-                    if (!jfirst_N73762) {
+                    if (!jfirst_N73768) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N73762 = false
-                    if (!jt(jb(l_i < l_size))) {
+                    jfirst_N73768 = false
+                    if (!jr_test(jb(l_i < l_size))) {
                         break
                     }
                 mut l_file := i64(jm_get_1__hI(l_fileBasicArrayList, l_i))
@@ -135,8 +138,8 @@ _ = jfirst_N73762
                 if (jexc != 0) {
     break
     }
-                if jt(jm_isDirectory_0(l_file)) {
-                } else if jt(jm_isFile_0(l_file)) {
+                if jr_test(jm_isDirectory_0(l_file)) {
+                } else if jr_test(jm_isFile_0(l_file)) {
                     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                     if (jexc != 0) {
     break
@@ -158,7 +161,7 @@ _ = jfirst_N73762
     break
     }
                     for {
-                        l_fileInputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
+                        l_fileInputStream = jr_keep(l_fileInputStream, AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
                         if (jexc != 0) {
     break
     }
@@ -193,6 +196,9 @@ _ = l_e
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 l_current = ji(l_current + 1)
                 }
             }
@@ -234,7 +240,7 @@ fn ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String(this: i64, p_path: i64, p
         mut l_inputStream := i64(0)
         _ = l_inputStream
         for {
-            l_inputStream = ZipInputStream__new_1(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_zipFile))
+            l_inputStream = jr_keep(l_inputStream, ZipInputStream__new_1(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_zipFile)))
             if (jexc != 0) {
     break
     }
@@ -250,14 +256,14 @@ fn ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String(this: i64, p_path: i64, p
             if (jexc != 0) {
     break
     }
-            for jt(jb((jasg(&l_zipEntry, jm_getNextEntry_0(l_inputStream))) != 0)) {
+            for jr_test(jb((jasg(&l_zipEntry, jm_getNextEntry_0(l_inputStream))) != 0)) {
                 mut l_entryName := i64(jm_getName_0(l_zipEntry))
                 _ = l_entryName
                 if (jexc != 0) {
     break
     }
-                if jt(jm_isDirectory_0(l_zipEntry)) {
-                } else {
+                if jr_test(jm_isDirectory_0(l_zipEntry)) {
+                } else if jexc == 0 {
                     mut l_entryFile := i64(AbFile__s_createAbFile_1__hS(jr_concat(l_path, l_entryName)))
                     _ = l_entryFile
                     if (jexc != 0) {
@@ -313,6 +319,9 @@ fn ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String(this: i64, p_path: i64, p
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_closeEntry_0(l_inputStream)
                 if (jexc != 0) {
     break
@@ -324,15 +333,15 @@ fn ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String(this: i64, p_path: i64, p
             break
         }
         {
-            mut jsave_N74718 := i64(jexc)
-_ = jsave_N74718
+            mut jsave_N74746 := i64(jexc)
+_ = jsave_N74746
             jexc = 0
             jm_close_1__hO__xZipInputStream(StreamUtil__s_getInstance_0(), l_inputStream)
             if (jexc != 0) {
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N74718
+    jexc = jsave_N74746
     }
         }
         if (jexc != 0) {

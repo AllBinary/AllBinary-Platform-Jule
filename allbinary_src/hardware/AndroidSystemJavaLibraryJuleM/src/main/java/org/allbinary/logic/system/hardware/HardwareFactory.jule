@@ -77,11 +77,24 @@ fn HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: i64, p_os
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_ANDROID(l_operatingSystems)) == 0)) {
-                return AndroidHardware__new_0()
-            } else if jt(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0)) {
-                return AndroidHardware__new_0()
+            if jr_test(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_ANDROID(l_operatingSystems)) == 0)) {
+                mut jret_N68933 := i64(AndroidHardware__new_0())
+_ = jret_N68933
+if (jexc != 0) {
+    break
+    }
+return jret_N68933
+            } else if jr_test(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0)) {
+                mut jret_N68909 := i64(AndroidHardware__new_0())
+_ = jret_N68909
+if (jexc != 0) {
+    break
+    }
+return jret_N68909
             }
+            if (jexc != 0) {
+    break
+    }
             jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0(l_os))))
             if (jexc != 0) {
     break

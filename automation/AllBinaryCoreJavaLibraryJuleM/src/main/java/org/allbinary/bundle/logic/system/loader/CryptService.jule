@@ -83,7 +83,12 @@ fn CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterfa
             if (jexc != 0) {
     break
     }
-            return ByteArrayInputStream__new_1(l_decrypted)
+            mut jret_N74419 := i64(ByteArrayInputStream__new_1(l_decrypted))
+_ = jret_N74419
+if (jexc != 0) {
+    break
+    }
+return jret_N74419
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
@@ -128,14 +133,20 @@ fn CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exce
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_abeLicenseInterface != AbeNoLicense__s_getInstance_0())) {
-                    if jt(jm_isValid_0(l_abeLicenseInterface)) {
+                if jr_test(jb(l_abeLicenseInterface != AbeNoLicense__s_getInstance_0())) {
+                    if jr_test(jm_isValid_0(l_abeLicenseInterface)) {
                         jm_setText_1__hS(l_basicTextJDialog, jr_str("Subscription Invalid"))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_LicensingException))) {

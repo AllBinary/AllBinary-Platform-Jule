@@ -71,7 +71,7 @@ fn UserRoleB__s_getRole_1__pS(p_role: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_role))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_role))) {
             mut l_roleVector := i64(UserRoleB__s_getAll_0())
             _ = l_roleVector
             if (jexc != 0) {
@@ -85,14 +85,14 @@ fn UserRoleB__s_getRole_1__pS(p_role: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69382 := true
-_ = jfirst_N69382
+                mut jfirst_N69387 := true
+_ = jfirst_N69387
                 for {
-                    if (!jfirst_N69382) {
+                    if (!jfirst_N69387) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69382 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N69387 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_userRole := i64(jm_get_1__hI(l_roleVector, l_index))
@@ -100,15 +100,21 @@ _ = jfirst_N69382
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0)) {
                     return l_userRole
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jthrow(Exception__new_1(jr_concat(jr_str("Unable to get role - Unknown Role = "), l_role)))
         if (jexc != 0) {
     return 0

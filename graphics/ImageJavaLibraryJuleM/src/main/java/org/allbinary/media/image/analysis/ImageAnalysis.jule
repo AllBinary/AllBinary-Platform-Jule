@@ -86,14 +86,14 @@ fn ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface(this: i6
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70371 := true
-_ = jfirst_N70371
+            mut jfirst_N70378 := true
+_ = jfirst_N70378
             for {
-                if (!jfirst_N70371) {
+                if (!jfirst_N70378) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70371 = false
-                if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                jfirst_N70378 = false
+                if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                     break
                 }
             jr_aset(l_imageAnalysisResultsArray, l_index, ImageAnalysis__s_process_2__hOO(jr_aget(l_bufferedImageArray, l_index), l_colorRangeInterface))
@@ -127,27 +127,27 @@ fn ImageAnalysis__s_process_2__pOO(p_bufferedImage: i64, p_colorRangeInterface: 
         {
             mut l_indexY := i64(0)
         _ = l_indexY
-            mut jfirst_N70749 := true
-_ = jfirst_N70749
+            mut jfirst_N70767 := true
+_ = jfirst_N70767
             for {
-                if (!jfirst_N70749) {
+                if (!jfirst_N70767) {
                     l_indexY = ji(l_indexY + 1)
                 }
-                jfirst_N70749 = false
-                if (!jt(jb(l_indexY < jm_getHeight_0(l_bufferedImage)))) {
+                jfirst_N70767 = false
+                if (!jr_test(jb(l_indexY < jm_getHeight_0(l_bufferedImage)))) {
                     break
                 }
             {
                 mut l_indexX := i64(0)
             _ = l_indexX
-                mut jfirst_N70757 := true
-_ = jfirst_N70757
+                mut jfirst_N70775 := true
+_ = jfirst_N70775
                 for {
-                    if (!jfirst_N70757) {
+                    if (!jfirst_N70775) {
                         l_indexX = ji(l_indexX + 1)
                     }
-                    jfirst_N70757 = false
-                    if (!jt(jb(l_indexX < jm_getWidth_0(l_bufferedImage)))) {
+                    jfirst_N70775 = false
+                    if (!jr_test(jb(l_indexX < jm_getWidth_0(l_bufferedImage)))) {
                         break
                     }
                 mut l_keyInteger := i64(Integer__s_valueOf_1__hI(jm_getRGB_2__hII(l_bufferedImage, l_indexX, l_indexY)))
@@ -227,13 +227,16 @@ fn ImageAnalysis__s_processColorRangeResults_3__pOOO(p_imageAnalysisResults: i64
     _ = l_colorRangeInterface
     mut l_color := i64(p_color)
     _ = l_color
-        if jt(jm_isInRange_1__hO__xColor(l_colorRangeInterface, l_color)) {
+        if jr_test(jm_isInRange_1__hO__xColor(l_colorRangeInterface, l_color)) {
             jm_addMatchingPixelsChecked_0(jm_getImageColorRangeResults_0(l_imageAnalysisResults))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_addTotalPixelsChecked_0(jm_getImageColorRangeResults_0(l_imageAnalysisResults))
         if (jexc != 0) {
     return 0
@@ -248,42 +251,60 @@ fn ImageAnalysis__s_processImageColorResults_3__pOOO(p_imageColorResults: i64, p
     _ = l_colorRangeInterface
     mut l_color := i64(p_color)
     _ = l_color
-        if jt(jb(jm_getRed_0(l_color) < jm_getMinRed_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if jr_test(jb(jm_getRed_0(l_color) < jm_getMinRed_0(jm_getColorRange_0(l_imageColorResults)))) {
             jm_setMinRed_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getRed_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getGreen_0(l_color) < jm_getMinGreen_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getGreen_0(l_color) < jm_getMinGreen_0(jm_getColorRange_0(l_imageColorResults)))) {
             jm_setMinGreen_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getGreen_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getBlue_0(l_color) < jm_getMinBlue_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getBlue_0(l_color) < jm_getMinBlue_0(jm_getColorRange_0(l_imageColorResults)))) {
             jm_setMinBlue_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getBlue_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getRed_0(l_color) > jm_getMaxRed_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getRed_0(l_color) > jm_getMaxRed_0(jm_getColorRange_0(l_imageColorResults)))) {
             jm_setMaxRed_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getRed_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getGreen_0(l_color) > jm_getMaxGreen_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getGreen_0(l_color) > jm_getMaxGreen_0(jm_getColorRange_0(l_imageColorResults)))) {
             jm_setMaxGreen_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getGreen_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getBlue_0(l_color) > jm_getMaxBlue_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getBlue_0(l_color) > jm_getMaxBlue_0(jm_getColorRange_0(l_imageColorResults)))) {
             jm_setMaxBlue_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getBlue_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

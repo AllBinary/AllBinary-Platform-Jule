@@ -80,22 +80,25 @@ fn ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageP
     _ = l_visitor
         mut l_totalAngle := i64(0)
         _ = l_totalAngle
-        if jt(jb(l_input == jgetf_UP(ImageArrayRotationUtil__uget_commonStrings(this)))) {
+        if jr_test(jb(l_input == jgetf_UP(ImageArrayRotationUtil__uget_commonStrings(this)))) {
             l_totalAngle = Integer__s_valueOf_1__hI((-90))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_input == jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings(this)))) {
+        } else if jr_test(jb(l_input == jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings(this)))) {
             l_totalAngle = Integer__s_valueOf_1__hI(90)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_totalAngle = Integer__s_valueOfString_1(l_input)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_generatedBufferedImage := i64(0)
         _ = l_generatedBufferedImage
         mut l_bufferedImageArray := i64(jm_getBufferedImageArray_0(l_imageProcessorInput))
@@ -106,14 +109,14 @@ fn ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageP
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69348 := true
-_ = jfirst_N69348
+            mut jfirst_N69357 := true
+_ = jfirst_N69357
             for {
-                if (!jfirst_N69348) {
+                if (!jfirst_N69357) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69348 = false
-                if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                jfirst_N69357 = false
+                if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                     break
                 }
             jm_putF_3__hSOS(ImageArrayRotationUtil__uget_logUtil(this), jr_concat(ImageArrayRotationUtil__uget_TOTAL_ANGLE(this), jr_strOf(l_totalAngle)), this, jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings(this)))

@@ -85,12 +85,15 @@ fn Money__init_b_1(this: i64, p_usDollarStr: i64): i64 {
         return 0
     }
     Money__initFields(this)
-        if jt(jb(jt(jb(l_usDollarStr != 0)) && jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_usDollarStr)))) {
+        if jr_test(jb(jt(jb(l_usDollarStr != 0)) && jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_usDollarStr)))) {
             Money__uset_units(this, Long__new_1(Money__u_convertUsdToUnits_1__hS(this, l_usDollarStr)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Money__new_b_1(p_usDollarStr: i64): i64 {
@@ -128,11 +131,14 @@ fn Money__new_c_1(p_units: i64): i64 {
     return this
 }
 fn Money__m_isValid_0(this: i64): i64 {
-        if jt(jb(jt(jb(jt(jb(Money__uget_units(this) != 0)) && jt(jb(jm_longValue_0(Money__uget_units(this)) > 0)))) && jt(jb(jm_longValue_0(Money__uget_units(this)) < Long__sget_MAX_VALUE())))) {
+        if jr_test(jb(jt(jb(jt(jb(Money__uget_units(this) != 0)) && jt(jb(jm_longValue_0(Money__uget_units(this)) > 0)))) && jt(jb(jm_longValue_0(Money__uget_units(this)) < Long__sget_MAX_VALUE())))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Money__m_add_1__pO__xMoney(this: i64, p_moreMoney: i64): i64 {
@@ -188,7 +194,7 @@ fn Money__m_convertUnitsTo_1__pS(this: i64, p_currency: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_compareTo_1__hS(l_currency, Money__uget_DEFAULT_CURRENCY(this)) == 0)) {
+        if jr_test(jb(jm_compareTo_1__hS(l_currency, Money__uget_DEFAULT_CURRENCY(this)) == 0)) {
             mut l_dollar := i64(jldiv(jm_longValue_0(Money__uget_units(this)), 100))
             _ = l_dollar
             if (jexc != 0) {
@@ -207,7 +213,7 @@ fn Money__m_convertUnitsTo_1__pS(this: i64, p_currency: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_cents < 10)) {
+            if jr_test(jb(l_cents < 10)) {
                 jm_append_1__hS(l_stringBuffer, jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
                 if (jexc != 0) {
     return 0
@@ -218,6 +224,9 @@ fn Money__m_convertUnitsTo_1__pS(this: i64, p_currency: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_toString_0(l_stringBuffer)
 }
 fn Money__m_convertUsdToUnits_1__pS(this: i64, p_usDollarStr: i64): i64 {
@@ -239,7 +248,7 @@ fn Money__m_convertUsdToUnits_1__pS(this: i64, p_usDollarStr: i64): i64 {
         _ = l_dollarStr
         mut l_centsStr := i64(jgetf_EMPTY_STRING(l_stringUtil))
         _ = l_centsStr
-        if jt(jb(l_index < 1)) {
+        if jr_test(jb(l_index < 1)) {
             l_dollarStr = jr_newString1(l_usDollarStr)
             if (jexc != 0) {
     return 0

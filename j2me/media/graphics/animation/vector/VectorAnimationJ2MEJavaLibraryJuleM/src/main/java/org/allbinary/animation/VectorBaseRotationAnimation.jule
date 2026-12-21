@@ -134,24 +134,24 @@ fn VectorBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, 
             _ = l_size
             mut l_index := i64(ji(l_size - 2))
             _ = l_index
-            for jt(jb(jr_predec(&l_index) >= 0)) {
-                l_nextPoint = jr_aget(l_currentPointsFrame, l_index)
+            for jr_test(jb(jr_predec(&l_index) >= 0)) {
+                l_nextPoint = jr_keep(l_nextPoint, jr_aget(l_currentPointsFrame, l_index))
                 if (jexc != 0) {
     break
     }
-                l_point = jr_aget(l_currentPointsFrame, ji(l_index + 1))
+                l_point = jr_keep(l_point, jr_aget(l_currentPointsFrame, ji(l_index + 1)))
                 if (jexc != 0) {
     break
     }
-                l_nextPointX = jr_aget(l_nextPoint, 0)
+                l_nextPointX = jr_keep(l_nextPointX, jr_aget(l_nextPoint, 0))
                 if (jexc != 0) {
     break
     }
-                l_nextPointY = jr_aget(l_nextPoint, 1)
+                l_nextPointY = jr_keep(l_nextPointY, jr_aget(l_nextPoint, 1))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_nextPointX != 1000)) {
+                if jr_test(jb(l_nextPointX != 1000)) {
                     jm_drawLine_4__hIIII(l_graphics, ji(jr_aget(l_point, 0) + l_x), ji(jr_aget(l_point, 1) + l_y), ji(l_nextPointX + l_x), ji(l_nextPointY + l_y))
                     if (jexc != 0) {
     break

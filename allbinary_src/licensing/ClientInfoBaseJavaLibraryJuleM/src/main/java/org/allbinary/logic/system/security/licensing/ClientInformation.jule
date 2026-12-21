@@ -141,7 +141,7 @@ fn ClientInformation__m_toHashtable_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_put_2__hSO(l_clientInfoHashtable, jgetf_LICENSEID(l_abeClientInformationData), jm_getLicenseId_0(this))
+        jm_put_2__hSS(l_clientInfoHashtable, jgetf_LICENSEID(l_abeClientInformationData), jm_getLicenseId_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -153,7 +153,7 @@ fn ClientInformation__m_toHashtable_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_put_2__hSU(l_clientInfoHashtable, jgetf_OSVERSION(l_abeClientInformationData), jm_getVersion_0(l_genericOperatingSystem))
+        jm_put_2__hSS(l_clientInfoHashtable, jgetf_OSVERSION(l_abeClientInformationData), jm_getVersion_0(l_genericOperatingSystem))
         if (jexc != 0) {
     return 0
     }
@@ -180,11 +180,14 @@ fn ClientInformation__m_toHashtable_0(this: i64): i64 {
 fn ClientInformation__m_isSameId_1__pS(this: i64, p_alicenseId: i64): i64 {
     mut l_alicenseId := i64(p_alicenseId)
     _ = l_alicenseId
-        if jt(jb(jm_compareTo_2__hOS(ClientInformation__uget_tsUtil(this), jm_getLicenseId_0(this), l_alicenseId) == 0)) {
+        if jr_test(jb(jm_compareTo_2__hSS(ClientInformation__uget_tsUtil(this), jm_getLicenseId_0(this), l_alicenseId) == 0)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
@@ -200,20 +203,20 @@ fn ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList(thi
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_size > l_currentSize)) {
+        if jr_test(jb(l_size > l_currentSize)) {
             return 1
         }
         {
             mut l_index := i64(l_size)
         _ = l_index
-            mut jfirst_N90625 := true
-_ = jfirst_N90625
+            mut jfirst_N90679 := true
+_ = jfirst_N90679
             for {
-                if (!jfirst_N90625) {
+                if (!jfirst_N90679) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N90625 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N90679 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_newServerName := i64(jr_aget(jgetf_objectArray(l_list), l_index))
@@ -224,14 +227,14 @@ _ = jfirst_N90625
             {
                 mut l_index2 := i64(l_currentSize)
             _ = l_index2
-                mut jfirst_N90707 := true
-_ = jfirst_N90707
+                mut jfirst_N90764 := true
+_ = jfirst_N90764
                 for {
-                    if (!jfirst_N90707) {
+                    if (!jfirst_N90764) {
                         l_index2 = ji(l_index2 - 1)
                     }
-                    jfirst_N90707 = false
-                    if (!jt(jb(l_index2 >= 0))) {
+                    jfirst_N90764 = false
+                    if (!jr_test(jb(l_index2 >= 0))) {
                         break
                     }
                 mut l_nextOldServerName := i64(jr_aget(jgetf_objectArray(ClientInformation__uget_licenseServers(this)), l_index))
@@ -239,9 +242,12 @@ _ = jfirst_N90707
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_2__hSS(ClientInformation__uget_tsUtil(this), l_newServerName, l_nextOldServerName) != 0)) {
+                if jr_test(jb(jm_compareTo_2__hSS(ClientInformation__uget_tsUtil(this), l_newServerName, l_nextOldServerName) != 0)) {
                     return 1
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {

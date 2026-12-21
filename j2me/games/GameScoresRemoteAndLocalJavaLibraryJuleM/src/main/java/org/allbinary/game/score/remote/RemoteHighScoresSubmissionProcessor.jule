@@ -104,7 +104,7 @@ fn RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_Abe
             if (jexc != 0) {
     break
     }
-            jm_put_2__hUS(l_hashtable, jgetf_ORIENTATION(l_displayInfoSingleton), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0(), jm_isPortrait_0(l_displayInfoSingleton)))
+            jm_put_2__hSS(l_hashtable, jgetf_ORIENTATION(l_displayInfoSingleton), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0(), jm_isPortrait_0(l_displayInfoSingleton)))
             if (jexc != 0) {
     break
     }
@@ -116,7 +116,7 @@ fn RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_Abe
             if (jexc != 0) {
     break
     }
-            if jt(XmlRpcAbeClient__sget_isOnline()) {
+            if jr_test(XmlRpcAbeClient__sget_isOnline()) {
                 mut l_resultHashtable := i64(jm_get_2__hOO(XmlRpcRemoteHighScoresClient__new_3(l_abeClientInformation, jr_str("highscoresubmissionservicessl.php"), jr_str("HighScoreSubmissionService.process")), l_hashtable, RemoteHighScoresSubmissionProcessor__uget_noCrypt(this)))
                 _ = l_resultHashtable
                 if (jexc != 0) {
@@ -127,6 +127,9 @@ fn RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_Abe
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {

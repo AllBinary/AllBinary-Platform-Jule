@@ -58,14 +58,14 @@ fn DomSearchHelper__s_getNodeNoThrow_2__pSO(p_nodeName: i64, p_nodeList: i64): i
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68284 := true
-_ = jfirst_N68284
+            mut jfirst_N68285 := true
+_ = jfirst_N68285
             for {
-                if (!jfirst_N68284) {
+                if (!jfirst_N68285) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68284 = false
-                if (!jt(jb(l_index < l_numberOfNodes))) {
+                jfirst_N68285 = false
+                if (!jr_test(jb(l_index < l_numberOfNodes))) {
                     break
                 }
             mut l_node := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -73,9 +73,12 @@ _ = jfirst_N68284
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) {
                 return l_node
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -94,7 +97,7 @@ fn DomSearchHelper__s_getNode_2__pSO(p_nodeName: i64, p_nodeList: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_node != 0)) {
+        if jr_test(jb(l_node != 0)) {
             return l_node
         } else {
             jthrow(Exception__new_1(jr_concat(l_nodeName, jr_str(" Node Not Found in search"))))
@@ -128,7 +131,7 @@ fn DomSearchHelper__s_getAllNodes_2__pSO(p_nodeName: i64, p_nodeList: i64): i64 
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_vector == 0)) {
+        if jr_test(jb(l_vector == 0)) {
             jthrow(Exception__new_1(jr_concat(l_nodeName, jr_str(" Node Not Found in search"))))
             if (jexc != 0) {
     return 0
@@ -157,14 +160,14 @@ fn DomSearchHelper__s_getAllNodesNoThrow_2__pSO(p_nodeName: i64, p_nodeList: i64
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69270 := true
-_ = jfirst_N69270
+            mut jfirst_N69289 := true
+_ = jfirst_N69289
             for {
-                if (!jfirst_N69270) {
+                if (!jfirst_N69289) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69270 = false
-                if (!jt(jb(l_index < l_numberOfNodes))) {
+                jfirst_N69289 = false
+                if (!jr_test(jb(l_index < l_numberOfNodes))) {
                     break
                 }
             mut l_node := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -172,12 +175,15 @@ _ = jfirst_N69270
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) {
                 jm_add_1__hO__xNode(l_nodeVector, l_node)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

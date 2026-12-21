@@ -90,11 +90,14 @@ fn AbFileSystem__m_getFilesAsStringArrayForPath_1__pS(this: i64, p_currentDirPat
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_exists_0(l_file)) {
+        if jr_test(jm_exists_0(l_file)) {
             return jm_list_0(l_file)
-        } else {
+        } else if jexc == 0 {
             return jm_getArrayInstance_0(StringUtil__s_getInstance_0())
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbFileSystem__m_readAsString_1__pS(this: i64, p_fileName: i64): i64 {
@@ -129,8 +132,19 @@ fn AbFileSystem__m_readAsString_2__pSA__xString_byteA(this: i64, p_fileName: i64
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_size > 0)) {
-                return jr_newString3(l_bytes, 0, l_size)
+            if jr_test(jb(l_size > 0)) {
+                mut jret_N70926 := i64(jr_newString3(l_bytes, 0, l_size))
+_ = jret_N70926
+if (jexc != 0) {
+    break
+    }
+    {
+            jm_close_1__hO__xAny(this, l_closeable)
+            if (jexc != 0) {
+    return 0
+    }
+    }
+return jret_N70926
             }
             break
         }
@@ -144,15 +158,15 @@ _ = l_e
     }
         }
         {
-            mut jsave_N70701 := i64(jexc)
-_ = jsave_N70701
+            mut jsave_N70715 := i64(jexc)
+_ = jsave_N70715
             jexc = 0
             jm_close_1__hO__xAny(this, l_closeable)
             if (jexc != 0) {
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N70701
+    jexc = jsave_N70715
     }
         }
         if (jexc != 0) {
@@ -164,7 +178,7 @@ fn AbFileSystem__m_close_1__pO__xAny(this: i64, p_closeable: i64): i64 {
     mut l_closeable := i64(p_closeable)
     _ = l_closeable
         for {
-            if jt(jb(l_closeable != 0)) {
+            if jr_test(jb(l_closeable != 0)) {
                 mut l_inputStream := i64((l_closeable))
                 _ = l_inputStream
                 jm_close_0(l_inputStream)

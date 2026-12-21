@@ -52,27 +52,27 @@ fn AbeHttpRequestInfo__init_1(this: i64, p_hashMap: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        AbeHttpRequestInfo__uset_httpUserAgent(this, jm_getNonNull_1__hO__xString(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_HTTP_USER_AGENT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+        AbeHttpRequestInfo__uset_httpUserAgent(this, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_HTTP_USER_AGENT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
         if (jexc != 0) {
     return 0
     }
-        AbeHttpRequestInfo__uset_remoteAddress(this, jm_getNonNull_1__hO__xString(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+        AbeHttpRequestInfo__uset_remoteAddress(this, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
         if (jexc != 0) {
     return 0
     }
-        AbeHttpRequestInfo__uset_remoteHost(this, jm_getNonNull_1__hO__xString(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_HOST(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+        AbeHttpRequestInfo__uset_remoteHost(this, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_HOST(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
         if (jexc != 0) {
     return 0
     }
-        AbeHttpRequestInfo__uset_remoteHostByAddr(this, jm_getNonNull_1__hO__xString(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_HOST_BY_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+        AbeHttpRequestInfo__uset_remoteHostByAddr(this, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_HOST_BY_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
         if (jexc != 0) {
     return 0
     }
-        AbeHttpRequestInfo__uset_remotePort(this, jm_getNonNull_1__hO__xString(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_PORT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+        AbeHttpRequestInfo__uset_remotePort(this, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_PORT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
         if (jexc != 0) {
     return 0
     }
-        AbeHttpRequestInfo__uset_requestedFilePath(this, jm_getNonNull_1__hO__xString(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REQUEST_FILE_PATH(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+        AbeHttpRequestInfo__uset_requestedFilePath(this, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REQUEST_FILE_PATH(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
         if (jexc != 0) {
     return 0
     }
@@ -107,7 +107,7 @@ fn AbeHttpRequestInfo__init_b_1(this: i64, p_httpServletRequest: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        for jt(jm_hasMoreElements_0(l_enumuration)) {
+        for jr_test(jm_hasMoreElements_0(l_enumuration)) {
             mut l_key := i64(jm_nextElement_0(l_enumuration))
             _ = l_key
             if (jexc != 0) {
@@ -118,9 +118,12 @@ fn AbeHttpRequestInfo__init_b_1(this: i64, p_httpServletRequest: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_indexOf_1__hS(l_key, jr_str("user")) >= 0)) {
+            if jr_test(jb(jm_indexOf_1__hS(l_key, jr_str("user")) >= 0)) {
                 AbeHttpRequestInfo__uset_httpUserAgent(this, jr_concat(jr_concat(jr_concat(jr_str("key: "), l_key), jr_str(" value: ")), l_value))
             }
+            if (jexc != 0) {
+    break
+    }
         }
         if (jexc != 0) {
     return 0

@@ -71,16 +71,16 @@ fn BasicDirectionAIHelper__m_turnAI_1__pI(this: i64, p_frame: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_degrees < 180)) {
-            if jt(jb(l_angle > l_directionAngle)) {
+        if jr_test(jb(l_degrees < 180)) {
+            if jr_test(jb(l_angle > l_directionAngle)) {
                 l_keyDirection = Canvas__sget_LEFT()
-            } else if jt(jb(l_angle < l_directionAngle)) {
+            } else if jr_test(jb(l_angle < l_directionAngle)) {
                 l_keyDirection = Canvas__sget_RIGHT()
             }
         } else {
-            if jt(jb(l_angle > l_directionAngle)) {
+            if jr_test(jb(l_angle > l_directionAngle)) {
                 l_keyDirection = Canvas__sget_RIGHT()
-            } else if jt(jb(l_angle < l_directionAngle)) {
+            } else if jr_test(jb(l_angle < l_directionAngle)) {
                 l_keyDirection = Canvas__sget_LEFT()
             }
         }
@@ -94,11 +94,14 @@ fn BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger(this: i64, p_frame:
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this)) != l_angle)) {
+        if jr_test(jb(jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this)) != l_angle)) {
             return jm_turnAI_1__hI(this, jm_intValue_0(l_frame))
-        } else {
+        } else if jexc == 0 {
             return Canvas__sget_UP()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection(this: i64, p_geographicMapDirectionData: i64): i64 {
@@ -116,27 +119,30 @@ fn BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection(this
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapDirectionData == jgetf_DOWN(l_directionFactory))) {
+        if jr_test(jb(l_geographicMapDirectionData == jgetf_DOWN(l_directionFactory))) {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_DOWN_FRAME(l_angleIncrementInfo))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_geographicMapDirectionData == jgetf_UP(l_directionFactory))) {
+        } else if jr_test(jb(l_geographicMapDirectionData == jgetf_UP(l_directionFactory))) {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_UP_FRAME(l_angleIncrementInfo))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_geographicMapDirectionData == jgetf_LEFT(l_directionFactory))) {
+        } else if jr_test(jb(l_geographicMapDirectionData == jgetf_LEFT(l_directionFactory))) {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_LEFT_FRAME(l_angleIncrementInfo))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_geographicMapDirectionData == jgetf_RIGHT(l_directionFactory))) {
+        } else if jr_test(jb(l_geographicMapDirectionData == jgetf_RIGHT(l_directionFactory))) {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_RIGHT_FRAME(l_angleIncrementInfo))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_keyDirection
 }
 fn BasicDirectionAIHelper__m_getAngleInfoP_0(this: i64): i64 {

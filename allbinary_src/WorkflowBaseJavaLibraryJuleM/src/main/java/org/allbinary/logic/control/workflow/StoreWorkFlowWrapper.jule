@@ -76,7 +76,7 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Reflection Exception"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
@@ -87,6 +87,9 @@ _ = l_e
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(Exception__new_1(l_error))
             if (jexc != 0) {
     return 0

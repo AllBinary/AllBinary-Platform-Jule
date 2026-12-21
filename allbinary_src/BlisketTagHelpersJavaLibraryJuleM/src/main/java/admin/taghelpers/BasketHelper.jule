@@ -52,7 +52,7 @@ fn BasketHelper__init_2(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_storeName != 0)) {
+        if jr_test(jb(l_storeName != 0)) {
             BasketHelper__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
             if (jexc != 0) {
     return 0
@@ -81,24 +81,40 @@ fn BasketHelper__m_isBasketEmpty_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_intValue_0(jm_getNumberOfItems_0(l_basket)) <= 0)) {
-                return 1
-            } else {
-                return 0
+            if jr_test(jb(jm_intValue_0(jm_getNumberOfItems_0(l_basket)) <= 0)) {
+                mut jret_N71874 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N71874
+if (jexc != 0) {
+    break
+    }
+return jret_N71874
+            } else if jexc == 0 {
+                mut jret_N71847 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N71847
+if (jexc != 0) {
+    break
+    }
+return jret_N71847
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasketHelper__uget_logUtil(this), jgetf_EXCEPTION(BasketHelper__uget_commonStrings(this)), this, jr_str("isBasketEmpty()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 1
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(1)
         }
         if (jexc != 0) {
     return 0

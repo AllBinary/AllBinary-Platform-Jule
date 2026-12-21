@@ -77,14 +77,14 @@ fn CaptureWorkerUtil__s_processProfileActionConditions_2__pOO(p_vector: i64, p_f
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68496 := true
-_ = jfirst_N68496
+            mut jfirst_N68498 := true
+_ = jfirst_N68498
             for {
-                if (!jfirst_N68496) {
+                if (!jfirst_N68498) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68496 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N68498 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_profileActionConditionInterface := i64(jm_get_1__hI(l_vector, l_index))
@@ -92,13 +92,16 @@ _ = jfirst_N68496
             if (jexc != 0) {
     break
     }
-            if jt(jm_shouldProcess_1__hO__xLong(l_profileActionConditionInterface, l_frame)) {
+            if jr_test(jm_shouldProcess_1__hO__xLong(l_profileActionConditionInterface, l_frame)) {
                 jm_process_1__hO__xLong(l_profileActionConditionInterface, l_frame)
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

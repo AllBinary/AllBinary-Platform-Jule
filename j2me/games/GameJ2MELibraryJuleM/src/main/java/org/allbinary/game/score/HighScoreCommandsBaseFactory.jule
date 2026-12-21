@@ -58,19 +58,22 @@ fn HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO__xCommand(this: i64,
         {
             mut l_index := i64(ji(jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this)) - 1))
         _ = l_index
-            mut jfirst_N69193 := true
-_ = jfirst_N69193
+            mut jfirst_N69196 := true
+_ = jfirst_N69196
             for {
-                if (!jfirst_N69193) {
+                if (!jfirst_N69196) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69193 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N69196 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
-            if jt(jb(l_command == jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this), l_index))) {
+            if jr_test(jb(l_command == jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this), l_index))) {
                 return 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -84,19 +87,22 @@ fn HighScoreCommandsBaseFactory__m_getIndex_1__pO__xCommand(this: i64, p_command
         {
             mut l_index := i64(ji(jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this)) - 1))
         _ = l_index
-            mut jfirst_N69396 := true
-_ = jfirst_N69396
+            mut jfirst_N69409 := true
+_ = jfirst_N69409
             for {
-                if (!jfirst_N69396) {
+                if (!jfirst_N69409) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69396 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N69409 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
-            if jt(jb(l_command == jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this), l_index))) {
+            if jr_test(jb(l_command == jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this), l_index))) {
                 return l_index
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

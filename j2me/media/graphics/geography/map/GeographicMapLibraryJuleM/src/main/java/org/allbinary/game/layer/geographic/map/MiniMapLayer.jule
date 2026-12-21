@@ -82,7 +82,7 @@ fn MiniMapLayer__new_2(p_geographicMapInterface: i64, p_viewPosition: i64): i64 
     return this
 }
 fn MiniMapLayer__m_init_0(this: i64): i64 {
-        jm_setPosition_3__hUUU(MiniMapLayer__uget_allBinaryTiledLayer(this), MiniMapLayer__uget_x(this), MiniMapLayer__uget_y(this), MiniMapLayer__uget_z(this))
+        jm_setPosition_3__hIII(MiniMapLayer__uget_allBinaryTiledLayer(this), MiniMapLayer__uget_x(this), MiniMapLayer__uget_y(this), MiniMapLayer__uget_z(this))
         if (jexc != 0) {
     return 0
     }
@@ -110,7 +110,7 @@ fn MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapC
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_index >= 0)) {
+        if jr_test(jb(l_index >= 0)) {
             jm_removeAt_1__hI(MiniMapLayer__uget_list(this), l_index)
             if (jexc != 0) {
     return 0
@@ -146,21 +146,21 @@ fn MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPos
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73874 := true
-_ = jfirst_N73874
+            mut jfirst_N73898 := true
+_ = jfirst_N73898
             for {
-                if (!jfirst_N73874) {
+                if (!jfirst_N73898) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73874 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N73898 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_nextColorCompositeInterface = jm_get_1__hI(MiniMapLayer__uget_list(this), l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_nextColorCompositeInterface == l_colorCompositeInterface)) {
+            if jr_test(jb(l_nextColorCompositeInterface == l_colorCompositeInterface)) {
                 l_layerIndex = l_index
                 break
             }
@@ -179,7 +179,7 @@ _ = jfirst_N73874
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_layerIndex == (-1))) {
+        if jr_test(jb(l_layerIndex == (-1))) {
             jm_add_1__hO__xColorCompositeInterface(MiniMapLayer__uget_list(this), l_colorCompositeInterface)
             if (jexc != 0) {
     return 0
@@ -228,11 +228,11 @@ fn MiniMapLayer__m_paintDots_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
         {
             mut l_index := i64(l_length)
         _ = l_index
-            mut jfirst_N74730 := true
-_ = jfirst_N74730
+            mut jfirst_N74776 := true
+_ = jfirst_N74776
             for {
-                jfirst_N74730 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N74776 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             l_point = jm_get_1__hI(l_localPositionList, l_index)
@@ -251,7 +251,7 @@ _ = jfirst_N74730
             if (jexc != 0) {
     break
     }
-            jm_paintXY_3__hOUU(MiniMapLayer__uget_animationInterface(this), l_graphics, ji(jm_getX_0(l_point) + MiniMapLayer__uget_x(this)), ji(jm_getY_0(l_point) + MiniMapLayer__uget_y(this)))
+            jm_paintXY_3__hOII__xGraphics_int_int(MiniMapLayer__uget_animationInterface(this), l_graphics, ji(jm_getX_0(l_point) + MiniMapLayer__uget_x(this)), ji(jm_getY_0(l_point) + MiniMapLayer__uget_y(this)))
             if (jexc != 0) {
     break
     }

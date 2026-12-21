@@ -118,19 +118,22 @@ fn StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerM
         _ = l_weaponLayer
         mut l_increment := i64(jidiv(l_reducedWidth, (ji(StraightMultiProjectileWeaponPart__uget_total(this) - 1))))
         _ = l_increment
+        if (jexc != 0) {
+    return 0
+    }
         mut l_next := i64(ji(0 - l_halfWidth))
         _ = l_next
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74377 := true
-_ = jfirst_N74377
+            mut jfirst_N74402 := true
+_ = jfirst_N74402
             for {
-                if (!jfirst_N74377) {
+                if (!jfirst_N74402) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74377 = false
-                if (!jt(jb(l_index < StraightMultiProjectileWeaponPart__uget_total(this)))) {
+                jfirst_N74402 = false
+                if (!jr_test(jb(l_index < StraightMultiProjectileWeaponPart__uget_total(this)))) {
                     break
                 }
             l_sine = (jlmul(l_next, jm_sin_1__hI(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(this), l_angle)))
@@ -138,11 +141,17 @@ _ = jfirst_N74377
     break
     }
             l_beamX = ji((jldiv(l_sine, jgetf_SCALE(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(this)))))
+            if (jexc != 0) {
+    break
+    }
             l_cosine = (jlmul(l_next, jm_cos_1__hI(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(this), l_angle)))
             if (jexc != 0) {
     break
     }
             l_beamY = ji(0 - ji((jldiv(l_cosine, jgetf_SCALE(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(this))))))
+            if (jexc != 0) {
+    break
+    }
             l_weaponLayer = jm_getInstanceWeaponLayer_8__hOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface(StraightMultiProjectileWeaponPart__uget_weaponLayerCircularStaticPool(this), l_sourceLayerInterface, ji(l_x + l_beamX), ji(l_y + l_beamY), 0, l_angle, l_otherAngle, l_weaponProperties, l_scoreableInterface)
             if (jexc != 0) {
     break

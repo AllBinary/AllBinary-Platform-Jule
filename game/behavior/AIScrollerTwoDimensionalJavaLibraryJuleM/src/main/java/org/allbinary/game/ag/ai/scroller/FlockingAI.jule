@@ -89,68 +89,83 @@ fn FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryL
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N80944 := true
-_ = jfirst_N80944
+            mut jfirst_N80954 := true
+_ = jfirst_N80954
             for {
-                if (!jfirst_N80944) {
+                if (!jfirst_N80954) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N80944 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N80954 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_allBinaryLayer = jm_get_1__hI(l_list, l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getType_0(l_allBinaryLayer) != WeaponLayer__s_getStaticType_0())) {
+            if jr_test(jb(jm_getType_0(l_allBinaryLayer) != WeaponLayer__s_getStaticType_0())) {
                 mut l_distance := i64(jm_getXYDistance_1__hO__xAllBinaryLayer(this, l_allBinaryLayer))
                 _ = l_distance
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_distance > l_maxDistance)) {
+                if jr_test(jb(l_distance > l_maxDistance)) {
                     l_maxDistance = l_distance
                     l_farAllbinaryLayer = l_allBinaryLayer
-                    if jt(jb(l_distance > FlockingAI__uget_allowedDistance(this))) {
+                    if jr_test(jb(l_distance > FlockingAI__uget_allowedDistance(this))) {
                         break
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_maxDistance > FlockingAI__uget_allowedDistance(this))) {
-            if jt(jb(l_farAllbinaryLayer != AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())) {
+        if jr_test(jb(l_maxDistance > FlockingAI__uget_allowedDistance(this))) {
+            if jr_test(jb(l_farAllbinaryLayer != AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())) {
                 l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this)
                 if (jexc != 0) {
     return 0
     }
-                if jt(jb(jm_getXP_0(l_farAllbinaryLayer) < jm_getXP_0(l_ownerLayerInterface))) {
-                    jm_processKeyAI_1__hU(this, Canvas__sget_LEFT())
+                if jr_test(jb(jm_getXP_0(l_farAllbinaryLayer) < jm_getXP_0(l_ownerLayerInterface))) {
+                    jm_processKeyAI_1__hI(this, Canvas__sget_LEFT())
                     if (jexc != 0) {
     return 0
     }
-                } else if jt(jb(jm_getXP_0(l_farAllbinaryLayer) > jm_getXP_0(l_ownerLayerInterface))) {
-                    jm_processKeyAI_1__hU(this, Canvas__sget_RIGHT())
+                } else if jr_test(jb(jm_getXP_0(l_farAllbinaryLayer) > jm_getXP_0(l_ownerLayerInterface))) {
+                    jm_processKeyAI_1__hI(this, Canvas__sget_RIGHT())
                     if (jexc != 0) {
     return 0
     }
-                } else if jt(jb(jm_getYP_0(l_farAllbinaryLayer) > jm_getYP_0(l_ownerLayerInterface))) {
-                    jm_processKeyAI_1__hU(this, Canvas__sget_UP())
+                } else if jr_test(jb(jm_getYP_0(l_farAllbinaryLayer) > jm_getYP_0(l_ownerLayerInterface))) {
+                    jm_processKeyAI_1__hI(this, Canvas__sget_UP())
                     if (jexc != 0) {
     return 0
     }
-                } else if jt(jb(jm_getYP_0(l_farAllbinaryLayer) < jm_getYP_0(l_ownerLayerInterface))) {
-                    jm_processKeyAI_1__hU(this, Canvas__sget_DOWN())
+                } else if jr_test(jb(jm_getYP_0(l_farAllbinaryLayer) < jm_getYP_0(l_ownerLayerInterface))) {
+                    jm_processKeyAI_1__hI(this, Canvas__sget_DOWN())
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer(this: i64, p_allBinaryLayer: i64): i64 {

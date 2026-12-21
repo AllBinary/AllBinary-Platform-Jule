@@ -110,14 +110,14 @@ fn RawKeyEventHandler__m_addListeners_1__pO__xBasicArrayList(this: i64, p_vector
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68223 := true
-_ = jfirst_N68223
+            mut jfirst_N68224 := true
+_ = jfirst_N68224
             for {
-                if (!jfirst_N68223) {
+                if (!jfirst_N68224) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68223 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N68224 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_eventListenerInterface = jm_get_1__hI(l_vector, l_index)
@@ -138,23 +138,29 @@ _ = jfirst_N68223
 fn RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener(this: i64, p_eventListenerInterface: i64): i64 {
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
-        if jt(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
+        if jr_test(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
             jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener(this: i64, p_eventListenerInterface: i64): i64 {
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
-        if jt(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
+        if jr_test(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
             jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RawKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xRawKeyEventListener(this: i64, p_eventListenerInterface: i64): i64 {
@@ -186,9 +192,9 @@ fn RawKeyEventHandler__m_fireEvent_3__pIIZ(this: i64, p_keyCode: i64, p_deviceId
         _ = l_eventListenerInterface
         mut l_index := i64(0)
         _ = l_index
-        for jt(jb(l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this)))) {
+        for jr_test(jb(l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this)))) {
             for {
-                l_eventListenerInterface = jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_index)
+                l_eventListenerInterface = jr_keep(l_eventListenerInterface, jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_index))
                 if (jexc != 0) {
     break
     }
@@ -258,9 +264,9 @@ fn RawKeyEventHandler__m_toString_0(this: i64): i64 {
         _ = l_eventListenerInterface
         mut l_index := i64(0)
         _ = l_index
-        for jt(jb(l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this)))) {
+        for jr_test(jb(l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this)))) {
             for {
-                l_eventListenerInterface = jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_index)
+                l_eventListenerInterface = jr_keep(l_eventListenerInterface, jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_index))
                 if (jexc != 0) {
     break
     }

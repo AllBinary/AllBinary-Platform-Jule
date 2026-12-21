@@ -105,17 +105,20 @@ fn CustomTextAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64)
     _ = l_instanceId
         mut l_customTextAnimation := i64(0)
         _ = l_customTextAnimation
-        if jt(jb(jt(jb(CustomTextAnimationFactory__uget_dx(this) != 0)) || jt(jb(CustomTextAnimationFactory__uget_dy(this) != 0)))) {
+        if jr_test(jb(jt(jb(CustomTextAnimationFactory__uget_dx(this) != 0)) || jt(jb(CustomTextAnimationFactory__uget_dy(this) != 0)))) {
             l_customTextAnimation = AdjustCustomTextAnimation__new_5(CustomTextAnimationFactory__uget_text(this), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties(this)), CustomTextAnimationFactory__uget_dx(this), CustomTextAnimationFactory__uget_dy(this), jm_getOrCreateInstance_0(CustomTextAnimationFactory__uget_animationBehaviorFactory(this)))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_customTextAnimation = CustomTextAnimation__new_3(CustomTextAnimationFactory__uget_text(this), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties(this)), jm_getOrCreateInstance_0(CustomTextAnimationFactory__uget_animationBehaviorFactory(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setBasicColorP_1__hO(l_customTextAnimation, CustomTextAnimationFactory__uget_basicColor(this))
         if (jexc != 0) {
     return 0

@@ -89,30 +89,39 @@ fn TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList(this: i64, p_sav
     _ = l_save
     mut l_list := i64(p_list)
     _ = l_list
-        if jt(jb(l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))) {
+        if jr_test(jb(l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))) {
             TouchButtonFactory__uset_savedList(this, l_list)
-            if jt(jnot(TouchButtonFactory__uget_saved(this))) {
+            if jr_test(jnot(TouchButtonFactory__uget_saved(this))) {
                 TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_savedList(this))
             }
-        } else {
-            if jt(l_save) {
-                if jt(jnot(TouchButtonFactory__uget_saved(this))) {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
+            if jr_test(l_save) {
+                if jr_test(jnot(TouchButtonFactory__uget_saved(this))) {
                     TouchButtonFactory__uset_saved(this, 1)
                     TouchButtonFactory__uset_savedList(this, TouchButtonFactory__uget_list(this))
                     TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_LIST(this))
-                } else {
+                } else if jexc == 0 {
                 }
+                if (jexc != 0) {
+    return 0
+    }
             } else {
                 TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_savedList(this))
                 TouchButtonFactory__uset_saved(this, 0)
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TouchButtonFactory__m_setList_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
     mut l_list := i64(p_list)
     _ = l_list
-        if jt(jb(l_list == 0)) {
+        if jr_test(jb(l_list == 0)) {
             jthrow(Exception__new_1(jr_str("Null List")))
             if (jexc != 0) {
     return 0

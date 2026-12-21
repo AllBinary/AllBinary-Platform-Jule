@@ -57,14 +57,14 @@ fn AndroidGameStatistics__init_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N66951 := true
-_ = jfirst_N66951
+            mut jfirst_N66952 := true
+_ = jfirst_N66952
             for {
-                if (!jfirst_N66951) {
+                if (!jfirst_N66952) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66951 = false
-                if (!jt(jb(l_index < jr_alen(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this))))) {
+                jfirst_N66952 = false
+                if (!jr_test(jb(l_index < jr_alen(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this))))) {
                     break
                 }
             jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this), l_index, jgetf_EMPTY_STRING(l_stringUtil))
@@ -122,14 +122,14 @@ fn AndroidGameStatistics__m_toStringArray_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67467 := true
-_ = jfirst_N67467
+            mut jfirst_N67484 := true
+_ = jfirst_N67484
             for {
-                if (!jfirst_N67467) {
+                if (!jfirst_N67484) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67467 = false
-                if (!jt(jb(l_index < jr_alen(l_stringArray)))) {
+                jfirst_N67484 = false
+                if (!jr_test(jb(l_index < jr_alen(l_stringArray)))) {
                     break
                 }
             jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this), l_index, jr_aget(l_stringArray, l_index))
@@ -172,7 +172,7 @@ fn AndroidGameStatistics__m_toString_0(this: i64): i64 {
     return 0
     }
         l_totalTime = (jldiv(l_totalTime, 1000))
-        if jt(jb(l_totalTime > 0)) {
+        if jr_test(jb(l_totalTime > 0)) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -182,7 +182,7 @@ fn AndroidGameStatistics__m_toString_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(AndroidGameStatistics__uget_totalOnDraws(this) > 0)) {
+            if jr_test(jb(AndroidGameStatistics__uget_totalOnDraws(this) > 0)) {
                 jm_append_1__hS(l_stringBuffer, AndroidGameStatistics__uget_TOTAL_ONDRAWS(this))
                 if (jexc != 0) {
     return 0
@@ -205,6 +205,9 @@ fn AndroidGameStatistics__m_toString_0(this: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jm_toString_0(l_stringBuffer)
         } else {
             return AndroidGameStatistics__uget_NOT(this)

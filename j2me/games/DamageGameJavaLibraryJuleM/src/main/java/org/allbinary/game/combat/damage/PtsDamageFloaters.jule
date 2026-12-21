@@ -83,14 +83,14 @@ fn PtsDamageFloaters__init_1(this: i64, p_layerInterface: i64): i64 {
         {
             mut l_index := i64(ji(jr_alen(PtsDamageFloaters__uget_lastDamageString(this)) - 1))
         _ = l_index
-            mut jfirst_N70679 := true
-_ = jfirst_N70679
+            mut jfirst_N70690 := true
+_ = jfirst_N70690
             for {
-                if (!jfirst_N70679) {
+                if (!jfirst_N70690) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N70679 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N70690 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jr_aset(PtsDamageFloaters__uget_lastDamageString(this), l_index, l_CHAR_ARRAY)
@@ -161,17 +161,17 @@ fn PtsDamageFloaters__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 
         {
             mut l_index := i64(ji(jr_alen(PtsDamageFloaters__uget_lastDamage(this)) - 1))
         _ = l_index
-            mut jfirst_N71339 := true
-_ = jfirst_N71339
+            mut jfirst_N71384 := true
+_ = jfirst_N71384
             for {
-                if (!jfirst_N71339) {
+                if (!jfirst_N71384) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N71339 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N71384 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
-            if jt(jb(jr_aget(PtsDamageFloaters__uget_lastDamage(this), l_index) != 0)) {
+            if jr_test(jb(jr_aget(PtsDamageFloaters__uget_lastDamage(this), l_index) != 0)) {
                 mut l_delta := i64(ji(10 * (ji(l_index + 2))))
                 _ = l_delta
                 jm_setBasicColorP_2__hOU(PtsDamageFloaters__uget_basicSetColorUtil(this), l_graphics, jm_get_0(PtsDamageFloaters__sget_basicColorArrayIndexer()))
@@ -187,6 +187,9 @@ _ = jfirst_N71339
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jr_aset(PtsDamageFloaters__uget_lastDamage(this), l_index, 0)
             if (jexc != 0) {
     break

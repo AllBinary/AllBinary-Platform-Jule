@@ -79,7 +79,7 @@ fn UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterf
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_index >= 0)) {
+        if jr_test(jb(l_index >= 0)) {
             l_name = jm_substring_1__hI(l_name, l_index)
             if (jexc != 0) {
     return 0
@@ -123,19 +123,22 @@ fn UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources(this: i64, p_basic
         {
             mut l_index := i64(ji(jr_alen(UnitItemArrayFactory__uget_resources(this)) - 1))
         _ = l_index
-            mut jfirst_N79056 := true
-_ = jfirst_N79056
+            mut jfirst_N79127 := true
+_ = jfirst_N79127
             for {
-                if (!jfirst_N79056) {
+                if (!jfirst_N79127) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N79056 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N79127 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
-            if jt(jb(jr_aget(UnitItemArrayFactory__uget_resources(this), l_index) == l_basicGameResources)) {
+            if jr_test(jb(jr_aget(UnitItemArrayFactory__uget_resources(this), l_index) == l_basicGameResources)) {
                 return l_index
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

@@ -143,18 +143,21 @@ fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: i64, p_specialMessage: 
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getName_0(l_clazz) != 0)) {
-                l_className = jm_getName_0(l_clazz)
+            if jr_test(jb(jm_getName_0(l_clazz) != 0)) {
+                l_className = jr_keep(l_className, jm_getName_0(l_clazz))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_message := i64(jm_getS_3__hSSS(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage))
             _ = l_message
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_exception != 0)) {
+            if jr_test(jb(l_exception != 0)) {
                 jm_log_3__hUSO(LogUtil__uget_logger(this), Level__sget_SEVERE(), l_message, l_exception)
                 if (jexc != 0) {
     break
@@ -192,7 +195,7 @@ fn LogUtil__m_putS_4__pSSSO__xString_String_String_Any(this: i64, p_specialMessa
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_exception != 0)) {
+            if jr_test(jb(l_exception != 0)) {
                 jm_log_3__hUSO(LogUtil__uget_logger(this), Level__sget_SEVERE(), l_message, l_exception)
                 if (jexc != 0) {
     break

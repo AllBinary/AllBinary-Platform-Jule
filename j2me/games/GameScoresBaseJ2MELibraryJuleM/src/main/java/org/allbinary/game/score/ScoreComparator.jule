@@ -53,7 +53,7 @@ fn ScoreComparator__new_1(p_isHighestBest: i64): i64 {
     return this
 }
 fn ScoreComparator__m_getBestScore_0(this: i64): i64 {
-        return fn(): i64 { if jt(ScoreComparator__uget_isHighestBest(this)) { return i64(Long__sget_MAX_VALUE()) }; return i64(0) }()
+        return fn(): i64 { if jr_test(ScoreComparator__uget_isHighestBest(this)) { return i64(Long__sget_MAX_VALUE()) }; return i64(0) }()
 }
 fn ScoreComparator__m_compare_2__pAA__xbyteA_byteA(this: i64, p_recordOne: i64, p_recordTwo: i64): i64 {
     mut l_recordOne := i64(p_recordOne)
@@ -93,11 +93,11 @@ fn ScoreComparator__m_compare_2__pAA__xbyteA_byteA(this: i64, p_recordOne: i64, 
             if (jexc != 0) {
     break
     }
-            l_scoreOne = jm_readLong_0(l_inputStreamOne)
+            l_scoreOne = jr_keep(l_scoreOne, jm_readLong_0(l_inputStreamOne))
             if (jexc != 0) {
     break
     }
-            l_scoreTwo = jm_readLong_0(l_inputStreamTwo)
+            l_scoreTwo = jr_keep(l_scoreTwo, jm_readLong_0(l_inputStreamTwo))
             if (jexc != 0) {
     break
     }
@@ -146,11 +146,14 @@ _ = l_e
         if (jexc != 0) {
     return 0
     }
-        if jt(ScoreComparator__uget_isHighestBest(this)) {
+        if jr_test(ScoreComparator__uget_isHighestBest(this)) {
             return jm_getHighTooLow_2__hLL(this, l_scoreOne, l_scoreTwo)
-        } else {
+        } else if jexc == 0 {
             return jm_getLowTooHigh_2__hLL(this, l_scoreOne, l_scoreTwo)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScoreComparator__m_getHighTooLow_2__pLL(this: i64, p_scoreOne: i64, p_scoreTwo: i64): i64 {
@@ -158,9 +161,9 @@ fn ScoreComparator__m_getHighTooLow_2__pLL(this: i64, p_scoreOne: i64, p_scoreTw
     _ = l_scoreOne
     mut l_scoreTwo := i64(p_scoreTwo)
     _ = l_scoreTwo
-        if jt(jb(l_scoreOne > l_scoreTwo)) {
+        if jr_test(jb(l_scoreOne > l_scoreTwo)) {
             return RecordComparator__sget_PRECEDES()
-        } else if jt(jb(l_scoreOne < l_scoreTwo)) {
+        } else if jr_test(jb(l_scoreOne < l_scoreTwo)) {
             return RecordComparator__sget_FOLLOWS()
         } else {
             return RecordComparator__sget_EQUIVALENT()
@@ -172,9 +175,9 @@ fn ScoreComparator__m_getLowTooHigh_2__pLL(this: i64, p_scoreOne: i64, p_scoreTw
     _ = l_scoreOne
     mut l_scoreTwo := i64(p_scoreTwo)
     _ = l_scoreTwo
-        if jt(jb(l_scoreOne < l_scoreTwo)) {
+        if jr_test(jb(l_scoreOne < l_scoreTwo)) {
             return RecordComparator__sget_PRECEDES()
-        } else if jt(jb(l_scoreOne > l_scoreTwo)) {
+        } else if jr_test(jb(l_scoreOne > l_scoreTwo)) {
             return RecordComparator__sget_FOLLOWS()
         } else {
             return RecordComparator__sget_EQUIVALENT()

@@ -78,18 +78,18 @@ fn MultiKeyPressesAI__m_update_0(this: i64): i64 {
         _ = l_keys
         mut l_size := i64(jr_alen(l_keys))
         _ = l_size
-        if jt(jm_isOn_0(this)) {
+        if jr_test(jm_isOn_0(this)) {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N71880 := true
-_ = jfirst_N71880
+                mut jfirst_N71902 := true
+_ = jfirst_N71902
                 for {
-                    if (!jfirst_N71880) {
+                    if (!jfirst_N71902) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71880 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N71902 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_key := i64(jm_intValue_0(jr_aget(l_keys, l_index)))
@@ -97,7 +97,7 @@ _ = jfirst_N71880
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_key != (-1))) {
+                if jr_test(jb(l_key != (-1))) {
                     jm_add_1__hU(l_gameInput, jm_getInstanceForKey_2__hOI(MultiKeyPressesAI__uget_gameKeyEventFactory(this), this, l_key))
                     if (jexc != 0) {
     break
@@ -108,18 +108,18 @@ _ = jfirst_N71880
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N71659 := true
-_ = jfirst_N71659
+                mut jfirst_N71669 := true
+_ = jfirst_N71669
                 for {
-                    if (!jfirst_N71659) {
+                    if (!jfirst_N71669) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71659 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N71669 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_key := i64(jm_intValue_0(jr_aget(l_keys, l_index)))
@@ -127,7 +127,7 @@ _ = jfirst_N71659
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_key != (-1))) {
+                if jr_test(jb(l_key != (-1))) {
                     jm_addForRemoval_1__hU(l_gameInput, jm_getInstanceForKey_2__hOI(MultiKeyPressesAI__uget_gameKeyEventFactory(this), this, l_key))
                     if (jexc != 0) {
     break
@@ -139,10 +139,13 @@ _ = jfirst_N71659
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MultiKeyPressesAI__m_toggle_0(this: i64): i64 {
-        if jt(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
+        if jr_test(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
             KeyPressesAI__m_toggle_0(this)
             if (jexc != 0) {
     return 0
@@ -152,10 +155,13 @@ fn MultiKeyPressesAI__m_toggle_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MultiKeyPressesAI__m_disable_0(this: i64): i64 {
-        if jt(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
+        if jr_test(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
             KeyPressesAI__m_disable_0(this)
             if (jexc != 0) {
     return 0
@@ -165,10 +171,13 @@ fn MultiKeyPressesAI__m_disable_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MultiKeyPressesAI__m_enable_0(this: i64): i64 {
-        if jt(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
+        if jr_test(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
             KeyPressesAI__m_enable_0(this)
             if (jexc != 0) {
     return 0
@@ -178,6 +187,9 @@ fn MultiKeyPressesAI__m_enable_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

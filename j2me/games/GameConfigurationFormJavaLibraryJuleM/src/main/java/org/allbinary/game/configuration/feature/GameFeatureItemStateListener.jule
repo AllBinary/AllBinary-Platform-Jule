@@ -104,12 +104,15 @@ fn GameFeatureItemStateListener__s_add_1__pO(p_gameFeature: i64): i64 {
     GameFeatureItemStateListener__clinit()
     mut l_gameFeature := i64(p_gameFeature)
     _ = l_gameFeature
-        if jt(jnot(jm_contains_1__hO__xGameFeature(GameFeatureItemStateListener__sget_toggleList(), l_gameFeature))) {
+        if jr_test(jnot(jm_contains_1__hO__xGameFeature(GameFeatureItemStateListener__sget_toggleList(), l_gameFeature))) {
             jm_add_1__hO__xGameFeature(GameFeatureItemStateListener__sget_toggleList(), l_gameFeature)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameFeatureItemStateListener__m_itemStateChanged_1__pO__xLcduiItem(this: i64, p_item: i64): i64 {
@@ -125,28 +128,31 @@ fn GameFeatureItemStateListener__m_itemStateChanged_1__pO__xLcduiItem(this: i64,
             if (jexc != 0) {
     break
     }
-            if jt(jb(jisa(jclass(l_item), jcid_GameConfigurationGauge))) {
+            if jr_test(jb(jisa(jclass(l_item), jcid_GameConfigurationGauge))) {
                 jm_change_2__hOO(GameConfigurationUtil__s_getInstance_0(), GameFeatureItemStateListener__uget_gameOptionsForm(this), l_item)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jisa(jclass(l_item), jcid_ChoiceGroup))) {
+            } else if jr_test(jb(jisa(jclass(l_item), jcid_ChoiceGroup))) {
                 mut l_gameFeatureUtil := i64(GameFeatureUtil__s_getInstance_0())
                 _ = l_gameFeatureUtil
                 if (jexc != 0) {
     break
     }
-                if jt(jm_isExclusive_1__hS(l_gameFeatureUtil, l_itemLabel)) {
+                if jr_test(jm_isExclusive_1__hS(l_gameFeatureUtil, l_itemLabel)) {
                     jm_updateExclusiveForChoiceGroup_1__hO__xChoiceGroup(l_gameFeatureUtil, l_item)
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_updateMultiple_1__hO__xChoiceGroup(l_gameFeatureUtil, l_item)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             break
         }

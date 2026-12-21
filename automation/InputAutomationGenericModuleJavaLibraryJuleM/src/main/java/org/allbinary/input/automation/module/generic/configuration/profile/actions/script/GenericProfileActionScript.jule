@@ -66,7 +66,7 @@ fn GenericProfileActionScript__init_2(this: i64, p_genericProfileActionJPanel: i
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_actionScriptNode != 0)) {
+        if jr_test(jb(l_actionScriptNode != 0)) {
             mut l_nodeList := i64(jm_getChildNodes_0(l_actionScriptNode))
             _ = l_nodeList
             if (jexc != 0) {
@@ -75,14 +75,14 @@ fn GenericProfileActionScript__init_2(this: i64, p_genericProfileActionJPanel: i
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N76421 := true
-_ = jfirst_N76421
+                mut jfirst_N76424 := true
+_ = jfirst_N76424
                 for {
-                    if (!jfirst_N76421) {
+                    if (!jfirst_N76424) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76421 = false
-                    if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                    jfirst_N76424 = false
+                    if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                         break
                     }
                 mut l_actionConditionNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -90,12 +90,15 @@ _ = jfirst_N76421
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getNodeType_0(l_actionConditionNode) == Node__sget_ELEMENT_NODE())) {
+                if jr_test(jb(jm_getNodeType_0(l_actionConditionNode) == Node__sget_ELEMENT_NODE())) {
                     jm_addCondition_1__hU(this, ProfileActionScriptConditionFactory__s_getInstance_1__hO__xNode(l_actionConditionNode))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -220,14 +223,14 @@ fn GenericProfileActionScript__m_toXmlNode_1__pO__xDocument(this: i64, p_documen
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N77570 := true
-_ = jfirst_N77570
+            mut jfirst_N77588 := true
+_ = jfirst_N77588
             for {
-                if (!jfirst_N77570) {
+                if (!jfirst_N77588) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77570 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N77588 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_profileActionConditionInterface := i64(jm_get_1__hI(l_vector, l_index))

@@ -71,12 +71,15 @@ fn PlayerQueue__m_add_1__pO__xSound(this: i64, p_sound: i64): i64 {
     mut l_sound := i64(p_sound)
     _ = l_sound
         for {
-            if jt(jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list(this), l_sound))) {
+            if jr_test(jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list(this), l_sound))) {
                 jm_add_1__hO__xSound(PlayerQueue__uget_list(this), l_sound)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -102,18 +105,18 @@ fn PlayerQueue__m_process_0(this: i64): i64 {
         for {
             mut l_played := i64(0)
             _ = l_played
-            if jt(jb(jm_size_0(PlayerQueue__uget_list(this)) > 0)) {
-                l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list(this), 0)
+            if jr_test(jb(jm_size_0(PlayerQueue__uget_list(this)) > 0)) {
+                l_sound = jr_keep(l_sound, jm_removeAt_1__hI(PlayerQueue__uget_list(this), 0))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_sound != 0)) {
+                if jr_test(jb(l_sound != 0)) {
                     jm_start_0(jm_getPlayerP_0(l_sound))
                     if (jexc != 0) {
     break
     }
                 }
-                for jt(jb(jm_size_0(PlayerQueue__uget_list(this)) > PlayerQueue__uget_max(this))) {
+                for jr_test(jb(jm_size_0(PlayerQueue__uget_list(this)) > PlayerQueue__uget_max(this))) {
                     jm_removeAt_1__hI(PlayerQueue__uget_list(this), 0)
                     if (jexc != 0) {
     break
@@ -124,6 +127,9 @@ fn PlayerQueue__m_process_0(this: i64): i64 {
     }
                 l_played = 1
             }
+            if (jexc != 0) {
+    break
+    }
             return l_played
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -135,7 +141,7 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_sound != 0)) {
+            if jr_test(jb(l_sound != 0)) {
                 l_resource = jm_getResource_0(l_sound)
                 if (jexc != 0) {
     return 0

@@ -103,14 +103,14 @@ fn ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotion
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71536 := true
-_ = jfirst_N71536
+            mut jfirst_N71542 := true
+_ = jfirst_N71542
             for {
-                if (!jfirst_N71536) {
+                if (!jfirst_N71542) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71536 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71542 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_motionRectangle := i64(jm_get_1__hI(l_vector2, l_index))
@@ -128,7 +128,7 @@ _ = jfirst_N71536
             if (jexc != 0) {
     break
     }
-            if jt(l_isTooSmall) {
+            if jr_test(l_isTooSmall) {
                 continue
             }
             mut l_isAreaTooSmall := i64(jm_isAreaTooSmall_1__hO__xRectangle(jm_getMotionRectangleConstraintsInterface_0(this), l_rectangle))
@@ -136,7 +136,7 @@ _ = jfirst_N71536
             if (jexc != 0) {
     break
     }
-            if jt(l_isAreaTooSmall) {
+            if jr_test(l_isAreaTooSmall) {
                 continue
             }
             mut l_isTooBig := i64(jm_isTooBig_1__hO__xRectangle(jm_getMotionRectangleConstraintsInterface_0(this), l_rectangle))
@@ -144,7 +144,7 @@ _ = jfirst_N71536
             if (jexc != 0) {
     break
     }
-            if jt(l_isTooBig) {
+            if jr_test(l_isTooBig) {
                 continue
             }
             mut l_isValid := i64(jm_isValid_3__hUOU(jm_getMotionRectangleConstraintsInterface_0(this), jm_getFrameTwo_0(jm_getImageComparisonResult_0(this)), l_bufferedImage, jm_getRectangle_0(l_motionRectangle)))
@@ -152,10 +152,10 @@ _ = jfirst_N71536
             if (jexc != 0) {
     break
     }
-            if jt(jnot(l_isValid)) {
+            if jr_test(jnot(l_isValid)) {
                 continue
             }
-            if jt(jb(jt(jb(jt(jb(jt(jnot(l_isTooSmall)) && jt(jnot(l_isAreaTooSmall)))) && jt(jnot(l_isTooBig)))) && jt(l_isValid))) {
+            if jr_test(jb(jt(jb(jt(jb(jt(jnot(l_isTooSmall)) && jt(jnot(l_isAreaTooSmall)))) && jt(jnot(l_isTooBig)))) && jt(l_isValid))) {
                 jm_add_1__hO__xMotionRectangle(l_vector, l_motionRectangle)
             if (jexc != 0) {
     break

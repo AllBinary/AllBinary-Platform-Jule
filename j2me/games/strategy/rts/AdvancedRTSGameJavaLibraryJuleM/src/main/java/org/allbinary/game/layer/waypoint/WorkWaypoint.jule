@@ -60,15 +60,18 @@ fn WorkWaypoint__new_1(p_ownerLayer: i64): i64 {
 fn WorkWaypoint__m_visit_1__pO__xUnitLayer(this: i64, p_unitLayer: i64): i64 {
     mut l_unitLayer := i64(p_unitLayer)
     _ = l_unitLayer
-        if jt(jb(jr_aget(jm_getGroupInterface_0(l_unitLayer), 0) != jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer(this)), 0))) {
+        if jr_test(jb(jr_aget(jm_getGroupInterface_0(l_unitLayer), 0) != jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer(this)), 0))) {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_size := i64(jm_size_0(jm_getConnectedWaypointList_0(this)))
         _ = l_size
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_size > 0)) {
+        if jr_test(jb(l_size > 0)) {
             mut l_occupyList := i64(jm_getOccupyingGeographicMapCellPositionList_0(jm_getGeographicMapCellPositionArea_0(WorkWaypoint__uget_ownerLayer(this))))
             _ = l_occupyList
             if (jexc != 0) {
@@ -83,11 +86,11 @@ fn WorkWaypoint__m_visit_1__pO__xUnitLayer(this: i64, p_unitLayer: i64): i64 {
             {
                 mut l_index := i64(jm_size_0(l_occupyList))
             _ = l_index
-                mut jfirst_N79354 := true
-_ = jfirst_N79354
+                mut jfirst_N79366 := true
+_ = jfirst_N79366
                 for {
-                    jfirst_N79354 = false
-                    if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                    jfirst_N79366 = false
+                    if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                         break
                     }
                 l_geologicalGeographicMapCellPosition = jm_get_1__hI(l_occupyList, l_index)
@@ -98,7 +101,7 @@ _ = jfirst_N79354
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getTotal_0(l_geologicalResource) >= 1)) {
+                if jr_test(jb(jm_getTotal_0(l_geologicalResource) >= 1)) {
                     l_outOfResources = 0
                     mut l_maxResourceLoad := i64(jm_getMaxResourceLoad_0(l_unitLayer))
                     _ = l_maxResourceLoad
@@ -114,6 +117,9 @@ _ = jfirst_N79354
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -124,13 +130,16 @@ _ = jfirst_N79354
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(WorkWaypoint__uget_ownerLayer(this) == jm_getRtsLayer_0(l_waypointInfoHudPaintable))) {
+            if jr_test(jb(WorkWaypoint__uget_ownerLayer(this) == jm_getRtsLayer_0(l_waypointInfoHudPaintable))) {
                 jm_updateSelectionInfo_0(l_waypointInfoHudPaintable)
                 if (jexc != 0) {
     return 0
     }
             }
-            if jt(jnot(l_outOfResources)) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jnot(l_outOfResources)) {
                 mut l_unitWaypointBehavior := i64(jm_getWaypointBehavior_0(l_unitLayer))
                 _ = l_unitWaypointBehavior
                 if (jexc != 0) {
@@ -138,23 +147,26 @@ _ = jfirst_N79354
     }
                 mut l_rtsLayer := i64(0)
                 _ = l_rtsLayer
-                for jt(jb(jm_size_0(jm_getConnectedWaypointList_0(this)) > 0)) {
+                for jr_test(jb(jm_size_0(jm_getConnectedWaypointList_0(this)) > 0)) {
                     l_rtsLayer = jm_get_1__hI(jm_getConnectedWaypointList_0(this), 0)
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_isDestroyed_0(l_rtsLayer)) {
+                    if jr_test(jm_isDestroyed_0(l_rtsLayer)) {
                         jm_remove_1__hO__xRTSLayer(jm_getConnectedWaypointList_0(this), l_rtsLayer)
                         if (jexc != 0) {
     break
     }
-                    } else {
+                    } else if jexc == 0 {
                         jm_insertWaypoint_2__hIO__xint_RTSLayer(l_unitWaypointBehavior, 0, l_rtsLayer)
                         if (jexc != 0) {
     break
     }
                         break
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
                 if (jexc != 0) {
     return 0

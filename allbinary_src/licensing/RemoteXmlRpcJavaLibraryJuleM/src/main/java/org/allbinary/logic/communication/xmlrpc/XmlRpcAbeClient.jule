@@ -114,7 +114,7 @@ fn XmlRpcAbeClient__init_2(this: i64, p_clientInfo: i64, p_remoteMethod: i64): i
     XmlRpcAbeClient__initFields(this)
         XmlRpcAbeClient__uset_remoteMethod(this, l_remoteMethod)
         XmlRpcAbeClient__uset_clientInfo(this, l_clientInfo)
-        if jt(jb(jm_getNumberOfLicenseServers_0(l_clientInfo) > 1)) {
+        if jr_test(jb(jm_getNumberOfLicenseServers_0(l_clientInfo) > 1)) {
             XmlRpcAbeClient__uset_maxServers(this, ji(jm_getNumberOfLicenseServers_0(l_clientInfo) - 2))
             if (jexc != 0) {
     return 0
@@ -123,10 +123,13 @@ fn XmlRpcAbeClient__init_2(this: i64, p_clientInfo: i64, p_remoteMethod: i64): i
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(jm_getNumberOfLicenseServers_0(l_clientInfo) == 1)) {
+        } else if jr_test(jb(jm_getNumberOfLicenseServers_0(l_clientInfo) == 1)) {
             XmlRpcAbeClient__uset_maxServers(this, 0)
             XmlRpcAbeClient__uset_start(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         XmlRpcAbeClient__uset_isDone(this, 0)
         XmlRpcAbeClient__uset_server(this, XmlRpcAbeClient__uget_start(this))
         mut l_stringBuffer := i64(StringMaker__new_0())
@@ -178,25 +181,31 @@ fn XmlRpcAbeClient__m_get_1__pO__xAny(this: i64, p_anyType: i64): i64 {
 fn XmlRpcAbeClient__m_tryAnother_1__pO__xAny(this: i64, p_anyType: i64): i64 {
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        if jt(jb(XmlRpcAbeClient__u_getServer_0(this) < XmlRpcAbeClient__u_getMaxServers_0(this))) {
+        if jr_test(jb(XmlRpcAbeClient__u_getServer_0(this) < XmlRpcAbeClient__u_getMaxServers_0(this))) {
             jm_setServer_1__hI(this, ji(XmlRpcAbeClient__u_getServer_0(this) + 1))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setServer_1__hI(this, 0)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jt(jb(XmlRpcAbeClient__u_getServer_0(this) != XmlRpcAbeClient__u_getStart_0(this))) && jt(jnot(XmlRpcAbeClient__u_isIsDone_0(this))))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jt(jb(XmlRpcAbeClient__u_getServer_0(this) != XmlRpcAbeClient__u_getStart_0(this))) && jt(jnot(XmlRpcAbeClient__u_isIsDone_0(this))))) {
             return jm_get_1__hO__xAny(this, l_anyType)
-        } else {
+        } else if jexc == 0 {
             jm_setIsDone_1__hZ(this, 1)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jthrow(Exception__new_1(jr_str("Tried All Servers But Still Failed")))
         if (jexc != 0) {
     return 0

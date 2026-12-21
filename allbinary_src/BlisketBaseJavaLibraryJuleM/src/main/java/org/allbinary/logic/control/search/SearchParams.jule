@@ -76,7 +76,7 @@ fn SearchParams__init_1(this: i64, p_request: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        for jt(jb(l_columnName != 0)) {
+        for jr_test(jb(l_columnName != 0)) {
             jm_add_2__hSS(this, l_columnName, l_columnValue)
             if (jexc != 0) {
     break
@@ -160,11 +160,14 @@ fn SearchParams__m_getLength_0(this: i64): i64 {
         return SearchParams__uget_listLength(this)
 }
 fn SearchParams__m_getLengthInt_0(this: i64): i64 {
-        if jt(jb(SearchParams__uget_listLength(this) != 0)) {
+        if jr_test(jb(SearchParams__uget_listLength(this) != 0)) {
             return Integer__new_1(SearchParams__uget_listLength(this))
-        } else {
+        } else if jexc == 0 {
             return Integer__new_1(0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn SearchParams__m_getStartPage_0(this: i64): i64 {
@@ -174,19 +177,25 @@ fn SearchParams__m_getEndPage_0(this: i64): i64 {
         return SearchParams__uget_endPage(this)
 }
 fn SearchParams__m_getStartPageInt_0(this: i64): i64 {
-        if jt(jb(SearchParams__uget_startPage(this) != 0)) {
+        if jr_test(jb(SearchParams__uget_startPage(this) != 0)) {
             return Integer__new_1(SearchParams__uget_startPage(this))
-        } else {
+        } else if jexc == 0 {
             return Integer__new_1(0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn SearchParams__m_getEndPageInt_0(this: i64): i64 {
-        if jt(jb(SearchParams__uget_endPage(this) != 0)) {
+        if jr_test(jb(SearchParams__uget_endPage(this) != 0)) {
             return Integer__new_1(SearchParams__uget_endPage(this))
-        } else {
+        } else if jexc == 0 {
             return Integer__new_1(0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn SearchParams__m_getParamsNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
@@ -238,14 +247,14 @@ fn SearchParams__m_getFieldsNode_1__pO__xDocument(this: i64, p_document: i64): i
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73204 := true
-_ = jfirst_N73204
+            mut jfirst_N73273 := true
+_ = jfirst_N73273
             for {
-                if (!jfirst_N73204) {
+                if (!jfirst_N73273) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73204 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N73273 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_key := i64(jr_aget(l_searchValueArray, l_index))
@@ -272,16 +281,16 @@ _ = jfirst_N73204
 fn SearchParams__m_getOrderNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
     mut l_document := i64(p_document)
     _ = l_document
-        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_ORDER(), ToDomHelper__s_convertNull_1__hO(jm_getOrder_0(this)))
+        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_ORDER(), ToDomHelper__s_convertNull_1__hS(jm_getOrder_0(this)))
 }
 fn SearchParams__m_getSortByNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
     mut l_document := i64(p_document)
     _ = l_document
-        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_SORTBY(), ToDomHelper__s_convertNull_1__hO(jm_getSortBy_0(this)))
+        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_SORTBY(), ToDomHelper__s_convertNull_1__hS(jm_getSortBy_0(this)))
 }
 fn SearchParams__m_getLengthNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
     mut l_document := i64(p_document)
     _ = l_document
-        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_LENGTH(), ToDomHelper__s_convertNull_1__hO(jm_getLength_0(this)))
+        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_LENGTH(), ToDomHelper__s_convertNull_1__hS(jm_getLength_0(this)))
 }
 

@@ -92,11 +92,14 @@ fn IndexedAnimation__m_previousFrame_0(this: i64): i64 {
     return 0
 }
 fn IndexedAnimation__m_isLastFrame_0(this: i64): i64 {
-        if jt(jb(jm_getFrame_0(this) == ji(jm_getSize_0(this) - 1))) {
+        if jr_test(jb(jm_getFrame_0(this) == ji(jm_getSize_0(this) - 1))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn IndexedAnimation__m_setSequence_1__pA__xintA(this: i64, p_sequence: i64): i64 {

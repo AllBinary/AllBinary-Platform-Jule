@@ -66,12 +66,15 @@ fn Intermission__m_setEnabled_1__pZ(this: i64, p_enabled: i64): i64 {
     mut l_enabled := i64(p_enabled)
     _ = l_enabled
         Intermission__uset_enabled(this, l_enabled)
-        if jt(jm_isEnabled_0(this)) {
+        if jr_test(jm_isEnabled_0(this)) {
             jm_setStartTimeTNT_0(jm_getTimeDelayHelper_0(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_notifyIntermission_1__hZ(Intermission__uget_intermissionEnableListener(this), l_enabled)
         if (jexc != 0) {
     return 0

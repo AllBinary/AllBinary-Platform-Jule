@@ -92,7 +92,7 @@ fn InputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer(this: i64
         if (jexc != 0) {
     return 0
     }
-        jm_mouseMove_2__hUU(InputRobot__uget_robot(this), jladd(jgetf_x(l_point), l_x), jladd(jgetf_y(l_point), l_y))
+        jm_mouseMove_2__hII(InputRobot__uget_robot(this), ji(jgetf_x(l_point) + jm_intValue_0(l_x)), ji(jgetf_y(l_point) + jm_intValue_0(l_y)))
         if (jexc != 0) {
     return 0
     }
@@ -139,7 +139,7 @@ fn InputRobot__m_mouseMove_2__pII(this: i64, p_x: i64, p_y: i64): i64 {
 fn InputRobot__m_mouseMoveToTarget_1__pO__xRectangle(this: i64, p_rectangle: i64): i64 {
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
-        jm_mouseMoveToTarget_3__hOII__xRectangle_int_int(this, l_rectangle, 0, 0)
+        jm_mouseMoveToTarget_3__hOOO(this, l_rectangle, Integer__s_valueOf_1__hI(0), Integer__s_valueOf_1__hI(0))
         if (jexc != 0) {
     return 0
     }
@@ -153,21 +153,21 @@ fn InputRobot__m_createScreenCapture_1__pO__xRectangle(this: i64, p_screenRect: 
 fn InputRobot__m_delay_1__pO__xInteger(this: i64, p_ms: i64): i64 {
     mut l_ms := i64(p_ms)
     _ = l_ms
-        jm_delay_1__hO__xInteger(InputRobot__uget_robot(this), l_ms)
+        jm_delay_1__hI(InputRobot__uget_robot(this), jm_intValue_0(l_ms))
         if (jexc != 0) {
     return 0
     }
     return 0
 }
 fn InputRobot__m_getAutoDelay_0(this: i64): i64 {
-        return jm_getAutoDelay_0(InputRobot__uget_robot(this))
+        return Integer__s_valueOf_1__hI(jm_getAutoDelay_0(InputRobot__uget_robot(this)))
 }
 fn InputRobot__m_getPixelColor_2__pOO__xInteger_Integer(this: i64, p_x: i64, p_y: i64): i64 {
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        return jm_getPixelColor_2__hOO__xInteger_Integer(InputRobot__uget_robot(this), l_x, l_y)
+        return jm_getPixelColor_2__hII(InputRobot__uget_robot(this), jm_intValue_0(l_x), jm_intValue_0(l_y))
 }
 fn InputRobot__m_isAutoWaitForIdle_0(this: i64): i64 {
         return jm_isAutoWaitForIdle_0(InputRobot__uget_robot(this))
@@ -175,7 +175,7 @@ fn InputRobot__m_isAutoWaitForIdle_0(this: i64): i64 {
 fn InputRobot__m_keyPress_1__pO__xInteger(this: i64, p_keycode: i64): i64 {
     mut l_keycode := i64(p_keycode)
     _ = l_keycode
-        jm_keyPress_1__hO__xInteger(InputRobot__uget_robot(this), l_keycode)
+        jm_keyPress_1__hI(InputRobot__uget_robot(this), jm_intValue_0(l_keycode))
         if (jexc != 0) {
     return 0
     }
@@ -184,7 +184,7 @@ fn InputRobot__m_keyPress_1__pO__xInteger(this: i64, p_keycode: i64): i64 {
 fn InputRobot__m_keyRelease_1__pO__xInteger(this: i64, p_keycode: i64): i64 {
     mut l_keycode := i64(p_keycode)
     _ = l_keycode
-        jm_keyRelease_1__hO__xInteger(InputRobot__uget_robot(this), l_keycode)
+        jm_keyRelease_1__hI(InputRobot__uget_robot(this), jm_intValue_0(l_keycode))
         if (jexc != 0) {
     return 0
     }
@@ -195,7 +195,7 @@ fn InputRobot__m_mouseMove_2__pOO__xInteger_Integer(this: i64, p_x: i64, p_y: i6
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        jm_mouseMove_2__hOO__xInteger_Integer(InputRobot__uget_robot(this), l_x, l_y)
+        jm_mouseMove_2__hII(InputRobot__uget_robot(this), jm_intValue_0(l_x), jm_intValue_0(l_y))
         if (jexc != 0) {
     return 0
     }
@@ -204,7 +204,7 @@ fn InputRobot__m_mouseMove_2__pOO__xInteger_Integer(this: i64, p_x: i64, p_y: i6
 fn InputRobot__m_mousePress_1__pO__xInteger(this: i64, p_buttons: i64): i64 {
     mut l_buttons := i64(p_buttons)
     _ = l_buttons
-        jm_mousePress_1__hO__xInteger(InputRobot__uget_robot(this), l_buttons)
+        jm_mousePress_1__hI(InputRobot__uget_robot(this), jm_intValue_0(l_buttons))
         if (jexc != 0) {
     return 0
     }
@@ -213,7 +213,7 @@ fn InputRobot__m_mousePress_1__pO__xInteger(this: i64, p_buttons: i64): i64 {
 fn InputRobot__m_mouseRelease_1__pO__xInteger(this: i64, p_buttons: i64): i64 {
     mut l_buttons := i64(p_buttons)
     _ = l_buttons
-        jm_mouseRelease_1__hO__xInteger(InputRobot__uget_robot(this), l_buttons)
+        jm_mouseRelease_1__hI(InputRobot__uget_robot(this), jm_intValue_0(l_buttons))
         if (jexc != 0) {
     return 0
     }
@@ -222,7 +222,7 @@ fn InputRobot__m_mouseRelease_1__pO__xInteger(this: i64, p_buttons: i64): i64 {
 fn InputRobot__m_mouseWheel_1__pO__xInteger(this: i64, p_wheelAmt: i64): i64 {
     mut l_wheelAmt := i64(p_wheelAmt)
     _ = l_wheelAmt
-        jm_mouseWheel_1__hO__xInteger(InputRobot__uget_robot(this), l_wheelAmt)
+        jm_mouseWheel_1__hI(InputRobot__uget_robot(this), jm_intValue_0(l_wheelAmt))
         if (jexc != 0) {
     return 0
     }
@@ -231,7 +231,7 @@ fn InputRobot__m_mouseWheel_1__pO__xInteger(this: i64, p_wheelAmt: i64): i64 {
 fn InputRobot__m_setAutoDelay_1__pO__xInteger(this: i64, p_ms: i64): i64 {
     mut l_ms := i64(p_ms)
     _ = l_ms
-        jm_setAutoDelay_1__hO__xInteger(InputRobot__uget_robot(this), l_ms)
+        jm_setAutoDelay_1__hI(InputRobot__uget_robot(this), jm_intValue_0(l_ms))
         if (jexc != 0) {
     return 0
     }

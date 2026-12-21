@@ -25,7 +25,7 @@ fn ArcedMultiBeamWeaponPart__clinit(): i64 {
     return 0
 }
 fn ArcedMultiBeamWeaponPart__initFields(this: i64): i64 {
-    ArcedMultiBeamWeaponPart__uset_TOTAL_ANGLE(this, ji(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())))
+    ArcedMultiBeamWeaponPart__uset_TOTAL_ANGLE(this, jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()))
     if (jexc != 0) {
         return 0
     }
@@ -78,6 +78,9 @@ fn ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_sh
     _ = l_scoreableInterface
         mut l_increment := i64(jr_i16((jidiv((ji(ArcedMultiBeamWeaponPart__uget_total(this) - 1)), ArcedMultiBeamWeaponPart__uget_TOTAL_ANGLE(this)))))
         _ = l_increment
+        if (jexc != 0) {
+    return 0
+    }
         mut l_minAngle := i64(jr_i16((ji(l_angle - (jishr((ji(l_increment * ArcedMultiBeamWeaponPart__uget_total(this))), 1))))))
         _ = l_minAngle
         mut l_next := i64(0)
@@ -87,14 +90,14 @@ fn ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_sh
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73870 := true
-_ = jfirst_N73870
+            mut jfirst_N73898 := true
+_ = jfirst_N73898
             for {
-                if (!jfirst_N73870) {
+                if (!jfirst_N73898) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73870 = false
-                if (!jt(jb(l_index < ArcedMultiBeamWeaponPart__uget_total(this)))) {
+                jfirst_N73898 = false
+                if (!jr_test(jb(l_index < ArcedMultiBeamWeaponPart__uget_total(this)))) {
                     break
                 }
             l_weaponLayer = jm_getInstanceWeaponLayer_8__hUIIIIIOO(ArcedMultiBeamWeaponPart__uget_weaponLayerCircularStaticPool(this), jm_getOwnerLayerInterface_0(this), jm_getX_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)), jm_getY_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)), 0, (ji(l_minAngle + l_increment)), l_otherAngle, l_weaponProperties, l_scoreableInterface)

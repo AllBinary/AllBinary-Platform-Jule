@@ -90,14 +90,14 @@ fn GenericInputAutomationWorker__init_4(this: i64, p_inputAutomationActionInterf
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75998 := true
-_ = jfirst_N75998
+            mut jfirst_N76002 := true
+_ = jfirst_N76002
             for {
-                if (!jfirst_N75998) {
+                if (!jfirst_N76002) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75998 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N76002 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_genericProfileDataWorkerType := i64(jm_get_1__hI(l_vector, l_index))
@@ -109,17 +109,20 @@ _ = jfirst_N75998
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_COMPARISON())) {
+            if jr_test(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_COMPARISON())) {
                 jm_addListenerInterface_1__hU(jm_getCaptureWorker_0(this), jm_getImageComparisonWorker_0(this))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_MOTION())) {
+            } else if jr_test(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_MOTION())) {
                 jm_addListenerInterface_1__hU(jm_getImageComparisonWorker_0(this), jm_getMotionRectanglesWorker_0(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -156,7 +159,7 @@ fn GenericInputAutomationWorker__m_processDataWorkerResults_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jr_alen(l_keyArray) > 0)) {
+        if jr_test(jb(jr_alen(l_keyArray) > 0)) {
             jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jr_str("Image Available"), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
             if (jexc != 0) {
     return 0
@@ -165,7 +168,7 @@ fn GenericInputAutomationWorker__m_processDataWorkerResults_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(GenericInputAutomationWorker__u_getFrame_0(this) > GenericInputAutomationWorker__uget_lastFrame(this))) {
+            if jr_test(jb(jm_longValue_0(GenericInputAutomationWorker__u_getFrame_0(this)) > jm_longValue_0(GenericInputAutomationWorker__uget_lastFrame(this)))) {
                 jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jr_concat(jr_str("Processing new frame: "), jr_strOf(GenericInputAutomationWorker__u_getFrame_0(this))), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
                 if (jexc != 0) {
     return 0
@@ -194,14 +197,14 @@ fn GenericInputAutomationWorker__m_processDataWorkerResults_0(this: i64): i64 {
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N77265 := true
-_ = jfirst_N77265
+                    mut jfirst_N77313 := true
+_ = jfirst_N77313
                     for {
-                        if (!jfirst_N77265) {
+                        if (!jfirst_N77313) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77265 = false
-                        if (!jt(jb(l_index < l_size))) {
+                        jfirst_N77313 = false
+                        if (!jr_test(jb(l_index < l_size))) {
                             break
                         }
                     mut l_actionNameString := i64(jr_aget(l_actionNameArray, l_index))
@@ -242,12 +245,18 @@ _ = jfirst_N77265
     return 0
     }
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jr_str("Image Not Available"), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GenericInputAutomationWorker__m_process_0(this: i64): i64 {

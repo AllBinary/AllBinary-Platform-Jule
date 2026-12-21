@@ -82,11 +82,14 @@ fn BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinar
     return 0
 }
 fn BuildingAdvancedRTSFormInput__m_isPositionBlocked_0(this: i64): i64 {
-        if jt(jb(jt(jm_isCellPositionWithDrop_1__hU(DropCellPositionHistory__s_getInstance_0(), jm_getSelectedGeographicCellPosition_0(this))) || jt(jm_isCellPositionWithDrop_1__hU(WaypointCellPositionHistory__s_getInstance_0(), jm_getSelectedGeographicCellPosition_0(this))))) {
+        if jr_test(jb(jt(jm_isCellPositionWithDrop_1__hU(DropCellPositionHistory__s_getInstance_0(), jm_getSelectedGeographicCellPosition_0(this))) || jt(jm_isCellPositionWithDrop_1__hU(WaypointCellPositionHistory__s_getInstance_0(), jm_getSelectedGeographicCellPosition_0(this))))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer(this: i64, p_rtsPlayerLayerInterface: i64, p_layerInterface: i64): i64 {
@@ -106,19 +109,25 @@ fn BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerIn
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_totalHouses < 1)) && jt(jb(jm_indexOf_1__hS(jm_getName_0(l_layerInterface), jr_str(" House")) < 0)))) {
+        if jr_test(jb(jt(jb(l_totalHouses < 1)) && jt(jb(jm_indexOf_1__hS(jm_getName_0(l_layerInterface), jr_str(" House")) < 0)))) {
             jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0())
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
+            if jr_test(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
                 jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), BuildingAdvancedRTSFormInput__uget_atLeastOneHouseGameNotificationEvent(this))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         return BuildingRTSFormInput__m_isBuildAttemptValid_2__hOO__xRTSPlayerLayerInterface_RTSLayer(this, l_rtsPlayerLayerInterface, l_layerInterface)
 }
 fn BuildingAdvancedRTSFormInput__m_add_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer(this: i64, p_rtsPlayerLayerInterface: i64, p_layerManager: i64, p_layerInterface: i64): i64 {
@@ -136,12 +145,15 @@ fn BuildingAdvancedRTSFormInput__m_add_3__pOOO__xRTSPlayerLayerInterface_AllBina
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isLocalPlayer_0((l_rtsPlayerLayerInterface))) {
+        if jr_test(jm_isLocalPlayer_0((l_rtsPlayerLayerInterface))) {
             jm_fireEvent_1__hO(LocalPlayerBuildingEventHandler__s_getInstance_0(), BuildingAdvancedRTSFormInput__uget_BUILD_BUILDING_RTS_LAYER_EVENT(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         BuildingRTSFormInput__m_add_3__hOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer(this, l_rtsPlayerLayerInterface, l_layerManager, l_layerInterface)
         if (jexc != 0) {
     return 0

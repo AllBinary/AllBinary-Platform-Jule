@@ -99,26 +99,29 @@ fn InputAutomationServiceConsumer__m_process_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68759 := true
-_ = jfirst_N68759
+            mut jfirst_N68768 := true
+_ = jfirst_N68768
             for {
-                if (!jfirst_N68759) {
+                if (!jfirst_N68768) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68759 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N68768 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_osgiServiceInterface = jm_get_1__hI(l_vector, l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_visit_1__hO__xOSGIServiceInterface(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0(this), l_osgiServiceInterface))) {
+            if jr_test(jnot(jm_booleanValue_0(jm_visit_1__hO__xOSGIServiceInterface(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0(this), l_osgiServiceInterface)))) {
                 jthrow(Exception__new_1(jr_concat(jr_str("Unable to process service: "), jr_strOf(l_osgiServiceInterface))))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -127,7 +130,7 @@ _ = jfirst_N68759
     return 0
 }
 fn InputAutomationServiceConsumer__m_getServiceReferences_0(this: i64): i64 {
-        return jm_getServiceReferences_2__hON(jm_getBundleContext_0(this), jm_getRegistryName_0(this), 0)
+        return jm_getServiceReferences_2__hSN(jm_getBundleContext_0(this), jm_getRegistryName_0(this), 0)
 }
 fn InputAutomationServiceConsumer__m_getBundleContext_0(this: i64): i64 {
         return InputAutomationServiceConsumer__uget_bundleContext(this)

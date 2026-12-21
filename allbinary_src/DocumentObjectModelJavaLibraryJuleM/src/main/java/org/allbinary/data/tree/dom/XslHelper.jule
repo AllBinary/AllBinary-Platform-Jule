@@ -101,7 +101,12 @@ fn XslHelper__m_translate_3__pOOO__xStreamSource_StreamSource_StreamResult(this:
             if (jexc != 0) {
     break
     }
-            return jm_getOutputStream_0(l_streamResult)
+            mut jret_N73724 := i64(jm_getOutputStream_0(l_streamResult))
+_ = jret_N73724
+if (jexc != 0) {
+    break
+    }
+return jret_N73724
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -145,7 +150,12 @@ fn XslHelper__m_translate_4__pOOOO__xURIResolver_StreamSource_StreamSource_Strea
             if (jexc != 0) {
     break
     }
-            return jm_getOutputStream_0(l_streamResult)
+            mut jret_N74098 := i64(jm_getOutputStream_0(l_streamResult))
+_ = jret_N74098
+if (jexc != 0) {
+    break
+    }
+return jret_N74098
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -181,7 +191,12 @@ fn XslHelper__m_translateTemplate_2__pOO__xTemplates_StreamSource(this: i64, p_t
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(jm_getOutputStream_0(l_streamResult))
+            mut jret_N74462 := i64(jm_toString_0(jm_getOutputStream_0(l_streamResult)))
+_ = jret_N74462
+if (jexc != 0) {
+    break
+    }
+return jret_N74462
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -208,7 +223,12 @@ fn XslHelper__m_translate_2__pOO__xStreamSource_Document(this: i64, p_xsltStream
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult(this, l_xsltStreamSource, StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__xDocument(l_xmlDocument))), StreamResult__new_1(l_outputStream)))
+            mut jret_N74683 := i64(jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult(this, l_xsltStreamSource, StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__xDocument(l_xmlDocument))), StreamResult__new_1(l_outputStream))))
+_ = jret_N74683
+if (jexc != 0) {
+    break
+    }
+return jret_N74683
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -235,7 +255,12 @@ fn XslHelper__m_translate_2__pOO__xStreamSource_StreamSource(this: i64, p_xsltSt
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult(this, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)))
+            mut jret_N74991 := i64(jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult(this, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream))))
+_ = jret_N74991
+if (jexc != 0) {
+    break
+    }
+return jret_N74991
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -264,7 +289,12 @@ fn XslHelper__m_translate_3__pOOO__xURIResolver_StreamSource_StreamSource(this: 
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(jm_translate_4__hOOOO__xURIResolver_StreamSource_StreamSource_StreamResult(this, l_resolver, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)))
+            mut jret_N75249 := i64(jm_toString_0(jm_translate_4__hOOOO__xURIResolver_StreamSource_StreamSource_StreamResult(this, l_resolver, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream))))
+_ = jret_N75249
+if (jexc != 0) {
+    break
+    }
+return jret_N75249
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -450,12 +480,15 @@ fn XslHelper_Processor__s_newQuiXsltFactory_0(): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_isEmpty_0(l_factoryClass)) {
+            if jr_test(jm_isEmpty_0(l_factoryClass)) {
                 jthrow(TransformerFactoryConfigurationError__new_1(jr_concat(jr_concat(jr_str("QuiXSLT requires a JAXP adapter on the classpath. Set "), XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY(0)), jr_str(" to its TransformerFactory class name."))))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return XslHelper_Processor__s_loadFactory_1__hS(l_factoryClass)
 }
 fn XslHelper_Processor__m_newTransformerFactory_0(this: i64): i64 {
@@ -509,7 +542,7 @@ fn TemplatesCache__m_get_1__pO__xCallable(this: i64, p_stylesheet: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jb(TemplatesCache__uget_templates(this) == 0)) || jt(jb(TemplatesCache__uget_processor(this) != l_selected)))) {
+            if jr_test(jb(jt(jb(TemplatesCache__uget_templates(this) == 0)) || jt(jb(TemplatesCache__uget_processor(this) != l_selected)))) {
                 mut l_factory := i64(jm_newTransformerFactory_0(l_selected))
                 _ = l_factory
                 if (jexc != 0) {
@@ -525,6 +558,9 @@ fn TemplatesCache__m_get_1__pO__xCallable(this: i64, p_stylesheet: i64): i64 {
     }
                 TemplatesCache__uset_processor(this, l_selected)
             }
+            if (jexc != 0) {
+    return 0
+    }
             return TemplatesCache__uget_templates(this)
 }
 

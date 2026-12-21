@@ -54,16 +54,27 @@ fn BasketTag__m_doStartTag_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getCommand_0(this) != 0)) {
-                if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_VIEW()) == 0)) {
-                } else {
-                    jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0(this)))))
+            if jr_test(jb(jm_getCommand_0(this) != 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_VIEW()) == 0)) {
+                } else if jexc == 0 {
+                    jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jm_getCommand_0(this))))
                     if (jexc != 0) {
     break
     }
                 }
-                return StoreValidationTransformTag__m_doStartTag_0(this)
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N67564 := i64(StoreValidationTransformTag__m_doStartTag_0(this))
+_ = jret_N67564
+if (jexc != 0) {
+    break
+    }
+return jret_N67564
             }
+            if (jexc != 0) {
+    break
+    }
             jthrow(Exception__new_1(jr_str("Command Null")))
             if (jexc != 0) {
     break

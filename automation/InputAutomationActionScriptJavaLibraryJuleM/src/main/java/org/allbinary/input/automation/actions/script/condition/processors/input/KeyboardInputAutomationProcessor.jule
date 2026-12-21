@@ -72,89 +72,101 @@ fn KeyboardInputAutomationProcessor__s_process_1__pO(p_keyActionScriptInputInter
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface) == 0)) {
+        if jr_test(jb(jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface) == 0)) {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N70758 := true
-_ = jfirst_N70758
+                mut jfirst_N70786 := true
+_ = jfirst_N70786
                 for {
-                    if (!jfirst_N70758) {
+                    if (!jfirst_N70786) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70758 = false
-                    if (!jt(jb(l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface))))) {
+                    jfirst_N70786 = false
+                    if (!jr_test(jb(l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface))))) {
                         break
                     }
-                if jt(jm_isPress_0(l_keyActionScriptInputInterface)) {
+                if jr_test(jm_isPress_0(l_keyActionScriptInputInterface)) {
                     jm_keyPress_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
-            Thread__s_sleep_1__hU(jm_getTime_0(l_keyActionScriptInputInterface))
+            Thread__s_sleep_1__hI(jm_getTime_0(l_keyActionScriptInputInterface))
             if (jexc != 0) {
     return 0
     }
             {
                 mut l_index := i64(ji(jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface)) - 1))
             _ = l_index
-                mut jfirst_N70957 := true
-_ = jfirst_N70957
+                mut jfirst_N70995 := true
+_ = jfirst_N70995
                 for {
-                    if (!jfirst_N70957) {
+                    if (!jfirst_N70995) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N70957 = false
-                    if (!jt(jb(l_index >= 0))) {
+                    jfirst_N70995 = false
+                    if (!jr_test(jb(l_index >= 0))) {
                         break
                     }
-                if jt(jm_isRelease_0(l_keyActionScriptInputInterface)) {
+                if jr_test(jm_isRelease_0(l_keyActionScriptInputInterface)) {
                     jm_keyRelease_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N70299 := true
-_ = jfirst_N70299
+                mut jfirst_N70306 := true
+_ = jfirst_N70306
                 for {
-                    if (!jfirst_N70299) {
+                    if (!jfirst_N70306) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70299 = false
-                    if (!jt(jb(l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface))))) {
+                    jfirst_N70306 = false
+                    if (!jr_test(jb(l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface))))) {
                         break
                     }
-                if jt(jm_isPress_0(l_keyActionScriptInputInterface)) {
+                if jr_test(jm_isPress_0(l_keyActionScriptInputInterface)) {
                     jm_keyPress_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index))
                     if (jexc != 0) {
     break
     }
                 }
-                Thread__s_sleep_1__hU(jm_getTime_0(l_keyActionScriptInputInterface))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_isRelease_0(l_keyActionScriptInputInterface)) {
+                Thread__s_sleep_1__hI(jm_getTime_0(l_keyActionScriptInputInterface))
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jm_isRelease_0(l_keyActionScriptInputInterface)) {
                     jm_keyRelease_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 mut l_timeHelper := i64(TimeDelayHelper__new_1(jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface)))
                 _ = l_timeHelper
                 if (jexc != 0) {
@@ -162,7 +174,7 @@ _ = jfirst_N70299
     }
                 mut l_toLong := i64(0)
                 _ = l_toLong
-                for jt(jb(jt(jnot(jm_isTimeTNT_0(l_timeHelper))) || jt(jb(l_toLong > 6000)))) {
+                for jr_test(jb(jt(jnot(jm_isTimeTNT_0(l_timeHelper))) || jt(jb(l_toLong > 6000)))) {
                     l_toLong = ji(l_toLong + 1)
                     Thread__s_sleep_1__hI(50)
                     if (jexc != 0) {
@@ -178,6 +190,9 @@ _ = jfirst_N70299
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

@@ -56,14 +56,14 @@ fn FileWrapperUtil__s_wrapFiles_1__pA(p_files: i64): i64 {
             {
                 mut l_index := i64(ji(jr_alen(l_files) - 1))
             _ = l_index
-                mut jfirst_N67620 := true
-_ = jfirst_N67620
+                mut jfirst_N67623 := true
+_ = jfirst_N67623
                 for {
-                    if (!jfirst_N67620) {
+                    if (!jfirst_N67623) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N67620 = false
-                    if (!jt(jb(l_index >= 0))) {
+                    jfirst_N67623 = false
+                    if (!jr_test(jb(l_index >= 0))) {
                         break
                     }
                 jr_aset(l_abFileArray, l_index, AbFile__new_1(jr_aget(l_files, l_index)))
@@ -97,7 +97,12 @@ fn FileWrapperUtil__s_wrapFile_1__pO(p_file: i64): i64 {
     mut l_file := i64(p_file)
     _ = l_file
         for {
-            return AbFile__new_1(l_file)
+            mut jret_N67995 := i64(AbFile__new_1(l_file))
+_ = jret_N67995
+if (jexc != 0) {
+    break
+    }
+return jret_N67995
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)

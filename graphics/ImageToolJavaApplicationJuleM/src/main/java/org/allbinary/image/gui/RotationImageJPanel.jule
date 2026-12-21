@@ -246,7 +246,7 @@ fn RotationImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isSelected_0(RotationImageJPanel__uget_writeOverOriginalJCheckBox(this)))) {
+        if jr_test(jnot(jm_isSelected_0(RotationImageJPanel__uget_writeOverOriginalJCheckBox(this)))) {
             mut l_filePath := i64(jm_getAbsolutePath_0(l_file))
             _ = l_filePath
             if (jexc != 0) {
@@ -266,6 +266,9 @@ fn RotationImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int(this: i64, p_
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_isWritten := i64(ImageIO__s_write_3__hOSO__xRenderedImage_String_File(RotationImageJPanel__uget_result(this), jgetf_PNG(RotationImageJPanel__uget_imageStrings(this)), l_file))
         _ = l_isWritten
         if (jexc != 0) {
@@ -360,12 +363,15 @@ fn RotationImageJPanel_2__new_1(p_jouter: i64): i64 {
 fn RotationImageJPanel_2__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-                if jt(jb(RotationImageJPanel_2__uget_result(this) != 0)) {
+                if jr_test(jb(RotationImageJPanel_2__uget_result(this) != 0)) {
                     jm_drawImage_6__hUIIIIN(l_graphics, RotationImageJPanel_2__uget_result(this), 0, 0, jm_getWidth_1__hN(RotationImageJPanel_2__uget_result(this), 0), jm_getHeight_1__hN(RotationImageJPanel_2__uget_result(this), 0), 0)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

@@ -52,12 +52,15 @@ fn OrderHelper__init_2(this: i64, p_propertiesHashMap: i64, p_pageContext: i64):
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_storeName))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_storeName))) {
             OrderHelper__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         OrderHelper__uset_weblisketSession(this, WeblisketSession__new_2(OrderHelper__uget_propertiesHashMap(this), OrderHelper__uget_pageContext(this)))
         if (jexc != 0) {
     return 0
@@ -76,8 +79,11 @@ fn OrderHelper__new_2(p_propertiesHashMap: i64, p_pageContext: i64): i64 {
 }
 fn OrderHelper__m_setPaymentGateway_0(this: i64): i64 {
         for {
-            mut l_paymentGatewayBoolean := i64(0)
+            mut l_paymentGatewayBoolean := i64(Boolean__s_valueOf_1__hZ(0))
             _ = l_paymentGatewayBoolean
+            if (jexc != 0) {
+    break
+    }
             mut l_orderInterface := i64(jm_getOrder_0(OrderHelper__uget_weblisketSession(this)))
             _ = l_orderInterface
             if (jexc != 0) {
@@ -88,7 +94,7 @@ fn OrderHelper__m_setPaymentGateway_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_requestPaymentGateway))) {
+            if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_requestPaymentGateway))) {
                 jm_setPaymentMethod_1__hS(OrderHelper__uget_weblisketSession(this), l_requestPaymentGateway)
                 if (jexc != 0) {
     break
@@ -97,8 +103,14 @@ fn OrderHelper__m_setPaymentGateway_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                l_paymentGatewayBoolean = 1
+                l_paymentGatewayBoolean = jr_keep(l_paymentGatewayBoolean, Boolean__s_valueOf_1__hZ(1))
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_paymentGatewayEntityInterface := i64(PaymentGatewayEntityFactory__s_getInstance_0())
             _ = l_paymentGatewayEntityInterface
             if (jexc != 0) {
@@ -109,7 +121,7 @@ fn OrderHelper__m_setPaymentGateway_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_size_0(l_paymentTypeVector) == 1)) {
+            if jr_test(jb(jm_size_0(l_paymentTypeVector) == 1)) {
                 mut l_paymentType := i64(jm_get_1__hI(l_paymentTypeVector, 0))
                 _ = l_paymentType
                 if (jexc != 0) {
@@ -133,9 +145,15 @@ fn OrderHelper__m_setPaymentGateway_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                l_paymentGatewayBoolean = 1
+                l_paymentGatewayBoolean = jr_keep(l_paymentGatewayBoolean, Boolean__s_valueOf_1__hZ(1))
+                if (jexc != 0) {
+    break
+    }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_stringBuffer := i64(StringMaker__new_0())
                 _ = l_stringBuffer
                 if (jexc != 0) {
@@ -162,13 +180,16 @@ fn OrderHelper__m_setPaymentGateway_0(this: i64): i64 {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_paymentGatewayBoolean
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_stringBuffer := i64(StringMaker__new_0())
                 _ = l_stringBuffer
                 if (jexc != 0) {
@@ -184,7 +205,7 @@ _ = l_e
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(l_orderInterface != 0)) {
+                    if jr_test(jb(l_orderInterface != 0)) {
                         jm_append_1__hS(l_stringBuffer, jm_getId_0(l_orderInterface))
                         if (jexc != 0) {
     break
@@ -217,7 +238,10 @@ _ = l_ex
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -240,12 +264,15 @@ fn OrderHelper__m_process_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(OrderHelper__uget_logUtil(this), jr_concat(jr_str("Successfully Processed Order: "), l_result), this, jr_str("processOrder()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_result
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -285,12 +312,15 @@ _ = l_ex
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(OrderHelper__uget_logUtil(this), jgetf_EXCEPTION(OrderHelper__uget_commonStrings(this)), this, jgetf_PROCESS(OrderHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {

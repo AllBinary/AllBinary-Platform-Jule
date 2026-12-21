@@ -53,18 +53,18 @@ fn BasicGeographicMapExtractedPathCacheFactory__m_init_2__pII(this: i64, p_maxCo
     _ = l_maxConcurrentPaths
     mut l_maxPaths := i64(p_maxPaths)
     _ = l_maxPaths
-        if jt(jb(l_maxConcurrentPaths != BasicGeographicMapExtractedPathCacheFactory__uget_maxConcurrentPaths(this))) {
+        if jr_test(jb(l_maxConcurrentPaths != BasicGeographicMapExtractedPathCacheFactory__uget_maxConcurrentPaths(this))) {
             {
                 mut l_index := i64(l_maxConcurrentPaths)
             _ = l_index
-                mut jfirst_N66590 := true
-_ = jfirst_N66590
+                mut jfirst_N66593 := true
+_ = jfirst_N66593
                 for {
-                    if (!jfirst_N66590) {
+                    if (!jfirst_N66593) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N66590 = false
-                    if (!jt(jb(l_index >= BasicGeographicMapExtractedPathCacheFactory__uget_maxConcurrentPaths(this)))) {
+                    jfirst_N66593 = false
+                    if (!jr_test(jb(l_index >= BasicGeographicMapExtractedPathCacheFactory__uget_maxConcurrentPaths(this)))) {
                         break
                     }
                 jm_add_1__hO__xBasicArrayListS(BasicGeographicMapExtractedPathCacheFactory__uget_list(this), BasicArrayListS__new_1(l_maxPaths))
@@ -78,15 +78,21 @@ _ = jfirst_N66590
     }
             BasicGeographicMapExtractedPathCacheFactory__uset_maxConcurrentPaths(this, l_maxConcurrentPaths)
         }
+        if (jexc != 0) {
+    return 0
+    }
         BasicGeographicMapExtractedPathCacheFactory__uset_maxPaths(this, l_maxPaths)
     return 0
 }
 fn BasicGeographicMapExtractedPathCacheFactory__m_getPath_0(this: i64): i64 {
-        if jt(jb(jm_size_0(BasicGeographicMapExtractedPathCacheFactory__uget_list(this)) > 0)) {
+        if jr_test(jb(jm_size_0(BasicGeographicMapExtractedPathCacheFactory__uget_list(this)) > 0)) {
             return jm_removeAt_1__hI(BasicGeographicMapExtractedPathCacheFactory__uget_list(this), 0)
-        } else {
+        } else if jexc == 0 {
             return BasicArrayListS__new_1(BasicGeographicMapExtractedPathCacheFactory__uget_maxPaths(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {

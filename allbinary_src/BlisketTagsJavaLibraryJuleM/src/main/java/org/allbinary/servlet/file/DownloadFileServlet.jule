@@ -77,12 +77,25 @@ fn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_requestPath == 0)) {
+            if jr_test(jb(l_requestPath == 0)) {
                 jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
                 if (jexc != 0) {
     break
     }
-                return 0
+                mut jret_N73968 := i64(0)
+_ = jret_N73968
+    {
+            jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
+            }
+            if (jexc != 0) {
+    return 0
+    }
+    }
+return jret_N73968
             }
             mut l_beginIndex := i64(jm_indexOf_1__hS(l_requestPath, DownloadFileServlet__uget_DOWNLOAD(this)))
             _ = l_beginIndex
@@ -94,8 +107,8 @@ fn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_beginIndex >= 0)) {
-                l_filePath = jm_substring_1__hI(l_requestPath, ji(l_beginIndex + jm_length_0(DownloadFileServlet__uget_DOWNLOAD(this))))
+            if jr_test(jb(l_beginIndex >= 0)) {
+                l_filePath = jr_keep(l_filePath, jm_substring_1__hI(l_requestPath, ji(l_beginIndex + jm_length_0(DownloadFileServlet__uget_DOWNLOAD(this)))))
                 if (jexc != 0) {
     break
     }
@@ -110,13 +123,29 @@ fn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_exists_0(l_file))) {
+            if jr_test(jnot(jm_exists_0(l_file))) {
                 jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
                 if (jexc != 0) {
     break
     }
-                return 0
+                mut jret_N74382 := i64(0)
+_ = jret_N74382
+    {
+            jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
             }
+            if (jexc != 0) {
+    return 0
+    }
+    }
+return jret_N74382
+            }
+            if (jexc != 0) {
+    break
+    }
             mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
             _ = l_hashMap
             if (jexc != 0) {
@@ -127,9 +156,9 @@ fn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
             if (jexc != 0) {
     break
     }
-            if jt(jm_isAuthenticated_0(l_authenticationHelper)) {
-                if jt(jm_isAuthorized_2__hOS__xAuthenticationHelper_String(AuthenticationHelperUtil__s_getInstance_0(), l_authenticationHelper, l_filePath)) {
-                    l_inputStream = jm_getFile_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0(), l_file)
+            if jr_test(jm_isAuthenticated_0(l_authenticationHelper)) {
+                if jr_test(jm_isAuthorized_2__hOS__xAuthenticationHelper_String(AuthenticationHelperUtil__s_getInstance_0(), l_authenticationHelper, l_filePath)) {
+                    l_inputStream = jr_keep(l_inputStream, jm_getFile_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0(), l_file))
                     if (jexc != 0) {
     break
     }
@@ -138,7 +167,7 @@ fn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(l_contentType == 0)) {
+                    if jr_test(jb(l_contentType == 0)) {
                         l_contentType = jr_str("application/octet-stream")
                     }
                     jm_reset_0(l_response)
@@ -182,30 +211,39 @@ fn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str("You are not Authorized"))
                     if (jexc != 0) {
     break
     }
                 }
-            } else {
+                if (jexc != 0) {
+    break
+    }
+            } else if jexc == 0 {
                 jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str("Please Login"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(DownloadFileServlet__uget_logUtil(this), jgetf_EXCEPTION(DownloadFileServlet__uget_commonStrings(this)), this, jr_str("processRequest()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
             if (jexc != 0) {
     return 0
@@ -219,8 +257,11 @@ _ = jsave_N73705
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
+            if jr_test(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
             }
+            if (jexc != 0) {
+    return 0
+    }
             if (jexc == 0) {
     jexc = jsave_N73705
     }

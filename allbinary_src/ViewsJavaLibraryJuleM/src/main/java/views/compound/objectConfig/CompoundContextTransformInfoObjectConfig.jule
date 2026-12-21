@@ -122,7 +122,7 @@ fn CompoundContextTransformInfoObjectConfig__m_get_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        mut l_templateNameOverride := i64(jm_getNonNull_1__hO__xString(StringUtil__s_getInstance_0(), jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_PARTIAL(TransformInfoData__s_getInstance_0()))))
+        mut l_templateNameOverride := i64(jm_getNonNull_1__hS(StringUtil__s_getInstance_0(), jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_PARTIAL(TransformInfoData__s_getInstance_0()))))
         _ = l_templateNameOverride
         if (jexc != 0) {
     return 0
@@ -158,12 +158,15 @@ fn CompoundContextTransformInfoObjectConfig__m_get_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("Root View Called with: "), jr_strOfLong(jm_size_0(l_viewVector))), this, jr_str("get(transformInfoInterface)"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_rootView := i64(jm_view_0(l_rootComponentInterface))
         _ = l_rootView
         if (jexc != 0) {
@@ -181,14 +184,14 @@ fn CompoundContextTransformInfoObjectConfig__m_get_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75186 := true
-_ = jfirst_N75186
+            mut jfirst_N75202 := true
+_ = jfirst_N75202
             for {
-                if (!jfirst_N75186) {
+                if (!jfirst_N75202) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75186 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75202 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_objectConfigTransformInfoDomNode := i64(jm_get_1__hI(l_viewVector, l_index))
@@ -236,7 +239,7 @@ _ = jfirst_N75186
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                 if (jexc != 0) {
     break
@@ -262,6 +265,9 @@ _ = jfirst_N75186
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_replace := i64(Replace__new_2(l_templateKey, l_templateValue))
             _ = l_replace
             if (jexc != 0) {
@@ -276,12 +282,15 @@ _ = jfirst_N75186
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("End: Result of a compound view: "), l_rootView), this, jr_str("get()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_rootView
 }
 fn CompoundContextTransformInfoObjectConfig__m_createInputStream_0(this: i64): i64 {
@@ -295,12 +304,15 @@ fn CompoundContextTransformInfoObjectConfig__m_createInputStream_0(this: i64): i
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("Template: "), jm_toString_0(jr_newString1(l_completeTemplateViewBytes))), this, jr_str("createInputStream()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_bais
 }
 

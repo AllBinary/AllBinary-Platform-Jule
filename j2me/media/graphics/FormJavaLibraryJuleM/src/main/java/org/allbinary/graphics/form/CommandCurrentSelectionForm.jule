@@ -95,11 +95,11 @@ fn CommandCurrentSelectionForm__m_initAnimations_0(this: i64): i64 {
         {
             mut l_index := i64(jr_alen(CommandCurrentSelectionForm__uget_selectedAnimationArray(this)))
         _ = l_index
-            mut jfirst_N75460 := true
-_ = jfirst_N75460
+            mut jfirst_N75469 := true
+_ = jfirst_N75469
             for {
-                jfirst_N75460 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N75469 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             jr_aset(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index, l_nullAnimation)
@@ -114,11 +114,11 @@ _ = jfirst_N75460
         {
             mut l_index := i64(jr_alen(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this)))
         _ = l_index
-            mut jfirst_N75574 := true
-_ = jfirst_N75574
+            mut jfirst_N75590 := true
+_ = jfirst_N75590
             for {
-                jfirst_N75574 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N75590 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             jr_aset(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index, l_nullAnimation)
@@ -138,11 +138,11 @@ fn CommandCurrentSelectionForm__m_addAll_1__pA__xABCustomItemA(this: i64, p_item
         {
             mut l_index := i64(jr_alen(l_items))
         _ = l_index
-            mut jfirst_N75713 := true
-_ = jfirst_N75713
+            mut jfirst_N75736 := true
+_ = jfirst_N75736
             for {
-                jfirst_N75713 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N75736 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             jm_addAt_2__hIO(this, l_index, jr_aget(l_items, l_index))
@@ -188,29 +188,35 @@ fn CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem(this: i64, p_i
         _ = l_rectWidth
         mut l_rectHeight := i64(ji(ji(l_height + CommandCurrentSelectionForm__uget_border(this)) - l_adjustedBorder))
         _ = l_rectHeight
-        if jt(jb(jt(J2MEUtil__s_isJ2ME_0()) || jt(J2MEUtil__s_isHTML_0()))) {
+        if jr_test(jb(jt(J2MEUtil__s_isJ2ME_0()) || jt(J2MEUtil__s_isHTML_0()))) {
             jr_aset(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index, RectangleAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jr_aset(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index, RectangleFilledAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         l_adjustedBorder = 4
-        if jt(jb(jt(J2MEUtil__s_isJ2ME_0()) || jt(J2MEUtil__s_isHTML_0()))) {
+        if jr_test(jb(jt(J2MEUtil__s_isJ2ME_0()) || jt(J2MEUtil__s_isHTML_0()))) {
             jr_aset(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index, RectangleAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jr_aset(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index, RectangleFilledAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItemA(this: i64, p_graphics: i64, p_items: i64): i64 {
@@ -221,11 +227,11 @@ fn CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItemA(this
         {
             mut l_index := i64(jr_alen(l_items))
         _ = l_index
-            mut jfirst_N76898 := true
-_ = jfirst_N76898
+            mut jfirst_N76978 := true
+_ = jfirst_N76978
             for {
-                jfirst_N76898 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N76978 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             jm_preMeasurement_1__hO__xGraphics(jr_aget(l_items, l_index), l_graphics)
@@ -275,7 +281,7 @@ fn CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem(this: i64, 
         _ = l_rectWidth
         mut l_rectHeight := i64(ji(ji(l_height + CommandCurrentSelectionForm__uget_border(this)) - l_adjustedBorder))
         _ = l_rectHeight
-        if jt(jb(jt(J2MEUtil__s_isJ2ME_0()) || jt(J2MEUtil__s_isHTML_0()))) {
+        if jr_test(jb(jt(J2MEUtil__s_isJ2ME_0()) || jt(J2MEUtil__s_isHTML_0()))) {
             mut l_rectangleAdjustedAnimation := i64(jr_aget(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index))
             _ = l_rectangleAdjustedAnimation
             if (jexc != 0) {
@@ -301,7 +307,7 @@ fn CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem(this: i64, 
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             mut l_rectangleAdjustedAnimation := i64(jr_aget(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index))
             _ = l_rectangleAdjustedAnimation
             if (jexc != 0) {
@@ -328,8 +334,11 @@ fn CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem(this: i64, 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         l_adjustedBorder = 4
-        if jt(jb(jt(J2MEUtil__s_isJ2ME_0()) || jt(J2MEUtil__s_isHTML_0()))) {
+        if jr_test(jb(jt(J2MEUtil__s_isJ2ME_0()) || jt(J2MEUtil__s_isHTML_0()))) {
             mut l_rectangleAdjustedAnimation := i64(jr_aget(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index))
             _ = l_rectangleAdjustedAnimation
             if (jexc != 0) {
@@ -355,7 +364,7 @@ fn CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem(this: i64, 
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             mut l_rectangleAdjustedAnimation := i64(jr_aget(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index))
             _ = l_rectangleAdjustedAnimation
             if (jexc != 0) {
@@ -382,6 +391,9 @@ fn CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem(this: i64, 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CommandCurrentSelectionForm__m_getSelectedCommand_0(this: i64): i64 {

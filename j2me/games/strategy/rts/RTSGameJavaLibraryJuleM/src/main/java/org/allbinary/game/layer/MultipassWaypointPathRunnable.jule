@@ -93,13 +93,16 @@ fn MultipassWaypointPathRunnable__m_setRunning_1__pZ(this: i64, p_isRunning: i64
     mut l_isRunning := i64(p_isRunning)
     _ = l_isRunning
         MultipassWaypointPathRunnable__uset_runningP(this, l_isRunning)
-        if jt(MultipassWaypointPathRunnable__uget_runningP(this)) {
+        if jr_test(MultipassWaypointPathRunnable__uget_runningP(this)) {
             jm_reset_0(this)
             if (jexc != 0) {
     return 0
     }
             MultipassWaypointPathRunnable__uset_done(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MultipassWaypointPathRunnable__m_run_0(this: i64): i64 {
@@ -184,7 +187,7 @@ fn MultipassWaypointPathRunnable__m_processFirstRunnable_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_geographicMapCellPosition == 0)) {
+            if jr_test(jb(l_geographicMapCellPosition == 0)) {
                 jthrow(Exception__new_1(jr_str("Should never be running here")))
                 if (jexc != 0) {
     break
@@ -200,14 +203,17 @@ fn MultipassWaypointPathRunnable__m_processFirstRunnable_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(MultipassWaypointPathRunnable__uget_list(this) != jm_getImmutableInstance_0(MultipassWaypointPathRunnable__uget_basicArrayListUtil(this)))) {
+            if jr_test(jb(MultipassWaypointPathRunnable__uget_list(this) != jm_getImmutableInstance_0(MultipassWaypointPathRunnable__uget_basicArrayListUtil(this)))) {
                 jm_run_0(MultipassWaypointPathRunnable__uget_END_RUNNABLE(this))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 MultipassWaypointPathRunnable__uset_currentPassRunnable(this, MultipassWaypointPathRunnable__uget_SECOND_RUNNABLE(this))
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -250,12 +256,15 @@ fn MultipassWaypointPathRunnable__m_processSecondRunnable_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(MultipassWaypointPathRunnable__uget_list(this) != jm_getImmutableInstance_0(MultipassWaypointPathRunnable__uget_basicArrayListUtil(this)))) {
+            if jr_test(jb(MultipassWaypointPathRunnable__uget_list(this) != jm_getImmutableInstance_0(MultipassWaypointPathRunnable__uget_basicArrayListUtil(this)))) {
                 jm_run_0(MultipassWaypointPathRunnable__uget_END_RUNNABLE(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {

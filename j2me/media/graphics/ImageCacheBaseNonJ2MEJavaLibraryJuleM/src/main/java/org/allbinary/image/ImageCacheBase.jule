@@ -76,14 +76,14 @@ fn ImageCacheBase__init_0(this: i64): i64 {
         {
             mut l_index := i64(ji(jr_alen(ImageCacheBase__uget_listOfList(this)) - 1))
         _ = l_index
-            mut jfirst_N75624 := true
-_ = jfirst_N75624
+            mut jfirst_N75673 := true
+_ = jfirst_N75673
             for {
-                if (!jfirst_N75624) {
+                if (!jfirst_N75673) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N75624 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N75673 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jr_aset(ImageCacheBase__uget_listOfList(this), l_index, BasicArrayListD__new_0())
@@ -98,14 +98,14 @@ _ = jfirst_N75624
         {
             mut l_index := i64(ji(jr_alen(ImageCacheBase__uget_availableListOfList(this)) - 1))
         _ = l_index
-            mut jfirst_N75766 := true
-_ = jfirst_N75766
+            mut jfirst_N75824 := true
+_ = jfirst_N75824
             for {
-                if (!jfirst_N75766) {
+                if (!jfirst_N75824) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N75766 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N75824 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jr_aset(ImageCacheBase__uget_availableListOfList(this), l_index, BasicArrayListD__new_0())
@@ -137,7 +137,7 @@ fn ImageCacheBase__m_getImage_1__pO__xAny(this: i64, p_resourceId: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_imageCanBeNull == 0)) {
+        if jr_test(jb(l_imageCanBeNull == 0)) {
             return NullImage__sget_NULL_IMAGE()
         }
         return l_imageCanBeNull
@@ -146,14 +146,14 @@ fn ImageCacheBase__m_releaseAll_0(this: i64): i64 {
         {
             mut l_index := i64(ji(jr_alen(ImageCacheBase__uget_listOfList(this)) - 1))
         _ = l_index
-            mut jfirst_N76122 := true
-_ = jfirst_N76122
+            mut jfirst_N76190 := true
+_ = jfirst_N76190
             for {
-                if (!jfirst_N76122) {
+                if (!jfirst_N76190) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N76122 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N76190 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jm_clear_0(jr_aget(ImageCacheBase__uget_availableListOfList(this), l_index))
@@ -187,20 +187,23 @@ fn ImageCacheBase__m_getIndexWH_2__pII(this: i64, p_width: i64, p_height: i64): 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76501 := true
-_ = jfirst_N76501
+            mut jfirst_N76588 := true
+_ = jfirst_N76588
             for {
-                if (!jfirst_N76501) {
+                if (!jfirst_N76588) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76501 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N76588 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            if jt(jb(jt(jb(jr_aget(ImageCacheBase__uget_widths(this), l_index) == l_width)) && jt(jb(jr_aget(ImageCacheBase__uget_heights(this), l_index) == l_height)))) {
+            if jr_test(jb(jt(jb(jr_aget(ImageCacheBase__uget_widths(this), l_index) == l_width)) && jt(jb(jr_aget(ImageCacheBase__uget_heights(this), l_index) == l_height)))) {
                 l_foundIndex = l_index
                 return l_foundIndex
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -215,8 +218,8 @@ fn ImageCacheBase__m_getFromAvailable_3__pIII(this: i64, p_foundIndex: i64, p_wi
     _ = l_width
     mut l_height := i64(p_height)
     _ = l_height
-        if jt(jb(l_foundIndex != (-1))) {
-            if jt(jb(jm_size_0(jr_aget(ImageCacheBase__uget_availableListOfList(this), l_foundIndex)) > 0)) {
+        if jr_test(jb(l_foundIndex != (-1))) {
+            if jr_test(jb(jm_size_0(jr_aget(ImageCacheBase__uget_availableListOfList(this), l_foundIndex)) > 0)) {
                 mut l_list := i64(jr_aget(ImageCacheBase__uget_availableListOfList(this), l_foundIndex))
                 _ = l_list
                 if (jexc != 0) {
@@ -224,6 +227,9 @@ fn ImageCacheBase__m_getFromAvailable_3__pIII(this: i64, p_foundIndex: i64, p_wi
     }
                 return jm_removeAt_1__hI(l_list, ji(jm_size_0(l_list) - 1))
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         return NullImage__sget_NULL_IMAGE()
 }
@@ -274,14 +280,14 @@ fn ImageCacheBase__m_toString_0(this: i64): i64 {
         {
             mut l_index := i64(ji(ImageCacheBase__uget_nextIndex(this) - 1))
         _ = l_index
-            mut jfirst_N77642 := true
-_ = jfirst_N77642
+            mut jfirst_N77764 := true
+_ = jfirst_N77764
             for {
-                if (!jfirst_N77642) {
+                if (!jfirst_N77764) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N77642 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N77764 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_width := i64(jr_aget(ImageCacheBase__uget_widths(this), l_index))

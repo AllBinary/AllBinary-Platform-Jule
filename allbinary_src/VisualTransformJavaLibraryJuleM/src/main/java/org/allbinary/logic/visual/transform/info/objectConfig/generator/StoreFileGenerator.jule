@@ -82,7 +82,7 @@ fn StoreFileGenerator__init_1(this: i64, p_transformInfoInterface: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileName)) {
+        if jr_test(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileName)) {
             mut l_transformInfoHttpStoreInterface := i64(l_transformInfoInterface)
             _ = l_transformInfoHttpStoreInterface
             l_fileName = jm_substring_1__hI(jm_getName_0(l_transformInfoInterface), ji(jm_length_0(jm_getStoreName_0(l_transformInfoHttpStoreInterface)) + 1))
@@ -116,30 +116,42 @@ fn StoreFileGenerator__init_1(this: i64, p_transformInfoInterface: i64): i64 {
     return 0
     }
         }
-        if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileName)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileName)) {
             jthrow(Exception__new_1(jr_str("TransformInfoObjectConfigGenerator FileName Not Specified")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_tempOutput := i64(jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_NAME(InputOutputTypeData__s_getInstance_0())))
         _ = l_tempOutput
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_tempOutput)) {
+        if jr_test(jm_isEmpty_1__hS(l_stringValidationUtil, l_tempOutput)) {
             l_tempOutput = jgetf_DEFAULT(InputOutputTypeData__s_getInstance_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         StoreFileGenerator__uset_output(this, l_tempOutput)
-        if jt(jm_isEmpty_1__hS(l_stringValidationUtil, StoreFileGenerator__uget_output(this))) {
+        if jr_test(jm_isEmpty_1__hS(l_stringValidationUtil, StoreFileGenerator__uget_output(this))) {
             jthrow(Exception__new_1(jr_str("TransformInfoObjectConfigGenerator Output=extension Not Specified")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         l_stringBuffer = StringMaker__new_0()
         if (jexc != 0) {
     return 0
@@ -165,12 +177,15 @@ fn StoreFileGenerator__init_1(this: i64, p_transformInfoInterface: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(StoreFileGenerator__uget_logUtil(this), jr_concat(jr_str("File: "), jm_toString_0(StoreFileGenerator__uget_fileAbPath(this))), this, jgetf_CONSTRUCTOR(StoreFileGenerator__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn StoreFileGenerator__new_1(p_transformInfoInterface: i64): i64 {
@@ -186,19 +201,25 @@ fn StoreFileGenerator__new_1(p_transformInfoInterface: i64): i64 {
 fn StoreFileGenerator__m_process_1__pS(this: i64, p_input: i64): i64 {
     mut l_input := i64(p_input)
     _ = l_input
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(StoreFileGenerator__uget_logUtil(this), jr_str("Processing"), this, jgetf_PROCESS(StoreFileGenerator__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jnot(jm_exists_0(StoreFileGenerator__uget_file(this)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(jm_exists_0(StoreFileGenerator__uget_file(this)))) {
             jm_createNewFile_0(StoreFileGenerator__uget_file(this))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jm_exists_0(StoreFileGenerator__uget_file(this))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_exists_0(StoreFileGenerator__uget_file(this))) {
             mut l_inputStream := i64(ByteArrayInputStream__new_1(jm_getBytes_0(l_input)))
             _ = l_inputStream
             if (jexc != 0) {
@@ -208,18 +229,24 @@ fn StoreFileGenerator__m_process_1__pS(this: i64, p_input: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_concat(jr_str("Could Not Create: "), jm_toString_0(StoreFileGenerator__uget_fileAbPath(this)))))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(StoreFileGenerator__uget_logUtil(this), jr_str("Processed"), this, jgetf_PROCESS(StoreFileGenerator__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
 }
 

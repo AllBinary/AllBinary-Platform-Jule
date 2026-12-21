@@ -126,14 +126,14 @@ fn SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70944 := true
-_ = jfirst_N70944
+            mut jfirst_N70945 := true
+_ = jfirst_N70945
             for {
-                if (!jfirst_N70944) {
+                if (!jfirst_N70945) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70944 = false
-                if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                jfirst_N70945 = false
+                if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                     break
                 }
             l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
@@ -144,7 +144,7 @@ _ = jfirst_N70944
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_spriteType == SpriteSplitterUtil__uget_HORIZONTAL_SPRITE(this))) {
+            if jr_test(jb(l_spriteType == SpriteSplitterUtil__uget_HORIZONTAL_SPRITE(this))) {
                 mut l_cellHeight := i64(jidiv(jm_getHeight_0(l_bufferedImage), l_totalAnimations))
                 _ = l_cellHeight
                 if (jexc != 0) {
@@ -185,28 +185,28 @@ _ = jfirst_N70944
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N73908 := true
-_ = jfirst_N73908
+                    mut jfirst_N74102 := true
+_ = jfirst_N74102
                     for {
-                        if (!jfirst_N73908) {
+                        if (!jfirst_N74102) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N73908 = false
-                        if (!jt(jb(l_index2 < l_rows))) {
+                        jfirst_N74102 = false
+                        if (!jr_test(jb(l_index2 < l_rows))) {
                             break
                         }
                     l_y = ji(l_cellHeight * l_index2)
                     {
                         mut l_index3 := i64(0)
                     _ = l_index3
-                        mut jfirst_N73954 := true
-_ = jfirst_N73954
+                        mut jfirst_N74153 := true
+_ = jfirst_N74153
                         for {
-                            if (!jfirst_N73954) {
+                            if (!jfirst_N74153) {
                                 l_index3 = ji(l_index3 + 1)
                             }
-                            jfirst_N73954 = false
-                            if (!jt(jb(l_index3 < l_columns))) {
+                            jfirst_N74153 = false
+                            if (!jr_test(jb(l_index3 < l_columns))) {
                                 break
                             }
                         l_x = ji(l_cellWidth * l_index3)
@@ -214,7 +214,7 @@ _ = jfirst_N73954
                         if (jexc != 0) {
     break
     }
-                        if jt(jb(jt(jb(l_increaseWidth != 0)) || jt(jb(l_increaseHeight != 0)))) {
+                        if jr_test(jb(jt(jb(l_increaseWidth != 0)) || jt(jb(l_increaseHeight != 0)))) {
                             jr_aset(jr_aget(l_generatedBufferedImageArray, l_index2), l_index3, jm_createBufferedImageAllowTranslate_5__hUIIZZ(l_imageUtil, jr_aget(jr_aget(l_generatedBufferedImageArray, l_index2), l_index3), ji(l_cellWidth + l_increaseWidth), ji(l_cellHeight + l_increaseHeight), 0, 1))
                             if (jexc != 0) {
     break
@@ -267,14 +267,14 @@ _ = jfirst_N73954
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N75050 := true
-_ = jfirst_N75050
+                    mut jfirst_N75327 := true
+_ = jfirst_N75327
                     for {
-                        if (!jfirst_N75050) {
+                        if (!jfirst_N75327) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N75050 = false
-                        if (!jt(jb(l_index2 < l_rows))) {
+                        jfirst_N75327 = false
+                        if (!jr_test(jb(l_index2 < l_rows))) {
                             break
                         }
                     l_y = ji(l_cellHeight * l_index2)
@@ -286,14 +286,14 @@ _ = jfirst_N75050
                     {
                         mut l_index3 := i64(0)
                     _ = l_index3
-                        mut jfirst_N75162 := true
-_ = jfirst_N75162
+                        mut jfirst_N75446 := true
+_ = jfirst_N75446
                         for {
-                            if (!jfirst_N75162) {
+                            if (!jfirst_N75446) {
                                 l_index3 = ji(l_index3 + 1)
                             }
-                            jfirst_N75162 = false
-                            if (!jt(jb(l_index3 < l_columns))) {
+                            jfirst_N75446 = false
+                            if (!jr_test(jb(l_index3 < l_columns))) {
                                 break
                             }
                         jr_aset(l_tempBufferedImageArray, l_index3, jr_aget(jr_aget(l_generatedBufferedImageArray, l_index2), l_index3))
@@ -323,8 +323,8 @@ _ = jfirst_N75162
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_spriteType == SpriteSplitterUtil__uget_HORIZONTAL_ANIMATIONS(this))) {
-            } else if jt(jb(l_spriteType == SpriteSplitterUtil__uget_DIRECTIONAL_ANIMATIONS(this))) {
+            } else if jr_test(jb(l_spriteType == SpriteSplitterUtil__uget_HORIZONTAL_ANIMATIONS(this))) {
+            } else if jr_test(jb(l_spriteType == SpriteSplitterUtil__uget_DIRECTIONAL_ANIMATIONS(this))) {
                 mut l_totalFrames2 := i64(4)
                 _ = l_totalFrames2
                 mut l_cellHeight := i64(jidiv(jm_getHeight_0(l_bufferedImage), l_totalFrames2))
@@ -358,28 +358,28 @@ _ = jfirst_N75162
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N71548 := true
-_ = jfirst_N71548
+                    mut jfirst_N71576 := true
+_ = jfirst_N71576
                     for {
-                        if (!jfirst_N71548) {
+                        if (!jfirst_N71576) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N71548 = false
-                        if (!jt(jb(l_index2 < l_rows))) {
+                        jfirst_N71576 = false
+                        if (!jr_test(jb(l_index2 < l_rows))) {
                             break
                         }
                     l_y = ji(l_cellHeight * l_index2)
                     {
                         mut l_index3 := i64(0)
                     _ = l_index3
-                        mut jfirst_N71594 := true
-_ = jfirst_N71594
+                        mut jfirst_N71627 := true
+_ = jfirst_N71627
                         for {
-                            if (!jfirst_N71594) {
+                            if (!jfirst_N71627) {
                                 l_index3 = ji(l_index3 + 1)
                             }
-                            jfirst_N71594 = false
-                            if (!jt(jb(l_index3 < l_columns))) {
+                            jfirst_N71627 = false
+                            if (!jr_test(jb(l_index3 < l_columns))) {
                                 break
                             }
                         l_x = ji(l_cellWidth * l_index3)
@@ -387,13 +387,13 @@ _ = jfirst_N71594
                         if (jexc != 0) {
     break
     }
-                        if jt(jb(jt(jb(l_increaseWidth != 0)) || jt(jb(l_increaseHeight != 0)))) {
+                        if jr_test(jb(jt(jb(l_increaseWidth != 0)) || jt(jb(l_increaseHeight != 0)))) {
                             jr_aset(jr_aget(l_generatedBufferedImageArray, l_index2), l_index3, jm_createBufferedImageAllowTranslate_5__hUIIZZ(ImageUtil__s_getInstance_0(), jr_aget(jr_aget(l_generatedBufferedImageArray, l_index2), l_index3), ji(l_cellWidth + l_increaseWidth), ji(l_cellHeight + l_increaseHeight), 0, 1))
                             if (jexc != 0) {
     break
     }
                         }
-                        l_nameEnding = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hU(StringMaker__new_0(), jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings(this)), l_index2)), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), l_index3))
+                        l_nameEnding = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings(this)), l_index2)), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), l_index3))
                         if (jexc != 0) {
     break
     }
@@ -424,7 +424,7 @@ _ = jfirst_N71594
                 if (jexc != 0) {
     break
     }
-                mut l_imageUnifierCell := i64(ImageUnifierCell__new_2(ji(Integer__s_valueOf_1__hI(ji(l_cellWidth - (ji(2 * l_widthReduction)))) + l_increaseWidth), Integer__s_valueOf_1__hI(ji(ji(l_cellHeight - (ji(2 * l_heightReduction))) + l_increaseHeight))))
+                mut l_imageUnifierCell := i64(ImageUnifierCell__new_2(Integer__s_valueOf_1__hI(ji(jm_intValue_0(Integer__s_valueOf_1__hI(ji(l_cellWidth - (ji(2 * l_widthReduction))))) + l_increaseWidth)), Integer__s_valueOf_1__hI(ji(ji(l_cellHeight - (ji(2 * l_heightReduction))) + l_increaseHeight))))
                 _ = l_imageUnifierCell
                 if (jexc != 0) {
     break
@@ -440,14 +440,14 @@ _ = jfirst_N71594
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N72747 := true
-_ = jfirst_N72747
+                    mut jfirst_N72882 := true
+_ = jfirst_N72882
                     for {
-                        if (!jfirst_N72747) {
+                        if (!jfirst_N72882) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N72747 = false
-                        if (!jt(jb(l_index2 < l_rows))) {
+                        jfirst_N72882 = false
+                        if (!jr_test(jb(l_index2 < l_rows))) {
                             break
                         }
                     l_y = ji(l_cellHeight * l_index2)
@@ -459,21 +459,21 @@ _ = jfirst_N72747
                     {
                         mut l_index3 := i64(0)
                     _ = l_index3
-                        mut jfirst_N72859 := true
-_ = jfirst_N72859
+                        mut jfirst_N73001 := true
+_ = jfirst_N73001
                         for {
-                            if (!jfirst_N72859) {
+                            if (!jfirst_N73001) {
                                 l_index3 = ji(l_index3 + 1)
                             }
-                            jfirst_N72859 = false
-                            if (!jt(jb(l_index3 < l_columns))) {
+                            jfirst_N73001 = false
+                            if (!jr_test(jb(l_index3 < l_columns))) {
                                 break
                             }
                         jr_aset(l_tempBufferedImageArray, l_index3, jr_aget(jr_aget(l_generatedBufferedImageArray, l_index2), l_index3))
                         if (jexc != 0) {
     break
     }
-                        l_nameEnding = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hU(StringMaker__new_0(), jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings(this)), l_index2)), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), 1), SpriteSplitterUtil__uget__ROW(this)))
+                        l_nameEnding = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings(this)), l_index2)), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), 1), SpriteSplitterUtil__uget__ROW(this)))
                         if (jexc != 0) {
     break
     }
@@ -497,6 +497,9 @@ _ = jfirst_N72859
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

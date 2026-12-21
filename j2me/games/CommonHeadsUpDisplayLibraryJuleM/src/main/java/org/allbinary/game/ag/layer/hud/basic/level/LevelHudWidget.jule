@@ -135,9 +135,12 @@ fn LevelHudWidget__m_nextLevel_0(this: i64): i64 {
 }
 fn LevelHudWidget__m_previousLevel_0(this: i64): i64 {
         LevelHudWidget__uset_level(this, ji(LevelHudWidget__uget_level(this) - 1))
-        if jt(jb(LevelHudWidget__uget_level(this) < 0)) {
+        if jr_test(jb(LevelHudWidget__uget_level(this) < 0)) {
             LevelHudWidget__uset_level(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_update_0(this)
         if (jexc != 0) {
     return 0
@@ -145,11 +148,14 @@ fn LevelHudWidget__m_previousLevel_0(this: i64): i64 {
     return 0
 }
 fn LevelHudWidget__m_isComplete_0(this: i64): i64 {
-        if jt(jb(LevelHudWidget__uget_level(this) <= LevelHudWidget__uget_maxlevel(this))) {
+        if jr_test(jb(LevelHudWidget__uget_level(this) <= LevelHudWidget__uget_maxlevel(this))) {
             return 0
-        } else {
+        } else if jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn LevelHudWidget__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {

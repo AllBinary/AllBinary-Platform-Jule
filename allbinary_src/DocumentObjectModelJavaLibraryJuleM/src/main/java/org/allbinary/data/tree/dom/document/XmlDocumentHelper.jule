@@ -97,7 +97,7 @@ fn XmlDocumentHelper__m_createTransformer_2__pIZ(this: i64, p_indent: i64, p_ign
     return 0
     }
         for {
-            jm_setAttribute_2__hSI(l_transformerFactory, XmlDocumentHelper__uget_INDENT_NUMBER(this), l_indent)
+            jm_setAttribute_2__hSO__xString_String(l_transformerFactory, XmlDocumentHelper__uget_INDENT_NUMBER(this), Integer__s_valueOf_1__hI(l_indent))
             if (jexc != 0) {
     break
     }
@@ -120,7 +120,7 @@ _ = l_e
         if (jexc != 0) {
     return 0
     }
-        jm_setOutputProperty_2__hSU(l_transformer, OutputKeys__sget_OMIT_XML_DECLARATION(), fn(): i64 { if jt(l_ignoreDeclaration) { return i64(jgetf_YES(l_booleanFactory)) }; return i64(jgetf_NO(l_booleanFactory)) }())
+        jm_setOutputProperty_2__hSS(l_transformer, OutputKeys__sget_OMIT_XML_DECLARATION(), fn(): i64 { if jr_test(l_ignoreDeclaration) { return i64(jgetf_YES(l_booleanFactory)) }; return i64(jgetf_NO(l_booleanFactory)) }())
         if (jexc != 0) {
     return 0
     }
@@ -206,7 +206,12 @@ fn XmlDocumentHelper__s_toString_1__pO(p_document: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(l_byteArrayOutputStream)
+            mut jret_N73400 := i64(jm_toString_0(l_byteArrayOutputStream))
+_ = jret_N73400
+if (jexc != 0) {
+    break
+    }
+return jret_N73400
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)

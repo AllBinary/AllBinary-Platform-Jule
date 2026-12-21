@@ -64,7 +64,7 @@ fn TouchButtonAndroidResources__m_init_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) == 128)) {
+        if jr_test(jb(jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) == 128)) {
             jr_aset(l_RESOURCE_ARRAY, 0, jgetf_touch_button_128_by_128(jgetf_raw(l_androidResources)))
             if (jexc != 0) {
     return 0
@@ -101,13 +101,16 @@ fn TouchButtonAndroidResources__m_init_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))) {
+            if jr_test(jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))) {
                 jm_addResource_2__hSU(l_resourceUtil, jgetf_HINT(jr_aget(l_RESOURCE_STRING_ARRAY, 2)), Integer__s_valueOf_1__hI(jgetf_ouya_o(jgetf_raw(l_androidResources))))
                 if (jexc != 0) {
     return 0
     }
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             jr_aset(l_RESOURCE_ARRAY, 0, jgetf_touch_button_64_by_64(jgetf_raw(l_androidResources)))
             if (jexc != 0) {
     return 0
@@ -145,17 +148,20 @@ fn TouchButtonAndroidResources__m_init_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70457 := true
-_ = jfirst_N70457
+            mut jfirst_N70538 := true
+_ = jfirst_N70538
             for {
-                if (!jfirst_N70457) {
+                if (!jfirst_N70538) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70457 = false
-                if (!jt(jb(l_index < jr_alen(l_RESOURCE_ARRAY)))) {
+                jfirst_N70538 = false
+                if (!jr_test(jb(l_index < jr_alen(l_RESOURCE_ARRAY)))) {
                     break
                 }
             jm_addResource_2__hSU(l_resourceUtil, jgetf_RESOURCE(jr_aget(l_RESOURCE_STRING_ARRAY, l_index)), Integer__s_valueOf_1__hI(jr_aget(l_RESOURCE_ARRAY, l_index)))

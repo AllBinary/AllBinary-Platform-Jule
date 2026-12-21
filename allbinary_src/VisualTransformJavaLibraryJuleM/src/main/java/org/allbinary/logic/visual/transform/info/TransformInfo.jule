@@ -155,10 +155,13 @@ fn TransformInfo__m_override_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aName))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aName))) {
             TransformInfo__uset_name(this, l_aName)
         }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -185,22 +188,31 @@ fn TransformInfo__m_override_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_aStoreName := i64(jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())))
         _ = l_aStoreName
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aStoreName))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aStoreName))) {
             TransformInfo__uset_storeName(this, l_aStoreName)
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_aObjectFileName := i64(jm_get_1__hS(l_hashMap, jgetf_OBJECTFILENAME(l_transformInfoData)))
         _ = l_aObjectFileName
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aObjectFileName))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aObjectFileName))) {
             TransformInfo__uset_objectFileName(this, l_aObjectFileName)
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_stringBuffer := i64(StringMaker__new_0())
         _ = l_stringBuffer
         if (jexc != 0) {
@@ -232,127 +244,175 @@ fn TransformInfo__m_override_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aObject))) {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aObject))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jr_concat(jr_str("TransformInfo override view Object for: "), jm_getName_0(this)), this, jr_str("override(HashMap hashMap)"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             mut l_fileDataString := i64(jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aObject)))
             _ = l_fileDataString
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_fileDataString != 0)) {
+            if jr_test(jb(l_fileDataString != 0)) {
                 TransformInfo__uset_anyType(this, l_fileDataString)
             }
         }
-        if jt(jnot(jm_isEmpty_1__hO__xString(l_stringValidationUtil, jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData))))) {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData))))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jr_concat(jr_str("TransformInfo override ObjectConfig for: "), jm_getName_0(this)), this, jr_str("override(HashMap hashMap)"))
                 if (jexc != 0) {
     return 0
     }
             }
-            jm_setObjectConfig_1__hO__xString(this, jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData)))
+            if (jexc != 0) {
+    return 0
+    }
+            jm_setObjectConfig_1__hS(this, jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_objectConfigFileName := i64(jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIGFILENAME(l_transformInfoData)))
         _ = l_objectConfigFileName
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_objectConfigFileName))) {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_objectConfigFileName))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jr_concat(jr_str("TransformInfo override ObjectConfig File for: "), jm_getName_0(this)), this, jr_str("override(HashMap hashMap)"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_setObjectConfigFile_1__hS(this, l_objectConfigFileName)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_type := i64(jm_get_1__hS(l_hashMap, jgetf_NAME(OutputTypeData__s_getInstance_0())))
         _ = l_type
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_type))) {
-            if jt(jb(jm_getObjectConfigInterface_0(this) == 0)) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_type))) {
+            if jr_test(jb(jm_getObjectConfigInterface_0(this) == 0)) {
                 jm_setObjectConfigInterface_1__hO__xTransformInfoObjectConfig(this, TransformInfoObjectConfig__new_1(this))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_setOutputTypeName_1__hS(jm_getObjectConfigInterface_0(this), l_type)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_aTemplateFileName := i64(jm_get_1__hS(l_hashMap, jgetf_TEMPLATEFILENAME(l_transformInfoData)))
         _ = l_aTemplateFileName
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aTemplateFileName))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aTemplateFileName))) {
             TransformInfo__uset_templateFileName(this, l_aTemplateFileName)
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_aTemplate := i64(jm_get_1__hS(l_hashMap, jgetf_TEMPLATE(l_transformInfoData)))
         _ = l_aTemplate
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aTemplate))) {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aTemplate))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jr_concat(jr_str("TransformInfo override Template for: "), jm_getName_0(this)), this, jr_str("override(HashMap hashMap)"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             mut l_fileDataString := i64(jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aTemplate)))
             _ = l_fileDataString
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileDataString))) {
+            if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileDataString))) {
                 TransformInfo__uset_template(this, l_fileDataString)
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_aDataFileName := i64(jm_get_1__hS(l_hashMap, jgetf_DATAFILENAME(l_transformInfoData)))
         _ = l_aDataFileName
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aDataFileName))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aDataFileName))) {
             TransformInfo__uset_dataFileName(this, l_aDataFileName)
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_aData := i64(jm_get_1__hS(l_hashMap, jgetf_DATA(l_transformInfoData)))
         _ = l_aData
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aData))) {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aData))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jr_concat(jr_str("TransformInfo override Data for: "), jm_getName_0(this)), this, jr_str("override(HashMap hashMap)"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             mut l_fileDataString := i64(jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aData)))
             _ = l_fileDataString
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileDataString))) {
+            if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileDataString))) {
                 TransformInfo__uset_data(this, l_fileDataString)
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             l_stringBuffer = StringMaker__new_0()
             if (jexc != 0) {
     return 0
@@ -409,7 +469,7 @@ fn TransformInfo__m_override_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            jm_append_1__hO(l_stringBuffer, jm_getObjectFile_0(this))
+            jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(this))
             if (jexc != 0) {
     return 0
     }
@@ -422,12 +482,18 @@ fn TransformInfo__m_override_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
     return 0
     }
         }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) {
-            jm_putF_3__hOOS(TransformInfo__uget_logUtil(this), jm_log_0(this), this, jr_str("override"))
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) {
+            jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jm_log_0(this), this, jr_str("override"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TransformInfo__m_log_0(this: i64): i64 {
@@ -456,7 +522,7 @@ fn TransformInfo__m_log_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hO(l_stringBuffer, jm_getObjectConfigFile_0(this))
+        jm_append_1__hS(l_stringBuffer, jm_getObjectConfigFile_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -488,7 +554,7 @@ fn TransformInfo__m_log_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hO(l_stringBuffer, jm_getObjectFile_0(this))
+        jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -621,21 +687,27 @@ fn TransformInfo__m_getData_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_dataFileString))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_dataFileString))) {
             for {
                 mut l_fileData := i64(jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0())), jm_getDataFilePath_0(this)))
                 _ = l_fileData
                 if (jexc != 0) {
     break
     }
-                if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, TransformInfo__uget_data(this)))) {
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, TransformInfo__uget_data(this)))) {
+                    if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                         jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jr_concat(jr_str("Data File overriding existing data: "), jr_strOf(jm_getDataFilePath_0(this))), this, jr_str("getData()"))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
                 TransformInfo__uset_data(this, l_fileData)
                 break
             }
@@ -643,27 +715,36 @@ fn TransformInfo__m_getData_0(this: i64): i64 {
                 mut l_e := i64(jexc)
 _ = l_e
                 jexc = 0
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-                    jm_put_4__hSOSU(TransformInfo__uget_logUtil(this), jr_concat(jr_str("Could Not Load Data from: "), jr_strOf(jm_getDataFile_0(this))), this, jr_str("getData()"), l_e)
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                    jm_put_4__hSOSU(TransformInfo__uget_logUtil(this), jr_concat(jr_str("Could Not Load Data from: "), jm_getDataFile_0(this)), this, jr_str("getData()"), l_e)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         for {
-            if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, TransformInfo__uget_data(this)))) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, TransformInfo__uget_data(this)))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jr_concat(jr_str("Data: "), XmlDocumentHelper__s_toString_1__hU(DomDocumentHelper__s_create_1__hS(TransformInfo__uget_data(this)))), this, jr_str("getData()"))
                     if (jexc != 0) {
     break
     }
                 }
-            } else {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                if (jexc != 0) {
+    break
+    }
+            } else if jexc == 0 {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                     mut l_stringBuffer := i64(StringMaker__new_0())
                     _ = l_stringBuffer
                     if (jexc != 0) {
@@ -693,26 +774,38 @@ _ = l_e
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                    if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                         jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("getData()"))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(TransformInfo__uget_logUtil(this), jr_concat(jr_str("Could Not Preview Data: "), TransformInfo__uget_data(this)), this, jr_str("getData()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -730,15 +823,18 @@ fn TransformInfo__m_getDataDocument_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_localData)) {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_isEmpty_1__hS(l_stringValidationUtil, l_localData)) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(TransformInfo__uget_logUtil(this), jr_str("No Data So Creating New Document"), this, jr_str("getDataDocument()"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return DomDocumentHelper__s_create_0()
-        } else {
+        } else if jexc == 0 {
             mut l_document := i64(DomDocumentHelper__s_create_1__hS(l_localData))
             _ = l_document
             if (jexc != 0) {
@@ -746,6 +842,9 @@ fn TransformInfo__m_getDataDocument_0(this: i64): i64 {
     }
             return l_document
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TransformInfo__m_getDataFile_0(this: i64): i64 {
@@ -778,7 +877,7 @@ fn TransformInfo__m_toHashMap_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_put_2__hSO(l_hashMap, jgetf_OBJECTCONFIGFILENAME(l_transformInfoData), jm_getObjectConfigFile_0(this))
+        jm_put_2__hSS(l_hashMap, jgetf_OBJECTCONFIGFILENAME(l_transformInfoData), jm_getObjectConfigFile_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -840,7 +939,7 @@ fn TransformInfo__m_toVector_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_add_1__hO(l_vector, jm_getObjectConfigFile_0(this))
+        jm_add_1__hS(l_vector, jm_getObjectConfigFile_0(this))
         if (jexc != 0) {
     return 0
     }

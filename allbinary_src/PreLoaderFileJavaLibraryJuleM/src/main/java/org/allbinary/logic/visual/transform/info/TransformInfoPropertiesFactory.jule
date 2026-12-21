@@ -92,12 +92,15 @@ fn TransformInfoPropertiesFactory__m_getInstance_1__pO__xNode(this: i64, p_node:
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(TransformInfoPropertiesFactory__uget_logUtil(this), jr_concat(jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0()), jr_str(" View Name: ")), l_name), this, jr_str("toTransformInfoPropertiesHashMap()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_labelNode := i64(DomSearchHelper__s_getNodeNoThrow_2__hSO__xString_NodeList(jgetf_LABEL(l_transformInfoData), l_transformInfoChildNodeList))
         _ = l_labelNode
         if (jexc != 0) {
@@ -108,7 +111,7 @@ fn TransformInfoPropertiesFactory__m_getInstance_1__pO__xNode(this: i64, p_node:
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_label == 0)) {
+        if jr_test(jb(l_label == 0)) {
             l_label = l_name
         }
         mut l_descriptionNode := i64(DomSearchHelper__s_getNode_2__hSO__xString_NodeList(jgetf_DESCRIPTION(l_transformInfoData), l_transformInfoChildNodeList))

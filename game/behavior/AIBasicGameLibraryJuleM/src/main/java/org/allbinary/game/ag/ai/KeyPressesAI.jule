@@ -57,14 +57,14 @@ fn KeyPressesAI__init_3(this: i64, p_hashtable: i64, p_ownerLayerInterface: i64,
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71229 := true
-_ = jfirst_N71229
+            mut jfirst_N71242 := true
+_ = jfirst_N71242
             for {
-                if (!jfirst_N71229) {
+                if (!jfirst_N71242) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71229 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71242 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(KeyPressesAI__uget_keys(this), l_index, jm_get_1__hO__xAny(l_hashtable, jr_aget(l_objectArray, l_index)))
@@ -91,18 +91,18 @@ fn KeyPressesAI__new_3(p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput
 fn KeyPressesAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
-        if jt(KeyPressesAI__uget_on(this)) {
+        if jr_test(KeyPressesAI__uget_on(this)) {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N71512 := true
-_ = jfirst_N71512
+                mut jfirst_N71535 := true
+_ = jfirst_N71535
                 for {
-                    if (!jfirst_N71512) {
+                    if (!jfirst_N71535) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71512 = false
-                    if (!jt(jb(l_index < jr_alen(KeyPressesAI__uget_keys(this))))) {
+                    jfirst_N71535 = false
+                    if (!jr_test(jb(l_index < jr_alen(KeyPressesAI__uget_keys(this))))) {
                         break
                     }
                 BasicAI__m_processKeyAI_1__hI(this, jm_intValue_0(jr_aget(KeyPressesAI__uget_keys(this), l_index)))
@@ -115,20 +115,26 @@ _ = jfirst_N71512
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn KeyPressesAI__m_toggle_0(this: i64): i64 {
-        if jt(jm_isOn_0(this)) {
+        if jr_test(jm_isOn_0(this)) {
             jm_setOn_1__hZ(this, 0)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setOn_1__hZ(this, 1)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn KeyPressesAI__m_disable_0(this: i64): i64 {

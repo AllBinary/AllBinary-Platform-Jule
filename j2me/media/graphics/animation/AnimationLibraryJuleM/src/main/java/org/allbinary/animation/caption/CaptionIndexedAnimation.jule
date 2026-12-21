@@ -89,26 +89,35 @@ fn CaptionIndexedAnimation__new_9(p_animationInterface: i64, p_movieIndexedAnima
     return this
 }
 fn CaptionIndexedAnimation__m_nextFrame_0(this: i64): i64 {
-        if jt(jm_isTime_1__hL(CaptionIndexedAnimation__uget_timeDelayHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
+        if jr_test(jm_isTime_1__hL(CaptionIndexedAnimation__uget_timeDelayHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
             jm_nextFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jm_isLastFrame_0(this)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_isLastFrame_0(this)) {
             jm_fireEvent_1__hO(AnimationEventHandler__s_getInstance_0(), CaptionIndexedAnimation__uget_END_EVENT(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CaptionIndexedAnimation__m_isLastFrame_0(this: i64): i64 {
-        if jt(jb(jm_getFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this)) == ji(jm_getSize_0(this) - 1))) {
+        if jr_test(jb(jm_getFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this)) == ji(jm_getSize_0(this) - 1))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CaptionIndexedAnimation__m_previousFrame_0(this: i64): i64 {

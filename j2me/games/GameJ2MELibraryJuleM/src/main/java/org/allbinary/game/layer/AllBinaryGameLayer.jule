@@ -49,9 +49,12 @@ fn AllBinaryGameLayer__initFields(this: i64): i64 {
 }
 fn AllBinaryGameLayer__s_createPaintable_0(): i64 {
     AllBinaryGameLayer__clinit()
-        if jt(SWTUtil__sget_isSWT()) {
+        if jr_test(SWTUtil__sget_isSWT()) {
             return SWTBlackPaintable__new_0()
         }
+        if (jexc != 0) {
+    return 0
+    }
         return NullPaintable__s_getInstance_0()
 }
 fn AllBinaryGameLayer__init_3(this: i64, p_name: i64, p_layerInfo: i64, p_viewPosition: i64): i64 {
@@ -130,17 +133,20 @@ fn AllBinaryGameLayer__m_onViewPositionChangeEvent_0(this: i64): i64 {
 fn AllBinaryGameLayer__m_onChangeEvent_1__pO__xViewPositionEvent(this: i64, p_layerManagerEvent: i64): i64 {
     mut l_layerManagerEvent := i64(p_layerManagerEvent)
     _ = l_layerManagerEvent
-        if jt(GameLayerUtil__s_isOnScreen_1__hO(this)) {
+        if jr_test(GameLayerUtil__s_isOnScreen_1__hO(this)) {
             jm_setVisible_1__hZ(this, 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setVisible_1__hZ(this, 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllBinaryGameLayer__m_paintFirst_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {

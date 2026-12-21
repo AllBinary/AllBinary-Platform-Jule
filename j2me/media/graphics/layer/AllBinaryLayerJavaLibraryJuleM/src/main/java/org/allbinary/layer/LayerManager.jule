@@ -77,7 +77,7 @@ fn LayerManager__m_update_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(l_had) {
+        if jr_test(l_had) {
             mut l_nextLayerInterface := i64(0)
             _ = l_nextLayerInterface
             mut l_size := i64(jm_size_0(LayerManager__uget_list(this)))
@@ -88,27 +88,30 @@ fn LayerManager__m_update_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i6
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N71536 := true
-_ = jfirst_N71536
+                mut jfirst_N71548 := true
+_ = jfirst_N71548
                 for {
-                    if (!jfirst_N71536) {
+                    if (!jfirst_N71548) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71536 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N71548 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 l_nextLayerInterface = jm_get_1__hI(LayerManager__uget_list(this), l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getZP_0(l_layerInterface) > jm_getZP_0(l_nextLayerInterface))) {
+                if jr_test(jb(jm_getZP_0(l_layerInterface) > jm_getZP_0(l_nextLayerInterface))) {
                     jm_addAt_2__hIO__xint_AllBinaryLayer(LayerManager__uget_list(this), l_index, l_layerInterface)
                     if (jexc != 0) {
     break
     }
                     return 0
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -134,27 +137,30 @@ fn LayerManager__m_insert_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i6
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71938 := true
-_ = jfirst_N71938
+            mut jfirst_N71962 := true
+_ = jfirst_N71962
             for {
-                if (!jfirst_N71938) {
+                if (!jfirst_N71962) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71938 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71962 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_nextLayerInterface = jm_get_1__hI(LayerManager__uget_list(this), l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getZP_0(l_layerInterface) > jm_getZP_0(l_nextLayerInterface))) {
+            if jr_test(jb(jm_getZP_0(l_layerInterface) > jm_getZP_0(l_nextLayerInterface))) {
                 jm_appendAt_2__hOI__xAllBinaryLayer_int(this, l_layerInterface, l_index)
                 if (jexc != 0) {
     break
     }
                 return 0
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -256,23 +262,26 @@ fn LayerManager__m_paint_3__pOII__xGraphics_int_int(this: i64, p_g: i64, p_x: i6
             {
                 mut l_index := i64(jm_size_0(LayerManager__uget_list(this)))
             _ = l_index
-                mut jfirst_N73109 := true
-_ = jfirst_N73109
+                mut jfirst_N73151 := true
+_ = jfirst_N73151
                 for {
-                    jfirst_N73109 = false
-                    if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                    jfirst_N73151 = false
+                    if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                         break
                     }
                 l_comp = jr_aget(jgetf_objectArray(LayerManager__uget_list(this)), l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jb(l_comp != 0)) && jt(jm_isVisible_0(l_comp)))) {
+                if jr_test(jb(jt(jb(l_comp != 0)) && jt(jm_isVisible_0(l_comp)))) {
                     jm_paint_1__hO__xGraphics(l_comp, l_g)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {

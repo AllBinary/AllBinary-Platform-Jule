@@ -63,12 +63,12 @@ fn ParentInventoryTagHelper__m_isValid_2__pOO__xAny_Tag(this: i64, p_tagClass: i
     _ = l_tagClass
     mut l_parentTag := i64(p_parentTag)
     _ = l_parentTag
-        if jt(jb(l_parentTag == 0)) {
+        if jr_test(jb(l_parentTag == 0)) {
             jthrow(Exception__new_1(jr_str("Must have parent tag.")))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jnot((jb(jisa(jclass(l_parentTag), jcid_HelperTag))))) {
+        } else if jr_test(jnot((jb(jisa(jclass(l_parentTag), jcid_HelperTag))))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {

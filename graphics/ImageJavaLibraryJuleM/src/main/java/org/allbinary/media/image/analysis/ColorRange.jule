@@ -108,11 +108,14 @@ fn ColorRange__m_setMaxBlue_1__pI(this: i64, p_maxBlue: i64): i64 {
 fn ColorRange__m_isInRange_1__pO__xColor(this: i64, p_color: i64): i64 {
     mut l_color := i64(p_color)
     _ = l_color
-        if jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jm_getRed_0(l_color) >= jm_getMinRed_0(this))) && jt(jb(jm_getRed_0(l_color) <= jm_getMaxRed_0(this))))) && jt(jb(jm_getGreen_0(l_color) >= jm_getMinGreen_0(this))))) && jt(jb(jm_getGreen_0(l_color) <= jm_getMaxGreen_0(this))))) && jt(jb(jm_getBlue_0(l_color) >= jm_getMinBlue_0(this))))) && jt(jb(jm_getBlue_0(l_color) <= jm_getMaxBlue_0(this))))) {
+        if jr_test(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jm_getRed_0(l_color) >= jm_getMinRed_0(this))) && jt(jb(jm_getRed_0(l_color) <= jm_getMaxRed_0(this))))) && jt(jb(jm_getGreen_0(l_color) >= jm_getMinGreen_0(this))))) && jt(jb(jm_getGreen_0(l_color) <= jm_getMaxGreen_0(this))))) && jt(jb(jm_getBlue_0(l_color) >= jm_getMinBlue_0(this))))) && jt(jb(jm_getBlue_0(l_color) <= jm_getMaxBlue_0(this))))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ColorRange__m_toString_0(this: i64): i64 {

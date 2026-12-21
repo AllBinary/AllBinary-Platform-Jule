@@ -81,7 +81,7 @@ fn AbeClientInformation__m_init_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_isEmpty_1__hU(l_stringValidationUtil, jm_getLicenseId_0(this))) {
+            if jr_test(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(this))) {
                 mut l_NONE := i64(jr_str("No License Id"))
                 _ = l_NONE
                 jm_setLicenseId_1__hS(this, l_NONE)
@@ -89,12 +89,15 @@ fn AbeClientInformation__m_init_0(this: i64): i64 {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
     break
     }
-            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hU(jm_append_1__hS(StringMaker__new_0(), jr_str("Special Name: ")), jm_getSpecialName_0(this))), this, jgetf_CONSTRUCTOR(l_commonStrings))
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Special Name: ")), jm_getSpecialName_0(this))), this, jgetf_CONSTRUCTOR(l_commonStrings))
             if (jexc != 0) {
     break
     }

@@ -277,9 +277,12 @@ fn ProgressCanvas__m_endFromInitialLazyLoadingComplete_0(this: i64): i64 {
     return 0
 }
 fn ProgressCanvas__m_isInGame_0(this: i64): i64 {
-        if jt(jb(ProgressCanvas__uget_inGameProcessor(this) == ProgressCanvas__uget_IN_GAME_PROCESSOR(this))) {
+        if jr_test(jb(ProgressCanvas__uget_inGameProcessor(this) == ProgressCanvas__uget_IN_GAME_PROCESSOR(this))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn ProgressCanvas__m_endIfPaintedSinceStart_0(this: i64): i64 {
@@ -296,7 +299,7 @@ fn ProgressCanvas__m_addEarlyPortion_3__pISI(this: i64, p_value: i64, p_text: i6
         if (jexc != 0) {
     return 0
     }
-        jm_setValue_1__hU(ProgressCanvas__uget_gauge(this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(this)) / jf(jd2f(jl2d(l_value)))))))))
+        jm_setValue_1__hD(ProgressCanvas__uget_gauge(this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(this)) / jf(jd2f(jl2d(l_value)))))))))
         if (jexc != 0) {
     return 0
     }
@@ -317,7 +320,7 @@ fn ProgressCanvas__m_addPortion_3__pISI(this: i64, p_value: i64, p_text: i64, p_
         if (jexc != 0) {
     return 0
     }
-        jm_setValue_1__hU(ProgressCanvas__uget_gauge(this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(this)) / jf(jd2f(jl2d(l_value)))))))))
+        jm_setValue_1__hD(ProgressCanvas__uget_gauge(this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(this)) / jf(jd2f(jl2d(l_value)))))))))
         if (jexc != 0) {
     return 0
     }
@@ -328,17 +331,20 @@ fn ProgressCanvas__m_addNormalPortion_2__pIS(this: i64, p_value: i64, p_text: i6
     _ = l_value
     mut l_text := i64(p_text)
     _ = l_text
-        if jt(jb(ProgressCanvas__uget_text(this) != l_text)) {
+        if jr_test(jb(ProgressCanvas__uget_text(this) != l_text)) {
             PreLogUtil__s_put_3__hSOS(l_text, this, ProgressCanvas__uget_ADD_PORTION(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setText_1__hS(this, l_text)
         if (jexc != 0) {
     return 0
     }
-        jm_setValue_1__hU(ProgressCanvas__uget_gauge(this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(this)) / jf(jd2f(jl2d(l_value)))))))))
+        jm_setValue_1__hD(ProgressCanvas__uget_gauge(this), jd2f(jd(jf(jm_getValue_0(ProgressCanvas__uget_gauge(this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(this)) / jf(jd2f(jl2d(l_value)))))))))
         if (jexc != 0) {
     return 0
     }

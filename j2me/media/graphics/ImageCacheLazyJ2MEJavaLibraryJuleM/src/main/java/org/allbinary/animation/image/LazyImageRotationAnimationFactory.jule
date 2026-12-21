@@ -49,12 +49,15 @@ fn LazyImageRotationAnimationFactory__init_3(this: i64, p_layoutIndex: i64, p_as
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this)) == AnimationBehaviorFactory__s_getInstance_0())) {
+        if jr_test(jb(jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this)) == AnimationBehaviorFactory__s_getInstance_0())) {
             ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn LazyImageRotationAnimationFactory__new_3(p_layoutIndex: i64, p_associatedLazyAnimationId: i64, p_animationInterfaceFactoryInterface: i64): i64 {
@@ -70,15 +73,18 @@ fn LazyImageRotationAnimationFactory__new_3(p_layoutIndex: i64, p_associatedLazy
 fn LazyImageRotationAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
-        if jt(jm_isReady_0(jm_getImage_0(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this)))) {
+        if jr_test(jm_isReady_0(jm_getImage_0(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this)))) {
             jm_setInitialScale_1__hO(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this), LazyImageRotationAnimationFactory__uget_scaleProperties(this))
             if (jexc != 0) {
     return 0
     }
             return jm_getInstance_1__hI(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this), l_instanceId)
-        } else {
+        } else if jexc == 0 {
             return LazyImageRotationAnimation__new_5(LazyImageRotationAnimationFactory__uget_layoutIndex(this), l_instanceId, LazyImageRotationAnimationFactory__uget_scaleProperties(this), LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this), jm_getOrCreateInstance_0(jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this))))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn LazyImageRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {

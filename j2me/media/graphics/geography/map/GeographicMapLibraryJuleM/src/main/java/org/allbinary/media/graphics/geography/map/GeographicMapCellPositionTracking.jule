@@ -66,12 +66,15 @@ fn GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO__xBasicGeog
     _ = l_geographicMap
         mut l_geographicMapCellPosition := i64(GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))
         _ = l_geographicMapCellPosition
-        if jt(jb(l_geographicMapCellPosition != GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this))) {
+        if jr_test(jb(l_geographicMapCellPosition != GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this))) {
             GeographicMapCellPositionTracking__uset_currentCellType(this, jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(l_geographicMap, l_geographicMapCellPosition))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return GeographicMapCellPositionTracking__uget_currentCellType(this)
 }
 fn GeographicMapCellPositionTracking__m_updateStart_2__pOO__xAllBinaryGameCanvasInterface_AllBinaryLayer(this: i64, p_gameCanvasInterface: i64, p_layer: i64): i64 {
@@ -79,7 +82,7 @@ fn GeographicMapCellPositionTracking__m_updateStart_2__pOO__xAllBinaryGameCanvas
     _ = l_gameCanvasInterface
     mut l_layer := i64(p_layer)
     _ = l_layer
-        if jt(jb(l_gameCanvasInterface != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        if jr_test(jb(l_gameCanvasInterface != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             mut l_geographicMapCompositeInterface := i64(jm_getLayerManager_0(l_gameCanvasInterface))
             _ = l_geographicMapCompositeInterface
             if (jexc != 0) {
@@ -94,18 +97,27 @@ fn GeographicMapCellPositionTracking__m_updateStart_2__pOO__xAllBinaryGameCanvas
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition(this) != GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))) {
+            if jr_test(jb(GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition(this) != GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))) {
                 GeographicMapCellPositionTracking__uset_currentGeographicMapCellPosition(this, GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition(this))
                 return 1
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn GeographicMapCellPositionTracking__m_updateEnd_0(this: i64): i64 {
-        if jt(jb(GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this) != GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this))) {
+        if jr_test(jb(GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this) != GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this))) {
             GeographicMapCellPositionTracking__uset_previousGeographicMapCellPosition(this, GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn GeographicMapCellPositionTracking__m_getPreviousGeographicMapCellPosition_0(this: i64): i64 {

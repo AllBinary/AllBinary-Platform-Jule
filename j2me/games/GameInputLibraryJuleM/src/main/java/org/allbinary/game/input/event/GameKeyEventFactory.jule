@@ -60,12 +60,15 @@ fn GameKeyEventFactory__initFields(this: i64): i64 {
 }
 fn GameKeyEventFactory__s_getInstance_0(): i64 {
     GameKeyEventFactory__clinit()
-        if jt(jb(GameKeyEventFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(GameKeyEventFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return GameKeyEventFactory__sget_instance()
 }
 fn GameKeyEventFactory__init_0(this: i64): i64 {
@@ -100,21 +103,21 @@ fn GameKeyEventFactory__m_init_0(this: i64): i64 {
         {
             mut l_index := i64(GameKeyEventFactory__uget_MAX_SOURCES(this))
         _ = l_index
-            mut jfirst_N68434 := true
-_ = jfirst_N68434
+            mut jfirst_N68439 := true
+_ = jfirst_N68439
             for {
-                jfirst_N68434 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N68439 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             {
                 mut l_index2 := i64(l_size)
             _ = l_index2
-                mut jfirst_N68442 := true
-_ = jfirst_N68442
+                mut jfirst_N68447 := true
+_ = jfirst_N68447
                 for {
-                    jfirst_N68442 = false
-                    if (!jt(jb(jr_predec(&l_index2) >= 0))) {
+                    jfirst_N68447 = false
+                    if (!jr_test(jb(jr_predec(&l_index2) >= 0))) {
                         break
                     }
                 jr_aset(jr_aget(GameKeyEventFactory__uget_ARRAY(this), l_index), l_index2, GameKeyEvent__s_createEvent_3__hUII(jgetf_NULL_OBJECT(l_nullUtil), l_index, l_index2))

@@ -126,7 +126,7 @@ fn LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any(this: i64, p_classNa
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hO(l_stringBuffer, jm_getO_1__hO__xAny(this, l_exception))
+        jm_append_1__hS(l_stringBuffer, jm_getO_1__hO__xAny(this, l_exception))
         if (jexc != 0) {
     return 0
     }
@@ -175,7 +175,7 @@ fn LogFormatUtil__m_getF_2__pSS(this: i64, p_className: i64, p_functionName: i64
     _ = l_className
     mut l_functionName := i64(p_functionName)
     _ = l_functionName
-        if jt(jb(l_functionName == 0)) {
+        if jr_test(jb(l_functionName == 0)) {
             l_functionName = LogFormatUtil__uget_NONE(this)
         }
         mut l_stringBuffer := i64(StringMaker__new_0())
@@ -212,7 +212,7 @@ fn LogFormatUtil__m_getF_2__pSS(this: i64, p_className: i64, p_functionName: i64
 fn LogFormatUtil__m_getO_1__pO__xAny(this: i64, p_exception: i64): i64 {
     mut l_exception := i64(p_exception)
     _ = l_exception
-        if jt(jb(l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this)))) {
+        if jr_test(jb(l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this)))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -227,7 +227,7 @@ fn LogFormatUtil__m_getO_1__pO__xAny(this: i64, p_exception: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_exceptionAsString != 0)) {
+            if jr_test(jb(l_exceptionAsString != 0)) {
                 jm_append_1__hS(l_stringBuffer, l_exceptionAsString)
                 if (jexc != 0) {
     return 0
@@ -242,21 +242,27 @@ fn LogFormatUtil__m_getO_1__pO__xAny(this: i64, p_exception: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this)))) {
+            if jr_test(jb(l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this)))) {
                 jm_append_1__hS(l_stringBuffer, jm_getStackTrace_1__hO__xThrowable(LogFormatUtil__uget_exceptionUtil(this), l_exception))
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jgetf_NULL_STRING(LogFormatUtil__uget_stringUtil(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jm_toString_0(l_stringBuffer)
-        } else {
+        } else if jexc == 0 {
             return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

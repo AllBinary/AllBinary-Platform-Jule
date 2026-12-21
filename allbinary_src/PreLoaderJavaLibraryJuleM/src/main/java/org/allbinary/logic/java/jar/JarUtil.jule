@@ -65,21 +65,21 @@ fn JarUtil__m_show_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            for jt(1) {
+            for jr_test(1) {
                 mut l_entry := i64(jm_getNextJarEntry_0(l_jis))
                 _ = l_entry
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_entry != 0)) {
-                    if jt(jnot(jm_isDirectory_0(l_entry))) {
+                if jr_test(jb(l_entry != 0)) {
+                    if jr_test(jnot(jm_isDirectory_0(l_entry))) {
                         mut l_offset := i64(0)
                         _ = l_offset
                         mut l_i := i64(0)
                         _ = l_i
-                        for jt(jb((jasg(&l_i, jm_read_3__hAII__xbyteA_int_int(l_jis, l_cache, l_offset, ji(jr_alen(l_cache) - l_offset)))) != (-1))) {
+                        for jr_test(jb((jasg(&l_i, jm_read_3__hAII__xbyteA_int_int(l_jis, l_cache, l_offset, ji(jr_alen(l_cache) - l_offset)))) != (-1))) {
                             l_offset = ji(l_offset + l_i)
-                            if jt(jb(l_offset >= jr_alen(l_cache))) {
+                            if jr_test(jb(l_offset >= jr_alen(l_cache))) {
                                 mut l_newcache := i64(jr_newArray(ji(jr_alen(l_cache) + 1024)))
                                 _ = l_newcache
                                 if (jexc != 0) {
@@ -91,6 +91,9 @@ fn JarUtil__m_show_0(this: i64): i64 {
     }
                                 l_cache = l_newcache
                             }
+                            if (jexc != 0) {
+    break
+    }
                         }
                         if (jexc != 0) {
     break
@@ -109,6 +112,9 @@ fn JarUtil__m_show_0(this: i64): i64 {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 } else {
                     break
                 }

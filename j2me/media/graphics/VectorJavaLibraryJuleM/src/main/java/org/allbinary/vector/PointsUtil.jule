@@ -75,14 +75,14 @@ fn PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int(this: i64, p_points: i64, p_x
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N66026 := true
-_ = jfirst_N66026
+            mut jfirst_N66030 := true
+_ = jfirst_N66030
             for {
-                if (!jfirst_N66026) {
+                if (!jfirst_N66030) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66026 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N66030 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_size2 := i64(jr_alen(jr_aget(l_points, l_index)))
@@ -97,17 +97,17 @@ _ = jfirst_N66026
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N66152 := true
-_ = jfirst_N66152
+                mut jfirst_N66166 := true
+_ = jfirst_N66166
                 for {
-                    if (!jfirst_N66152) {
+                    if (!jfirst_N66166) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N66152 = false
-                    if (!jt(jb(l_index2 < l_size2))) {
+                    jfirst_N66166 = false
+                    if (!jr_test(jb(l_index2 < l_size2))) {
                         break
                     }
-                if jt(jb(jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 0) != 1000)) {
+                if jr_test(jb(jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 0) != 1000)) {
                     jr_aset(jr_aget(jr_aget(l_newPoints, l_index), l_index2), 0, ji(jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 0) + l_x))
                     if (jexc != 0) {
     break
@@ -116,7 +116,7 @@ _ = jfirst_N66152
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jr_aset(jr_aget(jr_aget(l_newPoints, l_index), l_index2), 0, 1000)
                     if (jexc != 0) {
     break
@@ -126,6 +126,9 @@ _ = jfirst_N66152
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -160,17 +163,17 @@ fn PointsUtil__m_adjust_3__pAII__xintAA_int_int(this: i64, p_points: i64, p_x: i
         {
             mut l_index2 := i64(0)
         _ = l_index2
-            mut jfirst_N67001 := true
-_ = jfirst_N67001
+            mut jfirst_N67084 := true
+_ = jfirst_N67084
             for {
-                if (!jfirst_N67001) {
+                if (!jfirst_N67084) {
                     l_index2 = ji(l_index2 + 1)
                 }
-                jfirst_N67001 = false
-                if (!jt(jb(l_index2 < jr_alen(l_points)))) {
+                jfirst_N67084 = false
+                if (!jr_test(jb(l_index2 < jr_alen(l_points)))) {
                     break
                 }
-            if jt(jb(jr_aget(jr_aget(l_points, l_index2), 0) != 1000)) {
+            if jr_test(jb(jr_aget(jr_aget(l_points, l_index2), 0) != 1000)) {
                 jr_aset(jr_aget(l_newPoints, l_index2), 0, ji(jr_aget(jr_aget(l_points, l_index2), 0) + l_x))
                 if (jexc != 0) {
     break
@@ -179,7 +182,7 @@ _ = jfirst_N67001
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jr_aset(jr_aget(l_newPoints, l_index2), 0, 1000)
                 if (jexc != 0) {
     break
@@ -189,6 +192,9 @@ _ = jfirst_N67001
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

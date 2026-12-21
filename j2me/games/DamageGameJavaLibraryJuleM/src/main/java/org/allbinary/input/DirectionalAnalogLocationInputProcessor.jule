@@ -132,7 +132,7 @@ fn DirectionalAnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLayerMan
         for {
             mut l_customGPoint := i64(0)
             _ = l_customGPoint
-            l_customGPoint = jm_getCustomGPoint_0(l_analogLocationInput)
+            l_customGPoint = jr_keep(l_customGPoint, jm_getCustomGPoint_0(l_analogLocationInput))
             if (jexc != 0) {
     break
     }
@@ -156,35 +156,35 @@ fn DirectionalAnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLayerMan
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_x < 0)) {
+            if jr_test(jb(l_x < 0)) {
                 jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_leftGameKeyEvent(this))), l_allbinaryLayerManager, DirectionalAnalogLocationInputProcessor__uget_leftGameKeyEvent(this), l_x)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_x > 0)) {
+            } else if jr_test(jb(l_x > 0)) {
                 jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_rightGameKeyEvent(this))), l_allbinaryLayerManager, DirectionalAnalogLocationInputProcessor__uget_rightGameKeyEvent(this), l_x)
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jb(l_y < 0)) {
+            if jr_test(jb(l_y < 0)) {
                 jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_downGameKeyEvent(this))), l_allbinaryLayerManager, DirectionalAnalogLocationInputProcessor__uget_downGameKeyEvent(this), l_y)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(l_y > 0)) {
+            } else if jr_test(jb(l_y > 0)) {
                 jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_upGameKeyEvent(this))), l_allbinaryLayerManager, DirectionalAnalogLocationInputProcessor__uget_upGameKeyEvent(this), l_y)
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jb(l_leftTrigger > 0)) {
+            if jr_test(jb(l_leftTrigger > 0)) {
                 jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_leftTriggerGameKeyEvent(this))), l_allbinaryLayerManager, DirectionalAnalogLocationInputProcessor__uget_leftTriggerGameKeyEvent(this), l_leftTrigger)
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jb(l_rightTrigger > 0)) {
+            if jr_test(jb(l_rightTrigger > 0)) {
                 jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_rightTriggerGameKeyEvent(this))), l_allbinaryLayerManager, DirectionalAnalogLocationInputProcessor__uget_rightTriggerGameKeyEvent(this), l_rightTrigger)
                 if (jexc != 0) {
     break

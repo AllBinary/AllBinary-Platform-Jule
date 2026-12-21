@@ -78,7 +78,7 @@ fn PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterfac
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_gatewayName))) {
+            if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_gatewayName))) {
                 mut l_paymentType := i64(jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName))
                 _ = l_paymentType
                 if (jexc != 0) {
@@ -89,8 +89,16 @@ fn PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterfac
                 if (jexc != 0) {
     break
     }
-                return jm_getInstance_2__hOO__xTransformInfoInterface_PaymentTransactionInterface(l_paymentProcessorInterfaceFactoryInterface, l_transformInfoInterface, l_paymentTransactionInterface)
+                mut jret_N71065 := i64(jm_getInstance_2__hOO__xTransformInfoInterface_PaymentTransactionInterface(l_paymentProcessorInterfaceFactoryInterface, l_transformInfoInterface, l_paymentTransactionInterface))
+_ = jret_N71065
+if (jexc != 0) {
+    break
+    }
+return jret_N71065
             }
+            if (jexc != 0) {
+    break
+    }
             jthrow(Exception__new_1(jr_str("Error Getting PaymentProcessorInterface")))
             if (jexc != 0) {
     break
@@ -101,7 +109,7 @@ fn PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterfac
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
@@ -112,6 +120,9 @@ _ = l_e
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0

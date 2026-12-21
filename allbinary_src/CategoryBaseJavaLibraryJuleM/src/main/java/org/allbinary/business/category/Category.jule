@@ -70,12 +70,15 @@ fn Category__init_1(this: i64, p_categoryPropertiesFactoryInterface: i64): i64 {
         return 0
     }
     Category__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(Category__uget_logUtil(this), jgetf_CONSTRUCTOR(Category__uget_commonStrings(this)), this, jr_str("Category(CategoryPropertiesFactoryInterface)"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         Category__uset_categoryPropertiesInterface(this, jm_getInstance_0(l_categoryPropertiesFactoryInterface))
         if (jexc != 0) {
     return 0
@@ -184,7 +187,7 @@ fn Category__m_getRootFilePath_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isRoot_0(jm_getProperties_0(l_categoryInterface))) {
+        if jr_test(jm_isRoot_0(jm_getProperties_0(l_categoryInterface))) {
             mut l_rootCategoryPropertiesInterface := i64(jm_getProperties_0(l_categoryInterface))
             _ = l_rootCategoryPropertiesInterface
             if (jexc != 0) {
@@ -195,6 +198,9 @@ fn Category__m_getRootFilePath_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_rootAbPath
 }
 fn Category__m_getFilePath_0(this: i64): i64 {
@@ -227,12 +233,15 @@ fn Category__m_addChild_1__pO__xCategoryInterface(this: i64, p_categoryInterface
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(Category__uget_logUtil(this), jr_str("adding"), this, jr_str("addChild"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_childCategoryHierarchyInterface := i64(jm_getHierarchy_0(l_categoryInterface))
         _ = l_childCategoryHierarchyInterface
         if (jexc != 0) {
@@ -277,17 +286,17 @@ fn Category__m_removeChild_1__pO__xCategoryInterface(this: i64, p_categoryInterf
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75770 := true
-_ = jfirst_N75770
+            mut jfirst_N75787 := true
+_ = jfirst_N75787
             for {
-                if (!jfirst_N75770) {
+                if (!jfirst_N75787) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75770 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75787 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            if jt(jb(Category__uget_CATEGORY(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
+            if jr_test(jb(Category__uget_CATEGORY(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
                 mut l_anyType := i64(jm_get_1__hI(Category__uget_childCategoryVector(this), l_index))
                 _ = l_anyType
                 if (jexc != 0) {
@@ -295,14 +304,20 @@ _ = jfirst_N75770
     }
                 mut l_currentCategoryInterface := i64(l_anyType)
                 _ = l_currentCategoryInterface
-                if jt(jb(jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_currentCategoryInterface)), jm_getValue_0(jm_getProperties_0(l_categoryInterface))) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_currentCategoryInterface)), jm_getValue_0(jm_getProperties_0(l_categoryInterface))) == 0)) {
                     jm_add_1__hO__xCategoryInterface(l_removalVector, l_currentCategoryInterface)
                     if (jexc != 0) {
     break
     }
                     l_bool_return = 1
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -325,14 +340,14 @@ fn Category__m_removal_1__pO__xBasicArrayList(this: i64, p_removalVector: i64): 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76274 := true
-_ = jfirst_N76274
+            mut jfirst_N76308 := true
+_ = jfirst_N76308
             for {
-                if (!jfirst_N76274) {
+                if (!jfirst_N76308) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76274 = false
-                if (!jt(jb(l_index < l_removalSize))) {
+                jfirst_N76308 = false
+                if (!jr_test(jb(l_index < l_removalSize))) {
                     break
                 }
             mut l_anyType := i64(jm_get_1__hI(l_removalVector, l_index))
@@ -345,11 +360,11 @@ _ = jfirst_N76274
             if (jexc != 0) {
     break
     }
-            jm_remove_1__hI(Category__uget_typeVector(this), l_objectIndex)
+            jm_remove_1__hO(Category__uget_typeVector(this), Integer__s_valueOf_1__hI(l_objectIndex))
             if (jexc != 0) {
     break
     }
-            jm_remove_1__hI(Category__uget_childCategoryVector(this), l_objectIndex)
+            jm_remove_1__hO(Category__uget_childCategoryVector(this), Integer__s_valueOf_1__hI(l_objectIndex))
             if (jexc != 0) {
     break
     }
@@ -378,14 +393,14 @@ fn Category__m_removeDuplicateChild_1__pO__xCategoryInterface(this: i64, p_categ
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76694 := true
-_ = jfirst_N76694
+            mut jfirst_N76764 := true
+_ = jfirst_N76764
             for {
-                if (!jfirst_N76694) {
+                if (!jfirst_N76764) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76694 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N76764 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_anyType := i64(jm_get_1__hI(Category__uget_childCategoryVector(this), l_index))
@@ -393,10 +408,10 @@ _ = jfirst_N76694
             if (jexc != 0) {
     break
     }
-            if jt(jb(Category__uget_PROPERTIES(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
+            if jr_test(jb(Category__uget_PROPERTIES(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
                 mut l_categoryPropertiesInterface := i64(l_anyType)
                 _ = l_categoryPropertiesInterface
-                if jt(jb(jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_categoryInterface)), jm_getValue_0(l_categoryPropertiesInterface)) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_categoryInterface)), jm_getValue_0(l_categoryPropertiesInterface)) == 0)) {
                     jm_add_1__hO__xCategoryPropertiesInterface(l_removalVector, l_categoryPropertiesInterface)
                     if (jexc != 0) {
     break
@@ -404,7 +419,10 @@ _ = jfirst_N76694
                     l_bool_return = 1
                     break
                 }
-            } else if jt(jb(Category__uget_CATEGORY(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
+                if (jexc != 0) {
+    break
+    }
+            } else if jr_test(jb(Category__uget_CATEGORY(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
                 mut l_existingCategoryInterface := i64(l_anyType)
                 _ = l_existingCategoryInterface
                 mut l_categoryPropertiesInterface := i64(jm_getProperties_0(l_existingCategoryInterface))
@@ -412,7 +430,7 @@ _ = jfirst_N76694
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_categoryInterface)), jm_getValue_0(l_categoryPropertiesInterface)) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_categoryInterface)), jm_getValue_0(l_categoryPropertiesInterface)) == 0)) {
                     jm_add_1__hO__xCategoryInterface(l_removalVector, l_existingCategoryInterface)
                     if (jexc != 0) {
     break
@@ -420,7 +438,13 @@ _ = jfirst_N76694
                     l_bool_return = 1
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -433,17 +457,23 @@ _ = jfirst_N76694
         return l_bool_return
 }
 fn Category__m_isLeaf_0(this: i64): i64 {
-        if jt(jb(Category__uget_childCategoryVector(this) == 0)) {
+        if jr_test(jb(Category__uget_childCategoryVector(this) == 0)) {
             jthrow(Exception__new_1(jr_str("Category Error")))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_size_0(Category__uget_childCategoryVector(this)) == 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_size_0(Category__uget_childCategoryVector(this)) == 0)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Category__m_getProperties_0(this: i64): i64 {
@@ -465,9 +495,12 @@ fn Category__m_setHierarchy_1__pO__xCategoryHierarchyInterface(this: i64, p_cate
     return 0
 }
 fn Category__m_isValid_0(this: i64): i64 {
-        if jt(jnot(jm_booleanValue_0(jm_isValid_0(Category__uget_categoryPropertiesInterface(this))))) {
-            return 0
+        if jr_test(jnot(jm_booleanValue_0(jm_isValid_0(Category__uget_categoryPropertiesInterface(this))))) {
+            return Boolean__s_valueOf_1__hZ(0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_size := i64(jm_size_0(Category__uget_childCategoryVector(this)))
         _ = l_size
         if (jexc != 0) {
@@ -476,14 +509,14 @@ fn Category__m_isValid_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N77916 := true
-_ = jfirst_N77916
+            mut jfirst_N78017 := true
+_ = jfirst_N78017
             for {
-                if (!jfirst_N77916) {
+                if (!jfirst_N78017) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77916 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N78017 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_anyType := i64(jm_get_1__hI(Category__uget_childCategoryVector(this), l_index))
@@ -491,25 +524,34 @@ _ = jfirst_N77916
             if (jexc != 0) {
     break
     }
-            if jt(jb(Category__uget_PROPERTIES(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
+            if jr_test(jb(Category__uget_PROPERTIES(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
                 mut l_categoryPropertiesInterface := i64(l_anyType)
                 _ = l_categoryPropertiesInterface
-                if jt(jnot(jm_booleanValue_0(jm_isValid_0(l_categoryPropertiesInterface)))) {
-                    return 0
+                if jr_test(jnot(jm_booleanValue_0(jm_isValid_0(l_categoryPropertiesInterface)))) {
+                    return Boolean__s_valueOf_1__hZ(0)
                 }
-            } else if jt(jb(Category__uget_CATEGORY(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
+                if (jexc != 0) {
+    break
+    }
+            } else if jr_test(jb(Category__uget_CATEGORY(this) == jm_get_1__hI(Category__uget_typeVector(this), l_index))) {
                 mut l_categoryInterface := i64(l_anyType)
                 _ = l_categoryInterface
-                if jt(jnot(jm_booleanValue_0(jm_isValid_0(l_categoryInterface)))) {
-                    return 0
+                if jr_test(jnot(jm_booleanValue_0(jm_isValid_0(l_categoryInterface)))) {
+                    return Boolean__s_valueOf_1__hZ(0)
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
     return 0
     }
-        return 1
+        return Boolean__s_valueOf_1__hZ(1)
 }
 fn Category__m_toValidationInfoDoc_0(this: i64): i64 {
         return 0
@@ -543,7 +585,7 @@ fn Category__m_toVector_0(this: i64): i64 {
         return l_categoryVector
 }
 fn Category__m_log_0(this: i64): i64 {
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -578,6 +620,9 @@ fn Category__m_log_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

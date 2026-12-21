@@ -68,11 +68,14 @@ fn ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean(this: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isOverScan_0(l_operatingSystem)) {
+        if jr_test(jm_isOverScan_0(l_operatingSystem)) {
             return OverScanColorFillPaintable__new_1(l_basicColor)
-        } else {
+        } else if jexc == 0 {
             return ColorFillPaintable__new_1(l_basicColor)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

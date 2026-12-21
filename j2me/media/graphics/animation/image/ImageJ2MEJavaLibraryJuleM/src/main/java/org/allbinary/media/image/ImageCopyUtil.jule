@@ -96,30 +96,36 @@ fn ImageCopyUtil__m_createImageForRotation_1__pO__xImage(this: i64, p_originalIm
 fn ImageCopyUtil__m_createImage_1__pO__xImage(this: i64, p_originalImage: i64): i64 {
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
-        if jt(jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features(this), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this))))) {
+        if jr_test(jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features(this), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this))))) {
             jm_put_4__hSOSO(ImageCopyUtil__uget_logUtil(this), ImageCopyUtil__uget_NO_COPY(this), this, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this)), Exception__new_0())
             if (jexc != 0) {
     return 0
     }
             return l_originalImage
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_image := i64(jm_createImageWH_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage)))
         _ = l_image
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageCopyUtil__uget_anchor(this))
             if (jexc != 0) {
     return 0
     }
             return l_image
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_originalImage: i64, p_canvasScale: i64, p_resize: i64): i64 {
@@ -129,13 +135,16 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
     _ = l_canvasScale
     mut l_resize := i64(p_resize)
     _ = l_resize
-        if jt(jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features(this), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this))))) {
+        if jr_test(jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features(this), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this))))) {
             jm_put_4__hSOSO(ImageCopyUtil__uget_logUtil(this), ImageCopyUtil__uget_NO_COPY(this), this, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this)), Exception__new_0())
             if (jexc != 0) {
     return 0
     }
             return l_originalImage
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_newWidth := i64(jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getWidth_0(l_originalImage)))) * jf(l_canvasScale))))))
         _ = l_newWidth
         if (jexc != 0) {
@@ -146,11 +155,11 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(l_resize) {
-            if jt(jb(l_newWidth < l_newHeight)) {
+        if jr_test(l_resize) {
+            if jr_test(jb(l_newWidth < l_newHeight)) {
                 l_newWidth = l_newHeight
             }
-            if jt(jb(l_newHeight < l_newWidth)) {
+            if jr_test(jb(l_newHeight < l_newWidth)) {
                 l_newHeight = l_newWidth
             }
         }
@@ -159,7 +168,7 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             mut l_halfWidthDelta := i64(jidiv((ji(l_newWidth - jm_getWidth_0(l_originalImage))), 2))
             _ = l_halfWidthDelta
             if (jexc != 0) {
@@ -180,12 +189,15 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
     return 0
     }
             return l_image
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

@@ -93,10 +93,13 @@ fn AllMotionRecognizer__m_processStartMotionEvent_4__pIIII(this: i64, p_x: i64, 
     _ = l_deviceId
     mut l_modifiers := i64(p_modifiers)
     _ = l_modifiers
-        if jt(jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this), l_x, l_y, l_deviceId)) {
+        if jr_test(jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this), l_x, l_y, l_deviceId)) {
             AllMotionRecognizer__uset_touchButtonProcessing(this, 1)
         }
-        if jt(jnot(AllMotionRecognizer__uget_touchButtonProcessing(this))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(AllMotionRecognizer__uget_touchButtonProcessing(this))) {
             mut l_point := i64(jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool()))
             _ = l_point
             if (jexc != 0) {
@@ -115,6 +118,9 @@ fn AllMotionRecognizer__m_processStartMotionEvent_4__pIIII(this: i64, p_x: i64, 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllMotionRecognizer__m_processEndMotionEvent_4__pIIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64, p_modifiers: i64): i64 {
@@ -126,9 +132,12 @@ fn AllMotionRecognizer__m_processEndMotionEvent_4__pIIII(this: i64, p_x: i64, p_
     _ = l_deviceId
     mut l_modifiers := i64(p_modifiers)
     _ = l_modifiers
-        if jt(jm_releaseTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this), l_x, l_y, l_deviceId)) {
+        if jr_test(jm_releaseTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this), l_x, l_y, l_deviceId)) {
         }
-        if jt(jnot(AllMotionRecognizer__uget_touchButtonProcessing(this))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(AllMotionRecognizer__uget_touchButtonProcessing(this))) {
             mut l_point := i64(jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool()))
             _ = l_point
             if (jexc != 0) {
@@ -147,9 +156,15 @@ fn AllMotionRecognizer__m_processEndMotionEvent_4__pIIII(this: i64, p_x: i64, p_
     return 0
     }
         }
-        if jt(AllMotionRecognizer__uget_touchButtonProcessing(this)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(AllMotionRecognizer__uget_touchButtonProcessing(this)) {
             AllMotionRecognizer__uset_touchButtonProcessing(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64, p_modifiers: i64): i64 {
@@ -161,13 +176,16 @@ fn AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII(this: i64, p_x: i64
     _ = l_deviceId
     mut l_modifiers := i64(p_modifiers)
     _ = l_modifiers
-        if jt(AllMotionRecognizer__uget_touchButtonProcessing(this)) {
+        if jr_test(AllMotionRecognizer__uget_touchButtonProcessing(this)) {
             jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this), l_x, l_y, l_deviceId)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jnot(AllMotionRecognizer__uget_touchButtonProcessing(this))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(AllMotionRecognizer__uget_touchButtonProcessing(this))) {
             mut l_point := i64(jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool()))
             _ = l_point
             if (jexc != 0) {
@@ -186,6 +204,9 @@ fn AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII(this: i64, p_x: i64
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64, p_modifiers: i64): i64 {
@@ -197,7 +218,7 @@ fn AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII(this: i64, p_x: i64, 
     _ = l_deviceId
     mut l_modifiers := i64(p_modifiers)
     _ = l_modifiers
-        if jt(jb(jt(jb(l_x != AllMotionRecognizer__uget_lastX(this))) || jt(jb(l_y != AllMotionRecognizer__uget_lastY(this))))) {
+        if jr_test(jb(jt(jb(l_x != AllMotionRecognizer__uget_lastX(this))) || jt(jb(l_y != AllMotionRecognizer__uget_lastY(this))))) {
             AllMotionRecognizer__uset_lastX(this, l_x)
             AllMotionRecognizer__uset_lastY(this, l_y)
             mut l_point := i64(jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool()))
@@ -218,6 +239,9 @@ fn AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII(this: i64, p_x: i64, 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64, p_modifiers: i64): i64 {

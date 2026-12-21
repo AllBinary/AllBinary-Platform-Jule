@@ -103,7 +103,7 @@ fn CustomTextAnimation__m_setScale_2__pDD(this: i64, p_scaleX: i64, p_scaleY: i6
     _ = l_scaleX
     mut l_scaleY := i64(p_scaleY)
     _ = l_scaleY
-        if jt(jb(jf(l_scaleX) != jf(l_scaleY))) {
+        if jr_test(jb(jf(l_scaleX) != jf(l_scaleY))) {
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
     return 0
@@ -130,7 +130,7 @@ fn CustomTextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListene
 fn CustomTextAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
     mut l_text := i64(p_text)
     _ = l_text
-        if jt(jb(CustomTextAnimation__uget_lastText(this) != l_text)) {
+        if jr_test(jb(CustomTextAnimation__uget_lastText(this) != l_text)) {
             CustomTextAnimation__uset_hasChanged(this, 1)
             CustomTextAnimation__uset_lastText(this, l_text)
             TextAnimation__m_setText_1__hS(this, l_text)
@@ -138,19 +138,25 @@ fn CustomTextAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CustomTextAnimation__m_getText_0(this: i64): i64 {
         return CustomTextAnimation__uget_lastText(this)
 }
 fn CustomTextAnimation__m_getWidth_0(this: i64): i64 {
-        if jt(CustomTextAnimation__uget_hasChanged(this)) {
-            CustomTextAnimation__uset_textWidth(this, jm_stringWidth_1__hU(CustomTextAnimation__uget_font(this), jr_aget(CustomTextAnimation__uget_textArrayP(this), 0)))
+        if jr_test(CustomTextAnimation__uget_hasChanged(this)) {
+            CustomTextAnimation__uset_textWidth(this, jm_stringWidth_1__hS(CustomTextAnimation__uget_font(this), jr_aget(CustomTextAnimation__uget_textArrayP(this), 0)))
             if (jexc != 0) {
     return 0
     }
             CustomTextAnimation__uset_hasChanged(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return CustomTextAnimation__uget_textWidth(this)
 }
 fn CustomTextAnimation__m_getFontHeight_0(this: i64): i64 {

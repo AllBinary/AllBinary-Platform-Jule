@@ -67,12 +67,15 @@ fn ImageCaptionIndexedAnimationFactory__init_11(this: i64, p_captionImage: i64, 
         return 0
     }
     ImageCaptionIndexedAnimationFactory__initFields(this)
-        if jt(jb(l_animationBehaviorFactory == AnimationBehaviorFactory__s_getInstance_0())) {
+        if jr_test(jb(l_animationBehaviorFactory == AnimationBehaviorFactory__s_getInstance_0())) {
             ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         ImageCaptionIndexedAnimationFactory__uset_captionImage(this, l_captionImage)
         ImageCaptionIndexedAnimationFactory__uset_spriteMovieImage(this, l_spriteMovieImage)
         ImageCaptionIndexedAnimationFactory__uset_frameWidth(this, l_frameWidth)
@@ -124,7 +127,7 @@ fn ImageCaptionIndexedAnimationFactory__m_getInstance_1__pI(this: i64, p_instanc
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_player == 0)) {
+        if jr_test(jb(l_player == 0)) {
             jthrow(Exception__new_1(jr_str("Sound Was not Initialized")))
             if (jexc != 0) {
     return 0

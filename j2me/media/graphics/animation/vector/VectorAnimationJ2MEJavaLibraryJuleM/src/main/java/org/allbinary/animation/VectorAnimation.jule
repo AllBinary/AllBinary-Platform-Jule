@@ -53,14 +53,14 @@ fn VectorAnimation__s_createVectorAnimation_3__pAOO(p_currentPoints2: i64, p_bas
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69151 := true
-_ = jfirst_N69151
+            mut jfirst_N69156 := true
+_ = jfirst_N69156
             for {
-                if (!jfirst_N69151) {
+                if (!jfirst_N69156) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69151 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N69156 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(jr_aget(jr_aget(l_currentPoints, 0), l_index), 0, jr_aget(jr_aget(l_currentPoints2, l_index), 0))
@@ -115,14 +115,17 @@ fn VectorAnimation__m_setBasicColorP_1__pO__xBasicColor(this: i64, p_basicColor:
     _ = l_basicColor
         mut l_changed := i64(0)
         _ = l_changed
-        if jt(jb(jt(jb(jm_getBasicColorP_0(this) == 0)) || jt(jb(jm_intValue_0(jm_getBasicColorP_0(this)) != jm_intValue_0(l_basicColor))))) {
+        if jr_test(jb(jt(jb(jm_getBasicColorP_0(this) == 0)) || jt(jb(jm_intValue_0(jm_getBasicColorP_0(this)) != jm_intValue_0(l_basicColor))))) {
             l_changed = 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         IndexedAnimation__m_setBasicColorP_1__hO__xBasicColor(this, l_basicColor)
         if (jexc != 0) {
     return 0
     }
-        if jt(l_changed) {
+        if jr_test(l_changed) {
             jm_updateModifiers_0(this)
             if (jexc != 0) {
     return 0
@@ -135,14 +138,17 @@ fn VectorAnimation__m_changeBasicColor_1__pO__xBasicColor(this: i64, p_basicColo
     _ = l_basicColor
         mut l_changed := i64(0)
         _ = l_changed
-        if jt(jb(jt(jb(jm_getChangeBasicColor_0(this) == 0)) || jt(jb(jm_intValue_0(jm_getChangeBasicColor_0(this)) != jm_intValue_0(l_basicColor))))) {
+        if jr_test(jb(jt(jb(jm_getChangeBasicColor_0(this) == 0)) || jt(jb(jm_intValue_0(jm_getChangeBasicColor_0(this)) != jm_intValue_0(l_basicColor))))) {
             l_changed = 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         IndexedAnimation__m_changeBasicColor_1__hO__xBasicColor(this, l_basicColor)
         if (jexc != 0) {
     return 0
     }
-        if jt(l_changed) {
+        if jr_test(l_changed) {
             jm_updateModifiers_0(this)
             if (jexc != 0) {
     return 0
@@ -155,14 +161,17 @@ fn VectorAnimation__m_setAlpha_1__pI(this: i64, p_alpha: i64): i64 {
     _ = l_alpha
         mut l_changed := i64(0)
         _ = l_changed
-        if jt(jb(VectorAnimation__uget_alphaP(this) != l_alpha)) {
+        if jr_test(jb(VectorAnimation__uget_alphaP(this) != l_alpha)) {
             l_changed = 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         IndexedAnimation__m_setAlpha_1__hI(this, l_alpha)
         if (jexc != 0) {
     return 0
     }
-        if jt(l_changed) {
+        if jr_test(l_changed) {
             jm_updateModifiers_0(this)
             if (jexc != 0) {
     return 0
@@ -240,24 +249,24 @@ fn VectorAnimation__m_paintVectors_3__pOII__xGraphics_int_int(this: i64, p_graph
             _ = l_size
             mut l_index := i64(ji(l_size - 2))
             _ = l_index
-            for jt(jb(jr_predec(&l_index) >= 0)) {
-                l_nextPoint = jr_aget(l_currentPointsFrame, l_index)
+            for jr_test(jb(jr_predec(&l_index) >= 0)) {
+                l_nextPoint = jr_keep(l_nextPoint, jr_aget(l_currentPointsFrame, l_index))
                 if (jexc != 0) {
     break
     }
-                l_point = jr_aget(l_currentPointsFrame, ji(l_index + 1))
+                l_point = jr_keep(l_point, jr_aget(l_currentPointsFrame, ji(l_index + 1)))
                 if (jexc != 0) {
     break
     }
-                l_nextPointX = jr_aget(l_nextPoint, 0)
+                l_nextPointX = jr_keep(l_nextPointX, jr_aget(l_nextPoint, 0))
                 if (jexc != 0) {
     break
     }
-                l_nextPointY = jr_aget(l_nextPoint, 1)
+                l_nextPointY = jr_keep(l_nextPointY, jr_aget(l_nextPoint, 1))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_nextPointX != 1000)) {
+                if jr_test(jb(l_nextPointX != 1000)) {
                     jm_drawLine_4__hIIII(l_graphics, ji(jr_aget(l_point, 0) + l_x), ji(jr_aget(l_point, 1) + l_y), ji(l_nextPointX + l_x), ji(l_nextPointY + l_y))
                     if (jexc != 0) {
     break

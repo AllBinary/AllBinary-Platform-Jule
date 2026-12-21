@@ -158,14 +158,14 @@ fn AbBasicCrypt__m_encrypt_1__pA__xbyteA(this: i64, p_array: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69550 := true
-_ = jfirst_N69550
+                mut jfirst_N69577 := true
+_ = jfirst_N69577
                 for {
-                    if (!jfirst_N69550) {
+                    if (!jfirst_N69577) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69550 = false
-                    if (!jt(jb(l_index < jr_alen(l_ivArray)))) {
+                    jfirst_N69577 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_ivArray)))) {
                         break
                     }
                 jr_aset(l_result, l_index, jr_aget(l_ivArray, l_index))
@@ -180,14 +180,14 @@ _ = jfirst_N69550
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69685 := true
-_ = jfirst_N69685
+                mut jfirst_N69725 := true
+_ = jfirst_N69725
                 for {
-                    if (!jfirst_N69685) {
+                    if (!jfirst_N69725) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69685 = false
-                    if (!jt(jb(l_index < jr_alen(l_encrypted)))) {
+                    jfirst_N69725 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_encrypted)))) {
                         break
                     }
                 jr_aset(l_result, ji(l_index + jr_alen(l_ivArray)), jr_aget(l_encrypted, l_index))
@@ -232,14 +232,14 @@ fn AbBasicCrypt__m_decrypt_1__pA__xbyteA(this: i64, p_array: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N70097 := true
-_ = jfirst_N70097
+                mut jfirst_N70156 := true
+_ = jfirst_N70156
                 for {
-                    if (!jfirst_N70097) {
+                    if (!jfirst_N70156) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70097 = false
-                    if (!jt(jb(l_index < 8))) {
+                    jfirst_N70156 = false
+                    if (!jr_test(jb(l_index < 8))) {
                         break
                     }
                 jr_aset(l_ivArray, l_index, jr_aget(l_array, l_index))
@@ -263,14 +263,14 @@ _ = jfirst_N70097
             {
                 mut l_index := i64(jr_alen(l_ivArray))
             _ = l_index
-                mut jfirst_N70359 := true
-_ = jfirst_N70359
+                mut jfirst_N70438 := true
+_ = jfirst_N70438
                 for {
-                    if (!jfirst_N70359) {
+                    if (!jfirst_N70438) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70359 = false
-                    if (!jt(jb(l_index < jr_alen(l_array)))) {
+                    jfirst_N70438 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_array)))) {
                         break
                     }
                 jr_aset(l_result, ji(l_index - jr_alen(l_ivArray)), jr_aget(l_array, l_index))

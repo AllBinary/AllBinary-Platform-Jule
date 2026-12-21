@@ -87,7 +87,7 @@ fn CustomUriResolver__m_resolve_2__pSS(this: i64, p_href: i64, p_base: i64): i64
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                 if (jexc != 0) {
     break
@@ -137,7 +137,15 @@ fn CustomUriResolver__m_resolve_2__pSS(this: i64, p_href: i64, p_base: i64): i64
     break
     }
             }
-            return StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath))
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N70952 := i64(StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath)))
+_ = jret_N70952
+if (jexc != 0) {
+    break
+    }
+return jret_N70952
         }
         if (jexc != 0 && (jr_catch(jcid_TransformerException))) {
             mut l_e := i64(jexc)

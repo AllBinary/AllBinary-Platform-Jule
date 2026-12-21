@@ -67,12 +67,15 @@ fn AnalogControllerConfigurationEventHandler__new_0(): i64 {
 fn AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface(this: i64, p_analogControllerConfigurationEventListenerInterface: i64): i64 {
     mut l_analogControllerConfigurationEventListenerInterface := i64(p_analogControllerConfigurationEventListenerInterface)
     _ = l_analogControllerConfigurationEventListenerInterface
-        if jt(jnot(jm_contains_1__hO__xAnalogControllerConfigurationEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list(this), l_analogControllerConfigurationEventListenerInterface))) {
+        if jr_test(jnot(jm_contains_1__hO__xAnalogControllerConfigurationEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list(this), l_analogControllerConfigurationEventListenerInterface))) {
             jm_add_1__hO__xAnalogControllerConfigurationEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list(this), l_analogControllerConfigurationEventListenerInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AnalogControllerConfigurationEventHandler__m_removeAllListeners_0(this: i64): i64 {
@@ -105,11 +108,11 @@ fn AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO__xAllBinaryEvent
         {
             mut l_index := i64(jm_size_0(AnalogControllerConfigurationEventHandler__uget_list(this)))
         _ = l_index
-            mut jfirst_N67668 := true
-_ = jfirst_N67668
+            mut jfirst_N67672 := true
+_ = jfirst_N67672
             for {
-                jfirst_N67668 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N67672 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             for {

@@ -82,12 +82,15 @@ fn TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0(this: i
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(TransformInfoPropertiesDocument__uget_logUtil(this), jr_concat(jr_str("Size: "), jr_strOfLong(jm_size_0(l_transformInfoNodeVector))), this, jr_str("toTransformInfoPropertiesHashMap()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_size := i64(jm_size_0(l_transformInfoNodeVector))
             _ = l_size
             if (jexc != 0) {
@@ -100,21 +103,21 @@ fn TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0(this: i
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N73812 := true
-_ = jfirst_N73812
+                mut jfirst_N73819 := true
+_ = jfirst_N73819
                 for {
-                    if (!jfirst_N73812) {
+                    if (!jfirst_N73819) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N73812 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N73819 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
-                l_node = jm_get_1__hI(l_transformInfoNodeVector, l_index)
+                l_node = jr_keep(l_node, jm_get_1__hI(l_transformInfoNodeVector, l_index))
                 if (jexc != 0) {
     break
     }
-                l_transformInfoProperties = jm_getInstance_1__hO__xNode(TransformInfoPropertiesFactory__s_getInstance_0(), l_node)
+                l_transformInfoProperties = jr_keep(l_transformInfoProperties, jm_getInstance_1__hO__xNode(TransformInfoPropertiesFactory__s_getInstance_0(), l_node))
                 if (jexc != 0) {
     break
     }
@@ -133,7 +136,7 @@ _ = jfirst_N73812
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
@@ -144,6 +147,9 @@ _ = l_e
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

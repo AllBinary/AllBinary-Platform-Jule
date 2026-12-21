@@ -74,12 +74,15 @@ fn UserEmailEventListenerModule__m_onEmailSendFailure_1__pO__xEmailEvent(this: i
 fn UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent(this: i64, p_emailEvent: i64): i64 {
     mut l_emailEvent := i64(p_emailEvent)
     _ = l_emailEvent
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(UserEmailEventListenerModule__uget_logUtil(this), jr_concat(jr_str("Add Email To Que For Sending: "), jm_toString_0(l_emailEvent)), this, jr_str("onEmailSendRequest"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_to := i64(jm_getMainEmail_0(UserEmailEventListenerModule__uget_userInterface(this)))
         _ = l_to
         if (jexc != 0) {

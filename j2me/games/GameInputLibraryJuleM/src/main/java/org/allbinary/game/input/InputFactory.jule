@@ -68,12 +68,15 @@ fn InputFactory__initFields(this: i64): i64 {
 }
 fn InputFactory__s_getInstance_0(): i64 {
     InputFactory__clinit()
-        if jt(jb(InputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(InputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             InputFactory__sset_instance(InputFactory__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return InputFactory__sget_instance()
 }
 fn InputFactory__init_0(this: i64): i64 {
@@ -87,14 +90,14 @@ fn InputFactory__init_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68488 := true
-_ = jfirst_N68488
+            mut jfirst_N68495 := true
+_ = jfirst_N68495
             for {
-                if (!jfirst_N68488) {
+                if (!jfirst_N68495) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68488 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N68495 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(InputFactory__uget_inputIntegerArray(this), l_index, InputFactory__uget_NO_INPUT(this))
@@ -132,16 +135,19 @@ fn InputFactory__m_add_2__pIO__xint_Input(this: i64, p_id: i64, p_input: i64): i
 fn InputFactory__m_getInstanceById_1__pI(this: i64, p_id: i64): i64 {
     mut l_id := i64(p_id)
     _ = l_id
-        if jt(jb(l_id < 0)) {
+        if jr_test(jb(l_id < 0)) {
             l_id = ji(0 - l_id)
         }
-        if jt(jb(l_id > jr_alen(InputFactory__uget_inputIntegerArray(this)))) {
+        if jr_test(jb(l_id > jr_alen(InputFactory__uget_inputIntegerArray(this)))) {
             jm_putF_3__hSOS(InputFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Warning id: ")), l_id)), this, jgetf_GET_INSTANCE(InputFactory__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
             return InputFactory__uget_NO_INPUT(this)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jr_aget(InputFactory__uget_inputIntegerArray(this), l_id)
 }
 

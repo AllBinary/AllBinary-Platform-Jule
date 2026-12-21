@@ -71,9 +71,12 @@ fn LapInfo__m_getTotalLaps_0(this: i64): i64 {
         return LapInfo__uget_totalLaps(this)
 }
 fn LapInfo__m_isDone_0(this: i64): i64 {
-        if jt(jb(LapInfo__uget_numberOfLaps(this) >= LapInfo__uget_totalLaps(this))) {
+        if jr_test(jb(LapInfo__uget_numberOfLaps(this) >= LapInfo__uget_totalLaps(this))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn LapInfo__m_toString_0(this: i64): i64 {

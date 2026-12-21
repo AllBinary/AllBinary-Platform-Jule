@@ -97,33 +97,36 @@ fn CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellP
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt((jb(jt(jb(l_columns > 1)) && jt(jb(l_lastColumn > jm_getColumns_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))))) || jt((jb(jt(jb(l_rows > 1)) && jt(jb(l_lastRow > jm_getRows_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))))))) {
+        if jr_test(jb(jt((jb(jt(jb(l_columns > 1)) && jt(jb(l_lastColumn > jm_getColumns_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))))) || jt((jb(jt(jb(l_rows > 1)) && jt(jb(l_lastRow > jm_getRows_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))))))) {
             return l_reusableList
         }
+        if (jexc != 0) {
+    return 0
+    }
         {
             mut l_rowIndex := i64(0)
         _ = l_rowIndex
-            mut jfirst_N69417 := true
-_ = jfirst_N69417
+            mut jfirst_N69438 := true
+_ = jfirst_N69438
             for {
-                if (!jfirst_N69417) {
+                if (!jfirst_N69438) {
                     l_rowIndex = ji(l_rowIndex + 1)
                 }
-                jfirst_N69417 = false
-                if (!jt(jb(l_rowIndex < l_rows))) {
+                jfirst_N69438 = false
+                if (!jr_test(jb(l_rowIndex < l_rows))) {
                     break
                 }
             {
                 mut l_columnIndex := i64(0)
             _ = l_columnIndex
-                mut jfirst_N69425 := true
-_ = jfirst_N69425
+                mut jfirst_N69446 := true
+_ = jfirst_N69446
                 for {
-                    if (!jfirst_N69425) {
+                    if (!jfirst_N69446) {
                         l_columnIndex = ji(l_columnIndex + 1)
                     }
-                    jfirst_N69425 = false
-                    if (!jt(jb(l_columnIndex < l_columns))) {
+                    jfirst_N69446 = false
+                    if (!jr_test(jb(l_columnIndex < l_columns))) {
                         break
                     }
                 mut l_geographicMapCellPosition := i64(jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_topRightGeographicMapCellPosition) + l_columnIndex), ji(jm_getRow_0(l_topRightGeographicMapCellPosition) + l_rowIndex)))
@@ -161,14 +164,14 @@ fn CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArra
         {
             mut l_index := i64(ji(jm_size_0(l_occupyList) - 1))
         _ = l_index
-            mut jfirst_N69957 := true
-_ = jfirst_N69957
+            mut jfirst_N69995 := true
+_ = jfirst_N69995
             for {
-                if (!jfirst_N69957) {
+                if (!jfirst_N69995) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69957 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N69995 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_layerGeographicMapCellPosition := i64(jm_get_1__hI(l_occupyList, l_index))
@@ -184,14 +187,14 @@ _ = jfirst_N69957
             {
                 mut l_index2 := i64(ji(jm_size_0(l_surroundingGeographicMapCellPositionList) - 1))
             _ = l_index2
-                mut jfirst_N70113 := true
-_ = jfirst_N70113
+                mut jfirst_N70152 := true
+_ = jfirst_N70152
                 for {
-                    if (!jfirst_N70113) {
+                    if (!jfirst_N70152) {
                         l_index2 = ji(l_index2 - 1)
                     }
-                    jfirst_N70113 = false
-                    if (!jt(jb(l_index2 >= 0))) {
+                    jfirst_N70152 = false
+                    if (!jr_test(jb(l_index2 >= 0))) {
                         break
                     }
                 mut l_geographicMapCellPosition := i64(jm_get_1__hI(l_surroundingGeographicMapCellPositionList, l_index2))
@@ -199,12 +202,15 @@ _ = jfirst_N70113
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jnot(jm_contains_1__hO__xGeographicMapCellPosition(l_reusableList, l_geographicMapCellPosition))) && jt(jnot(jm_contains_1__hO__xGeographicMapCellPosition(l_occupyList, l_geographicMapCellPosition))))) {
+                if jr_test(jb(jt(jnot(jm_contains_1__hO__xGeographicMapCellPosition(l_reusableList, l_geographicMapCellPosition))) && jt(jnot(jm_contains_1__hO__xGeographicMapCellPosition(l_occupyList, l_geographicMapCellPosition))))) {
                     jm_add_1__hO__xGeographicMapCellPosition(l_reusableList, l_geographicMapCellPosition)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -245,14 +251,14 @@ fn CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_Geograp
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70967 := true
-_ = jfirst_N70967
+            mut jfirst_N71031 := true
+_ = jfirst_N71031
             for {
-                if (!jfirst_N70967) {
+                if (!jfirst_N71031) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70967 = false
-                if (!jt(jb(l_index < 8))) {
+                jfirst_N71031 = false
+                if (!jr_test(jb(l_index < 8))) {
                     break
                 }
             l_column = ji(jm_getColumn_0(l_layerGeographicMapCellPosition) + jr_aget(jr_aget(CellPositionsUtil__uget_surroundArray(this), l_index), 0))
@@ -263,7 +269,7 @@ _ = jfirst_N70967
             if (jexc != 0) {
     break
     }
-            if jt(jm_isOnTileLayer_2__hII(l_tiledLayer, l_column, l_row)) {
+            if jr_test(jm_isOnTileLayer_2__hII(l_tiledLayer, l_column, l_row)) {
                 mut l_geographicMapCellPosition := i64(jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_row))
                 _ = l_geographicMapCellPosition
                 if (jexc != 0) {
@@ -274,6 +280,9 @@ _ = jfirst_N70967
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

@@ -91,22 +91,25 @@ fn ThreadPool__new_3(p_poolName: i64, p_numThreads: i64, p_priority: i64): i64 {
     return this
 }
 fn ThreadPool__m_runAPriorityTask_0(this: i64): i64 {
-        if jt(jnot(jm_isDone_0(ThreadPool__uget_currentPriorityRunnable(this)))) {
+        if jr_test(jnot(jm_isDone_0(ThreadPool__uget_currentPriorityRunnable(this)))) {
             jm_run_0(ThreadPool__uget_currentPriorityRunnable(this))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             mut l_runnable := i64(jm_getTask_0(this))
             _ = l_runnable
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_runnable == ThreadPool__uget_NULL_RUNNABLE(this))) {
+            if jr_test(jb(l_runnable == ThreadPool__uget_NULL_RUNNABLE(this))) {
                 return 0
             }
+            if (jexc != 0) {
+    return 0
+    }
             ThreadPool__uset_currentPriorityRunnable(this, l_runnable)
-            if jt(jnot((jb(ThreadPool__uget_currentPriorityRunnable(this) == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))))) {
+            if jr_test(jnot((jb(ThreadPool__uget_currentPriorityRunnable(this) == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))))) {
                 jm_reset_0(ThreadPool__uget_currentPriorityRunnable(this))
                 if (jexc != 0) {
     return 0
@@ -116,7 +119,13 @@ fn ThreadPool__m_runAPriorityTask_0(this: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ThreadPool__m_runATask_0(this: i64): i64 {
@@ -125,7 +134,7 @@ fn ThreadPool__m_runATask_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_runnable != 0)) {
+        if jr_test(jb(l_runnable != 0)) {
             jm_run_0(l_runnable)
             if (jexc != 0) {
     return 0
@@ -134,25 +143,31 @@ fn ThreadPool__m_runATask_0(this: i64): i64 {
     return 0
 }
 fn ThreadPool__m_init_0(this: i64): i64 {
-        if jt(jnot(ThreadPool__uget_isAlive(this))) {
+        if jr_test(jnot(ThreadPool__uget_isAlive(this))) {
             ThreadPool__uset_isAlive(this, 1)
             ThreadPool__uset_taskQueue(this, BasicArrayListD__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: i64, p_task: i64): i64 {
     mut l_task := i64(p_task)
     _ = l_task
-        if jt(jnot(ThreadPool__uget_isAlive(this))) {
+        if jr_test(jnot(ThreadPool__uget_isAlive(this))) {
             jm_init_0(this)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(l_task != 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(l_task != 0)) {
             mut l_size := i64(jm_size_0(ThreadPool__uget_taskQueue(this)))
             _ = l_size
             if (jexc != 0) {
@@ -165,35 +180,38 @@ fn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: i64, p_task:
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69281 := true
-_ = jfirst_N69281
+                mut jfirst_N69296 := true
+_ = jfirst_N69296
                 for {
-                    if (!jfirst_N69281) {
+                    if (!jfirst_N69296) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69281 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N69296 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 l_runnable = jm_get_1__hI(ThreadPool__uget_taskQueue(this), l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task))) {
+                if jr_test(jb(jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task))) {
                     l_lowerPriorityRunnable = l_runnable
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))) {
+            if jr_test(jb(l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))) {
                 jm_add_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(this), l_task)
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 mut l_index := i64(jm_indexOf_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(this), l_lowerPriorityRunnable))
                 _ = l_index
                 if (jexc != 0) {
@@ -204,19 +222,25 @@ _ = jfirst_N69281
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
     return 0
 }
 fn ThreadPool__m_runTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
     mut l_task := i64(p_task)
     _ = l_task
-        if jt(jnot(ThreadPool__uget_isAlive(this))) {
+        if jr_test(jnot(ThreadPool__uget_isAlive(this))) {
             jm_init_0(this)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(l_task != 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(l_task != 0)) {
             jm_add_1__hO__xRunnable(ThreadPool__uget_taskQueue(this), l_task)
             if (jexc != 0) {
     return 0
@@ -225,9 +249,12 @@ fn ThreadPool__m_runTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
     return 0
 }
 fn ThreadPool__m_getTask_0(this: i64): i64 {
-        if jt(jm_isEmpty_0(ThreadPool__uget_taskQueue(this))) {
+        if jr_test(jm_isEmpty_0(ThreadPool__uget_taskQueue(this))) {
             return ThreadPool__uget_NULL_RUNNABLE(this)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_removeAt_1__hI(ThreadPool__uget_taskQueue(this), 0)
 }
 fn ThreadPool__m_clear_0(this: i64): i64 {
@@ -238,7 +265,7 @@ fn ThreadPool__m_clear_0(this: i64): i64 {
     return 0
 }
 fn ThreadPool__m_close_0(this: i64): i64 {
-        if jt(ThreadPool__uget_isAlive(this)) {
+        if jr_test(ThreadPool__uget_isAlive(this)) {
             ThreadPool__uset_isAlive(this, 0)
             jm_clear_0(ThreadPool__uget_taskQueue(this))
             if (jexc != 0) {
@@ -246,6 +273,9 @@ fn ThreadPool__m_close_0(this: i64): i64 {
     }
             ThreadPool__uset_currentPriorityRunnable(this, jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ThreadPool__m_join_0(this: i64): i64 {
@@ -258,22 +288,31 @@ fn ThreadPool__m_join_0(this: i64): i64 {
     return 0
 }
 fn ThreadPool__m_isBusy_0(this: i64): i64 {
-        if jt(jnot(ThreadPool__uget_isAlive(this))) {
+        if jr_test(jnot(ThreadPool__uget_isAlive(this))) {
             return 0
         }
-        if jt(jb(jm_size_0(ThreadPool__uget_taskQueue(this)) > 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_size_0(ThreadPool__uget_taskQueue(this)) > 0)) {
             return 1
         }
-        if jt(ThreadPool__uget_runningTask(this)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(ThreadPool__uget_runningTask(this)) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn ThreadPool__m_threadStarted_0(this: i64): i64 {
     return 0
 }
 fn ThreadPool__m_threadStopped_0(this: i64): i64 {
-        if jt(jb(ThreadPool__uget_numThreads(this) == 1)) {
+        if jr_test(jb(ThreadPool__uget_numThreads(this) == 1)) {
             ThreadPool__uset_isAlive(this, 0)
             jm_clear_0(ThreadPool__uget_taskQueue(this))
             if (jexc != 0) {
@@ -281,6 +320,9 @@ fn ThreadPool__m_threadStopped_0(this: i64): i64 {
     }
             ThreadPool__uset_currentPriorityRunnable(this, jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ThreadPool__m_startTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {

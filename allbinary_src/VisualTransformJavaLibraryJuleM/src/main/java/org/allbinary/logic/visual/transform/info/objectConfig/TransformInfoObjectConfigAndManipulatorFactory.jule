@@ -77,18 +77,26 @@ fn TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeCl
             if (jexc != 0) {
     break
     }
-            return jm_getInstance_3__hOOU(this, l_abeClientInformation, l_transformInfoInterface, DomDocumentHelper__s_create_1__hS(l_data))
+            mut jret_N72583 := i64(jm_getInstance_3__hOOU(this, l_abeClientInformation, l_transformInfoInterface, DomDocumentHelper__s_create_1__hS(l_data)))
+_ = jret_N72583
+if (jexc != 0) {
+    break
+    }
+return jret_N72583
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this), jr_str("Could Not Load Object Config"), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jgetf_GET_INSTANCE(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -110,11 +118,24 @@ fn TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO__xAbeCli
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_transformInfoInterface != 0)) && jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getStoreName_0(l_transformInfoInterface)))))) {
-                return GenericStoreTransformInfoObjectConfig__new_2(l_abeClientInformation, l_transformInfoInterface)
-            } else {
-                return TransformInfoObjectConfig__new_1(l_transformInfoInterface)
+            if jr_test(jb(jt(jb(l_transformInfoInterface != 0)) && jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getStoreName_0(l_transformInfoInterface)))))) {
+                mut jret_N73111 := i64(GenericStoreTransformInfoObjectConfig__new_2(l_abeClientInformation, l_transformInfoInterface))
+_ = jret_N73111
+if (jexc != 0) {
+    break
+    }
+return jret_N73111
+            } else if jexc == 0 {
+                mut jret_N73065 := i64(TransformInfoObjectConfig__new_1(l_transformInfoInterface))
+_ = jret_N73065
+if (jexc != 0) {
+    break
+    }
+return jret_N73065
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -123,18 +144,21 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed To Get Instance: "))
             _ = l_error
-            if jt(jb(l_transformInfoInterface != 0)) {
+            if jr_test(jb(l_transformInfoInterface != 0)) {
                 l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
                 if (jexc != 0) {
     return 0
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this), jgetf_EXCEPTION(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this)), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jgetf_GET_INSTANCE(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -158,11 +182,24 @@ fn TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeCl
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_transformInfoInterface != 0)) && jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getStoreName_0(l_transformInfoInterface)))))) {
-                return GenericStoreTransformInfoObjectConfig__new_3(l_abeClientInformation, l_transformInfoInterface, l_document)
-            } else {
-                return TransformInfoObjectConfig__new_2(l_transformInfoInterface, l_document)
+            if jr_test(jb(jt(jb(l_transformInfoInterface != 0)) && jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getStoreName_0(l_transformInfoInterface)))))) {
+                mut jret_N73724 := i64(GenericStoreTransformInfoObjectConfig__new_3(l_abeClientInformation, l_transformInfoInterface, l_document))
+_ = jret_N73724
+if (jexc != 0) {
+    break
+    }
+return jret_N73724
+            } else if jexc == 0 {
+                mut jret_N73670 := i64(TransformInfoObjectConfig__new_2(l_transformInfoInterface, l_document))
+_ = jret_N73670
+if (jexc != 0) {
+    break
+    }
+return jret_N73670
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -171,18 +208,21 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed To Get Instance: "))
             _ = l_error
-            if jt(jb(l_transformInfoInterface != 0)) {
+            if jr_test(jb(l_transformInfoInterface != 0)) {
                 l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
                 if (jexc != 0) {
     return 0
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this), jgetf_EXCEPTION(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this)), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jr_str("getInstance(document)"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0

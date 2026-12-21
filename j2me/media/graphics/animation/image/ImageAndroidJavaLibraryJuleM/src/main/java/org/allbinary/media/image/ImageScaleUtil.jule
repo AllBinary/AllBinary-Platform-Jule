@@ -124,8 +124,14 @@ fn ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_fl
     _ = l_mutable
         mut l_scaleX := i64(jd2f(jd(jf(l_scaleNominatorX) / jf(l_scaleDenominatorX))))
         _ = l_scaleX
+        if (jexc != 0) {
+    return 0
+    }
         mut l_scaleY := i64(jd2f(jd(jf(l_scaleNominatorY) / jf(l_scaleDenominatorY))))
         _ = l_scaleY
+        if (jexc != 0) {
+    return 0
+    }
         return jm_createImage_5__hOODDZ__xImageCache_Image_float_float_boolean(this, l_imageCache, l_originalImage, l_scaleX, l_scaleY, l_cached)
 }
 fn ImageScaleUtil__m_createImage_5__pOODDZ__xImageCache_Image_float_float_boolean(this: i64, p_imageCache: i64, p_originalImage: i64, p_scaleX: i64, p_scaleY: i64, p_cached: i64): i64 {
@@ -163,7 +169,7 @@ fn ImageScaleUtil__m_createImage_5__pOODDZ__xImageCache_Image_float_float_boolea
     }
         mut l_alreadyAvailable := i64(0)
         _ = l_alreadyAvailable
-        if jt(jb(l_index >= 0)) {
+        if jr_test(jb(l_index >= 0)) {
             mut l_scaleX2Float := i64(jm_get_1__hI(ImageScaleUtil__uget_scaleXBasicArrayList(this), l_index))
             _ = l_scaleX2Float
             if (jexc != 0) {
@@ -184,11 +190,11 @@ fn ImageScaleUtil__m_createImage_5__pOODDZ__xImageCache_Image_float_float_boolea
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jb(jf(l_scaleX2) == jf(l_scaleX))) && jt(jb(jf(l_scaleY2) == jf(l_scaleY))))) {
+            if jr_test(jb(jt(jb(jf(l_scaleX2) == jf(l_scaleX))) && jt(jb(jf(l_scaleY2) == jf(l_scaleY))))) {
                 l_alreadyAvailable = 1
             }
         }
-        if jt(l_alreadyAvailable) {
+        if jr_test(l_alreadyAvailable) {
             return jm_get_1__hI(ImageScaleUtil__uget_scaledImageBasicArrayList(this), l_index)
         } else {
             mut l_scaledImage := i64(jm_getScaledImage_7__hOODDIIZ__xImageCache_Image_float_float_int_int_boolean(this, l_imageCache, l_originalImage, l_scaleX, l_scaleY, l_width, l_height, l_cached))
@@ -204,11 +210,11 @@ fn ImageScaleUtil__m_createImage_5__pOODDZ__xImageCache_Image_float_float_boolea
             if (jexc != 0) {
     return 0
     }
-            jm_add_1__hD(ImageScaleUtil__uget_scaleXBasicArrayList(this), l_scaleX)
+            jm_add_1__hO(ImageScaleUtil__uget_scaleXBasicArrayList(this), Float__s_valueOf_1__hD(l_scaleX))
             if (jexc != 0) {
     return 0
     }
-            jm_add_1__hD(ImageScaleUtil__uget_scaleYBasicArrayList(this), l_scaleY)
+            jm_add_1__hO(ImageScaleUtil__uget_scaleYBasicArrayList(this), Float__s_valueOf_1__hD(l_scaleY))
             if (jexc != 0) {
     return 0
     }
@@ -233,7 +239,7 @@ fn ImageScaleUtil__m_getScaledImage_7__pOODDIIZ__xImageCache_Image_float_float_i
     _ = l_cached
         mut l_image := i64(NullImage__sget_NULL_IMAGE())
         _ = l_image
-        if jt(l_cached) {
+        if jr_test(l_cached) {
             l_image = jm_get_3__hSII(l_imageCache, jr_classNameOf(this), l_width, l_height)
             if (jexc != 0) {
     return 0
@@ -244,7 +250,7 @@ fn ImageScaleUtil__m_getScaledImage_7__pOODDIIZ__xImageCache_Image_float_float_i
     return 0
     }
         }
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             mut l_matrix := i64(Matrix__new_0())
             _ = l_matrix
             if (jexc != 0) {
@@ -259,12 +265,15 @@ fn ImageScaleUtil__m_getScaledImage_7__pOODDIIZ__xImageCache_Image_float_float_i
     return 0
     }
             return l_image
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageScaleUtil__m_scale_4__pOODD__xImage_Matrix_float_float(this: i64, p_image: i64, p_matrix: i64, p_scaleX: i64, p_scaleY: i64): i64 {

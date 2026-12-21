@@ -60,7 +60,7 @@ fn NumberStringHud__init_6(this: i64, p_prependString: i64, p_max: i64, p_locati
     }
         NumberStringHud__uset_max(this, l_max)
         NumberStringHud__uset_value(this, 0)
-        if jt(jb(l_direction == 0)) {
+        if jr_test(jb(l_direction == 0)) {
             jthrow(RuntimeException__new_1(jgetf_DIRECTION_EXCEPTION(BasicHudFactory__s_getInstance_0())))
             if (jexc != 0) {
     return 0
@@ -112,9 +112,12 @@ fn NumberStringHud__m_set_1__pI(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
         NumberStringHud__uset_value(this, l_value)
-        if jt(jb(NumberStringHud__uget_value(this) > NumberStringHud__uget_max(this))) {
+        if jr_test(jb(NumberStringHud__uget_value(this) > NumberStringHud__uget_max(this))) {
             NumberStringHud__uset_value(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         NumberStringHud__uset_valueString(this, jm_getCharArray_1__hI(NumberStringHud__uget_primitiveLongUtil(this), NumberStringHud__uget_value(this)))
         if (jexc != 0) {
     return 0

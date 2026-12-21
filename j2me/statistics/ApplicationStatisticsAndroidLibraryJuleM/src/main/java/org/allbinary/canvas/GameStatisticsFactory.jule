@@ -66,7 +66,7 @@ fn GameStatisticsFactory__s_getInstance_0(): i64 {
 fn GameStatisticsFactory__m_add_1__pS(this: i64, p_string: i64): i64 {
     mut l_string := i64(p_string)
     _ = l_string
-        if jt(jb(jm_length_0(GameStatisticsFactory__uget_stringBuffer(this)) > 12000)) {
+        if jr_test(jb(jm_length_0(GameStatisticsFactory__uget_stringBuffer(this)) > 12000)) {
             jm_delete_2__hII(GameStatisticsFactory__uget_stringBuffer(this), 0, jm_length_0(GameStatisticsFactory__uget_stringBuffer(this)))
             if (jexc != 0) {
     return 0
@@ -76,6 +76,9 @@ fn GameStatisticsFactory__m_add_1__pS(this: i64, p_string: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer(this), l_string)
         if (jexc != 0) {
     return 0

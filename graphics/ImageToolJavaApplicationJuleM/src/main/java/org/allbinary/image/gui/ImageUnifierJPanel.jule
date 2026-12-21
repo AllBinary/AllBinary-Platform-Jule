@@ -99,22 +99,22 @@ fn ImageUnifierJPanel__m_init_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N81711 := true
-_ = jfirst_N81711
+                mut jfirst_N81717 := true
+_ = jfirst_N81717
                 for {
-                    if (!jfirst_N81711) {
+                    if (!jfirst_N81717) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N81711 = false
-                    if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                    jfirst_N81717 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                         break
                     }
-                mut l_width := i64(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))
+                mut l_width := i64(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index))))
                 _ = l_width
                 if (jexc != 0) {
     break
     }
-                mut l_height := i64(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index)))
+                mut l_height := i64(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))))
                 _ = l_height
                 if (jexc != 0) {
     break
@@ -123,8 +123,14 @@ _ = jfirst_N81711
                 _ = l_newWidth
                 mut l_oldRatio := i64(jd(jf(l_width) / jf(l_height)))
                 _ = l_oldRatio
+                if (jexc != 0) {
+    break
+    }
                 mut l_newHeight := i64(jr_d2i((jd(jf(jl2d(l_newWidth)) / jf(l_oldRatio)))))
                 _ = l_newHeight
+                if (jexc != 0) {
+    break
+    }
                 mut l_iconBufferedImage := i64(jm_createBufferedImage_4__hOIIZ(ImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), l_newWidth, l_newHeight, 1))
                 _ = l_iconBufferedImage
                 if (jexc != 0) {
@@ -182,14 +188,14 @@ fn ImageUnifierJPanel__m_updateImage_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N82590 := true
-_ = jfirst_N82590
+                mut jfirst_N82631 := true
+_ = jfirst_N82631
                 for {
-                    if (!jfirst_N82590) {
+                    if (!jfirst_N82631) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N82590 = false
-                    if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                    jfirst_N82631 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                         break
                     }
                 mut l_indexedImageIcon := i64(jm_getElementAt_1__hI(jm_getModel_0(ImageUnifierJPanel__uget_imageJList(this)), l_index))
@@ -197,7 +203,7 @@ _ = jfirst_N82590
                 if (jexc != 0) {
     break
     }
-                mut l_bufferedImage := i64(jm_createBufferedImage_4__hOUUZ(ImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, jm_getId_0(l_indexedImageIcon)), jm_getWidth_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))), jm_getHeight_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))), 0))
+                mut l_bufferedImage := i64(jm_createBufferedImage_4__hOIIZ(ImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, jm_getId_0(l_indexedImageIcon)), jm_intValue_0(jm_getWidth_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))), jm_intValue_0(jm_getHeight_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))), 0))
                 _ = l_bufferedImage
                 if (jexc != 0) {
     break
@@ -211,7 +217,7 @@ _ = jfirst_N82590
             if (jexc != 0) {
     break
     }
-            mut l_totalImages := i64(jlmul(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)), jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))))
+            mut l_totalImages := i64(ji(jm_intValue_0(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))) * jm_intValue_0(jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))))
             _ = l_totalImages
             if (jexc != 0) {
     break
@@ -226,12 +232,15 @@ _ = jfirst_N82590
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_length_0(l_averageRatioString) > 4)) {
-                l_averageRatioString = jm_substring_2__hII(l_averageRatioString, 0, 4)
+            if jr_test(jb(jm_length_0(l_averageRatioString) > 4)) {
+                l_averageRatioString = jr_keep(l_averageRatioString, jm_substring_2__hII(l_averageRatioString, 0, 4))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_setText_1__hS(ImageUnifierJPanel__uget_avgRatioJTextField(this), l_averageRatioString)
             if (jexc != 0) {
     break
@@ -240,14 +249,20 @@ _ = jfirst_N82590
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_isEqual_2__hAI__xBufferedImageA_int(ImageUnifierJPanel__uget_imagesRatioUtil(this), l_tempBufferedImageArray, l_totalImages))) {
-                if jt(ImageUnifierJPanel__uget_isImageFillIn(this)) {
+            if jr_test(jnot(jm_isEqual_2__hAI__xBufferedImageA_int(ImageUnifierJPanel__uget_imagesRatioUtil(this), l_tempBufferedImageArray, l_totalImages))) {
+                if jr_test(ImageUnifierJPanel__uget_isImageFillIn(this)) {
                     jm_setEnabled_1__hZ(ImageUnifierJPanel__uget_fudgeItJButton(this), 1)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_updateImage_1__hA__xBufferedImageA(this, l_tempBufferedImageArray)
             if (jexc != 0) {
     break
@@ -283,14 +298,14 @@ fn ImageUnifierJPanel__m_updateImageWithFudgedImages_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N83668 := true
-_ = jfirst_N83668
+                mut jfirst_N83769 := true
+_ = jfirst_N83769
                 for {
-                    if (!jfirst_N83668) {
+                    if (!jfirst_N83769) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N83668 = false
-                    if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                    jfirst_N83769 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                         break
                     }
                 mut l_indexedImageIcon := i64(jm_getElementAt_1__hI(jm_getModel_0(ImageUnifierJPanel__uget_imageJList(this)), l_index))
@@ -298,7 +313,7 @@ _ = jfirst_N83668
                 if (jexc != 0) {
     break
     }
-                mut l_bufferedImage := i64(jm_createBufferedImage_4__hOUUZ(ImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, jm_getId_0(l_indexedImageIcon)), jm_getWidth_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))), jm_getHeight_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))), 0))
+                mut l_bufferedImage := i64(jm_createBufferedImage_4__hOIIZ(ImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, jm_getId_0(l_indexedImageIcon)), jm_intValue_0(jm_getWidth_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))), jm_intValue_0(jm_getHeight_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))), 0))
                 _ = l_bufferedImage
                 if (jexc != 0) {
     break
@@ -312,7 +327,7 @@ _ = jfirst_N83668
             if (jexc != 0) {
     break
     }
-            mut l_totalImages := i64(jlmul(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)), jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))))
+            mut l_totalImages := i64(ji(jm_intValue_0(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))) * jm_intValue_0(jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))))
             _ = l_totalImages
             if (jexc != 0) {
     break
@@ -375,7 +390,7 @@ fn ImageUnifierJPanel__m_updateImage_1__pA__xBufferedImageA(this: i64, p_tempBuf
     return 0
 }
 fn ImageUnifierJPanel__m_updateOnPropertiesChange_0(this: i64): i64 {
-        if jt(jb(jt(jb(jt(jb(jt(jb(jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_rowsJTextField(this))) > 0)) && jt(jb(jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_columnsJTextField(this))) > 0)))) && jt(jb(jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellWidthJTextField(this))) > 0)))) && jt(jb(jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellHeightJTextField(this))) > 0)))) {
+        if jr_test(jb(jt(jb(jt(jb(jt(jb(jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_rowsJTextField(this))) > 0)) && jt(jb(jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_columnsJTextField(this))) > 0)))) && jt(jb(jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellWidthJTextField(this))) > 0)))) && jt(jb(jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellHeightJTextField(this))) > 0)))) {
             ImageUnifierJPanel__uset_imageUnifierProperties(this, ImageUnifierProperties__new_0())
             if (jexc != 0) {
     return 0
@@ -397,7 +412,7 @@ fn ImageUnifierJPanel__m_updateOnPropertiesChange_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            mut l_cellRatio := i64((jd(jf(jl2d(jm_getWidth_0(l_imageUnifierCell))) / jf(jm_getHeight_0(l_imageUnifierCell)))))
+            mut l_cellRatio := i64((jd(jf(jl2d(jm_intValue_0(jm_getWidth_0(l_imageUnifierCell)))) / jf(jl2d(jm_intValue_0(jm_getHeight_0(l_imageUnifierCell)))))))
             _ = l_cellRatio
             if (jexc != 0) {
     return 0
@@ -407,12 +422,15 @@ fn ImageUnifierJPanel__m_updateOnPropertiesChange_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jm_length_0(l_cellRatioString) > 4)) {
+            if jr_test(jb(jm_length_0(l_cellRatioString) > 4)) {
                 l_cellRatioString = jm_substring_2__hII(l_cellRatioString, 0, 4)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_setText_1__hS(ImageUnifierJPanel__uget_cellRatioJTextField(this), l_cellRatioString)
             if (jexc != 0) {
     return 0
@@ -422,6 +440,9 @@ fn ImageUnifierJPanel__m_updateOnPropertiesChange_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageUnifierJPanel__m_initComponents_0(this: i64): i64 {
@@ -783,7 +804,7 @@ fn ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO__xActionEvent(this: i64, 
             if (jexc != 0) {
     break
     }
-            l_filePath = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hU(jm_append_1__hS(jm_appendint_1__hU(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_substring_2__hII(l_filePath, 0, l_extensionIndex)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), ji(jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))), jr_str("_By_")), ji(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))), jr_str("_Unified")), jgetf_PNG_EXTENSION(ImageUnifierJPanel__uget_imageStrings(this))))
+            l_filePath = jr_keep(l_filePath, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_substring_2__hII(l_filePath, 0, l_extensionIndex)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), jm_intValue_0(jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))), jr_str("_By_")), jm_intValue_0(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)))), jr_str("_Unified")), jgetf_PNG_EXTENSION(ImageUnifierJPanel__uget_imageStrings(this)))))
             if (jexc != 0) {
     break
     }
@@ -829,7 +850,7 @@ fn ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent(this: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_index >= 0)) && jt(jb(ji(l_index + 1) < jm_size_0(l_defaultListModel))))) {
+        if jr_test(jb(jt(jb(l_index >= 0)) && jt(jb(ji(l_index + 1) < jm_size_0(l_defaultListModel))))) {
             mut l_indexedImageIcon := i64(jm_remove_1__hI(l_defaultListModel, l_index))
             _ = l_indexedImageIcon
             if (jexc != 0) {
@@ -848,6 +869,9 @@ fn ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent(this: i6
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
@@ -858,7 +882,7 @@ fn ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent(this: i64,
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_index > 0)) {
+        if jr_test(jb(l_index > 0)) {
             mut l_defaultListModel := i64(jm_getModel_0(ImageUnifierJPanel__uget_imageJList(this)))
             _ = l_defaultListModel
             if (jexc != 0) {
@@ -902,14 +926,14 @@ fn ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent(this: i
         {
             mut l_index := i64(l_last)
         _ = l_index
-            mut jfirst_N94843 := true
-_ = jfirst_N94843
+            mut jfirst_N95155 := true
+_ = jfirst_N95155
             for {
-                if (!jfirst_N94843) {
+                if (!jfirst_N95155) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N94843 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N95155 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_indexedImageIcon := i64(jm_remove_1__hI(l_defaultListModel, l_last))
@@ -926,7 +950,7 @@ _ = jfirst_N94843
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_size > 0)) {
+        if jr_test(jb(l_size > 0)) {
             jm_setSelectedIndex_1__hI(ImageUnifierJPanel__uget_imageJList(this), 0)
             if (jexc != 0) {
     return 0

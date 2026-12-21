@@ -52,7 +52,7 @@ fn HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_int(this
     _ = l_location
     mut l_direction := i64(p_direction)
     _ = l_direction
-        if jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) {
+        if jr_test(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) {
             mut l_featuredAnimationInterfaceFactoryInterfaceFactory := i64(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0())
             _ = l_featuredAnimationInterfaceFactoryInterfaceFactory
             if (jexc != 0) {
@@ -64,9 +64,12 @@ fn HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_int(this
     return 0
     }
             return HealthBar__new_4(l_layerInterface, l_healthInterface, jm_getInstanceByLocation_2__hOI__xAllBinaryLayer_int(l_healthBarAnimationInterfaceFactory, l_layerInterface, l_location), l_direction)
-        } else {
+        } else if jexc == 0 {
             return HealthBar__new_4(l_layerInterface, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

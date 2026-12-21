@@ -49,14 +49,14 @@ fn AnimationDamageFloaters__init_4(this: i64, p_layerInterface: i64, p_animation
         {
             mut l_index := i64(ji(jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this)) - 1))
         _ = l_index
-            mut jfirst_N71443 := true
-_ = jfirst_N71443
+            mut jfirst_N71452 := true
+_ = jfirst_N71452
             for {
-                if (!jfirst_N71443) {
+                if (!jfirst_N71452) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N71443 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N71452 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jm_setFrame_1__hI(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index), ji(jm_getSize_0(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index)) - 1))
@@ -127,14 +127,14 @@ fn AnimationDamageFloaters__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64)
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N72171 := true
-_ = jfirst_N72171
+                mut jfirst_N72207 := true
+_ = jfirst_N72207
                 for {
-                    if (!jfirst_N72171) {
+                    if (!jfirst_N72207) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72171 = false
-                    if (!jt(jb(l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this))))) {
+                    jfirst_N72207 = false
+                    if (!jr_test(jb(l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this))))) {
                         break
                     }
                 mut l_animationInterface := i64(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index))
@@ -142,7 +142,7 @@ _ = jfirst_N72171
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getFrame_0(l_animationInterface) < ji(jm_getAnimationSize_0(l_animationInterface) - 1))) {
+                if jr_test(jb(jm_getFrame_0(l_animationInterface) < ji(jm_getAnimationSize_0(l_animationInterface) - 1))) {
                     mut l_delta := i64(ji(jm_getFrame_0(l_animationInterface) * 20))
                     _ = l_delta
                     if (jexc != 0) {
@@ -157,6 +157,9 @@ _ = jfirst_N72171
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {

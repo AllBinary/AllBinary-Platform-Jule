@@ -87,11 +87,14 @@ fn FormTypeFactory__m_getFormType_0(this: i64): i64 {
     }
         mut l_formType := i64(0)
         _ = l_formType
-        if jt(jm_isPortrait_0(l_displayInfo)) {
+        if jr_test(jm_isPortrait_0(l_displayInfo)) {
             l_formType = FormTypeFactory__uget_VERTICAL_CENTER_FORM(this)
-        } else {
+        } else if jexc == 0 {
             l_formType = FormTypeFactory__uget_HORIZONTAL_FORM(this)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_formType
 }
 

@@ -132,7 +132,7 @@ fn MyCanvas__m_isCommand_1__pO__xCommand(this: i64, p_command: i64): i64 {
 fn MyCanvas__m_addCommand_1__pO__xCommand(this: i64, p_command: i64): i64 {
     mut l_command := i64(p_command)
     _ = l_command
-        if jt(jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command))) {
+        if jr_test(jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command))) {
             jm_push_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command)
             if (jexc != 0) {
     return 0
@@ -142,6 +142,9 @@ fn MyCanvas__m_addCommand_1__pO__xCommand(this: i64, p_command: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MyCanvas__m_removeCommand_1__pO__xCommand(this: i64, p_command: i64): i64 {
@@ -166,14 +169,14 @@ fn MyCanvas__m_removeAllCommands_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N81370 := true
-_ = jfirst_N81370
+            mut jfirst_N81386 := true
+_ = jfirst_N81386
             for {
-                if (!jfirst_N81370) {
+                if (!jfirst_N81386) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81370 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N81386 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             Canvas__m_removeCommand_1__hO__xCommand(this, jm_pop_0(MyCanvas__uget_commandStack(this)))

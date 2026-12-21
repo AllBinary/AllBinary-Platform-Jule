@@ -119,10 +119,10 @@ fn AllBinaryMediaManager__s_createPlayer_1__pS(p_resource: i64): i64 {
     AllBinaryMediaManager__clinit()
     mut l_resource := i64(p_resource)
     _ = l_resource
-        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0()))) {
-            if jt(jb(jm_compareTo_2__hSS(TsUtil__s_getInstance_0(), l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) == 0)) {
+        if jr_test(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0()))) {
+            if jr_test(jb(jm_compareTo_2__hSS(TsUtil__s_getInstance_0(), l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) == 0)) {
                 return Manager__s_createPlayer_1__hS(l_resource)
-            } else {
+            } else if jexc == 0 {
                 mut l_inputStream := i64(jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource))
                 _ = l_inputStream
                 if (jexc != 0) {
@@ -130,9 +130,15 @@ fn AllBinaryMediaManager__s_createPlayer_1__pS(p_resource: i64): i64 {
     }
                 return jm_createPlayerFromInputStream_2__hOS__xInputStream_String(MIDPUtil__s_getInstance_0(), l_inputStream, jm_getName_0(jgetf_MIME_AUDIO_WAV(AudioContentTypeDataFactory__s_getInstance_0())))
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             return NoPlayer__sget_NO_PLAYER()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllBinaryMediaManager__s_playTone_3__pIII(p_frequency: i64, p_time: i64, p_volume: i64): i64 {
@@ -143,12 +149,15 @@ fn AllBinaryMediaManager__s_playTone_3__pIII(p_frequency: i64, p_time: i64, p_vo
     _ = l_time
     mut l_volume := i64(p_volume)
     _ = l_volume
-        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0()))) {
+        if jr_test(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0()))) {
             Manager__s_playTone_3__hIII(l_frequency, l_time, l_volume)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

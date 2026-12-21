@@ -86,18 +86,21 @@ fn IdGeneratorEntity__m_get_1__pS(this: i64, p_name: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_compareTo_1__hS((jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this))), l_name) != 0)) {
+        if jr_test(jb(jm_compareTo_1__hS((jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this))), l_name) != 0)) {
             jthrow(Exception__new_1(jr_str("results do not match")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_value := i64(jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_VALUE(this)))
         _ = l_value
         if (jexc != 0) {
     return 0
     }
-        return Long__s_parseLong_1__hS(l_value)
+        return Long__s_valueOf_1__hL(Long__s_parseLong_1__hS(l_value))
 }
 fn IdGeneratorEntity__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64): i64 {
     mut l_values := i64(p_values)
@@ -107,7 +110,7 @@ fn IdGeneratorEntity__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64):
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOU(IdGeneratorEntity__uget_logUtil(this), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings(this)), this, IdGeneratorEntity__uget_INSERT(this))
+            jm_putF_3__hSOS(IdGeneratorEntity__uget_logUtil(this), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings(this)), this, IdGeneratorEntity__uget_INSERT(this))
             if (jexc != 0) {
     break
     }
@@ -117,7 +120,7 @@ fn IdGeneratorEntity__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64):
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hSOUU(IdGeneratorEntity__uget_logUtil(this), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(this)), this, IdGeneratorEntity__uget_INSERT(this), l_e)
+            jm_put_4__hSOSU(IdGeneratorEntity__uget_logUtil(this), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(this)), this, IdGeneratorEntity__uget_INSERT(this), l_e)
             if (jexc != 0) {
     return 0
     }
@@ -182,7 +185,7 @@ fn IdGeneratorEntity__m_update_2__pSO__xString_Long(this: i64, p_name: i64, p_va
 fn IdGeneratorEntity__m_update_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
-        AbSqlBean__m_updateWhere_3__hSOO__xString_String_HashMap(this, IdGeneratorEntity__uget_NAME(this), jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this)), l_hashMap)
+        AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this, IdGeneratorEntity__uget_NAME(this), jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this)), l_hashMap)
         if (jexc != 0) {
     return 0
     }

@@ -55,13 +55,16 @@ fn KeylessBasicArrayListCache__new_0(): i64 {
 }
 fn KeylessBasicArrayListCache__m_get_0(this: i64): i64 {
         for {
-            if jt(jb(KeylessBasicArrayListCache__uget_index(this) >= jm_size_0(KeylessBasicArrayListCache__uget_list(this)))) {
+            if jr_test(jb(KeylessBasicArrayListCache__uget_index(this) >= jm_size_0(KeylessBasicArrayListCache__uget_list(this)))) {
                 jm_addDefault_0(this)
                 if (jexc != 0) {
     break
     }
             }
-            mut l_list := i64(jm_getAt_1__hU(this, ji(KeylessBasicArrayListCache__uset_index(this, ji(KeylessBasicArrayListCache__uget_index(this) + 1)) - 1)))
+            if (jexc != 0) {
+    break
+    }
+            mut l_list := i64(jm_getAt_1__hI(this, ji(KeylessBasicArrayListCache__uset_index(this, ji(KeylessBasicArrayListCache__uget_index(this) + 1)) - 1)))
             _ = l_list
             if (jexc != 0) {
     break
@@ -93,14 +96,14 @@ fn KeylessBasicArrayListCache__m_clear_0(this: i64): i64 {
         {
             mut l_index := i64(ji(jm_size_0(KeylessBasicArrayListCache__uget_list(this)) - 1))
         _ = l_index
-            mut jfirst_N68422 := true
-_ = jfirst_N68422
+            mut jfirst_N68429 := true
+_ = jfirst_N68429
             for {
-                if (!jfirst_N68422) {
+                if (!jfirst_N68429) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68422 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N68429 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             l_basicArrayList = (jr_aget(jgetf_objectArray(KeylessBasicArrayListCache__uget_list(this)), l_index))
@@ -139,14 +142,14 @@ fn KeylessBasicArrayListCache__m_log_0(this: i64): i64 {
         {
             mut l_index := i64(ji(jm_size_0(KeylessBasicArrayListCache__uget_list(this)) - 1))
         _ = l_index
-            mut jfirst_N68816 := true
-_ = jfirst_N68816
+            mut jfirst_N68832 := true
+_ = jfirst_N68832
             for {
-                if (!jfirst_N68816) {
+                if (!jfirst_N68832) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68816 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N68832 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jm_append_1__hS(l_stringBuffer, l_S_LABEL)

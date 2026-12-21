@@ -97,12 +97,15 @@ _ = l_e
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayTag__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayTag__uget_commonStrings(this)), this, jgetf_PROCESS(PaymentGatewayTag__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -115,8 +118,8 @@ _ = l_e
 }
 fn PaymentGatewayTag__m_doStartTag_0(this: i64): i64 {
         for {
-            if jt(jm_isEnabled_0(this)) {
-                if jt(jb(jt(jb(jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR()) == 0)) || jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEORDERANDEVALBODY()) == 0)))) || jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR()) == 0)))) {
+            if jr_test(jm_isEnabled_0(this)) {
+                if jr_test(jb(jt(jb(jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR()) == 0)) || jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEORDERANDEVALBODY()) == 0)))) || jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR()) == 0)))) {
                     mut l_output := i64(jm_process_0(this))
                     _ = l_output
                     if (jexc != 0) {
@@ -128,15 +131,39 @@ fn PaymentGatewayTag__m_doStartTag_0(this: i64): i64 {
     break
     }
                     }
-                    if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR()) == 0)) {
-                        return PaymentGatewayTag__uget_SKIP_BODY(this)
-                    } else {
-                        return PaymentGatewayTag__uget_EVAL_BODY_INCLUDE(this)
+                    if jr_test(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR()) == 0)) {
+                        mut jret_N71642 := i64(PaymentGatewayTag__uget_SKIP_BODY(this))
+_ = jret_N71642
+if (jexc != 0) {
+    break
+    }
+return jret_N71642
+                    } else if jexc == 0 {
+                        mut jret_N71620 := i64(PaymentGatewayTag__uget_EVAL_BODY_INCLUDE(this))
+_ = jret_N71620
+if (jexc != 0) {
+    break
+    }
+return jret_N71620
                     }
-                } else {
-                    return TableTag__m_doStartTag_0(this)
+                    if (jexc != 0) {
+    break
+    }
+                } else if jexc == 0 {
+                    mut jret_N71431 := i64(TableTag__m_doStartTag_0(this))
+_ = jret_N71431
+if (jexc != 0) {
+    break
+    }
+return jret_N71431
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             return PaymentGatewayTag__uget_SKIP_BODY(this)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {

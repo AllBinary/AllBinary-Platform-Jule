@@ -89,12 +89,15 @@ fn BasicPlayer__m_close_0(this: i64): i64 {
 fn BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener(this: i64, p_playerListener: i64): i64 {
     mut l_playerListener := i64(p_playerListener)
     _ = l_playerListener
-        if jt(jnot(jm_contains_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this), l_playerListener))) {
+        if jr_test(jnot(jm_contains_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this), l_playerListener))) {
             jm_add_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this), l_playerListener)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener(this: i64, p_playerListener: i64): i64 {
@@ -145,7 +148,7 @@ fn BasicPlayer__m_setMediaTime_1__pL(this: i64, p_now: i64): i64 {
         return 0
 }
 fn BasicPlayer__m_start_0(this: i64): i64 {
-        jm_setState_1__hU(this, Player__sget_STARTED())
+        jm_setState_1__hI(this, Player__sget_STARTED())
         if (jexc != 0) {
     return 0
     }

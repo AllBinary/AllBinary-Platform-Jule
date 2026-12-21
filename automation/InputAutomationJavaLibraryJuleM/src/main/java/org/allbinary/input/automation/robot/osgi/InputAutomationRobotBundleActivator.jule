@@ -81,13 +81,13 @@ fn InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_serviceReference != 0)) {
+        if jr_test(jb(l_serviceReference != 0)) {
             mut l_inputAutomationRobotChangeListener := i64(jm_getService_1__hO__xServiceReference(l_context, l_serviceReference))
             _ = l_inputAutomationRobotChangeListener
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_inputAutomationRobotChangeListener == 0)) {
+            if jr_test(jb(l_inputAutomationRobotChangeListener == 0)) {
                 jthrow(Exception__new_1(jr_str("No Service For ServiceReference")))
             if (jexc != 0) {
     return 0
@@ -116,18 +116,18 @@ fn InputAutomationRobotBundleActivator__m_addRobots_1__pO__xBundleContext(this: 
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_inputAutomationRobotChangeListener != 0)) {
+            if jr_test(jb(l_inputAutomationRobotChangeListener != 0)) {
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N69432 := true
-_ = jfirst_N69432
+                    mut jfirst_N69440 := true
+_ = jfirst_N69440
                     for {
-                        if (!jfirst_N69432) {
+                        if (!jfirst_N69440) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N69432 = false
-                        if (!jt(jb(l_index < jr_alen(jm_getInputRobotInterface_0(this))))) {
+                        jfirst_N69440 = false
+                        if (!jr_test(jb(l_index < jr_alen(jm_getInputRobotInterface_0(this))))) {
                             break
                         }
                     mut l_inputAutomationRobotChangeEvent := i64(InputAutomationRobotUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputRobotInterface_0(this), l_index)))
@@ -174,18 +174,18 @@ fn InputAutomationRobotBundleActivator__m_removeRobots_1__pO__xBundleContext(thi
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_inputAutomationRobotChangeListener != 0)) {
+            if jr_test(jb(l_inputAutomationRobotChangeListener != 0)) {
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N69884 := true
-_ = jfirst_N69884
+                    mut jfirst_N69903 := true
+_ = jfirst_N69903
                     for {
-                        if (!jfirst_N69884) {
+                        if (!jfirst_N69903) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N69884 = false
-                        if (!jt(jb(l_index < jr_alen(jm_getInputRobotInterface_0(this))))) {
+                        jfirst_N69903 = false
+                        if (!jr_test(jb(l_index < jr_alen(jm_getInputRobotInterface_0(this))))) {
                             break
                         }
                     mut l_inputAutomationRobotChangeEvent := i64(InputAutomationRobotUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputRobotInterface_0(this), l_index)))

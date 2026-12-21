@@ -148,15 +148,18 @@ fn BuildingLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface(this: i64, p_
     _ = l_rtsPlayerLayerInterface
         mut l_advancedRTSPlayerLayerInterface := i64(l_rtsPlayerLayerInterface)
         _ = l_advancedRTSPlayerLayerInterface
-        if jt(jm_isLocalPlayer_0(l_advancedRTSPlayerLayerInterface)) {
+        if jr_test(jm_isLocalPlayer_0(l_advancedRTSPlayerLayerInterface)) {
             BuildingLayer__uset_local(this, 1)
             jm_addVisibility_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             BuildingLayer__uset_local(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         AdvancedRTSGameLayer__m_initVisibility_1__hO__xRTSPlayerLayerInterface(this, l_rtsPlayerLayerInterface)
         if (jexc != 0) {
     return 0
@@ -185,12 +188,15 @@ fn BuildingLayer__m_onMovement_1__pO__xTrackingEvent(this: i64, p_trackingEvent:
             if (jexc != 0) {
     break
     }
-            if jt(jb(jr_aget(jm_getGroupInterface_0(l_layerInterface), 0) != jr_aget(jm_getGroupInterface_0(this), 0))) {
+            if jr_test(jb(jr_aget(jm_getGroupInterface_0(l_layerInterface), 0) != jr_aget(jm_getGroupInterface_0(this), 0))) {
                 jm_onMovementFound_1__hO(l_layerInterface, BuildingLayer__uget_trackingEvent(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -210,14 +216,17 @@ _ = l_e
 fn BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
-        if jt(jm_isDamaged_0(jm_getHealthInterface_0(this))) {
+        if jr_test(jm_isDamaged_0(jm_getHealthInterface_0(this))) {
             jm_setAnimationInterface_1__hU(this, BuildingLayer__uget_destroyAnimationInterface(this))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) {
-            if jt(jm_isReadyForExplosion_0(this)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) {
+            if jr_test(jm_isReadyForExplosion_0(this)) {
                 mut l_currentFrame := i64(jm_getFrame_0(BuildingLayer__uget_destroyAnimationInterface(this)))
                 _ = l_currentFrame
                 if (jexc != 0) {
@@ -228,20 +237,26 @@ fn BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager(this: i64, p_
                 if (jexc != 0) {
     return 0
     }
-                if jt(jb(jt(jb(l_currentFrame == l_size)) && jt(jnot(jm_isTimeTNT_0(BuildingLayer__uget_timeDelayHelper(this)))))) {
-                    if jt(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) {
+                if jr_test(jb(jt(jb(l_currentFrame == l_size)) && jt(jnot(jm_isTimeTNT_0(BuildingLayer__uget_timeDelayHelper(this)))))) {
+                    if jr_test(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) {
                         jm_setDestroyed_1__hZ(this, 1)
                         if (jexc != 0) {
     return 0
     }
                     }
-                } else {
+                    if (jexc != 0) {
+    return 0
+    }
+                } else if jexc == 0 {
                     jm_nextFrame_0(BuildingLayer__uget_destroyAnimationInterface(this))
                     if (jexc != 0) {
     return 0
     }
                 }
-            } else {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
                 jm_setAnimationInterface_1__hU(this, BuildingLayer__uget_destroyAnimationInterface(this))
                 if (jexc != 0) {
     return 0
@@ -254,7 +269,7 @@ fn BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager(this: i64, p_
                 if (jexc != 0) {
     return 0
     }
-                jm_vibrate_3__hUII(BuildingLayer__uget_vibration(this), BuildingLayer__uget_duration(this), 0, 0)
+                jm_vibrate_3__hIII(BuildingLayer__uget_vibration(this), BuildingLayer__uget_duration(this), 0, 0)
                 if (jexc != 0) {
     return 0
     }
@@ -267,12 +282,18 @@ fn BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager(this: i64, p_
     return 0
     }
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             AdvancedRTSGameLayer__m_processBuiltTick_1__hO__xAllBinaryLayerManager(this, l_allBinaryLayerManager)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_nextFrame_0(BuildingLayer__uget_indexedButShouldBeRotationAnimationInterface(this))
         if (jexc != 0) {
     return 0
@@ -407,14 +428,14 @@ fn BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0(this: i64): i64 {
         {
             mut l_index2 := i64(ji(jm_size_0(l_occupyList) - 1))
         _ = l_index2
-            mut jfirst_N91613 := true
-_ = jfirst_N91613
+            mut jfirst_N91725 := true
+_ = jfirst_N91725
             for {
-                if (!jfirst_N91613) {
+                if (!jfirst_N91725) {
                     l_index2 = ji(l_index2 - 1)
                 }
-                jfirst_N91613 = false
-                if (!jt(jb(l_index2 >= 0))) {
+                jfirst_N91725 = false
+                if (!jr_test(jb(l_index2 >= 0))) {
                     break
                 }
             l_pathsList = BasicArrayListD__new_0()
@@ -428,21 +449,21 @@ _ = jfirst_N91613
             {
                 mut l_index := i64(ji(jm_size_0(l_surroundList) - 1))
             _ = l_index
-                mut jfirst_N91706 := true
-_ = jfirst_N91706
+                mut jfirst_N91819 := true
+_ = jfirst_N91819
                 for {
-                    if (!jfirst_N91706) {
+                    if (!jfirst_N91819) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N91706 = false
-                    if (!jt(jb(l_index >= 0))) {
+                    jfirst_N91819 = false
+                    if (!jr_test(jb(l_index >= 0))) {
                         break
                     }
                 l_surroundGeographicMapCellPosition = jm_get_1__hI(l_surroundList, l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getEightDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(l_geographicMapDirectionUtil, l_surroundGeographicMapCellPosition, l_occupyGeographicMapCellPosition) != l_NO_DIRECTION)) {
+                if jr_test(jb(jm_getEightDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(l_geographicMapDirectionUtil, l_surroundGeographicMapCellPosition, l_occupyGeographicMapCellPosition) != l_NO_DIRECTION)) {
                     l_list = BasicArrayListS__new_1(1)
                     if (jexc != 0) {
     break
@@ -456,6 +477,9 @@ _ = jfirst_N91706
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -491,7 +515,7 @@ fn BuildingLayer__m_shouldHandleStartSameAsEnd_0(this: i64): i64 {
 fn BuildingLayer__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-        if jt(jm_isVisible_0(this)) {
+        if jr_test(jm_isVisible_0(this)) {
             AdvancedRTSGameLayer__m_paint_1__hO__xGraphics(this, l_graphics)
             if (jexc != 0) {
     return 0
@@ -505,6 +529,9 @@ fn BuildingLayer__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BuildingLayer__m_damage_2__pII(this: i64, p_damage: i64, p_damageType: i64): i64 {
@@ -520,7 +547,7 @@ fn BuildingLayer__m_damage_2__pII(this: i64, p_damage: i64, p_damageType: i64): 
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_damage > 0)) {
+        if jr_test(jb(l_damage > 0)) {
             jm_damage_1__hI(jm_getHealthInterface_0(this), l_damage)
         if (jexc != 0) {
     return 0
@@ -584,7 +611,7 @@ fn BuildingLayer__m_setDestroyed_1__pZ(this: i64, p_destroyed: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isDestroyed_0(this)) {
+        if jr_test(jm_isDestroyed_0(this)) {
             jm_removeAll_1__hO(DropCellPositionHistory__s_getInstance_0(), this)
             if (jexc != 0) {
     return 0
@@ -593,54 +620,63 @@ fn BuildingLayer__m_setDestroyed_1__pZ(this: i64, p_destroyed: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(BuildingLayer__uget_local(this)) {
+            if jr_test(BuildingLayer__uget_local(this)) {
                 jm_removeVisibility_0(this)
                 if (jexc != 0) {
     return 0
     }
             }
-            if jt(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) {
                 mut l_damage := i64(jm_getMaxHealth_0(jm_getHealthInterface_0(this)))
                 _ = l_damage
                 if (jexc != 0) {
     return 0
     }
-                if jt(jb(l_damage > 10)) {
+                if jr_test(jb(l_damage > 10)) {
                     jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0(), ExplosionBasicSound__s_getInstance_0())
                     if (jexc != 0) {
     return 0
     }
-                    if jt(jb(l_damage < 100)) {
+                    if jr_test(jb(l_damage < 100)) {
                         jm_onSmallShakeEvent_0(BuildingLayer__uget_shakeListener(this))
                         if (jexc != 0) {
     return 0
     }
-                        jm_vibrate_3__hUII(BuildingLayer__uget_vibration(this), BuildingLayer__uget_duration(this), 0, 0)
+                        jm_vibrate_3__hIII(BuildingLayer__uget_vibration(this), BuildingLayer__uget_duration(this), 0, 0)
                         if (jexc != 0) {
     return 0
     }
-                    } else if jt(jb(l_damage < 1000)) {
+                    } else if jr_test(jb(l_damage < 1000)) {
                         jm_onMediumShakeEvent_0(BuildingLayer__uget_shakeListener(this))
                         if (jexc != 0) {
     return 0
     }
-                        jm_vibrate_3__hUII(BuildingLayer__uget_vibration(this), ji(BuildingLayer__uget_duration(this) * 2), 0, 0)
+                        jm_vibrate_3__hIII(BuildingLayer__uget_vibration(this), ji(BuildingLayer__uget_duration(this) * 2), 0, 0)
                         if (jexc != 0) {
     return 0
     }
-                    } else if jt(jb(l_damage < 3000)) {
+                    } else if jr_test(jb(l_damage < 3000)) {
                         jm_onLargeShakeEvent_0(BuildingLayer__uget_shakeListener(this))
                         if (jexc != 0) {
     return 0
     }
-                        jm_vibrate_3__hUII(BuildingLayer__uget_vibration(this), ji(BuildingLayer__uget_duration(this) * 4), 0, 0)
+                        jm_vibrate_3__hIII(BuildingLayer__uget_vibration(this), ji(BuildingLayer__uget_duration(this) * 4), 0, 0)
                         if (jexc != 0) {
     return 0
     }
                     }
                 }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BuildingLayer__m_createHudPaintable_0(this: i64): i64 {

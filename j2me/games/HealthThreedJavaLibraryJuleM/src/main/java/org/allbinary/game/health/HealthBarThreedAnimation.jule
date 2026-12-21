@@ -50,7 +50,7 @@ fn HealthBarThreedAnimation__init_2(this: i64, p_layerInterface: i64, p_location
         if (jexc != 0) {
     return 0
     }
-        HealthBarThreedAnimation__uset_rectangle(this, Rectangle__new_5(0, 0, 1, 1, HealthBarThreedAnimation__uget_basicColor(this)))
+        HealthBarThreedAnimation__uset_rectangle(this, Rectangle__new_5(jd2f(jl2d(0)), jd2f(jl2d(0)), 1, 1, HealthBarThreedAnimation__uget_basicColor(this)))
         if (jexc != 0) {
     return 0
     }
@@ -92,11 +92,11 @@ fn HealthBarThreedAnimation__m_updateColor_0(this: i64): i64 {
         {
             mut l_index := i64(l_size)
         _ = l_index
-            mut jfirst_N73518 := true
-_ = jfirst_N73518
+            mut jfirst_N73531 := true
+_ = jfirst_N73531
             for {
-                jfirst_N73518 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N73531 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             jm_set_2__hIU(l_colorBufferList, l_index, HealthBarThreedAnimation__uget_basicColor(this))
@@ -130,8 +130,14 @@ fn HealthBarThreedAnimation__m_updateSize_0(this: i64): i64 {
         _ = l_col
         mut l_w := i64(jd2f(jl2d(jidiv(l_width, l_segsW))))
         _ = l_w
+        if (jexc != 0) {
+    return 0
+    }
         mut l_h := i64(jd2f(jl2d(jidiv(l_height, l_segsH))))
         _ = l_h
+        if (jexc != 0) {
+    return 0
+    }
         mut l_width5 := i64(jd2f(jd(jf(jd2f(jl2d(l_width))) / jf(jd(2.0)))))
         _ = l_width5
         mut l_height5 := i64(jd2f(jd(jf(jd2f(jl2d(l_height))) / jf(jd(2.0)))))
@@ -140,26 +146,26 @@ fn HealthBarThreedAnimation__m_updateSize_0(this: i64): i64 {
         _ = l_index
         {
             l_row = 0
-            mut jfirst_N74081 := true
-_ = jfirst_N74081
+            mut jfirst_N74112 := true
+_ = jfirst_N74112
             for {
-                if (!jfirst_N74081) {
+                if (!jfirst_N74112) {
                     l_row = ji(l_row + 1)
                 }
-                jfirst_N74081 = false
-                if (!jt(jb(l_row <= l_segsH))) {
+                jfirst_N74112 = false
+                if (!jr_test(jb(l_row <= l_segsH))) {
                     break
                 }
             {
                 l_col = 0
-                mut jfirst_N74089 := true
-_ = jfirst_N74089
+                mut jfirst_N74120 := true
+_ = jfirst_N74120
                 for {
-                    if (!jfirst_N74089) {
+                    if (!jfirst_N74120) {
                         l_col = ji(l_col + 1)
                     }
-                    jfirst_N74089 = false
-                    if (!jt(jb(l_col <= l_segsW))) {
+                    jfirst_N74120 = false
+                    if (!jr_test(jb(l_col <= l_segsW))) {
                         break
                     }
                 jm_set_4__hIDDD(l_number3dBufferList, jr_postinc(&l_index), jd2f(jd(jf(jd2f(jd(jf(jd2f(jl2d(l_col))) * jf(l_w)))) - jf(l_width5))), jd2f(jd(jf(jd2f(jd(jf(jd2f(jl2d(l_row))) * jf(l_h)))) - jf(l_height5))), jd(0.0))

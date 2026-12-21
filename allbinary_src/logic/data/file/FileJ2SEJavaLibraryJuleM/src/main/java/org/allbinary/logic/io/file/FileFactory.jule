@@ -78,11 +78,14 @@ fn FileFactory__m_isFile_1__pS(this: i64, p_path: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_exists_0(l_file)) {
+        if jr_test(jm_exists_0(l_file)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

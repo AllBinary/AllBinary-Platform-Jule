@@ -61,14 +61,14 @@ fn GenericProfileCaptureWorkerFactory__s_getInstance_1__pO(p_genericProfile: i64
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68150 := true
-_ = jfirst_N68150
+            mut jfirst_N68151 := true
+_ = jfirst_N68151
             for {
-                if (!jfirst_N68150) {
+                if (!jfirst_N68151) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68150 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N68151 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_genericProfileDataWorkerType := i64(jm_get_1__hI(l_vector, l_index))
@@ -76,11 +76,14 @@ _ = jfirst_N68150
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SCREEN_CAPTURE())) {
+            if jr_test(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SCREEN_CAPTURE())) {
                 return ScreenCaptureImagesWorker__new_0()
-            } else if jt(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SAVED_CAPTURE())) {
+            } else if jr_test(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SAVED_CAPTURE())) {
                 return SavedCaptureImagesWorker__new_1(l_genericProfileDataWorkerType)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

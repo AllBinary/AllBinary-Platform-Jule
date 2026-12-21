@@ -74,18 +74,21 @@ fn BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS(this: i64, p_name: i64
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_storeHashMap == 0)) {
+        if jr_test(jb(l_storeHashMap == 0)) {
             jthrow(Exception__new_1(jr_concat(jr_str("No Such Store: "), l_name)))
         if (jexc != 0) {
     return 0
     }
         }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(BasicStoreFrontsEntity__uget_logUtil(this), jr_concat(jr_str("StoreFront: "), jm_toString_0(l_storeHashMap)), this, jr_str("getStore()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return BasicStoreFront__new_1(l_storeHashMap)
 }
 

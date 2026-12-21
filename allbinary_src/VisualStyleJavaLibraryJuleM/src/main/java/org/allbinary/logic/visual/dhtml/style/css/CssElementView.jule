@@ -96,7 +96,7 @@ fn CssElementView__init_1(this: i64, p_node: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_titleValueNode != 0)) {
+            if jr_test(jb(l_titleValueNode != 0)) {
                 CssElementView__uset_title(this, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_titleValueNode))
                 if (jexc != 0) {
     break
@@ -114,7 +114,7 @@ fn CssElementView__init_1(this: i64, p_node: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_descriptionValueNode != 0)) {
+            if jr_test(jb(l_descriptionValueNode != 0)) {
                 CssElementView__uset_description(this, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_descriptionValueNode))
                 if (jexc != 0) {
     break
@@ -125,23 +125,29 @@ fn CssElementView__init_1(this: i64, p_node: i64): i64 {
     break
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CssElementView__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Value: ")), CssElementView__uget_value(this)), jr_str("\x0aTitle: ")), CssElementView__uget_title(this)), jr_str("\x0aDescription: ")), CssElementView__uget_description(this))), this, jgetf_CONSTRUCTOR(CssElementView__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_cssElementStyleNodeVector := i64(DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(CssElementData__s_getInstance_0()), jm_getChildNodes_0(l_node)))
             _ = l_cssElementStyleNodeVector
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CssElementView__uget_logUtil(this), jr_concat(jr_str("Child Css Elements: "), jr_strOfLong(jm_size_0(l_cssElementStyleNodeVector))), this, jr_str("CssElementView()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             CssElementView__uset_cssElementVector(this, CssElementsValidationFactory__s_getInstance_1__hO__xBasicArrayList(l_cssElementStyleNodeVector))
             if (jexc != 0) {
     break
@@ -161,12 +167,15 @@ fn CssElementView__init_1(this: i64, p_node: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CssElementView__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Value: ")), CssElementView__uget_value(this)), jr_str("\x0aTitle: ")), CssElementView__uget_title(this)), jr_str("\x0aDescription: ")), CssElementView__uget_description(this))), this, jgetf_CONSTRUCTOR(CssElementView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(Exception__new_1(jr_str("CssElementView")))
             if (jexc != 0) {
     return 0
@@ -218,12 +227,15 @@ fn CssElementView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CssElementView__uget_logUtil(this), jr_concat(jr_str("CssView HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toXmlNode"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_node := i64(ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jgetf_NAME(CssElementData__s_getInstance_0()), l_hashMap))
         _ = l_node
         if (jexc != 0) {
@@ -237,14 +249,14 @@ fn CssElementView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75163 := true
-_ = jfirst_N75163
+            mut jfirst_N75220 := true
+_ = jfirst_N75220
             for {
-                if (!jfirst_N75163) {
+                if (!jfirst_N75220) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75163 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75220 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_cssPropertyDomNodeInterface := i64(jm_get_1__hI(CssElementView__uget_cssPropertyVector(this), l_index))
@@ -269,14 +281,14 @@ _ = jfirst_N75163
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75405 := true
-_ = jfirst_N75405
+            mut jfirst_N75469 := true
+_ = jfirst_N75469
             for {
-                if (!jfirst_N75405) {
+                if (!jfirst_N75469) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75405 = false
-                if (!jt(jb(l_index < l_size2))) {
+                jfirst_N75469 = false
+                if (!jr_test(jb(l_index < l_size2))) {
                     break
                 }
             mut l_cssElementDomNodeInterface := i64(jm_get_1__hI(CssElementView__uget_cssElementVector(this), l_index))

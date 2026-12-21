@@ -59,12 +59,15 @@ fn Advertisements__new_0(): i64 {
 fn Advertisements__m_addPage_1__pO__xAdvertisementProcessorInterface(this: i64, p_advertisementProcessorInterface: i64): i64 {
     mut l_advertisementProcessorInterface := i64(p_advertisementProcessorInterface)
     _ = l_advertisementProcessorInterface
-        if jt(jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_pageList(this), l_advertisementProcessorInterface))) {
+        if jr_test(jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_pageList(this), l_advertisementProcessorInterface))) {
             jm_add_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_pageList(this), l_advertisementProcessorInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Advertisements__m_startRandomPage_0(this: i64): i64 {
@@ -73,7 +76,7 @@ fn Advertisements__m_startRandomPage_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_size > 0)) {
+        if jr_test(jb(l_size > 0)) {
             mut l_random := i64(jm_getAbsoluteNextInt_1__hI(Advertisements__uget_myRandomFactory(this), l_size))
             _ = l_random
             if (jexc != 0) {
@@ -92,13 +95,13 @@ fn Advertisements__m_startRandomPage_0(this: i64): i64 {
     return 0
 }
 fn Advertisements__m_processRandomPage_0(this: i64): i64 {
-        if jt(jm_isLocked_0(LockedUtil__s_getInstance_0())) {
+        if jr_test(jm_isLocked_0(LockedUtil__s_getInstance_0())) {
             mut l_size := i64(jm_size_0(Advertisements__uget_pageList(this)))
             _ = l_size
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_size > 0)) {
+            if jr_test(jb(l_size > 0)) {
                 mut l_random := i64(jm_getAbsoluteNextInt_1__hI(Advertisements__uget_myRandomFactory(this), l_size))
                 _ = l_random
                 if (jexc != 0) {
@@ -115,17 +118,20 @@ fn Advertisements__m_processRandomPage_0(this: i64): i64 {
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Advertisements__m_stopAllPage_0(this: i64): i64 {
         {
             mut l_index := i64(jm_size_0(Advertisements__uget_pageList(this)))
         _ = l_index
-            mut jfirst_N67521 := true
-_ = jfirst_N67521
+            mut jfirst_N67539 := true
+_ = jfirst_N67539
             for {
-                jfirst_N67521 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N67539 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             mut l_advertisementProcessorInterface := i64(jr_aget(jgetf_objectArray(Advertisements__uget_pageList(this)), l_index))
@@ -147,23 +153,26 @@ _ = jfirst_N67521
 fn Advertisements__m_addBanner_1__pO__xAdvertisementProcessorInterface(this: i64, p_advertisementProcessorInterface: i64): i64 {
     mut l_advertisementProcessorInterface := i64(p_advertisementProcessorInterface)
     _ = l_advertisementProcessorInterface
-        if jt(jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_bannerList(this), l_advertisementProcessorInterface))) {
+        if jr_test(jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_bannerList(this), l_advertisementProcessorInterface))) {
             jm_add_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_bannerList(this), l_advertisementProcessorInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Advertisements__m_startAll_0(this: i64): i64 {
         {
             mut l_index := i64(jm_size_0(Advertisements__uget_bannerList(this)))
         _ = l_index
-            mut jfirst_N67835 := true
-_ = jfirst_N67835
+            mut jfirst_N67862 := true
+_ = jfirst_N67862
             for {
-                jfirst_N67835 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N67862 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             mut l_advertisementProcessorInterface := i64(jr_aget(jgetf_objectArray(Advertisements__uget_bannerList(this)), l_index))
@@ -186,11 +195,11 @@ fn Advertisements__m_stopAllBanner_0(this: i64): i64 {
         {
             mut l_index := i64(jm_size_0(Advertisements__uget_bannerList(this)))
         _ = l_index
-            mut jfirst_N68024 := true
-_ = jfirst_N68024
+            mut jfirst_N68057 := true
+_ = jfirst_N68057
             for {
-                jfirst_N68024 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N68057 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             mut l_advertisementProcessorInterface := i64(jr_aget(jgetf_objectArray(Advertisements__uget_bannerList(this)), l_index))

@@ -102,27 +102,27 @@ fn BasicGeographicMapCellPositionFactory__m_init_0(this: i64): i64 {
         {
             mut l_column := i64(0)
         _ = l_column
-            mut jfirst_N70566 := true
-_ = jfirst_N70566
+            mut jfirst_N70581 := true
+_ = jfirst_N70581
             for {
-                if (!jfirst_N70566) {
+                if (!jfirst_N70581) {
                     l_column = ji(l_column + 1)
                 }
-                jfirst_N70566 = false
-                if (!jt(jb(l_column < l_columns))) {
+                jfirst_N70581 = false
+                if (!jr_test(jb(l_column < l_columns))) {
                     break
                 }
             {
                 mut l_row := i64(0)
             _ = l_row
-                mut jfirst_N70574 := true
-_ = jfirst_N70574
+                mut jfirst_N70589 := true
+_ = jfirst_N70589
                 for {
-                    if (!jfirst_N70574) {
+                    if (!jfirst_N70589) {
                         l_row = ji(l_row + 1)
                     }
-                    jfirst_N70574 = false
-                    if (!jt(jb(l_row < l_rows))) {
+                    jfirst_N70589 = false
+                    if (!jr_test(jb(l_row < l_rows))) {
                         break
                     }
                 jm_createInstance_4__hIIII(this, l_column, l_row, l_width, l_height)
@@ -162,30 +162,30 @@ fn BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPosit
             {
                 mut l_column := i64(0)
             _ = l_column
-                mut jfirst_N70970 := true
-_ = jfirst_N70970
+                mut jfirst_N71001 := true
+_ = jfirst_N71001
                 for {
-                    if (!jfirst_N70970) {
+                    if (!jfirst_N71001) {
                         l_column = ji(l_column + 1)
                     }
-                    jfirst_N70970 = false
-                    if (!jt(jb(l_column < l_columns))) {
+                    jfirst_N71001 = false
+                    if (!jr_test(jb(l_column < l_columns))) {
                         break
                     }
                 {
                     mut l_row := i64(0)
                 _ = l_row
-                    mut jfirst_N70978 := true
-_ = jfirst_N70978
+                    mut jfirst_N71009 := true
+_ = jfirst_N71009
                     for {
-                        if (!jfirst_N70978) {
+                        if (!jfirst_N71009) {
                             l_row = ji(l_row + 1)
                         }
-                        jfirst_N70978 = false
-                        if (!jt(jb(l_row < l_rows))) {
+                        jfirst_N71009 = false
+                        if (!jr_test(jb(l_row < l_rows))) {
                             break
                         }
-                    l_cellPosition = jm_getAt_2__hII(this, l_column, l_row)
+                    l_cellPosition = jr_keep(l_cellPosition, jm_getAt_2__hII(this, l_column, l_row))
                     if (jexc != 0) {
     break
     }
@@ -254,7 +254,7 @@ fn BasicGeographicMapCellPositionFactory__m_createInstance_4__pIIII(this: i64, p
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_cellPositionCanBeNull == 0)) {
+        if jr_test(jb(l_cellPositionCanBeNull == 0)) {
             l_cellPositionCanBeNull = jm_getInstance_7__hOIIIIII(BasicGeographicMapCellPositionFactory__uget_geographicMapCellPositionFactoryInterface(this), BasicGeographicMapCellPositionFactory__uget_geographicMapInterface(this), l_i_column, l_i_row, BasicGeographicMapCellPositionFactory__uget_columns(this), BasicGeographicMapCellPositionFactory__uget_rows(this), l_width, l_height)
             if (jexc != 0) {
     return 0

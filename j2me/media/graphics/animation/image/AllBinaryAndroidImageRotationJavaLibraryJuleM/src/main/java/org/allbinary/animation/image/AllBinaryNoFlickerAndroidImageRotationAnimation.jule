@@ -98,18 +98,21 @@ fn AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBas
     _ = l_basicColor
         mut l_changed := i64(0)
         _ = l_changed
-        if jt(jb(jt(jb(jm_getBasicColorP_0(this) == 0)) || jt(jb(jm_intValue_0(jm_getBasicColorP_0(this)) != jm_intValue_0(l_basicColor))))) {
+        if jr_test(jb(jt(jb(jm_getBasicColorP_0(this) == 0)) || jt(jb(jm_intValue_0(jm_getBasicColorP_0(this)) != jm_intValue_0(l_basicColor))))) {
             jm_setColor_4__hOOIO(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this), 0, l_basicColor)
             if (jexc != 0) {
     return 0
     }
             l_changed = 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         ImageBaseRotationAnimation__m_setBasicColorP_1__hO__xBasicColor(this, l_basicColor)
         if (jexc != 0) {
     return 0
     }
-        if jt(l_changed) {
+        if jr_test(l_changed) {
             jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this), jd(0.0), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(this))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(this))))
             if (jexc != 0) {
     return 0
@@ -135,18 +138,21 @@ fn AllBinaryNoFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI(this: i64, 
     _ = l_alpha
         mut l_changed := i64(0)
         _ = l_changed
-        if jt(jb(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(this) != l_alpha)) {
+        if jr_test(jb(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(this) != l_alpha)) {
             l_changed = 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         ImageBaseRotationAnimation__m_setAlpha_1__hI(this, l_alpha)
         if (jexc != 0) {
     return 0
     }
-        jm_setAlpha_4__hOOIU(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this), 0, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(this))
+        jm_setAlpha_4__hOOII(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this), 0, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(this))
         if (jexc != 0) {
     return 0
     }
-        if jt(l_changed) {
+        if jr_test(l_changed) {
             jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this), jd(0.0), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(this))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(this))))
             if (jexc != 0) {
     return 0
@@ -235,11 +241,14 @@ fn AllBinaryNoFlickerAndroidImageRotationAnimation__m_swap_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(this) == 0)) {
+        if jr_test(jb(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(this) == 0)) {
             AllBinaryNoFlickerAndroidImageRotationAnimation__uset_bufferedImageIndex(this, 1)
-        } else {
+        } else if jexc == 0 {
             AllBinaryNoFlickerAndroidImageRotationAnimation__uset_bufferedImageIndex(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
@@ -249,7 +258,7 @@ fn AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII__xGraphics
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        jm_drawImage_4__hOIIU(l_graphics, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this), l_x, l_y, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_anchor(this))
+        jm_drawImage_4__hOIII(l_graphics, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this), l_x, l_y, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_anchor(this))
         if (jexc != 0) {
     return 0
     }

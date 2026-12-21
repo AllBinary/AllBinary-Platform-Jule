@@ -48,19 +48,25 @@ fn HealthBarAnimation__init_2(this: i64, p_layerInterface: i64, p_location: i64)
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(HealthBarAnimation__uget_location(this) != jgetf_TOPLEFT(l_basicHudFactory))) && jt(jb(HealthBarAnimation__uget_location(this) != jgetf_BOTTOMLEFT(l_basicHudFactory))))) {
+        if jr_test(jb(jt(jb(HealthBarAnimation__uget_location(this) != jgetf_TOPLEFT(l_basicHudFactory))) && jt(jb(HealthBarAnimation__uget_location(this) != jgetf_BOTTOMLEFT(l_basicHudFactory))))) {
             jthrow(Exception__new_1(jr_str("Location Not Valid")))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getWidth_0(l_layerInterface) > 40)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getWidth_0(l_layerInterface) > 40)) {
             HealthBarAnimation__uset_thickness(this, 3)
-        } else if jt(jb(jm_getWidth_0(l_layerInterface) > 20)) {
+        } else if jr_test(jb(jm_getWidth_0(l_layerInterface) > 20)) {
             HealthBarAnimation__uset_thickness(this, 2)
-        } else {
+        } else if jexc == 0 {
             HealthBarAnimation__uset_thickness(this, 1)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HealthBarAnimation__new_2(p_layerInterface: i64, p_location: i64): i64 {
@@ -82,31 +88,34 @@ fn HealthBarAnimation__m_onHealthChange_1__pI(this: i64, p_newX2: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(HealthBarAnimation__uget_x2(this) > ji(l_quarter * 3))) {
+        if jr_test(jb(HealthBarAnimation__uget_x2(this) > ji(l_quarter * 3))) {
             HealthBarAnimation__uset_basicColor(this, jgetf_GREEN(HealthBarAnimation__uget_basicColorFactory(this)))
             HealthBarAnimation__uset_colorP(this, jm_intValue_0(HealthBarAnimation__uget_basicColor(this)))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(HealthBarAnimation__uget_x2(this) > ji(l_quarter * 2))) {
+        } else if jr_test(jb(HealthBarAnimation__uget_x2(this) > ji(l_quarter * 2))) {
             HealthBarAnimation__uset_basicColor(this, jgetf_YELLOW(HealthBarAnimation__uget_basicColorFactory(this)))
             HealthBarAnimation__uset_colorP(this, jm_intValue_0(HealthBarAnimation__uget_basicColor(this)))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(HealthBarAnimation__uget_x2(this) > l_quarter)) {
+        } else if jr_test(jb(HealthBarAnimation__uget_x2(this) > l_quarter)) {
             HealthBarAnimation__uset_basicColor(this, jgetf_ORANGE(HealthBarAnimation__uget_basicColorFactory(this)))
             HealthBarAnimation__uset_colorP(this, jm_intValue_0(HealthBarAnimation__uget_basicColor(this)))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             HealthBarAnimation__uset_basicColor(this, jgetf_RED(HealthBarAnimation__uget_basicColorFactory(this)))
             HealthBarAnimation__uset_colorP(this, jm_intValue_0(HealthBarAnimation__uget_basicColor(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HealthBarAnimation__m_getY_0(this: i64): i64 {
@@ -115,11 +124,14 @@ fn HealthBarAnimation__m_getY_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(HealthBarAnimation__uget_location(this) == jgetf_TOPLEFT(l_basicHudFactory))) {
+        if jr_test(jb(HealthBarAnimation__uget_location(this) == jgetf_TOPLEFT(l_basicHudFactory))) {
             return ji(jm_getY_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(this))) - 4)
-        } else if jt(jb(HealthBarAnimation__uget_location(this) == jgetf_BOTTOMLEFT(l_basicHudFactory))) {
+        } else if jr_test(jb(HealthBarAnimation__uget_location(this) == jgetf_BOTTOMLEFT(l_basicHudFactory))) {
             return ji(jm_getY2_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(this))) + 4)
         }
+        if (jexc != 0) {
+    return 0
+    }
         return (-1)
 }
 

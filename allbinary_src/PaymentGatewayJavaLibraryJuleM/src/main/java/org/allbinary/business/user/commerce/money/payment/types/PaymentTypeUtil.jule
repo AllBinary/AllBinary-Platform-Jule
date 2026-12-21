@@ -166,14 +166,14 @@ fn PaymentTypeUtil__m_get_1__pS(this: i64, p_paymentTypeString: i64): i64 {
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N74914 := true
-_ = jfirst_N74914
+            mut jfirst_N74927 := true
+_ = jfirst_N74927
             for {
-                if (!jfirst_N74914) {
+                if (!jfirst_N74927) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N74914 = false
-                if (!jt(jb(l_i < l_size))) {
+                jfirst_N74927 = false
+                if (!jr_test(jb(l_i < l_size))) {
                     break
                 }
             mut l_paymentType := i64(jm_get_1__hI(PaymentTypeUtil__uget_paymentTypeVector(this), l_i))
@@ -181,9 +181,12 @@ _ = jfirst_N74914
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getName_0(jm_getBasicPaymentType_0(l_paymentType)), l_paymentTypeString) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(jm_getBasicPaymentType_0(l_paymentType)), l_paymentTypeString) == 0)) {
                 return l_paymentType
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -198,13 +201,16 @@ _ = jfirst_N74914
 fn PaymentTypeUtil__m_initDefault_1__pS(this: i64, p_storeName: i64): i64 {
     mut l_storeName := i64(p_storeName)
     _ = l_storeName
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(PaymentTypeUtil__uget_logUtil(this), jr_concat(jr_str("initDefault Payment: "), PaymentTypeUtil__uget_defaultName(this)), this, jr_str("initDefault"))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), PaymentTypeUtil__uget_defaultName(this))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), PaymentTypeUtil__uget_defaultName(this))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -253,14 +259,14 @@ fn PaymentTypeUtil__m_initDefault_1__pS(this: i64, p_storeName: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N75933 := true
-_ = jfirst_N75933
+                mut jfirst_N75975 := true
+_ = jfirst_N75975
                 for {
-                    if (!jfirst_N75933) {
+                    if (!jfirst_N75975) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N75933 = false
-                    if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                    jfirst_N75975 = false
+                    if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                         break
                     }
                 mut l_node := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -278,39 +284,54 @@ _ = jfirst_N75933
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(PaymentTypeUtil__uget_logUtil(this), jr_concat(jr_str("DefaultPaymentGatewayNodeValue: "), l_defaultPaymentGatewayNodeValue), this, jr_str("initDefault"))
                     if (jexc != 0) {
     break
     }
                 }
-                if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_defaultPaymentGatewayNodeValue))) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_defaultPaymentGatewayNodeValue))) {
                     PaymentTypeUtil__uset_defaultName(this, l_defaultPaymentGatewayNodeValue)
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PaymentTypeUtil__m_getDefault_1__pS(this: i64, p_storeName: i64): i64 {
     mut l_storeName := i64(p_storeName)
     _ = l_storeName
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(PaymentTypeUtil__uget_logUtil(this), jgetf_START(PaymentTypeUtil__uget_commonStrings(this)), this, jr_str("getDefault"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_initDefault_1__hS(this, l_storeName)
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), PaymentTypeUtil__uget_defaultName(this)))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), PaymentTypeUtil__uget_defaultName(this)))) {
             return jm_get_1__hS(this, PaymentTypeUtil__uget_defaultName(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
         jthrow(Exception__new_1(jr_concat(jr_str("No Default: "), PaymentTypeUtil__uget_defaultName(this))))
         if (jexc != 0) {
     return 0
@@ -338,14 +359,14 @@ fn PaymentTypeUtil__m_difference_1__pO__xBasicArrayList(this: i64, p_a_PaymentTy
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N76951 := true
-_ = jfirst_N76951
+            mut jfirst_N77021 := true
+_ = jfirst_N77021
             for {
-                if (!jfirst_N76951) {
+                if (!jfirst_N77021) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N76951 = false
-                if (!jt(jb(l_i < l_size))) {
+                jfirst_N77021 = false
+                if (!jr_test(jb(l_i < l_size))) {
                     break
                 }
             mut l_paymentType := i64(jm_get_1__hI(PaymentTypeUtil__uget_paymentTypeVector(this), l_i))
@@ -353,12 +374,15 @@ _ = jfirst_N76951
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_contains_1__hO__xPaymentType(l_a_PaymentTypeVector, l_paymentType))) {
+            if jr_test(jnot(jm_contains_1__hO__xPaymentType(l_a_PaymentTypeVector, l_paymentType))) {
                 jm_add_1__hO__xPaymentType(l_diff, l_paymentType)
             if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

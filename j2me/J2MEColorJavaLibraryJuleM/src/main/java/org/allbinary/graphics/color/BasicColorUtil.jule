@@ -84,11 +84,17 @@ fn BasicColorUtil__m_getRGB_3__pIII(this: i64, p_red: i64, p_green: i64, p_blue:
     _ = l_blue
         mut l_value := i64(0)
         _ = l_value
-        if jt(BasicColorUtil__uget_isAlpha(this)) {
-            if jt(BasicColorUtil__uget_ffOpaque(this)) {
+        if jr_test(BasicColorUtil__uget_isAlpha(this)) {
+            if jr_test(BasicColorUtil__uget_ffOpaque(this)) {
                 l_value = BasicColorUtil__uget_ALPHA(this)
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         l_value = ((jishl(l_red, 16)) | l_value)
         l_value = ((jishl(l_green, 8)) | l_value)
         l_value = (l_blue | l_value)

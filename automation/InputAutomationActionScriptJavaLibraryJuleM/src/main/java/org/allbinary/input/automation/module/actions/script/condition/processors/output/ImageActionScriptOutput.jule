@@ -67,7 +67,7 @@ fn ImageActionScriptOutput__init_1(this: i64, p_node: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_actionNode != 0)) {
+        if jr_test(jb(l_actionNode != 0)) {
             mut l_nodeList := i64(jm_getChildNodes_0(l_actionNode))
             _ = l_nodeList
             if (jexc != 0) {
@@ -76,14 +76,14 @@ fn ImageActionScriptOutput__init_1(this: i64, p_node: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N76482 := true
-_ = jfirst_N76482
+                mut jfirst_N76487 := true
+_ = jfirst_N76487
                 for {
-                    if (!jfirst_N76482) {
+                    if (!jfirst_N76487) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76482 = false
-                    if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                    jfirst_N76487 = false
+                    if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                         break
                     }
                 mut l_childNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -91,7 +91,7 @@ _ = jfirst_N76482
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_SAVE()) == 0)) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_SAVE()) == 0)) {
                     mut l_booleanString := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode))
                     _ = l_booleanString
                     if (jexc != 0) {
@@ -101,7 +101,7 @@ _ = jfirst_N76482
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_DISPLAY()) == 0)) {
+                } else if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_DISPLAY()) == 0)) {
                     mut l_booleanString := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode))
                     _ = l_booleanString
                     if (jexc != 0) {
@@ -111,17 +111,20 @@ _ = jfirst_N76482
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_TYPES()) == 0)) {
+                } else if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_TYPES()) == 0)) {
                     jm_setImageTypes_1__hO__xImageTypes(this, ImageTypes__new_1(l_childNode))
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jthrow(Exception__new_1(jr_str("Action Script Output Unknown Node")))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -133,6 +136,9 @@ _ = jfirst_N76482
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setAllowsChildren_1__hZ(this, 0)
         if (jexc != 0) {
     return 0
@@ -296,7 +302,7 @@ fn ImageActionScriptOutput__m_future_toString_0(this: i64): i64 {
         return jm_toString_0(l_stringBuffer)
 }
 fn ImageActionScriptOutput__m_log_0(this: i64): i64 {
-        jm_putF_3__hOOS(ImageActionScriptOutput__uget_logUtil(this), jm_future_toString_0(this), this, jr_str("log"))
+        jm_putF_3__hSOS(ImageActionScriptOutput__uget_logUtil(this), jm_future_toString_0(this), this, jr_str("log"))
         if (jexc != 0) {
     return 0
     }

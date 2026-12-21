@@ -79,11 +79,11 @@ fn ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(this: i64, p_images
         {
             mut l_index := i64(jr_alen(l_images))
         _ = l_index
-            mut jfirst_N77196 := true
-_ = jfirst_N77196
+            mut jfirst_N77240 := true
+_ = jfirst_N77240
             for {
-                jfirst_N77196 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N77240 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             jr_aset(l_scaledImages, l_index, jm_scale_3__hOII(this, jr_aget(l_images, l_index), l_width, l_height))
@@ -106,14 +106,14 @@ fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: i64, p_image: i64, 
     _ = l_height
         mut l_originalPlayNImage := i64(0)
         _ = l_originalPlayNImage
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             mut l_originalHTMLImage := i64(l_image)
             _ = l_originalHTMLImage
             l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             mut l_originalHTMLImage := i64(l_image)
             _ = l_originalHTMLImage
             l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
@@ -121,6 +121,9 @@ fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: i64, p_image: i64, 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_scaledImage := i64(Image__s_createImageWH_2__hII(l_width, l_height))
         _ = l_scaledImage
         if (jexc != 0) {

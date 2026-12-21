@@ -63,7 +63,7 @@ fn InventoryHelper__init_2(this: i64, p_propertiesHashMap: i64, p_pageContext: i
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_storeName != 0)) {
+        if jr_test(jb(l_storeName != 0)) {
             mut l_storeFrontInterface := i64(StoreFrontFactory__s_getInstance_1__hS(l_storeName))
             _ = l_storeFrontInterface
             if (jexc != 0) {
@@ -119,12 +119,15 @@ fn InventoryHelper__m_viewSummary_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), jr_str("Successfull Inventory View Summary"), this, jr_str("viewSummary()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_result
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -133,12 +136,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to View Summary"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("viewSummary()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
         }
         if (jexc != 0) {
@@ -158,9 +164,12 @@ fn InventoryHelper__m_search_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_keywords == 0)) || jt(jb(jm_compareTo_1__hS(l_keywords, jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) {
+            if jr_test(jb(jt(jb(l_keywords == 0)) || jt(jb(jm_compareTo_1__hS(l_keywords, jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) {
                 return jr_str("Please enter a keyword in the search field above the Search button.")
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_inventoryViewSearchInterface := i64(InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest(this)))
             _ = l_inventoryViewSearchInterface
             if (jexc != 0) {
@@ -171,12 +180,15 @@ fn InventoryHelper__m_search_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), jr_str("Successful Inventory Dynamic Search"), this, jr_str("searchSingleDynamicPage()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_result
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -185,12 +197,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to search Inventory by keyword"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("searchSingleDynamicPage()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
         }
         if (jexc != 0) {

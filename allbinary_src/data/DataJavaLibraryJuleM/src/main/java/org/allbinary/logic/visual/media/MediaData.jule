@@ -80,9 +80,12 @@ fn MediaData__m_getExtension_0(this: i64): i64 {
 fn MediaData__m_isConvertableTo_1__pO__xMediaData(this: i64, p_mediaData: i64): i64 {
     mut l_mediaData := i64(p_mediaData)
     _ = l_mediaData
-        if jt(jb(jt(jb(this == jgetf_GIF(MediaDataFactory__s_getInstance_0()))) && jt(jb(l_mediaData == jgetf_JPG(MediaDataFactory__s_getInstance_0()))))) {
+        if jr_test(jb(jt(jb(this == jgetf_GIF(MediaDataFactory__s_getInstance_0()))) && jt(jb(l_mediaData == jgetf_JPG(MediaDataFactory__s_getInstance_0()))))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn MediaData__m_toString_0(this: i64): i64 {
@@ -97,7 +100,7 @@ fn MediaData__s_get_1__pS(p_a_Name: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_mediaData != 0)) {
+        if jr_test(jb(l_mediaData != 0)) {
             return l_mediaData
         } else {
             jthrow(Exception__new_1(jr_str("No Such MediaData")))

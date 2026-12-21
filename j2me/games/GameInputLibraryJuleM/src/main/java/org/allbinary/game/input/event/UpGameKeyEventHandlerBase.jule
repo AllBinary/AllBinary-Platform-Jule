@@ -74,12 +74,15 @@ fn UpGameKeyEventHandlerBase__new_0(): i64 {
 fn UpGameKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput(this: i64, p_playerGameInput: i64): i64 {
     mut l_playerGameInput := i64(p_playerGameInput)
     _ = l_playerGameInput
-        if jt(jnot(jm_contains_1__hO__xPlayerGameInput(UpGameKeyEventHandlerBase__uget_list(this), l_playerGameInput))) {
+        if jr_test(jnot(jm_contains_1__hO__xPlayerGameInput(UpGameKeyEventHandlerBase__uget_list(this), l_playerGameInput))) {
             jm_add_1__hO__xPlayerGameInput(UpGameKeyEventHandlerBase__uget_list(this), l_playerGameInput)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UpGameKeyEventHandlerBase__m_removeAllListeners_0(this: i64): i64 {
@@ -125,11 +128,11 @@ fn UpGameKeyEventHandlerBase__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64
         {
             mut l_index := i64(jm_size_0(UpGameKeyEventHandlerBase__uget_list(this)))
         _ = l_index
-            mut jfirst_N68264 := true
-_ = jfirst_N68264
+            mut jfirst_N68269 := true
+_ = jfirst_N68269
             for {
-                jfirst_N68264 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N68269 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             for {
@@ -206,14 +209,14 @@ fn UpGameKeyEventHandlerBase__m_toString_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69155 := true
-_ = jfirst_N69155
+            mut jfirst_N69172 := true
+_ = jfirst_N69172
             for {
-                if (!jfirst_N69155) {
+                if (!jfirst_N69172) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69155 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N69172 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             for {

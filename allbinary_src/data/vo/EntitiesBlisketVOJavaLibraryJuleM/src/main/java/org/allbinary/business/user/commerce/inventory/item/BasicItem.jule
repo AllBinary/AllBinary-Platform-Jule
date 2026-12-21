@@ -47,12 +47,15 @@ fn BasicItem__init_1(this: i64, p_itemHashMap: i64): i64 {
         return 0
     }
     BasicItem__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(BasicItem__uget_logUtil(this), jgetf_START(BasicItem__uget_commonStrings(this)), this, jr_str("Constructor(HashMap)"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         BasicItem__uset_itemId(this, jm_get_1__hS(l_itemHashMap, jgetf_ID(BasicItem__uget_basicItemData(this))))
         if (jexc != 0) {
     return 0
@@ -109,7 +112,7 @@ fn BasicItem__init_1(this: i64, p_itemHashMap: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        BasicItem__uset_category(this, jm_get_1__hU(l_itemHashMap, jgetf_CATEGORY(BasicItem__uget_basicItemData(this))))
+        BasicItem__uset_category(this, jm_get_1__hS(l_itemHashMap, jgetf_CATEGORY(BasicItem__uget_basicItemData(this))))
         if (jexc != 0) {
     return 0
     }
@@ -149,7 +152,7 @@ fn BasicItem__init_1(this: i64, p_itemHashMap: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_setDownloads_1__hO__xString(this, jm_get_1__hS(l_itemHashMap, jgetf_DOWNLOADS(BasicItem__uget_basicItemData(this))))
+        jm_setDownloads_1__hS(this, jm_get_1__hS(l_itemHashMap, jgetf_DOWNLOADS(BasicItem__uget_basicItemData(this))))
         if (jexc != 0) {
     return 0
     }
@@ -187,12 +190,15 @@ fn BasicItem__init_0(this: i64): i64 {
         return 0
     }
     BasicItem__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(BasicItem__uget_logUtil(this), jgetf_START(BasicItem__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(BasicItem__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_EMPTY := i64(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         _ = l_EMPTY
         if (jexc != 0) {
@@ -393,19 +399,25 @@ fn BasicItem__m_setDownloads_1__pS(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
         BasicItem__uset_downloads(this, l_value)
-        if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), BasicItem__uget_downloads(this)))) {
+        if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), BasicItem__uget_downloads(this)))) {
             mut l_downloadInteger := i64(Integer__s_valueOfString_1(BasicItem__uget_downloads(this)))
             _ = l_downloadInteger
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jm_intValue_0(l_downloadInteger) != 0)) {
+            if jr_test(jb(jm_intValue_0(l_downloadInteger) != 0)) {
                 jm_setDownloadable_1__hZ(this, 1)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicItem__m_setGroups_1__pS(this: i64, p_value: i64): i64 {
@@ -547,12 +559,15 @@ fn BasicItem__m_getTotal_0(this: i64): i64 {
         return l_itemTotal
 }
 fn BasicItem__m_toHashMap_0(this: i64): i64 {
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(BasicItem__uget_logUtil(this), jgetf_START(BasicItem__uget_commonStrings(this)), this, jr_str("toHashMap"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
@@ -614,7 +629,7 @@ fn BasicItem__m_toHashMap_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_put_2__hUS(l_hashMap, jgetf_CATEGORY(BasicItem__uget_basicItemData(this)), BasicItem__uget_category(this))
+        jm_put_2__hSS(l_hashMap, jgetf_CATEGORY(BasicItem__uget_basicItemData(this)), BasicItem__uget_category(this))
         if (jexc != 0) {
     return 0
     }
@@ -660,7 +675,7 @@ fn BasicItem__m_toHashMap_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_put_2__hSO(l_hashMap, jgetf_DOWNLOADS(BasicItem__uget_basicItemData(this)), jm_getDownloads_0(this))
+        jm_put_2__hSS(l_hashMap, jgetf_DOWNLOADS(BasicItem__uget_basicItemData(this)), jm_getDownloads_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -683,12 +698,15 @@ fn BasicItem__m_toHashMap_0(this: i64): i64 {
         return l_hashMap
 }
 fn BasicItem__m_toVector_0(this: i64): i64 {
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(BasicItem__uget_logUtil(this), jgetf_START(BasicItem__uget_commonStrings(this)), this, jr_str("toVector"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_values := i64(BasicArrayListD__new_0())
         _ = l_values
         if (jexc != 0) {
@@ -758,15 +776,15 @@ fn BasicItem__m_toVector_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_add_1__hO(l_values, jm_getSmallImage_0(this))
+        jm_add_1__hS(l_values, jm_getSmallImage_0(this))
         if (jexc != 0) {
     return 0
     }
-        jm_add_1__hO(l_values, jm_getMediumImage_0(this))
+        jm_add_1__hS(l_values, jm_getMediumImage_0(this))
         if (jexc != 0) {
     return 0
     }
-        jm_add_1__hO(l_values, jm_getLargeImage_0(this))
+        jm_add_1__hS(l_values, jm_getLargeImage_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -800,7 +818,7 @@ fn BasicItem__m_toVector_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_add_1__hO(l_values, jm_getDownloads_0(this))
+        jm_add_1__hS(l_values, jm_getDownloads_0(this))
         if (jexc != 0) {
     return 0
     }

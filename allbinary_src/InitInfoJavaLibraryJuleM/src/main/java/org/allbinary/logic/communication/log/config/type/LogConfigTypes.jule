@@ -142,7 +142,7 @@ fn LogConfigTypes__s_getInstance_1__pO(p_node: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_descriptionValueNode != 0)) {
+        if jr_test(jb(l_descriptionValueNode != 0)) {
             mut l_description := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_descriptionValueNode))
             _ = l_description
             if (jexc != 0) {
@@ -161,23 +161,26 @@ fn LogConfigTypes__s_getInstance_1__pO(p_node: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70397 := true
-_ = jfirst_N70397
+            mut jfirst_N70409 := true
+_ = jfirst_N70409
             for {
-                if (!jfirst_N70397) {
+                if (!jfirst_N70409) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70397 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N70409 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_logConfigType = jm_get_1__hI(l_availableLogConfigTypes, l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getName_0(l_logConfigType), l_name) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_logConfigType), l_name) == 0)) {
                 return l_logConfigType
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

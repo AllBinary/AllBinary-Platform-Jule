@@ -39,12 +39,15 @@ fn FileStreamFactory__initFields(this: i64): i64 {
 }
 fn FileStreamFactory__s_getInstance_0(): i64 {
     FileStreamFactory__clinit()
-        if jt(jb(FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return FileStreamFactory__sget_SINGLETON()
 }
 fn FileStreamFactory__init_0(this: i64): i64 {
@@ -97,7 +100,7 @@ fn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: i64, p_path: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_exists_0(l_file)) {
+        if jr_test(jm_exists_0(l_file)) {
             jm_delete_0(l_file)
             if (jexc != 0) {
     return 0
@@ -107,6 +110,9 @@ fn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: i64, p_path: i6
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
 }
 fn FileStreamFactory__m_delete_2__pSS(this: i64, p_path: i64, p_fileName: i64): i64 {

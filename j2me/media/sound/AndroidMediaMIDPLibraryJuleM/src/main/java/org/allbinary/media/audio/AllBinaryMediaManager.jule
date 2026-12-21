@@ -138,7 +138,7 @@ fn AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isInitialized_0(l_soundsFactoryInterface)) {
+        if jr_test(jm_isInitialized_0(l_soundsFactoryInterface)) {
             jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface))
             if (jexc != 0) {
     return 0
@@ -157,27 +157,27 @@ fn AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface: i64): i64 {
             {
                 mut l_i := i64(0)
             _ = l_i
-                mut jfirst_N76459 := true
-_ = jfirst_N76459
+                mut jfirst_N76480 := true
+_ = jfirst_N76480
                 for {
-                    if (!jfirst_N76459) {
+                    if (!jfirst_N76480) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N76459 = false
-                    if (!jt(jb(l_i < jr_alen(l_soundInterfaceArray)))) {
+                    jfirst_N76480 = false
+                    if (!jr_test(jb(l_i < jr_alen(l_soundInterfaceArray)))) {
                         break
                     }
-                if jt(jb(jr_aget(l_soundInterfaceArray, l_i) != 0)) {
+                if jr_test(jb(jr_aget(l_soundInterfaceArray, l_i) != 0)) {
                     l_player = jm_getPlayerP_0(jr_aget(l_soundInterfaceArray, l_i))
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(l_player != 0)) {
+                    if jr_test(jb(l_player != 0)) {
                         l_player2 = jm_getPlayerP_0((l_player))
                         if (jexc != 0) {
     break
     }
-                        if jt(jb(jisa(jclass(l_player2), jcid_AndroidMediaPlayerWrapper))) {
+                        if jr_test(jb(jisa(jclass(l_player2), jcid_AndroidMediaPlayerWrapper))) {
                             l_androidMediaPlayerWrapper = l_player2
                             jm_waitForMediaPlayer_1__hU(MediaPlayerUtil__s_getInstance_0(), jm_getMediaPlayer_0(l_androidMediaPlayerWrapper))
                             if (jexc != 0) {
@@ -191,6 +191,9 @@ _ = jfirst_N76459
                         }
                     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -210,6 +213,9 @@ _ = jfirst_N76459
     }
             AllBinaryMediaManager__sset_mostUsedTotal(0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str("shutdown"))
         if (jexc != 0) {
     return 0
@@ -226,9 +232,14 @@ fn AllBinaryMediaManager__s_createPlayer_1__pS(p_resource: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0()))) {
+        if jr_test(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0()))) {
             for {
-                return AndroidMediaPlayerWrapper__new_1(l_resource)
+                mut jret_N77335 := i64(AndroidMediaPlayerWrapper__new_1(l_resource))
+_ = jret_N77335
+if (jexc != 0) {
+    break
+    }
+return jret_N77335
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
                 mut l_e := i64(jexc)
@@ -243,9 +254,12 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             return NoPlayer__sget_NO_PLAYER()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS(p_stream: i64, p_type: i64): i64 {

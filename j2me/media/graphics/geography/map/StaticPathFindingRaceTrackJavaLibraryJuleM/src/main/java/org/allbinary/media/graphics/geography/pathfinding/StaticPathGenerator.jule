@@ -86,14 +86,14 @@ fn StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMap
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71612 := true
-_ = jfirst_N71612
+            mut jfirst_N71614 := true
+_ = jfirst_N71614
             for {
-                if (!jfirst_N71612) {
+                if (!jfirst_N71614) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71612 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71614 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_basicGeographicMapCellPosition = jm_get_1__hI(l_pathList, l_index)
@@ -145,8 +145,8 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_list == jm_getImmutableInstance_0(StaticPathGenerator__uget_basicArrayListUtil(this)))) {
-                l_list = BasicArrayListD__new_0()
+            if jr_test(jb(l_list == jm_getImmutableInstance_0(StaticPathGenerator__uget_basicArrayListUtil(this)))) {
+                l_list = jr_keep(l_list, BasicArrayListD__new_0())
                 if (jexc != 0) {
     break
     }
@@ -180,17 +180,17 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N72566 := true
-_ = jfirst_N72566
+                    mut jfirst_N72583 := true
+_ = jfirst_N72583
                     for {
-                        if (!jfirst_N72566) {
+                        if (!jfirst_N72583) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N72566 = false
-                        if (!jt(jb(l_index < l_size))) {
+                        jfirst_N72583 = false
+                        if (!jr_test(jb(l_index < l_size))) {
                             break
                         }
-                    l_pathList = jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__hOO__xBasicGeographicMapCellPositionFactory_BasicArrayList(this, l_geographicMapCellPositionFactory, jm_get_1__hI(l_basicList, l_index))
+                    l_pathList = jr_keep(l_pathList, jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__hOO__xBasicGeographicMapCellPositionFactory_BasicArrayList(this, l_geographicMapCellPositionFactory, jm_get_1__hI(l_basicList, l_index)))
                     if (jexc != 0) {
     break
     }
@@ -212,6 +212,9 @@ _ = jfirst_N72566
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_putF_3__hSOS(StaticPathGenerator__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Using Cached Path(s): ")), jm_toString_1__hO__xBasicArrayList(StringUtil__s_getInstance_0(), l_list))), this, jgetf_GET_INSTANCE(l_commonStrings))
             if (jexc != 0) {
     break

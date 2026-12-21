@@ -60,14 +60,14 @@ fn CreateIconImagesJPanel__init_1(this: i64, p_imageProcessorInput: i64): i64 {
         {
             mut l_index := i64(1)
         _ = l_index
-            mut jfirst_N79692 := true
-_ = jfirst_N79692
+            mut jfirst_N79698 := true
+_ = jfirst_N79698
             for {
-                if (!jfirst_N79692) {
+                if (!jfirst_N79698) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N79692 = false
-                if (!jt(jb(l_index < 100))) {
+                jfirst_N79698 = false
+                if (!jr_test(jb(l_index < 100))) {
                     break
                 }
             jr_aset(l_numberStringArray, l_index, jr_strOfLong(l_index))
@@ -84,7 +84,7 @@ _ = jfirst_N79692
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_araster == 0)) {
+        if jr_test(jb(l_araster == 0)) {
             jr_println(jr_str("there is no Alpha channel!!!!!!!!!"))
             if (jexc != 0) {
     return 0
@@ -225,11 +225,11 @@ fn CreateIconImagesJPanel_1__m_run_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                    jm_add_1__hI(l_iconWidthList, 864)
+                    jm_add_1__hO(l_iconWidthList, Integer__s_valueOf_1__hI(864))
                     if (jexc != 0) {
     break
     }
-                    jm_add_1__hI(l_iconHeightList, 864)
+                    jm_add_1__hO(l_iconHeightList, Integer__s_valueOf_1__hI(864))
                     if (jexc != 0) {
     break
     }
@@ -249,21 +249,21 @@ fn CreateIconImagesJPanel_1__m_run_0(this: i64): i64 {
                     {
                         mut l_index2 := i64(0)
                     _ = l_index2
-                        mut jfirst_N80671 := true
-_ = jfirst_N80671
+                        mut jfirst_N80717 := true
+_ = jfirst_N80717
                         for {
-                            if (!jfirst_N80671) {
+                            if (!jfirst_N80717) {
                                 l_index2 = ji(l_index2 + 1)
                             }
-                            jfirst_N80671 = false
-                            if (!jt(jb(l_index2 < l_size))) {
+                            jfirst_N80717 = false
+                            if (!jr_test(jb(l_index2 < l_size))) {
                                 break
                             }
-                        l_width = jm_intValue_0((jm_get_1__hI(l_iconWidthList, l_index2)))
+                        l_width = jr_keep(l_width, jm_intValue_0((jm_get_1__hI(l_iconWidthList, l_index2))))
                         if (jexc != 0) {
     break
     }
-                        l_height = jm_intValue_0((jm_get_1__hI(l_iconHeightList, l_index2)))
+                        l_height = jr_keep(l_height, jm_intValue_0((jm_get_1__hI(l_iconHeightList, l_index2))))
                         if (jexc != 0) {
     break
     }
@@ -280,14 +280,14 @@ _ = jfirst_N80671
                         {
                             mut l_index := i64(0)
                         _ = l_index
-                            mut jfirst_N80952 := true
-_ = jfirst_N80952
+                            mut jfirst_N81010 := true
+_ = jfirst_N81010
                             for {
-                                if (!jfirst_N80952) {
+                                if (!jfirst_N81010) {
                                     l_index = ji(l_index + 1)
                                 }
-                                jfirst_N80952 = false
-                                if (!jt(jb(l_index < jr_alen(l_generatedBufferedImageArray)))) {
+                                jfirst_N81010 = false
+                                if (!jr_test(jb(l_index < jr_alen(l_generatedBufferedImageArray)))) {
                                     break
                                 }
                             mut l_filePath := i64(jm_getAbsolutePath_0(jr_aget(l_files, l_index)))
@@ -330,7 +330,7 @@ _ = jfirst_N80952
                             if (jexc != 0) {
     break
     }
-                            l_newFilePath = jm_toString_0(l_stringMaker)
+                            l_newFilePath = jr_keep(l_newFilePath, jm_toString_0(l_stringMaker))
                             if (jexc != 0) {
     break
     }

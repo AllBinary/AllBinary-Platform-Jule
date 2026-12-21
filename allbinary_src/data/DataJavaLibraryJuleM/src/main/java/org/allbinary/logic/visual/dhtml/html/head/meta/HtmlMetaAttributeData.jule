@@ -54,11 +54,14 @@ fn HtmlMetaAttributeData__new_2(p_id: i64, p_value: i64): i64 {
 fn HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData(this: i64, p_htmlMetaAttributeData: i64): i64 {
     mut l_htmlMetaAttributeData := i64(p_htmlMetaAttributeData)
     _ = l_htmlMetaAttributeData
-        if jt(jb(jgetf_id(l_htmlMetaAttributeData) == HtmlMetaAttributeData__uget_id(this))) {
+        if jr_test(jb(jgetf_id(l_htmlMetaAttributeData) == HtmlMetaAttributeData__uget_id(this))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HtmlMetaAttributeData__m_toString_0(this: i64): i64 {

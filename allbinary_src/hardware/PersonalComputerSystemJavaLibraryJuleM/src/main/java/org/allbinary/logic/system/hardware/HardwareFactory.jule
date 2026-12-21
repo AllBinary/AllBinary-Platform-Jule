@@ -69,11 +69,24 @@ fn HardwareFactory__s_getInstance_1__pO(p_os: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0)) {
-                return LinuxHardware__new_0()
-            } else if jt(jb(jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0)) {
-                return WindowsHardware__new_0()
+            if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0)) {
+                mut jret_N68423 := i64(LinuxHardware__new_0())
+_ = jret_N68423
+if (jexc != 0) {
+    break
+    }
+return jret_N68423
+            } else if jr_test(jb(jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0)) {
+                mut jret_N68387 := i64(WindowsHardware__new_0())
+_ = jret_N68387
+if (jexc != 0) {
+    break
+    }
+return jret_N68387
             }
+            if (jexc != 0) {
+    break
+    }
             jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0(l_os))))
             if (jexc != 0) {
     break

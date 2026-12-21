@@ -81,14 +81,14 @@ fn CustomizersView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i6
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N76752 := true
-_ = jfirst_N76752
+                mut jfirst_N76755 := true
+_ = jfirst_N76755
                 for {
-                    if (!jfirst_N76752) {
+                    if (!jfirst_N76755) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76752 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N76755 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_viewName := i64(jm_get_1__hI(CustomizersView__uget_customizersVector(this), l_index))
@@ -96,12 +96,15 @@ _ = jfirst_N76752
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jb(jt(jb(jt(jb(jm_indexOf_1__hS(l_viewName, CustomizerTransformInfoData__sget_NAME()) > 0)) && jt(jb(jm_indexOf_1__hS(l_viewName, GLOBALS2__sget_EDIT()) > 0)))) && jt(jb(jm_indexOf_1__hS(l_viewName, jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0())) > 0)))) && jt(jb(jm_indexOf_1__hS(l_viewName, jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0())) > 0)))) {
+                if jr_test(jb(jt(jb(jt(jb(jt(jb(jm_indexOf_1__hS(l_viewName, CustomizerTransformInfoData__sget_NAME()) > 0)) && jt(jb(jm_indexOf_1__hS(l_viewName, GLOBALS2__sget_EDIT()) > 0)))) && jt(jb(jm_indexOf_1__hS(l_viewName, jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0())) > 0)))) && jt(jb(jm_indexOf_1__hS(l_viewName, jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0())) > 0)))) {
                     jm_add_1__hS(l_unsortedCustomizerViewVector, l_viewName)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -119,14 +122,14 @@ _ = jfirst_N76752
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77274 := true
-_ = jfirst_N77274
+                mut jfirst_N77308 := true
+_ = jfirst_N77308
                 for {
-                    if (!jfirst_N77274) {
+                    if (!jfirst_N77308) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77274 = false
-                    if (!jt(jb(l_index < jr_alen(l_objectArray)))) {
+                    jfirst_N77308 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_objectArray)))) {
                         break
                     }
                 mut l_viewName := i64(jr_aget(l_objectArray, l_index))
@@ -154,12 +157,15 @@ _ = jfirst_N77274
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CustomizersView__uget_logUtil(this), jgetf_FAILURE(CustomizersView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -180,18 +186,26 @@ fn CustomizersView__m_view_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return HttpStoreComponentView__m_view_0(this)
+            mut jret_N77959 := i64(HttpStoreComponentView__m_view_0(this))
+_ = jret_N77959
+if (jexc != 0) {
+    break
+    }
+return jret_N77959
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(CustomizersView__uget_logUtil(this), jgetf_EXCEPTION(CustomizersView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0

@@ -59,12 +59,15 @@ fn DownloadableItemView__new_1(p_downloadableItem: i64): i64 {
 fn DownloadableItemView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
     mut l_document := i64(p_document)
     _ = l_document
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(DownloadableItemView__uget_logUtil(this), jgetf_START(DownloadableItemView__uget_commonStrings(this)), this, jr_str("toXmlNode"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_hashMap := i64(jm_toHashMap_0(DownloadableItemView__uget_downloadableItem(this)))
         _ = l_hashMap
         if (jexc != 0) {
@@ -193,14 +196,14 @@ fn DownloadableItemView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74598 := true
-_ = jfirst_N74598
+            mut jfirst_N74656 := true
+_ = jfirst_N74656
             for {
-                if (!jfirst_N74598) {
+                if (!jfirst_N74656) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74598 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N74656 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_name := i64(jr_aget(l_nameArray, l_index))

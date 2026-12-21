@@ -59,14 +59,14 @@ fn GenericProfile__init_1(this: i64, p_node: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76622 := true
-_ = jfirst_N76622
+            mut jfirst_N76628 := true
+_ = jfirst_N76628
             for {
-                if (!jfirst_N76622) {
+                if (!jfirst_N76628) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76622 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N76628 = false
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                     break
                 }
             mut l_profileNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -74,7 +74,7 @@ _ = jfirst_N76622
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_profileNode), GenericProfileDataWorkerData__sget_NAME()) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_profileNode), GenericProfileDataWorkerData__sget_NAME()) == 0)) {
                 mut l_genericProfileDataWorkerType := i64(GenericProfileDataWorkerType__s_getInstance_1__hO__xNode(l_profileNode))
                 _ = l_genericProfileDataWorkerType
                 if (jexc != 0) {
@@ -89,6 +89,9 @@ _ = jfirst_N76622
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -140,12 +143,15 @@ fn GenericProfile__m_getGenericProfileDataWorkerTypeVector_0(this: i64): i64 {
 fn GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType(this: i64, p_genericProfileDataWorkerType: i64): i64 {
     mut l_genericProfileDataWorkerType := i64(p_genericProfileDataWorkerType)
     _ = l_genericProfileDataWorkerType
-        if jt(jnot(jm_contains_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector(this), l_genericProfileDataWorkerType))) {
+        if jr_test(jnot(jm_contains_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector(this), l_genericProfileDataWorkerType))) {
             jm_add_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector(this), l_genericProfileDataWorkerType)
         if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GenericProfile__m_remove_1__pO__xGenericProfileDataWorkerType(this: i64, p_genericProfileDataWorkerType: i64): i64 {
@@ -173,14 +179,14 @@ fn GenericProfile__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N77481 := true
-_ = jfirst_N77481
+            mut jfirst_N77506 := true
+_ = jfirst_N77506
             for {
-                if (!jfirst_N77481) {
+                if (!jfirst_N77506) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77481 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N77506 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_genericProfileDataWorkerType := i64(jm_get_1__hI(GenericProfile__uget_vector(this), l_index))

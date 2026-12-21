@@ -83,14 +83,14 @@ fn WeaponLayerArrayLayerCircularStaticPool__m_init_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72140 := true
-_ = jfirst_N72140
+            mut jfirst_N72154 := true
+_ = jfirst_N72154
             for {
-                if (!jfirst_N72140) {
+                if (!jfirst_N72154) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72140 = false
-                if (!jt(jb(l_index < WeaponLayerArrayLayerCircularStaticPool__uget_MAX(this)))) {
+                jfirst_N72154 = false
+                if (!jr_test(jb(l_index < WeaponLayerArrayLayerCircularStaticPool__uget_MAX(this)))) {
                     break
                 }
             jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY(this), l_index, jr_newArray(1))
@@ -118,11 +118,11 @@ _ = jfirst_N72140
 fn WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI(this: i64, p_size: i64): i64 {
     mut l_size := i64(p_size)
     _ = l_size
-        if jt(jb(l_size == 1)) {
+        if jr_test(jb(l_size == 1)) {
             return WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY(this)
-        } else if jt(jb(l_size == 2)) {
+        } else if jr_test(jb(l_size == 2)) {
             return WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY(this)
-        } else if jt(jb(l_size == 3)) {
+        } else if jr_test(jb(l_size == 3)) {
             return WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY(this)
         }
         jthrow(RuntimeException__new_0())

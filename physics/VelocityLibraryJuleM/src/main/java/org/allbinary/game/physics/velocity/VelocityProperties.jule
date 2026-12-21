@@ -161,23 +161,29 @@ fn VelocityProperties__m_limitMaxXYVelocity_1__pI(this: i64, p_maxVelocity: i64)
 fn VelocityProperties__m_limitMaxPositiveYVelocity_1__pI(this: i64, p_maxVelocity: i64): i64 {
     mut l_maxVelocity := i64(p_maxVelocity)
     _ = l_maxVelocity
-        if jt(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) > l_maxVelocity)) {
+        if jr_test(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) > l_maxVelocity)) {
             jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this), l_maxVelocity)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn VelocityProperties__m_limitMaxNegativeYVelocity_1__pI(this: i64, p_maxVelocity: i64): i64 {
     mut l_maxVelocity := i64(p_maxVelocity)
     _ = l_maxVelocity
-        if jt(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) < ji(0 - l_maxVelocity))) {
+        if jr_test(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) < ji(0 - l_maxVelocity))) {
             jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this), ji(0 - l_maxVelocity))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn VelocityProperties__m_limitMaxYVelocity_1__pI(this: i64, p_maxVelocity: i64): i64 {
@@ -196,35 +202,53 @@ fn VelocityProperties__m_limitMaxYVelocity_1__pI(this: i64, p_maxVelocity: i64):
 fn VelocityProperties__m_limitMaxXVelocity_1__pI(this: i64, p_maxVelocity: i64): i64 {
     mut l_maxVelocity := i64(p_maxVelocity)
     _ = l_maxVelocity
-        if jt(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) > l_maxVelocity)) {
+        if jr_test(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) > l_maxVelocity)) {
             jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this), l_maxVelocity)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) < ji(0 - l_maxVelocity))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) < ji(0 - l_maxVelocity))) {
             jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this), ji(0 - l_maxVelocity))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn VelocityProperties__m_isOverXYMaxVelocity_1__pI(this: i64, p_maxVelocity: i64): i64 {
     mut l_maxVelocity := i64(p_maxVelocity)
     _ = l_maxVelocity
-        if jt(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) > l_maxVelocity)) {
+        if jr_test(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) > l_maxVelocity)) {
             return 1
         }
-        if jt(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) < ji(0 - l_maxVelocity))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) < ji(0 - l_maxVelocity))) {
             return 1
         }
-        if jt(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) > l_maxVelocity)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) > l_maxVelocity)) {
             return 1
         }
-        if jt(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) < ji(0 - l_maxVelocity))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) < ji(0 - l_maxVelocity))) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn VelocityProperties__m_setVelocityi_3__pLII(this: i64, p_magnitude: i64, p_angle: i64, p_otherAngle: i64): i64 {

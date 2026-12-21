@@ -87,7 +87,7 @@ fn PaymentEntity__m_setDefault_2__pSO__xString_Integer(this: i64, p_userName: i6
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_paymentInterface != 0)) {
+            if jr_test(jb(l_paymentInterface != 0)) {
                 jm_put_2__hSS(l_updateKeyAndValue, jgetf_DEFAULT(EntryData__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
@@ -113,24 +113,30 @@ fn PaymentEntity__m_setDefault_2__pSO__xString_Integer(this: i64, p_userName: i6
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(PaymentEntity__uget_logUtil(this), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this)), this, jr_str("setDefault"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jr_str("setDefault"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -168,14 +174,14 @@ fn PaymentEntity__m_get_1__pS(this: i64, p_userName: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N78382 := true
-_ = jfirst_N78382
+                mut jfirst_N78406 := true
+_ = jfirst_N78406
                 for {
-                    if (!jfirst_N78382) {
+                    if (!jfirst_N78406) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N78382 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N78406 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_paymentHashMap := i64(jm_get_1__hI(l_paymentList, l_index))
@@ -188,7 +194,7 @@ _ = jfirst_N78382
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_payment != 0)) {
+                if jr_test(jb(l_payment != 0)) {
                     jm_add_1__hO__xPayment(l_paymentVector, l_payment)
                     if (jexc != 0) {
     break
@@ -205,12 +211,15 @@ _ = jfirst_N78382
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jgetf_GET(PaymentEntity__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -240,22 +249,25 @@ fn PaymentEntity__m_getDefault_1__pS(this: i64, p_userName: i64): i64 {
             if (jexc != 0) {
     break
     }
-            l_paymentHashMap = AbSqlBean__m_getRow_1__hO__xHashMap(this, l_updateKeyAndValue)
+            l_paymentHashMap = jr_keep(l_paymentHashMap, AbSqlBean__m_getRow_1__hO__xHashMap(this, l_updateKeyAndValue))
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_paymentHashMap != 0)) {
+            if jr_test(jb(l_paymentHashMap != 0)) {
                 mut l_payment := i64(Payment__new_1(l_paymentHashMap))
                 _ = l_payment
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_putF_3__hSOS(PaymentEntity__uget_logUtil(this), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this)), this, jr_str("getDefault"))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 return l_payment
             } else {
                 return 0
@@ -266,12 +278,15 @@ fn PaymentEntity__m_getDefault_1__pS(this: i64, p_userName: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jr_str("getDefault"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -294,7 +309,7 @@ fn PaymentEntity__m_remove_2__pSO__xString_Integer(this: i64, p_userName: i64, p
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSO__xString_String(l_whereHashMap, PaymentData__sget_ID(), jm_toString_0(l_index))
+            jm_put_2__hSS(l_whereHashMap, PaymentData__sget_ID(), jm_toString_0(l_index))
             if (jexc != 0) {
     break
     }
@@ -302,24 +317,30 @@ fn PaymentEntity__m_remove_2__pSO__xString_Integer(this: i64, p_userName: i64, p
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(PaymentEntity__uget_logUtil(this), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this)), this, jr_str("remove"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jr_str("remove"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -357,7 +378,7 @@ fn PaymentEntity__m_add_2__pSO__xString_PaymentInterface(this: i64, p_userName: 
             if (jexc != 0) {
     break
     }
-            jm_add_1__hU(l_vector, jm_getExpiration_0(l_paymentInterface))
+            jm_add_1__hS(l_vector, jm_getExpiration_0(l_paymentInterface))
             if (jexc != 0) {
     break
     }
@@ -366,7 +387,7 @@ fn PaymentEntity__m_add_2__pSO__xString_PaymentInterface(this: i64, p_userName: 
             if (jexc != 0) {
     break
     }
-            jm_add_1__hU(l_vector, jm_encrypt_1__hS(SuperCrypt__new_1(l_random), jm_getNumber_0(l_paymentInterface)))
+            jm_add_1__hS(l_vector, jm_encrypt_1__hS(SuperCrypt__new_1(l_random), jm_getNumber_0(l_paymentInterface)))
             if (jexc != 0) {
     break
     }
@@ -392,24 +413,30 @@ fn PaymentEntity__m_add_2__pSO__xString_PaymentInterface(this: i64, p_userName: 
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(PaymentEntity__uget_logUtil(this), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this)), this, jr_str("add"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jr_str("add"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -434,7 +461,7 @@ fn PaymentEntity__m_createTableStatement_0(this: i64): i64 {
         return jm_toString_0(l_stringBuffer)
 }
 fn PaymentEntity__m_createTable_0(this: i64): i64 {
-        return AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+        return AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this))
 }
 fn PaymentEntity__m_drop_0(this: i64): i64 {
         return AbSqlBean__m_dropTable_0(this)

@@ -44,7 +44,7 @@ fn PrimitiveLongUtil__s_createPowerOfTen_1__pI(p_powerOfTen: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jirem(l_powerOfTen, 10) != 0)) {
+        if jr_test(jb(jirem(l_powerOfTen, 10) != 0)) {
             mut l_logUtil := i64(LogUtil__s_getInstance_0())
             _ = l_logUtil
             if (jexc != 0) {
@@ -60,6 +60,9 @@ fn PrimitiveLongUtil__s_createPowerOfTen_1__pI(p_powerOfTen: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_primitiveLongUtil
 }
 fn PrimitiveLongUtil__init_2(this: i64, p_powerOfTen: i64, p_unused: i64): i64 {
@@ -97,31 +100,37 @@ fn PrimitiveLongUtil__new_2(p_powerOfTen: i64, p_unused: i64): i64 {
 fn PrimitiveLongUtil__m_getCharArray_1__pI(this: i64, p_value: i64): i64 {
     mut l_value := i64(p_value)
     _ = l_value
-        if jt(jb(l_value < 10)) {
+        if jr_test(jb(l_value < 10)) {
             jm_setCurrentTotalDigits_1__hI(this, 1)
             if (jexc != 0) {
     return 0
     }
             return jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_value)
         }
-        if jt(jb(l_value > PrimitiveLongUtil__uget_maxValue(this))) {
+        if jr_test(jb(l_value > PrimitiveLongUtil__uget_maxValue(this))) {
             jm_setCurrentTotalDigits_1__hI(this, 3)
             if (jexc != 0) {
     return 0
     }
             return jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_index := i64(0)
         _ = l_index
         mut l_div := i64(PrimitiveLongUtil__uget_powerOfTen(this))
         _ = l_div
         mut l_lastValue := i64(0)
         _ = l_lastValue
-        for jt(jb(l_div >= 1)) {
+        for jr_test(jb(l_div >= 1)) {
             mut l_digit := i64(jidiv((ji(l_value - l_lastValue)), l_div))
             _ = l_digit
-            if jt(jb(jt(jb(l_digit >= 0)) && jt(jb(l_digit < 10)))) {
-                if jt(jb(jt(jb(l_digit == 0)) && jt(jb(l_index == 0)))) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(jt(jb(l_digit >= 0)) && jt(jb(l_digit < 10)))) {
+                if jr_test(jb(jt(jb(l_digit == 0)) && jt(jb(l_index == 0)))) {
                 } else {
                     jr_aset(PrimitiveLongUtil__uget_charArray(this), jr_postinc(&l_index), jr_aget(jgetf_NUMBER_CHAR_ARRAY(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_digit))
                     if (jexc != 0) {

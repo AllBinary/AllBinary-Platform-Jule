@@ -55,7 +55,7 @@ _ = jfirst_N68396
                     l_i = ji(l_i + 1)
                 }
                 jfirst_N68396 = false
-                if (!jt(jb(l_i < jm_length_0(l_d)))) {
+                if (!jr_test(jb(l_i < jm_length_0(l_d)))) {
                     break
                 }
             mut l_c := i64(jm_charAt_1__hI(l_d, l_i))
@@ -63,8 +63,8 @@ _ = jfirst_N68396
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_c == 32)) || jt(jb(l_c == 44)))) || jt(jb(l_c == 9)))) || jt(jb(l_c == 10)))) || jt(jb(l_c == 13)))) {
-                if jt(jb(jm_length_0(l_sb) > 0)) {
+            if jr_test(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_c == 32)) || jt(jb(l_c == 44)))) || jt(jb(l_c == 9)))) || jt(jb(l_c == 10)))) || jt(jb(l_c == 13)))) {
+                if jr_test(jb(jm_length_0(l_sb) > 0)) {
                     jm_add_1__hS(l_tokens, jm_toString_0(l_sb))
                     if (jexc != 0) {
     break
@@ -74,8 +74,11 @@ _ = jfirst_N68396
     break
     }
                 }
-            } else if jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_c == 77)) || jt(jb(l_c == 109)))) || jt(jb(l_c == 76)))) || jt(jb(l_c == 108)))) || jt(jb(l_c == 86)))) || jt(jb(l_c == 118)))) || jt(jb(l_c == 67)))) || jt(jb(l_c == 99)))) || jt(jb(l_c == 90)))) || jt(jb(l_c == 122)))) {
-                if jt(jb(jm_length_0(l_sb) > 0)) {
+                if (jexc != 0) {
+    break
+    }
+            } else if jr_test(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_c == 77)) || jt(jb(l_c == 109)))) || jt(jb(l_c == 76)))) || jt(jb(l_c == 108)))) || jt(jb(l_c == 86)))) || jt(jb(l_c == 118)))) || jt(jb(l_c == 67)))) || jt(jb(l_c == 99)))) || jt(jb(l_c == 90)))) || jt(jb(l_c == 122)))) {
+                if jr_test(jb(jm_length_0(l_sb) > 0)) {
                     jm_add_1__hS(l_tokens, jm_toString_0(l_sb))
                     if (jexc != 0) {
     break
@@ -85,6 +88,9 @@ _ = jfirst_N68396
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_add_1__hS(l_tokens, jr_strOfChar(l_c))
                 if (jexc != 0) {
     break
@@ -100,12 +106,15 @@ _ = jfirst_N68396
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_length_0(l_sb) > 0)) {
+        if jr_test(jb(jm_length_0(l_sb) > 0)) {
             jm_add_1__hS(l_tokens, jm_toString_0(l_sb))
         if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_res := i64(jr_newArray(jm_size_0(l_tokens)))
         _ = l_res
         if (jexc != 0) {
@@ -152,7 +161,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
         _ = l_startY
         mut l_idx := i64(0)
         _ = l_idx
-        for jt(jb(l_idx < jr_alen(l_tokens))) {
+        for jr_test(jb(l_idx < jr_alen(l_tokens))) {
             mut l_tok := i64(jr_aget(l_tokens, jr_postinc(&l_idx)))
             _ = l_tok
             if (jexc != 0) {
@@ -163,7 +172,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_cmd == 77)) || jt(jb(l_cmd == 109)))) {
+            if jr_test(jb(jt(jb(l_cmd == 77)) || jt(jb(l_cmd == 109)))) {
                 mut l_x := i64(jm_toFixed_1__hD(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(&l_idx)))))
                 _ = l_x
                 if (jexc != 0) {
@@ -174,7 +183,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_cmd == 109)) {
+                if jr_test(jb(l_cmd == 109)) {
                     l_x = ji(l_x + l_curX)
                     l_y = ji(l_y + l_curY)
                 }
@@ -194,7 +203,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jt(jb(l_cmd == 76)) || jt(jb(l_cmd == 108)))) {
+            } else if jr_test(jb(jt(jb(l_cmd == 76)) || jt(jb(l_cmd == 108)))) {
                 mut l_x := i64(jm_toFixed_1__hD(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(&l_idx)))))
                 _ = l_x
                 if (jexc != 0) {
@@ -205,7 +214,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_cmd == 108)) {
+                if jr_test(jb(l_cmd == 108)) {
                     l_x = ji(l_x + l_curX)
                     l_y = ji(l_y + l_curY)
                 }
@@ -223,13 +232,13 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jt(jb(l_cmd == 86)) || jt(jb(l_cmd == 118)))) {
+            } else if jr_test(jb(jt(jb(l_cmd == 86)) || jt(jb(l_cmd == 118)))) {
                 mut l_y := i64(jm_toFixed_1__hD(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(&l_idx)))))
                 _ = l_y
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_cmd == 118)) {
+                if jr_test(jb(l_cmd == 118)) {
                     l_y = ji(l_y + l_curY)
                 }
                 l_curY = l_y
@@ -245,7 +254,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jt(jb(l_cmd == 67)) || jt(jb(l_cmd == 99)))) {
+            } else if jr_test(jb(jt(jb(l_cmd == 67)) || jt(jb(l_cmd == 99)))) {
                 mut l_x1 := i64(jm_toFixed_1__hD(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(&l_idx)))))
                 _ = l_x1
                 if (jexc != 0) {
@@ -276,7 +285,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_cmd == 99)) {
+                if jr_test(jb(l_cmd == 99)) {
                     l_x1 = ji(l_x1 + l_curX)
                     l_y1 = ji(l_y1 + l_curY)
                     l_x2 = ji(l_x2 + l_curX)
@@ -290,7 +299,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
     }
                 l_curX = l_x3
                 l_curY = l_y3
-            } else if jt(jb(jt(jb(l_cmd == 90)) || jt(jb(l_cmd == 122)))) {
+            } else if jr_test(jb(jt(jb(l_cmd == 90)) || jt(jb(l_cmd == 122)))) {
                 l_curX = l_startX
                 l_curY = l_startY
                 jr_aset(l_outX, jr_aget(l_count, 0), l_curX)
@@ -306,8 +315,8 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
     break
     }
             }
-            for jt(jb(jt(jb(l_idx < jr_alen(l_tokens))) && jt(jnot(PathParser__s_isCommand_1__hS(jr_aget(l_tokens, l_idx)))))) {
-                if jt(jb(jt(jb(jt(jb(jt(jb(l_cmd == 77)) || jt(jb(l_cmd == 109)))) || jt(jb(l_cmd == 76)))) || jt(jb(l_cmd == 108)))) {
+            for jr_test(jb(jt(jb(l_idx < jr_alen(l_tokens))) && jt(jnot(PathParser__s_isCommand_1__hS(jr_aget(l_tokens, l_idx)))))) {
+                if jr_test(jb(jt(jb(jt(jb(jt(jb(l_cmd == 77)) || jt(jb(l_cmd == 109)))) || jt(jb(l_cmd == 76)))) || jt(jb(l_cmd == 108)))) {
                     mut l_x := i64(jm_toFixed_1__hD(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(&l_idx)))))
                     _ = l_x
                     if (jexc != 0) {
@@ -318,7 +327,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jt(jb(l_cmd == 109)) || jt(jb(l_cmd == 108)))) {
+                    if jr_test(jb(jt(jb(l_cmd == 109)) || jt(jb(l_cmd == 108)))) {
                         l_x = ji(l_x + l_curX)
                         l_y = ji(l_y + l_curY)
                     }
@@ -336,13 +345,13 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jt(jb(l_cmd == 86)) || jt(jb(l_cmd == 118)))) {
+                } else if jr_test(jb(jt(jb(l_cmd == 86)) || jt(jb(l_cmd == 118)))) {
                     mut l_y := i64(jm_toFixed_1__hD(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(&l_idx)))))
                     _ = l_y
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(l_cmd == 118)) {
+                    if jr_test(jb(l_cmd == 118)) {
                         l_y = ji(l_y + l_curY)
                     }
                     l_curY = l_y

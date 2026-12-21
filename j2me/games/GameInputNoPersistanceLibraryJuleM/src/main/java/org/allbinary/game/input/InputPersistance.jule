@@ -54,7 +54,7 @@ fn InputPersistance__new_1(p_name: i64): i64 {
 fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
-        mut l_recordStore := i64(RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
+        mut l_recordStore := i64(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
         _ = l_recordStore
         if (jexc != 0) {
     return 0
@@ -78,7 +78,7 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: i64, 
     }
         mut l_id := i64(0)
         _ = l_id
-        for jt(jm_hasNextElement_0(l_recordEnum)) {
+        for jr_test(jm_hasNextElement_0(l_recordEnum)) {
             l_id = jm_nextRecordId_0(l_recordEnum)
             if (jexc != 0) {
     break
@@ -122,7 +122,7 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
         if (jexc != 0) {
     return 0
     }
-        mut l_recordStore := i64(RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
+        mut l_recordStore := i64(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
         _ = l_recordStore
         if (jexc != 0) {
     return 0
@@ -143,14 +143,14 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72014 := true
-_ = jfirst_N72014
+            mut jfirst_N72036 := true
+_ = jfirst_N72036
             for {
-                if (!jfirst_N72014) {
+                if (!jfirst_N72036) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72014 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N72036 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_gameActionInput = jr_aget(l_inputObjectArray, l_index)
@@ -164,14 +164,14 @@ _ = jfirst_N72014
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N72139 := true
-_ = jfirst_N72139
+                mut jfirst_N72165 := true
+_ = jfirst_N72165
                 for {
-                    if (!jfirst_N72139) {
+                    if (!jfirst_N72165) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N72139 = false
-                    if (!jt(jb(l_index2 < jm_size_0(l_list)))) {
+                    jfirst_N72165 = false
+                    if (!jr_test(jb(l_index2 < jm_size_0(l_list)))) {
                         break
                     }
                 l_input = jm_get_1__hI(l_list, l_index2)

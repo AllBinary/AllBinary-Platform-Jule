@@ -41,7 +41,7 @@ fn BasicEmailInfo__init_2(this: i64, p_subject: i64, p_textBody: i64): i64 {
         return 0
     }
     BasicEmailInfo__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
@@ -52,6 +52,9 @@ fn BasicEmailInfo__init_2(this: i64, p_subject: i64, p_textBody: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         BasicEmailInfo__uset_subject(this, l_subject)
         BasicEmailInfo__uset_textBody(this, l_textBody)
     return 0
@@ -99,7 +102,7 @@ fn BasicEmailInfo__m_toString_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hO(l_stringBuffer, jm_getSubject_0(this))
+        jm_append_1__hS(l_stringBuffer, jm_getSubject_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -107,7 +110,7 @@ fn BasicEmailInfo__m_toString_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hO(l_stringBuffer, jm_getTextBody_0(this))
+        jm_append_1__hS(l_stringBuffer, jm_getTextBody_0(this))
         if (jexc != 0) {
     return 0
     }

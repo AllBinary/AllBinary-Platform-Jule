@@ -87,7 +87,7 @@ fn LevelLayersFinder__m_get_1__pO__xABHashtable(this: i64, p_hashtable: i64): i6
         _ = l_integerCanBeNull
         mut l_cachedIntegerCanBeNull := i64(0)
         _ = l_cachedIntegerCanBeNull
-        for jt(jm_hasMoreElements_1__hO__xEnumeration(LevelLayersFinder__uget_enumerationUtil(this), l_enumeration)) {
+        for jr_test(jm_hasMoreElements_1__hO__xEnumeration(LevelLayersFinder__uget_enumerationUtil(this), l_enumeration)) {
             l_layerHashtableCanBeNull = jm_get_1__hO__xAny(l_hashtable, jm_nextElement_1__hO__xEnumeration(LevelLayersFinder__uget_enumerationUtil(this), l_enumeration))
             if (jexc != 0) {
     break
@@ -100,12 +100,15 @@ fn LevelLayersFinder__m_get_1__pO__xABHashtable(this: i64, p_hashtable: i64): i6
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_contains_1__hO__xInteger(l_list, l_cachedIntegerCanBeNull))) {
+            if jr_test(jnot(jm_contains_1__hO__xInteger(l_list, l_cachedIntegerCanBeNull))) {
                 jm_add_1__hO__xInteger(l_list, l_cachedIntegerCanBeNull)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
         }
         if (jexc != 0) {
     return 0

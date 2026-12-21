@@ -143,7 +143,7 @@ fn ImageCache__m_firstProcess_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(l_isHTML) {
+        if jr_test(l_isHTML) {
             ImageCache__uset_processor(this, Processor__s_getInstance_0())
             if (jexc != 0) {
     return 0
@@ -189,7 +189,7 @@ fn ImageCache__m_addListener_1__pO__xAny(this: i64, p_renderer: i64): i64 {
     return 0
 }
 fn ImageCache__m_waitForLoadNow_0(this: i64): i64 {
-        if jt(ImageCache__uget_firstTime(this)) {
+        if jr_test(ImageCache__uget_firstTime(this)) {
             mut l_abToGBUtil := i64(ABToGBUtil__s_getInstance_0())
             _ = l_abToGBUtil
             if (jexc != 0) {
@@ -197,7 +197,7 @@ fn ImageCache__m_waitForLoadNow_0(this: i64): i64 {
     }
             mut l_abCanvas := i64(jgetf_abCanvas(l_abToGBUtil))
             _ = l_abCanvas
-            for jt(jb(jt(jb(jt(jm_isEmpty_0(ImageCache__uget_loadNowList(this))) && jt((jb(jt(jnot(jm_isInitialized_0(l_abCanvas))) || jt((jb(jt(jm_isInitialized_0(l_abCanvas)) && jt(ImageCache__uget_hasAnyLazyAnimationFactories(this)))))))))) && jt(jnot(ImageCache__uget_progressEnded(this))))) {
+            for jr_test(jb(jt(jb(jt(jm_isEmpty_0(ImageCache__uget_loadNowList(this))) && jt((jb(jt(jnot(jm_isInitialized_0(l_abCanvas))) || jt((jb(jt(jm_isInitialized_0(l_abCanvas)) && jt(ImageCache__uget_hasAnyLazyAnimationFactories(this)))))))))) && jt(jnot(ImageCache__uget_progressEnded(this))))) {
                 Thread__s_sleep_1__hI(120)
                 if (jexc != 0) {
     break
@@ -208,67 +208,88 @@ fn ImageCache__m_waitForLoadNow_0(this: i64): i64 {
     }
             ImageCache__uset_firstTime(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageCache__m_loadImageForAnimation_0(this: i64): i64 {
         mut l_lazyImageRotationAnimation := i64(0)
         _ = l_lazyImageRotationAnimation
         {
-            if jt(jm_isEmpty_0(ImageCache__uget_loadNowList(this))) {
+            if jr_test(jm_isEmpty_0(ImageCache__uget_loadNowList(this))) {
                 jm_process_0(ImageCache__uget_endProcessor(this))
                 if (jexc != 0) {
     return 0
     }
-                if jt(jm_isEmpty_0(ImageCache__uget_loadSoonList(this))) {
-                    if jt(jm_isEmpty_0(ImageCache__uget_loadAfterList(this))) {
-                        if jt(ImageCache__uget_firstTime(this)) {
-                        } else if jt(jgetf_newCanvas(ImageCache__uget_gameGlobalsFactory(this))) {
-                        } else {
+                if jr_test(jm_isEmpty_0(ImageCache__uget_loadSoonList(this))) {
+                    if jr_test(jm_isEmpty_0(ImageCache__uget_loadAfterList(this))) {
+                        if jr_test(ImageCache__uget_firstTime(this)) {
+                        } else if jr_test(jgetf_newCanvas(ImageCache__uget_gameGlobalsFactory(this))) {
+                        } else if jexc == 0 {
                             jm_loadNextImage_0(this)
                             if (jexc != 0) {
     return 0
     }
                         }
+                        if (jexc != 0) {
+    return 0
+    }
                         return 0
-                    } else {
+                    } else if jexc == 0 {
                         l_lazyImageRotationAnimation = jm_get_1__hI(ImageCache__uget_loadAfterList(this), 0)
                         if (jexc != 0) {
     return 0
     }
-                        if jt(jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation(this, l_lazyImageRotationAnimation)) {
+                        if jr_test(jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation(this, l_lazyImageRotationAnimation)) {
                             jm_remove_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadAfterList(this), l_lazyImageRotationAnimation)
                             if (jexc != 0) {
     return 0
     }
                         }
+                        if (jexc != 0) {
+    return 0
+    }
                     }
-                } else {
+                    if (jexc != 0) {
+    return 0
+    }
+                } else if jexc == 0 {
                     l_lazyImageRotationAnimation = jm_get_1__hI(ImageCache__uget_loadSoonList(this), 0)
                     if (jexc != 0) {
     return 0
     }
-                    if jt(jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation(this, l_lazyImageRotationAnimation)) {
+                    if jr_test(jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation(this, l_lazyImageRotationAnimation)) {
                         jm_remove_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadSoonList(this), l_lazyImageRotationAnimation)
                         if (jexc != 0) {
     return 0
     }
                     }
+                    if (jexc != 0) {
+    return 0
+    }
                 }
+                if (jexc != 0) {
+    return 0
+    }
                 return 0
             }
+            if (jexc != 0) {
+    return 0
+    }
             l_lazyImageRotationAnimation = jm_get_1__hI(ImageCache__uget_loadNowList(this), 0)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation(this, l_lazyImageRotationAnimation)) {
+        if jr_test(jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation(this, l_lazyImageRotationAnimation)) {
             {
                 jm_remove_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadNowList(this), l_lazyImageRotationAnimation)
                 if (jexc != 0) {
     return 0
     }
             }
-            if jt(jb(jgetf_layoutIndex(l_lazyImageRotationAnimation) != 0)) {
+            if jr_test(jb(jgetf_layoutIndex(l_lazyImageRotationAnimation) != 0)) {
                 mut l_list := i64(jm_getAssociated_1__hO__xLazyImageRotationAnimation(this, l_lazyImageRotationAnimation))
                 _ = l_list
                 if (jexc != 0) {
@@ -280,7 +301,7 @@ fn ImageCache__m_loadImageForAnimation_0(this: i64): i64 {
                     if (jexc != 0) {
     return 0
     }
-                    if jt(jb(l_size > 0)) {
+                    if jr_test(jb(l_size > 0)) {
                         jm_addAllList_1__hO__xBasicArrayList(ImageCache__uget_loadSoonList(this), l_list)
                         if (jexc != 0) {
     return 0
@@ -288,6 +309,9 @@ fn ImageCache__m_loadImageForAnimation_0(this: i64): i64 {
                     }
                 }
             }
+            if (jexc != 0) {
+    return 0
+    }
             mut l_progressCanvas := i64(ProgressCanvasFactory__s_getInstance_0())
             _ = l_progressCanvas
             if (jexc != 0) {
@@ -298,24 +322,33 @@ fn ImageCache__m_loadImageForAnimation_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jm_isEmpty_0(ImageCache__uget_loadNowList(this))) && jt((jb(jt(jnot(l_isHTML)) || jt(ImageCache__uget_firstTime(this))))))) {
+            if jr_test(jb(jt(jm_isEmpty_0(ImageCache__uget_loadNowList(this))) && jt((jb(jt(jnot(l_isHTML)) || jt(ImageCache__uget_firstTime(this))))))) {
                 jm_endFromInitialLazyLoadingComplete_0(l_progressCanvas)
                 if (jexc != 0) {
     return 0
     }
-            } else {
-                if jt(jb(jirem(ImageCache__uget_totalLoaded(this), 10) == 0)) {
+            } else if jexc == 0 {
+                if jr_test(jb(jirem(ImageCache__uget_totalLoaded(this), 10) == 0)) {
                     jm_addNormalPortion_2__hIS(l_progressCanvas, 1, ImageCache__uget_LOAD_IMAGE_FOR_ANIMATION(this))
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageCache__m_loadImages_0(this: i64): i64 {
-        for jt(jb(jt(jnot(jm_isEmpty_0(ImageCache__uget_loadList(this)))) || jt(jnot(jm_isEmpty_0(ImageCache__uget_loadNowList(this)))))) {
+        for jr_test(jb(jt(jnot(jm_isEmpty_0(ImageCache__uget_loadList(this)))) || jt(jnot(jm_isEmpty_0(ImageCache__uget_loadNowList(this)))))) {
             jm_loadImageForAnimations_0(this)
             if (jexc != 0) {
     break
@@ -331,7 +364,7 @@ fn ImageCache__m_loadImages_0(this: i64): i64 {
     return 0
 }
 fn ImageCache__m_loadImageForAnimations_0(this: i64): i64 {
-        for jt(jnot(jm_isEmpty_0(ImageCache__uget_loadNowList(this)))) {
+        for jr_test(jnot(jm_isEmpty_0(ImageCache__uget_loadNowList(this)))) {
             jm_loadImageForAnimation_0(this)
             if (jexc != 0) {
     break
@@ -343,8 +376,8 @@ fn ImageCache__m_loadImageForAnimations_0(this: i64): i64 {
     return 0
 }
 fn ImageCache__m_loadRemainingAnimations_0(this: i64): i64 {
-        for jt(jb(jt(jnot(jm_isEmpty_0(ImageCache__uget_loadAfterList(this)))) || jt(jnot(jm_isEmpty_0(ImageCache__uget_loadNowList(this)))))) {
-            for jt(jnot(jm_isEmpty_0(ImageCache__uget_loadNowList(this)))) {
+        for jr_test(jb(jt(jnot(jm_isEmpty_0(ImageCache__uget_loadAfterList(this)))) || jt(jnot(jm_isEmpty_0(ImageCache__uget_loadNowList(this)))))) {
+            for jr_test(jnot(jm_isEmpty_0(ImageCache__uget_loadNowList(this)))) {
                 jm_loadImageForAnimation_0(this)
                 if (jexc != 0) {
     break
@@ -356,14 +389,17 @@ fn ImageCache__m_loadRemainingAnimations_0(this: i64): i64 {
             mut l_lazyImageRotationAnimation := i64(0)
             _ = l_lazyImageRotationAnimation
             {
-                if jt(jnot(jm_isEmpty_0(ImageCache__uget_loadAfterList(this)))) {
+                if jr_test(jnot(jm_isEmpty_0(ImageCache__uget_loadAfterList(this)))) {
                     l_lazyImageRotationAnimation = jm_removeAt_1__hI(ImageCache__uget_loadAfterList(this), 0)
                 if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
-            if jt(jb(l_lazyImageRotationAnimation != 0)) {
+            if jr_test(jb(l_lazyImageRotationAnimation != 0)) {
                 jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation(this, l_lazyImageRotationAnimation)
                 if (jexc != 0) {
     break
@@ -383,22 +419,28 @@ fn ImageCache__m_loadImageForLazyAnimation_1__pO__xLazyImageRotationAnimation(th
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_loadImage_1__hO__xImage(this, l_image)) {
+        if jr_test(jm_loadImage_1__hO__xImage(this, l_image)) {
             jm_setRealAnimation_0(l_lazyImageRotationAnimation)
             if (jexc != 0) {
     return 0
     }
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn ImageCache__m_loadNextImage_0(this: i64): i64 {
         mut l_image := i64(0)
         _ = l_image
         {
-            if jt(jb(jm_size_0(ImageCache__uget_loadList(this)) == 0)) {
+            if jr_test(jb(jm_size_0(ImageCache__uget_loadList(this)) == 0)) {
                 return 0
             }
+            if (jexc != 0) {
+    return 0
+    }
             l_image = jm_removeAt_1__hI(ImageCache__uget_loadList(this), 0)
             if (jexc != 0) {
     return 0
@@ -413,17 +455,23 @@ fn ImageCache__m_loadNextImage_0(this: i64): i64 {
 fn ImageCache__m_loadImage_1__pO__xImage(this: i64, p_image: i64): i64 {
     mut l_image := i64(p_image)
     _ = l_image
-        if jt(jm_isReady_0(l_image)) {
+        if jr_test(jm_isReady_0(l_image)) {
             return 1
-        } else {
-            if jt(jb(jm_getImage_0(l_image) != 0)) {
-                if jt(jm_setReady_0(l_image)) {
-                    if jt(jm_isReady_0(l_image)) {
+        } else if jexc == 0 {
+            if jr_test(jb(jm_getImage_0(l_image) != 0)) {
+                if jr_test(jm_setReady_0(l_image)) {
+                    if jr_test(jm_isReady_0(l_image)) {
                         ImageCache__uset_totalLoaded(this, ji(ImageCache__uget_totalLoaded(this) + 1))
                         return 1
                     }
+                    if (jexc != 0) {
+    return 0
+    }
                 }
-            } else {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
                 mut l_key := i64(jm_getName_0(l_image))
                 _ = l_key
                 if (jexc != 0) {
@@ -434,20 +482,29 @@ fn ImageCache__m_loadImage_1__pO__xImage(this: i64, p_image: i64): i64 {
                 if (jexc != 0) {
     return 0
     }
-                if jt(jm_isReady_0(l_image2)) {
+                if jr_test(jm_isReady_0(l_image2)) {
                     jm_init_2__hOO__xImage_Image(this, l_image, l_image2)
                     if (jexc != 0) {
     return 0
     }
                     return 1
-                } else {
+                } else if jexc == 0 {
                     jm_setImage_1__hU(l_image, jm_getImage_0(l_image2))
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn ImageCache__m_init_2__pOO__xImage_Image(this: i64, p_image: i64, p_image2: i64): i64 {
@@ -497,21 +554,24 @@ fn ImageCache__m_get_3__pSII(this: i64, p_caller: i64, p_width: i64, p_height: i
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_image == NullImage__sget_NULL_IMAGE())) {
-            ImageCache__uset_volume(this, jladd(ImageCache__uget_volume(this), ji(l_width * l_height)))
-            if jt(jb(ImageCache__uget_volume(this) > 32000)) {
+        if jr_test(jb(l_image == NullImage__sget_NULL_IMAGE())) {
+            ImageCache__uset_volume(this, ji(ImageCache__uget_volume(this) + ji(l_width * l_height)))
+            if jr_test(jb(ImageCache__uget_volume(this) > 32000)) {
                 jm_gc_0(ImageCache__uget_tsUtil(this))
                 if (jexc != 0) {
     return 0
     }
                 ImageCache__uset_volume(this, 0)
             }
+            if (jexc != 0) {
+    return 0
+    }
             l_image = jm_createImage_3__hSII(this, l_caller, l_width, l_height)
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(ImageCache__uget_nextIndex(this) > ji(jr_alen(ImageCache__uget_widths(this)) - 1))) {
-                if jt(jb(l_foundIndex == (-1))) {
+            if jr_test(jb(ImageCache__uget_nextIndex(this) > ji(jr_alen(ImageCache__uget_widths(this)) - 1))) {
+                if jr_test(jb(l_foundIndex == (-1))) {
                     l_foundIndex = ImageCache__uget_nextIndex(this)
                     jr_aset(ImageCache__uget_widths(this), ImageCache__uget_nextIndex(this), l_width)
                     if (jexc != 0) {
@@ -528,7 +588,13 @@ fn ImageCache__m_get_3__pSII(this: i64, p_caller: i64, p_width: i64, p_height: i
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_image
 }
 fn ImageCache__m_getWithKey_1__pO__xAny(this: i64, p_key: i64): i64 {
@@ -539,11 +605,11 @@ fn ImageCache__m_getWithKey_1__pO__xAny(this: i64, p_key: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_image == NullImage__sget_NULL_IMAGE())) {
+        if jr_test(jb(l_image == NullImage__sget_NULL_IMAGE())) {
             mut l_inputStream := i64(0)
             _ = l_inputStream
             for {
-                l_image = jm_createImageFromInputStream_2__hOO__xAny_InputStream(this, l_key, l_inputStream)
+                l_image = jr_keep(l_image, jm_createImageFromInputStream_2__hOO__xAny_InputStream(this, l_key, l_inputStream))
                 if (jexc != 0) {
     break
     }
@@ -590,6 +656,9 @@ _ = l_e
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_image
 }
 fn ImageCache__m_getIndex_1__pO__xAny(this: i64, p_key: i64): i64 {
@@ -607,19 +676,22 @@ fn ImageCache__m_getIndex_1__pO__xAny(this: i64, p_key: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N99571 := true
-_ = jfirst_N99571
+            mut jfirst_N99756 := true
+_ = jfirst_N99756
             for {
-                if (!jfirst_N99571) {
+                if (!jfirst_N99756) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N99571 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N99756 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            if jt(jb(jr_aget(l_resourceStringArray, l_index) == l_key)) {
+            if jr_test(jb(jr_aget(l_resourceStringArray, l_index) == l_key)) {
                 return l_index
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -652,19 +724,22 @@ fn ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream(this: i64, 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N100043 := true
-_ = jfirst_N100043
+            mut jfirst_N100244 := true
+_ = jfirst_N100244
             for {
-                if (!jfirst_N100043) {
+                if (!jfirst_N100244) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N100043 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N100244 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            if jt(jb(l_key == jr_aget(l_resourceStringArray, l_index))) {
-                return jm_creatImage_1__hO__xString(this, l_key)
+            if jr_test(jb(l_key == jr_aget(l_resourceStringArray, l_index))) {
+                return jm_creatImage_1__hS(this, l_key)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -689,7 +764,7 @@ _ = jfirst_N100043
         if (jexc != 0) {
     return 0
     }
-        mut l_image := i64(jm_createImageLater_3__hOII__xString_int_int(this, l_key, l_width, l_height))
+        mut l_image := i64(jm_createImageLater_3__hSII(this, l_key, l_width, l_height))
         _ = l_image
         if (jexc != 0) {
     return 0
@@ -730,26 +805,29 @@ fn ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation(this: i64, p_l
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N100937 := true
-_ = jfirst_N100937
+                mut jfirst_N101163 := true
+_ = jfirst_N101163
                 for {
-                    if (!jfirst_N100937) {
+                    if (!jfirst_N101163) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N100937 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N101163 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 l_lazyImageRotationAnimation2 = jm_get_1__hI(ImageCache__uget_loadAfterList(this), l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jgetf_instanceId(l_lazyImageRotationAnimation2) == jgetf_instanceId(l_lazyImageRotationAnimation))) {
+                if jr_test(jb(jgetf_instanceId(l_lazyImageRotationAnimation2) == jgetf_instanceId(l_lazyImageRotationAnimation))) {
                     jm_add_1__hO__xLazyImageRotationAnimation(l_list, l_lazyImageRotationAnimation2)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -763,14 +841,14 @@ _ = jfirst_N100937
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N101195 := true
-_ = jfirst_N101195
+                mut jfirst_N101432 := true
+_ = jfirst_N101432
                 for {
-                    if (!jfirst_N101195) {
+                    if (!jfirst_N101432) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N101195 = false
-                    if (!jt(jb(l_index < l_size2))) {
+                    jfirst_N101432 = false
+                    if (!jr_test(jb(l_index < l_size2))) {
                         break
                     }
                 jm_remove_1__hU(ImageCache__uget_loadAfterList(this), jm_get_1__hI(l_list, l_index))
@@ -799,8 +877,8 @@ fn ImageCache__m_add_1__pO__xLazyImageRotationAnimation(this: i64, p_lazyImageRo
 fn ImageCache__m_insertFirst_1__pO__xLazyImageRotationAnimation(this: i64, p_lazyImageRotationAnimation: i64): i64 {
     mut l_lazyImageRotationAnimation := i64(p_lazyImageRotationAnimation)
     _ = l_lazyImageRotationAnimation
-        if jt(jm_contains_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadNowList(this), l_lazyImageRotationAnimation)) {
-        } else {
+        if jr_test(jm_contains_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadNowList(this), l_lazyImageRotationAnimation)) {
+        } else if jexc == 0 {
             {
                 jm_add_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadNowList(this), l_lazyImageRotationAnimation)
                 if (jexc != 0) {
@@ -812,6 +890,9 @@ fn ImageCache__m_insertFirst_1__pO__xLazyImageRotationAnimation(this: i64, p_laz
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_runTask_0(this)
         if (jexc != 0) {
     return 0
@@ -830,9 +911,12 @@ fn ImageCache__m_runTask_0(this: i64): i64 {
     return 0
 }
 fn ImageCache__m_initProgress_0(this: i64): i64 {
-        if jt(ImageCache__uget_firstTime(this)) {
+        if jr_test(ImageCache__uget_firstTime(this)) {
             ImageCache__uset_firstTime(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageCache__m_isLazy_0(this: i64): i64 {
@@ -962,7 +1046,7 @@ fn HTMLEndProcessor__new_1(p_jouter: i64): i64 {
 fn HTMLEndProcessor__m_process_0(this: i64): i64 {
             mut l_size := i64(jgetf_currentLayoutRequiredTotal(HTMLEndProcessor__uget_gdResources(this)))
             _ = l_size
-            if jt(jb(l_size == 0)) {
+            if jr_test(jb(l_size == 0)) {
                 mut l_progressCanvas := i64(ProgressCanvasFactory__s_getInstance_0())
                 _ = l_progressCanvas
                 if (jexc != 0) {
@@ -972,7 +1056,7 @@ fn HTMLEndProcessor__m_process_0(this: i64): i64 {
                 if (jexc != 0) {
     return 0
     }
-            } else if jt(jb(HTMLEndProcessor__uget_totalLoaded(this) > jidiv(l_size, 12))) {
+            } else if jr_test(jb(HTMLEndProcessor__uget_totalLoaded(this) > jidiv(l_size, 12))) {
                 mut l_progressCanvas := i64(ProgressCanvasFactory__s_getInstance_0())
                 _ = l_progressCanvas
                 if (jexc != 0) {
@@ -987,6 +1071,9 @@ fn HTMLEndProcessor__m_process_0(this: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

@@ -83,18 +83,26 @@ fn ValidationTransformTag__m_isValid_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jm_booleanValue_0(l_result)
+            mut jret_N70808 := i64(jm_booleanValue_0(l_result))
+_ = jret_N70808
+if (jexc != 0) {
+    break
+    }
+return jret_N70808
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ValidationTransformTag__uget_logUtil(this), jgetf_EXCEPTION(ValidationTransformTag__uget_commonStrings(this)), this, jgetf_IS_VALID(ValidationTransformTag__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -128,12 +136,15 @@ fn ValidationTransformTag__m_validationInfo_0(this: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ValidationTransformTag__uget_logUtil(this), jgetf_EXCEPTION(ValidationTransformTag__uget_commonStrings(this)), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -146,7 +157,7 @@ _ = l_e
 }
 fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
         for {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_stringBuffer := i64(StringMaker__new_0())
                 _ = l_stringBuffer
                 if (jexc != 0) {
@@ -169,7 +180,7 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                jm_append_1__hU(l_stringBuffer, jm_getObjectFile_0(this))
+                jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(this))
                 if (jexc != 0) {
     break
     }
@@ -186,16 +197,19 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_setHelper_0(this)
             if (jexc != 0) {
     break
     }
-            if jt(jm_isValid_0(this)) {
+            if jr_test(jm_isValid_0(this)) {
                 TransformTag__m_doStartTag_0(this)
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
                     mut l_stringBuffer := i64(StringMaker__new_0())
                     _ = l_stringBuffer
                     if (jexc != 0) {
@@ -205,7 +219,7 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                    jm_append_1__hU(l_stringBuffer, jm_getObjectFile_0(this))
+                    jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(this))
                     if (jexc != 0) {
     break
     }
@@ -222,17 +236,23 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
     break
     }
                 }
-                if jt(ValidationTransformTag__uget_logic(this)) {
-                    return ValidationTransformTag__uget_EVAL_BODY_INCLUDE(this)
-                } else {
-                    return ValidationTransformTag__uget_SKIP_BODY(this)
-                }
-            } else {
-                jm_print_1__hO(jm_getOut_0(ValidationTransformTag__uget_pageContext(this)), jm_validationInfo_0(this))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jr_test(ValidationTransformTag__uget_logic(this)) {
+                    return ValidationTransformTag__uget_EVAL_BODY_INCLUDE(this)
+                } else if jexc == 0 {
+                    return ValidationTransformTag__uget_SKIP_BODY(this)
+                }
+                if (jexc != 0) {
+    break
+    }
+            } else if jexc == 0 {
+                jm_print_1__hS(jm_getOut_0(ValidationTransformTag__uget_pageContext(this)), jm_validationInfo_0(this))
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
                     mut l_stringBuffer := i64(StringMaker__new_0())
                     _ = l_stringBuffer
                     if (jexc != 0) {
@@ -242,7 +262,7 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                    jm_append_1__hU(l_stringBuffer, jm_getObjectFile_0(this))
+                    jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(this))
                     if (jexc != 0) {
     break
     }
@@ -263,12 +283,21 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
     break
     }
                 }
-                if jt(ValidationTransformTag__uget_logic(this)) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(ValidationTransformTag__uget_logic(this)) {
                     return ValidationTransformTag__uget_SKIP_BODY(this)
-                } else {
+                } else if jexc == 0 {
                     return ValidationTransformTag__uget_EVAL_BODY_INCLUDE(this)
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
@@ -296,12 +325,15 @@ _ = l_e
     return 0
 }
 fn ValidationTransformTag__m_doEndTag_0(this: i64): i64 {
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(ValidationTransformTag__uget_logUtil(this), jr_str("Tag Ended"), this, jr_str("doEndTag"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         ValidationTransformTag__uset_logic(this, 1)
         return TransformTag__m_doEndTag_0(this)
 }

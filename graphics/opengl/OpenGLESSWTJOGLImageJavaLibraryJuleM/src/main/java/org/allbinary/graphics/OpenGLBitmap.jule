@@ -40,15 +40,18 @@ fn OpenGLBitmap__m_getImage_0(this: i64): i64 {
         return OpenGLBitmap__uget_image(this)
 }
 fn OpenGLBitmap__m_getDepth_0(this: i64): i64 {
-        if jt(jm_isMutable_0(OpenGLBitmap__uget_image(this))) {
+        if jr_test(jm_isMutable_0(OpenGLBitmap__uget_image(this))) {
             mut l_mutableImage := i64(OpenGLBitmap__uget_image(this))
             _ = l_mutableImage
             return jm_getDepth_0(l_mutableImage)
-        } else {
+        } else if jexc == 0 {
             mut l_immutableImage := i64(OpenGLBitmap__uget_image(this))
             _ = l_immutableImage
             return jm_getDepth_0(l_immutableImage)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: i64, p_pixels: i64, p_offset: i64, p_stride: i64, p_x: i64, p_y: i64, p_width: i64, p_height: i64): i64 {
@@ -66,14 +69,14 @@ fn OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: i6
     _ = l_width
     mut l_height := i64(p_height)
     _ = l_height
-        if jt(jm_isMutable_0(OpenGLBitmap__uget_image(this))) {
+        if jr_test(jm_isMutable_0(OpenGLBitmap__uget_image(this))) {
             mut l_mutableImage := i64(OpenGLBitmap__uget_image(this))
             _ = l_mutableImage
             jm_getRGB_7__hAIIIIII__xintA_int_int_int_int_int_int(l_mutableImage, l_pixels, l_offset, l_stride, l_x, l_y, l_width, l_height)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             mut l_immutableImage := i64(OpenGLBitmap__uget_image(this))
             _ = l_immutableImage
             jm_getRGB_7__hAIIIIII__xintA_int_int_int_int_int_int(l_immutableImage, l_pixels, l_offset, l_stride, l_x, l_y, l_width, l_height)
@@ -81,6 +84,9 @@ fn OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: i6
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn OpenGLBitmap__m_setPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: i64, p_pixels: i64, p_offset: i64, p_stride: i64, p_x: i64, p_y: i64, p_width: i64, p_height: i64): i64 {

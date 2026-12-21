@@ -60,7 +60,7 @@ fn BasicProfileActionScriptInput__init_2(this: i64, p_label: i64, p_node: i64): 
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_timeNode != 0)) {
+        if jr_test(jb(l_timeNode != 0)) {
             mut l_delayString := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_timeNode))
             _ = l_delayString
             if (jexc != 0) {
@@ -124,7 +124,7 @@ fn BasicProfileActionScriptInput__init_1(this: i64, p_label: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_setInputRobotInterface_1__hU(this, jm_get_1__hO__xString(l_inputRobotFactory, jm_next_0(l_iterator)))
+        jm_setInputRobotInterface_1__hU(this, jm_get_1__hS(l_inputRobotFactory, jm_next_0(l_iterator)))
         if (jexc != 0) {
     return 0
     }
@@ -206,17 +206,20 @@ fn BasicProfileActionScriptInput__m_toString_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getInputRobotInterface_0(this) != 0)) {
+        if jr_test(jb(jm_getInputRobotInterface_0(this) != 0)) {
             jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getInputRobotInterface_0(this)))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_append_1__hS(l_stringBuffer, jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_append_1__hS(l_stringBuffer, jr_str(" Time: "))
         if (jexc != 0) {
     return 0

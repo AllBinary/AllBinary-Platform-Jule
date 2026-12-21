@@ -137,9 +137,12 @@ fn GameInfo__m_setCurrentLevel_1__pI(this: i64, p_currentLevel: i64): i64 {
     return 0
 }
 fn GameInfo__m_nextGameLevel_0(this: i64): i64 {
-        if jt(jb(jm_getCurrentLevel_0(this) < jm_getHighestLevel_0(this))) {
+        if jr_test(jb(jm_getCurrentLevel_0(this) < jm_getHighestLevel_0(this))) {
             GameInfo__uset_currentLevel(this, ji(GameInfo__uget_currentLevel(this) + 1))
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(GameInfo__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), GameInfo__uget_NEW_LEVEL(this)), jm_getCurrentLevel_0(this))), this, GameInfo__uget_NEXT_GAME_LEVEL(this))
         if (jexc != 0) {
     return 0
@@ -147,17 +150,23 @@ fn GameInfo__m_nextGameLevel_0(this: i64): i64 {
     return 0
 }
 fn GameInfo__m_previousGameLevel_0(this: i64): i64 {
-        if jt(jb(jm_getCurrentLevel_0(this) > 1)) {
+        if jr_test(jb(jm_getCurrentLevel_0(this) > 1)) {
             GameInfo__uset_currentLevel(this, ji(GameInfo__uget_currentLevel(this) - 1))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInfo__m_isLastLevel_0(this: i64): i64 {
-        if jt(jb(jm_getCurrentLevel_0(this) >= jm_getHighestLevel_0(this))) {
+        if jr_test(jb(jm_getCurrentLevel_0(this) >= jm_getHighestLevel_0(this))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInfo__m_toHashtable_0(this: i64): i64 {

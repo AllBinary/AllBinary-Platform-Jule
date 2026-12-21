@@ -75,14 +75,14 @@ fn LocalPlayerInputIdFactory__init_0(this: i64): i64 {
         {
             mut l_index := i64(ji(jr_alen(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this)) - 1))
         _ = l_index
-            mut jfirst_N67697 := true
-_ = jfirst_N67697
+            mut jfirst_N67703 := true
+_ = jfirst_N67703
             for {
-                if (!jfirst_N67697) {
+                if (!jfirst_N67703) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67697 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N67703 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jr_aset(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this), l_index, (-1))
@@ -120,49 +120,58 @@ fn LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI(this: i64, p_deviceId: 
     _ = l_deviceId
         mut l_index := i64(0)
         _ = l_index
-        if jt(jb(l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this))) {
+        if jr_test(jb(l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this))) {
             mut l_playerInputId := i64(jr_aget(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this), l_deviceId))
             _ = l_playerInputId
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_playerInputId != (-1))) {
+            if jr_test(jb(l_playerInputId != (-1))) {
                 return l_playerInputId
             }
-        } else {
+        } else if jexc == 0 {
             {
                 l_index = ji(LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) - 1)
-                mut jfirst_N68032 := true
-_ = jfirst_N68032
+                mut jfirst_N68056 := true
+_ = jfirst_N68056
                 for {
-                    if (!jfirst_N68032) {
+                    if (!jfirst_N68056) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N68032 = false
-                    if (!jt(jb(l_index >= 0))) {
+                    jfirst_N68056 = false
+                    if (!jr_test(jb(l_index >= 0))) {
                         break
                     }
-                if jt(jb(jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_index) == l_deviceId)) {
+                if jr_test(jb(jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_index) == l_deviceId)) {
                     return l_index
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         l_index = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this)
-        if jt(jb(l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this))) {
+        if jr_test(jb(l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this))) {
             jr_aset(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this), l_deviceId, l_index)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" beyond fast Id list"))), this, jr_str("getPlayerForDevice"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jr_aset(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_index, l_deviceId)
         if (jexc != 0) {
     return 0
@@ -184,19 +193,22 @@ fn LocalPlayerInputIdFactory__m_getTotalDevicesInPlay_0(this: i64): i64 {
         {
             mut l_index := i64(ji(LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) - 1))
         _ = l_index
-            mut jfirst_N68841 := true
-_ = jfirst_N68841
+            mut jfirst_N68912 := true
+_ = jfirst_N68912
             for {
-                if (!jfirst_N68841) {
+                if (!jfirst_N68912) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68841 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N68912 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
-            if jt(jb(jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_index) == 1)) {
+            if jr_test(jb(jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_index) == 1)) {
                 l_total = ji(l_total + 1)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

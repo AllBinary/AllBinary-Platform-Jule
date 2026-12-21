@@ -90,14 +90,14 @@ fn VectorCenterGenerator__m_calculate_1__pO__xHashMap(this: i64, p_hashMap: i64)
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70695 := true
-_ = jfirst_N70695
+            mut jfirst_N70702 := true
+_ = jfirst_N70702
             for {
-                if (!jfirst_N70695) {
+                if (!jfirst_N70702) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70695 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N70702 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jm_get_1__hO(l_hashMap, jr_aget(l_graphicItemArray, l_index)))
@@ -105,12 +105,15 @@ _ = jfirst_N70695
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0())) {
+            if jr_test(jb(jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0())) {
                 jm_getInstance_1__hU(this, jm_getPoints_0(jm_getPointsInterface_0(l_item)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -133,12 +136,15 @@ _ = jfirst_N70695
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(VectorCenterGenerator__u_getHeight_0(this) > l_max)) {
+        if jr_test(jb(VectorCenterGenerator__u_getHeight_0(this) > l_max)) {
             l_max = jm_getHeight_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_middle := i64(jidiv(l_max, 2))
         _ = l_middle
         mut l_commonLabels := i64(CommonLabels__s_getInstance_0())
@@ -190,14 +196,14 @@ fn VectorCenterGenerator__m_transform_1__pO__xHashMap(this: i64, p_hashMap: i64)
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72161 := true
-_ = jfirst_N72161
+            mut jfirst_N72239 := true
+_ = jfirst_N72239
             for {
-                if (!jfirst_N72161) {
+                if (!jfirst_N72239) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72161 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N72239 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jm_get_1__hO(l_hashMap, jr_aget(l_graphicItemArray, l_index)))
@@ -242,14 +248,14 @@ fn VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList(this: i64, p_poin
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N72610 := true
-_ = jfirst_N72610
+                mut jfirst_N72698 := true
+_ = jfirst_N72698
                 for {
-                    if (!jfirst_N72610) {
+                    if (!jfirst_N72698) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72610 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N72698 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_point := i64(jm_get_1__hI(l_pointVector, l_index))
@@ -257,30 +263,42 @@ _ = jfirst_N72610
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getX_0(l_point) < VectorCenterGenerator__uget_minX(this))) {
+                if jr_test(jb(jm_getX_0(l_point) < VectorCenterGenerator__uget_minX(this))) {
                     VectorCenterGenerator__uset_minX(this, jm_getX_0(l_point))
                     if (jexc != 0) {
     break
     }
                 }
-                if jt(jb(jm_getX_0(l_point) > VectorCenterGenerator__uget_maxX(this))) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jb(jm_getX_0(l_point) > VectorCenterGenerator__uget_maxX(this))) {
                     VectorCenterGenerator__uset_maxX(this, jm_getX_0(l_point))
                     if (jexc != 0) {
     break
     }
                 }
-                if jt(jb(jm_getY_0(l_point) < VectorCenterGenerator__uget_minY(this))) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jb(jm_getY_0(l_point) < VectorCenterGenerator__uget_minY(this))) {
                     VectorCenterGenerator__uset_minY(this, jm_getY_0(l_point))
                     if (jexc != 0) {
     break
     }
                 }
-                if jt(jb(jm_getY_0(l_point) > VectorCenterGenerator__uget_maxY(this))) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jb(jm_getY_0(l_point) > VectorCenterGenerator__uget_maxY(this))) {
                     VectorCenterGenerator__uset_maxY(this, jm_getY_0(l_point))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {

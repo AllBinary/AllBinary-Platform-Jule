@@ -103,18 +103,18 @@ fn BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPo
     _ = l_oldGeographicMapCellPosition
         mut l_LOCATION_CHANGE := i64(1)
         _ = l_LOCATION_CHANGE
-        mut jcont_N70056 := false
-_ = jcont_N70056
+        mut jcont_N70065 := false
+_ = jcont_N70065
         for {
-            mut jswitch_N70056 := i64(l_direction)
-_ = jswitch_N70056
-            if (jswitch_N70056 == 0) {
+            mut jswitch_N70065 := i64(l_direction)
+_ = jswitch_N70065
+            if (jswitch_N70065 == 0) {
                 return ji(jm_getColumn_0(l_oldGeographicMapCellPosition) - l_LOCATION_CHANGE)
-            } else if (jswitch_N70056 == 1) {
+            } else if (jswitch_N70065 == 1) {
                 return ji(jm_getColumn_0(l_oldGeographicMapCellPosition) + l_LOCATION_CHANGE)
-            } else if (jswitch_N70056 == 2) {
+            } else if (jswitch_N70065 == 2) {
                 return jm_getColumn_0(l_oldGeographicMapCellPosition)
-            } else if (jswitch_N70056 == 3) {
+            } else if (jswitch_N70065 == 3) {
                 return jm_getColumn_0(l_oldGeographicMapCellPosition)
             } else {
                 jthrow(Exception__new_1(jr_str("Only Four Directions")))
@@ -154,7 +154,7 @@ fn BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPositi
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_fromColumn == l_goColumn)) && jt(jb(l_fromRow == l_goRow)))) {
+        if jr_test(jb(jt(jb(l_fromColumn == l_goColumn)) && jt(jb(l_fromRow == l_goRow)))) {
             return 1
         } else {
             return 0
@@ -187,11 +187,11 @@ fn BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeograph
         {
             mut l_index := i64(ji(l_size + l_startIndex))
         _ = l_index
-            mut jfirst_N70989 := true
-_ = jfirst_N70989
+            mut jfirst_N71026 := true
+_ = jfirst_N71026
             for {
-                jfirst_N70989 = false
-                if (!jt(jb(jr_predec(&l_index) >= l_startIndex))) {
+                jfirst_N71026 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= l_startIndex))) {
                     break
                 }
             l_geographicMapInterface = jr_aget(l_geographicMapInterfaceArray, l_index)
@@ -223,11 +223,11 @@ fn BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int(this: i6
         {
             mut l_index := i64(l_size)
         _ = l_index
-            mut jfirst_N71357 := true
-_ = jfirst_N71357
+            mut jfirst_N71409 := true
+_ = jfirst_N71409
             for {
-                jfirst_N71357 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N71409 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             l_geographicMapInterface = jr_aget(l_geographicMapInterfaceArray, l_index)
@@ -259,11 +259,11 @@ fn BasicGeographicMapUtil__m_setPosition_3__pAII__xBasicGeographicMapA_int_int(t
         {
             mut l_index := i64(l_size)
         _ = l_index
-            mut jfirst_N71678 := true
-_ = jfirst_N71678
+            mut jfirst_N71740 := true
+_ = jfirst_N71740
             for {
-                jfirst_N71678 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N71740 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             l_geographicMapInterface = jr_aget(l_geographicMapInterfaceArray, l_index)

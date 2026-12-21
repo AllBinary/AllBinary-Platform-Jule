@@ -120,7 +120,7 @@ fn TestInputForMotionRectanglesResultsWorker__m_run_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_size_0(l_motionRectangleVector) > 0)) {
+            if jr_test(jb(jm_size_0(l_motionRectangleVector) > 0)) {
                 mut l_rectangle := i64(jm_get_1__hI(l_motionRectangleVector, 0))
                 _ = l_rectangle
                 if (jexc != 0) {
@@ -141,14 +141,14 @@ fn TestInputForMotionRectanglesResultsWorker__m_run_0(this: i64): i64 {
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N73845 := true
-_ = jfirst_N73845
+                    mut jfirst_N73856 := true
+_ = jfirst_N73856
                     for {
-                        if (!jfirst_N73845) {
+                        if (!jfirst_N73856) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N73845 = false
-                        if (!jt(jb(l_index < l_size))) {
+                        jfirst_N73856 = false
+                        if (!jr_test(jb(l_index < l_size))) {
                             break
                         }
                     mut l_inputTypeNameString := i64(jr_aget(l_inputTypeNameArray, l_index))
@@ -165,8 +165,8 @@ _ = jfirst_N73845
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jm_compareTo_1__hS(jm_getName_0(l_inputRobotInterface), TempInputRobotNames__sget_DX_NAME()) == 0)) {
-                        jm_mousePress_1__hI(l_inputRobotInterface, InputEvent__sget_BUTTON1_MASK())
+                    if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_inputRobotInterface), TempInputRobotNames__sget_DX_NAME()) == 0)) {
+                        jm_mousePress_1__hO(l_inputRobotInterface, Integer__s_valueOf_1__hI(InputEvent__sget_BUTTON1_MASK()))
                         if (jexc != 0) {
     break
     }
@@ -174,23 +174,11 @@ _ = jfirst_N73845
                         if (jexc != 0) {
     break
     }
-                        jm_mouseRelease_1__hI(l_inputRobotInterface, InputEvent__sget_BUTTON1_MASK())
+                        jm_mouseRelease_1__hO(l_inputRobotInterface, Integer__s_valueOf_1__hI(InputEvent__sget_BUTTON1_MASK()))
                         if (jexc != 0) {
     break
     }
-                        jm_mousePress_1__hI(l_inputRobotInterface, InputEvent__sget_BUTTON2_MASK())
-                        if (jexc != 0) {
-    break
-    }
-                        Thread__s_sleep_1__hI(300)
-                        if (jexc != 0) {
-    break
-    }
-                        jm_mouseRelease_1__hI(l_inputRobotInterface, InputEvent__sget_BUTTON2_MASK())
-                        if (jexc != 0) {
-    break
-    }
-                        jm_mousePress_1__hI(l_inputRobotInterface, InputEvent__sget_BUTTON3_MASK())
+                        jm_mousePress_1__hO(l_inputRobotInterface, Integer__s_valueOf_1__hI(InputEvent__sget_BUTTON2_MASK()))
                         if (jexc != 0) {
     break
     }
@@ -198,7 +186,19 @@ _ = jfirst_N73845
                         if (jexc != 0) {
     break
     }
-                        jm_mouseRelease_1__hI(l_inputRobotInterface, InputEvent__sget_BUTTON3_MASK())
+                        jm_mouseRelease_1__hO(l_inputRobotInterface, Integer__s_valueOf_1__hI(InputEvent__sget_BUTTON2_MASK()))
+                        if (jexc != 0) {
+    break
+    }
+                        jm_mousePress_1__hO(l_inputRobotInterface, Integer__s_valueOf_1__hI(InputEvent__sget_BUTTON3_MASK()))
+                        if (jexc != 0) {
+    break
+    }
+                        Thread__s_sleep_1__hI(300)
+                        if (jexc != 0) {
+    break
+    }
+                        jm_mouseRelease_1__hO(l_inputRobotInterface, Integer__s_valueOf_1__hI(InputEvent__sget_BUTTON3_MASK()))
                         if (jexc != 0) {
     break
     }
@@ -263,12 +263,18 @@ _ = jfirst_N73845
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             TestInputForMotionRectanglesResultsWorker__uset_index(this, jladd(TestInputForMotionRectanglesResultsWorker__uget_index(this), 1))
             jm_remove_1__hO__xMotionRectangles(jm_getMotionRectanglesVector_0(this), l_motionRectangles)
             if (jexc != 0) {

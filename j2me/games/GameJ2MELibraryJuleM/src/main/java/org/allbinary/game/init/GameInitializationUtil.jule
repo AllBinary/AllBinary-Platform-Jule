@@ -71,7 +71,7 @@ fn GameInitializationUtil__m_initDemo_3__pOOO__xAbeClientInformationInterface_My
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory))) {
+        if jr_test(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory))) {
             mut l_gameInitializationInterface := i64(jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface))
             _ = l_gameInitializationInterface
             if (jexc != 0) {
@@ -82,12 +82,12 @@ fn GameInitializationUtil__m_initDemo_3__pOOO__xAbeClientInformationInterface_My
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory))) {
+            if jr_test(jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory))) {
                 jm_initGame_3__hOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface)
                 if (jexc != 0) {
     return 0
     }
-            } else if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory))) {
+            } else if jr_test(jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory))) {
                 mut l_resourceLoadingLevelFactory := i64(ResourceLoadingLevelFactory__s_getInstance_0())
                 _ = l_resourceLoadingLevelFactory
                 if (jexc != 0) {
@@ -101,17 +101,23 @@ fn GameInitializationUtil__m_initDemo_3__pOOO__xAbeClientInformationInterface_My
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_str("No Loading Feature Available")))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInitializationUtil__m_initGame_3__pOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this: i64, p_abeClientInformation: i64, p_canvas: i64, p_gameInitializationInterfaceFactoryInterface: i64): i64 {
@@ -121,7 +127,7 @@ fn GameInitializationUtil__m_initGame_3__pOOO__xAbeClientInformationInterface_My
     _ = l_canvas
     mut l_gameInitializationInterfaceFactoryInterface := i64(p_gameInitializationInterfaceFactoryInterface)
     _ = l_gameInitializationInterfaceFactoryInterface
-        if jt(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))) {
+        if jr_test(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))) {
             mut l_gameInitializationInterface := i64(jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface))
             _ = l_gameInitializationInterface
             if (jexc != 0) {
@@ -149,6 +155,9 @@ fn GameInitializationUtil__m_initGame_3__pOOO__xAbeClientInformationInterface_My
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInitializationUtil__s_getInstance_0(): i64 {

@@ -471,7 +471,7 @@ fn MyFrame__m_initComponents_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_add_2__hOU(MyFrame__u_getContentPane_0(this), MyFrame__uget_jToolBar1(this), BorderLayout__sget_NORTH())
+        jm_add_2__hOS(MyFrame__u_getContentPane_0(this), MyFrame__uget_jToolBar1(this), BorderLayout__sget_NORTH())
         if (jexc != 0) {
     return 0
     }
@@ -499,7 +499,7 @@ fn MyFrame__m_initComponents_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_add_2__hOU(MyFrame__u_getContentPane_0(this), MyFrame__uget_jPanel1(this), BorderLayout__sget_CENTER())
+        jm_add_2__hOS(MyFrame__u_getContentPane_0(this), MyFrame__uget_jPanel1(this), BorderLayout__sget_CENTER())
         if (jexc != 0) {
     return 0
     }
@@ -515,7 +515,7 @@ fn MyFrame__m_initComponents_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        jm_add_2__hOU(MyFrame__u_getContentPane_0(this), MyFrame__uget_statusJPanel(this), BorderLayout__sget_SOUTH())
+        jm_add_2__hOS(MyFrame__u_getContentPane_0(this), MyFrame__uget_statusJPanel(this), BorderLayout__sget_SOUTH())
         if (jexc != 0) {
     return 0
     }
@@ -1078,14 +1078,14 @@ fn MyFrame__m_onFiles_1__pA__xFileA(this: i64, p_files: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N99212 := true
-_ = jfirst_N99212
+                mut jfirst_N99230 := true
+_ = jfirst_N99230
                 for {
-                    if (!jfirst_N99212) {
+                    if (!jfirst_N99230) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N99212 = false
-                    if (!jt(jb(l_index < jr_alen(l_files)))) {
+                    jfirst_N99230 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_files)))) {
                         break
                     }
                 mut l_document := i64(jm_createDocument_1__hO(DomHelper__s_getInstance_0(), jr_aget(l_files, l_index)))
@@ -1151,12 +1151,15 @@ fn MyFrame__m_newGraphics_0(this: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) {
+            if jr_test(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this)), this, jr_str("newJMenuItemActionPerformed"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -1179,12 +1182,15 @@ fn MyFrame__m_openGraphics_0(this: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) {
+            if jr_test(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this)), this, jr_str("open"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -1222,12 +1228,15 @@ fn MyFrame__m_export_0(this: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) {
+            if jr_test(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this)), this, jr_str("export"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -1251,12 +1260,15 @@ fn MyFrame__m_save_0(this: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) {
+            if jr_test(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this)), this, jgetf_SAVE(MyFrame__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -1294,14 +1306,14 @@ fn MyFrame__m_updateSelectedWorkArea_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N101555 := true
-_ = jfirst_N101555
+            mut jfirst_N101619 := true
+_ = jfirst_N101619
             for {
-                if (!jfirst_N101555) {
+                if (!jfirst_N101619) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N101555 = false
-                if (!jt(jb(l_index < l_numberOfTabs))) {
+                jfirst_N101619 = false
+                if (!jr_test(jb(l_index < l_numberOfTabs))) {
                     break
                 }
             mut l_workAreaJPanel := i64(jm_getComponentAt_1__hI(MyFrame__uget_jTabbedPane(this), l_index))
@@ -1323,7 +1335,7 @@ _ = jfirst_N101555
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_workAreaJPanel != 0)) {
+        if jr_test(jb(l_workAreaJPanel != 0)) {
             jm_select_0(l_workAreaJPanel)
             if (jexc != 0) {
     return 0
@@ -1336,12 +1348,15 @@ fn MyFrame__m_add_1__pO__xWorkAreaJPanelInterface(this: i64, p_newCanvasInterfac
     _ = l_newCanvasInterface
         for {
             MyFrame__uset_numberOfWorkAreas(this, ji(MyFrame__uget_numberOfWorkAreas(this) + 1))
-            if jt(jb(MyFrame__uget_numberOfWorkAreas(this) == MyFrame__sget_MAXWORKAREAS())) {
+            if jr_test(jb(MyFrame__uget_numberOfWorkAreas(this) == MyFrame__sget_MAXWORKAREAS())) {
                 jthrow(Exception__new_0())
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_addTab_2__hSO__xString_JPanel(MyFrame__uget_jTabbedPane(this), jm_getName_0(l_newCanvasInterface), l_newCanvasInterface)
             if (jexc != 0) {
     break
@@ -1369,12 +1384,15 @@ fn MyFrame__m_add_1__pO__xWorkAreaJPanelInterface(this: i64, p_newCanvasInterfac
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(LOGGING__s_contains_1__hU(LOGGING__sget_GRAPHICSCREATION())) {
+            if jr_test(LOGGING__s_contains_1__hU(LOGGING__sget_GRAPHICSCREATION())) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this)), this, jr_str("addNewCanvas"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0

@@ -116,7 +116,7 @@ fn TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDama
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isUpgradeable_0(l_rtsInterface)) {
+        if jr_test(jm_isUpgradeable_0(l_rtsInterface)) {
             mut l_cost := i64(jm_getUpgradeCost_0(l_rtsInterface))
             _ = l_cost
             if (jexc != 0) {
@@ -135,7 +135,7 @@ fn TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDama
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_cost <= jm_getTotalMoney_0(l_capital))) {
+            if jr_test(jb(l_cost <= jm_getTotalMoney_0(l_capital))) {
                 jm_add_1__hU(l_rtsPlayerLayerInterface, BuildingSound__s_getInstance_0())
                 if (jexc != 0) {
     return 0
@@ -156,19 +156,28 @@ fn TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDama
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0())
                 if (jexc != 0) {
     return 0
     }
-                if jt(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
+                if jr_test(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
                     jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), TechRTSFormInput__uget_noMoneyGameNotificationEvent(this))
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

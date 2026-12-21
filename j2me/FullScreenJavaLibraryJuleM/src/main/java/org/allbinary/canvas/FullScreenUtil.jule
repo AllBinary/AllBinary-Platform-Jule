@@ -67,7 +67,7 @@ fn FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener(this: i64, p_full
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_commandListener != 0)) {
+        if jr_test(jb(l_commandListener != 0)) {
             jm_init_1__hO__xCanvas(this, l_fullScreenInterface)
             if (jexc != 0) {
     return 0
@@ -88,17 +88,20 @@ fn FullScreenUtil__m_init_1__pO__xCanvas(this: i64, p_fullScreenInterface: i64):
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory))) {
+        if jr_test(jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory))) {
             jm_setFullScreenMode_1__hZ(l_fullScreenInterface, 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setFullScreenMode_1__hZ(l_fullScreenInterface, 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn FullScreenUtil__m_isScreenChange_1__pZ(this: i64, p_isFullScreen: i64): i64 {
@@ -114,9 +117,12 @@ fn FullScreenUtil__m_isScreenChange_1__pZ(this: i64, p_isFullScreen: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != l_isFullScreen)) {
+        if jr_test(jb(jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != l_isFullScreen)) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas(this: i64, p_fullScreenInterface: i64): i64 {

@@ -75,7 +75,7 @@ fn BasicPersitance__new_1(p_recordId: i64): i64 {
 fn BasicPersitance__m_deleteRecoreStore_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
-        RecordStore__s_deleteRecordStore_1__hO(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation))
+        RecordStore__s_deleteRecordStore_1__hS(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation))
         if (jexc != 0) {
     return 0
     }
@@ -92,14 +92,14 @@ fn BasicPersitance__m_deleteAll_1__pO__xAbeClientInformationInterface(this: i64,
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69517 := true
-_ = jfirst_N69517
+            mut jfirst_N69522 := true
+_ = jfirst_N69522
             for {
-                if (!jfirst_N69517) {
+                if (!jfirst_N69522) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69517 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N69522 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_integer := i64(jr_aget(jgetf_objectArray(BasicPersitance__uget_idList(this)), l_index))
@@ -134,7 +134,7 @@ fn BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int(this: i6
             if (jexc != 0) {
     break
     }
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1)
+            l_recordStore = jr_keep(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
             if (jexc != 0) {
     break
     }
@@ -154,10 +154,10 @@ _ = l_e
     }
         }
         {
-            mut jsave_N69828 := i64(jexc)
-_ = jsave_N69828
+            mut jsave_N69841 := i64(jexc)
+_ = jsave_N69841
             jexc = 0
-            if jt(jb(l_recordStore != 0)) {
+            if jr_test(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(BasicPersitance__uget_persistanceStrings(this)), this, jgetf_delete(BasicPersitance__uget_commonStrings(this)))
                 if (jexc != 0) {
     return 0
@@ -168,7 +168,7 @@ _ = jsave_N69828
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N69828
+    jexc = jsave_N69841
     }
         }
         if (jexc != 0) {

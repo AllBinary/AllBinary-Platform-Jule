@@ -199,7 +199,7 @@ fn GenericProfileActions__m_load_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFile_0(l_file)) {
+        if jr_test(jm_isFile_0(l_file)) {
             mut l_idFile := i64(FileInputStream__new_1(l_file))
             _ = l_idFile
             if (jexc != 0) {
@@ -209,12 +209,15 @@ fn GenericProfileActions__m_load_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concat(jr_str("No Profile: "), jm_getAbsolutePath_0(l_file)), this, jr_str("Contructor"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GenericProfileActions__m_fileInit_1__pO__xFileInputStream(this: i64, p_fileInputStream: i64): i64 {
@@ -257,14 +260,14 @@ fn GenericProfileActions__m_fileInit_1__pO__xFileInputStream(this: i64, p_fileIn
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N81278 := true
-_ = jfirst_N81278
+            mut jfirst_N81313 := true
+_ = jfirst_N81313
             for {
-                if (!jfirst_N81278) {
+                if (!jfirst_N81313) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81278 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nameNodeList)))) {
+                jfirst_N81313 = false
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nameNodeList)))) {
                     break
                 }
             mut l_node := i64(jm_item_1__hI(l_nameNodeList, l_index))
@@ -277,7 +280,7 @@ _ = jfirst_N81278
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_nodeList != 0)) {
+            if jr_test(jb(l_nodeList != 0)) {
                 jm_initActions_1__hO__xNodeList(this, l_nodeList)
                 if (jexc != 0) {
     break
@@ -309,14 +312,14 @@ fn GenericProfileActions__m_initActions_1__pO__xNodeList(this: i64, p_nodeList: 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N81710 := true
-_ = jfirst_N81710
+            mut jfirst_N81757 := true
+_ = jfirst_N81757
             for {
-                if (!jfirst_N81710) {
+                if (!jfirst_N81757) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81710 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N81757 = false
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                     break
                 }
             mut l_actionNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -324,7 +327,7 @@ _ = jfirst_N81710
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_actionNode != 0)) {
+            if jr_test(jb(l_actionNode != 0)) {
                 mut l_genericConfigurationProfileAction := i64(GenericProfileAction__new_2(jm_getGenericProfileActionJPanel_0(jm_getGenericProfileActionsJPanel_0(this)), l_actionNode))
                 _ = l_genericConfigurationProfileAction
                 if (jexc != 0) {
@@ -441,14 +444,14 @@ fn GenericProfileActions__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i6
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N83044 := true
-_ = jfirst_N83044
+            mut jfirst_N83114 := true
+_ = jfirst_N83114
             for {
-                if (!jfirst_N83044) {
+                if (!jfirst_N83114) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N83044 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N83114 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_nextActionName := i64(jr_aget(l_actionNameArray, l_index))

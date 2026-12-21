@@ -87,11 +87,14 @@ fn AbeLicenseInterfaceFactory__new_0(): i64 {
 fn AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
-        if jt(AbeLicenseInterfaceFactory__u_isTimeToGetKey_0(this)) {
+        if jr_test(AbeLicenseInterfaceFactory__u_isTimeToGetKey_0(this)) {
             return jm_get_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation)
-        } else {
+        } else if jexc == 0 {
             return AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
@@ -115,13 +118,21 @@ fn AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface(this:
             if (jexc != 0) {
     break
     }
-            if jt(jb(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this) != 0)) {
+            if jr_test(jb(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this) != 0)) {
                 jm_putF_3__hSOS(AbeLicenseInterfaceFactory__uget_logUtil(this), jr_concat(jr_str("Default Key: "), jm_getKey_1__hS(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this), jgetf_KEY(AbeClientInformationData__s_getInstance_0()))), this, jgetf_GET(AbeLicenseInterfaceFactory__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
-            return AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this)
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N70100 := i64(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this))
+_ = jret_N70100
+if (jexc != 0) {
+    break
+    }
+return jret_N70100
         }
         if (jexc != 0 && (jr_catch(jcid_IOException))) {
             mut l_e := i64(jexc)
@@ -164,13 +175,16 @@ fn AbeLicenseInterfaceFactory__m_isTimeToGetKey_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this) == 0)) || jt(jb(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this) == AbeNoLicense__s_getInstance_0())))) || jt(jnot(jm_hasKey_0(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this)))))) || jt(AbeLicenseInterfaceFactory__u_isCheck_0(this)))) || jt(jb(jlsub(l_currentTime, AbeLicenseInterfaceFactory__uget_checkPeriod(this)) > AbeLicenseInterfaceFactory__uget_time(this))))) {
+        if jr_test(jb(jt(jb(jt(jb(jt(jb(jt(jb(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this) == 0)) || jt(jb(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this) == AbeNoLicense__s_getInstance_0())))) || jt(jnot(jm_hasKey_0(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this)))))) || jt(AbeLicenseInterfaceFactory__u_isCheck_0(this)))) || jt(jb(jlsub(l_currentTime, AbeLicenseInterfaceFactory__uget_checkPeriod(this)) > AbeLicenseInterfaceFactory__uget_time(this))))) {
             AbeLicenseInterfaceFactory__uset_abeLicenseInterface(this, 0)
             AbeLicenseInterfaceFactory__uset_time(this, l_currentTime)
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbeLicenseInterfaceFactory__m_setCheck_1__pZ(this: i64, p_check: i64): i64 {

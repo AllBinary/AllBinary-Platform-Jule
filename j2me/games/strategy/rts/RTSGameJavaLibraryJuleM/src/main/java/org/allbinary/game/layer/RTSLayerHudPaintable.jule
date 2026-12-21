@@ -85,11 +85,14 @@ fn RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graph
     return 0
     }
         RTSLayerHudPaintable__uset_costY1(this, (ji(RTSLayerHudPaintable__uget_y(this) + (ji((ji(jr_alen(RTSLayerHudPaintable__uget_weaponProperties(this)) + 1)) * RTSLayerHudPaintable__uget_fontHeight(this))))))
-        if jt(jnot(AndroidUtil__s_isAndroid_0())) {
+        if jr_test(jnot(AndroidUtil__s_isAndroid_0())) {
             RTSLayerHudPaintable__uset_costY(this, RTSLayerHudPaintable__uget_costY1(this))
-        } else {
+        } else if jexc == 0 {
             RTSLayerHudPaintable__uset_costY(this, (ji(RTSLayerHudPaintable__uget_y(this) + (ji((ji(jr_alen(RTSLayerHudPaintable__uget_weaponProperties(this)) + 2)) * RTSLayerHudPaintable__uget_fontHeight(this))))))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RTSLayerHudPaintable__m_updateSelectionInfo_0(this: i64): i64 {
@@ -121,17 +124,17 @@ fn RTSLayerHudPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N77881 := true
-_ = jfirst_N77881
+            mut jfirst_N77927 := true
+_ = jfirst_N77927
             for {
-                if (!jfirst_N77881) {
+                if (!jfirst_N77927) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77881 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N77927 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
-            jm_drawString_4__hSUUI(l_graphics, jr_aget(RTSLayerHudPaintable__uget_weaponProperties(this), l_index), RTSLayerHudPaintable__uget_textX(this), ji(RTSLayerHudPaintable__uget_y(this) + (ji((ji(l_index + 1)) * RTSLayerHudPaintable__uget_fontHeight(this)))), 0)
+            jm_drawString_4__hSIII(l_graphics, jr_aget(RTSLayerHudPaintable__uget_weaponProperties(this), l_index), RTSLayerHudPaintable__uget_textX(this), ji(RTSLayerHudPaintable__uget_y(this) + (ji((ji(l_index + 1)) * RTSLayerHudPaintable__uget_fontHeight(this)))), 0)
             if (jexc != 0) {
     break
     }

@@ -50,17 +50,20 @@ fn ProfileActionScriptOutputFactory__s_getInstance_1__pO(p_node: i64): i64 {
     _ = l_node
         mut l_profileActionScriptOutputInterface := i64(0)
         _ = l_profileActionScriptOutputInterface
-        if jt(jb(DomSearchHelper__s_getNodeNoThrow_2__hSU(ImageActionScriptOutputData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0)) {
+        if jr_test(jb(DomSearchHelper__s_getNodeNoThrow_2__hSU(ImageActionScriptOutputData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0)) {
             l_profileActionScriptOutputInterface = ImageActionScriptOutput__new_1(l_node)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("No Such ActionScript Output")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_profileActionScriptOutputInterface
 }
 

@@ -55,18 +55,24 @@ fn PathFindingNodeCost__init_3(this: i64, p_parent: i64, p_geographicMapCellPosi
     }
         PathFindingNodeCost__initFields(this)
         PathFindingNodeCost__uset_pathFindingNodeCostInfoP(this, l_pathFindingNodeCostInfo)
-        if jt(jb(PathFindingNodeCost__uget_geographicMapCellPosition(this) == 0)) {
+        if jr_test(jb(PathFindingNodeCost__uget_geographicMapCellPosition(this) == 0)) {
             jthrow(Exception__new_1(jr_str("No GeographicMapCellPosition")))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getPathFindingNodeCostInfo_0(this) == 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getPathFindingNodeCostInfo_0(this) == 0)) {
             jthrow(Exception__new_1(jr_str("No PathFindingNodeCostInfo")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PathFindingNodeCost__new_3(p_parent: i64, p_geographicMapCellPosition: i64, p_pathFindingNodeCostInfo: i64): i64 {
@@ -121,7 +127,7 @@ fn PathFindingNodeCost__m_toString_0(this: i64): i64 {
     }
         mut l_pathFindingNode := i64(PathFindingNodeCost__uget_parent(this))
         _ = l_pathFindingNode
-        for jt(jb(l_pathFindingNode != 0)) {
+        for jr_test(jb(l_pathFindingNode != 0)) {
             jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_geographicMapCellPosition(l_pathFindingNode)))
             if (jexc != 0) {
     break

@@ -74,7 +74,7 @@ fn GameNotification__m_add_3__pSOO__xString_Integer_BasicColor(this: i64, p_stri
     _ = l_seconds
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
-        if jt(jnot(jm_contains_1__hS(GameNotification__uget_stringList(this), l_string))) {
+        if jr_test(jnot(jm_contains_1__hS(GameNotification__uget_stringList(this), l_string))) {
             jm_add_1__hS(GameNotification__uget_stringList(this), l_string)
             if (jexc != 0) {
     return 0
@@ -88,6 +88,9 @@ fn GameNotification__m_add_3__pSOO__xString_Integer_BasicColor(this: i64, p_stri
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameNotification__m_clear_0(this: i64): i64 {

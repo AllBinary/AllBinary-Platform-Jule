@@ -66,24 +66,27 @@ fn CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_Collid
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_collisionType == jgetf_PICKUP(l_collisionTypeFactory))) {
+        if jr_test(jb(l_collisionType == jgetf_PICKUP(l_collisionTypeFactory))) {
             mut l_collidableDestroyableDamageableLayer := i64((l_ownerLayer))
             _ = l_collidableDestroyableDamageableLayer
             jm_doPickupLayer_1__hO__xPickedUpLayerInterface(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface)
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_collisionType == jgetf_COLLISION(l_collisionTypeFactory))) {
+        } else if jr_test(jb(l_collisionType == jgetf_COLLISION(l_collisionTypeFactory))) {
             CollidableDestroyableDamageableBehavior__m_collide_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_collideVehicle_2__hOO__xCollidableCompositeLayer_VehiclePropertiesCompositeInterface(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CollidableVehicleBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(this: i64, p_ownerLayer: i64, p_collidableInterfaceCompositeInterface: i64): i64 {
@@ -124,7 +127,7 @@ fn CollidableVehicleBehavior__m_collideVehicle_2__pOO__xCollidableCompositeLayer
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_impactVelocityX != 0)) {
+        if jr_test(jb(l_impactVelocityX != 0)) {
             CollidableVehicleBehavior__uset_halfImpactVelocityX(this, (jlshr(l_impactVelocityX, 1)))
             jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties)), CollidableVehicleBehavior__uget_halfImpactVelocityX(this))
             if (jexc != 0) {
@@ -136,7 +139,7 @@ fn CollidableVehicleBehavior__m_collideVehicle_2__pOO__xCollidableCompositeLayer
     }
         } else {
         }
-        if jt(jb(l_impactVelocityY != 0)) {
+        if jr_test(jb(l_impactVelocityY != 0)) {
             CollidableVehicleBehavior__uset_halfImpactVelocityY(this, (jlshr(l_impactVelocityY, 1)))
             jm_addlong_1__hL(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties)), CollidableVehicleBehavior__uget_halfImpactVelocityY(this))
             if (jexc != 0) {

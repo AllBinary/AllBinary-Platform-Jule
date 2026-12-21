@@ -180,7 +180,12 @@ fn PlayerComposite__m_setMediaTime_1__pL(this: i64, p_now: i64): i64 {
     mut l_now := i64(p_now)
     _ = l_now
         for {
-            return jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now)
+            mut jret_N81232 := i64(jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now))
+_ = jret_N81232
+if (jexc != 0) {
+    break
+    }
+return jret_N81232
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -199,12 +204,15 @@ _ = l_e
 }
 fn PlayerComposite__m_start_0(this: i64): i64 {
         for {
-            if jt(jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper(this), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this)))) {
+            if jr_test(jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper(this), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this)))) {
                 jm_start_0(PlayerComposite__uget_player(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {

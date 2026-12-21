@@ -55,7 +55,7 @@ fn PaymentView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
     mut l_document := i64(p_document)
     _ = l_document
         for {
-            mut l_paymentNode := i64(jm_createElement_1__hU(l_document, PaymentData__sget_PAYMENT()))
+            mut l_paymentNode := i64(jm_createElement_1__hS(l_document, PaymentData__sget_PAYMENT()))
             _ = l_paymentNode
             if (jexc != 0) {
     break
@@ -77,14 +77,14 @@ fn PaymentView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N72935 := true
-_ = jfirst_N72935
+                mut jfirst_N72938 := true
+_ = jfirst_N72938
                 for {
-                    if (!jfirst_N72935) {
+                    if (!jfirst_N72938) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72935 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N72938 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_payment := i64(jm_get_1__hI(l_paymentVector, l_index))
@@ -107,12 +107,15 @@ _ = jfirst_N72935
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentView__uget_logUtil(this), jgetf_FAILURE(PaymentView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -136,7 +139,12 @@ fn PaymentView__m_view_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return HttpStoreComponentView__m_view_0(this)
+            mut jret_N73458 := i64(HttpStoreComponentView__m_view_0(this))
+_ = jret_N73458
+if (jexc != 0) {
+    break
+    }
+return jret_N73458
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -144,12 +152,15 @@ _ = l_e
             jexc = 0
             mut l_error := i64(jr_str("Failed to view Payment"))
             _ = l_error
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentView__uget_logUtil(this), jgetf_EXCEPTION(PaymentView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
         if (jexc != 0) {

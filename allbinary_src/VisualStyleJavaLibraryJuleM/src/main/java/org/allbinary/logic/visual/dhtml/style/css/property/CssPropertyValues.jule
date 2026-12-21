@@ -75,12 +75,15 @@ fn CssPropertyValues__init_1(this: i64, p_node: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CssPropertyValues__uget_logUtil(this), jr_concat(jr_str("Number Of Properties: "), jr_strOfLong(jm_size_0(l_cssPropertyNodeVector))), this, jr_str("CssProperties()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_size := i64(jm_size_0(l_cssPropertyNodeVector))
         _ = l_size
         if (jexc != 0) {
@@ -89,14 +92,14 @@ fn CssPropertyValues__init_1(this: i64, p_node: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72574 := true
-_ = jfirst_N72574
+            mut jfirst_N72579 := true
+_ = jfirst_N72579
             for {
-                if (!jfirst_N72574) {
+                if (!jfirst_N72579) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72574 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N72579 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_cssPropertyValueNode := i64(jm_get_1__hI(l_cssPropertyNodeVector, l_index))
@@ -114,12 +117,15 @@ _ = jfirst_N72574
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(CssPropertyValues__uget_logUtil(this), jr_concat(jr_str("Property Value: "), l_propertyValue), this, jr_str("CssProperties()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_indexNode := i64(DomSearchHelper__s_getNode_2__hSU(DomData__sget_INDEX(), jm_getChildNodes_0(l_cssPropertyValueNode)))
             _ = l_indexNode
             if (jexc != 0) {
@@ -147,14 +153,14 @@ _ = jfirst_N72574
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73183 := true
-_ = jfirst_N73183
+            mut jfirst_N73204 := true
+_ = jfirst_N73204
             for {
-                if (!jfirst_N73183) {
+                if (!jfirst_N73204) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73183 = false
-                if (!jt(jb(l_index < l_size2))) {
+                jfirst_N73204 = false
+                if (!jr_test(jb(l_index < l_size2))) {
                     break
                 }
             mut l_indexInt := i64(Integer__new_1(l_index))
@@ -217,14 +223,14 @@ fn CssPropertyValues__m_toHashMap_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73721 := true
-_ = jfirst_N73721
+            mut jfirst_N73753 := true
+_ = jfirst_N73753
             for {
-                if (!jfirst_N73721) {
+                if (!jfirst_N73753) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73721 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N73753 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_value := i64(jm_get_1__hI(CssPropertyValues__uget_propertyValueVector(this), l_index))
@@ -267,7 +273,7 @@ _ = jfirst_N73721
 fn CssPropertyValues__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
     mut l_document := i64(p_document)
     _ = l_document
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_hashMap := i64(jm_toHashMap_0(this))
             _ = l_hashMap
             if (jexc != 0) {
@@ -278,6 +284,9 @@ fn CssPropertyValues__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return ModDomHelper__s_createNameValueIndexNodes_4__hOSSO(l_document, jgetf_VALUES(CssPropertyData__s_getInstance_0()), jgetf_NAME(CssPropertyValueData__s_getInstance_0()), CssPropertyValues__uget_propertyValueVector(this))
 }
 

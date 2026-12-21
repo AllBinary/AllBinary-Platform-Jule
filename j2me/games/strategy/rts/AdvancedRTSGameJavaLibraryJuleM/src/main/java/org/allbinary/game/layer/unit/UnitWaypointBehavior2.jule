@@ -127,7 +127,7 @@ fn UnitWaypointBehavior2__init_2(this: i64, p_ownerAdvancedRTSGameLayer: i64, p_
         if (jexc != 0) {
     return 0
     }
-        UnitWaypointBehavior2__uset_waypointPathRunnable(this, fn(): i64 { if jt(J2MEUtil__s_isHTML_0()) { return i64(MultipassWaypointPathRunnable__new_0()) }; return i64(WaypointPathRunnable__new_0()) }())
+        UnitWaypointBehavior2__uset_waypointPathRunnable(this, fn(): i64 { if jr_test(J2MEUtil__s_isHTML_0()) { return i64(MultipassWaypointPathRunnable__new_0()) }; return i64(WaypointPathRunnable__new_0()) }())
         if (jexc != 0) {
     return 0
     }
@@ -162,70 +162,91 @@ fn UnitWaypointBehavior2__m_getNextUnvisitedPathGeographicMapCellPosition_0(this
         return UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition(this)
 }
 fn UnitWaypointBehavior2__m_isRunning_0(this: i64): i64 {
-        if jt(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this))) {
+        if jr_test(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
-        if jt(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this))) {
-            if jt(jb(UnitWaypointBehavior2__uget_waypointPathsListP(this) != UnitWaypointBehavior2__sget_runningWaypointPathList())) {
+        if jr_test(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this))) {
+            if jr_test(jb(UnitWaypointBehavior2__uget_waypointPathsListP(this) != UnitWaypointBehavior2__sget_runningWaypointPathList())) {
                 jm_setRunning_1__hZ(UnitWaypointBehavior2__uget_waypointPathRunnable(this), 0)
                 if (jexc != 0) {
     return 0
     }
-                if jt(UnitWaypointBehavior2__uget_waitingOnTargetPath(this)) {
+                if jr_test(UnitWaypointBehavior2__uget_waitingOnTargetPath(this)) {
                     jm_setTargetPath_0(this)
                     if (jexc != 0) {
     return 0
     }
-                } else if jt(UnitWaypointBehavior2__uget_waitingOnWaypointPath(this)) {
+                } else if jr_test(UnitWaypointBehavior2__uget_waitingOnWaypointPath(this)) {
                     jm_setWaypointPath_1__hO__xAdvancedRTSGameLayer(this, jm_getTargetLayer_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))
                     if (jexc != 0) {
     return 0
     }
-                } else {
+                } else if jexc == 0 {
                     jthrow(Exception__new_1(jr_str("Should not happen")))
                     if (jexc != 0) {
     return 0
     }
                 }
-            } else {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
                 return 0
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_processTargetList_0(this)
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))) {
+        if jr_test(jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))) {
             jm_processWaypoint_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             return 0
         }
-        if jt(jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))) {
             jm_processTargeting_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             return 0
         }
-        if jt(jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))) {
             jm_teleportIfNoProgress_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_onEnemyMovement_1__pO__xAdvancedRTSGameLayer(this: i64, p_layerInterface: i64): i64 {
@@ -236,17 +257,20 @@ fn UnitWaypointBehavior2__m_onEnemyMovement_1__pO__xAdvancedRTSGameLayer(this: i
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_layerInterface == UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))) {
+        if jr_test(jb(l_layerInterface == UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))) {
             jm_setCurrentTargetDistance_1__hI(this, l_anotherTargetDistance)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_processPossibleTarget_2__hOI__xAdvancedRTSGameLayer_int(this, l_layerInterface, l_anotherTargetDistance)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int(this: i64, p_layerInterface: i64, p_anotherTargetDistance: i64): i64 {
@@ -268,7 +292,7 @@ fn UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(jt(jm_isWaypointListEmptyOrOnlyTargets_0(this)) && jt(jm_isInSensorRange_2__hOI__xAdvancedRTSGameLayer_int(this, l_layerInterface, l_anotherTargetDistance)))) && jt((jb(jt(l_isShorterThanCurrentTargetDistance) || jt(l_isCurrentTargetDestroyed)))))) {
+        if jr_test(jb(jt(jb(jt(jm_isWaypointListEmptyOrOnlyTargets_0(this)) && jt(jm_isInSensorRange_2__hOI__xAdvancedRTSGameLayer_int(this, l_layerInterface, l_anotherTargetDistance)))) && jt((jb(jt(l_isShorterThanCurrentTargetDistance) || jt(l_isCurrentTargetDestroyed)))))) {
             jm_processSetTarget_4__hUOOI(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), this, l_layerInterface, l_anotherTargetDistance)
             if (jexc != 0) {
     return 0
@@ -277,7 +301,7 @@ fn UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(jt(jm_isCloseRange_2__hOI__xAdvancedRTSGameLayer_int(this, l_layerInterface, l_anotherTargetDistance)) && jt((jb(jt(l_isShorterThanCurrentTargetDistance) || jt(l_isCurrentTargetDestroyed)))))) {
+        } else if jr_test(jb(jt(jm_isCloseRange_2__hOI__xAdvancedRTSGameLayer_int(this, l_layerInterface, l_anotherTargetDistance)) && jt((jb(jt(l_isShorterThanCurrentTargetDistance) || jt(l_isCurrentTargetDestroyed)))))) {
             jm_processPossibleTargetCloser_4__hUOOI(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), this, l_layerInterface, l_anotherTargetDistance)
             if (jexc != 0) {
     return 0
@@ -287,17 +311,23 @@ fn UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_teleportIfNoProgress_0(this: i64): i64 {
-        if jt(jb(jt(jm_isTrackingWaypoint_0(this)) || jt(jm_isDestroyed_0(jm_getParentLayer_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)))))) {
-            if jt(jb(jt(jm_isTimeTNT_0(UnitWaypointBehavior2__uget_progressTimeDelayHelper(this))) && jt(jb(UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition(this) != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())))) {
+        if jr_test(jb(jt(jm_isTrackingWaypoint_0(this)) || jt(jm_isDestroyed_0(jm_getParentLayer_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)))))) {
+            if jr_test(jb(jt(jm_isTimeTNT_0(UnitWaypointBehavior2__uget_progressTimeDelayHelper(this))) && jt(jb(UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition(this) != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())))) {
                 jm_teleportTo_1__hO(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition(this))
                 if (jexc != 0) {
     return 0
     }
             }
-            if jt(jm_isTimeTNT_0(jm_getCompleteTimeDelayHelper_0(this))) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jm_isTimeTNT_0(jm_getCompleteTimeDelayHelper_0(this))) {
                 mut l_geographicMapCellPosition := i64(jm_get_1__hI(jm_getTracked_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP(this)), ji(jm_getSize_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP(this)) - 1)))
                 _ = l_geographicMapCellPosition
                 if (jexc != 0) {
@@ -308,7 +338,13 @@ fn UnitWaypointBehavior2__m_teleportIfNoProgress_0(this: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int(this: i64, p_layerInterface: i64, p_anotherTargetDistance: i64): i64 {
@@ -344,7 +380,7 @@ fn UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int(this: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jnot(jm_isCloseRange_2__hOI__xAdvancedRTSGameLayer_int(this, l_layerInterface, l_anotherTargetDistance))) && jt(jm_canInsertWaypoint_2__hIU(this, 0, UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))))) {
+        if jr_test(jb(jt(jnot(jm_isCloseRange_2__hOI__xAdvancedRTSGameLayer_int(this, l_layerInterface, l_anotherTargetDistance))) && jt(jm_canInsertWaypoint_2__hIU(this, 0, UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))))) {
             mut l_geographicMapCellPosition := i64(jm_getCurrentGeographicMapCellPosition_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)))
             _ = l_geographicMapCellPosition
             if (jexc != 0) {
@@ -366,20 +402,26 @@ fn UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int(this: i6
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(UnitWaypointBehavior2__uget_waypointPathsListP(this) == 0)) {
+            if jr_test(jb(UnitWaypointBehavior2__uget_waypointPathsListP(this) == 0)) {
                 UnitWaypointBehavior2__uset_targetWithoutCachedPathLayerInterface(this, UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))
-            } else if jt(jb(jm_size_0(UnitWaypointBehavior2__uget_waypointPathsListP(this)) != 0)) {
+            } else if jr_test(jb(jm_size_0(UnitWaypointBehavior2__uget_waypointPathsListP(this)) != 0)) {
                 jm_setTargetPath_0(this)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_setTargetPath_0(this: i64): i64 {
-        if jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
-            if jt(jm_isDestroyed_0(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))) {
+        if jr_test(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
+            if jr_test(jm_isDestroyed_0(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))) {
                 jm_setTargetPath_1__hU(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))
                 if (jexc != 0) {
     return 0
@@ -394,7 +436,10 @@ fn UnitWaypointBehavior2__m_setTargetPath_0(this: i64): i64 {
     }
                 return 0
             }
-            if jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) == jm_getTargetLayer_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) == jm_getTargetLayer_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this)))) {
                 jm_setTargetPathIgnoreNewPath_2__hUO(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), this)
                 if (jexc != 0) {
     return 0
@@ -408,7 +453,13 @@ fn UnitWaypointBehavior2__m_setTargetPath_0(this: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_setGeographicMapCellHistoryPath_1__pO__xBasicArrayList(this: i64, p_geographicMapCellPositionBasicArrayList: i64): i64 {
@@ -431,7 +482,7 @@ fn UnitWaypointBehavior2__m_processWaypoint_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_size > 0)) {
+        if jr_test(jb(l_size > 0)) {
             mut l_targetLayer := i64(jm_get_1__hI(UnitWaypointBehavior2__uget_targetList(this), 0))
             _ = l_targetLayer
             if (jexc != 0) {
@@ -441,7 +492,7 @@ fn UnitWaypointBehavior2__m_processWaypoint_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_isDestroyed_0(l_targetLayer)) {
+            if jr_test(jm_isDestroyed_0(l_targetLayer)) {
                 jm_update_2__hSU(jm_getCaptionAnimationHelper_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), jgetf_WAYPOINT_DESTROYED_SHORT(UnitWaypointBehavior2__uget_unitWaypointStrings(this)), jgetf_YELLOW(UnitWaypointBehavior2__uget_basicColorFactory(this)))
                 if (jexc != 0) {
     return 0
@@ -450,24 +501,27 @@ fn UnitWaypointBehavior2__m_processWaypoint_0(this: i64): i64 {
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 mut l_geographicMapCellPosition := i64(jm_getCurrentGeographicMapCellPosition_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)))
                 _ = l_geographicMapCellPosition
                 if (jexc != 0) {
     return 0
     }
-                if jt(jm_isTrackingWaypoint_0(this)) {
+                if jr_test(jm_isTrackingWaypoint_0(this)) {
                     jm_processWaypointTracked_2__hUO(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), this)
                     if (jexc != 0) {
     return 0
     }
-                    if jt(jm_visitIfAtMidPoint_1__hO__xGeographicMapCellPosition(this, l_geographicMapCellPosition)) {
+                    if jr_test(jm_visitIfAtMidPoint_1__hO__xGeographicMapCellPosition(this, l_geographicMapCellPosition)) {
                         jm_processWaypointTrackedVisit_2__hUO(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), l_geographicMapCellPosition)
                         if (jexc != 0) {
     return 0
     }
                     }
-                    if jt(jb(jt(jm_isAllVisited2_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP(this))) && jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())))) {
+                    if (jexc != 0) {
+    return 0
+    }
+                    if jr_test(jb(jt(jm_isAllVisited2_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP(this))) && jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())))) {
                         mut l_oldWaypointLayer := i64(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))
                         _ = l_oldWaypointLayer
                         jm_visit_1__hU(jm_getWaypoint_0(jm_getWaypointBehavior_0(l_oldWaypointLayer)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))
@@ -483,7 +537,10 @@ fn UnitWaypointBehavior2__m_processWaypoint_0(this: i64): i64 {
     return 0
     }
                     }
-                } else if jt(jb(jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) == 0)) || jt(UnitWaypointBehavior2__uget_waypointOverridesAttacking(this)))) {
+                    if (jexc != 0) {
+    return 0
+    }
+                } else if jr_test(jb(jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) == 0)) || jt(UnitWaypointBehavior2__uget_waypointOverridesAttacking(this)))) {
                     mut l_list := i64(jm_getPathsListFromCacheOnly_1__hO__xGeographicMapCellPosition(jm_getWaypoint_0(jm_getWaypointBehavior_0(l_targetLayer)), l_geographicMapCellPosition))
                     _ = l_list
                     if (jexc != 0) {
@@ -493,7 +550,7 @@ fn UnitWaypointBehavior2__m_processWaypoint_0(this: i64): i64 {
                     if (jexc != 0) {
     return 0
     }
-                    if jt(jb(UnitWaypointBehavior2__uget_waypointPathsListP(this) == 0)) {
+                    if jr_test(jb(UnitWaypointBehavior2__uget_waypointPathsListP(this) == 0)) {
                         UnitWaypointBehavior2__uset_waitingOnWaypointPath(this, 1)
                         jm_update_2__hSU(jm_getCaptionAnimationHelper_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), jgetf_THINKING(UnitWaypointBehavior2__uget_unitWaypointStrings(this)), jgetf_GREEN(UnitWaypointBehavior2__uget_basicColorFactory(this)))
                         if (jexc != 0) {
@@ -505,17 +562,29 @@ fn UnitWaypointBehavior2__m_processWaypoint_0(this: i64): i64 {
     }
                         return 0
                     }
+                    if (jexc != 0) {
+    return 0
+    }
                     jm_setWaypointPath_1__hO__xAdvancedRTSGameLayer(this, l_targetLayer)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_wander_0(this: i64): i64 {
-        if jt(jm_isAllVisited2_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP(this))) {
+        if jr_test(jm_isAllVisited2_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP(this))) {
             jm_wander_1__hU(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))
             if (jexc != 0) {
     return 0
@@ -537,6 +606,9 @@ fn UnitWaypointBehavior2__m_wander_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_visitIfAtMidPoint_1__hU(this, jm_getCurrentPathGeographicMapCellPosition_0(this))
         if (jexc != 0) {
     return 0
@@ -556,7 +628,7 @@ fn UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition(
     _ = l_geographicMapCellPosition
         mut l_unitLayer := i64(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))
         _ = l_unitLayer
-        if jt(jb(jt(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) && jt(jb(UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition(this) == l_geographicMapCellPosition)))) {
+        if jr_test(jb(jt(jb(l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) && jt(jb(UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition(this) == l_geographicMapCellPosition)))) {
             mut l_point := i64(jm_getMidPoint_0(l_geographicMapCellPosition))
             _ = l_point
             if (jexc != 0) {
@@ -569,30 +641,51 @@ fn UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition(
     }
             mut l_beyondMidPoint := i64(1)
             _ = l_beyondMidPoint
-            if jt(jb(jm_getColumn_0(l_geographicMapCellPosition) == jm_getColumn_0(UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition(this)))) {
-            } else if jt(jb(jm_getX_0(l_point) < jm_getX_0(l_afterNextPoint))) {
-                if jt(jb(ji(jm_getXP_0(l_unitLayer) + jm_getHalfWidth_0(l_unitLayer)) < jm_getX_0(l_point))) {
+            if jr_test(jb(jm_getColumn_0(l_geographicMapCellPosition) == jm_getColumn_0(UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition(this)))) {
+            } else if jr_test(jb(jm_getX_0(l_point) < jm_getX_0(l_afterNextPoint))) {
+                if jr_test(jb(ji(jm_getXP_0(l_unitLayer) + jm_getHalfWidth_0(l_unitLayer)) < jm_getX_0(l_point))) {
                     l_beyondMidPoint = 0
                 }
-            } else {
-                if jt(jb(ji(jm_getXP_0(l_unitLayer) + jm_getHalfWidth_0(l_unitLayer)) > jm_getX_0(l_point))) {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
+                if jr_test(jb(ji(jm_getXP_0(l_unitLayer) + jm_getHalfWidth_0(l_unitLayer)) > jm_getX_0(l_point))) {
                     l_beyondMidPoint = 0
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
-            if jt(jb(jm_getRow_0(l_geographicMapCellPosition) == jm_getRow_0(UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition(this)))) {
-            } else if jt(jb(jm_getY_0(l_point) < jm_getY_0(l_afterNextPoint))) {
-                if jt(jb(ji(jm_getYP_0(l_unitLayer) + jm_getHalfHeight_0(l_unitLayer)) < jm_getY_0(l_point))) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jb(jm_getRow_0(l_geographicMapCellPosition) == jm_getRow_0(UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition(this)))) {
+            } else if jr_test(jb(jm_getY_0(l_point) < jm_getY_0(l_afterNextPoint))) {
+                if jr_test(jb(ji(jm_getYP_0(l_unitLayer) + jm_getHalfHeight_0(l_unitLayer)) < jm_getY_0(l_point))) {
                     l_beyondMidPoint = 0
                 }
-            } else {
-                if jt(jb(ji(jm_getYP_0(l_unitLayer) + jm_getHalfHeight_0(l_unitLayer)) > jm_getY_0(l_point))) {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
+                if jr_test(jb(ji(jm_getYP_0(l_unitLayer) + jm_getHalfHeight_0(l_unitLayer)) > jm_getY_0(l_point))) {
                     l_beyondMidPoint = 0
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
-            if jt(l_beyondMidPoint) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(l_beyondMidPoint) {
                 return jm_visit_1__hO__xGeographicMapCellPosition(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP(this), l_geographicMapCellPosition)
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn UnitWaypointBehavior2__m_processTargetList_0(this: i64): i64 {
@@ -603,14 +696,14 @@ fn UnitWaypointBehavior2__m_processTargetList_0(this: i64): i64 {
         {
             mut l_index := i64(ji(jm_size_0(jm_getPossibleTargetList_0(this)) - 1))
         _ = l_index
-            mut jfirst_N88537 := true
-_ = jfirst_N88537
+            mut jfirst_N88694 := true
+_ = jfirst_N88694
             for {
-                if (!jfirst_N88537) {
+                if (!jfirst_N88694) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N88537 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N88694 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_layerInterface := i64(jm_get_1__hI(jm_getPossibleTargetList_0(this), l_index))
@@ -618,23 +711,26 @@ _ = jfirst_N88537
             if (jexc != 0) {
     break
     }
-            if jt(jm_isDestroyed_0(l_layerInterface)) {
+            if jr_test(jm_isDestroyed_0(l_layerInterface)) {
                 jm_remove_1__hO__xAdvancedRTSGameLayer(jm_getPossibleTargetList_0(this), l_layerInterface)
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_onEnemyMovement_1__hO__xAdvancedRTSGameLayer(this, l_layerInterface)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(UnitWaypointBehavior2__uget_targetWithoutCachedPathLayerInterface(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
+        if jr_test(jb(UnitWaypointBehavior2__uget_targetWithoutCachedPathLayerInterface(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
             UnitWaypointBehavior2__uset_waitingOnTargetPath(this, 1)
             jm_update_2__hSU(jm_getCaptionAnimationHelper_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), jgetf_THINKING_ABOUT_TARGET(UnitWaypointBehavior2__uget_unitWaypointStrings(this)), jgetf_GREEN(UnitWaypointBehavior2__uget_basicColorFactory(this)))
             if (jexc != 0) {
@@ -645,6 +741,9 @@ _ = jfirst_N88537
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_clear_0(jm_getPossibleTargetList_0(this))
         if (jexc != 0) {
     return 0
@@ -652,8 +751,8 @@ _ = jfirst_N88537
     return 0
 }
 fn UnitWaypointBehavior2__m_processTargeting_0(this: i64): i64 {
-        if jt(jb(jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) && jt((jb(jt(jm_isInSensorRange_2__hUI(this, UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this), jm_getCurrentTargetDistance_0(this))) || jt(jm_isTrackingWaypoint_0(this))))))) {
-            if jt(jm_isDestroyed_0(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))) {
+        if jr_test(jb(jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) && jt((jb(jt(jm_isInSensorRange_2__hUI(this, UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this), jm_getCurrentTargetDistance_0(this))) || jt(jm_isTrackingWaypoint_0(this))))))) {
+            if jr_test(jm_isDestroyed_0(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this))) {
                 jm_targetDestroyed_1__hU(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))
                 if (jexc != 0) {
     return 0
@@ -668,11 +767,14 @@ fn UnitWaypointBehavior2__m_processTargeting_0(this: i64): i64 {
     }
                 return 0
             }
+            if (jexc != 0) {
+    return 0
+    }
             mut l_dx := i64(0)
             _ = l_dx
             mut l_dy := i64(0)
             _ = l_dy
-            if jt(jm_isTrackingWaypoint_0(this)) {
+            if jr_test(jm_isTrackingWaypoint_0(this)) {
                 jm_updateCurrentPathGeographicMapCellPosition_0(this)
                 if (jexc != 0) {
     return 0
@@ -694,7 +796,7 @@ fn UnitWaypointBehavior2__m_processTargeting_0(this: i64): i64 {
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 jm_processTargetingNonWayPoint_3__hUII(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), l_dx, l_dy)
                 if (jexc != 0) {
     return 0
@@ -708,29 +810,41 @@ fn UnitWaypointBehavior2__m_processTargeting_0(this: i64): i64 {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_trackToDXY_2__hII(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), l_dx, l_dy)
             if (jexc != 0) {
     return 0
     }
-        } else {
-            if jt(jm_isDestroyed_0(jm_getParentLayer_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)))) {
+        } else if jexc == 0 {
+            if jr_test(jm_isDestroyed_0(jm_getParentLayer_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)))) {
                 jm_wander_0(this)
                 if (jexc != 0) {
     return 0
     }
-            } else {
-                if jt(jgetf_showMoreCaptionStates(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))) {
+            } else if jexc == 0 {
+                if jr_test(jgetf_showMoreCaptionStates(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))) {
                     jm_update_2__hSU(jm_getCaptionAnimationHelper_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), jgetf_STOP(UnitWaypointBehavior2__uget_unitWaypointStrings(this)), jgetf_YELLOW(UnitWaypointBehavior2__uget_basicColorFactory(this)))
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
                 jm_allStop_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0(this: i64): i64 {
@@ -750,18 +864,21 @@ fn UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0(this: i
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getCurrentPathGeographicMapCellPosition_0(this) != UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition(this))) {
+        if jr_test(jb(jm_getCurrentPathGeographicMapCellPosition_0(this) != UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition(this))) {
             jm_setStartTimeTNT_0(UnitWaypointBehavior2__uget_progressTimeDelayHelper(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_setWaypointPath_1__pO__xAdvancedRTSGameLayer(this: i64, p_waypointLayer: i64): i64 {
     mut l_waypointLayer := i64(p_waypointLayer)
     _ = l_waypointLayer
-        if jt(jb(jm_size_0(UnitWaypointBehavior2__uget_waypointPathsListP(this)) != 0)) {
+        if jr_test(jb(jm_size_0(UnitWaypointBehavior2__uget_waypointPathsListP(this)) != 0)) {
             jm_setCurrentTargetLayerInterface_1__hO__xAdvancedRTSGameLayer(this, l_waypointLayer)
             if (jexc != 0) {
     return 0
@@ -776,7 +893,7 @@ fn UnitWaypointBehavior2__m_setWaypointPath_1__pO__xAdvancedRTSGameLayer(this: i
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_visit_1__hU(jm_getWaypoint_0(jm_getWaypointBehavior_0(l_waypointLayer)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))
             if (jexc != 0) {
     return 0
@@ -790,6 +907,9 @@ fn UnitWaypointBehavior2__m_setWaypointPath_1__pO__xAdvancedRTSGameLayer(this: i
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_runWaypointPathTask_1__pO__xAdvancedRTSGameLayer(this: i64, p_waypointLayer: i64): i64 {
@@ -799,12 +919,15 @@ fn UnitWaypointBehavior2__m_runWaypointPathTask_1__pO__xAdvancedRTSGameLayer(thi
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this))) {
+        if jr_test(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable(this))) {
             jthrow(Exception__new_1(jr_str("Should never be running here")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_setRunning_1__hZ(UnitWaypointBehavior2__uget_waypointPathRunnable(this), 1)
         if (jexc != 0) {
     return 0
@@ -840,7 +963,7 @@ fn UnitWaypointBehavior2__m_removeWaypoint_2__pOS__xRTSLayer_String(this: i64, p
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) == l_waypointLayer)) {
+        if jr_test(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) == l_waypointLayer)) {
             jm_removeWaypointClear_1__hU(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this))
             if (jexc != 0) {
     return 0
@@ -850,6 +973,9 @@ fn UnitWaypointBehavior2__m_removeWaypoint_2__pOS__xRTSLayer_String(this: i64, p
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_clearTarget_0(this: i64): i64 {
@@ -880,20 +1006,23 @@ fn UnitWaypointBehavior2__m_clearTarget_0(this: i64): i64 {
 fn UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0(this: i64): i64 {
         mut l_list := i64(UnitWaypointBehavior2__uget_targetList(this))
         _ = l_list
-        if jt(jb(jm_size_0(l_list) == 0)) {
+        if jr_test(jb(jm_size_0(l_list) == 0)) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         {
             mut l_index := i64(ji(jm_size_0(l_list) - 1))
         _ = l_index
-            mut jfirst_N91957 := true
-_ = jfirst_N91957
+            mut jfirst_N92197 := true
+_ = jfirst_N92197
             for {
-                if (!jfirst_N91957) {
+                if (!jfirst_N92197) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N91957 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N92197 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_layerInterface := i64(jm_get_1__hI(l_list, l_index))
@@ -901,9 +1030,12 @@ _ = jfirst_N91957
             if (jexc != 0) {
     break
     }
-            if jt(jm_isWaypointListEmptyOrOnlyTargets_0(l_layerInterface)) {
+            if jr_test(jm_isWaypointListEmptyOrOnlyTargets_0(l_layerInterface)) {
                 return 0
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -931,7 +1063,7 @@ fn UnitWaypointBehavior2__m_getCurrentTargetingStateString_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
+        if jr_test(jb(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP(this) != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
             jm_append_1__hS(l_stringBuffer, UnitWaypointBehavior2__sget_TARGET_LAYER())
             if (jexc != 0) {
     return 0
@@ -961,17 +1093,23 @@ fn UnitWaypointBehavior2__m_getCurrentTargetingStateString_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_toString_0(l_stringBuffer)
 }
 fn UnitWaypointBehavior2__m_addWaypointFromUser_1__pO__xAdvancedRTSGameLayer(this: i64, p_advancedRTSGameLayer: i64): i64 {
     mut l_advancedRTSGameLayer := i64(p_advancedRTSGameLayer)
     _ = l_advancedRTSGameLayer
-        if jt(jm_isDestroyed_0(l_advancedRTSGameLayer)) {
+        if jr_test(jm_isDestroyed_0(l_advancedRTSGameLayer)) {
             jthrow(Exception__new_1(jr_concat(jr_str("Trying to add a dead: "), jr_strOf(l_advancedRTSGameLayer))))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_addWaypointFromUser_2__hUO(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this)), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer(this), l_advancedRTSGameLayer)
         if (jexc != 0) {
     return 0
@@ -995,7 +1133,7 @@ fn UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicM
     _ = l_allbinaryLayer
     mut l_cellPosition := i64(p_cellPosition)
     _ = l_cellPosition
-        if jt(jnot(jm_contains_1__hO__xAllBinaryLayer(jm_getList_0(UnitWaypointBehavior2__uget_buildingSteeringVisitor(this)), l_allbinaryLayer))) {
+        if jr_test(jnot(jm_contains_1__hO__xAllBinaryLayer(jm_getList_0(UnitWaypointBehavior2__uget_buildingSteeringVisitor(this)), l_allbinaryLayer))) {
             jm_add_1__hO__xAllBinaryLayer(jm_getList_0(UnitWaypointBehavior2__uget_buildingSteeringVisitor(this)), l_allbinaryLayer)
             if (jexc != 0) {
     return 0
@@ -1005,12 +1143,18 @@ fn UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicM
     return 0
     }
         }
-        if jt(jnot(jm_contains_1__hO(jm_getSteeringVisitorList_0(this), UnitWaypointBehavior2__uget_buildingSteeringVisitor(this)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jnot(jm_contains_1__hO(jm_getSteeringVisitorList_0(this), UnitWaypointBehavior2__uget_buildingSteeringVisitor(this)))) {
             jm_add_1__hO(jm_getSteeringVisitorList_0(this), UnitWaypointBehavior2__uget_buildingSteeringVisitor(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn UnitWaypointBehavior2__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition(this: i64, p_allbinaryLayer: i64, p_cellPosition: i64): i64 {
@@ -1067,7 +1211,7 @@ fn BuildingSteeringVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64): i64 
     return 0
     }
             for {
-                if jt(jb(jm_size_0(jm_getList_0(this)) > 0)) {
+                if jr_test(jb(jm_size_0(jm_getList_0(this)) > 0)) {
                     mut l_allbinaryLayer := i64(jm_get_1__hI(jm_getList_0(this), 0))
                     _ = l_allbinaryLayer
                     if (jexc != 0) {
@@ -1083,7 +1227,7 @@ fn BuildingSteeringVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64): i64 
                     if (jexc != 0) {
     break
     }
-                    if jt(l_clear) {
+                    if jr_test(l_clear) {
                         jm_clear_0(jm_getList_0(this))
                         if (jexc != 0) {
     break
@@ -1092,11 +1236,29 @@ fn BuildingSteeringVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64): i64 
                         if (jexc != 0) {
     break
     }
-                        return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+                        mut jret_N93942 := i64(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+_ = jret_N93942
+if (jexc != 0) {
+    break
+    }
+return jret_N93942
                     }
-                    return jgetf_FALSE(BooleanFactory__s_getInstance_0())
+                    mut jret_N93973 := i64(jgetf_FALSE(BooleanFactory__s_getInstance_0()))
+_ = jret_N93973
+if (jexc != 0) {
+    break
+    }
+return jret_N93973
                 }
-                return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+                if (jexc != 0) {
+    break
+    }
+                mut jret_N94004 := i64(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+_ = jret_N94004
+if (jexc != 0) {
+    break
+    }
+return jret_N94004
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
                 mut l_e := i64(jexc)

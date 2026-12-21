@@ -76,14 +76,14 @@ fn BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList
         {
             mut l_index := i64(ji(jm_size_0(l_startPathFindingNodeList) - 1))
         _ = l_index
-            mut jfirst_N70307 := true
-_ = jfirst_N70307
+            mut jfirst_N70316 := true
+_ = jfirst_N70316
             for {
-                if (!jfirst_N70307) {
+                if (!jfirst_N70316) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N70307 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N70316 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_startPathFindingNode := i64(jm_get_1__hI(l_startPathFindingNodeList, l_index))
@@ -109,11 +109,14 @@ _ = jfirst_N70307
 fn BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath(this: i64, p_graphPath: i64): i64 {
     mut l_graphPath := i64(p_graphPath)
     _ = l_graphPath
-        if jt(jb(jt(jb(jt(jb(jm_size_0(jm_getEdgeList_0(l_graphPath)) > BasePathFinderGraphVisitor__uget_edgeMinimum(this))) && jt(jb(jm_getWeight_0(l_graphPath) < BasePathFinderGraphVisitor__uget_maxPathWeight(this))))) && jt(jb(jm_getWeight_0(l_graphPath) > BasePathFinderGraphVisitor__uget_minPathWeight(this))))) {
+        if jr_test(jb(jt(jb(jt(jb(jm_size_0(jm_getEdgeList_0(l_graphPath)) > BasePathFinderGraphVisitor__uget_edgeMinimum(this))) && jt(jb(jm_getWeight_0(l_graphPath) < BasePathFinderGraphVisitor__uget_maxPathWeight(this))))) && jt(jb(jm_getWeight_0(l_graphPath) > BasePathFinderGraphVisitor__uget_minPathWeight(this))))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath(this: i64, p_graphPath: i64): i64 {
@@ -124,24 +127,33 @@ fn BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath(this: i64, p
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(jm_getEdgeList_0(l_graphPath)) < BasePathFinderGraphVisitor__uget_edgeMinimum(this))) {
+        if jr_test(jb(jm_size_0(jm_getEdgeList_0(l_graphPath)) < BasePathFinderGraphVisitor__uget_edgeMinimum(this))) {
             jm_append_1__hS(l_stringBuffer, jr_concat(jr_str("Ignoring Small: "), jr_strOfLong(jm_size_0(jm_getEdgeList_0(l_graphPath)))))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getWeight_0(l_graphPath) <= BasePathFinderGraphVisitor__uget_minPathWeight(this))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getWeight_0(l_graphPath) <= BasePathFinderGraphVisitor__uget_minPathWeight(this))) {
             jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(" Low Weighted Path: "), jr_strOfLong(jm_getWeight_0(l_graphPath))))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getWeight_0(l_graphPath) >= BasePathFinderGraphVisitor__uget_maxPathWeight(this))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getWeight_0(l_graphPath) >= BasePathFinderGraphVisitor__uget_maxPathWeight(this))) {
             jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(" To High Weighted Path: "), jr_strOfLong(jm_getWeight_0(l_graphPath))))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_toString_0(l_stringBuffer)
 }
 

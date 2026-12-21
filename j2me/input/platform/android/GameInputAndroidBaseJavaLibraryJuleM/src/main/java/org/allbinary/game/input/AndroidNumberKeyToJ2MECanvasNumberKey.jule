@@ -91,16 +91,19 @@ fn AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI(p_key: i64): i64 {
     AndroidNumberKeyToJ2MECanvasNumberKey__clinit()
     mut l_key := i64(p_key)
     _ = l_key
-        if jt(jb(l_key < jr_alen(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap()))) {
+        if jr_test(jb(l_key < jr_alen(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap()))) {
             mut l_value := i64(jr_aget(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), l_key))
             _ = l_value
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_value != 0)) {
+            if jr_test(jb(l_value != 0)) {
                 return l_value
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_key
 }
 

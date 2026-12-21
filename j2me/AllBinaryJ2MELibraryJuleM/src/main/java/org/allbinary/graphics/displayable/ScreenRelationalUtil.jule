@@ -87,11 +87,14 @@ fn ScreenRelationalUtil__m_getScaleWHA_3__pIII(this: i64, p_aWidth: i64, p_aHeig
     }
         mut l_largestSize := i64(l_width)
         _ = l_largestSize
-        if jt(jb(jf(l_largestSize) < jf(l_height))) {
+        if jr_test(jb(jf(l_largestSize) < jf(l_height))) {
             l_largestSize = l_height
         }
         mut l_scale := i64(jd2f(jd(jf((l_largestSize)) / jf(jd2f(jl2d(l_aWidth))))))
         _ = l_scale
+        if (jexc != 0) {
+    return 0
+    }
         return l_scale
 }
 fn ScreenRelationalUtil__m_getScaledHeight_2__pII(this: i64, p_aWidth: i64, p_aHeight: i64): i64 {

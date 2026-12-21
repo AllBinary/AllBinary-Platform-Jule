@@ -148,14 +148,14 @@ fn ShippingMethodsFactory__init_2(this: i64, p_abeClientInformation: i64, p_stor
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74521 := true
-_ = jfirst_N74521
+            mut jfirst_N74541 := true
+_ = jfirst_N74541
             for {
-                if (!jfirst_N74521) {
+                if (!jfirst_N74541) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74521 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N74541 = false
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                     break
                 }
             mut l_node := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -202,15 +202,18 @@ _ = jfirst_N74521
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_defaultShippingMethodNameNodeValue != 0)) && jt(jb(jm_compareTo_1__hS(l_defaultShippingMethodNameNodeValue, ShippingMethodData__sget_DEFAULT()) == 0)))) {
+            if jr_test(jb(jt(jb(l_defaultShippingMethodNameNodeValue != 0)) && jt(jb(jm_compareTo_1__hS(l_defaultShippingMethodNameNodeValue, ShippingMethodData__sget_DEFAULT()) == 0)))) {
                 ShippingMethodsFactory__uset_defaultShippingMethodInterface(this, l_shippingMethodInterface)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(ShippingMethodsFactory__uget_shippingVector(this)) < 1)) {
+        if jr_test(jb(jm_size_0(ShippingMethodsFactory__uget_shippingVector(this)) < 1)) {
             ShippingMethodsFactory__uset_defaultShippingMethodInterface(this, BasicWeightShippingModuleView__new_0())
             if (jexc != 0) {
     return 0
@@ -224,6 +227,9 @@ _ = jfirst_N74521
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ShippingMethodsFactory__new_2(p_abeClientInformation: i64, p_storeFrontInterface: i64): i64 {

@@ -96,18 +96,26 @@ fn UserNameOrderHistoryView__m_view_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return HttpStoreComponentView__m_view_0(this)
+            mut jret_N77922 := i64(HttpStoreComponentView__m_view_0(this))
+_ = jret_N77922
+if (jexc != 0) {
+    break
+    }
+return jret_N77922
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil(this), jgetf_EXCEPTION(UserNameOrderHistoryView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -145,14 +153,14 @@ fn UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument(this: i64, p_document:
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N78337 := true
-_ = jfirst_N78337
+                mut jfirst_N78361 := true
+_ = jfirst_N78361
                 for {
-                    if (!jfirst_N78337) {
+                    if (!jfirst_N78361) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N78337 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N78361 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_orderHistory := i64(jm_get_1__hI(l_orderReviewVector, l_index))
@@ -179,12 +187,15 @@ _ = jfirst_N78337
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(UserNameOrderHistoryView__uget_logUtil(this), jr_str("Attempt to View a users order history"), this, jr_str("view"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_PREPROCESSINGNAME(), OrderHistoryData__sget_PREPROCESSING()))
             if (jexc != 0) {
     break
@@ -205,7 +216,7 @@ _ = jfirst_N78337
             if (jexc != 0) {
     break
     }
-            jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSU(l_document, GLOBALS2__sget_VIEWNAME(), GLOBALS2__sget_VIEW()))
+            jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, GLOBALS2__sget_VIEWNAME(), GLOBALS2__sget_VIEW()))
             if (jexc != 0) {
     break
     }
@@ -215,12 +226,15 @@ _ = jfirst_N78337
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil(this), jgetf_FAILURE(UserNameOrderHistoryView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -229,16 +243,22 @@ _ = l_e
     return 0
 }
 fn UserNameOrderHistoryView__m_isValid_0(this: i64): i64 {
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(UserNameOrderHistoryView__uget_logUtil(this), jr_str("Started"), this, jgetf_IS_VALID(UserNameOrderHistoryView__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_isValid_1__hS(UserName__s_getInstance_0(), UserNameOrderHistoryView__uget_userName(this)) == 1)) {
-            return 1
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_isValid_1__hS(UserName__s_getInstance_0(), UserNameOrderHistoryView__uget_userName(this)) == Boolean__s_valueOf_1__hZ(1))) {
+            return Boolean__s_valueOf_1__hZ(1)
         }
-        return 0
+        if (jexc != 0) {
+    return 0
+    }
+        return Boolean__s_valueOf_1__hZ(0)
 }
 fn UserNameOrderHistoryView__m_toValidationInfoDoc_0(this: i64): i64 {
         return 0
@@ -249,12 +269,18 @@ fn UserNameOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument(this: i64, 
         return 0
 }
 fn UserNameOrderHistoryView__m_validationInfo_0(this: i64): i64 {
-        if jt(jb(UserNameOrderHistoryView__uget_userName(this) == 0)) {
+        if jr_test(jb(UserNameOrderHistoryView__uget_userName(this) == 0)) {
             return jr_str("No User Name Specified<br />")
         }
-        if jt(jb(jm_isValid_1__hS(UserName__s_getInstance_0(), UserNameOrderHistoryView__uget_userName(this)) == 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_isValid_1__hS(UserName__s_getInstance_0(), UserNameOrderHistoryView__uget_userName(this)) == Boolean__s_valueOf_1__hZ(0))) {
             return jr_str("Invalid User Name<br />")
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jr_str("Unknown Error<br />")
 }
 fn UserNameOrderHistoryView__m_getTransformInfoInterface_0(this: i64): i64 {

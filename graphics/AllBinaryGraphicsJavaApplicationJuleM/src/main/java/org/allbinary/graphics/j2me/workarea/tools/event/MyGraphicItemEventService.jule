@@ -142,44 +142,50 @@ fn MyGraphicItemEventService__s_fire_1__pO(p_evt: i64): i64 {
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N67277 := true
-_ = jfirst_N67277
+            mut jfirst_N67278 := true
+_ = jfirst_N67278
             for {
-                if (!jfirst_N67277) {
+                if (!jfirst_N67278) {
                     l_i = ji(l_i + 2)
                 }
-                jfirst_N67277 = false
-                if (!jt(jb(l_i < jr_alen(l_listeners)))) {
+                jfirst_N67278 = false
+                if (!jr_test(jb(l_i < jr_alen(l_listeners)))) {
                     break
                 }
-            if jt(jb(jr_aget(l_listeners, l_i) == jr_classNameOf(jr_aget(l_listeners, ji(l_i + 1))))) {
-                if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_SELECT()) == 0)) {
+            if jr_test(jb(jr_aget(l_listeners, l_i) == jr_classNameOf(jr_aget(l_listeners, ji(l_i + 1))))) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_SELECT()) == 0)) {
                     jm_highlight_1__hO__xMyGraphicItemEvent((jr_aget(l_listeners, ji(l_i + 1))), l_evt)
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_DESELECT()) == 0)) {
+                } else if jr_test(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_DESELECT()) == 0)) {
                     jm_deselect_1__hO__xMyGraphicItemEvent((jr_aget(l_listeners, ji(l_i + 1))), l_evt)
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_DELETE()) == 0)) {
+                } else if jr_test(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_DELETE()) == 0)) {
                     jm_delete_1__hO__xMyGraphicItemEvent((jr_aget(l_listeners, ji(l_i + 1))), l_evt)
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_DUPLICATE()) == 0)) {
+                } else if jr_test(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_DUPLICATE()) == 0)) {
                     jm_duplicate_1__hO__xMyGraphicItemEvent((jr_aget(l_listeners, ji(l_i + 1))), l_evt)
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_ROTATE()) == 0)) {
+                } else if jr_test(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_ROTATE()) == 0)) {
                     jm_rotate_1__hO__xMyGraphicItemEvent((jr_aget(l_listeners, ji(l_i + 1))), l_evt)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

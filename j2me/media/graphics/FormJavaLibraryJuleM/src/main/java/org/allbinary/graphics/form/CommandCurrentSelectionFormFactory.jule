@@ -61,7 +61,7 @@ fn CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO(p_title: i64, 
     _ = l_backgroundBasicColor
     mut l_foregroundBasicColor := i64(p_foregroundBasicColor)
     _ = l_foregroundBasicColor
-        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0()))) {
+        if jr_test(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0()))) {
             mut l_scrollSelectionForm := i64(CommandCurrentSelectionForm__new_6(l_title, l_items, l_border, l_moveForSmallScreen, l_backgroundBasicColor, l_foregroundBasicColor))
             _ = l_scrollSelectionForm
             if (jexc != 0) {
@@ -72,9 +72,12 @@ fn CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO(p_title: i64, 
     return 0
     }
             return l_scrollSelectionForm
-        } else {
+        } else if jexc == 0 {
             return ScrollSelectionFormNoneFactory__s_getInstance_0()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

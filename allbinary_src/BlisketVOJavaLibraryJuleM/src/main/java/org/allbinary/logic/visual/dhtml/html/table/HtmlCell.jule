@@ -124,14 +124,14 @@ fn HtmlCell__m_toString_0(this: i64): i64 {
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N67293 := true
-_ = jfirst_N67293
+            mut jfirst_N67328 := true
+_ = jfirst_N67328
             for {
-                if (!jfirst_N67293) {
+                if (!jfirst_N67328) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N67293 = false
-                if (!jt(jb(l_i < l_attributeSize))) {
+                jfirst_N67328 = false
+                if (!jr_test(jb(l_i < l_attributeSize))) {
                     break
                 }
             mut l_key := i64(jr_aget(l_attributeKeys, l_i))
@@ -144,12 +144,15 @@ _ = jfirst_N67293
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_value != 0)) && jt(jb(jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))) {
+            if jr_test(jb(jt(jb(l_value != 0)) && jt(jb(jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))) {
                 l_result = jr_concat(l_result, l_key)
                 l_result = jr_concat(l_result, jr_str("=\""))
                 l_result = jr_concat(l_result, l_value)
                 l_result = jr_concat(l_result, jr_str("\" "))
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

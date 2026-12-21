@@ -67,9 +67,12 @@ fn AndroidUtil__new_0(): i64 {
 }
 fn AndroidUtil__s_isMemoryRestrictive_0(): i64 {
     AndroidUtil__clinit()
-        if jt(jb(AndroidUtil__sget_version() < 30)) {
+        if jr_test(jb(AndroidUtil__sget_version() < 30)) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn AndroidUtil__s_isAndroid_0(): i64 {

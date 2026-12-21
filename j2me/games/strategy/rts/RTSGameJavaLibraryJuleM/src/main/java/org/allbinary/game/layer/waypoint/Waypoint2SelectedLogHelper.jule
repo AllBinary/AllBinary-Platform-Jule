@@ -158,7 +158,7 @@ fn Waypoint2SelectedLogHelper__m_processPossibleTarget_6__pOOOIZZ__xPathFindingL
     _ = l_isShorterThanCurrentTargetDistance
     mut l_isCurrentTargetDestroyed := i64(p_isCurrentTargetDestroyed)
     _ = l_isCurrentTargetDestroyed
-        if jt(jb(jt(jm_isWaypointListEmptyOrOnlyTargets_0(l_waypointBehaviorBase)) && jt(jm_isInSensorRange_2__hOI__xCollidableDestroyableDamageableLayer_int(l_waypointBehaviorBase, l_layerInterface, l_anotherTargetDistance)))) {
+        if jr_test(jb(jt(jm_isWaypointListEmptyOrOnlyTargets_0(l_waypointBehaviorBase)) && jt(jm_isInSensorRange_2__hOI__xCollidableDestroyableDamageableLayer_int(l_waypointBehaviorBase, l_layerInterface, l_anotherTargetDistance)))) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -205,6 +205,9 @@ fn Waypoint2SelectedLogHelper__m_processPossibleTarget_6__pOOOIZZ__xPathFindingL
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Waypoint2SelectedLogHelper__m_processSetTarget_4__pOOOI__xPathFindingLayerInterface_WaypointBehaviorBase_PathFindingLayerInterface_int(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_waypointBehaviorBase: i64, p_layerInterface: i64, p_anotherTargetDistance: i64): i64 {
@@ -787,7 +790,7 @@ fn Waypoint2SelectedLogHelper__m_addWaypointFromUser_2__pOO__xPathFindingLayerIn
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getParentLayer_0(l_advancedRTSGameLayer) != 0)) {
+        if jr_test(jb(jm_getParentLayer_0(l_advancedRTSGameLayer) != 0)) {
             jm_append_1__hS(l_stringBuffer, jr_str(" With Parent: "))
             if (jexc != 0) {
     return 0
@@ -797,6 +800,9 @@ fn Waypoint2SelectedLogHelper__m_addWaypointFromUser_2__pOO__xPathFindingLayerIn
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(Waypoint2SelectedLogHelper__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("selected: onWaypointEvent"))
         if (jexc != 0) {
     return 0

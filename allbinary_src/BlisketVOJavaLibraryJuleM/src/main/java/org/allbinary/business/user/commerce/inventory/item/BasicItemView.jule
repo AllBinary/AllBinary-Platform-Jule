@@ -66,12 +66,15 @@ fn BasicItemView__new_2(p_itemInterface: i64, p_vector: i64): i64 {
 fn BasicItemView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
     mut l_document := i64(p_document)
     _ = l_document
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(BasicItemView__uget_logUtil(this), jgetf_START(BasicItemView__uget_commonStrings(this)), this, jr_str("toXmlNode"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_hashMap := i64(jm_toHashMap_0(BasicItemView__uget_itemInterface(this)))
         _ = l_hashMap
         if (jexc != 0) {
@@ -111,14 +114,14 @@ fn BasicItemView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73094 := true
-_ = jfirst_N73094
+            mut jfirst_N73103 := true
+_ = jfirst_N73103
             for {
-                if (!jfirst_N73094) {
+                if (!jfirst_N73103) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73094 = false
-                if (!jt(jb(l_index < l_size2))) {
+                jfirst_N73103 = false
+                if (!jr_test(jb(l_index < l_size2))) {
                     break
                 }
             mut l_name := i64(jr_aget(l_nameArray, l_index))
@@ -161,14 +164,14 @@ _ = jfirst_N73094
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73583 := true
-_ = jfirst_N73583
+            mut jfirst_N73611 := true
+_ = jfirst_N73611
             for {
-                if (!jfirst_N73583) {
+                if (!jfirst_N73611) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73583 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N73611 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_domNodeInterface := i64(jm_get_1__hI(BasicItemView__uget_vector(this), l_index))

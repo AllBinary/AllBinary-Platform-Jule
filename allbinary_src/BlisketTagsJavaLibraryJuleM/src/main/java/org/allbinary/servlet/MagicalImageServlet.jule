@@ -74,7 +74,7 @@ fn MagicalImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
             if (jexc != 0) {
     break
     }
-            l_inputStream = jm_getFileAnyWhere_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0(), l_file)
+            l_inputStream = jr_keep(l_inputStream, jm_getFileAnyWhere_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0(), l_file))
             if (jexc != 0) {
     break
     }
@@ -102,12 +102,15 @@ fn MagicalImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(MagicalImageServlet__uget_logUtil(this), jgetf_EXCEPTION(MagicalImageServlet__uget_commonStrings(this)), this, jr_str("processRequest()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         {
             mut jsave_N71570 := i64(jexc)
@@ -117,12 +120,15 @@ _ = jsave_N71570
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
+            if jr_test(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
                 jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             if (jexc == 0) {
     jexc = jsave_N71570
     }

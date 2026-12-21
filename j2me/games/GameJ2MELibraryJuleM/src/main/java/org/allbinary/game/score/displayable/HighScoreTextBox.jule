@@ -76,7 +76,7 @@ fn HighScoreTextBox__init_9(this: i64, p_highScoresFactoryInterface: i64, p_high
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isOverScan_0(l_operatingSystemInterface)) {
+        if jr_test(jm_isOverScan_0(l_operatingSystemInterface)) {
             mut l_username := i64(jm_getUserName_0(InApplicationPurchaseFactory__s_getInstance_0()))
             _ = l_username
             if (jexc != 0) {
@@ -87,6 +87,9 @@ fn HighScoreTextBox__init_9(this: i64, p_highScoresFactoryInterface: i64, p_high
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HighScoreTextBox__new_9(p_highScoresFactoryInterface: i64, p_highScoresHelper: i64, p_abeClientInformation: i64, p_gameInfo: i64, p_cmdListener: i64, p_name: i64, p_highScore: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
@@ -157,13 +160,16 @@ fn HighScoreTextBox__m_close_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(HighScoreTextBox__uget_submitted(this)) {
+        if jr_test(HighScoreTextBox__uget_submitted(this)) {
             jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil(this))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
         HighScoreTextBox__uset_paintable(this, NullPaintable__s_getInstance_0())
         if (jexc != 0) {
     return 0

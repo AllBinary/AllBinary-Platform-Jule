@@ -83,8 +83,8 @@ fn ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int(this: i64, p_runna
         if (jexc != 0) {
     return 0
     }
-        if jt(J2MEUtil__s_isHTML_0()) {
-            if jt(jb(jt(jb(l_type == DemoCanvas__sget_TYPE())) || jt(jb(l_type == AllBinaryGameCanvas__sget_TYPE())))) {
+        if jr_test(J2MEUtil__s_isHTML_0()) {
+            if jr_test(jb(jt(jb(l_type == DemoCanvas__sget_TYPE())) || jt(jb(l_type == AllBinaryGameCanvas__sget_TYPE())))) {
                 mut l_demoGameSingleThreadStartRunnable := i64(RunnableCanvasSingleThreadStartRunnable__new_1(l_runnable))
                 _ = l_demoGameSingleThreadStartRunnable
                 if (jexc != 0) {
@@ -103,7 +103,7 @@ fn ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int(this: i64, p_runna
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Using Pseudo Thread for Runnable under PlayN/HTML5: ")), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_runnable))), this, jgetf_CONSTRUCTOR(l_commonStrings))
                 if (jexc != 0) {
     return 0
@@ -118,7 +118,13 @@ fn ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int(this: i64, p_runna
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_thread := i64(Thread__new_2(l_runnable, jm_toString_0(l_runnable)))
         _ = l_thread
         if (jexc != 0) {

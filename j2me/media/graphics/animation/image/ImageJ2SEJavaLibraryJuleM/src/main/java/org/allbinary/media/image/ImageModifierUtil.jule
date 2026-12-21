@@ -117,27 +117,27 @@ fn ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor(this: i64
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73972 := true
-_ = jfirst_N73972
+            mut jfirst_N74019 := true
+_ = jfirst_N74019
             for {
-                if (!jfirst_N73972) {
+                if (!jfirst_N74019) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73972 = false
-                if (!jt(jb(l_index < l_width))) {
+                jfirst_N74019 = false
+                if (!jr_test(jb(l_index < l_width))) {
                     break
                 }
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N73980 := true
-_ = jfirst_N73980
+                mut jfirst_N74027 := true
+_ = jfirst_N74027
                 for {
-                    if (!jfirst_N73980) {
+                    if (!jfirst_N74027) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N73980 = false
-                    if (!jt(jb(l_index2 < l_height))) {
+                    jfirst_N74027 = false
+                    if (!jr_test(jb(l_index2 < l_height))) {
                         break
                     }
                 l_colorModel = jm_getColorModel_0(l_newBufferedImage)
@@ -164,7 +164,7 @@ _ = jfirst_N73980
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jb(jt(jb(l_rx != 0)) || jt(jb(l_gx != 0)))) || jt(jb(l_bx != 0)))) {
+                if jr_test(jb(jt(jb(jt(jb(l_rx != 0)) || jt(jb(l_gx != 0)))) || jt(jb(l_bx != 0)))) {
                     jm_setRGB_3__hIII(l_newBufferedImage, l_index, l_index2, ((((jishl(l_ax, 24)) | (jishl(l_r, 16))) | (jishl(l_g, 8))) | (l_b)))
                     if (jexc != 0) {
     break
@@ -200,10 +200,19 @@ fn ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor(this: 
         _ = l_MAX
         mut l_r := i64(jd2f(jd(jf((jd2f(jl2d(jgetf_red(l_basicColor))))) / jf(l_MAX))))
         _ = l_r
+        if (jexc != 0) {
+    return 0
+    }
         mut l_g := i64(jd2f(jd(jf((jd2f(jl2d(jgetf_green(l_basicColor))))) / jf(l_MAX))))
         _ = l_g
+        if (jexc != 0) {
+    return 0
+    }
         mut l_b := i64(jd2f(jd(jf((jd2f(jl2d(jgetf_blue(l_basicColor))))) / jf(l_MAX))))
         _ = l_b
+        if (jexc != 0) {
+    return 0
+    }
         mut l_width := i64(jm_getWidth_0(l_image))
         _ = l_width
         if (jexc != 0) {
@@ -229,27 +238,27 @@ fn ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor(this: 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75266 := true
-_ = jfirst_N75266
+            mut jfirst_N75378 := true
+_ = jfirst_N75378
             for {
-                if (!jfirst_N75266) {
+                if (!jfirst_N75378) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75266 = false
-                if (!jt(jb(l_index < l_width))) {
+                jfirst_N75378 = false
+                if (!jr_test(jb(l_index < l_width))) {
                     break
                 }
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N75274 := true
-_ = jfirst_N75274
+                mut jfirst_N75386 := true
+_ = jfirst_N75386
                 for {
-                    if (!jfirst_N75274) {
+                    if (!jfirst_N75386) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N75274 = false
-                    if (!jt(jb(l_index2 < l_height))) {
+                    jfirst_N75386 = false
+                    if (!jr_test(jb(l_index2 < l_height))) {
                         break
                     }
                 l_colorModel = jm_getColorModel_0(l_newBufferedImage)
@@ -276,9 +285,9 @@ _ = jfirst_N75274
                 if (jexc != 0) {
     break
     }
-                l_rx = jr_d2i(jd2f(jd(jf(l_rx) * jf(l_r))))
-                l_gx = jr_d2i(jd2f(jd(jf(l_gx) * jf(l_g))))
-                l_bx = jr_d2i(jd2f(jd(jf(l_bx) * jf(l_b))))
+                l_rx = jr_d2i(jd2f(jd(jf(jl2d(l_rx)) * jf(l_r))))
+                l_gx = jr_d2i(jd2f(jd(jf(jl2d(l_gx)) * jf(l_g))))
+                l_bx = jr_d2i(jd2f(jd(jf(jl2d(l_bx)) * jf(l_b))))
                 jm_setRGB_3__hIII(l_newBufferedImage, l_index, l_index2, ((((jishl(l_ax, 24)) | (jishl(l_rx, 16))) | (jishl(l_gx, 8))) | (l_bx)))
                 if (jexc != 0) {
     break
@@ -329,27 +338,27 @@ fn ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int(this: i64, p_unu
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76263 := true
-_ = jfirst_N76263
+            mut jfirst_N76428 := true
+_ = jfirst_N76428
             for {
-                if (!jfirst_N76263) {
+                if (!jfirst_N76428) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76263 = false
-                if (!jt(jb(l_index < l_width))) {
+                jfirst_N76428 = false
+                if (!jr_test(jb(l_index < l_width))) {
                     break
                 }
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N76271 := true
-_ = jfirst_N76271
+                mut jfirst_N76436 := true
+_ = jfirst_N76436
                 for {
-                    if (!jfirst_N76271) {
+                    if (!jfirst_N76436) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N76271 = false
-                    if (!jt(jb(l_index2 < l_height))) {
+                    jfirst_N76436 = false
+                    if (!jr_test(jb(l_index2 < l_height))) {
                         break
                     }
                 jm_getPixel_3__hIIA(l_raster, l_index, l_index2, ImageModifierUtil__uget_colorArray(this))
@@ -392,17 +401,17 @@ fn ImageModifierUtil__m_getImageArray_1__pA__xImageA(this: i64, p_originalImageA
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N76846 := true
-_ = jfirst_N76846
+                mut jfirst_N77040 := true
+_ = jfirst_N77040
                 for {
-                    if (!jfirst_N76846) {
+                    if (!jfirst_N77040) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76846 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N77040 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
-                l_originalImage = jr_aget(l_originalImageArray, l_index)
+                l_originalImage = jr_keep(l_originalImage, jr_aget(l_originalImageArray, l_index))
                 if (jexc != 0) {
     break
     }

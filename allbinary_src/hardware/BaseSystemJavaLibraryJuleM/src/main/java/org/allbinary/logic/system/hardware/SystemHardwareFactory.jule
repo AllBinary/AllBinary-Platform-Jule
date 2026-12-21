@@ -76,12 +76,15 @@ fn SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: i64
     mut l_operatingSystemInterface := i64(p_operatingSystemInterface)
     _ = l_operatingSystemInterface
         for {
-            if jt(jb(SystemHardwareFactory__uget_hardwareInterface(this) == NoHardware__s_getInstance_0())) {
+            if jr_test(jb(SystemHardwareFactory__uget_hardwareInterface(this) == NoHardware__s_getInstance_0())) {
                 SystemHardwareFactory__uset_hardwareInterface(this, jm_getInstance_1__hO__xGenericOperatingSystem(HardwareFactory__s_getInstance_0(), l_operatingSystemInterface))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil(this), jr_str("Found Hardware"), this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this)))
             if (jexc != 0) {
     break
@@ -118,17 +121,20 @@ fn SystemHardwareFactory__s_static_toString_0(): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jgetf_hardwareInterface(l_systemHardwareFactory) != 0)) {
+        if jr_test(jb(jgetf_hardwareInterface(l_systemHardwareFactory) != 0)) {
             jm_append_1__hS(l_osBuffer, jm_toString_0(jgetf_hardwareInterface(l_systemHardwareFactory)))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_append_1__hS(l_osBuffer, jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_toString_0(l_osBuffer)
 }
 

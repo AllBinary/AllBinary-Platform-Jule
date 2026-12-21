@@ -62,7 +62,7 @@ fn InputAutomationModuleFactoryFactory__init_2(this: i64, p_inputAutomationModul
     }
         mut l_inputAutomationModuleConfiguration := i64(0)
         _ = l_inputAutomationModuleConfiguration
-        for jt(jm_hasNext_0(l_iterator)) {
+        for jr_test(jm_hasNext_0(l_iterator)) {
             l_inputAutomationModuleConfiguration = jm_next_0(l_iterator)
             if (jexc != 0) {
     break
@@ -116,7 +116,7 @@ fn InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfi
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet(l_helpSet))) {
+        if jr_test(jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet(l_helpSet))) {
             mut l_helpSetEvent := i64(HelpSetEvent__new_3(this, l_helpSet, HelpSetEvent__sget_HELPSET_ADDED()))
             _ = l_helpSetEvent
             if (jexc != 0) {
@@ -127,6 +127,9 @@ fn InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfi
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn InputAutomationModuleFactoryFactory__m_getListModel_0(this: i64): i64 {
@@ -149,7 +152,7 @@ fn InputAutomationModuleFactoryFactory__m_getInstance_1__pS(this: i64, p_moduleN
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_inputAutomationModuleFactoryInterface == 0)) {
+        if jr_test(jb(l_inputAutomationModuleFactoryInterface == 0)) {
             jm_putF_3__hSOS(InputAutomationModuleFactoryFactory__uget_logUtil(this), jr_concat(jr_concat(jr_str("Module: "), l_moduleName), jr_str(" was null")), this, jgetf_GET_INSTANCE(l_commonStrings))
             if (jexc != 0) {
     return 0

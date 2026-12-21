@@ -96,7 +96,7 @@ fn ScrollCurrentSelectionForm__m_init_2__pOO__xRectangle_FormType(this: i64, p_r
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_formType == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory))) {
+        if jr_test(jb(l_formType == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory))) {
             ScrollCurrentSelectionForm__uset_processor(this, TempHorizontalFormProcessor__new_1(this))
             if (jexc != 0) {
     return 0
@@ -105,7 +105,7 @@ fn ScrollCurrentSelectionForm__m_init_2__pOO__xRectangle_FormType(this: i64, p_r
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_formType == jgetf_HORIZONTAL_FORM(l_formTypeFactory))) {
+        } else if jr_test(jb(l_formType == jgetf_HORIZONTAL_FORM(l_formTypeFactory))) {
             ScrollCurrentSelectionForm__uset_processor(this, HorizontalFormProcessor__new_1(this))
             if (jexc != 0) {
     return 0
@@ -114,7 +114,7 @@ fn ScrollCurrentSelectionForm__m_init_2__pOO__xRectangle_FormType(this: i64, p_r
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_formType == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory))) {
+        } else if jr_test(jb(l_formType == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory))) {
             ScrollCurrentSelectionForm__uset_processor(this, VerticalFormProcessor__new_1(this))
             if (jexc != 0) {
     return 0
@@ -123,13 +123,16 @@ fn ScrollCurrentSelectionForm__m_init_2__pOO__xRectangle_FormType(this: i64, p_r
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_formType == jgetf_NULL_FORM_TYPE(l_formTypeFactory))) {
-        } else {
+        } else if jr_test(jb(l_formType == jgetf_NULL_FORM_TYPE(l_formTypeFactory))) {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(ScrollCurrentSelectionForm__uget_logUtil(this), jgetf_UNK(l_formTypeFactory), this, jgetf_INIT(ScrollCurrentSelectionForm__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         ScrollCurrentSelectionForm__uset_myFontProcessor(this, ScrollCurrentSelectionForm__uget_updateMyFontProcessor(this))
     return 0
 }
@@ -163,14 +166,14 @@ fn ScrollCurrentSelectionForm__m_processHorizontalForm_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75127 := true
-_ = jfirst_N75127
+            mut jfirst_N75152 := true
+_ = jfirst_N75152
             for {
-                if (!jfirst_N75127) {
+                if (!jfirst_N75152) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75127 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75152 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_item = jm_get_1__hI(this, l_index)
@@ -194,13 +197,19 @@ _ = jfirst_N75127
         if (jexc != 0) {
     return 0
     }
-        if jt(ScrollCurrentSelectionForm__uget_moveForSmallScreen(this)) {
+        if jr_test(ScrollCurrentSelectionForm__uget_moveForSmallScreen(this)) {
             mut l_maxTitleHeight := i64(175)
             _ = l_maxTitleHeight
-            if jt(jb(ScrollCurrentSelectionForm__uget_dy(this) < l_maxTitleHeight)) {
+            if jr_test(jb(ScrollCurrentSelectionForm__uget_dy(this) < l_maxTitleHeight)) {
                 ScrollCurrentSelectionForm__uset_dy(this, l_maxTitleHeight)
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollCurrentSelectionForm__m_processVerticalForm_0(this: i64): i64 {
@@ -216,26 +225,29 @@ fn ScrollCurrentSelectionForm__m_processVerticalForm_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75684 := true
-_ = jfirst_N75684
+            mut jfirst_N75746 := true
+_ = jfirst_N75746
             for {
-                if (!jfirst_N75684) {
+                if (!jfirst_N75746) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75684 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75746 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_item2 = jm_get_1__hI(this, l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jb(ScrollCurrentSelectionForm__uget_maxWidth(this) < jm_getMinimumWidth_0(l_item2))) {
+            if jr_test(jb(ScrollCurrentSelectionForm__uget_maxWidth(this) < jm_getMinimumWidth_0(l_item2))) {
                 ScrollCurrentSelectionForm__uset_maxWidth(this, jm_getMinimumWidth_0(l_item2))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             l_totalHeight = ji(l_totalHeight + ji(jm_getMinimumHeight_0(l_item2) + ScrollCurrentSelectionForm__uget_border(this)))
             if (jexc != 0) {
     break
@@ -249,21 +261,30 @@ _ = jfirst_N75684
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_size_0(this) > 0)) {
+        if jr_test(jb(jm_size_0(this) > 0)) {
             ScrollCurrentSelectionForm__uset_dy(this, ji(ScrollCurrentSelectionForm__uget_y(this) + (jidiv((ji(jm_getHeight_0(ScrollCurrentSelectionForm__uget_rectangle(this)) - l_totalHeight)), 2))))
             if (jexc != 0) {
     return 0
     }
-            if jt(ScrollCurrentSelectionForm__uget_moveForSmallScreen(this)) {
+            if jr_test(ScrollCurrentSelectionForm__uget_moveForSmallScreen(this)) {
                 mut l_maxTitleHeight := i64(175)
                 _ = l_maxTitleHeight
-                if jt(jb(ScrollCurrentSelectionForm__uget_dy(this) < l_maxTitleHeight)) {
+                if jr_test(jb(ScrollCurrentSelectionForm__uget_dy(this) < l_maxTitleHeight)) {
                     ScrollCurrentSelectionForm__uset_dy(this, l_maxTitleHeight)
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             ScrollCurrentSelectionForm__uset_dy(this, ScrollCurrentSelectionForm__uget_y(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollCurrentSelectionForm__m_getXTempHorizontalForm_4__pIOII__xint_ABCustomItem_int_int(this: i64, p_index: i64, p_item: i64, p_dx: i64, p_dy: i64): i64 {
@@ -345,17 +366,17 @@ fn ScrollCurrentSelectionForm__m_paint_1__pO__xGraphics(this: i64, p_graphics: i
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77140 := true
-_ = jfirst_N77140
+                mut jfirst_N77264 := true
+_ = jfirst_N77264
                 for {
-                    if (!jfirst_N77140) {
+                    if (!jfirst_N77264) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77140 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N77264 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
-                l_item = jm_get_1__hI(this, l_index)
+                l_item = jr_keep(l_item, jm_get_1__hI(this, l_index))
                 if (jexc != 0) {
     break
     }
@@ -364,8 +385,8 @@ _ = jfirst_N77140
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_index == jm_getSelectedIndex_0(this))) {
-                    l_delta = jm_paintItem_5__hOIOII__xGraphics_int_ABCustomItem_int_int(this, l_graphics, l_index, l_item, ji(l_deltaX + l_diffX), l_deltaY)
+                if jr_test(jb(l_index == jm_getSelectedIndex_0(this))) {
+                    l_delta = jr_keep(l_delta, jm_paintItem_5__hOIOII__xGraphics_int_ABCustomItem_int_int(this, l_graphics, l_index, l_item, ji(l_deltaX + l_diffX), l_deltaY))
                     if (jexc != 0) {
     break
     }
@@ -373,8 +394,8 @@ _ = jfirst_N77140
                     if (jexc != 0) {
     break
     }
-                } else {
-                    l_delta = jm_paintUnselectedItem_5__hOIOII__xGraphics_int_ABCustomItem_int_int(this, l_graphics, l_index, l_item, ji(l_deltaX + l_diffX), l_deltaY)
+                } else if jexc == 0 {
+                    l_delta = jr_keep(l_delta, jm_paintUnselectedItem_5__hOIOII__xGraphics_int_ABCustomItem_int_int(this, l_graphics, l_index, l_item, ji(l_deltaX + l_diffX), l_deltaY))
                     if (jexc != 0) {
     break
     }
@@ -383,17 +404,23 @@ _ = jfirst_N77140
     break
     }
                 }
-                if jt(jb(ScrollCurrentSelectionForm__uget_formType(this) == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory))) {
-                } else if jt(jb(ScrollCurrentSelectionForm__uget_formType(this) == jgetf_HORIZONTAL_FORM(l_formTypeFactory))) {
+                if (jexc != 0) {
+    break
+    }
+                if jr_test(jb(ScrollCurrentSelectionForm__uget_formType(this) == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory))) {
+                } else if jr_test(jb(ScrollCurrentSelectionForm__uget_formType(this) == jgetf_HORIZONTAL_FORM(l_formTypeFactory))) {
                     l_deltaX = l_delta
-                } else if jt(jb(ScrollCurrentSelectionForm__uget_formType(this) == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory))) {
+                } else if jr_test(jb(ScrollCurrentSelectionForm__uget_formType(this) == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory))) {
                     l_deltaY = l_delta
-                } else {
+                } else if jexc == 0 {
                     jthrow(Exception__new_1(jgetf_UNK(l_formTypeFactory)))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {

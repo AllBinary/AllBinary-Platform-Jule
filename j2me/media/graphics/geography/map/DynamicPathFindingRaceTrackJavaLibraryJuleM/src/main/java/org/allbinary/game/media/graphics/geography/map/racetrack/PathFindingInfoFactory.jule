@@ -198,14 +198,14 @@ fn PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO__xBas
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72853 := true
-_ = jfirst_N72853
+            mut jfirst_N72868 := true
+_ = jfirst_N72868
             for {
-                if (!jfirst_N72853) {
+                if (!jfirst_N72868) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72853 = false
-                if (!jt(jb(l_index < PathFindingInfoFactory__uget_MAX_DIRECTIONS(this)))) {
+                jfirst_N72868 = false
+                if (!jr_test(jb(l_index < PathFindingInfoFactory__uget_MAX_DIRECTIONS(this)))) {
                     break
                 }
             l_row = jm_getBorderingRow_2__hIO__xint_GeographicMapCellPosition(l_basicGeographicMapUtil, l_index, l_cellPosition)
@@ -216,7 +216,7 @@ _ = jfirst_N72853
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(jt(jb(jt(jb(l_row < jm_getRows_0(l_allBinaryTiledLayer))) && jt(jb(l_column < jm_getColumns_0(l_allBinaryTiledLayer))))) && jt(jb(l_row >= 0)))) && jt(jb(l_column >= 0)))) {
+            if jr_test(jb(jt(jb(jt(jb(jt(jb(l_row < jm_getRows_0(l_allBinaryTiledLayer))) && jt(jb(l_column < jm_getColumns_0(l_allBinaryTiledLayer))))) && jt(jb(l_row >= 0)))) && jt(jb(l_column >= 0)))) {
                 l_goingToGeographicMapCellPosition = jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_row)
                 if (jexc != 0) {
     break
@@ -231,6 +231,9 @@ _ = jfirst_N72853
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -268,27 +271,27 @@ fn PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_
         {
             mut l_column := i64(0)
         _ = l_column
-            mut jfirst_N73682 := true
-_ = jfirst_N73682
+            mut jfirst_N73735 := true
+_ = jfirst_N73735
             for {
-                if (!jfirst_N73682) {
+                if (!jfirst_N73735) {
                     l_column = ji(l_column + 1)
                 }
-                jfirst_N73682 = false
-                if (!jt(jb(l_column < l_totalColumns))) {
+                jfirst_N73735 = false
+                if (!jr_test(jb(l_column < l_totalColumns))) {
                     break
                 }
             {
                 mut l_row := i64(0)
             _ = l_row
-                mut jfirst_N73690 := true
-_ = jfirst_N73690
+                mut jfirst_N73743 := true
+_ = jfirst_N73743
                 for {
-                    if (!jfirst_N73690) {
+                    if (!jfirst_N73743) {
                         l_row = ji(l_row + 1)
                     }
-                    jfirst_N73690 = false
-                    if (!jt(jb(l_row < l_totalRows))) {
+                    jfirst_N73743 = false
+                    if (!jr_test(jb(l_row < l_totalRows))) {
                         break
                     }
                 jm_buildPathFindingNodesForCellPosition_4__hOOAU(this, l_geographicMapInterface, l_pathFindingInfo, l_mapArray, jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_row))

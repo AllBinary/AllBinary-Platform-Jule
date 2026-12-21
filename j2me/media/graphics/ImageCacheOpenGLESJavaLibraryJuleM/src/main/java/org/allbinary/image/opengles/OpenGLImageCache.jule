@@ -83,14 +83,14 @@ fn OpenGLImageCache__m_update_1__pO__xGL10(this: i64, p_gl: i64): i64 {
             {
                 mut l_index := i64(ji(jm_size_0(OpenGLImageCache__uget_list(this)) - 1))
             _ = l_index
-                mut jfirst_N77638 := true
-_ = jfirst_N77638
+                mut jfirst_N77679 := true
+_ = jfirst_N77679
                 for {
-                    if (!jfirst_N77638) {
+                    if (!jfirst_N77679) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N77638 = false
-                    if (!jt(jb(l_index >= 0))) {
+                    jfirst_N77679 = false
+                    if (!jr_test(jb(l_index >= 0))) {
                         break
                     }
                 mut l_openGLESImage := i64((jr_aget(jgetf_objectArray(OpenGLImageCache__uget_list(this)), l_index)))
@@ -98,12 +98,15 @@ _ = jfirst_N77638
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_openGLESImage != OpenGLESImage__sget_NULL_OPENGL_IMAGE())) {
+                if jr_test(jb(l_openGLESImage != OpenGLESImage__sget_NULL_OPENGL_IMAGE())) {
                     jm_set_1__hO__xGL10(l_openGLESImage, l_gl)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -121,10 +124,10 @@ fn OpenGLImageCache__m_createImage_3__pSII(this: i64, p_caller: i64, p_width: i6
     _ = l_height
         mut l_textureSize := i64(l_width)
         _ = l_textureSize
-        if jt(jb(l_height > l_width)) {
+        if jr_test(jb(l_height > l_width)) {
             l_textureSize = l_height
         }
-        for jt(jb((jirem(l_textureSize, 4)) != 0)) {
+        for jr_test(jb((jirem(l_textureSize, 4)) != 0)) {
             l_textureSize = ji(l_textureSize + 1)
         }
         l_width = l_textureSize
@@ -140,12 +143,15 @@ fn OpenGLImageCache__m_createImage_3__pSII(this: i64, p_caller: i64, p_width: i6
     return 0
     }
         {
-            if jt(jb(l_image != NullImage__sget_NULL_IMAGE())) {
+            if jr_test(jb(l_image != NullImage__sget_NULL_IMAGE())) {
                 jm_add_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         return l_image
 }
@@ -165,12 +171,15 @@ fn OpenGLImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream(this:
     return 0
     }
         {
-            if jt(jb(l_image != NullImage__sget_NULL_IMAGE())) {
+            if jr_test(jb(l_image != NullImage__sget_NULL_IMAGE())) {
                 jm_add_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         return l_image
 }
@@ -182,12 +191,15 @@ fn OpenGLImageCache__m_init_1__pO__xImage(this: i64, p_image: i64): i64 {
     _ = l_image
         for {
             {
-                if jt(jm_contains_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image)) {
+                if jr_test(jm_contains_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image)) {
                     jthrow(RuntimeException__new_0())
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_add_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image)
                 if (jexc != 0) {
     break

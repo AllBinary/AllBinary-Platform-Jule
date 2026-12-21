@@ -82,12 +82,15 @@ fn HorizontalScreenPatrolAI__init_3(this: i64, p_hashtable: i64, p_ownerLayerInt
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(HorizontalScreenPatrolAI__uget_sound(this) == 0)) {
+        if jr_test(jb(HorizontalScreenPatrolAI__uget_sound(this) == 0)) {
             jthrow(Exception__new_1(jr_str("No Sound Provided!!")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HorizontalScreenPatrolAI__new_3(p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
@@ -107,7 +110,7 @@ fn HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper(this))) {
+        if jr_test(jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper(this))) {
             mut l_layerInterface := i64(jm_getOwnerLayerInterface_0(this))
             _ = l_layerInterface
             if (jexc != 0) {
@@ -118,7 +121,7 @@ fn HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_currentOwnerLayerX < ji(0 - jm_getWidth_0(l_layerInterface)))) {
+            if jr_test(jb(l_currentOwnerLayerX < ji(0 - jm_getWidth_0(l_layerInterface)))) {
                 mut l_y := i64(jm_getAbsoluteNextIntAllowZero_1__hI(MyRandomFactory__s_getInstance_0(), 50))
                 _ = l_y
                 if (jexc != 0) {
@@ -138,7 +141,10 @@ fn HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64
     return 0
     }
             }
-            if jt(jb(jt(jb(l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX(this))) && jt(jb(l_currentOwnerLayerX > ji(0 - jm_getWidth_0(l_layerInterface)))))) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jr_test(jb(jt(jb(l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX(this))) && jt(jb(l_currentOwnerLayerX > ji(0 - jm_getWidth_0(l_layerInterface)))))) {
                 BasicAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM1())
                 if (jexc != 0) {
     return 0
@@ -150,16 +156,28 @@ fn HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64
                 if (jexc != 0) {
     return 0
     }
-                if jt(jb(l_FIRE > HorizontalScreenPatrolAI__uget_MAX_FIRE(this))) {
+                if jr_test(jb(l_FIRE > HorizontalScreenPatrolAI__uget_MAX_FIRE(this))) {
                     l_FIRE = HorizontalScreenPatrolAI__uget_MAX_FIRE(this)
                 }
-                if jt(jb(HorizontalScreenPatrolAI__uget_firedIndex(this) > l_FIRE)) {
+                if (jexc != 0) {
+    return 0
+    }
+                if jr_test(jb(HorizontalScreenPatrolAI__uget_firedIndex(this) > l_FIRE)) {
                     HorizontalScreenPatrolAI__uset_firedIndex(this, 0)
                     HorizontalScreenPatrolAI__uset_firingX(this, Integer__sget_MIN_VALUE())
                 }
+                if (jexc != 0) {
+    return 0
+    }
                 HorizontalScreenPatrolAI__uset_firedIndex(this, ji(HorizontalScreenPatrolAI__uget_firedIndex(this) + 1))
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HorizontalScreenPatrolAI__m_nextDirection_0(this: i64): i64 {

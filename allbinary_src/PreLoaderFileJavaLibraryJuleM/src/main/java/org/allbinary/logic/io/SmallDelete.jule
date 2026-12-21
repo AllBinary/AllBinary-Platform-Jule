@@ -70,15 +70,15 @@ fn SmallDelete__m_deleteAtStart_2__pSS(this: i64, p_start: i64, p_end: i64): i64
             _ = l_beginIndex
             mut l_endIndex := i64(0)
             _ = l_endIndex
-            l_beginIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this), l_start)
+            l_beginIndex = jr_keep(l_beginIndex, jm_indexOf_1__hS(SmallDelete__uget_string(this), l_start))
             if (jexc != 0) {
     break
     }
-            l_endIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this), l_end)
+            l_endIndex = jr_keep(l_endIndex, jm_indexOf_1__hS(SmallDelete__uget_string(this), l_end))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_endIndex > l_beginIndex)) && jt(jb(l_beginIndex >= 0)))) && jt(jb(l_endIndex >= 0)))) && jt(jb(l_beginIndex < 10)))) && jt(jb(l_endIndex < 525)))) {
+            if jr_test(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_endIndex > l_beginIndex)) && jt(jb(l_beginIndex >= 0)))) && jt(jb(l_endIndex >= 0)))) && jt(jb(l_beginIndex < 10)))) && jt(jb(l_endIndex < 525)))) {
                 mut l_text := i64(jm_substring_2__hII(SmallDelete__uget_string(this), l_endIndex, jm_length_0(SmallDelete__uget_string(this))))
                 _ = l_text
                 if (jexc != 0) {
@@ -106,12 +106,15 @@ fn SmallDelete__m_deleteAtStart_2__pSS(this: i64, p_start: i64, p_end: i64): i64
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(SmallDelete__uget_logUtil(this), jgetf_EXCEPTION(SmallDelete__uget_commonStrings(this)), this, jr_str("deleteAtStart"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -131,15 +134,15 @@ fn SmallDelete__m_deleteBetween_3__pSSS(this: i64, p_start: i64, p_end: i64, p_n
             _ = l_beginIndex
             mut l_endIndex := i64(0)
             _ = l_endIndex
-            l_beginIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this), l_start)
+            l_beginIndex = jr_keep(l_beginIndex, jm_indexOf_1__hS(SmallDelete__uget_string(this), l_start))
             if (jexc != 0) {
     break
     }
-            l_endIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this), l_end)
+            l_endIndex = jr_keep(l_endIndex, jm_indexOf_1__hS(SmallDelete__uget_string(this), l_end))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_endIndex > l_beginIndex)) && jt(jb(l_beginIndex >= 0)))) && jt(jb(l_endIndex >= 0)))) && jt(jb(l_beginIndex < 50)))) && jt(jb(l_endIndex < 425)))) {
+            if jr_test(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_endIndex > l_beginIndex)) && jt(jb(l_beginIndex >= 0)))) && jt(jb(l_endIndex >= 0)))) && jt(jb(l_beginIndex < 50)))) && jt(jb(l_endIndex < 425)))) {
                 mut l_newStart := i64(jm_substring_2__hII(SmallDelete__uget_string(this), 0, l_beginIndex))
                 _ = l_newStart
                 if (jexc != 0) {
@@ -172,12 +175,15 @@ fn SmallDelete__m_deleteBetween_3__pSSS(this: i64, p_start: i64, p_end: i64, p_n
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(SmallDelete__uget_logUtil(this), jgetf_EXCEPTION(SmallDelete__uget_commonStrings(this)), this, jr_str("deleteAtStart"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

@@ -64,12 +64,15 @@ fn PersistentInputMapping__initFields(this: i64): i64 {
 }
 fn PersistentInputMapping__s_getNullInstance_0(): i64 {
     PersistentInputMapping__clinit()
-        if jt(jb(PersistentInputMapping__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(PersistentInputMapping__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             PersistentInputMapping__sset_instance(PersistentInputMapping__new_1(jgetf_SAVED_INPUT_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0())))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return PersistentInputMapping__sget_instance()
 }
 fn PersistentInputMapping__init_1(this: i64, p_name: i64): i64 {
@@ -146,12 +149,15 @@ fn PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface(this: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getInputMappingEventListenerInterface_0(this) != 0)) {
+        if jr_test(jb(jm_getInputMappingEventListenerInterface_0(this) != 0)) {
             jm_onInputMappingEvent_1__hO(jm_getInputMappingEventListenerInterface_0(this), PersistentInputMapping__uget_inputMappingEvent(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
@@ -215,14 +221,14 @@ _ = l_e
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72136 := true
-_ = jfirst_N72136
+            mut jfirst_N72146 := true
+_ = jfirst_N72146
             for {
-                if (!jfirst_N72136) {
+                if (!jfirst_N72146) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72136 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N72146 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_hashtable = jr_aget(jgetf_objectArray(l_list), l_index)
@@ -233,7 +239,7 @@ _ = jfirst_N72136
             if (jexc != 0) {
     break
     }
-            for jt(jm_hasMoreElements_1__hO__xEnumeration(PersistentInputMapping__uget_enumerationUtil(this), l_enumeration)) {
+            for jr_test(jm_hasMoreElements_1__hO__xEnumeration(PersistentInputMapping__uget_enumerationUtil(this), l_enumeration)) {
                 l_mappedToInput = jm_nextElement_1__hO__xEnumeration(PersistentInputMapping__uget_enumerationUtil(this), l_enumeration)
                 if (jexc != 0) {
     break

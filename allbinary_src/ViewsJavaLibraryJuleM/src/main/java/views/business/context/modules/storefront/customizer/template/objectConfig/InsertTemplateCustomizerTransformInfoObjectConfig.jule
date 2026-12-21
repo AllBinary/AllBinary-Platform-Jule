@@ -108,12 +108,15 @@ fn InsertTemplateCustomizerTransformInfoObjectConfig__new_3(p_transformInfoInter
 fn InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS(this: i64, p_aParentViewName: i64): i64 {
     mut l_aParentViewName := i64(p_aParentViewName)
     _ = l_aParentViewName
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(InsertTemplateCustomizerTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("Setting: "), l_aParentViewName), this, jr_str("set()"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_document := i64(jm_toXmlDoc_0(this))
         _ = l_document
         if (jexc != 0) {
@@ -124,19 +127,22 @@ fn InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS(this: i64, p_a
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_parentComponentsNodeList != 0)) && jt(jb(jm_getLength_0(l_parentComponentsNodeList) > 0)))) {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jb(jt(jb(l_parentComponentsNodeList != 0)) && jt(jb(jm_getLength_0(l_parentComponentsNodeList) > 0)))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(InsertTemplateCustomizerTransformInfoObjectConfig__uget_logUtil(this), jr_str("Replacing"), this, jr_str("set()"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             mut l_componentNode := i64(jm_item_1__hI(jm_getChildNodes_0(jm_item_1__hI(l_parentComponentsNodeList, 0)), 0))
             _ = l_componentNode
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_componentNode != 0)) {
+            if jr_test(jb(l_componentNode != 0)) {
                 jm_removeChild_1__hO__xNode(l_document, l_componentNode)
                 if (jexc != 0) {
     return 0
@@ -146,13 +152,16 @@ fn InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS(this: i64, p_a
             if (jexc != 0) {
     return 0
     }
-        } else {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        } else if jexc == 0 {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(InsertTemplateCustomizerTransformInfoObjectConfig__uget_logUtil(this), jr_str("Setting"), this, jr_str("set()"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             mut l_objectConfigNode := i64(jm_item_1__hI(jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(TransformInfoObjectConfigData__s_getInstance_0())), 0))
             _ = l_objectConfigNode
             if (jexc != 0) {
@@ -177,6 +186,9 @@ fn InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS(this: i64, p_a
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

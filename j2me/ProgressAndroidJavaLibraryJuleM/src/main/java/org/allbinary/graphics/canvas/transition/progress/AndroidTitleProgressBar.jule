@@ -82,11 +82,14 @@ fn AndroidTitleProgressBar__m_init_1__pO__xProgressActivityInterface(this: i64, 
     return 0
 }
 fn AndroidTitleProgressBar__m_isInitialized_0(this: i64): i64 {
-        if jt(jb(AndroidTitleProgressBar__uget_progressActivity(this) != NullProgressActivity__sget_NULL_PROGRESS_ACTIVITY())) {
+        if jr_test(jb(AndroidTitleProgressBar__uget_progressActivity(this) != NullProgressActivity__sget_NULL_PROGRESS_ACTIVITY())) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AndroidTitleProgressBar__m_start_0(this: i64): i64 {
@@ -172,7 +175,7 @@ fn AndroidTitleProgressBar__m_addPortion_3__pISI(this: i64, p_value: i64, p_text
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hSOUU(AndroidTitleProgressBar__uget_logUtil(this), jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)), this, AndroidTitleProgressBar__uget_ADD_PORTION(this), l_e)
+            jm_put_4__hSOSU(AndroidTitleProgressBar__uget_logUtil(this), jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)), this, AndroidTitleProgressBar__uget_ADD_PORTION(this), l_e)
             if (jexc != 0) {
     return 0
     }
@@ -203,7 +206,7 @@ fn AndroidTitleProgressBar__m_addNormalPortion_2__pIS(this: i64, p_value: i64, p
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jm_put_4__hSOUU(AndroidTitleProgressBar__uget_logUtil(this), jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)), this, AndroidTitleProgressBar__uget_ADD_PORTION(this), l_e)
+            jm_put_4__hSOSU(AndroidTitleProgressBar__uget_logUtil(this), jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)), this, AndroidTitleProgressBar__uget_ADD_PORTION(this), l_e)
             if (jexc != 0) {
     return 0
     }
@@ -374,7 +377,7 @@ fn AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__m_run_0(t
     return 0
     }
             for {
-                mut l_value := i64(ji((jd2f(jd(jf(jm_getValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar(this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar(this))) / jf(jgetf_portion(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar(this)))))))))))
+                mut l_value := i64(jr_d2i((jd2f(jd(jf(jm_getValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar(this))) + jf(jd2f(jd(jf(jm_getMaxValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar(this))) / jf(jd2f(jl2d(jgetf_portion(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar(this)))))))))))))
                 _ = l_value
                 if (jexc != 0) {
     break

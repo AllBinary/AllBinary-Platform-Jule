@@ -75,12 +75,15 @@ fn LayerManagerEventHandler__new_0(): i64 {
 fn LayerManagerEventHandler__m_addListener_1__pO__xLayerManagerEventListener(this: i64, p_layerManagerEventListener: i64): i64 {
     mut l_layerManagerEventListener := i64(p_layerManagerEventListener)
     _ = l_layerManagerEventListener
-        if jt(jnot(jm_contains_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list(this), l_layerManagerEventListener))) {
+        if jr_test(jnot(jm_contains_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list(this), l_layerManagerEventListener))) {
             jm_add_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list(this), l_layerManagerEventListener)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn LayerManagerEventHandler__m_removeAllListeners_0(this: i64): i64 {
@@ -113,11 +116,11 @@ fn LayerManagerEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64,
         {
             mut l_index := i64(jm_size_0(LayerManagerEventHandler__uget_list(this)))
         _ = l_index
-            mut jfirst_N68378 := true
-_ = jfirst_N68378
+            mut jfirst_N68388 := true
+_ = jfirst_N68388
             for {
-                jfirst_N68378 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N68388 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             for {
@@ -161,11 +164,11 @@ fn LayerManagerEventHandler__m_fireDeleteEvent_1__pO__xAllBinaryEventObject(this
         {
             mut l_index := i64(jm_size_0(LayerManagerEventHandler__uget_list(this)))
         _ = l_index
-            mut jfirst_N68870 := true
-_ = jfirst_N68870
+            mut jfirst_N68888 := true
+_ = jfirst_N68888
             for {
-                jfirst_N68870 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N68888 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             for {
@@ -205,9 +208,9 @@ _ = l_e
         _ = l_layerManagerEventListenerInterface
         mut l_listenerIndex := i64(0)
         _ = l_listenerIndex
-        for jt(jb(l_listenerIndex < jm_size_0(l_eventListenerInterfaceList))) {
+        for jr_test(jb(l_listenerIndex < jm_size_0(l_eventListenerInterfaceList))) {
             for {
-                l_eventListenerInterface = jr_aget(jgetf_objectArray(l_eventListenerInterfaceList), l_listenerIndex)
+                l_eventListenerInterface = jr_keep(l_eventListenerInterface, jr_aget(jgetf_objectArray(l_eventListenerInterfaceList), l_listenerIndex))
                 if (jexc != 0) {
     break
     }

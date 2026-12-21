@@ -64,13 +64,16 @@ fn BasicTopViewGeographicMapCellTypeFactory__init_2(this: i64, p_tileTypeToTileI
     }
         mut l_type := i64(0)
         _ = l_type
-        if jt(jb(jr_aget(l_geographicMapCellTypeArray, l_type) == 0)) {
+        if jr_test(jb(jr_aget(l_geographicMapCellTypeArray, l_type) == 0)) {
             RaceTrackGeographicMapCellType__new_4(jgetf_UNKNOWN(CommonStrings__s_getInstance_0()), l_type, 999, 0)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_BLOCK_CELL_TYPE := i64(BasicTopViewGeographicMapCellType__s_createType_3__hSII(jgetf_DEFAULT(l_basicTopViewGeographicMapStrings), 1, 1))
         _ = l_BLOCK_CELL_TYPE
         if (jexc != 0) {
@@ -104,14 +107,14 @@ fn BasicTopViewGeographicMapCellTypeFactory__init_2(this: i64, p_tileTypeToTileI
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69390 := true
-_ = jfirst_N69390
+            mut jfirst_N69405 := true
+_ = jfirst_N69405
             for {
-                if (!jfirst_N69390) {
+                if (!jfirst_N69405) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69390 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N69405 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_key = jr_aget(l_keyArray, l_index)
@@ -122,49 +125,52 @@ _ = jfirst_N69390
             if (jexc != 0) {
     break
     }
-            if jt(jm_equals_1__hS(l_key, jgetf_WALL(l_basicTopViewGeographicMapStrings))) {
+            if jr_test(jm_equals_1__hS(l_key, jgetf_WALL(l_basicTopViewGeographicMapStrings))) {
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_WALL(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1000)
                 if (jexc != 0) {
     break
     }
                 l_BLOCK_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            } else if jt(jm_equals_1__hS(l_key, jgetf_OFF_MAP(l_basicTopViewGeographicMapStrings))) {
+            } else if jr_test(jm_equals_1__hS(l_key, jgetf_OFF_MAP(l_basicTopViewGeographicMapStrings))) {
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_OFF_MAP(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1001)
                 if (jexc != 0) {
     break
     }
                 l_OFF_MAP_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            } else if jt(jm_equals_1__hS(l_key, jgetf_FLOOR(l_basicTopViewGeographicMapStrings))) {
+            } else if jr_test(jm_equals_1__hS(l_key, jgetf_FLOOR(l_basicTopViewGeographicMapStrings))) {
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_FLOOR(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
                 if (jexc != 0) {
     break
     }
                 l_FLOOR_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            } else if jt(jm_equals_1__hS(l_key, jgetf_DOOR(l_basicTopViewGeographicMapStrings))) {
+            } else if jr_test(jm_equals_1__hS(l_key, jgetf_DOOR(l_basicTopViewGeographicMapStrings))) {
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_DOOR(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
                 if (jexc != 0) {
     break
     }
                 l_DOOR_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            } else if jt(jm_equals_1__hS(l_key, jgetf_STAIRS_UP(l_basicTopViewGeographicMapStrings))) {
+            } else if jr_test(jm_equals_1__hS(l_key, jgetf_STAIRS_UP(l_basicTopViewGeographicMapStrings))) {
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_STAIRS_UP(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
                 if (jexc != 0) {
     break
     }
                 l_STAIRS_UP_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            } else if jt(jm_equals_1__hS(l_key, jgetf_STAIRS_DOWN(l_basicTopViewGeographicMapStrings))) {
+            } else if jr_test(jm_equals_1__hS(l_key, jgetf_STAIRS_DOWN(l_basicTopViewGeographicMapStrings))) {
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_STAIRS_DOWN(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
                 if (jexc != 0) {
     break
     }
                 l_STAIRS_DOWN_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            } else if jt(jm_equals_1__hS(l_key, jgetf_OTHER(l_basicTopViewGeographicMapStrings))) {
+            } else if jr_test(jm_equals_1__hS(l_key, jgetf_OTHER(l_basicTopViewGeographicMapStrings))) {
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_OTHER(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
                 if (jexc != 0) {
     break
     }
                 l_OTHER_CELL_TYPE = l_basicPlatormGeographicMapCellType
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -178,21 +184,27 @@ _ = jfirst_N69390
         BasicTopViewGeographicMapCellTypeFactory__uset_STAIRS_DOWN_CELL_TYPE(this, l_STAIRS_DOWN_CELL_TYPE)
         BasicTopViewGeographicMapCellTypeFactory__uset_OTHER_CELL_TYPE(this, l_OTHER_CELL_TYPE)
         l_type = ji(BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId(this) - 1)
-        if jt(jb(jr_aget(l_geographicMapCellTypeArray, l_type) == 0)) {
+        if jr_test(jb(jr_aget(l_geographicMapCellTypeArray, l_type) == 0)) {
             RaceTrackGeographicMapCellType__new_4(jgetf_START(l_commonStrings), l_type, 1, 0)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
         l_type = ji(BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId(this) - 2)
-        if jt(jb(jr_aget(l_geographicMapCellTypeArray, l_type) == 0)) {
+        if jr_test(jb(jr_aget(l_geographicMapCellTypeArray, l_type) == 0)) {
             RaceTrackGeographicMapCellType__new_4(jgetf_START(l_commonStrings), l_type, 1, 0)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicTopViewGeographicMapCellTypeFactory__new_2(p_tileTypeToTileIdsMap: i64, p_maxTileId: i64): i64 {
@@ -217,9 +229,12 @@ fn BasicTopViewGeographicMapCellTypeFactory__m_getEmptyType_0(this: i64): i64 {
 fn BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType(this: i64, p_cellType: i64): i64 {
     mut l_cellType := i64(p_cellType)
     _ = l_cellType
-        if jt(jm_isType_1__hO__xGeographicMapCellType(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE(this), l_cellType)) {
+        if jr_test(jm_isType_1__hO__xGeographicMapCellType(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE(this), l_cellType)) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn BasicTopViewGeographicMapCellTypeFactory__m_toString_0(this: i64): i64 {

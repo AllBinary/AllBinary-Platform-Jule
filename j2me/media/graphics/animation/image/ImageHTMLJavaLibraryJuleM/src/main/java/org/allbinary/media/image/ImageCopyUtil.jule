@@ -85,18 +85,21 @@ fn ImageCopyUtil__m_createImage_1__pO__xImage(this: i64, p_originalImage: i64): 
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageCopyUtil__uget_anchor(this))
             if (jexc != 0) {
     return 0
     }
             return l_image
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_originalImage: i64, p_canvasScale: i64, p_resize: i64): i64 {
@@ -116,11 +119,11 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(l_resize) {
-            if jt(jb(l_newWidth < l_newHeight)) {
+        if jr_test(l_resize) {
+            if jr_test(jb(l_newWidth < l_newHeight)) {
                 l_newWidth = l_newHeight
             }
-            if jt(jb(l_newHeight < l_newWidth)) {
+            if jr_test(jb(l_newHeight < l_newWidth)) {
                 l_newHeight = l_newWidth
             }
         }
@@ -129,7 +132,7 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             mut l_halfWidthDelta := i64(jidiv((ji(l_newWidth - jm_getWidth_0(l_originalImage))), 2))
             _ = l_halfWidthDelta
             if (jexc != 0) {
@@ -150,12 +153,15 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
     return 0
     }
             return l_image
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

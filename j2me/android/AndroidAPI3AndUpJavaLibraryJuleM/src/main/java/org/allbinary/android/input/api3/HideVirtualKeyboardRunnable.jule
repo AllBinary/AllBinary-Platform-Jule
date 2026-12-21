@@ -66,7 +66,7 @@ fn HideVirtualKeyboardRunnable__m_run_0(this: i64): i64 {
     }
             mut l_viewCompositeInterface := i64(HideVirtualKeyboardRunnable__uget_activity(this))
             _ = l_viewCompositeInterface
-            if jt(jb(l_viewCompositeInterface == 0)) {
+            if jr_test(jb(l_viewCompositeInterface == 0)) {
                 ForcedLogUtil__s_log_2__hSO(jr_str("Activity Null"), this)
                 if (jexc != 0) {
     break
@@ -77,13 +77,16 @@ fn HideVirtualKeyboardRunnable__m_run_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getWindowToken_0(l_view) == 0)) {
+            if jr_test(jb(jm_getWindowToken_0(l_view) == 0)) {
                 jm_putF_3__hSOS(HideVirtualKeyboardRunnable__uget_logUtil(this), jr_str("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window"), this, jgetf_RUN(l_commonStrings))
                 if (jexc != 0) {
     break
     }
                 return 0
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_token := i64(jm_getWindowToken_0(l_view))
             _ = l_token
             if (jexc != 0) {

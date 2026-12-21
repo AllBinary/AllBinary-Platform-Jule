@@ -84,27 +84,30 @@ fn RuntimeEnvironmentVariables__m_get_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0)) {
-                l_process = jm_exec_1__hS(Runtime__s_getRuntime_0(), l_linuxCommand)
+            if jr_test(jb(jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0)) {
+                l_process = jr_keep(l_process, jm_exec_1__hS(Runtime__s_getRuntime_0(), l_linuxCommand))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0)) {
-                l_process = jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand)
+            } else if jr_test(jb(jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0)) {
+                l_process = jr_keep(l_process, jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) == 0)) {
-                l_process = jm_exec_1__hS(Runtime__s_getRuntime_0(), l_solarisCommand)
+            } else if jr_test(jb(jm_compareTo_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) == 0)) {
+                l_process = jr_keep(l_process, jm_exec_1__hS(Runtime__s_getRuntime_0(), l_solarisCommand))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_0())
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_processInputStreamReader := i64(InputStreamReader__new_1(jm_getInputStream_0(l_process)))
             _ = l_processInputStreamReader
             if (jexc != 0) {
@@ -117,7 +120,7 @@ fn RuntimeEnvironmentVariables__m_get_0(this: i64): i64 {
     }
             mut l_keyValuePair := i64(0)
             _ = l_keyValuePair
-            for jt(jb((jasg(&l_keyValuePair, jm_readLine_0(l_bufferedReader))) != 0)) {
+            for jr_test(jb((jasg(&l_keyValuePair, jm_readLine_0(l_bufferedReader))) != 0)) {
                 mut l_index := i64(String__m_indexOfChar_1(l_keyValuePair, 61))
                 _ = l_index
                 if (jexc != 0) {
@@ -147,12 +150,15 @@ fn RuntimeEnvironmentVariables__m_get_0(this: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("get()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -162,18 +168,26 @@ _ = l_e
 }
 fn RuntimeEnvironmentVariables__m_getTempDir_0(this: i64): i64 {
         for {
-            return System__s_getProperty_1__hS(jr_str("java.io.tmpdir"))
+            mut jret_N73817 := i64(System__s_getProperty_1__hS(jr_str("java.io.tmpdir")))
+_ = jret_N73817
+if (jexc != 0) {
+    break
+    }
+return jret_N73817
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getTempDir()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -183,18 +197,26 @@ _ = l_e
 }
 fn RuntimeEnvironmentVariables__m_getLibraryPath_0(this: i64): i64 {
         for {
-            return System__s_getProperty_1__hS(jr_str("java.library.path"))
+            mut jret_N74057 := i64(System__s_getProperty_1__hS(jr_str("java.library.path")))
+_ = jret_N74057
+if (jexc != 0) {
+    break
+    }
+return jret_N74057
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getLibraryPath()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -204,18 +226,26 @@ _ = l_e
 }
 fn RuntimeEnvironmentVariables__m_getClassPath_0(this: i64): i64 {
         for {
-            return System__s_getProperty_1__hS(jr_str("java.class.path"))
+            mut jret_N74297 := i64(System__s_getProperty_1__hS(jr_str("java.class.path")))
+_ = jret_N74297
+if (jexc != 0) {
+    break
+    }
+return jret_N74297
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getClassPath()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -242,12 +272,15 @@ fn RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS(this: i64, p_libPath: 
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("updateLibraryPath()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -256,18 +289,26 @@ _ = l_e
 }
 fn RuntimeEnvironmentVariables__m_getUserHome_0(this: i64): i64 {
         for {
-            return System__s_getProperty_1__hS(jr_str("user.home"))
+            mut jret_N74863 := i64(System__s_getProperty_1__hS(jr_str("user.home")))
+_ = jret_N74863
+if (jexc != 0) {
+    break
+    }
+return jret_N74863
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getUserHome()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -277,18 +318,26 @@ _ = l_e
 }
 fn RuntimeEnvironmentVariables__m_getUserDir_0(this: i64): i64 {
         for {
-            return System__s_getProperty_1__hS(jr_str("user.dir"))
+            mut jret_N75103 := i64(System__s_getProperty_1__hS(jr_str("user.dir")))
+_ = jret_N75103
+if (jexc != 0) {
+    break
+    }
+return jret_N75103
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getUserDir()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -304,12 +353,15 @@ fn RuntimeEnvironmentVariables__m_set_0(this: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("get()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -341,39 +393,45 @@ fn RuntimeEnvironmentVariables__m_setVariable_2__pSS(this: i64, p_var: i64, p_va
     }
             mut l_windowsCommand := i64(jr_concat(jr_concat(jr_concat(jr_str("cmd.exe /c set"), l_var), jr_str("=")), l_val))
             _ = l_windowsCommand
-            if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0)) {
                 jthrow(Exception__new_0())
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0)) {
-                l_process = jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand)
+            } else if jr_test(jb(jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0)) {
+                l_process = jr_keep(l_process, jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) == 0)) {
+            } else if jr_test(jb(jm_compareTo_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) == 0)) {
                 jthrow(Exception__new_0())
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_0())
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("setVariable()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0

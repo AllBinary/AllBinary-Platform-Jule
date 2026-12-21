@@ -238,12 +238,15 @@ fn GenericProfileActionsJPanel__m_setModel_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getSize_0(jm_getListModel_0(l_defaultListModelHelper)) > 0)) {
+        if jr_test(jb(jm_getSize_0(jm_getListModel_0(l_defaultListModelHelper)) > 0)) {
             jm_setModel_1__hU(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this), jm_getListModel_0(l_defaultListModelHelper))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GenericProfileActionsJPanel__m_saveJButtonActionPerformed_1__pO__xActionEvent(this: i64, p_evt: i64): i64 {
@@ -277,7 +280,7 @@ fn GenericProfileActionsJPanel__m_updateProfileActionUI_1__pS(this: i64, p_profi
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_profileActionNameString != 0)) {
+        if jr_test(jb(l_profileActionNameString != 0)) {
             mut l_genericProfileAction := i64(jm_getAction_1__hS(jm_getGenericProfileActions_0(this), l_profileActionNameString))
             _ = l_genericProfileAction
             if (jexc != 0) {
@@ -401,14 +404,14 @@ fn GenericProfileActionsJPanel__m_deleteActionJButtonActionPerformed_1__pO__xAct
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N84851 := true
-_ = jfirst_N84851
+                mut jfirst_N84898 := true
+_ = jfirst_N84898
                 for {
-                    if (!jfirst_N84851) {
+                    if (!jfirst_N84898) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N84851 = false
-                    if (!jt(jb(l_index < jr_alen(l_anyType)))) {
+                    jfirst_N84898 = false
+                    if (!jr_test(jb(l_index < jr_alen(l_anyType)))) {
                         break
                     }
                 mut l_nextSelectedValueString := i64(jr_aget(l_anyType, l_index))
@@ -450,16 +453,16 @@ fn GenericProfileActionsJPanel__m_selectFirstElement_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getSize_0(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this))) > 0)) {
+        if jr_test(jb(jm_getSize_0(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this))) > 0)) {
             jm_setSelectedValue_2__hUZ(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this), jm_getElementAt_1__hI(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this)), 0), 1)
             if (jexc != 0) {
     return 0
     }
-            jm_updateProfileActionUI_1__hO__xString(this, jm_getElementAt_1__hI(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this)), 0))
+            jm_updateProfileActionUI_1__hS(this, jm_getElementAt_1__hI(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this)), 0))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_removeAll_0(GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this))
             if (jexc != 0) {
     return 0
@@ -469,6 +472,9 @@ fn GenericProfileActionsJPanel__m_selectFirstElement_0(this: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GenericProfileActionsJPanel__m_getGenericProfileActionJPanel_0(this: i64): i64 {

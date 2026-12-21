@@ -177,7 +177,7 @@ fn CanvasDom__init_1(this: i64, p_canvasNode: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_compareTo_1__hS(l_name, CanvasDom__sget_FRAME()) == 0)) {
+        if jr_test(jb(jm_compareTo_1__hS(l_name, CanvasDom__sget_FRAME()) == 0)) {
             CanvasDom__uset_graphicItemHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     return 0
@@ -331,18 +331,21 @@ fn CanvasDom__init_1(this: i64, p_canvasNode: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_graphicItemNodeList != 0)) {
+            if jr_test(jb(l_graphicItemNodeList != 0)) {
                 CanvasDom__uset_graphicItemHashMap(this, jm_getInstance_1__hO__xBasicArrayList(GraphicItemFactory__s_getInstance_0(), l_graphicItemNodeList))
                 if (jexc != 0) {
     return 0
     }
             }
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_concat(jr_str("Frame Element Not Found but Found: "), l_name)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CanvasDom__new_1(p_canvasNode: i64): i64 {
@@ -590,7 +593,7 @@ fn CanvasDom__m_toDom_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        mut l_widthNode := i64(jm_createElement_1__hU(l_document, jgetf_WIDTH(CanvasDom__uget_graphicsStrings(this))))
+        mut l_widthNode := i64(jm_createElement_1__hS(l_document, jgetf_WIDTH(CanvasDom__uget_graphicsStrings(this))))
         _ = l_widthNode
         if (jexc != 0) {
     return 0
@@ -608,7 +611,7 @@ fn CanvasDom__m_toDom_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        mut l_heightNode := i64(jm_createElement_1__hU(l_document, jgetf_HEIGHT(CanvasDom__uget_graphicsStrings(this))))
+        mut l_heightNode := i64(jm_createElement_1__hS(l_document, jgetf_HEIGHT(CanvasDom__uget_graphicsStrings(this))))
         _ = l_heightNode
         if (jexc != 0) {
     return 0
@@ -661,14 +664,14 @@ fn CanvasDom__m_toDom_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N83977 := true
-_ = jfirst_N83977
+            mut jfirst_N84061 := true
+_ = jfirst_N84061
             for {
-                if (!jfirst_N83977) {
+                if (!jfirst_N84061) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N83977 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N84061 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_item := i64(jm_get_1__hO(CanvasDom__uget_graphicItemHashMap(this), jr_aget(l_graphicItemArray, l_index)))
@@ -676,14 +679,20 @@ _ = jfirst_N83977
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0())) {
-                if jt(jm_isValid_0(l_item)) {
+            if jr_test(jb(jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0())) {
+                if jr_test(jm_isValid_0(l_item)) {
                     jm_appendChild_1__hU(l_graphicItemNode, jm_toDom_1__hO(l_item, this))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

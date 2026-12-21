@@ -72,7 +72,7 @@ fn NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO__xAllBinaryLaye
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(jm_getColumn_0(l_geographicMapCellPosition) > 0)) && jt(jb(jm_getColumn_0(l_geographicMapCellPosition) < l_maxColumns)))) {
+        if jr_test(jb(jt(jb(jm_getColumn_0(l_geographicMapCellPosition) > 0)) && jt(jb(jm_getColumn_0(l_geographicMapCellPosition) < l_maxColumns)))) {
             mut l_nextTerrainGeographicMapCellPosition := i64(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
             _ = l_nextTerrainGeographicMapCellPosition
             mut l_geographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0)))
@@ -80,17 +80,20 @@ fn NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO__xAllBinaryLaye
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_direction == jgetf_LEFT(DirectionFactory__s_getInstance_0()))) {
+            if jr_test(jb(l_direction == jgetf_LEFT(DirectionFactory__s_getInstance_0()))) {
                 l_nextTerrainGeographicMapCellPosition = jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_geographicMapCellPosition) - 1), jm_getRow_0(l_geographicMapCellPosition))
                 if (jexc != 0) {
     return 0
     }
-            } else if jt(jb(l_direction == jgetf_RIGHT(DirectionFactory__s_getInstance_0()))) {
+            } else if jr_test(jb(l_direction == jgetf_RIGHT(DirectionFactory__s_getInstance_0()))) {
                 l_nextTerrainGeographicMapCellPosition = jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_geographicMapCellPosition) + 1), jm_getRow_0(l_geographicMapCellPosition))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(NonPlayerTopViewCharacterBehavior__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_nextTerrainGeographicMapCellPosition)
             if (jexc != 0) {
     return 0
@@ -100,7 +103,7 @@ fn NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO__xAllBinaryLaye
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(l_hasSolidBlock)) {
+            if jr_test(jnot(l_hasSolidBlock)) {
                 mut l_terrainEvent := i64(jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0(), NonPlayerTopViewCharacterBehavior__uget_CLIFF(this)))
                 _ = l_terrainEvent
                 if (jexc != 0) {
@@ -112,6 +115,9 @@ fn NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO__xAllBinaryLaye
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII__xAllBinaryLayer_BasicGeographicMapA_int_int(this: i64, p_layer: i64, p_geographicMapInterfaceArray: i64, p_x: i64, p_y: i64): i64 {

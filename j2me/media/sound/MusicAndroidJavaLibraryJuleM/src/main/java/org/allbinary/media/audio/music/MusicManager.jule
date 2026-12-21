@@ -114,7 +114,7 @@ fn MusicManager__m_nextSong_3__pOII__xSound_int_int(this: i64, p_nextSongSound: 
     _ = l_leftVolume
     mut l_rightVolume := i64(p_rightVolume)
     _ = l_rightVolume
-        if jt(jb(l_nextSongSound == 0)) {
+        if jr_test(jb(l_nextSongSound == 0)) {
             l_nextSongSound = NoSound__s_getInstance_0()
             if (jexc != 0) {
     return 0
@@ -134,36 +134,48 @@ fn MusicManager__m_reset_0(this: i64): i64 {
     return 0
 }
 fn MusicManager__m_process_0(this: i64): i64 {
-        if jt(jb(jm_size_0(MusicManager__uget_songList(this)) == 0)) {
+        if jr_test(jb(jm_size_0(MusicManager__uget_songList(this)) == 0)) {
             return 0
         }
-        if jt(jm_isTime_1__hL(MusicManager__uget_timeDelayHelper(this), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_isTime_1__hL(MusicManager__uget_timeDelayHelper(this), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this)))) {
             jm_startNewSong_0(this)
             if (jexc != 0) {
     return 0
     }
             return 0
         }
-        if jt(jm_isTime_1__hL(MusicManager__uget_timeDelayHelper2(this), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this)))) {
-            if jt(jm_isServiceRunning_1__hS(MusicManager__uget_androidServicesUtil(this), jm_getName_0(MusicManager__uget_musicServiceClass(this)))) {
-            } else {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jm_isTime_1__hL(MusicManager__uget_timeDelayHelper2(this), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this)))) {
+            if jr_test(jm_isServiceRunning_1__hS(MusicManager__uget_androidServicesUtil(this), jm_getName_0(MusicManager__uget_musicServiceClass(this)))) {
+            } else if jexc == 0 {
                 jm_startNewSong_0(this)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MusicManager__m_show_0(this: i64): i64 {
         {
             mut l_index := i64(jm_size_0(MusicManager__uget_songList(this)))
         _ = l_index
-            mut jfirst_N72818 := true
-_ = jfirst_N72818
+            mut jfirst_N72838 := true
+_ = jfirst_N72838
             for {
-                jfirst_N72818 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                jfirst_N72838 = false
+                if (!jr_test(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
             mut l_sound := i64(jm_get_1__hI(MusicManager__uget_songList(this), l_index))
@@ -193,18 +205,21 @@ fn MusicManager__m_startNewSong_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(MusicManager__uget_nextSongSound(this) == NoSound__s_getInstance_0())) {
+            if jr_test(jb(MusicManager__uget_nextSongSound(this) == NoSound__s_getInstance_0())) {
                 MusicManager__uset_currentSongSound(this, jm_getRandom_1__hO(MusicManager__uget_basicArrayListUtil(this), MusicManager__uget_songList(this)))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 MusicManager__uset_currentSongSound(this, MusicManager__uget_nextSongSound(this))
                 MusicManager__uset_nextSongSound(this, NoSound__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             mut l_duration := i64(jm_getDuration_0(MusicManager__uget_currentSongSound(this)))
             _ = l_duration
             if (jexc != 0) {
@@ -242,12 +257,15 @@ _ = l_e
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(MusicManager__uget_currentSongSound(this) != 0)) {
+            if jr_test(jb(MusicManager__uget_currentSongSound(this) != 0)) {
                 l_resource = jm_getResource_0(MusicManager__uget_currentSongSound(this))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             PreLogUtil__s_putOE_4__hSOSU(jr_concat(jgetf_EXCEPTION_LABEL(MusicManager__uget_commonStrings(this)), l_resource), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
@@ -297,7 +315,7 @@ fn MusicManager__s_resume_2__pOO(p_activity: i64, p_musicServiceClass: i64): i64
     _ = l_activity
     mut l_musicServiceClass := i64(p_musicServiceClass)
     _ = l_musicServiceClass
-        if jt(jm_isServiceRunning_1__hS(AndroidServicesUtil__s_getInstance_0(), jm_getName_0(l_musicServiceClass))) {
+        if jr_test(jm_isServiceRunning_1__hS(AndroidServicesUtil__s_getInstance_0(), jm_getName_0(l_musicServiceClass))) {
             mut l_commonStateStrings := i64(CommonStateStrings__s_getInstance_0())
             _ = l_commonStateStrings
             if (jexc != 0) {
@@ -317,6 +335,9 @@ fn MusicManager__s_resume_2__pOO(p_activity: i64, p_musicServiceClass: i64): i64
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

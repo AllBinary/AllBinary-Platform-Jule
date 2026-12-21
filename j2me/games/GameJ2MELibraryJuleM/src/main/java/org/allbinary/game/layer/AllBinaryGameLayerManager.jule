@@ -55,12 +55,15 @@ fn AllBinaryGameLayerManager__initFields(this: i64): i64 {
 }
 fn AllBinaryGameLayerManager__s_getNullInstance_0(): i64 {
     AllBinaryGameLayerManager__clinit()
-        if jt(jb(AllBinaryGameLayerManager__sget_NULL_ALLBINARY_LAYER_MANAGER() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(AllBinaryGameLayerManager__sget_NULL_ALLBINARY_LAYER_MANAGER() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             AllBinaryGameLayerManager__sset_NULL_ALLBINARY_LAYER_MANAGER(AllBinaryGameLayerManager__new_3(jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()), GameInfo__sget_NONE()))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return AllBinaryGameLayerManager__sget_NULL_ALLBINARY_LAYER_MANAGER()
 }
 fn AllBinaryGameLayerManager__init_3(this: i64, p_backgroundBasicColor: i64, p_foregroundBasicColor: i64, p_gameInfo: i64): i64 {
@@ -157,14 +160,14 @@ fn AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO__xBasicArrayList(thi
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71331 := true
-_ = jfirst_N71331
+            mut jfirst_N71348 := true
+_ = jfirst_N71348
             for {
-                if (!jfirst_N71331) {
+                if (!jfirst_N71348) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71331 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71348 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(l_layerProcessorInterfaceArray, l_index, jr_aget(jgetf_objectArray(l_list), l_index))

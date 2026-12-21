@@ -94,14 +94,14 @@ fn DropCellPositionHistory__m_addAll_2__pOO__xBasicArrayList_AllBinaryLayer(this
         {
             mut l_index := i64(ji(jm_size_0(l_list) - 1))
         _ = l_index
-            mut jfirst_N69171 := true
-_ = jfirst_N69171
+            mut jfirst_N69179 := true
+_ = jfirst_N69179
             for {
-                if (!jfirst_N69171) {
+                if (!jfirst_N69179) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69171 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N69179 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             jm_add_2__hOO__xCellPosition_AllBinaryLayer(this, jm_get_1__hI(l_list, l_index), l_layerInterface)
@@ -123,7 +123,7 @@ fn DropCellPositionHistory__m_remove_1__pO__xCellPosition(this: i64, p_cellPosit
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_index >= 0)) {
+        if jr_test(jb(l_index >= 0)) {
             jm_removeAt_1__hI(DropCellPositionHistory__uget_positionList(this), l_index)
             if (jexc != 0) {
     return 0
@@ -140,12 +140,12 @@ fn DropCellPositionHistory__m_removeAll_1__pO__xAllBinaryLayer(this: i64, p_laye
     _ = l_layerInterface
         mut l_index := i64(0)
         _ = l_index
-        for jt(jb(l_index != (-1))) {
+        for jr_test(jb(l_index != (-1))) {
             l_index = jm_indexOf_1__hO__xAllBinaryLayer(DropCellPositionHistory__uget_layerList(this), l_layerInterface)
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_index >= 0)) {
+            if jr_test(jb(l_index >= 0)) {
                 jm_removeAt_1__hI(DropCellPositionHistory__uget_positionList(this), l_index)
                 if (jexc != 0) {
     break
@@ -183,19 +183,22 @@ fn DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList(thi
         {
             mut l_index := i64(ji(jm_size_0(l_list) - 1))
         _ = l_index
-            mut jfirst_N70017 := true
-_ = jfirst_N70017
+            mut jfirst_N70048 := true
+_ = jfirst_N70048
             for {
-                if (!jfirst_N70017) {
+                if (!jfirst_N70048) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N70017 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N70048 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
-            if jt(jm_isCellPositionWithDrop_1__hO__xCellPosition(this, jm_get_1__hI(l_list, l_index))) {
+            if jr_test(jm_isCellPositionWithDrop_1__hO__xCellPosition(this, jm_get_1__hI(l_list, l_index))) {
                 return 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -211,23 +214,26 @@ fn DropCellPositionHistory__m_getCellPositionWithDrop_1__pO__xBasicArrayList(thi
         {
             mut l_index := i64(ji(jm_size_0(l_list) - 1))
         _ = l_index
-            mut jfirst_N70268 := true
-_ = jfirst_N70268
+            mut jfirst_N70307 := true
+_ = jfirst_N70307
             for {
-                if (!jfirst_N70268) {
+                if (!jfirst_N70307) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N70268 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N70307 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             l_cellPosition = jm_get_1__hI(l_list, l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jm_isCellPositionWithDrop_1__hO__xCellPosition(this, l_cellPosition)) {
+            if jr_test(jm_isCellPositionWithDrop_1__hO__xCellPosition(this, l_cellPosition)) {
                 return l_cellPosition
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -243,7 +249,7 @@ fn DropCellPositionHistory__m_getLayerInterface_1__pO__xCellPosition(this: i64, 
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_index >= 0)) {
+        if jr_test(jb(l_index >= 0)) {
             return jm_get_1__hI(DropCellPositionHistory__uget_layerList(this), l_index)
         } else {
             return AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()

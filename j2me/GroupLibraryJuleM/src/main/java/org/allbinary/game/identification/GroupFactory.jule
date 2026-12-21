@@ -127,14 +127,14 @@ fn GroupFactory__m_init_2__pIA__xshort_StringA(this: i64, p_groups: i64, p_nameA
     }
         mut l_name := i64(0)
         _ = l_name
-        for jt(jb(l_size < l_groups)) {
+        for jr_test(jb(l_size < l_groups)) {
             l_name = jgetf_EMPTY_STRING(l_stringUtil)
-            if jt(jb(l_size < jr_alen(l_nameArray))) {
+            if jr_test(jb(l_size < jr_alen(l_nameArray))) {
                 l_name = jr_aget(l_nameArray, l_size)
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
     break
@@ -144,6 +144,9 @@ fn GroupFactory__m_init_2__pIA__xshort_StringA(this: i64, p_groups: i64, p_nameA
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_add_1__hO__xGroup(GroupFactory__uget_list(this), Group__new_2(l_name, jr_i16((ji(l_size + 3)))))
             if (jexc != 0) {
     break

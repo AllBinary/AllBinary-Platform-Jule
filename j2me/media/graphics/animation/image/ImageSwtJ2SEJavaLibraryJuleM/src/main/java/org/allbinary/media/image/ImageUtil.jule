@@ -132,14 +132,14 @@ fn ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolean(this
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N101604 := true
-_ = jfirst_N101604
+            mut jfirst_N101980 := true
+_ = jfirst_N101980
             for {
-                if (!jfirst_N101604) {
+                if (!jfirst_N101980) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N101604 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N101980 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
@@ -186,14 +186,14 @@ fn ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boolean(t
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N102279 := true
-_ = jfirst_N102279
+            mut jfirst_N102684 := true
+_ = jfirst_N102684
             for {
-                if (!jfirst_N102279) {
+                if (!jfirst_N102684) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N102279 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N102684 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
@@ -238,14 +238,14 @@ fn ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_boolea
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N102882 := true
-_ = jfirst_N102882
+            mut jfirst_N103314 := true
+_ = jfirst_N103314
             for {
-                if (!jfirst_N102882) {
+                if (!jfirst_N103314) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N102882 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N103314 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(l_scaledBufferedImageArray, l_index, jm_createBufferedImage5_4__hOIIZ(this, jr_aget(l_bufferedImageArray, l_index), l_width, l_height, l_scale))
@@ -305,13 +305,19 @@ fn ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolea
         _ = l_d_newHeight
         mut l_widthRatio := i64(jd2f(jd(jf(l_d_newWidth) / jf(l_width))))
         _ = l_widthRatio
+        if (jexc != 0) {
+    return 0
+    }
         mut l_heightRatio := i64(jd2f(jd(jf(l_d_newHeight) / jf(l_height))))
         _ = l_heightRatio
+        if (jexc != 0) {
+    return 0
+    }
         mut l_ratioX := i64(jd(1.0))
         _ = l_ratioX
         mut l_ratioY := i64(jd(1.0))
         _ = l_ratioY
-        if jt(l_scale) {
+        if jr_test(l_scale) {
             l_ratioX = l_widthRatio
             l_ratioY = l_heightRatio
         }
@@ -323,7 +329,7 @@ fn ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolea
         _ = l_dx
         mut l_dy := i64(jd(0.0))
         _ = l_dy
-        if jt(jb(jt(jnot(l_scale)) && jt(l_allowTranslate))) {
+        if jr_test(jb(jt(jnot(l_scale)) && jt(l_allowTranslate))) {
             l_dx = jd2f(jd(jf((jd2f(jd(jf(jd2f(jl2d(l_newWidth))) - jf(l_width))))) / jf(jd(2.0))))
             l_dy = jd2f(jd(jf((jd2f(jd(jf(jd2f(jl2d(l_newHeight))) - jf(l_height))))) / jf(jd(2.0))))
             jm_putF_3__hSOS(ImageUtil__uget_logUtil(this), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(StringMaker__new_0(), jr_str("Translate dx: ")), l_dx), jr_str(" dy: ")), l_dy)), this, ImageUtil__uget_CREATE_BUFFERED_IMAGE(this))
@@ -366,7 +372,7 @@ fn ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolea
         if (jexc != 0) {
     return 0
     }
-        jm_drawImage_9__hOIIUUIIII(l_gc, l_bufferedImage, 0, 0, jgetf_width(jm_getBounds_0(l_bufferedImage)), jgetf_height(jm_getBounds_0(l_bufferedImage)), 0, 0, l_newWidth, l_newHeight)
+        jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int(l_gc, l_bufferedImage, 0, 0, jgetf_width(jm_getBounds_0(l_bufferedImage)), jgetf_height(jm_getBounds_0(l_bufferedImage)), 0, 0, l_newWidth, l_newHeight)
         if (jexc != 0) {
     return 0
     }
@@ -487,7 +493,7 @@ fn ImageUtil_1__m_paintControl_1__pO__xPaintEvent(this: i64, p_event: i64): i64 
                 if (jexc != 0) {
     return 0
     }
-                jm_translate_2__hII(l_affineTransform, ImageUtil_1__uget_c_dx(this), ImageUtil_1__uget_c_dy(this))
+                jm_translate_2__hDD(l_affineTransform, jd2f(jl2d(ImageUtil_1__uget_c_dx(this))), jd2f(jl2d(ImageUtil_1__uget_c_dy(this))))
                 if (jexc != 0) {
     return 0
     }
@@ -499,7 +505,7 @@ fn ImageUtil_1__m_paintControl_1__pO__xPaintEvent(this: i64, p_event: i64): i64 
                 if (jexc != 0) {
     return 0
     }
-                jm_drawImage_9__hOIIUUIIII(l_gc, ImageUtil_1__uget_c_image(this), 0, 0, jgetf_width(jm_getBounds_0(ImageUtil_1__uget_c_image(this))), jgetf_height(jm_getBounds_0(ImageUtil_1__uget_c_image(this))), 0, 0, ImageUtil_1__uget_c_width(this), ImageUtil_1__uget_c_height(this))
+                jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int(l_gc, ImageUtil_1__uget_c_image(this), 0, 0, jgetf_width(jm_getBounds_0(ImageUtil_1__uget_c_image(this))), jgetf_height(jm_getBounds_0(ImageUtil_1__uget_c_image(this))), 0, 0, ImageUtil_1__uget_c_width(this), ImageUtil_1__uget_c_height(this))
                 if (jexc != 0) {
     return 0
     }

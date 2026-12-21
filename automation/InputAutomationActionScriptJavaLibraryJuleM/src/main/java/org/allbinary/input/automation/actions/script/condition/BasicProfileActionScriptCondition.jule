@@ -53,14 +53,14 @@ fn BasicProfileActionScriptCondition__init_2(this: i64, p_label: i64, p_node: i6
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N79449 := true
-_ = jfirst_N79449
+            mut jfirst_N79450 := true
+_ = jfirst_N79450
             for {
-                if (!jfirst_N79449) {
+                if (!jfirst_N79450) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N79449 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N79450 = false
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                     break
                 }
             mut l_actionItemNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -68,24 +68,30 @@ _ = jfirst_N79449
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getNodeType_0(l_actionItemNode) == Node__sget_ELEMENT_NODE())) {
-                if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_actionItemNode), GenericProfileActionScriptConditionData__sget_NAME()) == 0)) {
+            if jr_test(jb(jm_getNodeType_0(l_actionItemNode) == Node__sget_ELEMENT_NODE())) {
+                if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_actionItemNode), GenericProfileActionScriptConditionData__sget_NAME()) == 0)) {
                     jm_addCondition_1__hU(this, ProfileActionScriptConditionFactory__s_getInstance_1__hO__xNode(l_actionItemNode))
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_actionItemNode), GenericProfileActionScriptInputData__sget_NAME()) == 0)) {
+                } else if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_actionItemNode), GenericProfileActionScriptInputData__sget_NAME()) == 0)) {
                     jm_addProcessor_1__hU(this, ProfileActionScriptInputFactory__s_getInstance_1__hO__xNode(l_actionItemNode))
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_actionItemNode), GenericProfileActionScriptOutputData__sget_NAME()) == 0)) {
+                } else if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_actionItemNode), GenericProfileActionScriptOutputData__sget_NAME()) == 0)) {
                     jm_addProcessor_1__hU(this, ProfileActionScriptOutputFactory__s_getInstance_1__hO__xNode(l_actionItemNode))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -114,14 +120,14 @@ fn BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO__xNode(this: i64
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N80074 := true
-_ = jfirst_N80074
+            mut jfirst_N80088 := true
+_ = jfirst_N80088
             for {
-                if (!jfirst_N80074) {
+                if (!jfirst_N80088) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N80074 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N80088 = false
+                if (!jr_test(jb(l_index < jm_getLength_0(l_nodeList)))) {
                     break
                 }
             mut l_processorActionItemNode := i64(jm_item_1__hI(l_nodeList, l_index))
@@ -129,17 +135,20 @@ _ = jfirst_N80074
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_processorActionItemNode), GenericProfileActionScriptInputData__sget_NAME()) == 0)) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_processorActionItemNode), GenericProfileActionScriptInputData__sget_NAME()) == 0)) {
                 jm_addProcessor_1__hU(this, ProfileActionScriptInputFactory__s_getInstance_1__hO__xNode(l_processorActionItemNode))
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_processorActionItemNode), GenericProfileActionScriptOutputData__sget_NAME()) == 0)) {
+            } else if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_processorActionItemNode), GenericProfileActionScriptOutputData__sget_NAME()) == 0)) {
                 jm_addProcessor_1__hU(this, ProfileActionScriptOutputFactory__s_getInstance_1__hO__xNode(l_processorActionItemNode))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -398,14 +407,14 @@ fn BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument(this: i64, p_
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N82561 := true
-_ = jfirst_N82561
+            mut jfirst_N82606 := true
+_ = jfirst_N82606
             for {
-                if (!jfirst_N82561) {
+                if (!jfirst_N82606) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N82561 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N82606 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_profileActionConditionInterface := i64(jm_get_1__hI(l_profileActionConditionInterfaceVector, l_index))
@@ -435,14 +444,14 @@ _ = jfirst_N82561
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N82842 := true
-_ = jfirst_N82842
+            mut jfirst_N82894 := true
+_ = jfirst_N82894
             for {
-                if (!jfirst_N82842) {
+                if (!jfirst_N82894) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N82842 = false
-                if (!jt(jb(l_index < l_size2))) {
+                jfirst_N82894 = false
+                if (!jr_test(jb(l_index < l_size2))) {
                     break
                 }
             mut l_profileActionProcessorInterface := i64(jm_get_1__hI(l_profileActionProcessorInterfaceVector, l_index))
@@ -478,8 +487,8 @@ fn BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent(this
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_DELETE(this)) == 0)) {
-                if jt(jb(jisa(jclass(jm_getParent_0(this)), jcid_ProfileActionScriptNodeInterface))) {
+            if jr_test(jb(jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_DELETE(this)) == 0)) {
+                if jr_test(jb(jisa(jclass(jm_getParent_0(this)), jcid_ProfileActionScriptNodeInterface))) {
                     mut l_profileActionScriptNodeInterface := i64(jm_getParent_0(this))
                     _ = l_profileActionScriptNodeInterface
                     if (jexc != 0) {
@@ -494,7 +503,10 @@ fn BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent(this
     break
     }
                 }
-            } else if jt(jb(jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_COLOR_AT(this)) == 0)) {
+                if (jexc != 0) {
+    break
+    }
+            } else if jr_test(jb(jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_COLOR_AT(this)) == 0)) {
                 jm_addCondition_1__hO__xColorAtActionScriptCondition(this, ColorAtActionScriptCondition__new_0())
                 if (jexc != 0) {
     break
@@ -503,7 +515,7 @@ fn BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent(this
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_ALWAYS(this)) == 0)) {
+            } else if jr_test(jb(jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_ALWAYS(this)) == 0)) {
                 jm_addCondition_1__hO__xAlwaysActionScriptCondition(this, AlwaysActionScriptCondition__new_0())
                 if (jexc != 0) {
     break
@@ -512,7 +524,7 @@ fn BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent(this
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_TIME_INTERVAL(this)) == 0)) {
+            } else if jr_test(jb(jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_TIME_INTERVAL(this)) == 0)) {
                 jm_addCondition_1__hO__xTimeIntervalActionScriptCondition(this, TimeIntervalActionScriptCondition__new_0())
                 if (jexc != 0) {
     break
@@ -521,7 +533,7 @@ fn BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent(this
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_KEY_INPUT(this)) == 0)) {
+            } else if jr_test(jb(jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_KEY_INPUT(this)) == 0)) {
                 jm_addProcessor_1__hO__xKeyboardActionScriptInput(this, KeyboardActionScriptInput__new_0())
                 if (jexc != 0) {
     break
@@ -530,7 +542,7 @@ fn BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent(this
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_MOUSE_INPUT(this)) == 0)) {
+            } else if jr_test(jb(jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_MOUSE_INPUT(this)) == 0)) {
                 jm_addProcessor_1__hO__xMouseActionScriptInput(this, MouseActionScriptInput__new_0())
                 if (jexc != 0) {
     break
@@ -539,7 +551,7 @@ fn BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent(this
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_IMAGE_OUTPUT(this)) == 0)) {
+            } else if jr_test(jb(jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptCondition__uget_NEW_IMAGE_OUTPUT(this)) == 0)) {
                 jm_addProcessor_1__hO__xImageActionScriptOutput(this, ImageActionScriptOutput__new_0())
                 if (jexc != 0) {
     break
@@ -549,6 +561,9 @@ fn BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent(this
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -606,14 +621,14 @@ fn BasicProfileActionScriptCondition__m_shouldProcess_1__pO__xLong(this: i64, p_
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N84552 := true
-_ = jfirst_N84552
+            mut jfirst_N84640 := true
+_ = jfirst_N84640
             for {
-                if (!jfirst_N84552) {
+                if (!jfirst_N84640) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N84552 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N84640 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_profileActionScriptConditionInterface := i64(jm_get_1__hI(l_profileActionConditionInterfaceVector, l_index))
@@ -621,9 +636,12 @@ _ = jfirst_N84552
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_shouldProcess_1__hO__xLong(l_profileActionScriptConditionInterface, l_frame))) {
+            if jr_test(jnot(jm_shouldProcess_1__hO__xLong(l_profileActionScriptConditionInterface, l_frame))) {
                 return 0
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -651,14 +669,14 @@ fn BasicProfileActionScriptCondition__m_process_1__pO__xLong(this: i64, p_frame:
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N85027 := true
-_ = jfirst_N85027
+            mut jfirst_N85127 := true
+_ = jfirst_N85127
             for {
-                if (!jfirst_N85027) {
+                if (!jfirst_N85127) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N85027 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N85127 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_profileActionScriptProcessorInterface := i64(jm_get_1__hI(l_profileActionProcessorInterfaceVector, l_index))

@@ -107,14 +107,14 @@ fn HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationI
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N73311 := true
-_ = jfirst_N73311
+            mut jfirst_N73316 := true
+_ = jfirst_N73316
             for {
-                if (!jfirst_N73311) {
+                if (!jfirst_N73316) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73311 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N73316 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_integer := i64(jr_aget(jgetf_objectArray(HighScoreNamePersistanceSingleton__uget_nameBasicArrayList(this)), l_index))
@@ -156,7 +156,7 @@ fn HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInt
             if (jexc != 0) {
     break
     }
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1)
+            l_recordStore = jr_keep(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
             if (jexc != 0) {
     break
     }
@@ -176,10 +176,10 @@ _ = l_e
     }
         }
         {
-            mut jsave_N73759 := i64(jexc)
-_ = jsave_N73759
+            mut jsave_N73774 := i64(jexc)
+_ = jsave_N73774
             jexc = 0
-            if jt(jb(l_recordStore != 0)) {
+            if jr_test(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), this, jgetf_delete(HighScoreNamePersistanceSingleton__uget_commonStrings(this)))
                 if (jexc != 0) {
     return 0
@@ -190,7 +190,7 @@ _ = jsave_N73759
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N73759
+    jexc = jsave_N73774
     }
         }
         if (jexc != 0) {
@@ -209,10 +209,10 @@ fn HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterf
         mut l_recordStore := i64(NullRecordStore__sget_NULL_RECORD_STORE())
         _ = l_recordStore
         for {
-            if jt(jb(HighScoreNamePersistanceSingleton__uget_name(this) == jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))) {
+            if jr_test(jb(HighScoreNamePersistanceSingleton__uget_name(this) == jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))) {
                 mut l_LOADING_ID := i64(jr_str("Loading id: "))
                 _ = l_LOADING_ID
-                l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1)
+                l_recordStore = jr_keep(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
                 if (jexc != 0) {
     break
     }
@@ -232,7 +232,7 @@ fn HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterf
                 _ = l_byteArrayInputStream
                 mut l_inputStream := i64(0)
                 _ = l_inputStream
-                for jt(jm_hasNextElement_0(l_recordEnum)) {
+                for jr_test(jm_hasNextElement_0(l_recordEnum)) {
                     mut l_id := i64(jm_nextRecordId_0(l_recordEnum))
                     _ = l_id
                     if (jexc != 0) {
@@ -242,19 +242,19 @@ fn HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterf
                     if (jexc != 0) {
     break
     }
-                    l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(HighScoreNamePersistanceSingleton__uget_tsUtil(this), l_recordStore, l_id)
+                    l_recordAsBytes = jr_keep(l_recordAsBytes, jm_getRecord_2__hOI__xRecordStore_int(HighScoreNamePersistanceSingleton__uget_tsUtil(this), l_recordStore, l_id))
                     if (jexc != 0) {
     break
     }
-                    l_byteArrayInputStream = ByteArrayInputStream__new_1(l_recordAsBytes)
+                    l_byteArrayInputStream = jr_keep(l_byteArrayInputStream, ByteArrayInputStream__new_1(l_recordAsBytes))
                     if (jexc != 0) {
     break
     }
-                    l_inputStream = DataInputStream__new_1(l_byteArrayInputStream)
+                    l_inputStream = jr_keep(l_inputStream, DataInputStream__new_1(l_byteArrayInputStream))
                     if (jexc != 0) {
     break
     }
-                    for jt(jb(jm_available_0(l_inputStream) > 0)) {
+                    for jr_test(jb(jm_available_0(l_inputStream) > 0)) {
                         HighScoreNamePersistanceSingleton__uset_name(this, jm_readUTF_0(l_inputStream))
                         if (jexc != 0) {
     break
@@ -272,6 +272,9 @@ fn HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterf
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -288,11 +291,11 @@ _ = l_e
     }
         }
         {
-            mut jsave_N74306 := i64(jexc)
-_ = jsave_N74306
+            mut jsave_N74328 := i64(jexc)
+_ = jsave_N74328
             jexc = 0
             for {
-                if jt(jb(l_recordStore != 0)) {
+                if jr_test(jb(l_recordStore != 0)) {
                     PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), this, jgetf_LOAD(HighScoreNamePersistanceSingleton__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
@@ -317,7 +320,7 @@ _ = l_e
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N74306
+    jexc = jsave_N74328
     }
         }
         if (jexc != 0) {
@@ -339,7 +342,7 @@ fn HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInter
             if (jexc != 0) {
     break
     }
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1)
+            l_recordStore = jr_keep(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
             if (jexc != 0) {
     break
     }
@@ -379,11 +382,11 @@ _ = l_e
     }
         }
         {
-            mut jsave_N75715 := i64(jexc)
-_ = jsave_N75715
+            mut jsave_N75769 := i64(jexc)
+_ = jsave_N75769
             jexc = 0
             for {
-                if jt(jb(l_recordStore != 0)) {
+                if jr_test(jb(l_recordStore != 0)) {
                     PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), this, jgetf_SAVE(HighScoreNamePersistanceSingleton__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
@@ -408,7 +411,7 @@ _ = l_e
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N75715
+    jexc = jsave_N75769
     }
         }
         if (jexc != 0) {

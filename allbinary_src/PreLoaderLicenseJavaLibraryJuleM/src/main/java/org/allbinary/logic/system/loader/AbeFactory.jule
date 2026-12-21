@@ -74,18 +74,26 @@ fn AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String(this:
     mut l_className := i64(p_className)
     _ = l_className
         for {
-            return jm_newInstance_0(jm_getClass_2__hOS__xAbeClientInformationInterface_String(this, l_abeClientInformation, l_className))
+            mut jret_N70067 := i64(jm_newInstance_0(jm_getClass_2__hOS__xAbeClientInformationInterface_String(this, l_abeClientInformation, l_className)))
+_ = jret_N70067
+if (jexc != 0) {
+    break
+    }
+return jret_N70067
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jr_concat(jr_str("Failure for: "), l_className), this, jr_str("getInstance(classname)"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -94,12 +102,15 @@ _ = l_e
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jr_concat(jr_str("Failure for: "), l_className), this, jr_str("getInstance(classname)"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -124,7 +135,7 @@ fn AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_Cla
             if (jexc != 0) {
     break
     }
-            if jt(AbeFactory__uget_useCustomLoader(this)) {
+            if jr_test(AbeFactory__uget_useCustomLoader(this)) {
                 mut l_loader := i64(AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className)))
                 _ = l_loader
                 if (jexc != 0) {
@@ -135,30 +146,43 @@ fn AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_Cla
                 if (jexc != 0) {
     break
     }
-                l_constructor = jm_getConstructor_1__hA__xClassA(l_myClass, l_classes)
+                l_constructor = jr_keep(l_constructor, jm_getConstructor_1__hA__xClassA(l_myClass, l_classes))
                 if (jexc != 0) {
     break
     }
-                return jm_newInstance_1__hA__xAnyA(l_constructor, l_params)
-            } else {
+                mut jret_N70976 := i64(jm_newInstance_1__hA__xAnyA(l_constructor, l_params))
+_ = jret_N70976
+if (jexc != 0) {
+    break
+    }
+return jret_N70976
+            } else if jexc == 0 {
                 mut l_myClass := i64(jm_loadClass_1__hS(l_parent, l_className))
                 _ = l_myClass
                 if (jexc != 0) {
     break
     }
-                l_constructor = jm_getConstructor_1__hA__xClassA(l_myClass, l_classes)
+                l_constructor = jr_keep(l_constructor, jm_getConstructor_1__hA__xClassA(l_myClass, l_classes))
                 if (jexc != 0) {
     break
     }
-                return jm_newInstance_1__hA__xAnyA(l_constructor, l_params)
+                mut jret_N70742 := i64(jm_newInstance_1__hA__xAnyA(l_constructor, l_params))
+_ = jret_N70742
+if (jexc != 0) {
+    break
+    }
+return jret_N70742
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_stringBuffer := i64(StringMaker__new_0())
                 _ = l_stringBuffer
                 if (jexc != 0) {
@@ -185,6 +209,9 @@ _ = l_e
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -193,7 +220,7 @@ _ = l_e
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_stringBuffer := i64(StringMaker__new_0())
                 _ = l_stringBuffer
                 if (jexc != 0) {
@@ -220,6 +247,9 @@ _ = l_e
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -238,7 +268,7 @@ fn AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String(this: i6
             if (jexc != 0) {
     break
     }
-            if jt(AbeFactory__uget_useCustomLoader(this)) {
+            if jr_test(AbeFactory__uget_useCustomLoader(this)) {
                 mut l_loader := i64(AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className)))
                 _ = l_loader
                 if (jexc != 0) {
@@ -250,7 +280,7 @@ fn AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String(this: i6
     break
     }
                 return l_c
-            } else {
+            } else if jexc == 0 {
                 mut l_c := i64(jm_loadClass_1__hS(l_parent, l_className))
                 _ = l_c
                 if (jexc != 0) {
@@ -258,18 +288,24 @@ fn AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String(this: i6
     }
                 return l_c
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jr_concat(jr_str("Failure for: "), l_className), this, jr_str("getClass(className)"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -278,12 +314,15 @@ _ = l_e
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jr_concat(jr_str("Failure for: "), l_className), this, jr_str("getClass(className)"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {

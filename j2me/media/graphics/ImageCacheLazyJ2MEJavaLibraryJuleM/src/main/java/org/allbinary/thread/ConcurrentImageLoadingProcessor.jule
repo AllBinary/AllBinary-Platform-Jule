@@ -56,12 +56,15 @@ fn ConcurrentImageLoadingProcessor__new_1(p_imageCache: i64): i64 {
     return this
 }
 fn ConcurrentImageLoadingProcessor__m_runTask_0(this: i64): i64 {
-        if jt(jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this)))) {
+        if jr_test(jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this)))) {
             jm_runTask_1__hO(ImageThreadPool__s_getInstance_0(), ConcurrentImageLoadingProcessor__uget_runnable(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 
@@ -134,12 +137,15 @@ fn ImageCacheRunnable__m_run_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                if jt(jnot(jgetf_inProgress(l_progressCanvas))) {
+                if jr_test(jnot(jgetf_inProgress(l_progressCanvas))) {
                     jm_endFromInitialLazyLoadingComplete_0(l_progressCanvas)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {

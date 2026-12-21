@@ -177,12 +177,15 @@ fn TransformInfoTag__m_setType_1__pS(this: i64, p_value: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(TransformInfoTag__uget_logUtil(this), jr_concat(jr_str("TransformInfoTag type set: "), TransformInfoTag__uget_type(this)), this, jr_str("setType"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn TransformInfoTag__m_getName_0(this: i64): i64 {
@@ -193,7 +196,12 @@ fn TransformInfoTag__m_getObjectFile_0(this: i64): i64 {
 }
 fn TransformInfoTag__m_doStartTag_0(this: i64): i64 {
         for {
-            return ModifyTag__m_doStartTag_0(this)
+            mut jret_N71358 := i64(ModifyTag__m_doStartTag_0(this))
+_ = jret_N71358
+if (jexc != 0) {
+    break
+    }
+return jret_N71358
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)

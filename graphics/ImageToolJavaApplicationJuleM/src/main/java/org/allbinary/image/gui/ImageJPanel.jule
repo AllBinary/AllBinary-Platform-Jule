@@ -75,7 +75,7 @@ fn ImageJPanel__new_1(p_bufferedImage: i64): i64 {
 fn ImageJPanel__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-        if jt(jnot(ImageJPanel__uget_isDrawn(this))) {
+        if jr_test(jnot(ImageJPanel__uget_isDrawn(this))) {
             jm_putF_3__hSOS(ImageJPanel__uget_logUtil(this), jgetf_START(ImageJPanel__uget_commonStrings(this)), this, jgetf_PAINT(ImageJPanel__uget_canvasStrings(this)))
             if (jexc != 0) {
     return 0
@@ -86,6 +86,9 @@ fn ImageJPanel__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
     }
             ImageJPanel__uset_isDrawn(this, 1)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageJPanel__m_initComponents_0(this: i64): i64 {

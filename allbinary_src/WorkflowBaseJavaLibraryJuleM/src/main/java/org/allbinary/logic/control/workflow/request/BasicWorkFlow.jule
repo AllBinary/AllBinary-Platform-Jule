@@ -98,7 +98,7 @@ fn BasicWorkFlow__init_2(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        BasicWorkFlow__uset_workFlowDoc(this, DomDocumentHelper__s_create_1__hO__xString(jm_get_1__hS(l_requestHashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()))))
+        BasicWorkFlow__uset_workFlowDoc(this, DomDocumentHelper__s_create_1__hS(jm_get_1__hS(l_requestHashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()))))
         if (jexc != 0) {
     return 0
     }
@@ -130,7 +130,7 @@ fn BasicWorkFlow__init_1(this: i64, p_hashMap: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        BasicWorkFlow__uset_workFlowDoc(this, DomDocumentHelper__s_create_1__hO__xString(jm_get_1__hS(l_hashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()))))
+        BasicWorkFlow__uset_workFlowDoc(this, DomDocumentHelper__s_create_1__hS(jm_get_1__hS(l_hashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()))))
         if (jexc != 0) {
     return 0
     }
@@ -256,14 +256,14 @@ fn BasicWorkFlow__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77470 := true
-_ = jfirst_N77470
+                mut jfirst_N77524 := true
+_ = jfirst_N77524
                 for {
-                    if (!jfirst_N77470) {
+                    if (!jfirst_N77524) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77470 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N77524 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 mut l_name := i64(jr_aget(l_nameArray, l_index))
@@ -291,12 +291,15 @@ _ = jfirst_N77470
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings(this)), this, jr_str("toXmlNode()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -306,18 +309,26 @@ _ = l_e
 }
 fn BasicWorkFlow__m_toXmlDoc_0(this: i64): i64 {
         for {
-            return BasicWorkFlow__uget_workFlowDoc(this)
+            mut jret_N78053 := i64(BasicWorkFlow__uget_workFlowDoc(this))
+_ = jret_N78053
+if (jexc != 0) {
+    break
+    }
+return jret_N78053
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings(this)), this, jr_str("toXmlDoc()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
         if (jexc != 0) {
@@ -327,24 +338,36 @@ _ = l_e
 }
 fn BasicWorkFlow__m_isValid_0(this: i64): i64 {
         for {
-            mut l_returnBoolean := i64(1)
+            mut l_returnBoolean := i64(Boolean__s_valueOf_1__hZ(1))
             _ = l_returnBoolean
-            if jt(jb(BasicWorkFlow__uget_workFlowName(this) == 0)) {
-                l_returnBoolean = 0
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jb(BasicWorkFlow__uget_workFlowName(this) == 0)) {
+                l_returnBoolean = jr_keep(l_returnBoolean, Boolean__s_valueOf_1__hZ(0))
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             return l_returnBoolean
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(BasicWorkFlow__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
         if (jexc != 0) {
     return 0
@@ -358,24 +381,35 @@ fn BasicWorkFlow__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            if jt(jb(BasicWorkFlow__uget_workFlowName(this) == 0)) {
+            if jr_test(jb(BasicWorkFlow__uget_workFlowName(this) == 0)) {
                 jm_append_1__hS(l_stringBuffer, jr_str("No WorkFlow name specified."))
             if (jexc != 0) {
     break
     }
             }
-            return jm_toString_0(l_stringBuffer)
+            if (jexc != 0) {
+    break
+    }
+            mut jret_N78702 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N78702
+if (jexc != 0) {
+    break
+    }
+return jret_N78702
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_str("Error Getting Validation Info")
         }
         if (jexc != 0) {

@@ -91,10 +91,13 @@ fn CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(CountedLayersHudPaintable__uget_dropSize(this) > jm_getHeight_0(l_font))) {
+        if jr_test(jb(CountedLayersHudPaintable__uget_dropSize(this) > jm_getHeight_0(l_font))) {
             CountedLayersHudPaintable__uset_height(this, CountedLayersHudPaintable__uget_dropSize(this))
         }
-        if jt(jb(CountedLayersHudPaintable__sget_XXStringWidth() == 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(CountedLayersHudPaintable__sget_XXStringWidth() == 0)) {
             mut l_XXString := i64(jr_str("XX"))
             _ = l_XXString
             CountedLayersHudPaintable__sset_XXStringWidth(jm_stringWidth_1__hS(l_font, l_XXString))
@@ -102,6 +105,9 @@ fn CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         CountedLayersHudPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
     return 0
@@ -139,21 +145,21 @@ fn CountedLayersHudPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i6
         {
             mut l_index := i64(CountedLayersHudPaintable__uget_startIndex(this))
         _ = l_index
-            mut jfirst_N73093 := true
-_ = jfirst_N73093
+            mut jfirst_N73135 := true
+_ = jfirst_N73135
             for {
-                if (!jfirst_N73093) {
+                if (!jfirst_N73135) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73093 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N73135 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_countedLayerInterfaceFactory = jr_aget(CountedLayersHudPaintable__uget_partInterfaceArray(this), l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getTotal_0(l_countedLayerInterfaceFactory) > 0)) {
+            if jr_test(jb(jm_getTotal_0(l_countedLayerInterfaceFactory) > 0)) {
                 l_pickedUpLayerInterfaceFactoryInterface = jm_getCountedPickedUpLayerInterfaceFactory_0(l_countedLayerInterfaceFactory)
                 if (jexc != 0) {
     break
@@ -189,12 +195,15 @@ _ = jfirst_N73093
     }
                 l_count = ji(l_count + 1)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_count > 0)) {
+        if jr_test(jb(l_count > 0)) {
             jm_setColor_1__hI(l_graphics, CountedLayersHudPaintable__uget_countedPartsBorder(this))
             if (jexc != 0) {
     return 0

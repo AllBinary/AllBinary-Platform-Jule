@@ -75,7 +75,7 @@ fn IndexedBasicArrayListCache__new_0(): i64 {
 fn IndexedBasicArrayListCache__m_init_1__pI(this: i64, p_size: i64): i64 {
     mut l_size := i64(p_size)
     _ = l_size
-        if jt(jb(IndexedBasicArrayListCache__uget_size(this) < l_size)) {
+        if jr_test(jb(IndexedBasicArrayListCache__uget_size(this) < l_size)) {
             jm_ensureCapacity_1__hI(IndexedBasicArrayListCache__uget_list(this), l_size)
             if (jexc != 0) {
     return 0
@@ -83,14 +83,14 @@ fn IndexedBasicArrayListCache__m_init_1__pI(this: i64, p_size: i64): i64 {
             {
                 mut l_index := i64(ji(l_size - 1))
             _ = l_index
-                mut jfirst_N67157 := true
-_ = jfirst_N67157
+                mut jfirst_N67162 := true
+_ = jfirst_N67162
                 for {
-                    if (!jfirst_N67157) {
+                    if (!jfirst_N67162) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N67157 = false
-                    if (!jt(jb(l_index >= IndexedBasicArrayListCache__uget_size(this)))) {
+                    jfirst_N67162 = false
+                    if (!jr_test(jb(l_index >= IndexedBasicArrayListCache__uget_size(this)))) {
                         break
                     }
                 jm_addDefault_0(this)
@@ -104,6 +104,9 @@ _ = jfirst_N67157
     }
             IndexedBasicArrayListCache__uset_size(this, l_size)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn IndexedBasicArrayListCache__m_getAt_1__pI(this: i64, p_index: i64): i64 {

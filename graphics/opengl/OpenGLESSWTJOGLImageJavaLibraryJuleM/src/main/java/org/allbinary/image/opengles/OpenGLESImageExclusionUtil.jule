@@ -81,7 +81,7 @@ fn OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage(this: i64, p_imag
         if (jexc != 0) {
     return 0
     }
-        if jt(l_isNormalScaling) {
+        if jr_test(l_isNormalScaling) {
             return 0
         } else {
             mut l_size := i64(jm_size_0(OpenGLESImageExclusionUtil__uget_list(this)))
@@ -94,30 +94,33 @@ fn OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage(this: i64, p_imag
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N70770 := true
-_ = jfirst_N70770
+                mut jfirst_N70820 := true
+_ = jfirst_N70820
                 for {
-                    if (!jfirst_N70770) {
+                    if (!jfirst_N70820) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70770 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N70820 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 l_name = jm_get_1__hI(OpenGLESImageExclusionUtil__uget_list(this), l_index)
                 if (jexc != 0) {
     break
     }
-                if jt(jm_startsWith_1__hS(l_imageName, l_name)) {
+                if jr_test(jm_startsWith_1__hS(l_imageName, l_name)) {
                     l_isNormalScaling = 1
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(l_isNormalScaling) {
+        if jr_test(l_isNormalScaling) {
             return 0
         } else {
             return 1

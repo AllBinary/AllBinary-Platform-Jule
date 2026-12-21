@@ -127,12 +127,12 @@ fn RunnableCanvas__init_3(this: i64, p_commandListener: i64, p_childNameList: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_commandListener != 0)) {
+        if jr_test(jb(l_commandListener != 0)) {
             jm_initCommands_1__hO__xCommandListener(this, l_commandListener)
             if (jexc != 0) {
     return 0
     }
-        } else if jt(l_hasParam) {
+        } else if jr_test(l_hasParam) {
             jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this), jr_str("commandListener was null"), this, jr_str("initCommands"))
             if (jexc != 0) {
     return 0
@@ -160,11 +160,14 @@ fn RunnableCanvas__m_initCommands_1__pO__xCommandListener(this: i64, p_cmdListen
     return 0
 }
 fn RunnableCanvas__m_isMainCanvas_0(this: i64): i64 {
-        if jt(jb(jm_getCustomCommandListener_0(this) != 0)) {
+        if jr_test(jb(jm_getCustomCommandListener_0(this) != 0)) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RunnableCanvas__m_setThread_1__pO__xThread(this: i64, p_thread: i64): i64 {
@@ -177,7 +180,7 @@ fn RunnableCanvas__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
     mut l_running := i64(p_running)
     _ = l_running
         RunnableCanvas__uset_running(this, l_running)
-        if jt(jnot(RunnableCanvas__uget_running(this))) {
+        if jr_test(jnot(RunnableCanvas__uget_running(this))) {
             RunnableCanvas__uset_thread(this, NullThread__sget_NULL_THREAD())
             {
                 jm_notifyObject_1__hO(RunnableCanvas__uget_threadObjectUtil(this), this)
@@ -186,6 +189,9 @@ fn RunnableCanvas__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0(), RunnableCanvas__uget_IS_RUNNING(this)), RunnableCanvas__uget_running(this))), this, RunnableCanvas__uget_SET_RUNNING(this))
         if (jexc != 0) {
     return 0
@@ -193,9 +199,9 @@ fn RunnableCanvas__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
     return 0
 }
 fn RunnableCanvas__m_isRunning_0(this: i64): i64 {
-        if jt(jb(RunnableCanvas__uget_thread(this) == RunnableCanvas__uget_currentThread(this))) {
+        if jr_test(jb(RunnableCanvas__uget_thread(this) == RunnableCanvas__uget_currentThread(this))) {
             return RunnableCanvas__uget_running(this)
-        } else {
+        } else if jexc == 0 {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -205,28 +211,37 @@ fn RunnableCanvas__m_isRunning_0(this: i64): i64 {
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(RunnableCanvas__uget_thread(this) != 0)) {
+            if jr_test(jb(RunnableCanvas__uget_thread(this) != 0)) {
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(RunnableCanvas__uget_thread(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_NOT_EQUAL(this))
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(RunnableCanvas__uget_currentThread(this) != 0)) {
+            if jr_test(jb(RunnableCanvas__uget_currentThread(this) != 0)) {
                 jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), RunnableCanvas__uget_currentThread(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, RunnableCanvas__uget_IS_RUNNING(this))
             if (jexc != 0) {
     return 0
     }
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RunnableCanvas__m_getLoopTimeHelperP_0(this: i64): i64 {
@@ -296,8 +311,8 @@ fn RunnableCanvas__m_stopWaiting_0(this: i64): i64 {
 fn RunnableCanvas__m_waitOnNotify_1__pL(this: i64, p_wait: i64): i64 {
     mut l_wait := i64(p_wait)
     _ = l_wait
-        if jt(jnot(RunnableCanvas__uget_notified(this))) {
-            if jt(jb(l_wait > 0)) {
+        if jr_test(jnot(RunnableCanvas__uget_notified(this))) {
+            if jr_test(jb(l_wait > 0)) {
                 jm_waitObjectFor_2__hOL(RunnableCanvas__uget_threadObjectUtil(this), this, l_wait)
                 if (jexc != 0) {
     return 0
@@ -309,6 +324,9 @@ fn RunnableCanvas__m_waitOnNotify_1__pL(this: i64, p_wait: i64): i64 {
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RunnableCanvas__m_processSleep_0(this: i64): i64 {
@@ -335,13 +353,13 @@ fn RunnableCanvas__m_processLoopSleep_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isPaused_0(this)) {
+        if jr_test(jm_isPaused_0(this)) {
             mut l_stringMaker := i64(StringMaker__new_0())
             _ = l_stringMaker
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jm_isRunning_0(this)) && jt(jnot(jm_isSingleThread_0(this))))) {
+            if jr_test(jb(jt(jm_isRunning_0(this)) && jt(jnot(jm_isSingleThread_0(this))))) {
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
     return 0
@@ -355,12 +373,12 @@ fn RunnableCanvas__m_processLoopSleep_0(this: i64): i64 {
                 if (jexc != 0) {
     return 0
     }
-                for jt(jb(jt(jb(jt(jm_isPaused_0(this)) && jt(jm_isRunning_0(this)))) && jt(jnot(jm_isSingleThread_0(this))))) {
+                for jr_test(jb(jt(jb(jt(jm_isPaused_0(this)) && jt(jm_isRunning_0(this)))) && jt(jnot(jm_isSingleThread_0(this))))) {
                     jm_processSleep_0(this)
                     if (jexc != 0) {
     break
     }
-                    if jt(jnot(jm_isPausable_0(this))) {
+                    if jr_test(jnot(jm_isPausable_0(this))) {
                         jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                         if (jexc != 0) {
     break
@@ -371,12 +389,21 @@ fn RunnableCanvas__m_processLoopSleep_0(this: i64): i64 {
     }
                         return 0
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_elapsedTime := i64(jm_getElapsedTNT_0(RunnableCanvas__uget_loopTimeHelper(this)))
         _ = l_elapsedTime
         if (jexc != 0) {
@@ -384,7 +411,7 @@ fn RunnableCanvas__m_processLoopSleep_0(this: i64): i64 {
     }
         mut l_wait := i64(jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this)))
         _ = l_wait
-        if jt(jb(l_elapsedTime > l_wait)) {
+        if jr_test(jb(l_elapsedTime > l_wait)) {
             l_elapsedTime = l_wait
         } else {
             jm_processGameSleep_1__hL(this, jlsub(l_wait, l_elapsedTime))

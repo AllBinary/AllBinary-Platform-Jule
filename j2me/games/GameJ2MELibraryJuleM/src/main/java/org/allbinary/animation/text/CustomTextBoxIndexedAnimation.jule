@@ -111,7 +111,7 @@ fn CustomTextBoxIndexedAnimation__m_updateMeasurement_1__pO__xGraphics(this: i64
 fn CustomTextBoxIndexedAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
     mut l_text := i64(p_text)
     _ = l_text
-        if jt(jb(CustomTextBoxIndexedAnimation__uget_lastText(this) != l_text)) {
+        if jr_test(jb(CustomTextBoxIndexedAnimation__uget_lastText(this) != l_text)) {
             CustomTextBoxIndexedAnimation__uset_hasChanged(this, 1)
             CustomTextBoxIndexedAnimation__uset_lastText(this, l_text)
             jm_setString_1__hS(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(this)), l_text)
@@ -119,6 +119,9 @@ fn CustomTextBoxIndexedAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CustomTextBoxIndexedAnimation__m_getText_0(this: i64): i64 {

@@ -47,17 +47,20 @@ fn AbEmail__init_7(this: i64, p_server: i64, p_from: i64, p_to: i64, p_subject: 
         return 0
     }
     AbEmail__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
             AbEmail__uset_email(this, Email__new_8(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase, 1))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             AbEmail__uset_email(this, Email__new_7(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbEmail__new_7(p_server: i64, p_from: i64, p_to: i64, p_subject: i64, p_textBody: i64, p_htmlAttachment: i64, p_contentBase: i64): i64 {

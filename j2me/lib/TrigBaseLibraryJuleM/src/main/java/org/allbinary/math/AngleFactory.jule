@@ -94,14 +94,14 @@ fn AngleFactory__init_0(this: i64): i64 {
         {
             mut l_index := i64(1)
         _ = l_index
-            mut jfirst_N68529 := true
-_ = jfirst_N68529
+            mut jfirst_N68541 := true
+_ = jfirst_N68541
             for {
-                if (!jfirst_N68529) {
+                if (!jfirst_N68541) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68529 = false
-                if (!jt(jb(l_index < 90))) {
+                jfirst_N68541 = false
+                if (!jr_test(jb(l_index < 90))) {
                     break
                 }
             jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
@@ -124,14 +124,14 @@ _ = jfirst_N68529
         {
             mut l_index := i64(91)
         _ = l_index
-            mut jfirst_N68764 := true
-_ = jfirst_N68764
+            mut jfirst_N68787 := true
+_ = jfirst_N68787
             for {
-                if (!jfirst_N68764) {
+                if (!jfirst_N68787) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68764 = false
-                if (!jt(jb(l_index < 180))) {
+                jfirst_N68787 = false
+                if (!jr_test(jb(l_index < 180))) {
                     break
                 }
             jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
@@ -154,14 +154,14 @@ _ = jfirst_N68764
         {
             mut l_index := i64(181)
         _ = l_index
-            mut jfirst_N68999 := true
-_ = jfirst_N68999
+            mut jfirst_N69033 := true
+_ = jfirst_N69033
             for {
-                if (!jfirst_N68999) {
+                if (!jfirst_N69033) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68999 = false
-                if (!jt(jb(l_index < 270))) {
+                jfirst_N69033 = false
+                if (!jr_test(jb(l_index < 270))) {
                     break
                 }
             jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
@@ -184,14 +184,14 @@ _ = jfirst_N68999
         {
             mut l_index := i64(271)
         _ = l_index
-            mut jfirst_N69234 := true
-_ = jfirst_N69234
+            mut jfirst_N69279 := true
+_ = jfirst_N69279
             for {
-                if (!jfirst_N69234) {
+                if (!jfirst_N69279) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69234 = false
-                if (!jt(jb(l_index < l_total))) {
+                jfirst_N69279 = false
+                if (!jr_test(jb(l_index < l_total))) {
                     break
                 }
             jr_aset(AngleFactory__uget_angleArray(this), l_index, Angle__new_1(jr_i16(l_index)))
@@ -228,13 +228,13 @@ fn AngleFactory__m_getAt_1__pI(this: i64, p_index: i64): i64 {
 fn AngleFactory__m_getClosestDirection_1__pI(this: i64, p_angle: i64): i64 {
     mut l_angle := i64(p_angle)
     _ = l_angle
-        if jt(jb(jt((jb(jt(jb(l_angle >= 315)) && jt(jb(l_angle < 360))))) || jt((jb(jt(jb(l_angle >= 0)) && jt(jb(l_angle < 45))))))) {
+        if jr_test(jb(jt((jb(jt(jb(l_angle >= 315)) && jt(jb(l_angle < 360))))) || jt((jb(jt(jb(l_angle >= 0)) && jt(jb(l_angle < 45))))))) {
             return AngleFactory__uget_UP(this)
-        } else if jt(jb(jt(jb(l_angle >= 45)) && jt(jb(l_angle < 135)))) {
+        } else if jr_test(jb(jt(jb(l_angle >= 45)) && jt(jb(l_angle < 135)))) {
             return AngleFactory__uget_RIGHT(this)
-        } else if jt(jb(jt(jb(l_angle >= 135)) && jt(jb(l_angle < 225)))) {
+        } else if jr_test(jb(jt(jb(l_angle >= 135)) && jt(jb(l_angle < 225)))) {
             return AngleFactory__uget_DOWN(this)
-        } else if jt(jb(jt(jb(l_angle >= 225)) && jt(jb(l_angle < 315)))) {
+        } else if jr_test(jb(jt(jb(l_angle >= 225)) && jt(jb(l_angle < 315)))) {
             return AngleFactory__uget_LEFT(this)
         }
         jthrow(RuntimeException__new_0())
@@ -263,14 +263,14 @@ fn AngleFactory__s_main_1__pA(p_args: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70150 := true
-_ = jfirst_N70150
+            mut jfirst_N70237 := true
+_ = jfirst_N70237
             for {
-                if (!jfirst_N70150) {
+                if (!jfirst_N70237) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70150 = false
-                if (!jt(jb(l_index < 360))) {
+                jfirst_N70237 = false
+                if (!jr_test(jb(l_index < 360))) {
                     break
                 }
             jm_append_1__hS(jm_appendshort_1__hI(jm_append_1__hS(jm_appendint_1__hI(l_stringMaker, l_index), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0())), jm_getValue_0(jm_getClosestDirection_1__hI(l_angleFactory, l_index))), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))

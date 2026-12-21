@@ -111,17 +111,20 @@ fn Health__m_heal_1__pI(this: i64, p_ahealth: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_newHealth > jm_getMaxHealth_0(this))) {
+        if jr_test(jb(l_newHealth > jm_getMaxHealth_0(this))) {
             jm_setHealth_1__hI(this, jm_getMaxHealth_0(this))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setHealth_1__hI(this, l_newHealth)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Health__m_healMax_0(this: i64): i64 {
@@ -132,17 +135,20 @@ fn Health__m_healMax_0(this: i64): i64 {
     return 0
 }
 fn Health__m_isDamaged_0(this: i64): i64 {
-        if jt(jb(jm_getHealth_0(this) != jm_getMaxHealth_0(this))) {
+        if jr_test(jb(jm_getHealth_0(this) != jm_getMaxHealth_0(this))) {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Health__m_damage_1__pI(this: i64, p_ahealth: i64): i64 {
     mut l_ahealth := i64(p_ahealth)
     _ = l_ahealth
-        if jt(jb(l_ahealth < 0)) {
+        if jr_test(jb(l_ahealth < 0)) {
             mut l_stringBuffer := i64(StringMaker__new_0())
             _ = l_stringBuffer
             if (jexc != 0) {
@@ -182,11 +188,14 @@ fn Health__m_damage_1__pI(this: i64, p_ahealth: i64): i64 {
     return 0
 }
 fn Health__m_isAlive_0(this: i64): i64 {
-        if jt(jb(jm_getHealth_0(this) <= 0)) {
+        if jr_test(jb(jm_getHealth_0(this) <= 0)) {
             return 0
-        } else {
+        } else if jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Health__m_getMaxHealth_0(this: i64): i64 {
@@ -201,22 +210,28 @@ fn Health__m_setMaxHealth_1__pI(this: i64, p_maxHealth: i64): i64 {
 fn Health__m_setHealth_1__pI(this: i64, p_health: i64): i64 {
     mut l_health := i64(p_health)
     _ = l_health
-        if jt(jb(l_health > jm_getMaxHealth_0(this))) {
+        if jr_test(jb(l_health > jm_getMaxHealth_0(this))) {
             Health__uset_health(this, jm_getMaxHealth_0(this))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_health < 0)) {
+        } else if jr_test(jb(l_health < 0)) {
             Health__uset_health(this, 0)
         } else {
             Health__uset_health(this, l_health)
         }
-        if jt(jb(Health__uget_healthListenerInterface(this) != 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(Health__uget_healthListenerInterface(this) != 0)) {
             jm_onHealthChange_0(Health__uget_healthListenerInterface(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Health__m_getHealth_0(this: i64): i64 {

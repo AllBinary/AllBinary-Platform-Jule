@@ -120,14 +120,14 @@ fn ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolea
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74541 := true
-_ = jfirst_N74541
+            mut jfirst_N74589 := true
+_ = jfirst_N74589
             for {
-                if (!jfirst_N74541) {
+                if (!jfirst_N74589) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74541 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N74589 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
@@ -174,14 +174,14 @@ fn ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean(this
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75156 := true
-_ = jfirst_N75156
+            mut jfirst_N75233 := true
+_ = jfirst_N75233
             for {
-                if (!jfirst_N75156) {
+                if (!jfirst_N75233) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75156 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75233 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
@@ -228,14 +228,14 @@ fn ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean(t
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75726 := true
-_ = jfirst_N75726
+            mut jfirst_N75830 := true
+_ = jfirst_N75830
             for {
-                if (!jfirst_N75726) {
+                if (!jfirst_N75830) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75726 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N75830 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             jr_aset(l_scaledBufferedImageArray, l_index, jm_createBufferedImage_4__hOIIZ(this, jr_aget(l_bufferedImageArray, l_index), l_width, l_height, l_scale))
@@ -296,13 +296,19 @@ fn ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_
         _ = l_d_newHeight
         mut l_widthRatio := i64(jd(jf(l_d_newWidth) / jf(l_width)))
         _ = l_widthRatio
+        if (jexc != 0) {
+    return 0
+    }
         mut l_heightRatio := i64(jd(jf(l_d_newHeight) / jf(l_height)))
         _ = l_heightRatio
+        if (jexc != 0) {
+    return 0
+    }
         mut l_ratioX := i64(jd(1.0))
         _ = l_ratioX
         mut l_ratioY := i64(jd(1.0))
         _ = l_ratioY
-        if jt(l_scale) {
+        if jr_test(l_scale) {
             l_ratioX = l_widthRatio
             l_ratioY = l_heightRatio
         }
@@ -311,7 +317,7 @@ fn ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jnot(l_scale)) && jt(l_allowTranslate))) {
+        if jr_test(jb(jt(jnot(l_scale)) && jt(l_allowTranslate))) {
             mut l_dx := i64(jd(jf((jd(jf(jl2d(l_newWidth)) - jf(l_width)))) / jf(jd(2.0))))
             _ = l_dx
             mut l_dy := i64(jd(jf((jd(jf(jl2d(l_newHeight)) - jf(l_height)))) / jf(jd(2.0))))
@@ -360,8 +366,14 @@ fn ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_
         _ = l_d_newHeight
         mut l_widthRatio := i64(jd(jf(l_d_newWidth) / jf(l_width)))
         _ = l_widthRatio
+        if (jexc != 0) {
+    return 0
+    }
         mut l_heightRatio := i64(jd(jf(l_d_newHeight) / jf(l_height)))
         _ = l_heightRatio
+        if (jexc != 0) {
+    return 0
+    }
         mut l_dx2 := i64(jr_d2i((jd(jf(jl2d(l_newWidth)) - jf(l_width)))))
         _ = l_dx2
         mut l_dy2 := i64(jr_d2i((jd(jf(jl2d(l_newHeight)) - jf(l_height)))))
@@ -393,7 +405,7 @@ fn ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_
 fn ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image(this: i64, p_toolkitImage: i64): i64 {
     mut l_toolkitImage := i64(p_toolkitImage)
     _ = l_toolkitImage
-        if jt(jb(l_toolkitImage == 0)) {
+        if jr_test(jb(l_toolkitImage == 0)) {
             return 0
         }
         mut l_bufferedImage := i64(BufferedImage__new_3(jm_getWidth_1__hN(l_toolkitImage, 0), jm_getHeight_1__hN(l_toolkitImage, 0), BufferedImage__sget_TYPE_INT_ARGB()))
@@ -421,14 +433,14 @@ fn ImageUtil__m_getBufferedImage_1__pO__xImage(this: i64, p_image: i64): i64 {
     _ = l_image
         mut l_bufferedImage := i64(0)
         _ = l_bufferedImage
-        if jt(jm_isMutable_0(l_image)) {
+        if jr_test(jm_isMutable_0(l_image)) {
             mut l_j2seImage := i64(l_image)
             _ = l_j2seImage
             l_bufferedImage = jm_getImage_0(l_j2seImage)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             mut l_j2seImage := i64(l_image)
             _ = l_j2seImage
             l_bufferedImage = jm_getImage_0(l_j2seImage)
@@ -436,6 +448,9 @@ fn ImageUtil__m_getBufferedImage_1__pO__xImage(this: i64, p_image: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_bufferedImage
 }
 fn ImageUtil__m_toString_1__pO__xBufferedImage(this: i64, p_bufferedImage: i64): i64 {

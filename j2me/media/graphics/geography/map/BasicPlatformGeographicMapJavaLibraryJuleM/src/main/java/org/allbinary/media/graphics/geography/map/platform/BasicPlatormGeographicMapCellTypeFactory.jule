@@ -81,7 +81,7 @@ fn BasicPlatormGeographicMapCellTypeFactory__init_2(this: i64, p_tileTypeToTileI
         _ = l_key
         mut l_basicPlatormGeographicMapCellType := i64(0)
         _ = l_basicPlatormGeographicMapCellType
-        for jt(jm_hasMoreElements_1__hO__xEnumeration(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil(this), l_enumeration)) {
+        for jr_test(jm_hasMoreElements_1__hO__xEnumeration(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil(this), l_enumeration)) {
             l_key = jm_nextElement_1__hO__xEnumeration(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil(this), l_enumeration)
             if (jexc != 0) {
     break
@@ -98,15 +98,24 @@ fn BasicPlatormGeographicMapCellTypeFactory__init_2(this: i64, p_tileTypeToTileI
             if (jexc != 0) {
     break
     }
-            if jt(jm_equals_1__hS(l_key, l_PLATFORM)) {
+            if jr_test(jm_equals_1__hS(l_key, l_PLATFORM)) {
                 l_BLOCK_CELL_TYPE = l_basicPlatormGeographicMapCellType
             }
-            if jt(jm_equals_1__hS(l_key, l_JUMP_TRHU)) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jm_equals_1__hS(l_key, l_JUMP_TRHU)) {
                 l_JUMP_THRU_CELL_TYPE = l_basicPlatormGeographicMapCellType
             }
-            if jt(jm_equals_1__hS(l_key, l_LADDER)) {
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jm_equals_1__hS(l_key, l_LADDER)) {
                 l_LADDER_CELL_TYPE = l_basicPlatormGeographicMapCellType
             }
+            if (jexc != 0) {
+    break
+    }
         }
         if (jexc != 0) {
     return 0
@@ -146,9 +155,12 @@ fn BasicPlatormGeographicMapCellTypeFactory__m_getEmptyType_0(this: i64): i64 {
 fn BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType(this: i64, p_cellType: i64): i64 {
     mut l_cellType := i64(p_cellType)
     _ = l_cellType
-        if jt(jb(jm_getType_0(l_cellType) == 0)) {
+        if jr_test(jb(jm_getType_0(l_cellType) == 0)) {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 

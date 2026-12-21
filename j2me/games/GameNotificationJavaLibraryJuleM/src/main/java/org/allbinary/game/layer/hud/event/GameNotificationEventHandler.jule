@@ -65,22 +65,28 @@ fn GameNotificationEventHandler__m_removeAllListeners_0(this: i64): i64 {
         _ = l_eventListenerInterface
         mut l_list := i64(GameNotificationEventHandler__uget_eventListenerInterfaceList(this))
         _ = l_list
-        if jt(jb(jm_size_0(l_list) > 0)) {
+        if jr_test(jb(jm_size_0(l_list) > 0)) {
             l_eventListenerInterface = jr_aget(jgetf_objectArray(l_list), 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_eventListenerInterface != NullEventListener__sget_NULL_EVENT_LISTENER())) {
+        if jr_test(jb(l_eventListenerInterface != NullEventListener__sget_NULL_EVENT_LISTENER())) {
             jm_addListenerInterface_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameNotificationEventHandler__s_getInstance_0(): i64 {
@@ -92,9 +98,12 @@ fn GameNotificationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventLi
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
-        if jt(jnot(GameNotificationEventHandler__uget_enabled(this))) {
+        if jr_test(jnot(GameNotificationEventHandler__uget_enabled(this))) {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         mut l_gameNotificationListenerInterface := i64(l_eventListenerInterface)
         _ = l_gameNotificationListenerInterface
         jm_onGameNotificationEvent_1__hO__xGameNotificationEvent(l_gameNotificationListenerInterface, l_eventObject)

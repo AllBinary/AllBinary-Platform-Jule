@@ -59,7 +59,7 @@ fn BaseRaceTrackGeographicMap__init_7(this: i64, p_raceTrackInfo: i64, p_raceTra
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getColumns_0(l_miniTiledLayer) != jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(this)))) {
+        if jr_test(jb(jm_getColumns_0(l_miniTiledLayer) != jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(this)))) {
             mut l_error := i64(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("RaceTrackMap has incorrect Mini Map columns: ")), jm_getColumns_0(l_miniTiledLayer)), jr_str(" != ")), jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(this)))))
             _ = l_error
             if (jexc != 0) {
@@ -79,7 +79,10 @@ fn BaseRaceTrackGeographicMap__init_7(this: i64, p_raceTrackInfo: i64, p_raceTra
     return 0
     }
         }
-        if jt(jb(jm_getRows_0(l_miniTiledLayer) != jm_getRows_0(jm_getGeographicMapCellPositionFactory_0(this)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jr_test(jb(jm_getRows_0(l_miniTiledLayer) != jm_getRows_0(jm_getGeographicMapCellPositionFactory_0(this)))) {
             mut l_error := i64(jr_str("RaceTrackMap has incorrect Mini Map rows"))
             _ = l_error
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
@@ -96,6 +99,9 @@ fn BaseRaceTrackGeographicMap__init_7(this: i64, p_raceTrackInfo: i64, p_raceTra
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BaseRaceTrackGeographicMap__new_7(p_raceTrackInfo: i64, p_raceTrackData: i64, p_tiledLayer: i64, p_miniGeographicMap: i64, p_geographicMapCellPositionFactoryInterface: i64, p_geographicMapCellPositionBaseFactory: i64, p_geographicMapCellTypeFactory: i64): i64 {

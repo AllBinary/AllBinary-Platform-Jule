@@ -82,14 +82,14 @@ fn FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2_
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69867 := true
-_ = jfirst_N69867
+            mut jfirst_N69874 := true
+_ = jfirst_N69874
             for {
-                if (!jfirst_N69867) {
+                if (!jfirst_N69874) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69867 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N69874 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_featureInterface := i64(jr_aget(jgetf_objectArray(l_featureReleaseList), l_index))
@@ -97,16 +97,22 @@ _ = jfirst_N69867
             if (jexc != 0) {
     break
     }
-            if jt(jm_isFeature_0(l_featureInterface)) {
+            if jr_test(jm_isFeature_0(l_featureInterface)) {
                 mut l_list := i64(jm_getResourceRelativeRelationshipList_1__hS(l_featureInterface, l_resource))
                 _ = l_list
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_list != jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil(this)))) {
+                if jr_test(jb(l_list != jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil(this)))) {
                     return jm_duplicate_2__hOO__xBasicArrayList_AllBinaryLayer(this, l_list, l_layer)
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -141,14 +147,14 @@ fn FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayL
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70459 := true
-_ = jfirst_N70459
+            mut jfirst_N70479 := true
+_ = jfirst_N70479
             for {
-                if (!jfirst_N70459) {
+                if (!jfirst_N70479) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70459 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N70479 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_relativeRelationship := i64(jr_aget(jgetf_objectArray(l_list), l_index))

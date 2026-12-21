@@ -66,12 +66,15 @@ fn AndroidHardware__init_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_size < AndroidHardware__uget_MINHARDWARE(this))) {
+        if jr_test(jb(l_size < AndroidHardware__uget_MINHARDWARE(this))) {
             jthrow(Exception__new_1(jr_str("Not Enough Data For A Valid License On Linux")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AndroidHardware__new_0(): i64 {
@@ -90,7 +93,7 @@ fn AndroidHardware__m_init_1__pS(this: i64, p_filePath: i64): i64 {
         mut l_lineNumberReader := i64(NullCloseable__sget_NULL_CLOSEABLE())
         _ = l_lineNumberReader
         for {
-            l_lineNumberReader = jm_get_1__hS(this, l_filePath)
+            l_lineNumberReader = jr_keep(l_lineNumberReader, jm_get_1__hS(this, l_filePath))
             if (jexc != 0) {
     break
     }
@@ -110,17 +113,17 @@ _ = l_e
     }
         }
         {
-            mut jsave_N71007 := i64(jexc)
-_ = jsave_N71007
+            mut jsave_N71014 := i64(jexc)
+_ = jsave_N71014
             jexc = 0
-            if jt(jb(l_lineNumberReader != 0)) {
+            if jr_test(jb(l_lineNumberReader != 0)) {
                 jm_close_0(l_lineNumberReader)
                 if (jexc != 0) {
     return 0
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N71007
+    jexc = jsave_N71014
     }
         }
         if (jexc != 0) {
@@ -154,7 +157,7 @@ fn AndroidHardware__m_get_1__pS(this: i64, p_filePath: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        for jt(jb(l_nextLine != 0)) {
+        for jr_test(jb(l_nextLine != 0)) {
             l_nextLine = jm_readLine_0(l_lineNumberReader)
             if (jexc != 0) {
     break
@@ -188,14 +191,14 @@ fn AndroidHardware__m_toString_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71941 := true
-_ = jfirst_N71941
+            mut jfirst_N71965 := true
+_ = jfirst_N71965
             for {
-                if (!jfirst_N71941) {
+                if (!jfirst_N71965) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71941 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N71965 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_componentInterface := i64(jm_get_1__hI(AndroidHardware__uget_componentInterfaceVector(this), l_index))

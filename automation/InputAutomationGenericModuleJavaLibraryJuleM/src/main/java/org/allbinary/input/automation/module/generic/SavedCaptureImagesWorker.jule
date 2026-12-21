@@ -103,7 +103,7 @@ fn SavedCaptureImagesWorker__m_run_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            for jt(jm_isRunning_0(this)) {
+            for jr_test(jm_isRunning_0(this)) {
                 jm_setStartTimeTNT_0(l_timeHelper)
                 if (jexc != 0) {
     break
@@ -144,7 +144,7 @@ fn SavedCaptureImagesWorker__m_run_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                if jt(jm_isFile_0(l_file)) {
+                if jr_test(jm_isFile_0(l_file)) {
                     mut l_bufferedImage := i64(ImageIO__s_read_1__hO__xFile(l_file))
                     _ = l_bufferedImage
                     if (jexc != 0) {
@@ -164,12 +164,15 @@ fn SavedCaptureImagesWorker__m_run_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this), jr_concat(jr_str("Could Not Load File: "), l_filePath), this, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)))
                 if (jexc != 0) {
     break

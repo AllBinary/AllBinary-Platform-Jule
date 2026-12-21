@@ -75,7 +75,7 @@ fn PopupMenuInputProcessor__m_init_1__pO__xRectangle(this: i64, p_rectangle: i64
 fn PopupMenuInputProcessor__m_processInput_1__pI(this: i64, p_key: i64): i64 {
     mut l_key := i64(p_key)
     _ = l_key
-        if jt(jb(l_key == Canvas__sget_KEY_STAR())) {
+        if jr_test(jb(l_key == Canvas__sget_KEY_STAR())) {
             mut l_gameCanvas := i64(jm_getCanvas_0(this))
             _ = l_gameCanvas
             if (jexc != 0) {
@@ -87,6 +87,9 @@ fn PopupMenuInputProcessor__m_processInput_1__pI(this: i64, p_key: i64): i64 {
     }
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn PopupMenuInputProcessor__m_processInputList_0(this: i64): i64 {
@@ -113,28 +116,31 @@ fn PopupMenuInputProcessor__m_processInputList_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N82925 := true
-_ = jfirst_N82925
+                mut jfirst_N82932 := true
+_ = jfirst_N82932
                 for {
-                    if (!jfirst_N82925) {
+                    if (!jfirst_N82932) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N82925 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N82932 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
-                l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index)
+                l_gameKeyEvent = jr_keep(l_gameKeyEvent, jr_aget(jgetf_objectArray(l_list), l_index))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_gameKeyEvent != 0)) {
-                    l_key = jm_getKey_0(l_gameKeyEvent)
+                if jr_test(jb(l_gameKeyEvent != 0)) {
+                    l_key = jr_keep(l_key, jm_getKey_0(l_gameKeyEvent))
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jm_processInput_1__hI(this, l_key) == 1)) {
+                    if jr_test(jb(jm_processInput_1__hI(this, l_key) == 1)) {
                         break
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
                 }
             }
@@ -145,7 +151,7 @@ _ = jfirst_N82925
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_size > 0)) || jt(jb(l_motionInputsIndex >= 0)))) {
+            if jr_test(jb(jt(jb(l_size > 0)) || jt(jb(l_motionInputsIndex >= 0)))) {
                 return 1
             } else {
                 return (-1)
@@ -173,7 +179,7 @@ fn PopupMenuInputProcessor__m_processMotionInputs_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_lastIndex >= 0)) {
+        if jr_test(jb(l_lastIndex >= 0)) {
             mut l_motionGestureEvent := i64(jr_aget(jgetf_objectArray(PopupMenuInputProcessor__uget_motionGestureEventList(this)), l_lastIndex))
             _ = l_motionGestureEvent
             if (jexc != 0) {
@@ -193,7 +199,7 @@ fn PopupMenuInputProcessor__m_processMotionInputs_0(this: i64): i64 {
 fn PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent(this: i64, p_motionGestureEvent: i64): i64 {
     mut l_motionGestureEvent := i64(p_motionGestureEvent)
     _ = l_motionGestureEvent
-        if jt(jb(l_motionGestureEvent == 0)) {
+        if jr_test(jb(l_motionGestureEvent == 0)) {
             jm_putF_3__hSOS(PopupMenuInputProcessor__uget_logUtil(this), jr_str("Exception: Bug"), this, jgetf_PROCESS_MOTION_INPUT(PopupMenuInputProcessor__uget_gameInputStrings(this)))
             if (jexc != 0) {
     return 0
@@ -210,7 +216,7 @@ fn PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent(this
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory))) {
+        if jr_test(jb(l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory))) {
             mut l_point := i64(jm_getCurrentPoint_0(l_motionGestureEvent))
             _ = l_point
             if (jexc != 0) {
@@ -221,8 +227,8 @@ fn PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent(this
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil(this), jm_getX_0(l_rectPoint), jm_getY_0(l_rectPoint), ji(jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle(this)) + 20), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle(this)), jm_getX_0(l_point), jm_getY_0(l_point))) {
-                if jt(jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper(this))) {
+            if jr_test(jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil(this), jm_getX_0(l_rectPoint), jm_getY_0(l_rectPoint), ji(jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle(this)) + 20), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle(this)), jm_getX_0(l_point), jm_getY_0(l_point))) {
+                if jr_test(jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper(this))) {
                     mut l_gameCanvas := i64(jm_getCanvas_0(this))
                     _ = l_gameCanvas
                     if (jexc != 0) {
@@ -233,8 +239,17 @@ fn PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent(this
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

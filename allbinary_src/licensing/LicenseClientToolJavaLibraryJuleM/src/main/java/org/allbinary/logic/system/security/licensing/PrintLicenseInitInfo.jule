@@ -67,15 +67,18 @@ fn PrintLicenseInitInfo__m_getLicenseInitInfo_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), jm_getFilePath_0(l_licenseInitInfoUtil))) {
+        if jr_test(jm_isFile_1__hS(FileFactory__s_getInstance_0(), jm_getFilePath_0(l_licenseInitInfoUtil))) {
             return jm_read_0(l_licenseInitInfoUtil)
-        } else {
+        } else if jexc == 0 {
             jr_println(jr_concat(jr_str("No Licence File at: "), jm_getFilePath_0(l_licenseInitInfoUtil)))
             if (jexc != 0) {
     return 0
     }
             return LicenseInitInfo__new_0()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PrintLicenseInitInfo__m_printInitInfo_0(this: i64): i64 {
@@ -102,14 +105,14 @@ fn PrintLicenseInitInfo__m_printInitInfo_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N68760 := true
-_ = jfirst_N68760
+                mut jfirst_N68770 := true
+_ = jfirst_N68770
                 for {
-                    if (!jfirst_N68760) {
+                    if (!jfirst_N68770) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68760 = false
-                    if (!jt(jb(l_index < l_size))) {
+                    jfirst_N68770 = false
+                    if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
                 jr_println(jr_concat(jr_str("Lic Serv: "), jr_strOf(jm_get_1__hI(l_list, l_index))))

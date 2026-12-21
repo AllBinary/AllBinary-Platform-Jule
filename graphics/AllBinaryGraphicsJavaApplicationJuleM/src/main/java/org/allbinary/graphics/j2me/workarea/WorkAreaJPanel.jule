@@ -153,14 +153,14 @@ fn WorkAreaJPanel__init_2(this: i64, p_workAreaDom: i64, p_dimension: i64): i64 
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N81164 := true
-_ = jfirst_N81164
+                mut jfirst_N81177 := true
+_ = jfirst_N81177
                 for {
-                    if (!jfirst_N81164) {
+                    if (!jfirst_N81177) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N81164 = false
-                    if (!jt(jb(l_index < l_numberOfFrames))) {
+                    jfirst_N81177 = false
+                    if (!jr_test(jb(l_index < l_numberOfFrames))) {
                         break
                     }
                 mut l_node := i64(jm_get_1__hI(l_canvasNodeList, l_index))
@@ -197,12 +197,15 @@ _ = jfirst_N81164
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            if jt(LOGGING__s_contains_1__hU(LOGGING__sget_LOADINGERROR())) {
+            if jr_test(LOGGING__s_contains_1__hU(LOGGING__sget_LOADINGERROR())) {
                 jm_put_4__hSOSU(WorkAreaJPanel__uget_logUtil(this), jr_str("Constructor Error"), this, jr_str("WorkAreaJPanel"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -343,14 +346,14 @@ fn WorkAreaJPanel__m_getCanvasHashMap_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N83213 := true
-_ = jfirst_N83213
+            mut jfirst_N83278 := true
+_ = jfirst_N83278
             for {
-                if (!jfirst_N83213) {
+                if (!jfirst_N83278) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N83213 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N83278 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_canvasJPanel := i64(jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(this), l_index))
@@ -415,19 +418,22 @@ fn WorkAreaJPanel__m_select_0(this: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getComponentCount_0(WorkAreaJPanel__uget_canvasHolderJPanel(this)) == 1)) {
+        if jr_test(jb(jm_getComponentCount_0(WorkAreaJPanel__uget_canvasHolderJPanel(this)) == 1)) {
             mut l_component := i64(jm_getComponent_1__hI(WorkAreaJPanel__uget_canvasHolderJPanel(this), 0))
             _ = l_component
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_component != 0)) {
+            if jr_test(jb(l_component != 0)) {
                 jm_repaint_0(l_component)
                 if (jexc != 0) {
     return 0
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn WorkAreaJPanel__m_changeZoom_1__pI(this: i64, p_factor: i64): i64 {
@@ -441,14 +447,14 @@ fn WorkAreaJPanel__m_changeZoom_1__pI(this: i64, p_factor: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N84151 := true
-_ = jfirst_N84151
+            mut jfirst_N84236 := true
+_ = jfirst_N84236
             for {
-                if (!jfirst_N84151) {
+                if (!jfirst_N84236) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N84151 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N84236 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_canvasJPanel := i64(jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(this), l_index))
@@ -473,7 +479,7 @@ fn WorkAreaJPanel__m_getCurrentFrame_0(this: i64): i64 {
 fn WorkAreaJPanel__m_initDuplicate_1__pO__xCanvasJPanel(this: i64, p_newCanvasJPanel: i64): i64 {
     mut l_newCanvasJPanel := i64(p_newCanvasJPanel)
     _ = l_newCanvasJPanel
-        if jt(jb(l_newCanvasJPanel != 0)) {
+        if jr_test(jb(l_newCanvasJPanel != 0)) {
             jm_add_1__hO__xCanvasJPanel(WorkAreaJPanel__uget_canvasJPanelList(this), l_newCanvasJPanel)
             if (jexc != 0) {
     return 0
@@ -493,7 +499,7 @@ fn WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode(this: i64, p_treeNode: i6
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_containsKey_1__hO__xMutableTreeNode(l_canvasJPanelHashMap, l_treeNode)) {
+        if jr_test(jm_containsKey_1__hO__xMutableTreeNode(l_canvasJPanelHashMap, l_treeNode)) {
             mut l_frameInteger := i64(jm_get_1__hO__xMutableTreeNode(l_canvasJPanelHashMap, l_treeNode))
             _ = l_frameInteger
             if (jexc != 0) {
@@ -509,6 +515,9 @@ fn WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode(this: i64, p_treeNode: i6
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn WorkAreaJPanel__m_autoRotate_2__pII(this: i64, p_increments: i64, p_totalAngle: i64): i64 {
@@ -518,17 +527,20 @@ fn WorkAreaJPanel__m_autoRotate_2__pII(this: i64, p_increments: i64, p_totalAngl
     _ = l_totalAngle
         mut l_incrementAngle := i64((jidiv(l_totalAngle, l_increments)))
         _ = l_incrementAngle
+        if (jexc != 0) {
+    return 0
+    }
         {
             mut l_index := i64(1)
         _ = l_index
-            mut jfirst_N85003 := true
-_ = jfirst_N85003
+            mut jfirst_N85109 := true
+_ = jfirst_N85109
             for {
-                if (!jfirst_N85003) {
+                if (!jfirst_N85109) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N85003 = false
-                if (!jt(jb(l_index < l_increments))) {
+                jfirst_N85109 = false
+                if (!jr_test(jb(l_index < l_increments))) {
                     break
                 }
             mut l_canvasJPanel := i64(jm_getCurrentFrame_0(this))
@@ -541,7 +553,7 @@ _ = jfirst_N85003
             if (jexc != 0) {
     break
     }
-            jm_setAngle_1__hI(l_newCanvasJPanel, ji(l_incrementAngle * l_index))
+            jm_setAngle_1__hD(l_newCanvasJPanel, jl2d(ji(l_incrementAngle * l_index)))
             if (jexc != 0) {
     break
     }
@@ -576,14 +588,14 @@ fn WorkAreaJPanel__m_autoExplode_2__pII(this: i64, p_numberOfFrames: i64, p_expl
         {
             mut l_index := i64(1)
         _ = l_index
-            mut jfirst_N85404 := true
-_ = jfirst_N85404
+            mut jfirst_N85519 := true
+_ = jfirst_N85519
             for {
-                if (!jfirst_N85404) {
+                if (!jfirst_N85519) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N85404 = false
-                if (!jt(jb(l_index < l_numberOfFrames))) {
+                jfirst_N85519 = false
+                if (!jr_test(jb(l_index < l_numberOfFrames))) {
                     break
                 }
             mut l_canvasJPanel := i64(jm_getCurrentFrame_0(this))
@@ -635,13 +647,13 @@ fn WorkAreaJPanel__m_autoMirror_0(this: i64): i64 {
 fn WorkAreaJPanel__m_select_1__pI(this: i64, p_index: i64): i64 {
     mut l_index := i64(p_index)
     _ = l_index
-        if jt(jb(l_index < jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(this)))) {
+        if jr_test(jb(l_index < jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(this)))) {
             mut l_canvasJPanel := i64(jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(this), l_index))
             _ = l_canvasJPanel
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(l_canvasJPanel != 0)) {
+            if jr_test(jb(l_canvasJPanel != 0)) {
                 jm_removeAll_0(WorkAreaJPanel__uget_canvasHolderJPanel(this))
                 if (jexc != 0) {
     return 0
@@ -665,6 +677,9 @@ fn WorkAreaJPanel__m_select_1__pI(this: i64, p_index: i64): i64 {
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn WorkAreaJPanel__m_select_1__pO__xMutableTreeNode(this: i64, p_treeNode: i64): i64 {
@@ -680,7 +695,7 @@ fn WorkAreaJPanel__m_select_1__pO__xMutableTreeNode(this: i64, p_treeNode: i64):
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_frameInteger != 0)) {
+        if jr_test(jb(l_frameInteger != 0)) {
             jm_select_1__hI(this, jm_intValue_0(l_frameInteger))
             if (jexc != 0) {
     return 0
@@ -729,14 +744,14 @@ fn WorkAreaJPanel__m_toDocument_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N86889 := true
-_ = jfirst_N86889
+            mut jfirst_N87027 := true
+_ = jfirst_N87027
             for {
-                if (!jfirst_N86889) {
+                if (!jfirst_N87027) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N86889 = false
-                if (!jt(jb(l_index < l_size))) {
+                jfirst_N87027 = false
+                if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             mut l_canvasJPanel := i64(jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList(this), l_index))
@@ -840,7 +855,7 @@ fn WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent(this: i64, p_evt: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_containsKey_1__hU(l_canvasJPanelHashMap, jm_getTreeNode_0(l_evt))) {
+        if jr_test(jm_containsKey_1__hU(l_canvasJPanelHashMap, jm_getTreeNode_0(l_evt))) {
             jm_removeAll_0(WorkAreaJPanel__uget_canvasHolderJPanel(this))
             if (jexc != 0) {
     return 0
@@ -859,6 +874,9 @@ fn WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent(this: i64, p_evt: i64): i64 {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn WorkAreaJPanel__m_duplicate_1__pO__xMyCanvasEvent(this: i64, p_evt: i64): i64 {
@@ -906,7 +924,7 @@ fn WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent(this: i64, p_evt: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_canvasJPanel != 0)) {
+        if jr_test(jb(l_canvasJPanel != 0)) {
             jm_addAngle_1__hD(l_canvasJPanel, jm_getAngle_0(l_evt))
             if (jexc != 0) {
     return 0
@@ -963,8 +981,8 @@ fn WorkAreaJPanel__m_center_1__pO__xMyCanvasEvent(this: i64, p_evt: i64): i64 {
 }
 fn WorkAreaJPanel__m_run_0(this: i64): i64 {
         for {
-            for jt(1) {
-                if jt(jm_isPlaying_0(this)) {
+            for jr_test(1) {
+                if jr_test(jm_isPlaying_0(this)) {
                     mut l_size := i64(jm_size_0(WorkAreaJPanel__uget_canvasJPanelList(this)))
                     _ = l_size
                     if (jexc != 0) {
@@ -973,19 +991,22 @@ fn WorkAreaJPanel__m_run_0(this: i64): i64 {
                     {
                         mut l_index := i64(0)
                     _ = l_index
-                        mut jfirst_N89427 := true
-_ = jfirst_N89427
+                        mut jfirst_N89580 := true
+_ = jfirst_N89580
                         for {
-                            if (!jfirst_N89427) {
+                            if (!jfirst_N89580) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N89427 = false
-                            if (!jt(jb(l_index < l_size))) {
+                            jfirst_N89580 = false
+                            if (!jr_test(jb(l_index < l_size))) {
                                 break
                             }
-                        if jt(jnot(jm_isPlaying_0(this))) {
+                        if jr_test(jnot(jm_isPlaying_0(this))) {
                             break
                         }
+                        if (jexc != 0) {
+    break
+    }
                         jm_select_1__hI(this, l_index)
                         if (jexc != 0) {
     break
@@ -999,12 +1020,15 @@ _ = jfirst_N89427
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     Thread__s_sleep_1__hI(500)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 Thread__s_sleep_1__hI(250)
                 if (jexc != 0) {
     break

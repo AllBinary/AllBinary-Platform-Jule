@@ -113,18 +113,21 @@ fn BasicTouchInputFactory__new_0(): i64 {
 }
 fn BasicTouchInputFactory__s_getInstance_0(): i64 {
     BasicTouchInputFactory__clinit()
-        if jt(jb(BasicTouchInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        if jr_test(jb(BasicTouchInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             BasicTouchInputFactory__sset_instance(BasicTouchInputFactory__new_0())
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return BasicTouchInputFactory__sget_instance()
 }
 fn BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping(this: i64, p_inputToGameKeyMapping: i64): i64 {
     mut l_inputToGameKeyMapping := i64(p_inputToGameKeyMapping)
     _ = l_inputToGameKeyMapping
-        if jt(jnot(BasicTouchInputFactory__uget_initialized(this))) {
+        if jr_test(jnot(BasicTouchInputFactory__uget_initialized(this))) {
             BasicTouchInputFactory__uset_initialized(this, 1)
             jm_add_1__hO(BasicTouchInputFactory__uget_list(this), BasicTouchInputFactory__uget_UP(this))
             if (jexc != 0) {
@@ -171,6 +174,9 @@ fn BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping(this: i64, p_inp
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicTouchInputFactory__m_updateAll_1__pO__xInputToGameKeyMapping(this: i64, p_inputToGameKeyMapping: i64): i64 {
@@ -194,14 +200,14 @@ fn BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKe
         {
             mut l_index := i64(ji(jm_size_0(l_list) - 1))
         _ = l_index
-            mut jfirst_N71167 := true
-_ = jfirst_N71167
+            mut jfirst_N71207 := true
+_ = jfirst_N71207
             for {
-                if (!jfirst_N71167) {
+                if (!jfirst_N71207) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N71167 = false
-                if (!jt(jb(l_index >= 0))) {
+                jfirst_N71207 = false
+                if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
             mut l_touchButtonInput := i64(jm_get_1__hI(l_list, l_index))
