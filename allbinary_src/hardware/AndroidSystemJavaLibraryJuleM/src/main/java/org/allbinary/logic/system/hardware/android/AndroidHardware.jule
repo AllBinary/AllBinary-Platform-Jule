@@ -103,18 +103,21 @@ fn AndroidHardware__m_init_1__pS(this: i64, p_filePath: i64): i64 {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
+            for {
             jm_put_4__hSOSU(AndroidHardware__uget_logUtil(this), jr_concat(jr_str("Hardware Data: "), jm_toString_0(this)), this, jgetf_INIT(AndroidHardware__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    break
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    break
     }
+            break
+            }
         }
         {
-            mut jsave_N71014 := i64(jexc)
-_ = jsave_N71014
+            mut jsave_N71036 := i64(jexc)
+_ = jsave_N71036
             jexc = 0
             if jr_test(jb(l_lineNumberReader != 0)) {
                 jm_close_0(l_lineNumberReader)
@@ -123,7 +126,7 @@ _ = jsave_N71014
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N71014
+    jexc = jsave_N71036
     }
         }
         if (jexc != 0) {
@@ -162,10 +165,12 @@ fn AndroidHardware__m_get_1__pS(this: i64, p_filePath: i64): i64 {
             if (jexc != 0) {
     break
     }
-            jm_add_1__hO__xUnknownHardware(AndroidHardware__uget_componentInterfaceVector(this), UnknownHardware__new_1(l_nextLine))
-            if (jexc != 0) {
+            if jr_test(jb(l_nextLine != 0)) {
+                jm_add_1__hO__xUnknownHardware(AndroidHardware__uget_componentInterfaceVector(this), UnknownHardware__new_1(l_nextLine))
+                if (jexc != 0) {
     break
     }
+            }
         }
         if (jexc != 0) {
     return 0
@@ -191,13 +196,13 @@ fn AndroidHardware__m_toString_0(this: i64): i64 {
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71965 := true
-_ = jfirst_N71965
+            mut jfirst_N72016 := true
+_ = jfirst_N72016
             for {
-                if (!jfirst_N71965) {
+                if (!jfirst_N72016) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71965 = false
+                jfirst_N72016 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }

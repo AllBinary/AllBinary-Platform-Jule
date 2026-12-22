@@ -71,20 +71,23 @@ fn ExceptionUtil__new_0(): i64 {
 fn ExceptionUtil__m_getStackTrace_1__pO__xThrowable(this: i64, p_e: i64): i64 {
     mut l_e := i64(p_e)
     _ = l_e
-        mut l_bs := i64(ByteArrayOutputStream__new_0())
-        _ = l_bs
-        if (jexc != 0) {
+        if jr_test(jb(l_e != 0)) {
+            mut l_bs := i64(ByteArrayOutputStream__new_0())
+            _ = l_bs
+            if (jexc != 0) {
     return 0
     }
-        jm_printStackTrace_0(l_e)
-        if (jexc != 0) {
+            jm_printStackTrace_0(l_e)
+            if (jexc != 0) {
     return 0
     }
-        mut l_output := i64(jm_toString_0(l_bs))
-        _ = l_output
-        if (jexc != 0) {
+            mut l_output := i64(jm_toString_0(l_bs))
+            _ = l_output
+            if (jexc != 0) {
     return 0
     }
-        return jr_newString1(l_output)
+            return jr_newString1(l_output)
+        }
+        return ExceptionUtil__uget_NONE(this)
 }
 

@@ -194,7 +194,12 @@ fn OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: i64, p_gl: i64): i6
     }
             mut l_GL_SHADING_LANGUAGE_VERSION := i64(35724)
             _ = l_GL_SHADING_LANGUAGE_VERSION
-            OpenGLCapabilities__uset_glShaderVersionString(this, jm_glGetString_1__hI(l_gl, l_GL_SHADING_LANGUAGE_VERSION))
+            mut l_fixedES := i64(jb(jt(jb(OpenGLCapabilities__uget_glVersionString(this) != 0)) && jt((jb(jt(jb(jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES-CM 1."))) || jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES-CL 1."))))) || jt(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 1."))))))))
+            _ = l_fixedES
+            if (jexc != 0) {
+    break
+    }
+            OpenGLCapabilities__uset_glShaderVersionString(this, fn(): i64 { if jr_test(l_fixedES) { return i64(0) }; return i64(jm_glGetString_1__hI(l_gl, l_GL_SHADING_LANGUAGE_VERSION)) }())
             if (jexc != 0) {
     break
     }
@@ -296,6 +301,14 @@ _ = l_e
                 OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_1_0(this))
             } else if jr_test(jb(jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str(" 1.1")) >= 0)) {
                 OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_1_1(this))
+            } else if jr_test(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 2.0"))) {
+                OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_2_0(this))
+            } else if jr_test(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 3.0"))) {
+                OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_3_0(this))
+            } else if jr_test(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 3.1"))) {
+                OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_3_1(this))
+            } else if jr_test(jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 3.2"))) {
+                OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_3_2(this))
             } else if jexc == 0 {
                 OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_UNK(this))
             }
@@ -634,13 +647,13 @@ fn OpenGLCapabilities__m_toString_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N80541 := true
-_ = jfirst_N80541
+                mut jfirst_N81012 := true
+_ = jfirst_N81012
                 for {
-                    if (!jfirst_N80541) {
+                    if (!jfirst_N81012) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N80541 = false
+                    jfirst_N81012 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }

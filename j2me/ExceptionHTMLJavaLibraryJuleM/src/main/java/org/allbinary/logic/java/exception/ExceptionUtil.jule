@@ -78,10 +78,12 @@ fn ExceptionUtil__new_0(): i64 {
 fn ExceptionUtil__m_getStackTrace_1__pO__xThrowable(this: i64, p_e: i64): i64 {
     mut l_e := i64(p_e)
     _ = l_e
-        jm_printStackTrace_0(l_e)
-        if (jexc != 0) {
+        if jr_test(jb(l_e != 0)) {
+            jm_printStackTrace_0(l_e)
+            if (jexc != 0) {
     return 0
     }
+        }
         return ExceptionUtil__uget_NONE(this)
 }
 

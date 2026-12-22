@@ -80,7 +80,7 @@ fn LazyImageRotationAnimation__init_5(this: i64, p_layoutIndex: i64, p_instanceI
     return 0
     }
         // local class ActualRotationAnimation
-        LazyImageRotationAnimation__uset_animation(this, ActualRotationAnimation__initCaptured(ActualRotationAnimation__new_1(this), l_animationBehavior))
+        LazyImageRotationAnimation__uset_animation(this, ActualRotationAnimation__initCaptured(ActualRotationAnimation__new_2(this, this), l_animationBehavior))
         if (jexc != 0) {
     return 0
     }
@@ -403,7 +403,7 @@ fn LazyImageRotationAnimation__m_toString_0(this: i64): i64 {
 }
 
 // jclass ActualRotationAnimation extends RotationAnimation
-// jfield ActualRotationAnimation c_animationBehavior lazyImageRotationAnimation index
+// jfield ActualRotationAnimation jouter c_animationBehavior lazyImageRotationAnimation index
 fn ActualRotationAnimation__initCaptured(this: i64, p_c_animationBehavior: i64): i64 {
     if (this == 0) {
         return 0
@@ -424,7 +424,8 @@ fn ActualRotationAnimation__clinit(): i64 {
 fn ActualRotationAnimation__initFields(this: i64): i64 {
     return 0
 }
-fn ActualRotationAnimation__init_1(this: i64, p_lazyImageRotationAnimation: i64): i64 {
+fn ActualRotationAnimation__init_2(this: i64, p_jouter: i64, p_lazyImageRotationAnimation: i64): i64 {
+    ActualRotationAnimation__uset_jouter(this, p_jouter)
     mut l_lazyImageRotationAnimation := i64(p_lazyImageRotationAnimation)
     _ = l_lazyImageRotationAnimation
                 RotationAnimation__init_3(this, AngleInfo__s_getInstance_1__hI(jgetf_QUARTER_TOTAL_ANGLE(AngleFactory__s_getInstance_0())), CircularIndexUtil__s_createInstance_1__hI(4), ActualRotationAnimation__uget_c_animationBehavior(this))
@@ -435,11 +436,11 @@ fn ActualRotationAnimation__init_1(this: i64, p_lazyImageRotationAnimation: i64)
                 ActualRotationAnimation__uset_lazyImageRotationAnimation(this, l_lazyImageRotationAnimation)
     return 0
 }
-fn ActualRotationAnimation__new_1(p_lazyImageRotationAnimation: i64): i64 {
+fn ActualRotationAnimation__new_2(p_jouter: i64, p_lazyImageRotationAnimation: i64): i64 {
     ActualRotationAnimation__clinit()
     mut this := i64(jnew(jcid_ActualRotationAnimation, jsize_ActualRotationAnimation))
     _ = this
-    ActualRotationAnimation__init_1(this, p_lazyImageRotationAnimation)
+    ActualRotationAnimation__init_2(this, p_jouter, p_lazyImageRotationAnimation)
     if (jexc != 0) {
         return 0
     }
@@ -462,7 +463,7 @@ fn ActualRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_gr
     mut l_y := i64(p_y)
     _ = l_y
                 for {
-                    jm_insertFirst_1__hO(ImageCacheFactory__s_getInstance_0(), ActualRotationAnimation__uget_jouter(this))
+                    jm_insertFirst_1__hO(ImageCacheFactory__s_getInstance_0(), ActualRotationAnimation__othis_LazyImageRotationAnimation(this))
                     if (jexc != 0) {
     break
     }
@@ -498,7 +499,7 @@ fn ActualRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int(thi
     mut l_z := i64(p_z)
     _ = l_z
                 for {
-                    jm_insertFirst_1__hO(ImageCacheFactory__s_getInstance_0(), ActualRotationAnimation__uget_jouter(this))
+                    jm_insertFirst_1__hO(ImageCacheFactory__s_getInstance_0(), ActualRotationAnimation__othis_LazyImageRotationAnimation(this))
                     if (jexc != 0) {
     break
     }

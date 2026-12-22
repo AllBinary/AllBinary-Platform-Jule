@@ -26,3 +26,9 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/MertcanD_Jule.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/MertcanD_Jule.png" width="400" alt="Mertcan D. — Jule"></a>
+<!-- /polyglot-cards -->

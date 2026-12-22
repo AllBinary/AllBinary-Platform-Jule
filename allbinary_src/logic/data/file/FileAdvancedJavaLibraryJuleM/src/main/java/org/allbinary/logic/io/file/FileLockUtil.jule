@@ -82,13 +82,13 @@ fn FileLockUtil__m_getAll_2__pOZ__xBasicArrayList_boolean(this: i64, p_vector: i
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70832 := true
-_ = jfirst_N70832
+            mut jfirst_N70854 := true
+_ = jfirst_N70854
             for {
-                if (!jfirst_N70832) {
+                if (!jfirst_N70854) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70832 = false
+                jfirst_N70854 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -156,35 +156,38 @@ fn FileLockUtil__m_getLock_1__pO__xAbFile(this: i64, p_file: i64): i64 {
     mut l_file := i64(p_file)
     _ = l_file
         for {
-            mut jret_N71687 := i64(jm_getLock_1__hU(this, AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean(l_file, 1)))
-_ = jret_N71687
+            mut jret_N71709 := i64(jm_getLock_1__hU(this, AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean(l_file, 1)))
+_ = jret_N71709
 if (jexc != 0) {
     break
     }
     {
     }
-return jret_N71687
+return jret_N71709
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
+            for {
             jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
             if (jexc != 0) {
-    return 0
+    break
     }
-            mut jret_N71793 := i64(0)
-_ = jret_N71793
+            mut jret_N71815 := i64(0)
+_ = jret_N71815
     {
     }
-return jret_N71793
+return jret_N71815
+            break
+            }
         }
         {
-            mut jsave_N71676 := i64(jexc)
-_ = jsave_N71676
+            mut jsave_N71698 := i64(jexc)
+_ = jsave_N71698
             jexc = 0
             if (jexc == 0) {
-    jexc = jsave_N71676
+    jexc = jsave_N71698
     }
         }
         if (jexc != 0) {
@@ -201,8 +204,8 @@ fn FileLockUtil__m_getLock_1__pO__xAbFileOutputStream(this: i64, p_fileOutputStr
             if (jexc != 0) {
     break
     }
-            mut jret_N72032 := i64(l_fileLock)
-_ = jret_N72032
+            mut jret_N72054 := i64(l_fileLock)
+_ = jret_N72054
     {
             jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileOutputStream"), this, jr_str("getLock"))
             if (jexc != 0) {
@@ -213,18 +216,19 @@ _ = jret_N72032
     return 0
     }
     }
-return jret_N72032
+return jret_N72054
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
+            for {
             jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
             if (jexc != 0) {
-    return 0
+    break
     }
-            mut jret_N72101 := i64(0)
-_ = jret_N72101
+            mut jret_N72123 := i64(0)
+_ = jret_N72123
     {
             jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileOutputStream"), this, jr_str("getLock"))
             if (jexc != 0) {
@@ -235,11 +239,13 @@ _ = jret_N72101
     return 0
     }
     }
-return jret_N72101
+return jret_N72123
+            break
+            }
         }
         {
-            mut jsave_N71883 := i64(jexc)
-_ = jsave_N71883
+            mut jsave_N71905 := i64(jexc)
+_ = jsave_N71905
             jexc = 0
             jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileOutputStream"), this, jr_str("getLock"))
             if (jexc != 0) {
@@ -250,7 +256,7 @@ _ = jsave_N71883
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N71883
+    jexc = jsave_N71905
     }
         }
         if (jexc != 0) {
@@ -267,8 +273,8 @@ fn FileLockUtil__m_getLock_1__pO__xFileChannel(this: i64, p_fileChannel: i64): i
             if (jexc != 0) {
     break
     }
-            mut jret_N72306 := i64(l_fileLock)
-_ = jret_N72306
+            mut jret_N72328 := i64(l_fileLock)
+_ = jret_N72328
     {
             jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileChannel"), this, jr_str("getLock"))
             if (jexc != 0) {
@@ -279,18 +285,19 @@ _ = jret_N72306
     return 0
     }
     }
-return jret_N72306
+return jret_N72328
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
+            for {
             jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
             if (jexc != 0) {
-    return 0
+    break
     }
-            mut jret_N72379 := i64(0)
-_ = jret_N72379
+            mut jret_N72401 := i64(0)
+_ = jret_N72401
     {
             jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileChannel"), this, jr_str("getLock"))
             if (jexc != 0) {
@@ -301,11 +308,13 @@ _ = jret_N72379
     return 0
     }
     }
-return jret_N72379
+return jret_N72401
+            break
+            }
         }
         {
-            mut jsave_N72191 := i64(jexc)
-_ = jsave_N72191
+            mut jsave_N72213 := i64(jexc)
+_ = jsave_N72213
             jexc = 0
             jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileChannel"), this, jr_str("getLock"))
             if (jexc != 0) {
@@ -316,7 +325,7 @@ _ = jsave_N72191
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N72191
+    jexc = jsave_N72213
     }
         }
         if (jexc != 0) {

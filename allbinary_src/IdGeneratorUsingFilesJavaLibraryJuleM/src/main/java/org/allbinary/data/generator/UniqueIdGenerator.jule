@@ -176,19 +176,20 @@ return jret_N74296
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
+            for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    break
     }
                 jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getNext"), l_e)
                 if (jexc != 0) {
-    return 0
+    break
     }
             }
             if (jexc != 0) {
-    return 0
+    break
     }
             mut jret_N74500 := i64(jr_str("Error"))
 _ = jret_N74500
@@ -203,6 +204,8 @@ _ = jret_N74500
     }
     }
 return jret_N74500
+            break
+            }
         }
         {
             mut jsave_N73848 := i64(jexc)
