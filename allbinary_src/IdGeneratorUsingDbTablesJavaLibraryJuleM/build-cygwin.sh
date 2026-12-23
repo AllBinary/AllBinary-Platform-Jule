@@ -71,12 +71,37 @@ cp -R "$runtime_dir/." "$tree/"
 if [ -d "$dependency_dir/src" ]; then
     cp -R "$dependency_dir/src/." "$tree/"
 fi
-# A file more dependency modules have: the one of a module that is not a No*/Null*/None* stub, else the one with more
-# functions (a superset satisfies code written against the smaller one), as for Goose and V
+# A file more dependency modules have (a platform variant and its No*/Null*/None* stub, the J2MEForJ2ME/J2SEForJ2ME/TempBase
+# copies of J2MEUtil ...): the copy of the module that comes first in the Java class path, like Java, where the first class
+# path entry that has the class wins (Jule integration s9; the old rule - not a stub, else more functions, else alphabet -
+# gave wrong values, e.g. J2MEUtil.isJ2ME true where Java has TempBase's false). The Jule poms are not mirrors of the Java
+# poms (they add the dependencies a whole program needs, LogJ2MEJavaLibraryJule lacks J2MEExceptionLibrary ...), so the rank
+# is the JAVA module's class path: java-classpath-order.txt next to the pom (Java artifactIds in Java class path order,
+# written by LLMTools jule.JuleJavaClasspathOrderWriter from mvn dependency:build-classpath on the Java module); a Java
+# artifact names the dependency module <artifactId>Jule or <artifactId>-for-polyglotJule. Modules Java's class path does not
+# have come after, in the Jule pom's Maven order (dependency:build-classpath, target/jule-classpath.txt, VB/Zsh precedent;
+# an entry's module is the dependency module whose artifactId names the jar, or for a reactor classes folder the folder under
+# its META-INF/jule/modules). Duplicate report (in the build log): one line per duplicate file with every candidate's rank
+# (java#N / jule#N) and the old rule's choice, then a count line. No fallback: a duplicate with no Java order file, or with a
+# module in neither class path, fails the project.
+classpath_file="$(dirname "$object_dir")/jule-classpath.txt"
+module_dir="${source_dir%/src/main/java}"
+[ "$module_dir" = "$source_dir" ] && module_dir="$(dirname "$source_dir")"
+java_order_file="$module_dir/java-classpath-order.txt"
+classpath_entries="$object_dir/classpath_entries.txt"
+: > "$classpath_entries"
+if [ -f "$classpath_file" ]; then
+    tr ';' '\n' < "$classpath_file" | tr -d '\r' | grep -v -E '^[[:space:]]*$' > "$object_dir/classpath_windows.txt"
+    if [ -s "$object_dir/classpath_windows.txt" ]; then
+        cygpath -u -f "$object_dir/classpath_windows.txt" > "$classpath_entries" || failed "cygpath of the class path file $classpath_file"
+    fi
+else
+    echo "Jule class path file: none ($classpath_file)"
+fi
 if [ -d "$dependency_dir/modules" ]; then
     perl -e '
         use strict;
-        my ($modules, $target) = @ARGV;
+        my ($modules, $target, $entries, $javaorder) = @ARGV;
         my %candidates;
         opendir(my $dir, $modules) or exit 0;
         my @names = sort grep { !/^\./ && -d "$modules/$_" } readdir($dir);
@@ -104,9 +129,9 @@ if [ -d "$dependency_dir/modules" ]; then
             close($in);
             return $count;
         }
-        for my $relative (sort keys %candidates) {
-            my @list = @{$candidates{$relative}};
-            next if @list < 2;
+        # The old rule, only for the report
+        sub oldrule {
+            my ($relative, @list) = @_;
             my $best = $list[0];
             for my $module (@list[1..$#list]) {
                 my ($a, $b) = (stub($best), stub($module));
@@ -116,10 +141,145 @@ if [ -d "$dependency_dir/modules" ]; then
                     $best = $module;
                 }
             }
-            print "Jule duplicate file $relative: using $best (of @list)\n";
-            system("cp", "$modules/$best/$relative", "$target/$relative");
+            return $best;
         }
-    ' "$dependency_dir/modules" "$tree"
+        # Class path rank of each dependency module (first entry that names it)
+        my %rank;
+        my @order;
+        if (open(my $in, "<", $entries)) {
+            while (my $entry = <$in>) {
+                $entry =~ s/[\r\n]+$//;
+                next if $entry eq "";
+                my @found;
+                if (-d "$entry/META-INF/jule/modules") {
+                    opendir(my $sub, "$entry/META-INF/jule/modules") or next;
+                    @found = sort grep { !/^\./ && -d "$entry/META-INF/jule/modules/$_" } readdir($sub);
+                    closedir($sub);
+                } else {
+                    my $base = $entry;
+                    $base =~ s{.*/}{};
+                    my $best = "";
+                    for my $name (@names) {
+                        $best = $name if index($base, "$name-") == 0 && length($name) > length($best);
+                    }
+                    @found = ($best) if $best ne "";
+                }
+                for my $name (@found) {
+                    next if exists $rank{$name};
+                    $rank{$name} = scalar(@order);
+                    push @order, $name;
+                }
+            }
+            close($in);
+        }
+        # Java class path rank of each dependency module (first Java artifact that names it)
+        my %javarank;
+        my @javaorder;
+        my $havejava = 0;
+        my %known = map { $_ => 1 } @names;
+        if (open(my $in, "<", $javaorder)) {
+            $havejava = 1;
+            while (my $line = <$in>) {
+                $line =~ s/[\r\n]+$//;
+                $line =~ s/\s.*//;
+                next if $line eq "";
+                for my $name ($line . "Jule", $line . "-for-polyglotJule") {
+                    next if !$known{$name} || exists $javarank{$name};
+                    $javarank{$name} = scalar(@javaorder);
+                    push @javaorder, $name;
+                }
+            }
+            close($in);
+        }
+        my ($duplicates, $changed, $missing, $byjava, $byjule, $stubs) = (0, 0, 0, 0, 0, 0);
+        for my $relative (sort keys %candidates) {
+            my @list = @{$candidates{$relative}};
+            next if @list < 2;
+            $duplicates++;
+            if ($duplicates == 1) {
+                print "Jule java class path modules (java order): @javaorder\n";
+                print "Jule class path modules (maven order): @order\n";
+            }
+            my $old = oldrule($relative, @list);
+            if (!$havejava) {
+                $missing++;
+                print "Jule duplicate file $relative: NO JAVA CLASS PATH ORDER FILE (of @list; old rule: $old)\n";
+                next;
+            }
+            my %key;
+            my @label;
+            my @off;
+            for my $module (@list) {
+                if (exists $javarank{$module}) {
+                    $key{$module} = $javarank{$module};
+                    push @label, "$module=java#$javarank{$module}";
+                } elsif (exists $rank{$module}) {
+                    $key{$module} = 1000000 + $rank{$module};
+                    push @label, "$module=jule#$rank{$module}";
+                } else {
+                    push @off, $module;
+                }
+            }
+            if (@off) {
+                $missing++;
+                print "Jule duplicate file $relative: NOT ON THE CLASS PATH: @off (of @list; old rule: $old)\n";
+                next;
+            }
+            my @sorted = sort { $key{$a} <=> $key{$b} } @list;
+            my $best = $sorted[0];
+            if (exists $javarank{$best}) { $byjava++; } else { $byjule++; }
+            my $mark = "";
+            if ($best ne $old) {
+                $changed++;
+                $mark = ", CHANGED";
+            }
+            my %labels = map { (split /=/)[0] => $_ } @label;
+            print "Jule duplicate file $relative: using $best (order: " . join(" ", map { $labels{$_} } @sorted) . "; old rule: $old$mark)\n";
+            system("cp", "$modules/$best/$relative", "$target/$relative") == 0 or exit 4;
+            # A function another copy has and the chosen one lacks (a module only the Jule pom adds may call it): a stub that
+            # throws java.lang.NoSuchMethodError when called, as Java links lazily and fails only at the call
+            my %have;
+            my $class = "";
+            open(my $chosen, "<", "$target/$relative") or exit 4;
+            while (my $line = <$chosen>) {
+                $line =~ s/\r?\n$//;
+                $have{$1} = 1 if $line =~ /^fn\s+([A-Za-z0-9_]+)\s*\(/;
+                $class = $1 if $class eq "" && $line =~ m{^// j(?:class|interface) ([A-Za-z0-9_]+)};
+            }
+            close($chosen);
+            my $stubtext = "";
+            for my $module (@sorted[1..$#sorted]) {
+                open(my $other, "<", "$modules/$module/$relative") or exit 4;
+                while (my $line = <$other>) {
+                    $line =~ s/\r?\n$//;
+                    next unless $line =~ /^fn\s+([A-Za-z0-9_]+)\s*\((.*)\)\s*(?::\s*(.+?))?\s*\{\s*$/;
+                    my ($name, $params, $type) = ($1, $2, defined($3) ? $3 : "");
+                    next if $have{$name}++;
+                    my $return;
+                    if ($type eq "") { $return = ""; }
+                    elsif ($type =~ /^(i64|i32|i16|i8|u64|u32|u16|u8|int|uint|f64|f32)$/) { $return = "\treturn 0\n"; }
+                    elsif ($type eq "bool") { $return = "\treturn false\n"; }
+                    elsif ($type eq "str" || $type eq "string") { $return = "\treturn \"\"\n"; }
+                    else { print "Jule duplicate stub: unknown return type $type of $name in $relative\n"; exit 5; }
+                    $stubtext .= "// Jule duplicate stub (s9): $name is only in the copy of $module\nfn $name($params)" . ($type eq "" ? "" : ": $type") . " {\n\tjr_throwNew(jcid_NoSuchMethodError, \"$class.$name\")\n$return}\n";
+                    $stubs++;
+                    print "Jule duplicate stub: $relative $name (only in $module; throws NoSuchMethodError)\n";
+                }
+                close($other);
+            }
+            if ($stubtext ne "") {
+                open(my $out, ">>", "$target/$relative") or exit 4;
+                print $out "\n" . $stubtext;
+                close($out);
+            }
+        }
+        print "Jule duplicate files: $duplicates (by java order: $byjava, by jule maven order: $byjule, changed from the old rule: $changed, failed: $missing, NoSuchMethodError stubs: $stubs)\n";
+        exit($missing > 0 ? 3 : 0);
+    ' "$dependency_dir/modules" "$tree" "$classpath_entries" "$java_order_file"
+    duplicate_status=$?
+    [ "$duplicate_status" = "3" ] && failed "a duplicate file with no Java class path order ($java_order_file) or a module on neither class path ($classpath_file)"
+    [ "$duplicate_status" = "5" ] && failed "a NoSuchMethodError stub with an unknown return type"
+    [ "$duplicate_status" = "0" ] || failed "duplicate file choice exit $duplicate_status"
 fi
 cp -R "$source_dir/." "$tree/"
 echo "Jule files: $(find "$source_dir" -type f -name '*.jule' | wc -l)"
