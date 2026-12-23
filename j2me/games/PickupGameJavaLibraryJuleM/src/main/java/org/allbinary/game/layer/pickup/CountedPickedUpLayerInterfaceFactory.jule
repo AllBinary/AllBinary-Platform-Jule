@@ -15,15 +15,16 @@
 
 // jclass CountedPickedUpLayerInterfaceFactory extends PickedUpLayerInterfaceFactory implements CountedPickedUpLayerInterfaceFactoryInterface
 // jfield CountedPickedUpLayerInterfaceFactory id
+// jprim CountedPickedUpLayerInterfaceFactory id
 let mut CountedPickedUpLayerInterfaceFactory__sinit: i64 = i64(0)
 let mut CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY: i64 = i64(0)
 fn CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY(): i64 {
     CountedPickedUpLayerInterfaceFactory__clinit()
-    return CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY
+    return jr_rd(CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY)
 }
 fn CountedPickedUpLayerInterfaceFactory__sset_NULL_COUNTED_PICKUP_LAYER_FACTORY(v: i64): i64 {
     CountedPickedUpLayerInterfaceFactory__clinit()
-    CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY = v
+    CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY = jr_rcswap(v, CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY)
     return v
 }
 fn CountedPickedUpLayerInterfaceFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn CountedPickedUpLayerInterfaceFactory__clinit(): i64 {
     }
     CountedPickedUpLayerInterfaceFactory__sinit = 1
     PickedUpLayerInterfaceFactory__clinit()
-    CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY = CountedPickedUpLayerInterfaceFactory__new_3(jgetf_NONE(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayer__sget_NULL_ICON_LAYER(), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
+    CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY = jr_rcswap(CountedPickedUpLayerInterfaceFactory__new_3(jgetf_NONE(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayer__sget_NULL_ICON_LAYER(), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0)), CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY)
     return 0
 }
 fn CountedPickedUpLayerInterfaceFactory__initFields(this: i64): i64 {
@@ -76,6 +77,7 @@ fn CountedPickedUpLayerInterfaceFactory__new_3(p_pickeUpLayerType: i64, p_iconLa
     return this
 }
 fn CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int(this: i64, p_hashtable: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_x := i64(p_x)
@@ -86,14 +88,16 @@ fn CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtabl
     _ = l_z
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CountedPickedUpLayerInterfaceFactory__m_getTotal_0(this: i64): i64 {
-        return (-1)
+    jr_fenterP(0)
+        return jr_fretP((-1))
 }
 fn CountedPickedUpLayerInterfaceFactory__m_getId_0(this: i64): i64 {
-        return CountedPickedUpLayerInterfaceFactory__uget_id(this)
+    jr_fenterP(0)
+        return jr_fretP(CountedPickedUpLayerInterfaceFactory__uget_id(this))
 }
 

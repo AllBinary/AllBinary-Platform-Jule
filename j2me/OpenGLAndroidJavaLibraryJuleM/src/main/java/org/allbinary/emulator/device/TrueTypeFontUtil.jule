@@ -15,15 +15,16 @@
 
 // jclass TrueTypeFontUtil extends TrueTypeFontUtilBase
 // jfield TrueTypeFontUtil logUtil preResourceImageUtil realFontSize fontImage
+// jprim TrueTypeFontUtil realFontSize
 let mut TrueTypeFontUtil__sinit: i64 = i64(0)
 let mut TrueTypeFontUtil__sv_instance: i64 = i64(0)
 fn TrueTypeFontUtil__sget_instance(): i64 {
     TrueTypeFontUtil__clinit()
-    return TrueTypeFontUtil__sv_instance
+    return jr_rd(TrueTypeFontUtil__sv_instance)
 }
 fn TrueTypeFontUtil__sset_instance(v: i64): i64 {
     TrueTypeFontUtil__clinit()
-    TrueTypeFontUtil__sv_instance = v
+    TrueTypeFontUtil__sv_instance = jr_rcswap(v, TrueTypeFontUtil__sv_instance)
     return v
 }
 fn TrueTypeFontUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn TrueTypeFontUtil__clinit(): i64 {
     }
     TrueTypeFontUtil__sinit = 1
     TrueTypeFontUtilBase__clinit()
-    TrueTypeFontUtil__sv_instance = TrueTypeFontUtil__new_0()
+    TrueTypeFontUtil__sv_instance = jr_rcswap(TrueTypeFontUtil__new_0(), TrueTypeFontUtil__sv_instance)
     return 0
 }
 fn TrueTypeFontUtil__initFields(this: i64): i64 {
@@ -55,8 +56,9 @@ fn TrueTypeFontUtil__initFields(this: i64): i64 {
     return 0
 }
 fn TrueTypeFontUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TrueTypeFontUtil__clinit()
-        return TrueTypeFontUtil__sget_instance()
+        return jr_fret(TrueTypeFontUtil__sget_instance())
 }
 fn TrueTypeFontUtil__init_0(this: i64): i64 {
         TrueTypeFontUtilBase__init_1(this, 1)
@@ -77,6 +79,7 @@ fn TrueTypeFontUtil__new_0(): i64 {
     return this
 }
 fn TrueTypeFontUtil__m_saveFontAtlasAsFile_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
@@ -120,19 +123,20 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jgetf_EXCEPTION(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor(this: i64, p_gl: i64, p_filename: i64, p_cellSize: i64, p_basicColor: i64): i64 {
+    jr_fenter(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_filename := i64(p_filename)
@@ -159,45 +163,45 @@ fn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor(thi
             mut l_textureSize := i64(jm_getAsTextureSize_1__hI(this, ji(TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * l_cellSize)))
             _ = l_textureSize
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_bitmap := i64(Bitmap__s_createBitmap_3__hIIU(l_textureSize, l_textureSize, jgetf_ARGB_8888(Bitmap__sget_Config())))
             _ = l_bitmap
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_canvas := i64(Canvas__new_1(l_bitmap))
             _ = l_canvas
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_paint := i64(Paint__new_0())
             _ = l_paint
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setTypeface_1__hO__xTypeface(l_paint, l_typeface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setTextSize_1__hD(l_paint, jd2f(jl2d(TrueTypeFontUtil__uget_realFontSize(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setAlpha_1__hI(l_paint, jgetf_alpha(l_basicColor))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setColor_1__hI(l_paint, jm_intValue_0(l_basicColor))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_biggestHeight := i64(0)
             _ = l_biggestHeight
             mut l_bounds := i64(Rect__new_0())
             _ = l_bounds
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_x := i64(0)
             _ = l_x
@@ -277,31 +281,32 @@ _ = jfirst_N85355
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_save_0(l_canvas)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_image := i64(AndroidImmutableImage__s_create_1__hO__xBitmap(l_bitmap))
             _ = l_image
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             TrueTypeFontUtil__uset_fontImage(this, jm_encapsulate_1__hO__xImage(TrueTypeFontUtil__uget_preResourceImageUtil(this), l_image))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return TrueTypeFontUtil__uget_fontImage(this)
+            return jr_fret(TrueTypeFontUtil__uget_fontImage(this))
         } else if jexc == 0 {
-            return TrueTypeFontUtil__uget_fontImage(this)
+            return jr_fret(TrueTypeFontUtil__uget_fontImage(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TrueTypeFontUtil__m_getFontWidths_2__pSI(this: i64, p_filename: i64, p_fontSize: i64): i64 {
+    jr_fenter(0)
     mut l_filename := i64(p_filename)
     _ = l_filename
     mut l_fontSize := i64(p_fontSize)
@@ -311,24 +316,24 @@ fn TrueTypeFontUtil__m_getFontWidths_2__pSI(this: i64, p_filename: i64, p_fontSi
         mut l_paint := i64(Paint__new_0())
         _ = l_paint
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTypeface_1__hO__xTypeface(l_paint, l_typeface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTextSize_1__hD(l_paint, jd2f(jl2d(l_fontSize)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setARGB_4__hIIII(l_paint, 255, 255, 255, 255)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_bounds := i64(Rect__new_0())
         _ = l_bounds
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -448,12 +453,12 @@ _ = jfirst_N87084
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(TrueTypeFontUtil__uget__characterWidth(this), 0, ji((jishr(l_fontSize, 1)) - 2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return TrueTypeFontUtil__uget__characterWidth(this)
+        return jr_fret(TrueTypeFontUtil__uget__characterWidth(this))
 }
 

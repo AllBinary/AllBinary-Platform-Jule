@@ -18,11 +18,11 @@ let mut NullThread__sinit: i64 = i64(0)
 let mut NullThread__sv_NULL_THREAD: i64 = i64(0)
 fn NullThread__sget_NULL_THREAD(): i64 {
     NullThread__clinit()
-    return NullThread__sv_NULL_THREAD
+    return jr_rd(NullThread__sv_NULL_THREAD)
 }
 fn NullThread__sset_NULL_THREAD(v: i64): i64 {
     NullThread__clinit()
-    NullThread__sv_NULL_THREAD = v
+    NullThread__sv_NULL_THREAD = jr_rcswap(v, NullThread__sv_NULL_THREAD)
     return v
 }
 fn NullThread__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullThread__clinit(): i64 {
     }
     NullThread__sinit = 1
     Object__clinit()
-    NullThread__sv_NULL_THREAD = Thread__new_0()
+    NullThread__sv_NULL_THREAD = jr_rcswap(Thread__new_0(), NullThread__sv_NULL_THREAD)
     return 0
 }
 fn NullThread__initFields(this: i64): i64 {

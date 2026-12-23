@@ -15,6 +15,7 @@
 
 // jclass GestureOnlyMotionRecognizer extends MotionRecognizer
 // jfield GestureOnlyMotionRecognizer motionGestureRecognizer id
+// jprim GestureOnlyMotionRecognizer id
 let mut GestureOnlyMotionRecognizer__sinit: i64 = i64(0)
 let mut GestureOnlyMotionRecognizer__sv_index: i64 = i64(0)
 fn GestureOnlyMotionRecognizer__sget_index(): i64 {
@@ -29,11 +30,11 @@ fn GestureOnlyMotionRecognizer__sset_index(v: i64): i64 {
 let mut GestureOnlyMotionRecognizer__sv_pointCircularPool: i64 = i64(0)
 fn GestureOnlyMotionRecognizer__sget_pointCircularPool(): i64 {
     GestureOnlyMotionRecognizer__clinit()
-    return GestureOnlyMotionRecognizer__sv_pointCircularPool
+    return jr_rd(GestureOnlyMotionRecognizer__sv_pointCircularPool)
 }
 fn GestureOnlyMotionRecognizer__sset_pointCircularPool(v: i64): i64 {
     GestureOnlyMotionRecognizer__clinit()
-    GestureOnlyMotionRecognizer__sv_pointCircularPool = v
+    GestureOnlyMotionRecognizer__sv_pointCircularPool = jr_rcswap(v, GestureOnlyMotionRecognizer__sv_pointCircularPool)
     return v
 }
 fn GestureOnlyMotionRecognizer__clinit(): i64 {
@@ -43,7 +44,7 @@ fn GestureOnlyMotionRecognizer__clinit(): i64 {
     GestureOnlyMotionRecognizer__sinit = 1
     MotionRecognizer__clinit()
     GestureOnlyMotionRecognizer__sv_index = 0
-    GestureOnlyMotionRecognizer__sv_pointCircularPool = GPointCircularPool__new_1(40)
+    GestureOnlyMotionRecognizer__sv_pointCircularPool = jr_rcswap(GPointCircularPool__new_1(40), GestureOnlyMotionRecognizer__sv_pointCircularPool)
     return 0
 }
 fn GestureOnlyMotionRecognizer__initFields(this: i64): i64 {
@@ -73,6 +74,7 @@ fn GestureOnlyMotionRecognizer__new_0(): i64 {
     return this
 }
 fn GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64, p_modifiers: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -84,23 +86,24 @@ fn GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII(this: i64, p_
         mut l_point := i64(jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool()))
         _ = l_point
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setX_1__hI(l_point, l_x)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setY_1__hI(l_point, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_processPressedMotionEvent_3__hOII__xCustomGPoint_int_int(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer(this), l_point, l_deviceId, l_modifiers)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64, p_modifiers: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -112,23 +115,24 @@ fn GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII(this: i64, p_x:
         mut l_point := i64(jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool()))
         _ = l_point
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setX_1__hI(l_point, l_x)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setY_1__hI(l_point, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_processReleasedMotionEvent_3__hOII__xCustomGPoint_int_int(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer(this), l_point, l_deviceId, l_modifiers)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64, p_modifiers: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -140,20 +144,20 @@ fn GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII(this: i64, 
         mut l_point := i64(jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool()))
         _ = l_point
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setX_1__hI(l_point, l_x)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setY_1__hI(l_point, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_processDraggedMotionEvent_3__hOII__xCustomGPoint_int_int(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer(this), l_point, l_deviceId, l_modifiers)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

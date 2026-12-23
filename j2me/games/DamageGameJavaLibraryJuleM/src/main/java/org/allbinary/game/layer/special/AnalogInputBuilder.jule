@@ -18,11 +18,11 @@ let mut AnalogInputBuilder__sinit: i64 = i64(0)
 let mut AnalogInputBuilder__sv_instance: i64 = i64(0)
 fn AnalogInputBuilder__sget_instance(): i64 {
     AnalogInputBuilder__clinit()
-    return AnalogInputBuilder__sv_instance
+    return jr_rd(AnalogInputBuilder__sv_instance)
 }
 fn AnalogInputBuilder__sset_instance(v: i64): i64 {
     AnalogInputBuilder__clinit()
-    AnalogInputBuilder__sv_instance = v
+    AnalogInputBuilder__sv_instance = jr_rcswap(v, AnalogInputBuilder__sv_instance)
     return v
 }
 fn AnalogInputBuilder__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AnalogInputBuilder__clinit(): i64 {
     }
     AnalogInputBuilder__sinit = 1
     Object__clinit()
-    AnalogInputBuilder__sv_instance = AnalogInputBuilder__new_0()
+    AnalogInputBuilder__sv_instance = jr_rcswap(AnalogInputBuilder__new_0(), AnalogInputBuilder__sv_instance)
     return 0
 }
 fn AnalogInputBuilder__initFields(this: i64): i64 {
@@ -55,69 +55,72 @@ fn AnalogInputBuilder__new_0(): i64 {
     return this
 }
 fn AnalogInputBuilder__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AnalogInputBuilder__clinit()
-        return AnalogInputBuilder__sget_instance()
+        return jr_fret(AnalogInputBuilder__sget_instance())
 }
 fn AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer(this: i64, p_inputProcessorArray: i64, p_collidableDestroyableDamageableLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_inputProcessorArray := i64(p_inputProcessorArray)
     _ = l_inputProcessorArray
     mut l_collidableDestroyableDamageableLayer := i64(p_collidableDestroyableDamageableLayer)
     _ = l_collidableDestroyableDamageableLayer
         jr_aset(l_inputProcessorArray, Canvas__sget_UP(), SpecialUpGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_DOWN(), SpecialDownGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_RIGHT(), SpecialRightGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_LEFT(), SpecialLeftGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_KEY_NUM0(), Special1GameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_KEY_NUM5(), Special3GameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer(this: i64, p_inputProcessorArray: i64, p_collidableDestroyableDamageableLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_inputProcessorArray := i64(p_inputProcessorArray)
     _ = l_inputProcessorArray
     mut l_collidableDestroyableDamageableLayer := i64(p_collidableDestroyableDamageableLayer)
     _ = l_collidableDestroyableDamageableLayer
         jr_aset(l_inputProcessorArray, Canvas__sget_UP(), SpecialAnalogUpGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_DOWN(), SpecialAnalogDownGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_RIGHT(), SpecialAnalogRightGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_LEFT(), SpecialAnalogLeftGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_KEY_NUM0(), SpecialAnalogLeftTriggerGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_inputProcessorArray, Canvas__sget_KEY_NUM5(), SpecialAnalogRightTriggerGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

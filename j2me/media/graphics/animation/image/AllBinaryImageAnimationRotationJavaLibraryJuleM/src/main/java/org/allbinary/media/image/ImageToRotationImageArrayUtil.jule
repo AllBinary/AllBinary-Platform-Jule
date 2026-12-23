@@ -18,11 +18,11 @@ let mut ImageToRotationImageArrayUtil__sinit: i64 = i64(0)
 let mut ImageToRotationImageArrayUtil__sv_instance: i64 = i64(0)
 fn ImageToRotationImageArrayUtil__sget_instance(): i64 {
     ImageToRotationImageArrayUtil__clinit()
-    return ImageToRotationImageArrayUtil__sv_instance
+    return jr_rd(ImageToRotationImageArrayUtil__sv_instance)
 }
 fn ImageToRotationImageArrayUtil__sset_instance(v: i64): i64 {
     ImageToRotationImageArrayUtil__clinit()
-    ImageToRotationImageArrayUtil__sv_instance = v
+    ImageToRotationImageArrayUtil__sv_instance = jr_rcswap(v, ImageToRotationImageArrayUtil__sv_instance)
     return v
 }
 fn ImageToRotationImageArrayUtil__clinit(): i64 {
@@ -31,15 +31,16 @@ fn ImageToRotationImageArrayUtil__clinit(): i64 {
     }
     ImageToRotationImageArrayUtil__sinit = 1
     Object__clinit()
-    ImageToRotationImageArrayUtil__sv_instance = ImageToRotationImageArrayUtil__new_0()
+    ImageToRotationImageArrayUtil__sv_instance = jr_rcswap(ImageToRotationImageArrayUtil__new_0(), ImageToRotationImageArrayUtil__sv_instance)
     return 0
 }
 fn ImageToRotationImageArrayUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ImageToRotationImageArrayUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageToRotationImageArrayUtil__clinit()
-        return ImageToRotationImageArrayUtil__sget_instance()
+        return jr_fret(ImageToRotationImageArrayUtil__sget_instance())
 }
 fn ImageToRotationImageArrayUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,6 +61,7 @@ fn ImageToRotationImageArrayUtil__new_0(): i64 {
     return this
 }
 fn ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int(this: i64, p_image: i64, p_angleIncrement: i64, p_totalAngle: i64): i64 {
+    jr_fenter(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_angleIncrement := i64(p_angleIncrement)
@@ -69,21 +71,21 @@ fn ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int(this: i64, 
         mut l_imageRotationUtil := i64(ImageRotationUtil__s_getInstance_0())
         _ = l_imageRotationUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_totalFrames := i64(jidiv(l_totalAngle, l_angleIncrement))
         _ = l_totalFrames
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_imageArray := i64(jr_newArray(l_totalFrames))
         _ = l_imageArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_imageArray, 0, l_image)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(1)
@@ -105,8 +107,8 @@ _ = jfirst_N70897
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_imageArray
+        return jr_fret(l_imageArray)
 }
 

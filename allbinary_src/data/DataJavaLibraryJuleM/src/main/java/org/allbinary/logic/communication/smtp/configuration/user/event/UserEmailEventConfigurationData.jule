@@ -18,21 +18,21 @@ let mut UserEmailEventConfigurationData__sinit: i64 = i64(0)
 let mut UserEmailEventConfigurationData__sv_NAME: i64 = i64(0)
 fn UserEmailEventConfigurationData__sget_NAME(): i64 {
     UserEmailEventConfigurationData__clinit()
-    return UserEmailEventConfigurationData__sv_NAME
+    return jr_rd(UserEmailEventConfigurationData__sv_NAME)
 }
 fn UserEmailEventConfigurationData__sset_NAME(v: i64): i64 {
     UserEmailEventConfigurationData__clinit()
-    UserEmailEventConfigurationData__sv_NAME = v
+    UserEmailEventConfigurationData__sv_NAME = jr_rcswap(v, UserEmailEventConfigurationData__sv_NAME)
     return v
 }
 let mut UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH: i64 = i64(0)
 fn UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH(): i64 {
     UserEmailEventConfigurationData__clinit()
-    return UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH
+    return jr_rd(UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH)
 }
 fn UserEmailEventConfigurationData__sset_LISTENER_CLASSPATH(v: i64): i64 {
     UserEmailEventConfigurationData__clinit()
-    UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = v
+    UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = jr_rcswap(v, UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH)
     return v
 }
 fn UserEmailEventConfigurationData__clinit(): i64 {
@@ -41,8 +41,8 @@ fn UserEmailEventConfigurationData__clinit(): i64 {
     }
     UserEmailEventConfigurationData__sinit = 1
     Object__clinit()
-    UserEmailEventConfigurationData__sv_NAME = jr_str("EMAIL_EVENT_CONFIGURATION_NAME")
-    UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = jr_str("EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH")
+    UserEmailEventConfigurationData__sv_NAME = jr_rcswap(jr_str("EMAIL_EVENT_CONFIGURATION_NAME"), UserEmailEventConfigurationData__sv_NAME)
+    UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = jr_rcswap(jr_str("EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH"), UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH)
     return 0
 }
 fn UserEmailEventConfigurationData__initFields(this: i64): i64 {

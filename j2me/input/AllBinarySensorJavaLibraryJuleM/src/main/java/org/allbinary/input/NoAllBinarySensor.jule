@@ -18,11 +18,11 @@ let mut NoAllBinarySensor__sinit: i64 = i64(0)
 let mut NoAllBinarySensor__sv_instance: i64 = i64(0)
 fn NoAllBinarySensor__sget_instance(): i64 {
     NoAllBinarySensor__clinit()
-    return NoAllBinarySensor__sv_instance
+    return jr_rd(NoAllBinarySensor__sv_instance)
 }
 fn NoAllBinarySensor__sset_instance(v: i64): i64 {
     NoAllBinarySensor__clinit()
-    NoAllBinarySensor__sv_instance = v
+    NoAllBinarySensor__sv_instance = jr_rcswap(v, NoAllBinarySensor__sv_instance)
     return v
 }
 fn NoAllBinarySensor__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NoAllBinarySensor__clinit(): i64 {
     }
     NoAllBinarySensor__sinit = 1
     AllBinarySensor__clinit()
-    NoAllBinarySensor__sv_instance = NoAllBinarySensor__new_0()
+    NoAllBinarySensor__sv_instance = jr_rcswap(NoAllBinarySensor__new_0(), NoAllBinarySensor__sv_instance)
     return 0
 }
 fn NoAllBinarySensor__initFields(this: i64): i64 {
     return 0
 }
 fn NoAllBinarySensor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoAllBinarySensor__clinit()
-        return NoAllBinarySensor__sget_instance()
+        return jr_fret(NoAllBinarySensor__sget_instance())
 }
 fn NoAllBinarySensor__init_0(this: i64): i64 {
     AllBinarySensor__init_0(this)

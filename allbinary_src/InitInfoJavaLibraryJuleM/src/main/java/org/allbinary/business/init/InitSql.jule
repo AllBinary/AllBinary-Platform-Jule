@@ -15,6 +15,7 @@
 
 // jclass InitSql extends Object
 // jfield InitSql stringUtil commonSeps sqlTypeStrings sqlStrings stdUtil INSERT UPDATE databaseConnectionInfoInterface userid password tableName conn useridAndPassword SUCCESS_SQL_STATEMENT FAILED_SQL_STATEMENT INIT_SQL commonStrings EQUAL_QUOTE METHOD_GET_ROW METHOD_UPDATE_WHERE ROW_VALUE_LABEL NO_RESULTS_IN_RESULT_SET INSERT_END
+// jprim InitSql useridAndPassword
 let mut InitSql__sinit: i64 = i64(0)
 fn InitSql__clinit(): i64 {
     if (InitSql__sinit != 0) {
@@ -120,22 +121,25 @@ fn InitSql__new_1(p_databaseConnectionInfoInterface: i64): i64 {
     return this
 }
 fn InitSql__m_setTable_1__pS(this: i64, p_tableName: i64): i64 {
+    jr_fenterP(0)
     mut l_tableName := i64(p_tableName)
     _ = l_tableName
         InitSql__uset_tableName(this, l_tableName)
-    return 0
+    return jr_fretP(0)
 }
 fn InitSql__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo(this: i64, p_databaseConnectionInfoInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_databaseConnectionInfoInterface := i64(p_databaseConnectionInfoInterface)
     _ = l_databaseConnectionInfoInterface
         InitSql__uset_databaseConnectionInfoInterface(this, l_databaseConnectionInfoInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn InitSql__m_createTable_1__pS(this: i64, p_tableData: i64): i64 {
+    jr_fenterP(1)
     mut l_tableData := i64(p_tableData)
     _ = l_tableData
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -156,7 +160,7 @@ fn InitSql__m_createTable_1__pS(this: i64, p_tableData: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -165,20 +169,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("createTable()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitSql__m_dropTable_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_sqlStatement := i64(jr_concat(jgetf_DROP_TABLE(InitSql__uget_sqlStrings(this)), InitSql__uget_tableName(this)))
         _ = l_sqlStatement
         for {
@@ -186,7 +191,7 @@ fn InitSql__m_dropTable_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -195,38 +200,39 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("dropTables()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitSql__m_getRow_1__pO__xHashMap(this: i64, p_keysAndValues: i64): i64 {
+    jr_fenter(0)
     mut l_keysAndValues := i64(p_keysAndValues)
     _ = l_keysAndValues
         mut l_stringBuffer := i64(StringMaker__new_0())
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT_ALL_FROM(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, InitSql__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WHERE(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             mut l_result := i64(0)
@@ -246,13 +252,13 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: i64, p_keysAndValues: i64): i64 {
             {
                 mut l_i := i64(0)
             _ = l_i
-                mut jfirst_N79965 := true
-_ = jfirst_N79965
+                mut jfirst_N79968 := true
+_ = jfirst_N79968
                 for {
-                    if (!jfirst_N79965) {
+                    if (!jfirst_N79968) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N79965 = false
+                    jfirst_N79968 = false
                     if (!jr_test(jb(l_i < l_size))) {
                         break
                     }
@@ -330,13 +336,13 @@ _ = jfirst_N79965
                 {
                     mut l_index := i64(1)
                 _ = l_index
-                    mut jfirst_N80810 := true
-_ = jfirst_N80810
+                    mut jfirst_N80813 := true
+_ = jfirst_N80813
                     for {
-                        if (!jfirst_N80810) {
+                        if (!jfirst_N80813) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N80810 = false
+                        jfirst_N80813 = false
                         if (!jr_test(jb(l_index <= l_columnCount))) {
                             break
                         }
@@ -368,7 +374,7 @@ _ = jfirst_N80810
                 if (jexc != 0) {
     break
     }
-                return l_result
+                return jr_fret(l_result)
             }
             if (jexc != 0) {
     break
@@ -382,7 +388,7 @@ _ = jfirst_N80810
             if (jexc != 0) {
     break
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -391,20 +397,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_GET_ROW(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: i64, p_key: i64, p_value: i64, p_updatedKeyValuePairs: i64): i64 {
+    jr_fenterP(0)
     mut l_key := i64(p_key)
     _ = l_key
     mut l_value := i64(p_value)
@@ -414,19 +421,19 @@ fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: i64, p_key: i64,
         mut l_stringBuffer := i64(StringMaker__new_0())
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_UPDATE(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, InitSql__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SET(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             mut l_columnArray := i64(jm_toArray_0(jm_keySet_0(l_updatedKeyValuePairs)))
@@ -439,13 +446,13 @@ fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: i64, p_key: i64,
             {
                 mut l_i := i64(0)
             _ = l_i
-                mut jfirst_N81849 := true
-_ = jfirst_N81849
+                mut jfirst_N81852 := true
+_ = jfirst_N81852
                 for {
-                    if (!jfirst_N81849) {
+                    if (!jfirst_N81852) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N81849 = false
+                    jfirst_N81852 = false
                     if (!jr_test(jb(l_i < l_size))) {
                         break
                     }
@@ -541,37 +548,38 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_UPDATE_WHERE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitSql__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64): i64 {
+    jr_fenterP(1)
     mut l_values := i64(p_values)
     _ = l_values
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_INSERT_INTO(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, InitSql__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_VALUES(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             mut l_size := i64(jm_size_0(l_values))
@@ -582,13 +590,13 @@ fn InitSql__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64): i64 {
             {
                 mut l_i := i64(0)
             _ = l_i
-                mut jfirst_N83306 := true
-_ = jfirst_N83306
+                mut jfirst_N83312 := true
+_ = jfirst_N83312
                 for {
-                    if (!jfirst_N83306) {
+                    if (!jfirst_N83312) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N83306 = false
+                    jfirst_N83312 = false
                     if (!jr_test(jb(l_i < ji(l_size - 1)))) {
                         break
                     }
@@ -650,32 +658,34 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT(this), jm_toString_0(l_stringBuffer)), InitSql__uget_INIT_SQL(this), InitSql__uget_INSERT(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitSql__m_getValue_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenter(0)
     mut l_value := i64(p_value)
     _ = l_value
         if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_value)) {
-            return jgetf_EMPTY_STRING(InitSql__uget_stringUtil(this))
+            return jr_fret(jgetf_EMPTY_STRING(InitSql__uget_stringUtil(this)))
         } else if jexc == 0 {
-            return l_value
+            return jr_fret(l_value)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_executeSQLStatement_1__pS(this: i64, p_statement: i64): i64 {
+    jr_fenter(0)
     mut l_statement := i64(p_statement)
     _ = l_statement
         for {
@@ -706,7 +716,7 @@ fn InitSql__m_executeSQLStatement_1__pS(this: i64, p_statement: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_rset
+            return jr_fret(l_rset)
         }
         if (jexc != 0 && (jr_catch(jcid_SQLException))) {
             mut l_e := i64(jexc)
@@ -715,15 +725,15 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("executeSQLStatement()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -732,23 +742,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("executeSQLStatement()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_createConnection_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             if jr_test(jb(InitSql__uget_useridAndPassword(this) == 1)) {
                 InitSql__uset_conn(this, DriverManager__s_getConnection_3__hSSS(jm_getUrl_0(InitSql__uget_databaseConnectionInfoInterface(this)), InitSql__uget_userid(this), InitSql__uget_password(this)))
@@ -772,19 +783,20 @@ _ = l_se
             jexc = 0
             PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("createConnection()"), l_se)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_se)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitSql__m_initialize_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             for {
                 mut l_jdbcDriver := i64(jm_getJdbcDriver_0(InitSql__uget_databaseConnectionInfoInterface(this)))
@@ -792,7 +804,7 @@ fn InitSql__m_initialize_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                PreLogUtil__s_put_3__hSSS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Loading DbConnnectionInfo: ")), jr_classNameOf(InitSql__uget_databaseConnectionInfoInterface(this))), jr_str(" Driver: ")), l_jdbcDriver)), InitSql__uget_INIT_SQL(this), jr_str("initialize()"))
+                PreLogUtil__s_put_3__hSSS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Loading DbConnnectionInfo: ")), jr_classNameOf(InitSql__uget_databaseConnectionInfoInterface(this))), jr_str(" Driver: ")), l_jdbcDriver)), InitSql__uget_INIT_SQL(this), jr_str("initialize()"))
                 if (jexc != 0) {
     break
     }
@@ -842,23 +854,24 @@ _ = l_se
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("initialize()"), l_se)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_se)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitSql__m_getDatabaseConnectionInfoInterface_0(this: i64): i64 {
-        return InitSql__uget_databaseConnectionInfoInterface(this)
+    jr_fenter(0)
+        return jr_fret(InitSql__uget_databaseConnectionInfoInterface(this))
 }
 

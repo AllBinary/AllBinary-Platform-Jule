@@ -18,11 +18,11 @@ let mut NewInputAutomationModulesData__sinit: i64 = i64(0)
 let mut NewInputAutomationModulesData__sv_NAME: i64 = i64(0)
 fn NewInputAutomationModulesData__sget_NAME(): i64 {
     NewInputAutomationModulesData__clinit()
-    return NewInputAutomationModulesData__sv_NAME
+    return jr_rd(NewInputAutomationModulesData__sv_NAME)
 }
 fn NewInputAutomationModulesData__sset_NAME(v: i64): i64 {
     NewInputAutomationModulesData__clinit()
-    NewInputAutomationModulesData__sv_NAME = v
+    NewInputAutomationModulesData__sv_NAME = jr_rcswap(v, NewInputAutomationModulesData__sv_NAME)
     return v
 }
 fn NewInputAutomationModulesData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NewInputAutomationModulesData__clinit(): i64 {
     }
     NewInputAutomationModulesData__sinit = 1
     Object__clinit()
-    NewInputAutomationModulesData__sv_NAME = jr_str("NEW_INPUT_AUTOMATION_MODULES")
+    NewInputAutomationModulesData__sv_NAME = jr_rcswap(jr_str("NEW_INPUT_AUTOMATION_MODULES"), NewInputAutomationModulesData__sv_NAME)
     return 0
 }
 fn NewInputAutomationModulesData__initFields(this: i64): i64 {

@@ -6,11 +6,11 @@ let mut Constants__sinit: i64 = i64(0)
 let mut Constants__sv_BUNDLE_SYMBOLICNAME: i64 = i64(0)
 fn Constants__sget_BUNDLE_SYMBOLICNAME(): i64 {
     Constants__clinit()
-    return Constants__sv_BUNDLE_SYMBOLICNAME
+    return jr_rd(Constants__sv_BUNDLE_SYMBOLICNAME)
 }
 fn Constants__sset_BUNDLE_SYMBOLICNAME(v: i64): i64 {
     Constants__clinit()
-    Constants__sv_BUNDLE_SYMBOLICNAME = v
+    Constants__sv_BUNDLE_SYMBOLICNAME = jr_rcswap(v, Constants__sv_BUNDLE_SYMBOLICNAME)
     return v
 }
 fn Constants__clinit(): i64 {
@@ -18,7 +18,7 @@ fn Constants__clinit(): i64 {
         return 0
     }
     Constants__sinit = 1
-    Constants__sv_BUNDLE_SYMBOLICNAME = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    Constants__sv_BUNDLE_SYMBOLICNAME = jr_rcswap(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Constants__sv_BUNDLE_SYMBOLICNAME)
     return 0
 }
 

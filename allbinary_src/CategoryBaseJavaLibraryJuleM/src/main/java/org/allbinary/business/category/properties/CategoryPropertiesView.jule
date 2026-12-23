@@ -49,19 +49,20 @@ fn CategoryPropertiesView__new_1(p_categoryPropertiesInterface: i64): i64 {
     return this
 }
 fn CategoryPropertiesView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_categoryNode := i64(jm_createElement_1__hS(l_document, jgetf_NAME(CategoryData__s_getInstance_0())))
         _ = l_categoryNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_newCategoryNode := i64(l_categoryNode)
         _ = l_newCategoryNode
         jm_setAttribute_2__hSS(l_newCategoryNode, jgetf_LABEL(CategoryData__s_getInstance_0()), jm_getValue_0(CategoryPropertiesView__uget_categoryPropertiesInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_categoryNode
+        return jr_fret(l_categoryNode)
 }
 

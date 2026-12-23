@@ -18,11 +18,11 @@ let mut GameBeginSound__sinit: i64 = i64(0)
 let mut GameBeginSound__sv_soundInterface: i64 = i64(0)
 fn GameBeginSound__sget_soundInterface(): i64 {
     GameBeginSound__clinit()
-    return GameBeginSound__sv_soundInterface
+    return jr_rd(GameBeginSound__sv_soundInterface)
 }
 fn GameBeginSound__sset_soundInterface(v: i64): i64 {
     GameBeginSound__clinit()
-    GameBeginSound__sv_soundInterface = v
+    GameBeginSound__sv_soundInterface = jr_rcswap(v, GameBeginSound__sv_soundInterface)
     return v
 }
 fn GameBeginSound__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GameBeginSound__clinit(): i64 {
     }
     GameBeginSound__sinit = 1
     CompositeSound__clinit()
-    GameBeginSound__sv_soundInterface = GameBeginSound__new_0()
+    GameBeginSound__sv_soundInterface = jr_rcswap(GameBeginSound__new_0(), GameBeginSound__sv_soundInterface)
     return 0
 }
 fn GameBeginSound__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn GameBeginSound__new_0(): i64 {
     return this
 }
 fn GameBeginSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameBeginSound__clinit()
-        return GameBeginSound__sget_soundInterface()
+        return jr_fret(GameBeginSound__sget_soundInterface())
 }
 

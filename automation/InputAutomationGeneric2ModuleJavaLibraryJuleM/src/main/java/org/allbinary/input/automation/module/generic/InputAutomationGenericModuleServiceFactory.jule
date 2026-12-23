@@ -19,11 +19,11 @@ let mut InputAutomationGenericModuleServiceFactory__sinit: i64 = i64(0)
 let mut InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory: i64 = i64(0)
 fn InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory(): i64 {
     InputAutomationGenericModuleServiceFactory__clinit()
-    return InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory
+    return jr_rd(InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory)
 }
 fn InputAutomationGenericModuleServiceFactory__sset_inputAutomationGenericModuleServiceFactory(v: i64): i64 {
     InputAutomationGenericModuleServiceFactory__clinit()
-    InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory = v
+    InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory = jr_rcswap(v, InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory)
     return v
 }
 fn InputAutomationGenericModuleServiceFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InputAutomationGenericModuleServiceFactory__clinit(): i64 {
     }
     InputAutomationGenericModuleServiceFactory__sinit = 1
     InputAutomationModuleServiceFactory__clinit()
-    InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory__new_0()
+    InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory = jr_rcswap(InputAutomationGenericModuleServiceFactory__new_0(), InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory)
     return 0
 }
 fn InputAutomationGenericModuleServiceFactory__initFields(this: i64): i64 {
@@ -89,7 +89,8 @@ fn InputAutomationGenericModuleServiceFactory__new_0(): i64 {
     return this
 }
 fn InputAutomationGenericModuleServiceFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InputAutomationGenericModuleServiceFactory__clinit()
-        return InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory()
+        return jr_fret(InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory())
 }
 

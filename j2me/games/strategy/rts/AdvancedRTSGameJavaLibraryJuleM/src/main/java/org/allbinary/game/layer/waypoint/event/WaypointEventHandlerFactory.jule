@@ -18,11 +18,11 @@ let mut WaypointEventHandlerFactory__sinit: i64 = i64(0)
 let mut WaypointEventHandlerFactory__sv_eventHandlerArray: i64 = i64(0)
 fn WaypointEventHandlerFactory__sget_eventHandlerArray(): i64 {
     WaypointEventHandlerFactory__clinit()
-    return WaypointEventHandlerFactory__sv_eventHandlerArray
+    return jr_rd(WaypointEventHandlerFactory__sv_eventHandlerArray)
 }
 fn WaypointEventHandlerFactory__sset_eventHandlerArray(v: i64): i64 {
     WaypointEventHandlerFactory__clinit()
-    WaypointEventHandlerFactory__sv_eventHandlerArray = v
+    WaypointEventHandlerFactory__sv_eventHandlerArray = jr_rcswap(v, WaypointEventHandlerFactory__sv_eventHandlerArray)
     return v
 }
 fn WaypointEventHandlerFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn WaypointEventHandlerFactory__clinit(): i64 {
     }
     WaypointEventHandlerFactory__sinit = 1
     Object__clinit()
-    WaypointEventHandlerFactory__sv_eventHandlerArray = jr_arrayOf([i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0())])
+    WaypointEventHandlerFactory__sv_eventHandlerArray = jr_rcswap(jr_arrayOf([i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0()), i64(WaypointEventHandler__new_0())]), WaypointEventHandlerFactory__sv_eventHandlerArray)
     return 0
 }
 fn WaypointEventHandlerFactory__initFields(this: i64): i64 {
@@ -55,17 +55,19 @@ fn WaypointEventHandlerFactory__new_0(): i64 {
     return this
 }
 fn WaypointEventHandlerFactory__s_getInstance_1__pO(p_groupInterface: i64): i64 {
+    jr_fenter(0)
     WaypointEventHandlerFactory__clinit()
     mut l_groupInterface := i64(p_groupInterface)
     _ = l_groupInterface
         mut l_groupId := i64(jm_getGroupId_0(l_groupInterface))
         _ = l_groupId
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_groupId)
+        return jr_fret(jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_groupId))
 }
 fn WaypointEventHandlerFactory__s_removeAll_0(): i64 {
+    jr_fenterP(0)
     WaypointEventHandlerFactory__clinit()
         {
             mut l_index := i64(ji(jr_alen(WaypointEventHandlerFactory__sget_eventHandlerArray()) - 1))
@@ -87,8 +89,8 @@ _ = jfirst_N69117
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

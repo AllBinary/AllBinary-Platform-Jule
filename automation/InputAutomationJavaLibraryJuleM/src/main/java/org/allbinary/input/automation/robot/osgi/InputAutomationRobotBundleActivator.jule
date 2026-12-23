@@ -58,52 +58,56 @@ fn InputAutomationRobotBundleActivator__new_0(): i64 {
     return this
 }
 fn InputAutomationRobotBundleActivator__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationRobotBundleActivator__m_registerAsService_1__pO__xBundleContext(this: i64, p_bundleContext: i64): i64 {
+    jr_fenterP(0)
     mut l_bundleContext := i64(p_bundleContext)
     _ = l_bundleContext
         OSGIActivatorUtil__s_registerAsService_3__hOOS(l_bundleContext, InputAutomationRobotBundleActivator__u_getServiceFactory_0(this), jm_getName_0(jr_str("InputAutomationRobotServiceInterface")))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenter(0)
     mut l_context := i64(p_context)
     _ = l_context
         mut l_serviceReference := i64(jm_getServiceReference_1__hS(l_context, jm_getName_0(jr_str("InputAutomationRobotChangeListener"))))
         _ = l_serviceReference
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_serviceReference != 0)) {
             mut l_inputAutomationRobotChangeListener := i64(jm_getService_1__hO__xServiceReference(l_context, l_serviceReference))
             _ = l_inputAutomationRobotChangeListener
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_inputAutomationRobotChangeListener == 0)) {
                 jthrow(Exception__new_1(jr_str("No Service For ServiceReference")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
-            return l_inputAutomationRobotChangeListener
+            return jr_fret(l_inputAutomationRobotChangeListener)
         } else {
             jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jr_concat(jr_str("No ServiceReference: "), jm_getName_0(jr_str("InputAutomationRobotChangeListener"))), this, jr_str("getInputAutomationRobotChangeListener"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
-    return 0
+    return jr_fret(0)
 }
 fn InputAutomationRobotBundleActivator__m_addRobots_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         for {
@@ -153,15 +157,16 @@ _ = l_e
             jexc = 0
             jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jgetf_EXCEPTION(InputAutomationRobotBundleActivator__uget_commonStrings(this)), this, jr_str("addModules"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationRobotBundleActivator__m_removeRobots_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         for {
@@ -211,60 +216,66 @@ _ = l_e
             jexc = 0
             jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jgetf_EXCEPTION(InputAutomationRobotBundleActivator__uget_commonStrings(this)), this, jr_str("removeRobots"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationRobotBundleActivator__m_start_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(this)), this, jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addRobots_1__hO__xBundleContext(this, l_context)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_registerAsService_1__hO__xBundleContext(this, l_context)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationRobotBundleActivator__m_stop_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil(this), jr_str("Stop"), this, jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeRobots_1__hO__xBundleContext(this, l_context)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationRobotBundleActivator__m_getServiceFactory_0(this: i64): i64 {
-        return InputAutomationRobotBundleActivator__uget_serviceFactory(this)
+    jr_fenter(0)
+        return jr_fret(InputAutomationRobotBundleActivator__uget_serviceFactory(this))
 }
 fn InputAutomationRobotBundleActivator__m_setServiceFactory_1__pO__xServiceFactory(this: i64, p_serviceObject: i64): i64 {
+    jr_fenterP(0)
     mut l_serviceObject := i64(p_serviceObject)
     _ = l_serviceObject
         InputAutomationRobotBundleActivator__uset_serviceFactory(this, l_serviceObject)
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationRobotBundleActivator__m_getInputRobotInterface_0(this: i64): i64 {
-        return InputAutomationRobotBundleActivator__uget_inputRobotInterface(this)
+    jr_fenter(0)
+        return jr_fret(InputAutomationRobotBundleActivator__uget_inputRobotInterface(this))
 }
 fn InputAutomationRobotBundleActivator__m_setInputRobotInterface_1__pA__xInputRobotInterfaceA(this: i64, p_inputRobotInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_inputRobotInterface := i64(p_inputRobotInterface)
     _ = l_inputRobotInterface
         InputAutomationRobotBundleActivator__uset_inputRobotInterface(this, l_inputRobotInterface)
-    return 0
+    return jr_fretP(0)
 }
 

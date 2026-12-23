@@ -18,11 +18,11 @@ let mut Directory__sinit: i64 = i64(0)
 let mut Directory__sv_instance: i64 = i64(0)
 fn Directory__sget_instance(): i64 {
     Directory__clinit()
-    return Directory__sv_instance
+    return jr_rd(Directory__sv_instance)
 }
 fn Directory__sset_instance(v: i64): i64 {
     Directory__clinit()
-    Directory__sv_instance = v
+    Directory__sv_instance = jr_rcswap(v, Directory__sv_instance)
     return v
 }
 fn Directory__clinit(): i64 {
@@ -31,15 +31,16 @@ fn Directory__clinit(): i64 {
     }
     Directory__sinit = 1
     Object__clinit()
-    Directory__sv_instance = Directory__new_0()
+    Directory__sv_instance = jr_rcswap(Directory__new_0(), Directory__sv_instance)
     return 0
 }
 fn Directory__initFields(this: i64): i64 {
     return 0
 }
 fn Directory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     Directory__clinit()
-        return Directory__sget_instance()
+        return jr_fret(Directory__sget_instance())
 }
 fn Directory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,20 +61,23 @@ fn Directory__new_0(): i64 {
     return this
 }
 fn Directory__m_create_1__pO__xAbPath(this: i64, p_directoryAbPath: i64): i64 {
+    jr_fenterP(0)
     mut l_directoryAbPath := i64(p_directoryAbPath)
     _ = l_directoryAbPath
-        return jm_create_1__hS(this, jm_toFileSystemString_0(l_directoryAbPath))
+        return jr_fretP(jm_create_1__hS(this, jm_toFileSystemString_0(l_directoryAbPath)))
 }
 fn Directory__m_remove_1__pO__xAbPath(this: i64, p_existingDirectoryAbPath: i64): i64 {
+    jr_fenterP(0)
     mut l_existingDirectoryAbPath := i64(p_existingDirectoryAbPath)
     _ = l_existingDirectoryAbPath
         jm_remove_1__hS(this, jm_toFileSystemString_0(l_existingDirectoryAbPath))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Directory__m_create_1__pS(this: i64, p_directory: i64): i64 {
+    jr_fenterP(0)
     mut l_directory := i64(p_directory)
     _ = l_directory
         for {
@@ -88,7 +92,7 @@ fn Directory__m_create_1__pS(this: i64, p_directory: i64): i64 {
     break
     }
                 if jr_test(jnot(jm_mkdirs_0(l_directoryFile))) {
-                    return 0
+                    return jr_fretP(0)
                 }
                 if (jexc != 0) {
     break
@@ -97,7 +101,7 @@ fn Directory__m_create_1__pS(this: i64, p_directory: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -105,57 +109,60 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str("Error Creating Directories: "), l_directory), this, jr_str("create"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Directory__m_remove_1__pS(this: i64, p_existingDirectory: i64): i64 {
+    jr_fenterP(0)
     mut l_existingDirectory := i64(p_existingDirectory)
     _ = l_existingDirectory
         mut l_existingDirectoryFile := i64(jm_getInstance_1__hS(FileFactory__s_getInstance_0(), l_existingDirectory))
         _ = l_existingDirectoryFile
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isDirectory_0(l_existingDirectoryFile)) {
             if jr_test(jb(jr_alen(jm_list_0(l_existingDirectoryFile)) > 0)) {
-                jthrow(Exception__new_1(jr_concat(jr_concat(jr_str("Did not remove category: "), l_existingDirectory), jr_str(" because files exist"))))
+                jthrow(Exception__new_1(jr_concatF(jr_concat(jr_str("Did not remove category: "), l_existingDirectory), jr_str(" because files exist"), 1, 0)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jr_test(jm_delete_0(l_existingDirectoryFile)) {
                 PreLogUtil__s_put_3__hSSS(jr_concat(jr_str("Successfully Removed: "), l_existingDirectory), jr_str("Directory"), jr_str("remove"))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_concat(jr_str("Category Directory Is Missing:"), l_existingDirectory)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Directory__m_search_2__pOO__xFileFilter_AbFile(this: i64, p_fileFilter: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_fileFilter := i64(p_fileFilter)
     _ = l_fileFilter
     mut l_file := i64(p_file)
     _ = l_file
-        return jm_search_3__hOOZ__xFileFilter_AbFile_boolean(this, l_fileFilter, l_file, 0)
+        return jr_fret(jm_search_3__hOOZ__xFileFilter_AbFile_boolean(this, l_fileFilter, l_file, 0))
 }
 fn Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean(this: i64, p_fileFilter: i64, p_file: i64, p_isRecursiveSearch: i64): i64 {
+    jr_fenter(0)
     mut l_fileFilter := i64(p_fileFilter)
     _ = l_fileFilter
     mut l_file := i64(p_file)
@@ -165,7 +172,7 @@ fn Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean(this: i64, p_fileFilt
         mut l_fileList := i64(BasicArrayListD__new_0())
         _ = l_fileList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_recursiveFileList := i64(0)
         _ = l_recursiveFileList
@@ -173,18 +180,18 @@ fn Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean(this: i64, p_fileFilt
             mut l_fileArray := i64(jm_listFilesFileFilter_1__hO__xFileFilter(l_file, l_fileFilter))
             _ = l_fileArray
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_fileArray == 0)) {
-                return l_fileList
+                return jr_fret(l_fileList)
             }
             mut l_files := i64(FileWrapperUtil__s_wrapFiles_1__hA__xAnyA(l_fileArray))
             _ = l_files
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_files == 0)) {
-                return l_fileList
+                return jr_fret(l_fileList)
             }
             mut l_size := i64(jr_alen(l_files))
             _ = l_size
@@ -218,20 +225,22 @@ _ = jfirst_N70050
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_fileList
+        return jr_fret(l_fileList)
 }
 fn Directory__m_search_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
-        return jm_search_2__hOZ__xAbFile_boolean(this, l_file, 0)
+        return jr_fret(jm_search_2__hOZ__xAbFile_boolean(this, l_file, 0))
 }
 fn Directory__m_search_2__pOZ__xAbFile_boolean(this: i64, p_file: i64, p_isRecursiveSearch: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_isRecursiveSearch := i64(p_isRecursiveSearch)
@@ -239,7 +248,7 @@ fn Directory__m_search_2__pOZ__xAbFile_boolean(this: i64, p_file: i64, p_isRecur
         mut l_fileList := i64(BasicArrayListD__new_0())
         _ = l_fileList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_recursiveFileList := i64(0)
         _ = l_recursiveFileList
@@ -247,18 +256,18 @@ fn Directory__m_search_2__pOZ__xAbFile_boolean(this: i64, p_file: i64, p_isRecur
             mut l_fileArray := i64(jm_listFiles_0(l_file))
             _ = l_fileArray
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_fileArray == 0)) {
-                return l_fileList
+                return jr_fret(l_fileList)
             }
             mut l_files := i64(FileWrapperUtil__s_wrapFiles_1__hA__xAnyA(l_fileArray))
             _ = l_files
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_files == 0)) {
-                return l_fileList
+                return jr_fret(l_fileList)
             }
             {
                 mut l_index := i64(0)
@@ -290,22 +299,24 @@ _ = jfirst_N70808
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_fileList
+        return jr_fret(l_fileList)
 }
 fn Directory__m_search_2__pSO__xString_AbFile(this: i64, p_searchValue: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_searchValue := i64(p_searchValue)
     _ = l_searchValue
     mut l_file := i64(p_file)
     _ = l_file
-        return jm_search_3__hSOZ__xString_AbFile_boolean(this, l_searchValue, l_file, 0)
+        return jr_fret(jm_search_3__hSOZ__xString_AbFile_boolean(this, l_searchValue, l_file, 0))
 }
 fn Directory__m_search_3__pSOZ__xString_AbFile_boolean(this: i64, p_searchValue: i64, p_file: i64, p_isRecursiveSearch: i64): i64 {
+    jr_fenter(0)
     mut l_searchValue := i64(p_searchValue)
     _ = l_searchValue
     mut l_file := i64(p_file)
@@ -315,7 +326,7 @@ fn Directory__m_search_3__pSOZ__xString_AbFile_boolean(this: i64, p_searchValue:
         mut l_fileList := i64(BasicArrayListD__new_0())
         _ = l_fileList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_recursiveFileList := i64(0)
         _ = l_recursiveFileList
@@ -323,18 +334,18 @@ fn Directory__m_search_3__pSOZ__xString_AbFile_boolean(this: i64, p_searchValue:
             mut l_fileArray := i64(jm_listFiles_0(l_file))
             _ = l_fileArray
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_fileArray == 0)) {
-                return l_fileList
+                return jr_fret(l_fileList)
             }
             mut l_files := i64(FileWrapperUtil__s_wrapFiles_1__hA__xAnyA(l_fileArray))
             _ = l_files
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_files == 0)) {
-                return l_fileList
+                return jr_fret(l_fileList)
             }
             {
                 mut l_index := i64(0)
@@ -371,22 +382,24 @@ _ = jfirst_N71576
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_fileList
+        return jr_fret(l_fileList)
 }
 fn Directory__m_search_2__pIO__xint_AbFile(this: i64, p_level: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_level := i64(p_level)
     _ = l_level
     mut l_file := i64(p_file)
     _ = l_file
-        return jm_search_3__hIOZ__xint_AbFile_boolean(this, l_level, l_file, 0)
+        return jr_fret(jm_search_3__hIOZ__xint_AbFile_boolean(this, l_level, l_file, 0))
 }
 fn Directory__m_search_3__pIOZ__xint_AbFile_boolean(this: i64, p_level: i64, p_file: i64, p_isRecursiveSearch: i64): i64 {
+    jr_fenter(0)
     mut l_level := i64(p_level)
     _ = l_level
     mut l_file := i64(p_file)
@@ -396,7 +409,7 @@ fn Directory__m_search_3__pIOZ__xint_AbFile_boolean(this: i64, p_level: i64, p_f
         mut l_fileList := i64(BasicArrayListD__new_0())
         _ = l_fileList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_recursiveFileList := i64(0)
         _ = l_recursiveFileList
@@ -404,18 +417,18 @@ fn Directory__m_search_3__pIOZ__xint_AbFile_boolean(this: i64, p_level: i64, p_f
             mut l_fileArray := i64(jm_listFiles_0(l_file))
             _ = l_fileArray
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_fileArray == 0)) {
-                return l_fileList
+                return jr_fret(l_fileList)
             }
             mut l_files := i64(FileWrapperUtil__s_wrapFiles_1__hA__xAnyA(l_fileArray))
             _ = l_files
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_files == 0)) {
-                return l_fileList
+                return jr_fret(l_fileList)
             }
             {
                 mut l_index := i64(0)
@@ -435,7 +448,7 @@ _ = jfirst_N72446
     break
     }
                 if jr_test(jb(l_level <= 0)) {
-                    return l_fileList
+                    return jr_fret(l_fileList)
                 }
                 l_recursiveFileList = jm_search_3__hIOZ(this, ji(l_level - 1), jr_aget(l_files, l_index), l_isRecursiveSearch)
                 if (jexc != 0) {
@@ -448,12 +461,12 @@ _ = jfirst_N72446
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_fileList
+        return jr_fret(l_fileList)
 }
 

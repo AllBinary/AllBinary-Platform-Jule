@@ -19,11 +19,11 @@ let mut MyRandomFactory__sinit: i64 = i64(0)
 let mut MyRandomFactory__sv_instance: i64 = i64(0)
 fn MyRandomFactory__sget_instance(): i64 {
     MyRandomFactory__clinit()
-    return MyRandomFactory__sv_instance
+    return jr_rd(MyRandomFactory__sv_instance)
 }
 fn MyRandomFactory__sset_instance(v: i64): i64 {
     MyRandomFactory__clinit()
-    MyRandomFactory__sv_instance = v
+    MyRandomFactory__sv_instance = jr_rcswap(v, MyRandomFactory__sv_instance)
     return v
 }
 fn MyRandomFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn MyRandomFactory__clinit(): i64 {
     }
     MyRandomFactory__sinit = 1
     Object__clinit()
-    MyRandomFactory__sv_instance = MyRandomFactory__new_0()
+    MyRandomFactory__sv_instance = jr_rcswap(MyRandomFactory__new_0(), MyRandomFactory__sv_instance)
     return 0
 }
 fn MyRandomFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn MyRandomFactory__initFields(this: i64): i64 {
     return 0
 }
 fn MyRandomFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MyRandomFactory__clinit()
-        return MyRandomFactory__sget_instance()
+        return jr_fret(MyRandomFactory__sget_instance())
 }
 fn MyRandomFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,49 +70,55 @@ fn MyRandomFactory__new_0(): i64 {
     return this
 }
 fn MyRandomFactory__m_setSeed_1__pL(this: i64, p_seed: i64): i64 {
+    jr_fenterP(0)
     mut l_seed := i64(p_seed)
     _ = l_seed
         MyRandomFactory__uset_rand(this, Random__new_1(l_seed))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MyRandomFactory__m_getNextInt_1__pI(this: i64, p_range: i64): i64 {
+    jr_fenterP(0)
     mut l_range := i64(p_range)
     _ = l_range
         mut l_div := i64(ji((jidiv(Integer__sget_MAX_VALUE(), l_range)) + 1))
         _ = l_div
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return (jidiv(jm_nextInt_0(MyRandomFactory__uget_rand(this)), l_div))
+        return jr_fretP((jidiv(jm_nextInt_0(MyRandomFactory__uget_rand(this)), l_div)))
 }
 fn MyRandomFactory__m_getAbsoluteNextInt_1__pI(this: i64, p_range: i64): i64 {
+    jr_fenterP(0)
     mut l_range := i64(p_range)
     _ = l_range
-        return jm_abs_1__hI(MyRandomFactory__uget_mathUtil(this), jm_getNextInt_1__hI(this, l_range))
+        return jr_fretP(jm_abs_1__hI(MyRandomFactory__uget_mathUtil(this), jm_getNextInt_1__hI(this, l_range)))
 }
 fn MyRandomFactory__m_getAbsoluteNextIntAllowZero_1__pI(this: i64, p_range: i64): i64 {
+    jr_fenterP(0)
     mut l_range := i64(p_range)
     _ = l_range
         if jr_test(jb(l_range == 0)) {
-            return 0
+            return jr_fretP(0)
         } else {
-            return jm_abs_1__hI(MyRandomFactory__uget_mathUtil(this), jm_getNextInt_1__hI(this, l_range))
+            return jr_fretP(jm_abs_1__hI(MyRandomFactory__uget_mathUtil(this), jm_getNextInt_1__hI(this, l_range)))
         }
-    return 0
+    return jr_fretP(0)
 }
 fn MyRandomFactory__m_shuffle_1__pA__xintA(this: i64, p_intArray: i64): i64 {
+    jr_fenterP(0)
     mut l_intArray := i64(p_intArray)
     _ = l_intArray
         jm_shuffleTotal_2__hAI__xintA_int(this, l_intArray, ji(jr_alen(l_intArray) * 7))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MyRandomFactory__m_shuffleTotal_2__pAI__xintA_int(this: i64, p_intArray: i64, p_shuffleTotal: i64): i64 {
+    jr_fenterP(0)
     mut l_intArray := i64(p_intArray)
     _ = l_intArray
     mut l_shuffleTotal := i64(p_shuffleTotal)
@@ -160,22 +167,24 @@ _ = jfirst_N68567
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MyRandomFactory__m_shuffle2_2__pAA__xintA_intA(this: i64, p_intArray: i64, p_intArray2: i64): i64 {
+    jr_fenterP(0)
     mut l_intArray := i64(p_intArray)
     _ = l_intArray
     mut l_intArray2 := i64(p_intArray2)
     _ = l_intArray2
         jm_shuffle2Total_3__hAAI__xintA_intA_int(this, l_intArray, l_intArray2, ji(jr_alen(l_intArray) * 7))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MyRandomFactory__m_shuffle2Total_3__pAAI__xintA_intA_int(this: i64, p_intArray: i64, p_intArray2: i64, p_shuffleTotal: i64): i64 {
+    jr_fenterP(0)
     mut l_intArray := i64(p_intArray)
     _ = l_intArray
     mut l_intArray2 := i64(p_intArray2)
@@ -240,41 +249,42 @@ _ = jfirst_N69249
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MyRandomFactory__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(1)
     MyRandomFactory__clinit()
     mut l_args := i64(p_args)
     _ = l_args
         mut l_randomFactory := i64(MyRandomFactory__s_getInstance_0())
         _ = l_randomFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuilder := i64(StringMaker__new_0())
+        mut l_stringBuilder := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuilder
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size2 := i64(100)
         _ = l_size2
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69983 := true
-_ = jfirst_N69983
+            mut jfirst_N69986 := true
+_ = jfirst_N69986
             for {
-                if (!jfirst_N69983) {
+                if (!jfirst_N69986) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69983 = false
+                jfirst_N69986 = false
                 if (!jr_test(jb(l_index < l_size2))) {
                     break
                 }
@@ -285,38 +295,38 @@ _ = jfirst_N69983
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(jm_toString_0(l_stringBuilder))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_intArray := i64(jr_newArray(52))
+        mut l_intArray := i64(jr_newArrayP(52))
         _ = l_intArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_intArray2 := i64(jr_newArray(52))
+        mut l_intArray2 := i64(jr_newArrayP(52))
         _ = l_intArray2
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_intArray))
         _ = l_size
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70387 := true
-_ = jfirst_N70387
+            mut jfirst_N70390 := true
+_ = jfirst_N70390
             for {
-                if (!jfirst_N70387) {
+                if (!jfirst_N70390) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70387 = false
+                jfirst_N70390 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -331,22 +341,22 @@ _ = jfirst_N70387
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_shuffle2_2__hAA__xintA_intA(l_randomFactory, l_intArray, l_intArray2)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70591 := true
-_ = jfirst_N70591
+            mut jfirst_N70594 := true
+_ = jfirst_N70594
             for {
-                if (!jfirst_N70591) {
+                if (!jfirst_N70594) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70591 = false
+                jfirst_N70594 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -357,26 +367,26 @@ _ = jfirst_N70591
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(jm_toString_0(l_stringBuilder))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70836 := true
-_ = jfirst_N70836
+            mut jfirst_N70839 := true
+_ = jfirst_N70839
             for {
-                if (!jfirst_N70836) {
+                if (!jfirst_N70839) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70836 = false
+                jfirst_N70839 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -387,24 +397,24 @@ _ = jfirst_N70836
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(jm_toString_0(l_stringBuilder))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_found := i64(0)
         _ = l_found
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71064 := true
-_ = jfirst_N71064
+            mut jfirst_N71067 := true
+_ = jfirst_N71067
             for {
-                if (!jfirst_N71064) {
+                if (!jfirst_N71067) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71064 = false
+                jfirst_N71067 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -412,13 +422,13 @@ _ = jfirst_N71064
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N71095 := true
-_ = jfirst_N71095
+                mut jfirst_N71098 := true
+_ = jfirst_N71098
                 for {
-                    if (!jfirst_N71095) {
+                    if (!jfirst_N71098) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N71095 = false
+                    jfirst_N71098 = false
                     if (!jr_test(jb(l_index2 < l_size))) {
                         break
                     }
@@ -442,8 +452,8 @@ _ = jfirst_N71095
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

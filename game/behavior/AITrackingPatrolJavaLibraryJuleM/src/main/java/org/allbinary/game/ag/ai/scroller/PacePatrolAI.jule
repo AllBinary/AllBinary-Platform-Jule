@@ -15,6 +15,7 @@
 
 // jclass PacePatrolAI extends BasePatrolAI implements TrackingEventListenerInterface
 // jfield PacePatrolAI trackingList firingDistance isFollowLimitedByTerrain
+// jprim PacePatrolAI firingDistance isFollowLimitedByTerrain
 let mut PacePatrolAI__sinit: i64 = i64(0)
 fn PacePatrolAI__clinit(): i64 {
     if (PacePatrolAI__sinit != 0) {
@@ -64,77 +65,79 @@ fn PacePatrolAI__new_3(p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput
     return this
 }
 fn PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         jm_update_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_direction := i64(jm_setFiringDirectionForTargetIfInRange_0(this))
         _ = l_direction
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_directionFactory := i64(DirectionFactory__s_getInstance_0())
         _ = l_directionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_direction == jgetf_LEFT(l_directionFactory))) {
             if jr_test(jb(jt(jb(PacePatrolAI__uget_lastKeyDirection(this) != PacePatrolAI__uget_keyDirection(this))) || jt(jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this))))) {
                 BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_LEFT())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             PacePatrolAI__uset_keyDirection(this, Canvas__sget_LEFT())
             PacePatrolAI__uset_lastKeyDirection(this, PacePatrolAI__uget_keyDirection(this))
             PacePatrolAI__uset_xTotalDistance(this, 0)
             BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM1())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_direction == jgetf_RIGHT(l_directionFactory))) {
             if jr_test(jb(jt(jb(PacePatrolAI__uget_lastKeyDirection(this) != PacePatrolAI__uget_keyDirection(this))) || jt(jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this))))) {
                 BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_RIGHT())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             PacePatrolAI__uset_keyDirection(this, Canvas__sget_RIGHT())
             PacePatrolAI__uset_lastKeyDirection(this, PacePatrolAI__uget_keyDirection(this))
             PacePatrolAI__uset_xTotalDistance(this, 0)
             BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM1())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             BasePatrolAI__m_processKeyAI_1__hI(this, PacePatrolAI__uget_keyDirection(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_directionFactory := i64(DirectionFactory__s_getInstance_0())
         _ = l_directionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_ownerLayerInterface := i64(jm_getOwnerLayerInterface_0(this))
         _ = l_ownerLayerInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_direction := i64(jgetf_NOT_BORDERED_WITH(l_directionFactory))
         _ = l_direction
@@ -147,7 +150,7 @@ fn PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this: i64): i64 {
         mut l_size := i64(jm_size_0(PacePatrolAI__uget_trackingList(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -225,42 +228,47 @@ _ = jfirst_N79491
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_direction
+        return jr_fret(l_direction)
 }
 fn PacePatrolAI__m_disable_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn PacePatrolAI__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PacePatrolAI__m_onMovement_1__pO__xTrackingEvent(this: i64, p_trackingEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_trackingEvent := i64(p_trackingEvent)
     _ = l_trackingEvent
         jm_clear_0(PacePatrolAI__uget_trackingList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO__xTrackingEvent(PacePatrolAI__uget_trackingList(this), l_trackingEvent)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PacePatrolAI__m_getFiringDistance_0(this: i64): i64 {
-        return PacePatrolAI__uget_firingDistance(this)
+    jr_fenterP(0)
+        return jr_fretP(PacePatrolAI__uget_firingDistance(this))
 }
 fn PacePatrolAI__m_setFiringDistance_1__pI(this: i64, p_firingDistance: i64): i64 {
+    jr_fenterP(0)
     mut l_firingDistance := i64(p_firingDistance)
     _ = l_firingDistance
         PacePatrolAI__uset_firingDistance(this, l_firingDistance)
-    return 0
+    return jr_fretP(0)
 }
 

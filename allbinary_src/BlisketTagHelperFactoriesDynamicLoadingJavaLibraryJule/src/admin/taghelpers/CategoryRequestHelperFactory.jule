@@ -18,21 +18,21 @@ let mut CategoryRequestHelperFactory__sinit: i64 = i64(0)
 let mut CategoryRequestHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn CategoryRequestHelperFactory__sget_CLASSNAME(): i64 {
     CategoryRequestHelperFactory__clinit()
-    return CategoryRequestHelperFactory__sv_CLASSNAME
+    return jr_rd(CategoryRequestHelperFactory__sv_CLASSNAME)
 }
 fn CategoryRequestHelperFactory__sset_CLASSNAME(v: i64): i64 {
     CategoryRequestHelperFactory__clinit()
-    CategoryRequestHelperFactory__sv_CLASSNAME = v
+    CategoryRequestHelperFactory__sv_CLASSNAME = jr_rcswap(v, CategoryRequestHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut CategoryRequestHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn CategoryRequestHelperFactory__sget_FACTORYNAME(): i64 {
     CategoryRequestHelperFactory__clinit()
-    return CategoryRequestHelperFactory__sv_FACTORYNAME
+    return jr_rd(CategoryRequestHelperFactory__sv_FACTORYNAME)
 }
 fn CategoryRequestHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     CategoryRequestHelperFactory__clinit()
-    CategoryRequestHelperFactory__sv_FACTORYNAME = v
+    CategoryRequestHelperFactory__sv_FACTORYNAME = jr_rcswap(v, CategoryRequestHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn CategoryRequestHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn CategoryRequestHelperFactory__clinit(): i64 {
     }
     CategoryRequestHelperFactory__sinit = 1
     Object__clinit()
-    CategoryRequestHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.CategoryRequestHelper")
-    CategoryRequestHelperFactory__sv_FACTORYNAME = jr_str("CategoryRequestHelperFactory")
+    CategoryRequestHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.CategoryRequestHelper"), CategoryRequestHelperFactory__sv_CLASSNAME)
+    CategoryRequestHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("CategoryRequestHelperFactory"), CategoryRequestHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn CategoryRequestHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn CategoryRequestHelperFactory__new_0(): i64 {
     return this
 }
 fn CategoryRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(CategoryRequestHelperFactory__uget_FACTORYNAME(this), CategoryRequestHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(CategoryRequestHelperFactory__uget_FACTORYNAME(this), CategoryRequestHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

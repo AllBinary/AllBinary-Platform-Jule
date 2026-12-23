@@ -15,15 +15,16 @@
 
 // jclass BasicColorUtil extends Object
 // jfield BasicColorUtil ZERO_ARRAY ALPHA isAlpha ffOpaque
+// jprim BasicColorUtil ALPHA isAlpha ffOpaque
 let mut BasicColorUtil__sinit: i64 = i64(0)
 let mut BasicColorUtil__sv_instance: i64 = i64(0)
 fn BasicColorUtil__sget_instance(): i64 {
     BasicColorUtil__clinit()
-    return BasicColorUtil__sv_instance
+    return jr_rd(BasicColorUtil__sv_instance)
 }
 fn BasicColorUtil__sset_instance(v: i64): i64 {
     BasicColorUtil__clinit()
-    BasicColorUtil__sv_instance = v
+    BasicColorUtil__sv_instance = jr_rcswap(v, BasicColorUtil__sv_instance)
     return v
 }
 fn BasicColorUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn BasicColorUtil__clinit(): i64 {
     }
     BasicColorUtil__sinit = 1
     Object__clinit()
-    BasicColorUtil__sv_instance = BasicColorUtil__new_0()
+    BasicColorUtil__sv_instance = jr_rcswap(BasicColorUtil__new_0(), BasicColorUtil__sv_instance)
     return 0
 }
 fn BasicColorUtil__initFields(this: i64): i64 {
@@ -72,10 +73,12 @@ fn BasicColorUtil__new_0(): i64 {
     return this
 }
 fn BasicColorUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicColorUtil__clinit()
-        return BasicColorUtil__sget_instance()
+        return jr_fret(BasicColorUtil__sget_instance())
 }
 fn BasicColorUtil__m_getRGB_3__pIII(this: i64, p_red: i64, p_green: i64, p_blue: i64): i64 {
+    jr_fenterP(0)
     mut l_red := i64(p_red)
     _ = l_red
     mut l_green := i64(p_green)
@@ -89,18 +92,19 @@ fn BasicColorUtil__m_getRGB_3__pIII(this: i64, p_red: i64, p_green: i64, p_blue:
                 l_value = BasicColorUtil__uget_ALPHA(this)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         l_value = ((jishl(l_red, 16)) | l_value)
         l_value = ((jishl(l_green, 8)) | l_value)
         l_value = (l_blue | l_value)
-        return l_value
+        return jr_fretP(l_value)
 }
 fn BasicColorUtil__m_getARGB_4__pIIII(this: i64, p_alphaValue: i64, p_r: i64, p_g: i64, p_b: i64): i64 {
+    jr_fenterP(0)
     mut l_alphaValue := i64(p_alphaValue)
     _ = l_alphaValue
     mut l_r := i64(p_r)
@@ -109,18 +113,20 @@ fn BasicColorUtil__m_getARGB_4__pIIII(this: i64, p_alphaValue: i64, p_r: i64, p_
     _ = l_g
     mut l_b := i64(p_b)
     _ = l_b
-        return ji(ji(ji((((jishl(l_alphaValue, 24)) & BasicColorUtil__uget_ALPHA(this))) + (((jishl(l_r, 16)) & 16711680))) + (((jishl(l_g, 8)) & 65280))) + ((l_b & 255)))
+        return jr_fretP(ji(ji(ji((((jishl(l_alphaValue, 24)) & BasicColorUtil__uget_ALPHA(this))) + (((jishl(l_r, 16)) & 16711680))) + (((jishl(l_g, 8)) & 65280))) + ((l_b & 255))))
 }
 fn BasicColorUtil__m_get_2__pII(this: i64, p_alphaValue: i64, p_color: i64): i64 {
+    jr_fenterP(0)
     mut l_alphaValue := i64(p_alphaValue)
     _ = l_alphaValue
     mut l_color := i64(p_color)
     _ = l_color
-        return ji((((jishl(l_alphaValue, 24)) & BasicColorUtil__uget_ALPHA(this))) + l_color)
+        return jr_fretP(ji((((jishl(l_alphaValue, 24)) & BasicColorUtil__uget_ALPHA(this))) + l_color))
 }
 fn BasicColorUtil__m_invert_1__pI(this: i64, p_color: i64): i64 {
+    jr_fenterP(0)
     mut l_color := i64(p_color)
     _ = l_color
-        return ((ji(16777215 - l_color)) | BasicColorUtil__uget_ALPHA(this))
+        return jr_fretP(((ji(16777215 - l_color)) | BasicColorUtil__uget_ALPHA(this)))
 }
 

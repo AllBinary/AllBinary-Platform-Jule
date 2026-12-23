@@ -15,15 +15,16 @@
 
 // jclass GLUtil extends Object
 // jfield GLUtil BYTES_PER_FLOAT NULL_FLOAT_BUFFER
+// jprim GLUtil BYTES_PER_FLOAT
 let mut GLUtil__sinit: i64 = i64(0)
 let mut GLUtil__sv_instance: i64 = i64(0)
 fn GLUtil__sget_instance(): i64 {
     GLUtil__clinit()
-    return GLUtil__sv_instance
+    return jr_rd(GLUtil__sv_instance)
 }
 fn GLUtil__sset_instance(v: i64): i64 {
     GLUtil__clinit()
-    GLUtil__sv_instance = v
+    GLUtil__sv_instance = jr_rcswap(v, GLUtil__sv_instance)
     return v
 }
 fn GLUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn GLUtil__clinit(): i64 {
     }
     GLUtil__sinit = 1
     Object__clinit()
-    GLUtil__sv_instance = GLUtil__new_0()
+    GLUtil__sv_instance = jr_rcswap(GLUtil__new_0(), GLUtil__sv_instance)
     return 0
 }
 fn GLUtil__initFields(this: i64): i64 {
@@ -64,10 +65,12 @@ fn GLUtil__new_0(): i64 {
     return this
 }
 fn GLUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GLUtil__clinit()
-        return GLUtil__sget_instance()
+        return jr_fret(GLUtil__sget_instance())
 }
 fn GLUtil__m_makeFloatBuffer3_3__pDDD(this: i64, p_p_a: i64, p_p_b: i64, p_p_c: i64): i64 {
+    jr_fenter(0)
     mut l_p_a := i64(p_p_a)
     _ = l_p_a
     mut l_p_b := i64(p_p_b)
@@ -77,36 +80,37 @@ fn GLUtil__m_makeFloatBuffer3_3__pDDD(this: i64, p_p_a: i64, p_p_b: i64, p_p_c: 
         mut l_b := i64(ByteBuffer__s_allocateDirect_1__hI(ji(3 * GLUtil__uget_BYTES_PER_FLOAT(this))))
         _ = l_b
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_order_1__hU(l_b, ByteOrder__s_nativeOrder_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_buffer := i64(jm_asFloatBuffer_0(l_b))
         _ = l_buffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_1__hD(l_buffer, l_p_a)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_1__hD(l_buffer, l_p_b)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_1__hD(l_buffer, l_p_c)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_position_2__hOI__xFloatBuffer_int(this, l_buffer, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_buffer
+        return jr_fret(l_buffer)
 }
 fn GLUtil__m_makeFloatBuffer4_4__pDDDD(this: i64, p_p_a: i64, p_p_b: i64, p_p_c: i64, p_p_d: i64): i64 {
+    jr_fenter(0)
     mut l_p_a := i64(p_p_a)
     _ = l_p_a
     mut l_p_b := i64(p_p_b)
@@ -118,55 +122,56 @@ fn GLUtil__m_makeFloatBuffer4_4__pDDDD(this: i64, p_p_a: i64, p_p_b: i64, p_p_c:
         mut l_b := i64(ByteBuffer__s_allocateDirect_1__hI(ji(4 * GLUtil__uget_BYTES_PER_FLOAT(this))))
         _ = l_b
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_order_1__hU(l_b, ByteOrder__s_nativeOrder_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_buffer := i64(jm_asFloatBuffer_0(l_b))
         _ = l_buffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_1__hD(l_buffer, l_p_a)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_1__hD(l_buffer, l_p_b)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_1__hD(l_buffer, l_p_c)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_1__hD(l_buffer, l_p_d)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_position_2__hOI__xFloatBuffer_int(this, l_buffer, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_buffer
+        return jr_fret(l_buffer)
 }
 fn GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer(this: i64, p_byteBuffer: i64): i64 {
+    jr_fenter(0)
     mut l_byteBuffer := i64(p_byteBuffer)
     _ = l_byteBuffer
         mut l_b := i64(ByteBuffer__s_allocateDirect_1__hI(ji(jm_limit_0(l_byteBuffer) * GLUtil__uget_BYTES_PER_FLOAT(this))))
         _ = l_b
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_order_1__hU(l_b, ByteOrder__s_nativeOrder_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_buffer := i64(jm_asFloatBuffer_0(l_b))
         _ = l_buffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_unsigned := i64(0)
         _ = l_unsigned
@@ -184,22 +189,24 @@ fn GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer(this: i64, p_byteBuffer: i64): i
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_position_2__hOI__xFloatBuffer_int(this, l_buffer, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_buffer
+        return jr_fret(l_buffer)
 }
 fn GLUtil__m_position_2__pOI__xBuffer_int(this: i64, p_buffer: i64, p_newPosition: i64): i64 {
+    jr_fenter(0)
     mut l_buffer := i64(p_buffer)
     _ = l_buffer
     mut l_newPosition := i64(p_newPosition)
     _ = l_newPosition
-        return jm_position_1__hI(l_buffer, l_newPosition)
+        return jr_fret(jm_position_1__hI(l_buffer, l_newPosition))
 }
 fn GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float(this: i64, p_uvs: i64, p_angleDegrees: i64, p_pivotU: i64, p_pivotV: i64): i64 {
+    jr_fenterP(0)
     mut l_uvs := i64(p_uvs)
     _ = l_uvs
     mut l_angleDegrees := i64(p_angleDegrees)
@@ -211,17 +218,17 @@ fn GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float(this: i64, p_uvs: i64
         mut l_angleRad := i64(Math__s_toRadians_1(l_angleDegrees))
         _ = l_angleRad
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_cosA := i64(Math__s_cos_1(l_angleRad))
         _ = l_cosA
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_sinA := i64(Math__s_sin_1(l_angleRad))
         _ = l_sinA
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_i := i64(0)
@@ -265,8 +272,8 @@ _ = jfirst_N68824
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

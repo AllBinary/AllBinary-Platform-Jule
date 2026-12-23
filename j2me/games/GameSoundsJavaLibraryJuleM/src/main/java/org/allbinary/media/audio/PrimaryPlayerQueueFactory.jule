@@ -18,11 +18,11 @@ let mut PrimaryPlayerQueueFactory__sinit: i64 = i64(0)
 let mut PrimaryPlayerQueueFactory__sv_SINGLETON: i64 = i64(0)
 fn PrimaryPlayerQueueFactory__sget_SINGLETON(): i64 {
     PrimaryPlayerQueueFactory__clinit()
-    return PrimaryPlayerQueueFactory__sv_SINGLETON
+    return jr_rd(PrimaryPlayerQueueFactory__sv_SINGLETON)
 }
 fn PrimaryPlayerQueueFactory__sset_SINGLETON(v: i64): i64 {
     PrimaryPlayerQueueFactory__clinit()
-    PrimaryPlayerQueueFactory__sv_SINGLETON = v
+    PrimaryPlayerQueueFactory__sv_SINGLETON = jr_rcswap(v, PrimaryPlayerQueueFactory__sv_SINGLETON)
     return v
 }
 fn PrimaryPlayerQueueFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PrimaryPlayerQueueFactory__clinit(): i64 {
     }
     PrimaryPlayerQueueFactory__sinit = 1
     Object__clinit()
-    PrimaryPlayerQueueFactory__sv_SINGLETON = PlayerQueue__new_1(4)
+    PrimaryPlayerQueueFactory__sv_SINGLETON = jr_rcswap(PlayerQueue__new_1(4), PrimaryPlayerQueueFactory__sv_SINGLETON)
     return 0
 }
 fn PrimaryPlayerQueueFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn PrimaryPlayerQueueFactory__new_0(): i64 {
     return this
 }
 fn PrimaryPlayerQueueFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PrimaryPlayerQueueFactory__clinit()
-        return PrimaryPlayerQueueFactory__sget_SINGLETON()
+        return jr_fret(PrimaryPlayerQueueFactory__sget_SINGLETON())
 }
 

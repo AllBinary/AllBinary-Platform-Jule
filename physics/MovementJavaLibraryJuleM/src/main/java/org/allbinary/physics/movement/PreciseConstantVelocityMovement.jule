@@ -3,6 +3,7 @@
 
 // jclass PreciseConstantVelocityMovement extends BasicConstantVelocityMovement
 // jfield PreciseConstantVelocityMovement accumulatedX accumulatedY accumulatedZ factorValue
+// jprim PreciseConstantVelocityMovement accumulatedX accumulatedY accumulatedZ factorValue
 let mut PreciseConstantVelocityMovement__sinit: i64 = i64(0)
 fn PreciseConstantVelocityMovement__clinit(): i64 {
     if (PreciseConstantVelocityMovement__sinit != 0) {
@@ -42,61 +43,63 @@ fn PreciseConstantVelocityMovement__new_2(p_basicDecimal: i64, p_velocityPropert
     return this
 }
 fn PreciseConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int(this: i64, p_speedBasicDecimal: i64, p_angle: i64, p_otherAngle: i64): i64 {
+    jr_fenterP(0)
     mut l_speedBasicDecimal := i64(p_speedBasicDecimal)
     _ = l_speedBasicDecimal
     mut l_angle := i64(p_angle)
     _ = l_angle
     mut l_otherAngle := i64(p_otherAngle)
     _ = l_otherAngle
-    return 0
+    return jr_fretP(0)
 }
 fn PreciseConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer(this: i64, p_layer: i64): i64 {
+    jr_fenterP(0)
     mut l_layer := i64(p_layer)
     _ = l_layer
         mut l_mathUtil := i64(MathUtil__s_getInstance_0())
         _ = l_mathUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_velocityProperties := i64(jm_getVelocityProperties_0(this))
         _ = l_velocityProperties
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         PreciseConstantVelocityMovement__uset_accumulatedX(this, ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedX(this), jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(l_velocityProperties))))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         PreciseConstantVelocityMovement__uset_accumulatedY(this, ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedY(this), jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(l_velocityProperties))))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         PreciseConstantVelocityMovement__uset_accumulatedZ(this, ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedZ(this), jm_getUnscaled_0(jm_getVelocityZBasicDecimalP_0(l_velocityProperties))))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_moveDXYZ_3__hIII(l_layer, jidiv(PreciseConstantVelocityMovement__uget_accumulatedX(this), PreciseConstantVelocityMovement__uget_factorValue(this)), jidiv(PreciseConstantVelocityMovement__uget_accumulatedY(this), PreciseConstantVelocityMovement__uget_factorValue(this)), jidiv(PreciseConstantVelocityMovement__uget_accumulatedZ(this), PreciseConstantVelocityMovement__uget_factorValue(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedX(this)) > PreciseConstantVelocityMovement__uget_factorValue(this))) {
             PreciseConstantVelocityMovement__uset_accumulatedX(this, 0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedY(this)) > PreciseConstantVelocityMovement__uget_factorValue(this))) {
             PreciseConstantVelocityMovement__uset_accumulatedY(this, 0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedZ(this)) > PreciseConstantVelocityMovement__uget_factorValue(this))) {
             PreciseConstantVelocityMovement__uset_accumulatedZ(this, 0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass SaveCapturedImageWorker extends BasicEventHandler implements CapturedImageWorkerResultsListener
 // jfield SaveCapturedImageWorker logUtil commonStrings running capturedImageWorkerResultsEventVector
+// jprim SaveCapturedImageWorker running
 let mut SaveCapturedImageWorker__sinit: i64 = i64(0)
 fn SaveCapturedImageWorker__clinit(): i64 {
     if (SaveCapturedImageWorker__sinit != 0) {
@@ -58,37 +59,42 @@ fn SaveCapturedImageWorker__new_0(): i64 {
     return this
 }
 fn SaveCapturedImageWorker__m_isRunning_0(this: i64): i64 {
-        return SaveCapturedImageWorker__uget_running(this)
+    jr_fenterP(0)
+        return jr_fretP(SaveCapturedImageWorker__uget_running(this))
 }
 fn SaveCapturedImageWorker__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
+    jr_fenterP(0)
     mut l_running := i64(p_running)
     _ = l_running
         SaveCapturedImageWorker__uset_running(this, l_running)
-    return 0
+    return jr_fretP(0)
 }
 fn SaveCapturedImageWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent(this: i64, p_capturedImageEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_capturedImageEvent := i64(p_capturedImageEvent)
     _ = l_capturedImageEvent
         jm_add_1__hO__xCapturedImageWorkerResultsEvent(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector(this), l_capturedImageEvent)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_run_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SaveCapturedImageWorker__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_allBinaryEventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryEventObject := i64(p_allBinaryEventObject)
     _ = l_allBinaryEventObject
         jm_onCaptureEvent_1__hO__xCapturedImageWorkerResultsEvent(this, l_allBinaryEventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SaveCapturedImageWorker__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_putF_3__hSOS(SaveCapturedImageWorker__uget_logUtil(this), jgetf_START(SaveCapturedImageWorker__uget_commonStrings(this)), this, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -125,7 +131,7 @@ fn SaveCapturedImageWorker__m_run_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(SaveCapturedImageWorker__uget_logUtil(this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this)))
+            jm_putF_3__hSOS(SaveCapturedImageWorker__uget_logUtil(this), jr_concatF(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)), 0, 1), this, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -145,12 +151,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(SaveCapturedImageWorker__uget_logUtil(this), jgetf_EXCEPTION(SaveCapturedImageWorker__uget_commonStrings(this)), this, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

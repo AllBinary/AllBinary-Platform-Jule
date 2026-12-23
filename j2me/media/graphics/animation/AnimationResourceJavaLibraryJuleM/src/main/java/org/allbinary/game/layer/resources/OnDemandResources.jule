@@ -19,11 +19,11 @@ let mut OnDemandResources__sinit: i64 = i64(0)
 let mut OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES: i64 = i64(0)
 fn OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES(): i64 {
     OnDemandResources__clinit()
-    return OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES
+    return jr_rd(OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES)
 }
 fn OnDemandResources__sset_NULL_ON_DEMAND_RESOURCES(v: i64): i64 {
     OnDemandResources__clinit()
-    OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES = v
+    OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES = jr_rcswap(v, OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES)
     return v
 }
 fn OnDemandResources__clinit(): i64 {
@@ -32,7 +32,7 @@ fn OnDemandResources__clinit(): i64 {
     }
     OnDemandResources__sinit = 1
     Object__clinit()
-    OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES = OnDemandResources__new_0()
+    OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES = jr_rcswap(OnDemandResources__new_0(), OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES)
     return 0
 }
 fn OnDemandResources__initFields(this: i64): i64 {
@@ -61,12 +61,15 @@ fn OnDemandResources__new_0(): i64 {
     return this
 }
 fn OnDemandResources__m_waitFor_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn OnDemandResources__m_init_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int(this: i64, p_imageCache: i64, p_resourceAnimationInterfaceFactoryInterfaceFactory: i64, p_portion: i64, p_loadingString: i64, p_index: i64): i64 {
+    jr_fenterP(0)
     mut l_imageCache := i64(p_imageCache)
     _ = l_imageCache
     mut l_resourceAnimationInterfaceFactoryInterfaceFactory := i64(p_resourceAnimationInterfaceFactoryInterfaceFactory)
@@ -77,6 +80,6 @@ fn OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInter
     _ = l_loadingString
     mut l_index := i64(p_index)
     _ = l_index
-        return 0
+        return jr_fretP(0)
 }
 

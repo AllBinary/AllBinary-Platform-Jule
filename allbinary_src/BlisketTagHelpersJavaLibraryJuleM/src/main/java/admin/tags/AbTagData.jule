@@ -18,11 +18,11 @@ let mut AbTagData__sinit: i64 = i64(0)
 let mut AbTagData__sv_PARENT: i64 = i64(0)
 fn AbTagData__sget_PARENT(): i64 {
     AbTagData__clinit()
-    return AbTagData__sv_PARENT
+    return jr_rd(AbTagData__sv_PARENT)
 }
 fn AbTagData__sset_PARENT(v: i64): i64 {
     AbTagData__clinit()
-    AbTagData__sv_PARENT = v
+    AbTagData__sv_PARENT = jr_rcswap(v, AbTagData__sv_PARENT)
     return v
 }
 fn AbTagData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AbTagData__clinit(): i64 {
     }
     AbTagData__sinit = 1
     Object__clinit()
-    AbTagData__sv_PARENT = jr_str("TAG_PARENT")
+    AbTagData__sv_PARENT = jr_rcswap(jr_str("TAG_PARENT"), AbTagData__sv_PARENT)
     return 0
 }
 fn AbTagData__initFields(this: i64): i64 {

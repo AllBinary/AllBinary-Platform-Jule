@@ -19,11 +19,11 @@ let mut VectorMirrorGenerator__sinit: i64 = i64(0)
 let mut VectorMirrorGenerator__sv_instance: i64 = i64(0)
 fn VectorMirrorGenerator__sget_instance(): i64 {
     VectorMirrorGenerator__clinit()
-    return VectorMirrorGenerator__sv_instance
+    return jr_rd(VectorMirrorGenerator__sv_instance)
 }
 fn VectorMirrorGenerator__sset_instance(v: i64): i64 {
     VectorMirrorGenerator__clinit()
-    VectorMirrorGenerator__sv_instance = v
+    VectorMirrorGenerator__sv_instance = jr_rcswap(v, VectorMirrorGenerator__sv_instance)
     return v
 }
 fn VectorMirrorGenerator__clinit(): i64 {
@@ -32,7 +32,7 @@ fn VectorMirrorGenerator__clinit(): i64 {
     }
     VectorMirrorGenerator__sinit = 1
     Object__clinit()
-    VectorMirrorGenerator__sv_instance = VectorMirrorGenerator__new_0()
+    VectorMirrorGenerator__sv_instance = jr_rcswap(VectorMirrorGenerator__new_0(), VectorMirrorGenerator__sv_instance)
     return 0
 }
 fn VectorMirrorGenerator__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn VectorMirrorGenerator__initFields(this: i64): i64 {
     return 0
 }
 fn VectorMirrorGenerator__s_getInstance_0(): i64 {
+    jr_fenter(0)
     VectorMirrorGenerator__clinit()
-        return VectorMirrorGenerator__sget_instance()
+        return jr_fret(VectorMirrorGenerator__sget_instance())
 }
 fn VectorMirrorGenerator__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +70,7 @@ fn VectorMirrorGenerator__new_0(): i64 {
     return this
 }
 fn VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int(this: i64, p_points: i64, p_width: i64): i64 {
+    jr_fenter(0)
     mut l_points := i64(p_points)
     _ = l_points
     mut l_width := i64(p_width)
@@ -172,7 +174,7 @@ _ = jfirst_N69130
             if (jexc != 0) {
     break
     }
-            return l_newPoints
+            return jr_fret(l_newPoints)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -181,37 +183,38 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(VectorMirrorGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int(this: i64, p_pointBasicArrayList: i64, p_width: i64): i64 {
+    jr_fenter(1)
     mut l_pointBasicArrayList := i64(p_pointBasicArrayList)
     _ = l_pointBasicArrayList
     mut l_width := i64(p_width)
     _ = l_width
-        mut l_graphicsPipe := i64(BasicGraphicsPipeline__new_1(l_pointBasicArrayList))
+        mut l_graphicsPipe := i64(jr_hold(0, BasicGraphicsPipeline__new_1(l_pointBasicArrayList)))
         _ = l_graphicsPipe
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_createMatrix_0(l_graphicsPipe)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_mirror_1__hI(l_graphicsPipe, l_width)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getMatrix_0(l_graphicsPipe)
+        return jr_fret(jm_getMatrix_0(l_graphicsPipe))
 }
 

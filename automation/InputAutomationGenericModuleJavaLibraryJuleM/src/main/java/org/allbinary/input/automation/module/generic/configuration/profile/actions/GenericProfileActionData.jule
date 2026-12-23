@@ -18,21 +18,21 @@ let mut GenericProfileActionData__sinit: i64 = i64(0)
 let mut GenericProfileActionData__sv_NAME: i64 = i64(0)
 fn GenericProfileActionData__sget_NAME(): i64 {
     GenericProfileActionData__clinit()
-    return GenericProfileActionData__sv_NAME
+    return jr_rd(GenericProfileActionData__sv_NAME)
 }
 fn GenericProfileActionData__sset_NAME(v: i64): i64 {
     GenericProfileActionData__clinit()
-    GenericProfileActionData__sv_NAME = v
+    GenericProfileActionData__sv_NAME = jr_rcswap(v, GenericProfileActionData__sv_NAME)
     return v
 }
 let mut GenericProfileActionData__sv_SCRIPT: i64 = i64(0)
 fn GenericProfileActionData__sget_SCRIPT(): i64 {
     GenericProfileActionData__clinit()
-    return GenericProfileActionData__sv_SCRIPT
+    return jr_rd(GenericProfileActionData__sv_SCRIPT)
 }
 fn GenericProfileActionData__sset_SCRIPT(v: i64): i64 {
     GenericProfileActionData__clinit()
-    GenericProfileActionData__sv_SCRIPT = v
+    GenericProfileActionData__sv_SCRIPT = jr_rcswap(v, GenericProfileActionData__sv_SCRIPT)
     return v
 }
 fn GenericProfileActionData__clinit(): i64 {
@@ -41,8 +41,8 @@ fn GenericProfileActionData__clinit(): i64 {
     }
     GenericProfileActionData__sinit = 1
     Object__clinit()
-    GenericProfileActionData__sv_NAME = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_NAME")
-    GenericProfileActionData__sv_SCRIPT = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT")
+    GenericProfileActionData__sv_NAME = jr_rcswap(jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_NAME"), GenericProfileActionData__sv_NAME)
+    GenericProfileActionData__sv_SCRIPT = jr_rcswap(jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT"), GenericProfileActionData__sv_SCRIPT)
     return 0
 }
 fn GenericProfileActionData__initFields(this: i64): i64 {

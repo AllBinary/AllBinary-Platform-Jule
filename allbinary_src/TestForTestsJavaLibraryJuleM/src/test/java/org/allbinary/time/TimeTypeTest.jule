@@ -32,257 +32,266 @@ fn TimeTypeTest__new_0(): i64 {
     return this
 }
 fn TimeTypeTest__s_millisForHourLocal_1__pI(p_hour: i64): i64 {
+    jr_fenterP(0)
     TimeTypeTest__clinit()
     mut l_hour := i64(p_hour)
     _ = l_hour
         mut l_cal := i64(Calendar__s_getInstance_0())
         _ = l_cal
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_set_2__hII(l_cal, Calendar__sget_HOUR_OF_DAY(), l_hour)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_set_2__hII(l_cal, Calendar__sget_MINUTE(), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_set_2__hII(l_cal, Calendar__sget_SECOND(), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_set_2__hII(l_cal, Calendar__sget_MILLISECOND(), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jm_getTimeInMillis_0(l_cal)
+        return jr_fretP(jm_getTimeInMillis_0(l_cal))
 }
 fn TimeTypeTest__m_isNight_returnsTrue_for_hours_less_than_6_0(this: i64): i64 {
+    jr_fenterP(1)
         {
-            mut jiterable_N67424 := i64(jr_arrayOf([i64(0), i64(1), i64(2), i64(3), i64(4), i64(5)]))
-_ = jiterable_N67424
-            mut jindex_N67424 := i64(0)
-_ = jindex_N67424
-            for (jindex_N67424 < jr_alen(jiterable_N67424)) {
-                mut l_h := i64(jr_aget(jiterable_N67424, jindex_N67424))
+            mut jiterable_N67425 := i64(jr_arrayOfP([i64(0), i64(1), i64(2), i64(3), i64(4), i64(5)]))
+_ = jiterable_N67425
+            mut jindex_N67425 := i64(0)
+_ = jindex_N67425
+            for (jindex_N67425 < jr_alen(jiterable_N67425)) {
+                mut l_h := i64(jr_aget(jiterable_N67425, jindex_N67425))
 _ = l_h
-                jindex_N67424++
-            mut l_util := i64(TestableTimeTypeUtil__new_1(l_h))
+                jindex_N67425++
+            mut l_util := i64(jr_hold(0, TestableTimeTypeUtil__new_1(l_h)))
             _ = l_util
             if (jexc != 0) {
     break
     }
-            Assertions__s_assertTrue_2__hZS(jm_isNight_0(l_util), jr_concat(jr_str("Expected night for hour="), jr_strOfLong(l_h)))
+            Assertions__s_assertTrue_2__hZS(jm_isNight_0(l_util), jr_concatF(jr_str("Expected night for hour="), jr_strOfLong(l_h), 0, 1))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_isNight_returnsTrue_for_hours_greater_than_18_0(this: i64): i64 {
+    jr_fenterP(1)
         {
-            mut jiterable_N67651 := i64(jr_arrayOf([i64(19), i64(20), i64(21), i64(22), i64(23)]))
-_ = jiterable_N67651
-            mut jindex_N67651 := i64(0)
-_ = jindex_N67651
-            for (jindex_N67651 < jr_alen(jiterable_N67651)) {
-                mut l_h := i64(jr_aget(jiterable_N67651, jindex_N67651))
+            mut jiterable_N67655 := i64(jr_arrayOfP([i64(19), i64(20), i64(21), i64(22), i64(23)]))
+_ = jiterable_N67655
+            mut jindex_N67655 := i64(0)
+_ = jindex_N67655
+            for (jindex_N67655 < jr_alen(jiterable_N67655)) {
+                mut l_h := i64(jr_aget(jiterable_N67655, jindex_N67655))
 _ = l_h
-                jindex_N67651++
-            mut l_util := i64(TestableTimeTypeUtil__new_1(l_h))
+                jindex_N67655++
+            mut l_util := i64(jr_hold(0, TestableTimeTypeUtil__new_1(l_h)))
             _ = l_util
             if (jexc != 0) {
     break
     }
-            Assertions__s_assertTrue_2__hZS(jm_isNight_0(l_util), jr_concat(jr_str("Expected night for hour="), jr_strOfLong(l_h)))
+            Assertions__s_assertTrue_2__hZS(jm_isNight_0(l_util), jr_concatF(jr_str("Expected night for hour="), jr_strOfLong(l_h), 0, 1))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_isNight_returnsFalse_for_boundary_hours_6_and_18_0(this: i64): i64 {
+    jr_fenterP(1)
         {
-            mut jiterable_N67874 := i64(jr_arrayOf([i64(6), i64(18)]))
-_ = jiterable_N67874
-            mut jindex_N67874 := i64(0)
-_ = jindex_N67874
-            for (jindex_N67874 < jr_alen(jiterable_N67874)) {
-                mut l_h := i64(jr_aget(jiterable_N67874, jindex_N67874))
+            mut jiterable_N67881 := i64(jr_arrayOfP([i64(6), i64(18)]))
+_ = jiterable_N67881
+            mut jindex_N67881 := i64(0)
+_ = jindex_N67881
+            for (jindex_N67881 < jr_alen(jiterable_N67881)) {
+                mut l_h := i64(jr_aget(jiterable_N67881, jindex_N67881))
 _ = l_h
-                jindex_N67874++
-            mut l_util := i64(TestableTimeTypeUtil__new_1(l_h))
+                jindex_N67881++
+            mut l_util := i64(jr_hold(0, TestableTimeTypeUtil__new_1(l_h)))
             _ = l_util
             if (jexc != 0) {
     break
     }
-            Assertions__s_assertFalse_2__hZS(jm_isNight_0(l_util), jr_concat(jr_str("Expected day for boundary hour="), jr_strOfLong(l_h)))
+            Assertions__s_assertFalse_2__hZS(jm_isNight_0(l_util), jr_concatF(jr_str("Expected day for boundary hour="), jr_strOfLong(l_h), 0, 1))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_getNightOrDay_returns_expected_label_0(this: i64): i64 {
-        mut l_nightUtil := i64(TestableTimeTypeUtil__new_1(0))
+    jr_fenterP(2)
+        mut l_nightUtil := i64(jr_hold(1, TestableTimeTypeUtil__new_1(0)))
         _ = l_nightUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Assertions__s_assertEquals_2__hSS(jgetf_NIGHT(l_nightUtil), jm_getNightOrDay_0(l_nightUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_dayUtil := i64(TestableTimeTypeUtil__new_1(12))
+        mut l_dayUtil := i64(jr_hold(0, TestableTimeTypeUtil__new_1(12)))
         _ = l_dayUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Assertions__s_assertEquals_2__hSS(jgetf_DAY(l_dayUtil), jm_getNightOrDay_0(l_dayUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_getHourOfDay_long_converts_epoch_to_local_hour_0(this: i64): i64 {
-        mut l_util := i64(TimeTypeUtil__new_0())
+    jr_fenterP(1)
+        mut l_util := i64(jr_hold(0, TimeTypeUtil__new_0()))
         _ = l_util
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
-            mut jiterable_N68371 := i64(jr_arrayOf([i64(0), i64(6), i64(12), i64(18), i64(23)]))
-_ = jiterable_N68371
-            mut jindex_N68371 := i64(0)
-_ = jindex_N68371
-            for (jindex_N68371 < jr_alen(jiterable_N68371)) {
-                mut l_h := i64(jr_aget(jiterable_N68371, jindex_N68371))
+            mut jiterable_N68388 := i64(jr_arrayOfP([i64(0), i64(6), i64(12), i64(18), i64(23)]))
+_ = jiterable_N68388
+            mut jindex_N68388 := i64(0)
+_ = jindex_N68388
+            for (jindex_N68388 < jr_alen(jiterable_N68388)) {
+                mut l_h := i64(jr_aget(jiterable_N68388, jindex_N68388))
 _ = l_h
-                jindex_N68371++
+                jindex_N68388++
             mut l_millis := i64(TimeTypeTest__s_millisForHourLocal_1__hI(l_h))
             _ = l_millis
             if (jexc != 0) {
     break
     }
-            Assertions__s_assertEquals_3__hIIS(l_h, jm_getHourOfDay_1__hL(l_util, l_millis), jr_concat(jr_str("Hour mismatch for h="), jr_strOfLong(l_h)))
+            Assertions__s_assertEquals_3__hIIS(l_h, jm_getHourOfDay_1__hL(l_util, l_millis), jr_concatF(jr_str("Hour mismatch for h="), jr_strOfLong(l_h), 0, 1))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_isNight_long_expected_ranges_0(this: i64): i64 {
-        mut l_util := i64(TimeTypeUtil__new_0())
+    jr_fenterP(1)
+        mut l_util := i64(jr_hold(0, TimeTypeUtil__new_0()))
         _ = l_util
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
-            mut jiterable_N68655 := i64(jr_arrayOf([i64(0), i64(1), i64(2), i64(3), i64(4), i64(5), i64(19), i64(20), i64(21), i64(22), i64(23)]))
-_ = jiterable_N68655
-            mut jindex_N68655 := i64(0)
-_ = jindex_N68655
-            for (jindex_N68655 < jr_alen(jiterable_N68655)) {
-                mut l_h := i64(jr_aget(jiterable_N68655, jindex_N68655))
+            mut jiterable_N68675 := i64(jr_arrayOfP([i64(0), i64(1), i64(2), i64(3), i64(4), i64(5), i64(19), i64(20), i64(21), i64(22), i64(23)]))
+_ = jiterable_N68675
+            mut jindex_N68675 := i64(0)
+_ = jindex_N68675
+            for (jindex_N68675 < jr_alen(jiterable_N68675)) {
+                mut l_h := i64(jr_aget(jiterable_N68675, jindex_N68675))
 _ = l_h
-                jindex_N68655++
+                jindex_N68675++
             mut l_millis := i64(TimeTypeTest__s_millisForHourLocal_1__hI(l_h))
             _ = l_millis
             if (jexc != 0) {
     break
     }
-            Assertions__s_assertTrue_2__hZS(jm_isNight_1__hL(l_util, l_millis), jr_concat(jr_str("Expected night for hour="), jr_strOfLong(l_h)))
+            Assertions__s_assertTrue_2__hZS(jm_isNight_1__hL(l_util, l_millis), jr_concatF(jr_str("Expected night for hour="), jr_strOfLong(l_h), 0, 1))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
-            mut jiterable_N68878 := i64(jr_arrayOf([i64(6), i64(7), i64(12), i64(18)]))
-_ = jiterable_N68878
-            mut jindex_N68878 := i64(0)
-_ = jindex_N68878
-            for (jindex_N68878 < jr_alen(jiterable_N68878)) {
-                mut l_h := i64(jr_aget(jiterable_N68878, jindex_N68878))
+            mut jiterable_N68898 := i64(jr_arrayOfP([i64(6), i64(7), i64(12), i64(18)]))
+_ = jiterable_N68898
+            mut jindex_N68898 := i64(0)
+_ = jindex_N68898
+            for (jindex_N68898 < jr_alen(jiterable_N68898)) {
+                mut l_h := i64(jr_aget(jiterable_N68898, jindex_N68898))
 _ = l_h
-                jindex_N68878++
+                jindex_N68898++
             mut l_millis := i64(TimeTypeTest__s_millisForHourLocal_1__hI(l_h))
             _ = l_millis
             if (jexc != 0) {
     break
     }
-            Assertions__s_assertFalse_2__hZS(jm_isNight_1__hL(l_util, l_millis), jr_concat(jr_str("Expected day for hour="), jr_strOfLong(l_h)))
+            Assertions__s_assertFalse_2__hZS(jm_isNight_1__hL(l_util, l_millis), jr_concatF(jr_str("Expected day for hour="), jr_strOfLong(l_h), 0, 1))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_getNightOrDay_long_consistency_0(this: i64): i64 {
-        mut l_util := i64(TimeTypeUtil__new_0())
+    jr_fenterP(1)
+        mut l_util := i64(jr_hold(0, TimeTypeUtil__new_0()))
         _ = l_util
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_nightMillis := i64(TimeTypeTest__s_millisForHourLocal_1__hI(0))
         _ = l_nightMillis
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_dayMillis := i64(TimeTypeTest__s_millisForHourLocal_1__hI(12))
         _ = l_dayMillis
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Assertions__s_assertEquals_2__hSS(jgetf_NIGHT(l_util), jm_getNightOrDay_1__hL(l_util, l_nightMillis))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Assertions__s_assertEquals_2__hSS(jgetf_DAY(l_util), jm_getNightOrDay_1__hL(l_util, l_dayMillis))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_boundaries_day_for_long_based_api_0(this: i64): i64 {
-        mut l_util := i64(TimeTypeUtil__new_0())
+    jr_fenterP(1)
+        mut l_util := i64(jr_hold(0, TimeTypeUtil__new_0()))
         _ = l_util
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
-            mut jiterable_N69465 := i64(jr_arrayOf([i64(6), i64(18)]))
-_ = jiterable_N69465
-            mut jindex_N69465 := i64(0)
-_ = jindex_N69465
-            for (jindex_N69465 < jr_alen(jiterable_N69465)) {
-                mut l_h := i64(jr_aget(jiterable_N69465, jindex_N69465))
+            mut jiterable_N69491 := i64(jr_arrayOfP([i64(6), i64(18)]))
+_ = jiterable_N69491
+            mut jindex_N69491 := i64(0)
+_ = jindex_N69491
+            for (jindex_N69491 < jr_alen(jiterable_N69491)) {
+                mut l_h := i64(jr_aget(jiterable_N69491, jindex_N69491))
 _ = l_h
-                jindex_N69465++
+                jindex_N69491++
             mut l_millis := i64(TimeTypeTest__s_millisForHourLocal_1__hI(l_h))
             _ = l_millis
             if (jexc != 0) {
@@ -299,46 +308,49 @@ _ = l_h
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_constants_accessible_and_stable_0(this: i64): i64 {
-        mut l_util := i64(TimeTypeUtil__new_0())
+    jr_fenterP(1)
+        mut l_util := i64(jr_hold(0, TimeTypeUtil__new_0()))
         _ = l_util
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Assertions__s_assertEquals_2__hSS(jr_str("Night"), jgetf_NIGHT(l_util))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Assertions__s_assertEquals_2__hSS(jr_str("Day"), jgetf_DAY(l_util))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TimeTypeTest__m_getInstance_returns_same_singleton_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_a := i64(TimeTypeUtil__s_getInstance_0())
         _ = l_a
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_b := i64(TimeTypeUtil__s_getInstance_0())
         _ = l_b
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Assertions__s_assertSame_2__hOO__xTimeTypeUtil_TimeTypeUtil(l_a, l_b)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass TestableTimeTypeUtil extends TimeTypeUtil
 // jfield TestableTimeTypeUtil hour
+// jprim TestableTimeTypeUtil hour
 // jouter TestableTimeTypeUtil TimeTypeTest
 let mut TestableTimeTypeUtil__sinit: i64 = i64(0)
 fn TestableTimeTypeUtil__clinit(): i64 {
@@ -374,6 +386,7 @@ fn TestableTimeTypeUtil__new_1(p_hour: i64): i64 {
     return this
 }
 fn TestableTimeTypeUtil__m_getHourOfDay_0(this: i64): i64 {
-            return TestableTimeTypeUtil__uget_hour(this)
+    jr_fenterP(0)
+            return jr_fretP(TestableTimeTypeUtil__uget_hour(this))
 }
 

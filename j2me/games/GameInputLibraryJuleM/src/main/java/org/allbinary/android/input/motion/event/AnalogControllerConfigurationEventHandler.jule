@@ -19,11 +19,11 @@ let mut AnalogControllerConfigurationEventHandler__sinit: i64 = i64(0)
 let mut AnalogControllerConfigurationEventHandler__sv_instance: i64 = i64(0)
 fn AnalogControllerConfigurationEventHandler__sget_instance(): i64 {
     AnalogControllerConfigurationEventHandler__clinit()
-    return AnalogControllerConfigurationEventHandler__sv_instance
+    return jr_rd(AnalogControllerConfigurationEventHandler__sv_instance)
 }
 fn AnalogControllerConfigurationEventHandler__sset_instance(v: i64): i64 {
     AnalogControllerConfigurationEventHandler__clinit()
-    AnalogControllerConfigurationEventHandler__sv_instance = v
+    AnalogControllerConfigurationEventHandler__sv_instance = jr_rcswap(v, AnalogControllerConfigurationEventHandler__sv_instance)
     return v
 }
 fn AnalogControllerConfigurationEventHandler__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AnalogControllerConfigurationEventHandler__clinit(): i64 {
     }
     AnalogControllerConfigurationEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    AnalogControllerConfigurationEventHandler__sv_instance = AnalogControllerConfigurationEventHandler__new_0()
+    AnalogControllerConfigurationEventHandler__sv_instance = jr_rcswap(AnalogControllerConfigurationEventHandler__new_0(), AnalogControllerConfigurationEventHandler__sv_instance)
     return 0
 }
 fn AnalogControllerConfigurationEventHandler__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn AnalogControllerConfigurationEventHandler__initFields(this: i64): i64 {
     return 0
 }
 fn AnalogControllerConfigurationEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AnalogControllerConfigurationEventHandler__clinit()
-        return AnalogControllerConfigurationEventHandler__sget_instance()
+        return jr_fret(AnalogControllerConfigurationEventHandler__sget_instance())
 }
 fn AnalogControllerConfigurationEventHandler__init_0(this: i64): i64 {
     BasicEventHandler__init_0(this)
@@ -65,44 +66,48 @@ fn AnalogControllerConfigurationEventHandler__new_0(): i64 {
     return this
 }
 fn AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface(this: i64, p_analogControllerConfigurationEventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_analogControllerConfigurationEventListenerInterface := i64(p_analogControllerConfigurationEventListenerInterface)
     _ = l_analogControllerConfigurationEventListenerInterface
         if jr_test(jnot(jm_contains_1__hO__xAnalogControllerConfigurationEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list(this), l_analogControllerConfigurationEventListenerInterface))) {
             jm_add_1__hO__xAnalogControllerConfigurationEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list(this), l_analogControllerConfigurationEventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AnalogControllerConfigurationEventHandler__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(AnalogControllerConfigurationEventHandler__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AnalogControllerConfigurationEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         {
@@ -142,15 +147,16 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AnalogControllerConfigurationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -159,8 +165,8 @@ fn AnalogControllerConfigurationEventHandler__m_process_2__pOO__xAllBinaryEventO
         _ = l_analogControllerConfigurationEventListenerInterface
         jm_onAnalogControllerConfigurationEvent_1__hO__xAnalogControllerConfigurationEvent(l_analogControllerConfigurationEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,11 +18,11 @@ let mut OpenGLESImageDraw__sinit: i64 = i64(0)
 let mut OpenGLESImageDraw__sv_instance: i64 = i64(0)
 fn OpenGLESImageDraw__sget_instance(): i64 {
     OpenGLESImageDraw__clinit()
-    return OpenGLESImageDraw__sv_instance
+    return jr_rd(OpenGLESImageDraw__sv_instance)
 }
 fn OpenGLESImageDraw__sset_instance(v: i64): i64 {
     OpenGLESImageDraw__clinit()
-    OpenGLESImageDraw__sv_instance = v
+    OpenGLESImageDraw__sv_instance = jr_rcswap(v, OpenGLESImageDraw__sv_instance)
     return v
 }
 fn OpenGLESImageDraw__clinit(): i64 {
@@ -31,7 +31,7 @@ fn OpenGLESImageDraw__clinit(): i64 {
     }
     OpenGLESImageDraw__sinit = 1
     Object__clinit()
-    OpenGLESImageDraw__sv_instance = OpenGLESImageDraw__new_0()
+    OpenGLESImageDraw__sv_instance = jr_rcswap(OpenGLESImageDraw__new_0(), OpenGLESImageDraw__sv_instance)
     return 0
 }
 fn OpenGLESImageDraw__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn OpenGLESImageDraw__new_0(): i64 {
     return this
 }
 fn OpenGLESImageDraw__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLESImageDraw__clinit()
-        return OpenGLESImageDraw__sget_instance()
+        return jr_fret(OpenGLESImageDraw__sget_instance())
 }
 fn OpenGLESImageDraw__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int(this: i64, p_gl: i64, p_viewHeight: i64, p_x_src: i64, p_y_src: i64, p_width: i64, p_height: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_viewHeight := i64(p_viewHeight)
@@ -77,9 +79,10 @@ fn OpenGLESImageDraw__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_fl
     _ = l_y
     mut l_z := i64(p_z)
     _ = l_z
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESImageDraw__m_draw_4__pOIII__xGL10_int_int_int(this: i64, p_gl: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_x := i64(p_x)
@@ -88,6 +91,6 @@ fn OpenGLESImageDraw__m_draw_4__pOIII__xGL10_int_int_int(this: i64, p_gl: i64, p
     _ = l_y
     mut l_z := i64(p_z)
     _ = l_z
-    return 0
+    return jr_fretP(0)
 }
 

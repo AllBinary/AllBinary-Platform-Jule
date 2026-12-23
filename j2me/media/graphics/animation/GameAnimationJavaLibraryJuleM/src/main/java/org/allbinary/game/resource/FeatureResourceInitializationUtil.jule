@@ -19,11 +19,11 @@ let mut FeatureResourceInitializationUtil__sinit: i64 = i64(0)
 let mut FeatureResourceInitializationUtil__sv_instance: i64 = i64(0)
 fn FeatureResourceInitializationUtil__sget_instance(): i64 {
     FeatureResourceInitializationUtil__clinit()
-    return FeatureResourceInitializationUtil__sv_instance
+    return jr_rd(FeatureResourceInitializationUtil__sv_instance)
 }
 fn FeatureResourceInitializationUtil__sset_instance(v: i64): i64 {
     FeatureResourceInitializationUtil__clinit()
-    FeatureResourceInitializationUtil__sv_instance = v
+    FeatureResourceInitializationUtil__sv_instance = jr_rcswap(v, FeatureResourceInitializationUtil__sv_instance)
     return v
 }
 fn FeatureResourceInitializationUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn FeatureResourceInitializationUtil__clinit(): i64 {
     }
     FeatureResourceInitializationUtil__sinit = 1
     Object__clinit()
-    FeatureResourceInitializationUtil__sv_instance = FeatureResourceInitializationUtil__new_0()
+    FeatureResourceInitializationUtil__sv_instance = jr_rcswap(FeatureResourceInitializationUtil__new_0(), FeatureResourceInitializationUtil__sv_instance)
     return 0
 }
 fn FeatureResourceInitializationUtil__initFields(this: i64): i64 {
@@ -60,34 +60,36 @@ fn FeatureResourceInitializationUtil__new_0(): i64 {
     return this
 }
 fn FeatureResourceInitializationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FeatureResourceInitializationUtil__clinit()
-        return FeatureResourceInitializationUtil__sget_instance()
+        return jr_fret(FeatureResourceInitializationUtil__sget_instance())
 }
 fn FeatureResourceInitializationUtil__m_init_1__pI(this: i64, p_level: i64): i64 {
+    jr_fenterP(0)
     mut l_level := i64(p_level)
     _ = l_level
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(FeatureResourceInitializationUtil__uget_logUtil(this), jgetf_START(l_commonStrings), this, jgetf_INIT(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_featuredResourceFactory := i64(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0())
         _ = l_featuredResourceFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_init_1__hI(l_featuredResourceFactory, l_level)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_init_1__hI(FeaturedResourceRelativeRelationshipFactory__s_getInstance_0(), l_level)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass GenericOperatingSystem extends Object implements OperatingSystemInterface
 // jfield GenericOperatingSystem osName osArch osVersion characterSet scalable
+// jprim GenericOperatingSystem scalable
 let mut GenericOperatingSystem__sinit: i64 = i64(0)
 fn GenericOperatingSystem__clinit(): i64 {
     if (GenericOperatingSystem__sinit != 0) {
@@ -102,79 +103,89 @@ fn GenericOperatingSystem__new_0(): i64 {
     return this
 }
 fn GenericOperatingSystem__m_getName_0(this: i64): i64 {
-        return GenericOperatingSystem__uget_osName(this)
+    jr_fenter(0)
+        return jr_fret(GenericOperatingSystem__uget_osName(this))
 }
 fn GenericOperatingSystem__m_getVersion_0(this: i64): i64 {
-        return GenericOperatingSystem__uget_osVersion(this)
+    jr_fenter(0)
+        return jr_fret(GenericOperatingSystem__uget_osVersion(this))
 }
 fn GenericOperatingSystem__m_getArch_0(this: i64): i64 {
-        return GenericOperatingSystem__uget_osArch(this)
+    jr_fenter(0)
+        return jr_fret(GenericOperatingSystem__uget_osArch(this))
 }
 fn GenericOperatingSystem__m_getCharacterSet_0(this: i64): i64 {
-        return GenericOperatingSystem__uget_characterSet(this)
+    jr_fenter(0)
+        return jr_fret(GenericOperatingSystem__uget_characterSet(this))
 }
 fn GenericOperatingSystem__m_isOverScan_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn GenericOperatingSystem__m_getOverScanXPercent_0(this: i64): i64 {
-        return 100
+    jr_fenterP(0)
+        return jr_fretP(100)
 }
 fn GenericOperatingSystem__m_getOverScanYPercent_0(this: i64): i64 {
-        return 100
+    jr_fenterP(0)
+        return jr_fretP(100)
 }
 fn GenericOperatingSystem__m_isScalable_0(this: i64): i64 {
-        return GenericOperatingSystem__uget_scalable(this)
+    jr_fenterP(0)
+        return jr_fretP(GenericOperatingSystem__uget_scalable(this))
 }
 fn GenericOperatingSystem__m_isAutoHide_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn GenericOperatingSystem__m_toString_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_NEW_LINE := i64(jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
         _ = l_NEW_LINE
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_osBuffer := i64(StringMaker__new_0())
+        mut l_osBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_osBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jr_str("Operating System Info: \x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jm_getName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, l_NEW_LINE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jm_getArch_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, l_NEW_LINE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jm_getVersion_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, l_NEW_LINE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getCharacterSet_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, l_NEW_LINE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_osBuffer)
+        return jr_fret(jm_toString_0(l_osBuffer))
 }
 

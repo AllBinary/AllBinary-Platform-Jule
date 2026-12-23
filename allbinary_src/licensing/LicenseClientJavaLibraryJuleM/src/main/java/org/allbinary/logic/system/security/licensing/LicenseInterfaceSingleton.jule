@@ -18,11 +18,11 @@ let mut LicenseInterfaceSingleton__sinit: i64 = i64(0)
 let mut LicenseInterfaceSingleton__sv_licenseInterface: i64 = i64(0)
 fn LicenseInterfaceSingleton__sget_licenseInterface(): i64 {
     LicenseInterfaceSingleton__clinit()
-    return LicenseInterfaceSingleton__sv_licenseInterface
+    return jr_rd(LicenseInterfaceSingleton__sv_licenseInterface)
 }
 fn LicenseInterfaceSingleton__sset_licenseInterface(v: i64): i64 {
     LicenseInterfaceSingleton__clinit()
-    LicenseInterfaceSingleton__sv_licenseInterface = v
+    LicenseInterfaceSingleton__sv_licenseInterface = jr_rcswap(v, LicenseInterfaceSingleton__sv_licenseInterface)
     return v
 }
 fn LicenseInterfaceSingleton__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LicenseInterfaceSingleton__clinit(): i64 {
     }
     LicenseInterfaceSingleton__sinit = 1
     Object__clinit()
-    LicenseInterfaceSingleton__sv_licenseInterface = AbeNoLicense__s_getInstance_0()
+    LicenseInterfaceSingleton__sv_licenseInterface = jr_rcswap(AbeNoLicense__s_getInstance_0(), LicenseInterfaceSingleton__sv_licenseInterface)
     return 0
 }
 fn LicenseInterfaceSingleton__initFields(this: i64): i64 {
@@ -55,16 +55,18 @@ fn LicenseInterfaceSingleton__new_0(): i64 {
     return this
 }
 fn LicenseInterfaceSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LicenseInterfaceSingleton__clinit()
-        return LicenseInterfaceSingleton__sget_licenseInterface()
+        return jr_fret(LicenseInterfaceSingleton__sget_licenseInterface())
 }
 fn LicenseInterfaceSingleton__s_init_1__pO(p_licenseInterface: i64): i64 {
+    jr_fenterP(0)
     LicenseInterfaceSingleton__clinit()
     mut l_licenseInterface := i64(p_licenseInterface)
     _ = l_licenseInterface
         if jr_test(jb(l_licenseInterface != 0)) {
             LicenseInterfaceSingleton__sset_licenseInterface(l_licenseInterface)
         }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -32,12 +32,14 @@ fn ImageIOUtil__new_0(): i64 {
     return this
 }
 fn ImageIOUtil__s_read_1__pO(p_file: i64): i64 {
+    jr_fenter(0)
     ImageIOUtil__clinit()
     mut l_file := i64(p_file)
     _ = l_file
-        return ImageIO__s_read_1__hU(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file))
+        return jr_fret(ImageIO__s_read_1__hU(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)))
 }
 fn ImageIOUtil__s_write_3__pOSO(p_renderedImage: i64, p_name: i64, p_file: i64): i64 {
+    jr_fenterP(0)
     ImageIOUtil__clinit()
     mut l_renderedImage := i64(p_renderedImage)
     _ = l_renderedImage
@@ -45,6 +47,6 @@ fn ImageIOUtil__s_write_3__pOSO(p_renderedImage: i64, p_name: i64, p_file: i64):
     _ = l_name
     mut l_file := i64(p_file)
     _ = l_file
-        return ImageIO__s_write_3__hOSU(l_renderedImage, l_name, AbFileNativeUtil__s_get_1__hO__xAbFile(l_file))
+        return jr_fretP(ImageIO__s_write_3__hOSU(l_renderedImage, l_name, AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)))
 }
 

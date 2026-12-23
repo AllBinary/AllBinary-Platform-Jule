@@ -19,11 +19,11 @@ let mut DesktopBundle__sinit: i64 = i64(0)
 let mut DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME: i64 = i64(0)
 fn DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME(): i64 {
     DesktopBundle__clinit()
-    return DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME
+    return jr_rd(DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME)
 }
 fn DesktopBundle__sset_DESKTOP_SYMBOLIC_NAME(v: i64): i64 {
     DesktopBundle__clinit()
-    DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = v
+    DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = jr_rcswap(v, DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME)
     return v
 }
 fn DesktopBundle__clinit(): i64 {
@@ -32,7 +32,7 @@ fn DesktopBundle__clinit(): i64 {
     }
     DesktopBundle__sinit = 1
     Object__clinit()
-    DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = jr_str("org.knopflerfish.bundle.desktop")
+    DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = jr_rcswap(jr_str("org.knopflerfish.bundle.desktop"), DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME)
     return 0
 }
 fn DesktopBundle__initFields(this: i64): i64 {
@@ -113,10 +113,11 @@ fn DesktopBundle__new_0(): i64 {
     return this
 }
 fn DesktopBundle__m_start_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_start_0(DesktopBundle__uget_bundle(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -62,6 +62,7 @@ fn StaticPagesEntity__new_0(): i64 {
     return this
 }
 fn StaticPagesEntity__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64): i64 {
+    jr_fenterP(0)
     mut l_values := i64(p_values)
     _ = l_values
         for {
@@ -87,19 +88,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StaticPagesEntity__uget_logUtil(this), jgetf_FAILURE(StaticPagesEntity__uget_commonStrings(this)), this, StaticPagesEntity__uget_INSERT(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StaticPagesEntity__m_getFile_2__pSS(this: i64, p_store: i64, p_keywords: i64): i64 {
+    jr_fenter(0)
     mut l_store := i64(p_store)
     _ = l_store
     mut l_keywords := i64(p_keywords)
@@ -107,62 +109,67 @@ fn StaticPagesEntity__m_getFile_2__pSS(this: i64, p_store: i64, p_keywords: i64)
         mut l_whereHashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_whereHashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_whereHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_store)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_whereHashMap, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this)), l_keywords)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_file := i64(AbSqlBean__m_getField_2__hOS__xHashMap_String(this, l_whereHashMap, SearchData__sget_PAGE()))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_file
+        return jr_fret(l_file)
 }
 fn StaticPagesEntity__m_delete_1__pS(this: i64, p_keywords: i64): i64 {
+    jr_fenterP(0)
     mut l_keywords := i64(p_keywords)
     _ = l_keywords
         AbSqlBean__m_deleteWhere_2__hSS(this, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this)), l_keywords)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StaticPagesEntity__m_dropTable_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_returnStr := i64(AbSqlBean__m_dropTable_0(this))
         _ = l_returnStr
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_returnStr
+        return jr_fret(l_returnStr)
 }
 fn StaticPagesEntity__m_update_1__pO__xHashMap(this: i64, p_updatedValues: i64): i64 {
+    jr_fenterP(0)
     mut l_updatedValues := i64(p_updatedValues)
     _ = l_updatedValues
         AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this)), jm_get_1__hS(l_updatedValues, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this))), l_updatedValues)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StaticPagesEntity__m_createTableStatement_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(StaticPagesEntity__uget_sqlStrings(this))), StaticPagesEntity__uget_TABLENAME(this)), jgetf_START(StaticPagesEntity__uget_sqlStrings(this))), jgetf_NAME(StoreFrontData__s_getInstance_0())), jgetf_SIXTY_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this))), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this))), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this))), SearchData__sget_PAGE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this))), jgetf_PRIMARY_KEY(StaticPagesEntity__uget_sqlStrings(this))), jgetf_NAME(StoreFrontData__s_getInstance_0())), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0())), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this))), jgetf_END(StaticPagesEntity__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn StaticPagesEntity__m_createTable_0(this: i64): i64 {
-        return AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this))
+    jr_fenter(0)
+        return jr_fret(AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this)))
 }
 

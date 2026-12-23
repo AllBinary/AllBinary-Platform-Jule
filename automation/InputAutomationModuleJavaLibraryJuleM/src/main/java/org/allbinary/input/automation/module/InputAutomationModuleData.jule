@@ -18,21 +18,21 @@ let mut InputAutomationModuleData__sinit: i64 = i64(0)
 let mut InputAutomationModuleData__sv_NAME: i64 = i64(0)
 fn InputAutomationModuleData__sget_NAME(): i64 {
     InputAutomationModuleData__clinit()
-    return InputAutomationModuleData__sv_NAME
+    return jr_rd(InputAutomationModuleData__sv_NAME)
 }
 fn InputAutomationModuleData__sset_NAME(v: i64): i64 {
     InputAutomationModuleData__clinit()
-    InputAutomationModuleData__sv_NAME = v
+    InputAutomationModuleData__sv_NAME = jr_rcswap(v, InputAutomationModuleData__sv_NAME)
     return v
 }
 let mut InputAutomationModuleData__sv_MODULE_NAME_END: i64 = i64(0)
 fn InputAutomationModuleData__sget_MODULE_NAME_END(): i64 {
     InputAutomationModuleData__clinit()
-    return InputAutomationModuleData__sv_MODULE_NAME_END
+    return jr_rd(InputAutomationModuleData__sv_MODULE_NAME_END)
 }
 fn InputAutomationModuleData__sset_MODULE_NAME_END(v: i64): i64 {
     InputAutomationModuleData__clinit()
-    InputAutomationModuleData__sv_MODULE_NAME_END = v
+    InputAutomationModuleData__sv_MODULE_NAME_END = jr_rcswap(v, InputAutomationModuleData__sv_MODULE_NAME_END)
     return v
 }
 fn InputAutomationModuleData__clinit(): i64 {
@@ -41,8 +41,8 @@ fn InputAutomationModuleData__clinit(): i64 {
     }
     InputAutomationModuleData__sinit = 1
     Object__clinit()
-    InputAutomationModuleData__sv_NAME = jr_str("INPUT_AUTOMATION_MODULE")
-    InputAutomationModuleData__sv_MODULE_NAME_END = jr_str(" Module")
+    InputAutomationModuleData__sv_NAME = jr_rcswap(jr_str("INPUT_AUTOMATION_MODULE"), InputAutomationModuleData__sv_NAME)
+    InputAutomationModuleData__sv_MODULE_NAME_END = jr_rcswap(jr_str(" Module"), InputAutomationModuleData__sv_MODULE_NAME_END)
     return 0
 }
 fn InputAutomationModuleData__initFields(this: i64): i64 {

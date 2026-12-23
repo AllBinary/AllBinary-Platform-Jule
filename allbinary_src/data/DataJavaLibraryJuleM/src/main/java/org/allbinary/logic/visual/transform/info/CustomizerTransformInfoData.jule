@@ -18,11 +18,11 @@ let mut CustomizerTransformInfoData__sinit: i64 = i64(0)
 let mut CustomizerTransformInfoData__sv_NAME: i64 = i64(0)
 fn CustomizerTransformInfoData__sget_NAME(): i64 {
     CustomizerTransformInfoData__clinit()
-    return CustomizerTransformInfoData__sv_NAME
+    return jr_rd(CustomizerTransformInfoData__sv_NAME)
 }
 fn CustomizerTransformInfoData__sset_NAME(v: i64): i64 {
     CustomizerTransformInfoData__clinit()
-    CustomizerTransformInfoData__sv_NAME = v
+    CustomizerTransformInfoData__sv_NAME = jr_rcswap(v, CustomizerTransformInfoData__sv_NAME)
     return v
 }
 fn CustomizerTransformInfoData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn CustomizerTransformInfoData__clinit(): i64 {
     }
     CustomizerTransformInfoData__sinit = 1
     Object__clinit()
-    CustomizerTransformInfoData__sv_NAME = jr_str("CUSTOMIZER_TRANSFORM_INFO_NAME")
+    CustomizerTransformInfoData__sv_NAME = jr_rcswap(jr_str("CUSTOMIZER_TRANSFORM_INFO_NAME"), CustomizerTransformInfoData__sv_NAME)
     return 0
 }
 fn CustomizerTransformInfoData__initFields(this: i64): i64 {

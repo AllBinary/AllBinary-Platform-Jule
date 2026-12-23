@@ -19,11 +19,11 @@ let mut GameStatisticsFactory__sinit: i64 = i64(0)
 let mut GameStatisticsFactory__sv_instance: i64 = i64(0)
 fn GameStatisticsFactory__sget_instance(): i64 {
     GameStatisticsFactory__clinit()
-    return GameStatisticsFactory__sv_instance
+    return jr_rd(GameStatisticsFactory__sv_instance)
 }
 fn GameStatisticsFactory__sset_instance(v: i64): i64 {
     GameStatisticsFactory__clinit()
-    GameStatisticsFactory__sv_instance = v
+    GameStatisticsFactory__sv_instance = jr_rcswap(v, GameStatisticsFactory__sv_instance)
     return v
 }
 fn GameStatisticsFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GameStatisticsFactory__clinit(): i64 {
     }
     GameStatisticsFactory__sinit = 1
     BaseGameStatistics__clinit()
-    GameStatisticsFactory__sv_instance = GameStatisticsFactory__new_0()
+    GameStatisticsFactory__sv_instance = jr_rcswap(GameStatisticsFactory__new_0(), GameStatisticsFactory__sv_instance)
     return 0
 }
 fn GameStatisticsFactory__initFields(this: i64): i64 {
@@ -60,32 +60,35 @@ fn GameStatisticsFactory__new_0(): i64 {
     return this
 }
 fn GameStatisticsFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameStatisticsFactory__clinit()
-        return GameStatisticsFactory__sget_instance()
+        return jr_fret(GameStatisticsFactory__sget_instance())
 }
 fn GameStatisticsFactory__m_add_1__pS(this: i64, p_string: i64): i64 {
+    jr_fenterP(0)
     mut l_string := i64(p_string)
     _ = l_string
         if jr_test(jb(jm_length_0(GameStatisticsFactory__uget_stringBuffer(this)) > 12000)) {
             jm_delete_2__hII(GameStatisticsFactory__uget_stringBuffer(this), 0, jm_length_0(GameStatisticsFactory__uget_stringBuffer(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer(this), jr_str("Old Stats Cleared"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer(this), l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameStatisticsFactory__m_toString_0(this: i64): i64 {
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), BaseGameStatistics__m_toString_0(this)), jm_toString_0(GameStatisticsFactory__uget_stringBuffer(this))))
+    jr_fenter(1)
+        return jr_fret(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), BaseGameStatistics__m_toString_0(this)), jm_toString_0(GameStatisticsFactory__uget_stringBuffer(this)))))
 }
 

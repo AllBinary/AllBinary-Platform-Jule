@@ -45,25 +45,26 @@ fn GraphicItemBuilder__new_0(): i64 {
     return this
 }
 fn GraphicItemBuilder__s_getInstance_1__pO(p_node: i64): i64 {
+    jr_fenter(0)
     GraphicItemBuilder__clinit()
     mut l_node := i64(p_node)
     _ = l_node
         mut l_graphicItemName := i64(jm_getNodeName_0(l_node))
         _ = l_graphicItemName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_compareTo_1__hS(l_graphicItemName, jgetf_LINES(PointsDomUtil__s_getInstance_0())) == 0)) {
-            return LinesGraphicItem__new_1(l_node)
+            return jr_fret(LinesGraphicItem__new_1(l_node))
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_concat(jr_str("Graphic Item Does Not Exist: "), l_graphicItemName)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

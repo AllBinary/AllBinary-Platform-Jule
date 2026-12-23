@@ -19,11 +19,11 @@ let mut GameInputStrings__sinit: i64 = i64(0)
 let mut GameInputStrings__sv_instance: i64 = i64(0)
 fn GameInputStrings__sget_instance(): i64 {
     GameInputStrings__clinit()
-    return GameInputStrings__sv_instance
+    return jr_rd(GameInputStrings__sv_instance)
 }
 fn GameInputStrings__sset_instance(v: i64): i64 {
     GameInputStrings__clinit()
-    GameInputStrings__sv_instance = v
+    GameInputStrings__sv_instance = jr_rcswap(v, GameInputStrings__sv_instance)
     return v
 }
 fn GameInputStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GameInputStrings__clinit(): i64 {
     }
     GameInputStrings__sinit = 1
     Object__clinit()
-    GameInputStrings__sv_instance = GameInputStrings__new_0()
+    GameInputStrings__sv_instance = jr_rcswap(GameInputStrings__new_0(), GameInputStrings__sv_instance)
     return 0
 }
 fn GameInputStrings__initFields(this: i64): i64 {
@@ -120,7 +120,8 @@ fn GameInputStrings__new_0(): i64 {
     return this
 }
 fn GameInputStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameInputStrings__clinit()
-        return GameInputStrings__sget_instance()
+        return jr_fret(GameInputStrings__sget_instance())
 }
 

@@ -70,39 +70,41 @@ fn IdGeneratorEntity__new_0(): i64 {
     return this
 }
 fn IdGeneratorEntity__m_get_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenter(0)
     mut l_name := i64(p_name)
     _ = l_name
         mut l_keysAndValues := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_keysAndValues
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_keysAndValues, IdGeneratorEntity__uget_NAME(this), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hashMap := i64(AbSqlBean__m_getRow_1__hO__xHashMap(this, l_keysAndValues))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_compareTo_1__hS((jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this))), l_name) != 0)) {
             jthrow(Exception__new_1(jr_str("results do not match")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_value := i64(jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_VALUE(this)))
         _ = l_value
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Long__s_valueOf_1__hL(Long__s_parseLong_1__hS(l_value))
+        return jr_fret(Long__s_valueOf_1__hL(Long__s_parseLong_1__hS(l_value)))
 }
 fn IdGeneratorEntity__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64): i64 {
+    jr_fenterP(0)
     mut l_values := i64(p_values)
     _ = l_values
         for {
@@ -122,15 +124,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(IdGeneratorEntity__uget_logUtil(this), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(this)), this, IdGeneratorEntity__uget_INSERT(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn IdGeneratorEntity__m_delete_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         for {
@@ -150,15 +153,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(IdGeneratorEntity__uget_logUtil(this), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(this)), this, jgetf_delete(IdGeneratorEntity__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn IdGeneratorEntity__m_update_2__pSO__xString_Long(this: i64, p_name: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
     mut l_value := i64(p_value)
@@ -166,51 +170,55 @@ fn IdGeneratorEntity__m_update_2__pSO__xString_Long(this: i64, p_name: i64, p_va
         mut l_map := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_map
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSS(l_map, IdGeneratorEntity__uget_NAME(this), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSS(l_map, IdGeneratorEntity__uget_VALUE(this), jm_toString_0(l_value))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_update_1__hO__xHashMap(this, l_map)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn IdGeneratorEntity__m_update_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
+    jr_fenterP(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
         AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this, IdGeneratorEntity__uget_NAME(this), jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this)), l_hashMap)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn IdGeneratorEntity__m_createTable_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_returnStr := i64(AbSqlBean__m_createTable_1__hS(this, IdGeneratorEntity__uget_tableData(this)))
         _ = l_returnStr
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_returnStr
+        return jr_fret(l_returnStr)
 }
 fn IdGeneratorEntity__m_dropTable_0(this: i64): i64 {
-        return AbSqlBean__m_dropTable_0(this)
+    jr_fenter(0)
+        return jr_fret(AbSqlBean__m_dropTable_0(this))
 }
 fn IdGeneratorEntity__m_deleteWhere_2__pSS(this: i64, p_key: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_key := i64(p_key)
     _ = l_key
     mut l_value := i64(p_value)
     _ = l_value
         AbSqlBean__m_deleteWhere_2__hSS(this, l_key, l_value)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

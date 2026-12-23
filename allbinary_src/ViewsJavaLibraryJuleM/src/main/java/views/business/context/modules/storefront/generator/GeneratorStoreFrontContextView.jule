@@ -61,31 +61,33 @@ fn GeneratorStoreFrontContextView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn GeneratorStoreFrontContextView__m_view_1__pS(this: i64, p_group: i64): i64 {
+    jr_fenter(0)
     mut l_group := i64(p_group)
     _ = l_group
         mut l_result := i64(jm_generateComponentsFromObjectConfig_3__hUUS(TransformsGeneratorUtil__s_getInstance_0(), GeneratorStoreFrontContextView__uget_abeClientInformation(this), jm_getTransformInfoInterface_0(this), l_group))
         _ = l_result
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()))) {
-            return l_result
+            return jr_fret(l_result)
         } else if jexc == 0 {
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GeneratorStoreFrontContextView__m_view_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N70300 := i64(jm_view_1__hS(this, jgetf_ALL(TransformInfosData__s_getInstance_0())))
 _ = jret_N70300
 if (jexc != 0) {
     break
     }
-return jret_N70300
+return jr_fret(jret_N70300)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -94,20 +96,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(GeneratorStoreFrontContextView__uget_logUtil(this), jgetf_EXCEPTION(GeneratorStoreFrontContextView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

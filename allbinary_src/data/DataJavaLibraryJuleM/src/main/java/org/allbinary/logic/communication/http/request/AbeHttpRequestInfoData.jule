@@ -19,11 +19,11 @@ let mut AbeHttpRequestInfoData__sinit: i64 = i64(0)
 let mut AbeHttpRequestInfoData__sv_instance: i64 = i64(0)
 fn AbeHttpRequestInfoData__sget_instance(): i64 {
     AbeHttpRequestInfoData__clinit()
-    return AbeHttpRequestInfoData__sv_instance
+    return jr_rd(AbeHttpRequestInfoData__sv_instance)
 }
 fn AbeHttpRequestInfoData__sset_instance(v: i64): i64 {
     AbeHttpRequestInfoData__clinit()
-    AbeHttpRequestInfoData__sv_instance = v
+    AbeHttpRequestInfoData__sv_instance = jr_rcswap(v, AbeHttpRequestInfoData__sv_instance)
     return v
 }
 fn AbeHttpRequestInfoData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AbeHttpRequestInfoData__clinit(): i64 {
     }
     AbeHttpRequestInfoData__sinit = 1
     Object__clinit()
-    AbeHttpRequestInfoData__sv_instance = AbeHttpRequestInfoData__new_0()
+    AbeHttpRequestInfoData__sv_instance = jr_rcswap(AbeHttpRequestInfoData__new_0(), AbeHttpRequestInfoData__sv_instance)
     return 0
 }
 fn AbeHttpRequestInfoData__initFields(this: i64): i64 {
@@ -63,8 +63,9 @@ fn AbeHttpRequestInfoData__initFields(this: i64): i64 {
     return 0
 }
 fn AbeHttpRequestInfoData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AbeHttpRequestInfoData__clinit()
-        return AbeHttpRequestInfoData__sget_instance()
+        return jr_fret(AbeHttpRequestInfoData__sget_instance())
 }
 fn AbeHttpRequestInfoData__init_0(this: i64): i64 {
     Object__init_0(this)

@@ -19,11 +19,11 @@ let mut RaceTrackPickupLayer__sinit: i64 = i64(0)
 let mut RaceTrackPickupLayer__sv_NAME: i64 = i64(0)
 fn RaceTrackPickupLayer__sget_NAME(): i64 {
     RaceTrackPickupLayer__clinit()
-    return RaceTrackPickupLayer__sv_NAME
+    return jr_rd(RaceTrackPickupLayer__sv_NAME)
 }
 fn RaceTrackPickupLayer__sset_NAME(v: i64): i64 {
     RaceTrackPickupLayer__clinit()
-    RaceTrackPickupLayer__sv_NAME = v
+    RaceTrackPickupLayer__sv_NAME = jr_rcswap(v, RaceTrackPickupLayer__sv_NAME)
     return v
 }
 fn RaceTrackPickupLayer__clinit(): i64 {
@@ -32,7 +32,7 @@ fn RaceTrackPickupLayer__clinit(): i64 {
     }
     RaceTrackPickupLayer__sinit = 1
     PickupLayer__clinit()
-    RaceTrackPickupLayer__sv_NAME = jr_str("RaceTrackPickupLayer")
+    RaceTrackPickupLayer__sv_NAME = jr_rcswap(jr_str("RaceTrackPickupLayer"), RaceTrackPickupLayer__sv_NAME)
     return 0
 }
 fn RaceTrackPickupLayer__initFields(this: i64): i64 {
@@ -61,39 +61,41 @@ fn RaceTrackPickupLayer__new_0(): i64 {
     return this
 }
 fn RaceTrackPickupLayer__m_setTiledLayer_1__pO__xAllBinaryTiledLayer(this: i64, p_tiledLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_tiledLayer := i64(p_tiledLayer)
     _ = l_tiledLayer
         mut l_viewPosition := i64(jm_getViewPosition_0(this))
         _ = l_viewPosition
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setTiledLayer_1__hO__xAllBinaryTiledLayer(l_viewPosition, l_tiledLayer)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addListener_1__hO__xAllBinaryLayer(RaceTrackPickupLayer__uget_viewPositionEventHandler(this), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RaceTrackPickupLayer__m_setDestroyed_1__pZ(this: i64, p_destroyed: i64): i64 {
+    jr_fenterP(0)
     mut l_destroyed := i64(p_destroyed)
     _ = l_destroyed
         PickupLayer__m_setDestroyed_1__hZ(this, l_destroyed)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isDestroyed_0(this)) {
             jm_removeListener_1__hO(RaceTrackPickupLayer__uget_viewPositionEventHandler(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

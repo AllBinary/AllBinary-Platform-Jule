@@ -15,15 +15,16 @@
 
 // jclass Direction extends Object
 // jfield Direction name otherName value frameFactor
+// jprim Direction value frameFactor
 let mut Direction__sinit: i64 = i64(0)
 let mut Direction__sv_directionArray: i64 = i64(0)
 fn Direction__sget_directionArray(): i64 {
     Direction__clinit()
-    return Direction__sv_directionArray
+    return jr_rd(Direction__sv_directionArray)
 }
 fn Direction__sset_directionArray(v: i64): i64 {
     Direction__clinit()
-    Direction__sv_directionArray = v
+    Direction__sv_directionArray = jr_rcswap(v, Direction__sv_directionArray)
     return v
 }
 fn Direction__clinit(): i64 {
@@ -32,7 +33,7 @@ fn Direction__clinit(): i64 {
     }
     Direction__sinit = 1
     Object__clinit()
-    Direction__sv_directionArray = jr_newArray(13)
+    Direction__sv_directionArray = jr_rcswap(jr_newArray(13), Direction__sv_directionArray)
     return 0
 }
 fn Direction__initFields(this: i64): i64 {
@@ -73,53 +74,59 @@ fn Direction__new_4(p_name: i64, p_otherName: i64, p_value: i64, p_frameFactor: 
     return this
 }
 fn Direction__s_getInstance_1__pI(p_direction: i64): i64 {
+    jr_fenter(0)
     Direction__clinit()
     mut l_direction := i64(p_direction)
     _ = l_direction
-        return jr_aget(Direction__sget_directionArray(), l_direction)
+        return jr_fret(jr_aget(Direction__sget_directionArray(), l_direction))
 }
 fn Direction__m_getValue_0(this: i64): i64 {
-        return Direction__uget_value(this)
+    jr_fenterP(0)
+        return jr_fretP(Direction__uget_value(this))
 }
 fn Direction__m_getFrameFactor_0(this: i64): i64 {
-        return Direction__uget_frameFactor(this)
+    jr_fenterP(0)
+        return jr_fretP(Direction__uget_frameFactor(this))
 }
 fn Direction__m_getOtherName_0(this: i64): i64 {
-        return Direction__uget_otherName(this)
+    jr_fenter(0)
+        return jr_fret(Direction__uget_otherName(this))
 }
 fn Direction__m_getName_0(this: i64): i64 {
-        return Direction__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(Direction__uget_name(this))
 }
 fn Direction__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Direction: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Or: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getOtherName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Value: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, Direction__uget_value(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

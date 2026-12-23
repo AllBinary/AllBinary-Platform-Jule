@@ -19,11 +19,11 @@ let mut GeographicMapCellPositionEventHandler__sinit: i64 = i64(0)
 let mut GeographicMapCellPositionEventHandler__sv_instance: i64 = i64(0)
 fn GeographicMapCellPositionEventHandler__sget_instance(): i64 {
     GeographicMapCellPositionEventHandler__clinit()
-    return GeographicMapCellPositionEventHandler__sv_instance
+    return jr_rd(GeographicMapCellPositionEventHandler__sv_instance)
 }
 fn GeographicMapCellPositionEventHandler__sset_instance(v: i64): i64 {
     GeographicMapCellPositionEventHandler__clinit()
-    GeographicMapCellPositionEventHandler__sv_instance = v
+    GeographicMapCellPositionEventHandler__sv_instance = jr_rcswap(v, GeographicMapCellPositionEventHandler__sv_instance)
     return v
 }
 fn GeographicMapCellPositionEventHandler__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GeographicMapCellPositionEventHandler__clinit(): i64 {
     }
     GeographicMapCellPositionEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    GeographicMapCellPositionEventHandler__sv_instance = GeographicMapCellPositionEventHandler__new_0()
+    GeographicMapCellPositionEventHandler__sv_instance = jr_rcswap(GeographicMapCellPositionEventHandler__new_0(), GeographicMapCellPositionEventHandler__sv_instance)
     return 0
 }
 fn GeographicMapCellPositionEventHandler__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn GeographicMapCellPositionEventHandler__initFields(this: i64): i64 {
     return 0
 }
 fn GeographicMapCellPositionEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GeographicMapCellPositionEventHandler__clinit()
-        return GeographicMapCellPositionEventHandler__sget_instance()
+        return jr_fret(GeographicMapCellPositionEventHandler__sget_instance())
 }
 fn GeographicMapCellPositionEventHandler__init_0(this: i64): i64 {
     BasicEventHandler__init_0(this)
@@ -65,44 +66,48 @@ fn GeographicMapCellPositionEventHandler__new_0(): i64 {
     return this
 }
 fn GeographicMapCellPositionEventHandler__m_addListener_1__pO__xMiniMapLayer(this: i64, p_miniMapLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_miniMapLayer := i64(p_miniMapLayer)
     _ = l_miniMapLayer
         if jr_test(jnot(jm_contains_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer))) {
             jm_add_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapCellPositionEventHandler__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(GeographicMapCellPositionEventHandler__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapCellPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(GeographicMapCellPositionEventHandler__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapCellPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         {
@@ -142,15 +147,16 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         mut l_list := i64(GeographicMapCellPositionEventHandler__uget_eventListenerInterfaceList(this))
@@ -192,7 +198,7 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_eventListenerInterface := i64(0)
         _ = l_eventListenerInterface
@@ -201,7 +207,7 @@ _ = l_e
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -243,11 +249,12 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapCellPositionEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -256,8 +263,8 @@ fn GeographicMapCellPositionEventHandler__m_process_2__pOO__xAllBinaryEventObjec
         _ = l_geographicMapCellPositionEventListenerInterface
         jm_onGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent(l_geographicMapCellPositionEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

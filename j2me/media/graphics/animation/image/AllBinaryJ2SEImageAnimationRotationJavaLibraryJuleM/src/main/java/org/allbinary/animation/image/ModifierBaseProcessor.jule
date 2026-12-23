@@ -18,11 +18,11 @@ let mut ModifierBaseProcessor__sinit: i64 = i64(0)
 let mut ModifierBaseProcessor__sv_instance: i64 = i64(0)
 fn ModifierBaseProcessor__sget_instance(): i64 {
     ModifierBaseProcessor__clinit()
-    return ModifierBaseProcessor__sv_instance
+    return jr_rd(ModifierBaseProcessor__sv_instance)
 }
 fn ModifierBaseProcessor__sset_instance(v: i64): i64 {
     ModifierBaseProcessor__clinit()
-    ModifierBaseProcessor__sv_instance = v
+    ModifierBaseProcessor__sv_instance = jr_rcswap(v, ModifierBaseProcessor__sv_instance)
     return v
 }
 fn ModifierBaseProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ModifierBaseProcessor__clinit(): i64 {
     }
     ModifierBaseProcessor__sinit = 1
     Object__clinit()
-    ModifierBaseProcessor__sv_instance = ModifierBaseProcessor__new_0()
+    ModifierBaseProcessor__sv_instance = jr_rcswap(ModifierBaseProcessor__new_0(), ModifierBaseProcessor__sv_instance)
     return 0
 }
 fn ModifierBaseProcessor__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ModifierBaseProcessor__new_0(): i64 {
     return this
 }
 fn ModifierBaseProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ModifierBaseProcessor__clinit()
-        return ModifierBaseProcessor__sget_instance()
+        return jr_fret(ModifierBaseProcessor__sget_instance())
 }
 fn ModifierBaseProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor(this: i64, p_imageModifierUtil: i64, p_originalImage: i64, p_imageToShow: i64, p_index: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_imageModifierUtil := i64(p_imageModifierUtil)
     _ = l_imageModifierUtil
     mut l_originalImage := i64(p_originalImage)
@@ -69,9 +71,10 @@ fn ModifierBaseProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Imag
     _ = l_index
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
-    return 0
+    return jr_fretP(0)
 }
 fn ModifierBaseProcessor__m_updateAlpha_5__pOOOII__xImageModifierUtil_Image_Image_int_int(this: i64, p_imageModifierUtil: i64, p_originalImage: i64, p_imageToShow: i64, p_index: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_imageModifierUtil := i64(p_imageModifierUtil)
     _ = l_imageModifierUtil
     mut l_originalImage := i64(p_originalImage)
@@ -82,6 +85,6 @@ fn ModifierBaseProcessor__m_updateAlpha_5__pOOOII__xImageModifierUtil_Image_Imag
     _ = l_index
     mut l_alpha := i64(p_alpha)
     _ = l_alpha
-    return 0
+    return jr_fretP(0)
 }
 

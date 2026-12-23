@@ -19,11 +19,11 @@ let mut LogConfigsData__sinit: i64 = i64(0)
 let mut LogConfigsData__sv_instance: i64 = i64(0)
 fn LogConfigsData__sget_instance(): i64 {
     LogConfigsData__clinit()
-    return LogConfigsData__sv_instance
+    return jr_rd(LogConfigsData__sv_instance)
 }
 fn LogConfigsData__sset_instance(v: i64): i64 {
     LogConfigsData__clinit()
-    LogConfigsData__sv_instance = v
+    LogConfigsData__sv_instance = jr_rcswap(v, LogConfigsData__sv_instance)
     return v
 }
 fn LogConfigsData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LogConfigsData__clinit(): i64 {
     }
     LogConfigsData__sinit = 1
     Object__clinit()
-    LogConfigsData__sv_instance = LogConfigsData__new_0()
+    LogConfigsData__sv_instance = jr_rcswap(LogConfigsData__new_0(), LogConfigsData__sv_instance)
     return 0
 }
 fn LogConfigsData__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn LogConfigsData__new_0(): i64 {
     return this
 }
 fn LogConfigsData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LogConfigsData__clinit()
-        return LogConfigsData__sget_instance()
+        return jr_fret(LogConfigsData__sget_instance())
 }
 

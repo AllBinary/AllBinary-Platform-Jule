@@ -18,11 +18,11 @@ let mut ABSystemWrapper__sinit: i64 = i64(0)
 let mut ABSystemWrapper__sv_instance: i64 = i64(0)
 fn ABSystemWrapper__sget_instance(): i64 {
     ABSystemWrapper__clinit()
-    return ABSystemWrapper__sv_instance
+    return jr_rd(ABSystemWrapper__sv_instance)
 }
 fn ABSystemWrapper__sset_instance(v: i64): i64 {
     ABSystemWrapper__clinit()
-    ABSystemWrapper__sv_instance = v
+    ABSystemWrapper__sv_instance = jr_rcswap(v, ABSystemWrapper__sv_instance)
     return v
 }
 fn ABSystemWrapper__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ABSystemWrapper__clinit(): i64 {
     }
     ABSystemWrapper__sinit = 1
     Object__clinit()
-    ABSystemWrapper__sv_instance = ABSystemWrapper__new_0()
+    ABSystemWrapper__sv_instance = jr_rcswap(ABSystemWrapper__new_0(), ABSystemWrapper__sv_instance)
     return 0
 }
 fn ABSystemWrapper__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ABSystemWrapper__new_0(): i64 {
     return this
 }
 fn ABSystemWrapper__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ABSystemWrapper__clinit()
-        return ABSystemWrapper__sget_instance()
+        return jr_fret(ABSystemWrapper__sget_instance())
 }
 fn ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int(this: i64, p_src: i64, p_srcPos: i64, p_dest: i64, p_destPos: i64, p_length: i64): i64 {
+    jr_fenterP(0)
     mut l_src := i64(p_src)
     _ = l_src
     mut l_srcPos := i64(p_srcPos)
@@ -71,11 +73,12 @@ fn ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int(this: i64, p_src
     _ = l_length
         jr_arraycopy(l_src, l_srcPos, l_dest, l_destPos, l_length)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ABSystemWrapper__m_currentTimeMillis_0(this: i64): i64 {
-        return System__s_currentTimeMillis_0()
+    jr_fenterP(0)
+        return jr_fretP(System__s_currentTimeMillis_0())
 }
 

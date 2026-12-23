@@ -19,11 +19,11 @@ let mut KeySpecFactory__sinit: i64 = i64(0)
 let mut KeySpecFactory__sv_instance: i64 = i64(0)
 fn KeySpecFactory__sget_instance(): i64 {
     KeySpecFactory__clinit()
-    return KeySpecFactory__sv_instance
+    return jr_rd(KeySpecFactory__sv_instance)
 }
 fn KeySpecFactory__sset_instance(v: i64): i64 {
     KeySpecFactory__clinit()
-    KeySpecFactory__sv_instance = v
+    KeySpecFactory__sv_instance = jr_rcswap(v, KeySpecFactory__sv_instance)
     return v
 }
 fn KeySpecFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn KeySpecFactory__clinit(): i64 {
     }
     KeySpecFactory__sinit = 1
     Object__clinit()
-    KeySpecFactory__sv_instance = KeySpecFactory__new_0()
+    KeySpecFactory__sv_instance = jr_rcswap(KeySpecFactory__new_0(), KeySpecFactory__sv_instance)
     return 0
 }
 fn KeySpecFactory__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn KeySpecFactory__initFields(this: i64): i64 {
     return 0
 }
 fn KeySpecFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     KeySpecFactory__clinit()
-        return KeySpecFactory__sget_instance()
+        return jr_fret(KeySpecFactory__sget_instance())
 }
 fn KeySpecFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -73,6 +74,7 @@ fn KeySpecFactory__new_0(): i64 {
     return this
 }
 fn KeySpecFactory__m_getInstance_2__pSA__xString_byteA(this: i64, p_algorithm: i64, p_keyData: i64): i64 {
+    jr_fenter(0)
     mut l_algorithm := i64(p_algorithm)
     _ = l_algorithm
     mut l_keyData := i64(p_keyData)
@@ -89,14 +91,14 @@ _ = jret_N67164
 if (jexc != 0) {
     break
     }
-return jret_N67164
+return jr_fret(jret_N67164)
             } else if jr_test(jb(jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(this)) == 0)) {
                 mut jret_N67128 := i64(DESedeKeySpec__new_1(l_keyData))
 _ = jret_N67128
 if (jexc != 0) {
     break
     }
-return jret_N67128
+return jr_fret(jret_N67128)
             } else if jexc == 0 {
                 jthrow(RuntimeException__new_0())
                 if (jexc != 0) {
@@ -115,20 +117,20 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

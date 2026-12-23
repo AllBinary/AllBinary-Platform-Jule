@@ -18,11 +18,11 @@ let mut SelectAdvancedRTSLayerVisitorFactory__sinit: i64 = i64(0)
 let mut SelectAdvancedRTSLayerVisitorFactory__sv_instance: i64 = i64(0)
 fn SelectAdvancedRTSLayerVisitorFactory__sget_instance(): i64 {
     SelectAdvancedRTSLayerVisitorFactory__clinit()
-    return SelectAdvancedRTSLayerVisitorFactory__sv_instance
+    return jr_rd(SelectAdvancedRTSLayerVisitorFactory__sv_instance)
 }
 fn SelectAdvancedRTSLayerVisitorFactory__sset_instance(v: i64): i64 {
     SelectAdvancedRTSLayerVisitorFactory__clinit()
-    SelectAdvancedRTSLayerVisitorFactory__sv_instance = v
+    SelectAdvancedRTSLayerVisitorFactory__sv_instance = jr_rcswap(v, SelectAdvancedRTSLayerVisitorFactory__sv_instance)
     return v
 }
 fn SelectAdvancedRTSLayerVisitorFactory__clinit(): i64 {
@@ -31,15 +31,16 @@ fn SelectAdvancedRTSLayerVisitorFactory__clinit(): i64 {
     }
     SelectAdvancedRTSLayerVisitorFactory__sinit = 1
     Object__clinit()
-    SelectAdvancedRTSLayerVisitorFactory__sv_instance = SelectAdvancedRTSLayerVisitorFactory__new_0()
+    SelectAdvancedRTSLayerVisitorFactory__sv_instance = jr_rcswap(SelectAdvancedRTSLayerVisitorFactory__new_0(), SelectAdvancedRTSLayerVisitorFactory__sv_instance)
     return 0
 }
 fn SelectAdvancedRTSLayerVisitorFactory__initFields(this: i64): i64 {
     return 0
 }
 fn SelectAdvancedRTSLayerVisitorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SelectAdvancedRTSLayerVisitorFactory__clinit()
-        return SelectAdvancedRTSLayerVisitorFactory__sget_instance()
+        return jr_fret(SelectAdvancedRTSLayerVisitorFactory__sget_instance())
 }
 fn SelectAdvancedRTSLayerVisitorFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,8 +61,9 @@ fn SelectAdvancedRTSLayerVisitorFactory__new_0(): i64 {
     return this
 }
 fn SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO__xSelectedRTSLayersPlayerGameInput(this: i64, p_selectedRTSLayersPlayerGameInput: i64): i64 {
+    jr_fenter(0)
     mut l_selectedRTSLayersPlayerGameInput := i64(p_selectedRTSLayersPlayerGameInput)
     _ = l_selectedRTSLayersPlayerGameInput
-        return SelectAdvancedRTSLayerVisitor__new_1(l_selectedRTSLayersPlayerGameInput)
+        return jr_fret(SelectAdvancedRTSLayerVisitor__new_1(l_selectedRTSLayersPlayerGameInput))
 }
 

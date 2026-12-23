@@ -18,11 +18,11 @@ let mut LayerManagerNoDebug__sinit: i64 = i64(0)
 let mut LayerManagerNoDebug__sv_instance: i64 = i64(0)
 fn LayerManagerNoDebug__sget_instance(): i64 {
     LayerManagerNoDebug__clinit()
-    return LayerManagerNoDebug__sv_instance
+    return jr_rd(LayerManagerNoDebug__sv_instance)
 }
 fn LayerManagerNoDebug__sset_instance(v: i64): i64 {
     LayerManagerNoDebug__clinit()
-    LayerManagerNoDebug__sv_instance = v
+    LayerManagerNoDebug__sv_instance = jr_rcswap(v, LayerManagerNoDebug__sv_instance)
     return v
 }
 fn LayerManagerNoDebug__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LayerManagerNoDebug__clinit(): i64 {
     }
     LayerManagerNoDebug__sinit = 1
     LayerManagerLoggingBase__clinit()
-    LayerManagerNoDebug__sv_instance = LayerManagerNoDebug__new_0()
+    LayerManagerNoDebug__sv_instance = jr_rcswap(LayerManagerNoDebug__new_0(), LayerManagerNoDebug__sv_instance)
     return 0
 }
 fn LayerManagerNoDebug__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn LayerManagerNoDebug__new_0(): i64 {
     return this
 }
 fn LayerManagerNoDebug__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LayerManagerNoDebug__clinit()
-        return LayerManagerNoDebug__sget_instance()
+        return jr_fret(LayerManagerNoDebug__sget_instance())
 }
 

@@ -19,11 +19,11 @@ let mut GeographicPathFinderBase__sinit: i64 = i64(0)
 let mut GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE: i64 = i64(0)
 fn GeographicPathFinderBase__sget_NULL_GEOGRAPHIC_PATH_FINDER_BASE(): i64 {
     GeographicPathFinderBase__clinit()
-    return GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE
+    return jr_rd(GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE)
 }
 fn GeographicPathFinderBase__sset_NULL_GEOGRAPHIC_PATH_FINDER_BASE(v: i64): i64 {
     GeographicPathFinderBase__clinit()
-    GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE = v
+    GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE = jr_rcswap(v, GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE)
     return v
 }
 fn GeographicPathFinderBase__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GeographicPathFinderBase__clinit(): i64 {
     }
     GeographicPathFinderBase__sinit = 1
     Object__clinit()
-    GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE = GeographicPathFinderBase__new_0()
+    GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE = jr_rcswap(GeographicPathFinderBase__new_0(), GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE)
     return 0
 }
 fn GeographicPathFinderBase__initFields(this: i64): i64 {
@@ -60,6 +60,7 @@ fn GeographicPathFinderBase__new_0(): i64 {
     return this
 }
 fn GeographicPathFinderBase__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int(this: i64, p_startPathFindingNodeList: i64, p_endPathFindingNodeList: i64, p_totalPaths: i64): i64 {
+    jr_fenter(0)
     mut l_startPathFindingNodeList := i64(p_startPathFindingNodeList)
     _ = l_startPathFindingNodeList
     mut l_endPathFindingNodeList := i64(p_endPathFindingNodeList)
@@ -68,11 +69,12 @@ fn GeographicPathFinderBase__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArr
     _ = l_totalPaths
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState(this: i64, p_startPathFindingNodeList: i64, p_endPathFindingNodeList: i64, p_totalPaths: i64, p_multipassState: i64): i64 {
+    jr_fenter(0)
     mut l_startPathFindingNodeList := i64(p_startPathFindingNodeList)
     _ = l_startPathFindingNodeList
     mut l_endPathFindingNodeList := i64(p_endPathFindingNodeList)
@@ -83,8 +85,8 @@ fn GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicA
     _ = l_multipassState
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

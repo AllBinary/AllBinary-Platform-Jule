@@ -18,11 +18,11 @@ let mut GenericProfileActionScriptProcessorData__sinit: i64 = i64(0)
 let mut GenericProfileActionScriptProcessorData__sv_NAME: i64 = i64(0)
 fn GenericProfileActionScriptProcessorData__sget_NAME(): i64 {
     GenericProfileActionScriptProcessorData__clinit()
-    return GenericProfileActionScriptProcessorData__sv_NAME
+    return jr_rd(GenericProfileActionScriptProcessorData__sv_NAME)
 }
 fn GenericProfileActionScriptProcessorData__sset_NAME(v: i64): i64 {
     GenericProfileActionScriptProcessorData__clinit()
-    GenericProfileActionScriptProcessorData__sv_NAME = v
+    GenericProfileActionScriptProcessorData__sv_NAME = jr_rcswap(v, GenericProfileActionScriptProcessorData__sv_NAME)
     return v
 }
 fn GenericProfileActionScriptProcessorData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GenericProfileActionScriptProcessorData__clinit(): i64 {
     }
     GenericProfileActionScriptProcessorData__sinit = 1
     Object__clinit()
-    GenericProfileActionScriptProcessorData__sv_NAME = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_PROCESSOR_NAME")
+    GenericProfileActionScriptProcessorData__sv_NAME = jr_rcswap(jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_PROCESSOR_NAME"), GenericProfileActionScriptProcessorData__sv_NAME)
     return 0
 }
 fn GenericProfileActionScriptProcessorData__initFields(this: i64): i64 {

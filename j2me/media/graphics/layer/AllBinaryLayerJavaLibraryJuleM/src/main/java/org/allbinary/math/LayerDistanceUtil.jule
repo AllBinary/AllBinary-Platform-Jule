@@ -19,11 +19,11 @@ let mut LayerDistanceUtil__sinit: i64 = i64(0)
 let mut LayerDistanceUtil__sv_instance: i64 = i64(0)
 fn LayerDistanceUtil__sget_instance(): i64 {
     LayerDistanceUtil__clinit()
-    return LayerDistanceUtil__sv_instance
+    return jr_rd(LayerDistanceUtil__sv_instance)
 }
 fn LayerDistanceUtil__sset_instance(v: i64): i64 {
     LayerDistanceUtil__clinit()
-    LayerDistanceUtil__sv_instance = v
+    LayerDistanceUtil__sv_instance = jr_rcswap(v, LayerDistanceUtil__sv_instance)
     return v
 }
 fn LayerDistanceUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LayerDistanceUtil__clinit(): i64 {
     }
     LayerDistanceUtil__sinit = 1
     Object__clinit()
-    LayerDistanceUtil__sv_instance = LayerDistanceUtil__new_0()
+    LayerDistanceUtil__sv_instance = jr_rcswap(LayerDistanceUtil__new_0(), LayerDistanceUtil__sv_instance)
     return 0
 }
 fn LayerDistanceUtil__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn LayerDistanceUtil__new_0(): i64 {
     return this
 }
 fn LayerDistanceUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LayerDistanceUtil__clinit()
-        return LayerDistanceUtil__sget_instance()
+        return jr_fret(LayerDistanceUtil__sget_instance())
 }
 fn LayerDistanceUtil__m_getDistance_2__pOO__xAllBinaryLayer_AllBinaryLayer(this: i64, p_layerInterface: i64, p_layerInterface2: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
     mut l_layerInterface2 := i64(p_layerInterface2)
@@ -71,16 +73,17 @@ fn LayerDistanceUtil__m_getDistance_2__pOO__xAllBinaryLayer_AllBinaryLayer(this:
         mut l_dx := i64(ji((ji(jm_getXP_0(l_layerInterface) + jm_getHalfWidth_0(l_layerInterface))) - (ji(jm_getXP_0(l_layerInterface2) + jm_getHalfWidth_0(l_layerInterface2)))))
         _ = l_dx
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_dy := i64(ji((ji(jm_getYP_0(l_layerInterface) + jm_getHalfHeight_0(l_layerInterface))) - (ji(jm_getYP_0(l_layerInterface2) + jm_getHalfHeight_0(l_layerInterface2)))))
         _ = l_dy
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy))))
+        return jr_fretP(jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy)))))
 }
 fn LayerDistanceUtil__m_getDistance3D_2__pOO__xAllBinaryLayer_AllBinaryLayer(this: i64, p_layerInterface: i64, p_layerInterface2: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
     mut l_layerInterface2 := i64(p_layerInterface2)
@@ -88,21 +91,22 @@ fn LayerDistanceUtil__m_getDistance3D_2__pOO__xAllBinaryLayer_AllBinaryLayer(thi
         mut l_dx := i64(ji((ji(jm_getXP_0(l_layerInterface) + jm_getHalfWidth_0(l_layerInterface))) - (ji(jm_getXP_0(l_layerInterface2) + jm_getHalfWidth_0(l_layerInterface2)))))
         _ = l_dx
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_dy := i64(ji((ji(jm_getYP_0(l_layerInterface) + jm_getHalfHeight_0(l_layerInterface))) - (ji(jm_getYP_0(l_layerInterface2) + jm_getHalfHeight_0(l_layerInterface2)))))
         _ = l_dy
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_dz := i64(ji((ji(jm_getZP_0(l_layerInterface) + jm_getHalfDepth_0(l_layerInterface))) - (ji(jm_getZP_0(l_layerInterface2) + jm_getHalfDepth_0(l_layerInterface2)))))
         _ = l_dz
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji(ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy))) + (ji(l_dz * l_dz))))
+        return jr_fretP(jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji(ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy))) + (ji(l_dz * l_dz)))))
 }
 fn LayerDistanceUtil__m_getDistanceAt_2__pOO__xAllBinaryLayer_GPoint(this: i64, p_layerInterface: i64, p_point: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
     mut l_point := i64(p_point)
@@ -110,13 +114,13 @@ fn LayerDistanceUtil__m_getDistanceAt_2__pOO__xAllBinaryLayer_GPoint(this: i64, 
         mut l_dx := i64(ji(jm_getXP_0(l_layerInterface) - jm_getX_0(l_point)))
         _ = l_dx
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_dy := i64(ji(jm_getYP_0(l_layerInterface) - jm_getY_0(l_point)))
         _ = l_dy
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy))))
+        return jr_fretP(jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy)))))
 }
 

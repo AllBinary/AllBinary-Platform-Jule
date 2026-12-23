@@ -36,6 +36,7 @@ fn SpriteIndexedAnimationFactory__initFields(this: i64): i64 {
     return 0
 }
 fn SpriteIndexedAnimationFactory__s_createCWHDXY_7__pOAIIIIO(p_image: i64, p_basicColorArray: i64, p_width: i64, p_height: i64, p_dx: i64, p_dy: i64, p_animationBehaviorFactory: i64): i64 {
+    jr_fenter(0)
     SpriteIndexedAnimationFactory__clinit()
     mut l_image := i64(p_image)
     _ = l_image
@@ -51,9 +52,10 @@ fn SpriteIndexedAnimationFactory__s_createCWHDXY_7__pOAIIIIO(p_image: i64, p_bas
     _ = l_dy
     mut l_animationBehaviorFactory := i64(p_animationBehaviorFactory)
     _ = l_animationBehaviorFactory
-        return SpriteIndexedAnimationFactory__new_8(l_image, l_basicColorArray, PrimitiveIntUtil__s_getArrayInstance_0(), l_width, l_height, l_dx, l_dy, l_animationBehaviorFactory)
+        return jr_fret(SpriteIndexedAnimationFactory__new_8(l_image, l_basicColorArray, PrimitiveIntUtil__s_getArrayInstance_0(), l_width, l_height, l_dx, l_dy, l_animationBehaviorFactory))
 }
 fn SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO(p_image: i64, p_basicColorArray: i64, p_width: i64, p_height: i64, p_animationBehaviorFactory: i64): i64 {
+    jr_fenter(0)
     SpriteIndexedAnimationFactory__clinit()
     mut l_image := i64(p_image)
     _ = l_image
@@ -68,15 +70,16 @@ fn SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO(p_image: i64, p_basicCol
         mut l_spriteIndexedAnimationFactory := i64(SpriteIndexedAnimationFactory__new_8(l_image, l_basicColorArray, PrimitiveIntUtil__s_getArrayInstance_0(), l_width, l_height, 0, 0, l_animationBehaviorFactory))
         _ = l_spriteIndexedAnimationFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_initHWH_0(l_spriteIndexedAnimationFactory)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_spriteIndexedAnimationFactory
+        return jr_fret(l_spriteIndexedAnimationFactory)
 }
 fn SpriteIndexedAnimationFactory__s_createWH_4__pOIIO(p_image: i64, p_width: i64, p_height: i64, p_animationBehaviorFactory: i64): i64 {
+    jr_fenter(0)
     SpriteIndexedAnimationFactory__clinit()
     mut l_image := i64(p_image)
     _ = l_image
@@ -86,7 +89,7 @@ fn SpriteIndexedAnimationFactory__s_createWH_4__pOIIO(p_image: i64, p_width: i64
     _ = l_height
     mut l_animationBehaviorFactory := i64(p_animationBehaviorFactory)
     _ = l_animationBehaviorFactory
-        return SpriteIndexedAnimationFactory__new_8(l_image, jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0()), PrimitiveIntUtil__s_getArrayInstance_0(), l_width, l_height, 0, 0, l_animationBehaviorFactory)
+        return jr_fret(SpriteIndexedAnimationFactory__new_8(l_image, jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0()), PrimitiveIntUtil__s_getArrayInstance_0(), l_width, l_height, 0, 0, l_animationBehaviorFactory))
 }
 fn SpriteIndexedAnimationFactory__init_8(this: i64, p_image: i64, p_basicColorArray: i64, p_sequenceArray: i64, p_width: i64, p_height: i64, p_dx: i64, p_dy: i64, p_animationBehaviorFactory: i64): i64 {
     mut l_image := i64(p_image)
@@ -124,37 +127,40 @@ fn SpriteIndexedAnimationFactory__new_8(p_image: i64, p_basicColorArray: i64, p_
     return this
 }
 fn SpriteIndexedAnimationFactory__m_initHWH_0(this: i64): i64 {
+    jr_fenterP(0)
         jsetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this), ji(0 - (jishr(jgetf_width(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)), 2))))
         jsetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this), ji(0 - (jishr(jgetf_height(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)), 2))))
         if jr_test(AndroidUtil__s_isAndroid_0()) {
             jsetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this), ji(jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)) + 3))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SpriteIndexedAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         mut l_sprite := i64(jm_createImage_5__hUIIII(SpriteIndexedAnimationFactory__uget_animationFactorySpriteScaleUtil(this), jm_getImage_0(this), jgetf_width(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_height(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_scaleWidth(SpriteIndexedAnimationFactory__uget_scaleProperties(this)), jgetf_scaleHeight(SpriteIndexedAnimationFactory__uget_scaleProperties(this))))
         _ = l_sprite
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)) || jt(jb(jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)))) {
-            return AdjustedSpriteIndexedAnimation__new_6(l_sprite, jm_getImage_0(this), SpriteIndexedAnimationFactory__uget_basicColorArray(this), jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory(this)))
+            return jr_fret(AdjustedSpriteIndexedAnimation__new_6(l_sprite, jm_getImage_0(this), SpriteIndexedAnimationFactory__uget_basicColorArray(this), jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory(this))))
         } else if jexc == 0 {
-            return SpriteIndexedAnimation__new_4(l_sprite, jm_getImage_0(this), SpriteIndexedAnimationFactory__uget_basicColorArray(this), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory(this)))
+            return jr_fret(SpriteIndexedAnimation__new_4(l_sprite, jm_getImage_0(this), SpriteIndexedAnimationFactory__uget_basicColorArray(this), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory(this))))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation(this: i64, p_animationInterface: i64): i64 {
+    jr_fenter(0)
     mut l_animationInterface := i64(p_animationInterface)
     _ = l_animationInterface
-        return jm_getInstance_1__hI(this, 0)
+        return jr_fret(jm_getInstance_1__hI(this, 0))
 }
 

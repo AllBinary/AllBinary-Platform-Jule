@@ -19,11 +19,11 @@ let mut ColorData__sinit: i64 = i64(0)
 let mut ColorData__sv_instance: i64 = i64(0)
 fn ColorData__sget_instance(): i64 {
     ColorData__clinit()
-    return ColorData__sv_instance
+    return jr_rd(ColorData__sv_instance)
 }
 fn ColorData__sset_instance(v: i64): i64 {
     ColorData__clinit()
-    ColorData__sv_instance = v
+    ColorData__sv_instance = jr_rcswap(v, ColorData__sv_instance)
     return v
 }
 fn ColorData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ColorData__clinit(): i64 {
     }
     ColorData__sinit = 1
     Object__clinit()
-    ColorData__sv_instance = ColorData__new_0()
+    ColorData__sv_instance = jr_rcswap(ColorData__new_0(), ColorData__sv_instance)
     return 0
 }
 fn ColorData__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn ColorData__initFields(this: i64): i64 {
     return 0
 }
 fn ColorData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ColorData__clinit()
-        return ColorData__sget_instance()
+        return jr_fret(ColorData__sget_instance())
 }
 fn ColorData__init_0(this: i64): i64 {
     Object__init_0(this)

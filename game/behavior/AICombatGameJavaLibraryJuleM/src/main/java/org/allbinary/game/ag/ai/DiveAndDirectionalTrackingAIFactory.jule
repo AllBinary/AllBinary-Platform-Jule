@@ -44,6 +44,7 @@ fn DiveAndDirectionalTrackingAIFactory__new_0(): i64 {
     return this
 }
 fn DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput(this: i64, p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+    jr_fenter(2)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
@@ -53,28 +54,28 @@ fn DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO__xABHashtable_AllB
         mut l_visitorCanBeNull := i64(jm_get_1__hO__xAny(l_hashtable, BasicAI__sget_AI_VISITOR()))
         _ = l_visitorCanBeNull
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_visitorCanBeNull == 0)) {
             l_visitorCanBeNull = ThrustAIVisitorFactory__s_getInstance_0()
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        mut l_hashtable2 := i64(jm_getInstance_0(BasicProbabilityAIDataFactory__new_0()))
+        mut l_hashtable2 := i64(jm_getInstance_0(jr_hold(0, BasicProbabilityAIDataFactory__new_0())))
         _ = l_hashtable2
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hUU(l_hashtable2, BasicAI__sget_AI_VISITOR(), LastKeyAIVisitorFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_artificialIntelligenceInterface := i64(jm_getInstance_3__hOOO__xABHashtable_AllBinaryLayer_GameInput(BasicRandomAIFactory__new_0(), l_hashtable2, l_ownerLayerInterface, l_gameInput))
+        mut l_artificialIntelligenceInterface := i64(jm_getInstance_3__hOOO__xABHashtable_AllBinaryLayer_GameInput(jr_hold(1, BasicRandomAIFactory__new_0()), l_hashtable2, l_ownerLayerInterface, l_gameInput))
         _ = l_artificialIntelligenceInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DiveAndDirectionalTrackingAI__new_4(l_ownerLayerInterface, l_artificialIntelligenceInterface, l_gameInput, l_visitorCanBeNull)
+        return jr_fret(DiveAndDirectionalTrackingAI__new_4(l_ownerLayerInterface, l_artificialIntelligenceInterface, l_gameInput, l_visitorCanBeNull))
 }
 

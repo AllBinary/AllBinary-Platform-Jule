@@ -19,11 +19,11 @@ let mut PathFindingNodeCost__sinit: i64 = i64(0)
 let mut PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY: i64 = i64(0)
 fn PathFindingNodeCost__sget_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(): i64 {
     PathFindingNodeCost__clinit()
-    return PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY
+    return jr_rd(PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY)
 }
 fn PathFindingNodeCost__sset_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(v: i64): i64 {
     PathFindingNodeCost__clinit()
-    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = v
+    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = jr_rcswap(v, PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY)
     return v
 }
 fn PathFindingNodeCost__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PathFindingNodeCost__clinit(): i64 {
     }
     PathFindingNodeCost__sinit = 1
     PathFindingNode__clinit()
-    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = jr_newArray2(0, 0)
+    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = jr_rcswap(jr_newArray2(0, 0), PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY)
     return 0
 }
 fn PathFindingNodeCost__initFields(this: i64): i64 {
@@ -86,44 +86,48 @@ fn PathFindingNodeCost__new_3(p_parent: i64, p_geographicMapCellPosition: i64, p
     return this
 }
 fn PathFindingNodeCost__m_getPathFindingNodeCostInfo_0(this: i64): i64 {
-        return PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this)
+    jr_fenter(0)
+        return jr_fret(PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this))
 }
 fn PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO__xPathFindingNodeCostInfo(this: i64, p_pathFindingNodeCostInfo: i64): i64 {
+    jr_fenterP(0)
     mut l_pathFindingNodeCostInfo := i64(p_pathFindingNodeCostInfo)
     _ = l_pathFindingNodeCostInfo
         PathFindingNodeCost__uset_pathFindingNodeCostInfoP(this, l_pathFindingNodeCostInfo)
-    return 0
+    return jr_fretP(0)
 }
 fn PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost(this: i64, p_pathFindingNodeCost: i64): i64 {
+    jr_fenterP(0)
     mut l_pathFindingNodeCost := i64(p_pathFindingNodeCost)
     _ = l_pathFindingNodeCost
-        return jm_compareTo_1__hU(PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this), jgetf_pathFindingNodeCostInfoP(l_pathFindingNodeCost))
+        return jr_fretP(jm_compareTo_1__hU(PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this), jgetf_pathFindingNodeCostInfoP(l_pathFindingNodeCost)))
 }
 fn PathFindingNodeCost__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_classNameOf(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getPathFindingNodeCostInfo_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Path: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(PathFindingNodeCost__uget_geographicMapCellPosition(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pathFindingNode := i64(PathFindingNodeCost__uget_parent(this))
         _ = l_pathFindingNode
@@ -139,8 +143,8 @@ fn PathFindingNodeCost__m_toString_0(this: i64): i64 {
             l_pathFindingNode = jgetf_parent(l_pathFindingNode)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

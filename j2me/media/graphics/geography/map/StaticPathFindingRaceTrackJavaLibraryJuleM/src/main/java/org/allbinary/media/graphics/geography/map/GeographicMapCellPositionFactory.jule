@@ -19,11 +19,11 @@ let mut GeographicMapCellPositionFactory__sinit: i64 = i64(0)
 let mut GeographicMapCellPositionFactory__sv_hashtable: i64 = i64(0)
 fn GeographicMapCellPositionFactory__sget_hashtable(): i64 {
     GeographicMapCellPositionFactory__clinit()
-    return GeographicMapCellPositionFactory__sv_hashtable
+    return jr_rd(GeographicMapCellPositionFactory__sv_hashtable)
 }
 fn GeographicMapCellPositionFactory__sset_hashtable(v: i64): i64 {
     GeographicMapCellPositionFactory__clinit()
-    GeographicMapCellPositionFactory__sv_hashtable = v
+    GeographicMapCellPositionFactory__sv_hashtable = jr_rcswap(v, GeographicMapCellPositionFactory__sv_hashtable)
     return v
 }
 fn GeographicMapCellPositionFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GeographicMapCellPositionFactory__clinit(): i64 {
     }
     GeographicMapCellPositionFactory__sinit = 1
     GeographicMapCellPositionBaseFactory__clinit()
-    GeographicMapCellPositionFactory__sv_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0())
+    GeographicMapCellPositionFactory__sv_hashtable = jr_rcswap(jm_createHashtable_0(StdUtil__s_getInstance_0()), GeographicMapCellPositionFactory__sv_hashtable)
     return 0
 }
 fn GeographicMapCellPositionFactory__initFields(this: i64): i64 {
@@ -60,48 +60,50 @@ fn GeographicMapCellPositionFactory__new_0(): i64 {
     return this
 }
 fn GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap(this: i64, p_geographicMapInterface: i64): i64 {
+    jr_fenter(2)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_allBinaryTiledLayer := i64(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))
         _ = l_allBinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicMapCellPositionFactoryCanBeNull := i64(jm_get_1__hU(GeographicMapCellPositionFactory__sget_hashtable(), jm_getDataId_0(l_allBinaryTiledLayer)))
         _ = l_geographicMapCellPositionFactoryCanBeNull
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_geographicMapCellPositionFactoryCanBeNull == 0)) {
-            jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Creating GeographicMapCellPositionFactory for TileLayer: ")), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), this, jgetf_GET_INSTANCE(l_commonStrings))
+            jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), jr_str("Creating GeographicMapCellPositionFactory for TileLayer: ")), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), this, jgetf_GET_INSTANCE(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             l_geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory__new_1(l_geographicMapInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_2__hUO(GeographicMapCellPositionFactory__sget_hashtable(), jm_getDataId_0(l_allBinaryTiledLayer), l_geographicMapCellPositionFactoryCanBeNull)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_geographicMapCellPositionFactoryCanBeNull
+            return jr_fret(l_geographicMapCellPositionFactoryCanBeNull)
         } else {
-            jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Reusing GeographicMapCellPositionFactory for TileLayer: ")), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), this, jgetf_GET_INSTANCE(l_commonStrings))
+            jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Reusing GeographicMapCellPositionFactory for TileLayer: ")), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), this, jgetf_GET_INSTANCE(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_geographicMapCellPositionFactoryCanBeNull
+            return jr_fret(l_geographicMapCellPositionFactoryCanBeNull)
         }
-    return 0
+    return jr_fret(0)
 }
 fn GeographicMapCellPositionFactory__s_getHashtable_0(): i64 {
+    jr_fenter(0)
     GeographicMapCellPositionFactory__clinit()
-        return GeographicMapCellPositionFactory__sget_hashtable()
+        return jr_fret(GeographicMapCellPositionFactory__sget_hashtable())
 }
 

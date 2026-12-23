@@ -18,11 +18,11 @@ let mut AccelerometerSensorFactory__sinit: i64 = i64(0)
 let mut AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor: i64 = i64(0)
 fn AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor(): i64 {
     AccelerometerSensorFactory__clinit()
-    return AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor
+    return jr_rd(AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor)
 }
 fn AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(v: i64): i64 {
     AccelerometerSensorFactory__clinit()
-    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = v
+    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = jr_rcswap(v, AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor)
     return v
 }
 fn AccelerometerSensorFactory__clinit(): i64 {
@@ -54,45 +54,47 @@ fn AccelerometerSensorFactory__new_0(): i64 {
     return this
 }
 fn AccelerometerSensorFactory__s_init_0(): i64 {
+    jr_fenterP(0)
     AccelerometerSensorFactory__clinit()
         mut l_features := i64(Features__s_getInstance_0())
         _ = l_features
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_sensorFeatureFactory := i64(SensorFeatureFactory__s_getInstance_0())
         _ = l_sensorFeatureFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isFeature_1__hU(l_features, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory))) {
             jthrow(Exception__new_1(jr_str("No Orientation Sensors")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jm_isFeature_1__hU(l_features, jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory))) {
             jthrow(Exception__new_1(jr_str("No Simulation Sensors")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jm_isFeature_1__hU(l_features, jgetf_NO_ORIENTATION(l_sensorFeatureFactory))) {
             AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(NoAccelerometerSensor__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Such SensorFeature")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AccelerometerSensorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AccelerometerSensorFactory__clinit()
-        return AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor()
+        return jr_fret(AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor())
 }
 

@@ -18,11 +18,11 @@ let mut VirtualKeyboardFactory__sinit: i64 = i64(0)
 let mut VirtualKeyboardFactory__sv_virtualKeyboard: i64 = i64(0)
 fn VirtualKeyboardFactory__sget_virtualKeyboard(): i64 {
     VirtualKeyboardFactory__clinit()
-    return VirtualKeyboardFactory__sv_virtualKeyboard
+    return jr_rd(VirtualKeyboardFactory__sv_virtualKeyboard)
 }
 fn VirtualKeyboardFactory__sset_virtualKeyboard(v: i64): i64 {
     VirtualKeyboardFactory__clinit()
-    VirtualKeyboardFactory__sv_virtualKeyboard = v
+    VirtualKeyboardFactory__sv_virtualKeyboard = jr_rcswap(v, VirtualKeyboardFactory__sv_virtualKeyboard)
     return v
 }
 fn VirtualKeyboardFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn VirtualKeyboardFactory__clinit(): i64 {
     }
     VirtualKeyboardFactory__sinit = 1
     Object__clinit()
-    VirtualKeyboardFactory__sv_virtualKeyboard = VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD()
+    VirtualKeyboardFactory__sv_virtualKeyboard = jr_rcswap(VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD(), VirtualKeyboardFactory__sv_virtualKeyboard)
     return 0
 }
 fn VirtualKeyboardFactory__initFields(this: i64): i64 {
@@ -55,29 +55,31 @@ fn VirtualKeyboardFactory__new_0(): i64 {
     return this
 }
 fn VirtualKeyboardFactory__s_init_1__pO(p_activity: i64): i64 {
+    jr_fenterP(0)
     VirtualKeyboardFactory__clinit()
     mut l_activity := i64(p_activity)
     _ = l_activity
         mut l_SDK_VERSION := i64(jm_getVersion_0(AndroidInfoFactory__s_getInstance_0()))
         _ = l_SDK_VERSION
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_SDK_VERSION <= 2)) {
             VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI1__new_1(l_activity))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else {
             VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI3__new_1(l_activity))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn VirtualKeyboardFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     VirtualKeyboardFactory__clinit()
-        return VirtualKeyboardFactory__sget_virtualKeyboard()
+        return jr_fret(VirtualKeyboardFactory__sget_virtualKeyboard())
 }
 

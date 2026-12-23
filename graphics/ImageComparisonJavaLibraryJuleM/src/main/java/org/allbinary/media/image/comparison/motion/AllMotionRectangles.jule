@@ -18,11 +18,11 @@ let mut AllMotionRectangles__sinit: i64 = i64(0)
 let mut AllMotionRectangles__sv_NAME: i64 = i64(0)
 fn AllMotionRectangles__sget_NAME(): i64 {
     AllMotionRectangles__clinit()
-    return AllMotionRectangles__sv_NAME
+    return jr_rd(AllMotionRectangles__sv_NAME)
 }
 fn AllMotionRectangles__sset_NAME(v: i64): i64 {
     AllMotionRectangles__clinit()
-    AllMotionRectangles__sv_NAME = v
+    AllMotionRectangles__sv_NAME = jr_rcswap(v, AllMotionRectangles__sv_NAME)
     return v
 }
 fn AllMotionRectangles__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AllMotionRectangles__clinit(): i64 {
     }
     AllMotionRectangles__sinit = 1
     MotionRectangles__clinit()
-    AllMotionRectangles__sv_NAME = jr_str("allMotionRectangles_")
+    AllMotionRectangles__sv_NAME = jr_rcswap(jr_str("allMotionRectangles_"), AllMotionRectangles__sv_NAME)
     return 0
 }
 fn AllMotionRectangles__initFields(this: i64): i64 {
@@ -62,17 +62,18 @@ fn AllMotionRectangles__new_1(p_imageComparisonResult: i64): i64 {
     return this
 }
 fn AllMotionRectangles__m_createMotionRectangles_1__pO__xImageComparisonResult(this: i64, p_imageComparisonInfo: i64): i64 {
+    jr_fenterP(0)
     mut l_imageComparisonInfo := i64(p_imageComparisonInfo)
     _ = l_imageComparisonInfo
         mut l_vector := i64(jm_getNonMatchingPixelVector_0(l_imageComparisonInfo))
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -99,22 +100,23 @@ _ = jfirst_N68445
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO__xPixelDelta(this: i64, p_pixelDelta: i64): i64 {
+    jr_fenterP(0)
     mut l_pixelDelta := i64(p_pixelDelta)
     _ = l_pixelDelta
         mut l_vector := i64(jm_getVector_0(this))
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -167,7 +169,7 @@ _ = jfirst_N68769
                 if (jexc != 0) {
     break
     }
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -175,39 +177,41 @@ _ = jfirst_N68769
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDelta(this: i64, p_pixelDelta: i64): i64 {
+    jr_fenterP(0)
     mut l_pixelDelta := i64(p_pixelDelta)
     _ = l_pixelDelta
         if jr_test(jnot(AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO__xPixelDelta(this, l_pixelDelta))) {
             mut l_newRectangle := i64(Rectangle__new_4(jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), 1, 1))
             _ = l_newRectangle
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_motionRectangle := i64(MotionRectangle__new_1(l_newRectangle))
             _ = l_motionRectangle
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_add_1__hO__xPixelDelta(jm_getPixelDeltaVector_0(l_motionRectangle), l_pixelDelta)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_add_1__hO__xMotionRectangle(jm_getVector_0(this), l_motionRectangle)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta(this: i64, p_motionRectangle: i64, p_pixelDelta: i64): i64 {
+    jr_fenterP(0)
     mut l_motionRectangle := i64(p_motionRectangle)
     _ = l_motionRectangle
     mut l_pixelDelta := i64(p_pixelDelta)
@@ -217,24 +221,25 @@ fn AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionR
         if jr_test(jb(jgetf_y(jm_getRectangle_0(l_motionRectangle)) > jm_getY_0(jm_getPoint_0(l_pixelDelta)))) {
             jthrow(Exception__new_1(jr_str("PixelAboveTheRectangle")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jgetf_x(jm_getRectangle_0(l_motionRectangle)) > jm_getX_0(jm_getPoint_0(l_pixelDelta)))) {
             l_isPixelLeftOfTheRectangle = 1
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(l_isPixelLeftOfTheRectangle)) {
-            return jm_isPixelDeltaLikelyPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta(this, l_motionRectangle, l_pixelDelta)
+            return jr_fretP(jm_isPixelDeltaLikelyPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta(this, l_motionRectangle, l_pixelDelta))
         }
-        return 0
+        return jr_fretP(0)
 }
 fn AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta(this: i64, p_motionRectangle: i64, p_pixelDelta: i64): i64 {
+    jr_fenterP(0)
     mut l_motionRectangle := i64(p_motionRectangle)
     _ = l_motionRectangle
     mut l_pixelDelta := i64(p_pixelDelta)
@@ -242,29 +247,29 @@ fn AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO__xMotio
         mut l_maxX := i64(ji(jgetf_x(jm_getRectangle_0(l_motionRectangle)) + jgetf_width(jm_getRectangle_0(l_motionRectangle))))
         _ = l_maxX
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_maxY := i64(ji(jgetf_y(jm_getRectangle_0(l_motionRectangle)) + jgetf_height(jm_getRectangle_0(l_motionRectangle))))
         _ = l_maxY
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_horizontalDistance := i64(ji(jm_getX_0(jm_getPoint_0(l_pixelDelta)) - l_maxX))
         _ = l_horizontalDistance
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_verticalDistance := i64(ji(jm_getY_0(jm_getPoint_0(l_pixelDelta)) - l_maxY))
         _ = l_verticalDistance
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jb(l_horizontalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this))) && jt(jb(l_verticalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 

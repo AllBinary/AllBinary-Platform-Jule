@@ -19,11 +19,11 @@ let mut ShaderStrings__sinit: i64 = i64(0)
 let mut ShaderStrings__sv_instance: i64 = i64(0)
 fn ShaderStrings__sget_instance(): i64 {
     ShaderStrings__clinit()
-    return ShaderStrings__sv_instance
+    return jr_rd(ShaderStrings__sv_instance)
 }
 fn ShaderStrings__sset_instance(v: i64): i64 {
     ShaderStrings__clinit()
-    ShaderStrings__sv_instance = v
+    ShaderStrings__sv_instance = jr_rcswap(v, ShaderStrings__sv_instance)
     return v
 }
 fn ShaderStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ShaderStrings__clinit(): i64 {
     }
     ShaderStrings__sinit = 1
     Object__clinit()
-    ShaderStrings__sv_instance = ShaderStrings__new_0()
+    ShaderStrings__sv_instance = jr_rcswap(ShaderStrings__new_0(), ShaderStrings__sv_instance)
     return 0
 }
 fn ShaderStrings__initFields(this: i64): i64 {
@@ -72,7 +72,8 @@ fn ShaderStrings__new_0(): i64 {
     return this
 }
 fn ShaderStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ShaderStrings__clinit()
-        return ShaderStrings__sget_instance()
+        return jr_fret(ShaderStrings__sget_instance())
 }
 

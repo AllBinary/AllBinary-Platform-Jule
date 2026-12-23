@@ -17,11 +17,11 @@ let mut LocalPlayerBuildingEventHandler__sinit: i64 = i64(0)
 let mut LocalPlayerBuildingEventHandler__sv_eventHandler: i64 = i64(0)
 fn LocalPlayerBuildingEventHandler__sget_eventHandler(): i64 {
     LocalPlayerBuildingEventHandler__clinit()
-    return LocalPlayerBuildingEventHandler__sv_eventHandler
+    return jr_rd(LocalPlayerBuildingEventHandler__sv_eventHandler)
 }
 fn LocalPlayerBuildingEventHandler__sset_eventHandler(v: i64): i64 {
     LocalPlayerBuildingEventHandler__clinit()
-    LocalPlayerBuildingEventHandler__sv_eventHandler = v
+    LocalPlayerBuildingEventHandler__sv_eventHandler = jr_rcswap(v, LocalPlayerBuildingEventHandler__sv_eventHandler)
     return v
 }
 fn LocalPlayerBuildingEventHandler__clinit(): i64 {
@@ -30,7 +30,7 @@ fn LocalPlayerBuildingEventHandler__clinit(): i64 {
     }
     LocalPlayerBuildingEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    LocalPlayerBuildingEventHandler__sv_eventHandler = LocalPlayerBuildingEventHandler__new_0()
+    LocalPlayerBuildingEventHandler__sv_eventHandler = jr_rcswap(LocalPlayerBuildingEventHandler__new_0(), LocalPlayerBuildingEventHandler__sv_eventHandler)
     return 0
 }
 fn LocalPlayerBuildingEventHandler__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn LocalPlayerBuildingEventHandler__new_0(): i64 {
     return this
 }
 fn LocalPlayerBuildingEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LocalPlayerBuildingEventHandler__clinit()
-        return LocalPlayerBuildingEventHandler__sget_eventHandler()
+        return jr_fret(LocalPlayerBuildingEventHandler__sget_eventHandler())
 }
 fn LocalPlayerBuildingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -67,8 +69,8 @@ fn LocalPlayerBuildingEventHandler__m_process_2__pOO__xAllBinaryEventObject_Even
         _ = l_buildingEventListenerInterface
         jm_onBuildingEvent_1__hO__xRTSLayerEvent(l_buildingEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

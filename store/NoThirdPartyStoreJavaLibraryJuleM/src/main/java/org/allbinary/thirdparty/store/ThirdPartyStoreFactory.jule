@@ -18,11 +18,11 @@ let mut ThirdPartyStoreFactory__sinit: i64 = i64(0)
 let mut ThirdPartyStoreFactory__sv_instance: i64 = i64(0)
 fn ThirdPartyStoreFactory__sget_instance(): i64 {
     ThirdPartyStoreFactory__clinit()
-    return ThirdPartyStoreFactory__sv_instance
+    return jr_rd(ThirdPartyStoreFactory__sv_instance)
 }
 fn ThirdPartyStoreFactory__sset_instance(v: i64): i64 {
     ThirdPartyStoreFactory__clinit()
-    ThirdPartyStoreFactory__sv_instance = v
+    ThirdPartyStoreFactory__sv_instance = jr_rcswap(v, ThirdPartyStoreFactory__sv_instance)
     return v
 }
 fn ThirdPartyStoreFactory__clinit(): i64 {
@@ -31,15 +31,16 @@ fn ThirdPartyStoreFactory__clinit(): i64 {
     }
     ThirdPartyStoreFactory__sinit = 1
     Object__clinit()
-    ThirdPartyStoreFactory__sv_instance = NoThirdPartyStore__new_0()
+    ThirdPartyStoreFactory__sv_instance = jr_rcswap(NoThirdPartyStore__new_0(), ThirdPartyStoreFactory__sv_instance)
     return 0
 }
 fn ThirdPartyStoreFactory__initFields(this: i64): i64 {
     return 0
 }
 fn ThirdPartyStoreFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ThirdPartyStoreFactory__clinit()
-        return ThirdPartyStoreFactory__sget_instance()
+        return jr_fret(ThirdPartyStoreFactory__sget_instance())
 }
 fn ThirdPartyStoreFactory__init_0(this: i64): i64 {
     Object__init_0(this)

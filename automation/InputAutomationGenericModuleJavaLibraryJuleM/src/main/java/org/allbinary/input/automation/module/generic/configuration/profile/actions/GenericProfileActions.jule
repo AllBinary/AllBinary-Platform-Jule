@@ -19,11 +19,11 @@ let mut GenericProfileActions__sinit: i64 = i64(0)
 let mut GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH: i64 = i64(0)
 fn GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH(): i64 {
     GenericProfileActions__clinit()
-    return GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH
+    return jr_rd(GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH)
 }
 fn GenericProfileActions__sset_DEFAULT_PROFILE_ACTIONS_PATH(v: i64): i64 {
     GenericProfileActions__clinit()
-    GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = v
+    GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_rcswap(v, GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH)
     return v
 }
 fn GenericProfileActions__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GenericProfileActions__clinit(): i64 {
     }
     GenericProfileActions__sinit = 1
     Object__clinit()
-    GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str("actions/"))
+    GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_rcswap(jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str("actions/")), GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH)
     return 0
 }
 fn GenericProfileActions__initFields(this: i64): i64 {
@@ -153,109 +153,114 @@ fn GenericProfileActions__new_b_3(p_genericProfileActionsJPanel: i64, p_fileInpu
     return this
 }
 fn GenericProfileActions__m_init_1__pO__xGenericProfileActionsJPanel(this: i64, p_genericProfileActionsJPanel: i64): i64 {
+    jr_fenterP(0)
     mut l_genericProfileActionsJPanel := i64(p_genericProfileActionsJPanel)
     _ = l_genericProfileActionsJPanel
         jm_setGenericProfileActionsJPanel_1__hO__xGenericProfileActionsJPanel(this, l_genericProfileActionsJPanel)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GenericProfileActions__uset_actionsDefaultListModelHelper(this, DefaultListModelHelper__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setHashMap_1__hO__xHashMap(this, HashMap__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_save_0(this: i64): i64 {
-        mut l_idFile := i64(FileOutputStream__new_1(jr_concat(jr_concat(GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH(), GenericProfileActions__u_getName_0(this)), jgetf__XML(GenericProfileActions__uget_commonFileStrings(this)))))
+    jr_fenterP(0)
+        mut l_idFile := i64(FileOutputStream__new_1(jr_concatF(jr_concat(GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH(), GenericProfileActions__u_getName_0(this)), jgetf__XML(GenericProfileActions__uget_commonFileStrings(this)), 1, 0)))
         _ = l_idFile
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_idOutData := i64(DataOutputStream__new_1(l_idFile))
         _ = l_idOutData
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_writeBytes_1__hS(l_idOutData, XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_getFile_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenter(0)
     mut l_name := i64(p_name)
     _ = l_name
-        mut l_fileName := i64(jr_concat(jr_concat(GenericProfileActions__uget_DEFAULT_PROFILE_ACTIONS_PATH(this), l_name), jgetf__XML(GenericProfileActions__uget_commonFileStrings(this))))
+        mut l_fileName := i64(jr_concatF(jr_concat(GenericProfileActions__uget_DEFAULT_PROFILE_ACTIONS_PATH(this), l_name), jgetf__XML(GenericProfileActions__uget_commonFileStrings(this)), 1, 0))
         _ = l_fileName
-        return File__new_1(l_fileName)
+        return jr_fret(File__new_1(l_fileName))
 }
 fn GenericProfileActions__m_load_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_file := i64(jm_getFile_1__hS(this, GenericProfileActions__u_getName_0(this)))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isFile_0(l_file)) {
             mut l_idFile := i64(FileInputStream__new_1(l_file))
             _ = l_idFile
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_fileInit_1__hO__xFileInputStream(this, l_idFile)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concat(jr_str("No Profile: "), jm_getAbsolutePath_0(l_file)), this, jr_str("Contructor"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_fileInit_1__pO__xFileInputStream(this: i64, p_fileInputStream: i64): i64 {
+    jr_fenterP(0)
     mut l_fileInputStream := i64(p_fileInputStream)
     _ = l_fileInputStream
-        mut l_bytes := i64(jr_newArray(100000))
+        mut l_bytes := i64(jr_newArrayP(100000))
         _ = l_bytes
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_length := i64(jm_read_1__hA__xbyteA(l_fileInputStream, l_bytes))
         _ = l_length
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_data := i64(jr_newString1(l_bytes))
         _ = l_data
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_endIndex := i64(String__m_lastIndexOfChar_1(l_data, 62))
         _ = l_endIndex
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_document := i64(DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0, ji(l_endIndex + 1))))
         _ = l_document
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_nameNodeList := i64(jm_getElementsByTagName_1__hS(l_document, GenericProfileActionsData__sget_NAME()))
         _ = l_nameNodeList
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concat(jr_str("Number Of Profiles Specified: "), jr_strOfLong(jm_getLength_0(l_nameNodeList))), this, jr_str("Contructor"))
+        jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concatF(jr_str("Number Of Profiles Specified: "), jr_strOfLong(jm_getLength_0(l_nameNodeList)), 0, 1), this, jr_str("Contructor"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -294,19 +299,20 @@ _ = jfirst_N81335
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concat(jr_concat(jr_str("Loaded: "), jr_strOfLong(jm_size_0(jm_getHashMap_0(this)))), jr_str(" Configuration Profile Action(s)")), this, jr_str("Contructor"))
+        jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concatF(jr_concatF(jr_str("Loaded: "), jr_strOfLong(jm_size_0(jm_getHashMap_0(this))), 0, 1), jr_str(" Configuration Profile Action(s)"), 1, 0), this, jr_str("Contructor"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_initActions_1__pO__xNodeList(this: i64, p_nodeList: i64): i64 {
+    jr_fenterP(0)
     mut l_nodeList := i64(p_nodeList)
     _ = l_nodeList
         {
@@ -350,94 +356,100 @@ _ = jfirst_N81779
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_getDefaultListModelHelper_0(this: i64): i64 {
-        return GenericProfileActions__uget_actionsDefaultListModelHelper(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileActions__uget_actionsDefaultListModelHelper(this))
 }
 fn GenericProfileActions__m_getAction_1__pS(this: i64, p_string: i64): i64 {
+    jr_fenter(0)
     mut l_string := i64(p_string)
     _ = l_string
-        return jm_get_1__hS(jm_getHashMap_0(this), l_string)
+        return jr_fret(jm_get_1__hS(jm_getHashMap_0(this), l_string))
 }
 fn GenericProfileActions__m_add_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         mut l_genericProfileAction := i64(GenericProfileAction__new_1(l_name))
         _ = l_genericProfileAction
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSO__xString_GenericProfileAction(jm_getHashMap_0(this), jm_getName_0(l_genericProfileAction), l_genericProfileAction)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(jm_getDefaultListModelHelper_0(this), jm_getName_0(l_genericProfileAction))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_save_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_remove_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         jm_remove_1__hS(jm_getHashMap_0(this), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_remove_1__hS(jm_getDefaultListModelHelper_0(this), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_save_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toHashMap()"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn GenericProfileActions__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(jm_createElement_1__hS(l_document, GenericProfileActionsData__sget_NAME()))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_set := i64(jm_keySet_0(jm_getHashMap_0(this)))
         _ = l_set
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_actionNameArray := i64(jm_toArray_0(l_set))
         _ = l_actionNameArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_actionNameArray))
         _ = l_size
@@ -471,52 +483,59 @@ _ = jfirst_N83136
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn GenericProfileActions__m_toXmlDoc_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_document := i64(DomDocumentHelper__s_create_0())
         _ = l_document
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_node := i64(jm_toXmlNode_1__hO__xDocument(this, l_document))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_document, l_node)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_document
+        return jr_fret(l_document)
 }
 fn GenericProfileActions__m_getGenericProfileActionsJPanel_0(this: i64): i64 {
-        return GenericProfileActions__uget_genericProfileActionsJPanel(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileActions__uget_genericProfileActionsJPanel(this))
 }
 fn GenericProfileActions__m_setGenericProfileActionsJPanel_1__pO__xGenericProfileActionsJPanel(this: i64, p_genericProfileActionsJPanel: i64): i64 {
+    jr_fenterP(0)
     mut l_genericProfileActionsJPanel := i64(p_genericProfileActionsJPanel)
     _ = l_genericProfileActionsJPanel
         GenericProfileActions__uset_genericProfileActionsJPanel(this, l_genericProfileActionsJPanel)
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_getHashMap_0(this: i64): i64 {
-        return GenericProfileActions__uget_hashMap(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileActions__uget_hashMap(this))
 }
 fn GenericProfileActions__m_setHashMap_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
+    jr_fenterP(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
         GenericProfileActions__uset_hashMap(this, l_hashMap)
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActions__m_getName_0(this: i64): i64 {
-        return GenericProfileActions__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileActions__uget_name(this))
 }
 fn GenericProfileActions__m_setName_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         GenericProfileActions__uset_name(this, l_name)
-    return 0
+    return jr_fretP(0)
 }
 

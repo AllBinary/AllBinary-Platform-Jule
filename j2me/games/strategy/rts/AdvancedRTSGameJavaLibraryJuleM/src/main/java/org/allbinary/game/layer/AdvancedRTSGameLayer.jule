@@ -15,6 +15,7 @@
 
 // jclass AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInterface
 // jfield AdvancedRTSGameLayer shakeListener vibration duration parentLayer waypointBehaviorBase
+// jprim AdvancedRTSGameLayer duration
 let mut AdvancedRTSGameLayer__sinit: i64 = i64(0)
 fn AdvancedRTSGameLayer__clinit(): i64 {
     if (AdvancedRTSGameLayer__sinit != 0) {
@@ -36,18 +37,19 @@ fn AdvancedRTSGameLayer__initFields(this: i64): i64 {
     return 0
 }
 fn AdvancedRTSGameLayer__s_createSimulated_0(): i64 {
+    jr_fenter(1)
     AdvancedRTSGameLayer__clinit()
         mut l_nullAnimationInterfaceFactoryInterface := i64(NullAnimationFactory__s_getFactoryInstance_0())
         _ = l_nullAnimationInterfaceFactoryInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nullIndexedAnimationInterfaceFactoryInterface := i64(NullIndexedAnimationFactory__s_getFactoryInstance_0())
         _ = l_nullIndexedAnimationInterfaceFactoryInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AdvancedRTSGameLayer__new_18(RemoteInfo__sget_REMOTE_INFO(), NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER(), AdvancedRTSProperties__s_createPropertiesSimulated_0(), jgetf_NULL_GROUP_ARRAY(GroupFactory__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Health__sget_NULL_HEALTH(), NullRTSFormInputFactory__s_getInstance_0(), l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory__s_getFactoryInstance_0(), RectangleFactory__sget_SINGLETON(), 0, 0, TileLayerPositionIntoViewPosition__new_0())
+        return jr_fret(AdvancedRTSGameLayer__new_18(RemoteInfo__sget_REMOTE_INFO(), NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER(), jr_hold(0, AdvancedRTSProperties__s_createPropertiesSimulated_0()), jgetf_NULL_GROUP_ARRAY(GroupFactory__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Health__sget_NULL_HEALTH(), NullRTSFormInputFactory__s_getInstance_0(), l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory__s_getFactoryInstance_0(), RectangleFactory__sget_SINGLETON(), 0, 0, TileLayerPositionIntoViewPosition__new_0()))
 }
 fn AdvancedRTSGameLayer__init_18(this: i64, p_remoteInfo: i64, p_parentLayer: i64, p_advancedRTSProperties: i64, p_groupInterface: i64, p_rootName: i64, p_name: i64, p_healthInterface: i64, p_rtsFormInput: i64, p_animationInterfaceFactoryInterface: i64, p_emptyAnimationInterfaceFactoryInterface: i64, p_baseAnimationInterfaceFactoryInterface: i64, p_buildAnimationInterfaceFactoryInterface: i64, p_verticleBuildAnimationInterfaceFactoryInterface: i64, p_proceduralAnimationInterfaceFactoryInterface: i64, p_rectangle: i64, p_x: i64, p_y: i64, p_viewPosition: i64): i64 {
     mut l_remoteInfo := i64(p_remoteInfo)
@@ -119,19 +121,21 @@ fn AdvancedRTSGameLayer__new_18(p_remoteInfo: i64, p_parentLayer: i64, p_advance
     return this
 }
 fn AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap(this: i64, p_geographicMapInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
         RTSLayer__m_updateWaypointBehavior_1__hO__xBasicGeographicMap(this, l_geographicMapInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setAllBinaryGameLayerManager_1__hU(jm_getWaypoint_0(jm_getWaypointBehavior_0(this)), AdvancedRTSGameLayer__uget_allBinaryGameLayerManagerP(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface(this: i64, p_rtsPlayerLayerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_rtsPlayerLayerInterface := i64(p_rtsPlayerLayerInterface)
     _ = l_rtsPlayerLayerInterface
         mut l_advancedRTSPlayerLayerInterface := i64(l_rtsPlayerLayerInterface)
@@ -139,119 +143,131 @@ fn AdvancedRTSGameLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface(this: 
         if jr_test(jb(jt(jm_isLocalPlayer_0(l_advancedRTSPlayerLayerInterface)) || jt(jb(jm_getGameType_0(l_advancedRTSPlayerLayerInterface) == jgetf_BOT(GameTypeFactory__s_getInstance_0()))))) {
             jm_setVisible_1__hZ(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_setVisible_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_construct_1__pO__xRTSPlayerLayerInterface(this: i64, p_rtsPlayerLayerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_rtsPlayerLayerInterface := i64(p_rtsPlayerLayerInterface)
     _ = l_rtsPlayerLayerInterface
         RTSLayer__m_construct_1__hO__xRTSPlayerLayerInterface(this, l_rtsPlayerLayerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_initVisibility_1__hO__xRTSPlayerLayerInterface(this, l_rtsPlayerLayerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addListenerInterface_1__hU(BuildingEventHandler__s_getInstance_0(), jm_getWaypoint_0(jm_getWaypointBehavior_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_setDestroyed_1__pZ(this: i64, p_destroyed: i64): i64 {
+    jr_fenterP(0)
     mut l_destroyed := i64(p_destroyed)
     _ = l_destroyed
         RTSLayer__m_setDestroyed_1__hZ(this, l_destroyed)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isDestroyed_0(this)) {
             jm_removeListener_1__hU(BuildingEventHandler__s_getInstance_0(), jm_getWaypoint_0(jm_getWaypointBehavior_0(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_removeListener_1__hO(BuildingEventHandler__s_getInstance_0(), this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_addListener_1__hO(DestroyedEventHandler__s_getInstance_0(), this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_destroyAndClear_1__hU(RTSLayerUtil__s_getInstance_0(), jm_getOwnedWaypointList_0(jm_getWaypointBehavior_0(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_getParentLayer_0(this: i64): i64 {
-        return AdvancedRTSGameLayer__uget_parentLayer(this)
+    jr_fenter(0)
+        return jr_fret(AdvancedRTSGameLayer__uget_parentLayer(this))
 }
 fn AdvancedRTSGameLayer__m_setParentLayer_1__pO__xPathFindingLayerInterface(this: i64, p_parentLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_parentLayer := i64(p_parentLayer)
     _ = l_parentLayer
         AdvancedRTSGameLayer__uset_parentLayer(this, l_parentLayer)
-    return 0
+    return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_getWaypointBehavior_0(this: i64): i64 {
-        return AdvancedRTSGameLayer__uget_waypointBehaviorBase(this)
+    jr_fenter(0)
+        return jr_fret(AdvancedRTSGameLayer__uget_waypointBehaviorBase(this))
 }
 fn AdvancedRTSGameLayer__m_setWaypointBehavior_1__pO__xWaypointBehaviorBase(this: i64, p_unitWaypointHelper: i64): i64 {
+    jr_fenterP(0)
     mut l_unitWaypointHelper := i64(p_unitWaypointHelper)
     _ = l_unitWaypointHelper
         AdvancedRTSGameLayer__uset_waypointBehaviorBase(this, l_unitWaypointHelper)
-    return 0
+    return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_getWaypointLogHelper_0(this: i64): i64 {
-        return AdvancedRTSGameLayer__uget_waypointLogHelperP(this)
+    jr_fenter(0)
+        return jr_fret(AdvancedRTSGameLayer__uget_waypointLogHelperP(this))
 }
 fn AdvancedRTSGameLayer__m_getWaypoint2LogHelper_0(this: i64): i64 {
-        return AdvancedRTSGameLayer__uget_waypoint2LogHelperP(this)
+    jr_fenter(0)
+        return jr_fret(AdvancedRTSGameLayer__uget_waypoint2LogHelperP(this))
 }
 fn AdvancedRTSGameLayer__m_getWaypointRunnableLogHelper_0(this: i64): i64 {
-        return AdvancedRTSGameLayer__uget_waypointRunnableLogHelperP(this)
+    jr_fenter(0)
+        return jr_fret(AdvancedRTSGameLayer__uget_waypointRunnableLogHelperP(this))
 }
 fn AdvancedRTSGameLayer__m_shouldAddWaypointFromBuilding_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(AdvancedRTSGameLayer__uget_parentLayer(this) != NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())) {
             mut l_parentAdvancedRTSGameLayer := i64(AdvancedRTSGameLayer__uget_parentLayer(this))
             _ = l_parentAdvancedRTSGameLayer
             if jr_test(jb(jm_getType_0(l_parentAdvancedRTSGameLayer) != 1)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_isWaypointListEmptyOrOnlyTargets_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(jm_getType_0(this) != 1)) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition(this: i64, p_allbinaryLayer: i64, p_cellPosition: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayer := i64(p_allbinaryLayer)
     _ = l_allbinaryLayer
     mut l_cellPosition := i64(p_cellPosition)
@@ -259,212 +275,215 @@ fn AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCe
         mut l_geographicMapCellPosition := i64(jm_getCurrentGeographicMapCellPosition_0(this))
         _ = l_geographicMapCellPosition
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_buildingDirection := i64(jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(GeographicMapDirectionUtil__s_getInstance_0(), l_geographicMapCellPosition, l_cellPosition))
         _ = l_buildingDirection
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_angleInfo := i64(jm_getAngleInfoP_0(jm_getRotationAnimationInterface_0(this)))
         _ = l_angleInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_angle := i64(jm_adjustAngleToFrameAngle_1__hI(FrameUtil__s_getInstance_0(), ji(jm_getAngle_0(l_angleInfo) + 90)))
         _ = l_angle
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameKeyEventFactory := i64(GameKeyEventFactory__s_getInstance_0())
         _ = l_gameKeyEventFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_buildingDirection == jgetf_UP(DirectionFactory__s_getInstance_0()))) {
             jm_buildingAbove_1__hO(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(jb(l_angle > 180)) && jt(jb(l_angle < 360)))) {
                 jm_buildingChaseLeft_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this, l_angle)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_add_1__hU(jm_getGameKeyEventList_0(this), jm_getInstanceForKey_2__hOI(l_gameKeyEventFactory, this, Canvas__sget_LEFT()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(l_angle <= 190)) {
-                    return 1
+                    return jr_fretP(1)
                 }
             } else {
                 jm_buildingChaseRight_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this, l_angle)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_add_1__hU(jm_getGameKeyEventList_0(this), jm_getInstanceForKey_2__hOI(l_gameKeyEventFactory, this, Canvas__sget_RIGHT()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(l_angle >= 170)) {
-                    return 1
+                    return jr_fretP(1)
                 }
             }
         } else if jr_test(jb(l_buildingDirection == jgetf_DOWN(DirectionFactory__s_getInstance_0()))) {
             jm_buildingDown_1__hO(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(jb(l_angle > 180)) && jt(jb(l_angle < 360)))) {
                 jm_buildingChaseLeft_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this, l_angle)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_add_1__hU(jm_getGameKeyEventList_0(this), jm_getInstanceForKey_2__hOI(l_gameKeyEventFactory, this, Canvas__sget_RIGHT()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(l_angle > 315)) {
-                    return 1
+                    return jr_fretP(1)
                 }
             } else {
                 jm_buildingChaseRight_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this, l_angle)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_add_1__hU(jm_getGameKeyEventList_0(this), jm_getInstanceForKey_2__hOI(l_gameKeyEventFactory, this, Canvas__sget_LEFT()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(l_angle < 45)) {
-                    return 1
+                    return jr_fretP(1)
                 }
             }
         } else if jr_test(jb(l_buildingDirection == jgetf_LEFT(DirectionFactory__s_getInstance_0()))) {
             jm_buildingLeft_0(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(jb(l_angle > 90)) && jt(jb(l_angle < 270)))) {
                 jm_buildingChaseDown_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this, l_angle)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_add_1__hU(jm_getGameKeyEventList_0(this), jm_getInstanceForKey_2__hOI(l_gameKeyEventFactory, this, Canvas__sget_LEFT()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(l_angle < 135)) {
-                    return 1
+                    return jr_fretP(1)
                 }
             } else {
                 jm_buildingChaseUp_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this, l_angle)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_add_1__hU(jm_getGameKeyEventList_0(this), jm_getInstanceForKey_2__hOI(l_gameKeyEventFactory, this, Canvas__sget_RIGHT()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(l_angle > 45)) {
-                    return 1
+                    return jr_fretP(1)
                 }
             }
         } else if jr_test(jb(l_buildingDirection == jgetf_RIGHT(DirectionFactory__s_getInstance_0()))) {
             jm_buildingRight_0(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(jb(l_angle > 90)) && jt(jb(l_angle < 270)))) {
                 jm_buildingChaseDown_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this, l_angle)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_add_1__hU(jm_getGameKeyEventList_0(this), jm_getInstanceForKey_2__hOI(l_gameKeyEventFactory, this, Canvas__sget_RIGHT()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(l_angle > 225)) {
-                    return 1
+                    return jr_fretP(1)
                 }
             } else {
                 jm_buildingChaseUp_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this), this, l_angle)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_add_1__hU(jm_getGameKeyEventList_0(this), jm_getInstanceForKey_2__hOI(l_gameKeyEventFactory, this, Canvas__sget_LEFT()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(jt(jb(l_angle < 315)) && jt(jb(l_angle > 180)))) {
-                    return 1
+                    return jr_fretP(1)
                 }
             }
         } else if jexc == 0 {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_getSurroundingGeographicMapCellPositionList_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_geographicMapCompositeInterface := i64(AdvancedRTSGameLayer__uget_allBinaryGameLayerManagerP(this))
         _ = l_geographicMapCompositeInterface
         mut l_geographicMapInterface := i64(jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0))
         _ = l_geographicMapInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_update_1__hO__xBasicGeographicMap(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase(this), l_geographicMapInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getSurroundingGeographicMapCellPositionList_0(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase(this))
+        return jr_fret(jm_getSurroundingGeographicMapCellPositionList_0(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase(this)))
 }
 fn AdvancedRTSGameLayer__m_setSelected_1__pZ(this: i64, p_selected: i64): i64 {
+    jr_fenterP(0)
     mut l_selected := i64(p_selected)
     _ = l_selected
         RTSLayer__m_setSelected_1__hZ(this, l_selected)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(AdvancedRTSGameLayer__uget_debug(this)) {
             if jr_test(l_selected) {
                 AdvancedRTSGameLayer__uset_waypointLogHelperP(this, WaypointSelectedLogHelper__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 AdvancedRTSGameLayer__uset_waypoint2LogHelperP(this, Waypoint2SelectedLogHelper__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 AdvancedRTSGameLayer__uset_waypointRunnableLogHelperP(this, WaypointRunnableSelectedLogHelper__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else {
                 AdvancedRTSGameLayer__uset_waypointLogHelperP(this, WaypointLogHelper__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 AdvancedRTSGameLayer__uset_waypoint2LogHelperP(this, Waypoint2LogHelper__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 AdvancedRTSGameLayer__uset_waypointRunnableLogHelperP(this, WaypointRunnableLogHelper__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AdvancedRTSGameLayer__m_onDestroyed_1__pO__xDestroyedEvent(this: i64, p_destroyedEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_destroyedEvent := i64(p_destroyedEvent)
     _ = l_destroyedEvent
         for {
@@ -496,12 +515,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AdvancedRTSGameLayer__uget_logUtil(this), jgetf_EXCEPTION(AdvancedRTSGameLayer__uget_commonStrings(this)), this, jr_str("onDestroyed"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

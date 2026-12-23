@@ -15,6 +15,7 @@
 
 // jclass HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasInputProcessor implements UpdateMyFontInterface
 // jfield HighScoresCanvasLevelChangeInputProcessor displayInfoSingleton INSTRUCTIONS myFontProcessor anchor fontHeight
+// jprim HighScoresCanvasLevelChangeInputProcessor anchor fontHeight
 let mut HighScoresCanvasLevelChangeInputProcessor__sinit: i64 = i64(0)
 fn HighScoresCanvasLevelChangeInputProcessor__clinit(): i64 {
     if (HighScoresCanvasLevelChangeInputProcessor__sinit != 0) {
@@ -68,47 +69,51 @@ fn HighScoresCanvasLevelChangeInputProcessor__new_1(p_highScoresCanvas: i64): i6
     return this
 }
 fn HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         HighScoresCanvasLevelChangeInputProcessor__uset_fontHeight(this, jm_getHeight_0(l_font))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         HighScoresCanvasLevelChangeInputProcessor__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HighScoresCanvasLevelChangeInputProcessor__m_open_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_addListener_1__hO(GameKeyEventHandler__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HighScoresCanvasLevelChangeInputProcessor__m_close_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_removeListener_1__hO(GameKeyEventHandler__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HighScoresCanvasLevelChangeInputProcessor__m_update_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_list := i64(jm_getGameKeyEventList_0(this))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -154,35 +159,36 @@ _ = jfirst_N80073
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_clear_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(HighScoresCanvasLevelChangeInputProcessor__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_width := i64(jm_getLastWidth_0(HighScoresCanvasLevelChangeInputProcessor__uget_displayInfoSingleton(this)))
         _ = l_width
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_topScoresWidth := i64((jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), HighScoresCanvasLevelChangeInputProcessor__uget_INSTRUCTIONS(this)), 1)))
         _ = l_topScoresWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, HighScoresCanvasLevelChangeInputProcessor__uget_INSTRUCTIONS(this), ji((jishr(l_width, 1)) - l_topScoresWidth), ji(HighScoresCanvasLevelChangeInputProcessor__uget_fontHeight(this) * 2), HighScoresCanvasLevelChangeInputProcessor__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

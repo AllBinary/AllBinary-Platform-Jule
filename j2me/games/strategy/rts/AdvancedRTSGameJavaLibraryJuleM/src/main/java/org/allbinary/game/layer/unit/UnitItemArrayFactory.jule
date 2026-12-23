@@ -19,11 +19,11 @@ let mut UnitItemArrayFactory__sinit: i64 = i64(0)
 let mut UnitItemArrayFactory__sv_ITEMS: i64 = i64(0)
 fn UnitItemArrayFactory__sget_ITEMS(): i64 {
     UnitItemArrayFactory__clinit()
-    return UnitItemArrayFactory__sv_ITEMS
+    return jr_rd(UnitItemArrayFactory__sv_ITEMS)
 }
 fn UnitItemArrayFactory__sset_ITEMS(v: i64): i64 {
     UnitItemArrayFactory__clinit()
-    UnitItemArrayFactory__sv_ITEMS = v
+    UnitItemArrayFactory__sv_ITEMS = jr_rcswap(v, UnitItemArrayFactory__sv_ITEMS)
     return v
 }
 fn UnitItemArrayFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn UnitItemArrayFactory__clinit(): i64 {
     }
     UnitItemArrayFactory__sinit = 1
     Object__clinit()
-    UnitItemArrayFactory__sv_ITEMS = jgetf_CUSTOM_ITEM_ARRAY(CustomItemUtil__s_getInstance_0())
+    UnitItemArrayFactory__sv_ITEMS = jr_rcswap(jgetf_CUSTOM_ITEM_ARRAY(CustomItemUtil__s_getInstance_0()), UnitItemArrayFactory__sv_ITEMS)
     return 0
 }
 fn UnitItemArrayFactory__initFields(this: i64): i64 {
@@ -68,6 +68,7 @@ fn UnitItemArrayFactory__new_1(p_resources: i64): i64 {
     return this
 }
 fn UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterfaceFactoryInterface(this: i64, p_flagResources: i64, p_layerInterfaceFactoryInterface: i64): i64 {
+    jr_fenter(0)
     mut l_flagResources := i64(p_flagResources)
     _ = l_flagResources
     mut l_layerInterfaceFactoryInterface := i64(p_layerInterfaceFactoryInterface)
@@ -77,17 +78,18 @@ fn UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterf
         mut l_index := i64(jm_indexOf_1__hS(l_name, jgetf_SPACE(UnitItemArrayFactory__uget_commonSeps(this))))
         _ = l_index
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_index >= 0)) {
             l_name = jm_substring_1__hI(l_name, l_index)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jm_createNamedFlagItem_3__hOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface(this, l_flagResources, l_name, l_layerInterfaceFactoryInterface)
+        return jr_fret(jm_createNamedFlagItem_3__hOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface(this, l_flagResources, l_name, l_layerInterfaceFactoryInterface))
 }
 fn UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface(this: i64, p_flagResources: i64, p_name: i64, p_layerInterfaceFactoryInterface: i64): i64 {
+    jr_fenter(0)
     mut l_flagResources := i64(p_flagResources)
     _ = l_flagResources
     mut l_name := i64(p_name)
@@ -97,27 +99,30 @@ fn UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO__xFlagGameResources_Strin
         mut l_IMAGE_CACHE := i64(GameFeatureImageCacheFactory__s_getInstance_0())
         _ = l_IMAGE_CACHE
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_image := i64(jm_getWithKey_1__hS(l_IMAGE_CACHE, jgetf_RESOURCE_ICON(l_flagResources)))
         _ = l_image
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_item := i64(LayerInterfaceFactoryImageItem__new_7(l_name, l_image, LcduiImageItem__sget_LAYOUT_DEFAULT(), jgetf_NAME(l_flagResources), UnitItemArrayFactory__uget_basicColor(this), jr_arrayOf([i64(RTSLayerTextAnimation__new_2(jgetf_DRAGGABLE(RTSGameStrings__s_getInstance_0()), l_image))]), l_layerInterfaceFactoryInterface))
         _ = l_item
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_item
+        return jr_fret(l_item)
 }
 fn UnitItemArrayFactory__m_getItems_0(this: i64): i64 {
-        return UnitItemArrayFactory__sget_ITEMS()
+    jr_fenter(0)
+        return jr_fret(UnitItemArrayFactory__sget_ITEMS())
 }
 fn UnitItemArrayFactory__m_getResources_0(this: i64): i64 {
-        return UnitItemArrayFactory__uget_resources(this)
+    jr_fenter(0)
+        return jr_fret(UnitItemArrayFactory__uget_resources(this))
 }
 fn UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources(this: i64, p_basicGameResources: i64): i64 {
+    jr_fenterP(0)
     mut l_basicGameResources := i64(p_basicGameResources)
     _ = l_basicGameResources
         {
@@ -134,7 +139,7 @@ _ = jfirst_N79127
                     break
                 }
             if jr_test(jb(jr_aget(UnitItemArrayFactory__uget_resources(this), l_index) == l_basicGameResources)) {
-                return l_index
+                return jr_fretP(l_index)
             }
             if (jexc != 0) {
     break
@@ -142,8 +147,8 @@ _ = jfirst_N79127
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return (-1)
+        return jr_fretP((-1))
 }
 

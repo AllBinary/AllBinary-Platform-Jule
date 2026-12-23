@@ -15,6 +15,7 @@
 
 // jclass NumberTextFieldItemValidator extends ValidatorBase
 // jfield NumberTextFieldItemValidator textFieldItem min max maxChars
+// jprim NumberTextFieldItemValidator min max maxChars
 let mut NumberTextFieldItemValidator__sinit: i64 = i64(0)
 fn NumberTextFieldItemValidator__clinit(): i64 {
     if (NumberTextFieldItemValidator__sinit != 0) {
@@ -58,30 +59,33 @@ fn NumberTextFieldItemValidator__new_4(p_textFieldItem: i64, p_maxChars: i64, p_
     return this
 }
 fn NumberTextFieldItemValidator__m_isNumberValid_1__pO__xInteger(this: i64, p_value: i64): i64 {
+    jr_fenter(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return jgetf_TRUE(BooleanFactory__s_getInstance_0())
+        return jr_fret(jgetf_TRUE(BooleanFactory__s_getInstance_0()))
 }
 fn NumberTextFieldItemValidator__m_toNumberVector_1__pO__xInteger(this: i64, p_value: i64): i64 {
+    jr_fenter(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return BasicArrayListD__new_0()
+        return jr_fret(BasicArrayListD__new_0())
 }
 fn NumberTextFieldItemValidator__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_result := i64(jgetf_TRUE(BooleanFactory__s_getInstance_0()))
         _ = l_result
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_string := i64(jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this)))
         _ = l_string
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_textLength := i64(jm_length_0(l_string))
         _ = l_textLength
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(l_textLength > 0)) && jt(jb(l_textLength < NumberTextFieldItemValidator__uget_maxChars(this))))) {
             for {
@@ -97,68 +101,69 @@ _ = l_e
                 jexc = 0
                 l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             if jr_test(jb(l_textLength < 1)) {
                 l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jr_test(jb(l_textLength > NumberTextFieldItemValidator__uget_maxChars(this))) {
                 l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_result
+        return jr_fret(l_result)
 }
 fn NumberTextFieldItemValidator__m_toList_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_list := i64(BasicArrayListD__new_0())
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_string := i64(jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this)))
         _ = l_string
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_textLength := i64(jm_length_0(l_string))
         _ = l_textLength
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_label := i64(jm_getLabel_0(NumberTextFieldItemValidator__uget_textFieldItem(this)))
         _ = l_label
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_name := i64(jm_substring_2__hII(l_label, 0, ji(jm_length_0(l_label) - 2)))
         _ = l_name
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_smallIntegerSingletonFactory := i64(SmallIntegerSingletonFactory__s_getInstance_0())
         _ = l_smallIntegerSingletonFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(l_textLength > 0)) && jt(jb(l_textLength < NumberTextFieldItemValidator__uget_maxChars(this))))) {
             for {
@@ -197,43 +202,43 @@ _ = l_e
                 jexc = 0
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), jr_str(" is not a number"))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             if jr_test(jb(l_textLength < 1)) {
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), jr_str(" is to short"))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jr_test(jb(l_textLength > NumberTextFieldItemValidator__uget_maxChars(this))) {
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), jr_str(" is to long"))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 

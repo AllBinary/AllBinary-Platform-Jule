@@ -50,6 +50,7 @@ fn TextItemUserIdentifierVisitor__new_0(): i64 {
     return this
 }
 fn TextItemUserIdentifierVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         mut l_value := i64(l_anyType)
@@ -58,17 +59,17 @@ fn TextItemUserIdentifierVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64)
             mut l_charValue := i64(jm_charAt_1__hI(l_value, 0))
             _ = l_charValue
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
             _ = l_stringValidationUtil
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jm_isNumber_1__hS(l_stringValidationUtil, l_value)) {
-                return jgetf_TRUE(BooleanFactory__s_getInstance_0())
+                return jr_fret(jgetf_TRUE(BooleanFactory__s_getInstance_0()))
             } else if jr_test(jm_isLetter_1__hC(this, l_charValue)) {
-                return jgetf_TRUE(BooleanFactory__s_getInstance_0())
+                return jr_fret(jgetf_TRUE(BooleanFactory__s_getInstance_0()))
             } else if jexc == 0 {
                 for {
                     jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str("Only Letters & Numbers Allowed"))
@@ -84,34 +85,35 @@ _ = l_e
                     mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                     _ = l_commonStrings
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_put_4__hSOSU(TextItemUserIdentifierVisitor__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_VISIT(l_commonStrings), l_e)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return jgetf_FALSE(BooleanFactory__s_getInstance_0())
+                return jr_fret(jgetf_FALSE(BooleanFactory__s_getInstance_0()))
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            return jgetf_FALSE(BooleanFactory__s_getInstance_0())
+            return jr_fret(jgetf_FALSE(BooleanFactory__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TextItemUserIdentifierVisitor__m_isLetter_1__pC(this: i64, p_charValue: i64): i64 {
+    jr_fenterP(0)
     mut l_charValue := i64(p_charValue)
     _ = l_charValue
         mut l_value := i64(l_charValue)
         _ = l_value
-        return jb(jt((jb(jt(jb(l_value > 64)) && jt(jb(l_value < 91))))) || jt((jb(jt(jb(l_value > 96)) && jt(jb(l_value < 123))))))
+        return jr_fretP(jb(jt((jb(jt(jb(l_value > 64)) && jt(jb(l_value < 91))))) || jt((jb(jt(jb(l_value > 96)) && jt(jb(l_value < 123)))))))
 }
 

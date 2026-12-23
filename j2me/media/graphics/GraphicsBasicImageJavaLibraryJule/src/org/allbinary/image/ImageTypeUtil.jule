@@ -19,11 +19,11 @@ let mut ImageTypeUtil__sinit: i64 = i64(0)
 let mut ImageTypeUtil__sv_SINGLETON: i64 = i64(0)
 fn ImageTypeUtil__sget_SINGLETON(): i64 {
     ImageTypeUtil__clinit()
-    return ImageTypeUtil__sv_SINGLETON
+    return jr_rd(ImageTypeUtil__sv_SINGLETON)
 }
 fn ImageTypeUtil__sset_SINGLETON(v: i64): i64 {
     ImageTypeUtil__clinit()
-    ImageTypeUtil__sv_SINGLETON = v
+    ImageTypeUtil__sv_SINGLETON = jr_rcswap(v, ImageTypeUtil__sv_SINGLETON)
     return v
 }
 fn ImageTypeUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ImageTypeUtil__clinit(): i64 {
     }
     ImageTypeUtil__sinit = 1
     Object__clinit()
-    ImageTypeUtil__sv_SINGLETON = ImageTypeUtil__new_0()
+    ImageTypeUtil__sv_SINGLETON = jr_rcswap(ImageTypeUtil__new_0(), ImageTypeUtil__sv_SINGLETON)
     return 0
 }
 fn ImageTypeUtil__initFields(this: i64): i64 {
@@ -85,11 +85,12 @@ fn ImageTypeUtil__new_0(): i64 {
     return this
 }
 fn ImageTypeUtil__m_isSupported_1__pS(this: i64, p_mediaFileType: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaFileType := i64(p_mediaFileType)
     _ = l_mediaFileType
         l_mediaFileType = jm_toLowerCase_0(l_mediaFileType)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(ji(jm_size_0(ImageTypeUtil__uget_list(this)) - 1))
@@ -110,7 +111,7 @@ _ = jfirst_N66657
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(l_mediaFileType, l_name) == 0)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -118,12 +119,13 @@ _ = jfirst_N66657
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn ImageTypeUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageTypeUtil__clinit()
-        return ImageTypeUtil__sget_SINGLETON()
+        return jr_fret(ImageTypeUtil__sget_SINGLETON())
 }
 

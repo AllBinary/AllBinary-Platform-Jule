@@ -73,17 +73,19 @@ fn OrderStatusEmail__new_2(p_abeClientInformation: i64, p_orderHistory: i64): i6
     return this
 }
 fn OrderStatusEmail__m_process_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_notifyStoreAdmin_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_notifyUser_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderStatusEmail__m_notifyStoreAdmin_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil(this), jr_str("Order Email"), this, jr_str("emailStoreAdmin"))
@@ -94,12 +96,12 @@ fn OrderStatusEmail__m_notifyStoreAdmin_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_adminEmailSubject := i64(jr_concat(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt")))
+            mut l_adminEmailSubject := i64(jr_concatF(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt"), 1, 0))
             _ = l_adminEmailSubject
             if (jexc != 0) {
     break
     }
-            mut l_adminEmailTextBody := i64(jr_concat(jr_concat(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: ")), jm_getUserName_0(OrderStatusEmail__uget_user(this))))
+            mut l_adminEmailTextBody := i64(jr_concatF(jr_concatF(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: "), 1, 0), jm_getUserName_0(OrderStatusEmail__uget_user(this)), 1, 0))
             _ = l_adminEmailTextBody
             if (jexc != 0) {
     break
@@ -156,19 +158,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(OrderStatusEmail__uget_logUtil(this), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this)), this, jr_str("emailAdmin"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderStatusEmail__m_notifyUser_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil(this), jr_str("Email User"), this, jr_str("notifyUser()"))
@@ -179,12 +182,12 @@ fn OrderStatusEmail__m_notifyUser_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_subject := i64(jr_concat(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt")))
+            mut l_subject := i64(jr_concatF(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt"), 1, 0))
             _ = l_subject
             if (jexc != 0) {
     break
     }
-            mut l_textBody := i64(jr_concat(jr_concat(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: ")), jm_getUserName_0(OrderStatusEmail__uget_user(this))))
+            mut l_textBody := i64(jr_concatF(jr_concatF(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: "), 1, 0), jm_getUserName_0(OrderStatusEmail__uget_user(this)), 1, 0))
             _ = l_textBody
             if (jexc != 0) {
     break
@@ -222,20 +225,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(OrderStatusEmail__uget_logUtil(this), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this)), this, jr_str("notifyUser"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

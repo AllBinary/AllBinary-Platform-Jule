@@ -15,6 +15,7 @@
 
 // jclass LogoValidation extends Validation implements DomNodeInterface
 // jfield LogoValidation logUtil logoFileItem logoAbPath logoFile isFile
+// jprim LogoValidation isFile
 let mut LogoValidation__sinit: i64 = i64(0)
 fn LogoValidation__clinit(): i64 {
     if (LogoValidation__sinit != 0) {
@@ -107,58 +108,60 @@ fn LogoValidation__new_b_1(p_hashMap: i64): i64 {
     return this
 }
 fn LogoValidation__m_getFormData_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
+    jr_fenterP(1)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
         LogoValidation__uset_logoFileItem(this, jm_get_1__hS(l_hashMap, jgetf_IMAGE(LogoData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         LogoValidation__uset_logoAbPath(this, AbPath__new_2(jm_get_1__hS(l_hashMap, jgetf_IMAGEPATH(LogoData__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(LogoValidation__uget_logoFileItem(this) != 0)) {
             LogoValidation__uset_logoFile(this, jm_generateFileName_1__hS(HttpRequestUtil__s_getInstance_0(), jm_getName_0(LogoValidation__uget_logoFileItem(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("HashMap: "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(l_hashMap))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("\x0aLogoFileName: "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, LogoValidation__uget_logoFile(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_putF_3__hSOS(LogoValidation__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("getFormData()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LogoValidation__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_valid := i64(Boolean__s_valueOf_1__hZ(1))
             _ = l_valid
@@ -189,12 +192,12 @@ fn LogoValidation__m_isValid_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                mut jret_N74870 := i64(Boolean__s_valueOf_1__hZ(0))
-_ = jret_N74870
+                mut jret_N74873 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N74873
 if (jexc != 0) {
     break
     }
-return jret_N74870
+return jr_fret(jret_N74873)
             }
             if (jexc != 0) {
     break
@@ -209,31 +212,31 @@ return jret_N74870
                 if (jexc != 0) {
     break
     }
-                mut jret_N75115 := i64(Boolean__s_valueOf_1__hZ(0))
-_ = jret_N75115
+                mut jret_N75118 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N75118
 if (jexc != 0) {
     break
     }
-return jret_N75115
+return jr_fret(jret_N75118)
             }
             if (jexc != 0) {
     break
     }
             if jr_test(LogoValidation__uget_isFile(this)) {
                 if jr_test(jb(LogoValidation__uget_logoFileItem(this) == 0)) {
-                    mut jret_N75186 := i64(Boolean__s_valueOf_1__hZ(0))
-_ = jret_N75186
+                    mut jret_N75189 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N75189
 if (jexc != 0) {
     break
     }
-return jret_N75186
+return jr_fret(jret_N75189)
                 }
                 if (jexc != 0) {
     break
     }
                 if jr_test(jb(jt(jb(jm_getSize_0(LogoValidation__uget_logoFileItem(this)) > jgetf_MAXIMAGEFILESIZE(l_fileData))) || jt(jb(jm_getSize_0(LogoValidation__uget_logoFileItem(this)) < jgetf_MINIMAGEFILESIZE(l_fileData))))) {
                     if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                        jm_putF_3__hSOS(LogoValidation__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Image File Is Not The Right Size. "), jr_strOfLong(jgetf_MINIMAGEFILESIZE(l_fileData))), jr_str("< > ")), jr_strOfLong(jgetf_MAXIMAGEFILESIZE(l_fileData))), this, jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)))
+                        jm_putF_3__hSOS(LogoValidation__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_str("Image File Is Not The Right Size. "), jr_strOfLong(jgetf_MINIMAGEFILESIZE(l_fileData)), 0, 1), jr_str("< > "), 1, 0), jr_strOfLong(jgetf_MAXIMAGEFILESIZE(l_fileData)), 1, 1), this, jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)))
                         if (jexc != 0) {
     break
     }
@@ -241,12 +244,12 @@ return jret_N75186
                     if (jexc != 0) {
     break
     }
-                    mut jret_N75479 := i64(Boolean__s_valueOf_1__hZ(0))
-_ = jret_N75479
+                    mut jret_N75482 := i64(Boolean__s_valueOf_1__hZ(0))
+_ = jret_N75482
 if (jexc != 0) {
     break
     }
-return jret_N75479
+return jr_fret(jret_N75482)
                 }
                 if (jexc != 0) {
     break
@@ -264,7 +267,7 @@ return jret_N75479
             if (jexc != 0) {
     break
     }
-            return l_valid
+            return jr_fret(l_valid)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -273,22 +276,23 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(LogoValidation__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogoValidation__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -297,12 +301,12 @@ fn LogoValidation__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut jret_N75933 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N75933
+            mut jret_N75939 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N75939
 if (jexc != 0) {
     break
     }
-return jret_N75933
+return jr_fret(jret_N75939)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -311,107 +315,112 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(LogoValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogoValidation__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn LogoValidation__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn LogoValidation__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_IMAGE(LogoData__s_getInstance_0()), jgetf_EMPTY_STRING(l_stringUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(LogoValidation__uget_logoFile(this) != 0)) {
             jm_put_2__hSS(l_hashMap, jgetf_IMAGEPATH(LogoData__s_getInstance_0()), jm_toString_0(LogoValidation__uget_logoAbPath(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_2__hSS(l_hashMap, jgetf_IMAGEFILENAME(LogoData__s_getInstance_0()), LogoValidation__uget_logoFile(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_put_2__hSN(l_hashMap, jgetf_IMAGEPATH(LogoData__s_getInstance_0()), 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_2__hSS(l_hashMap, jgetf_IMAGEFILENAME(LogoData__s_getInstance_0()), LogoValidation__uget_logoFile(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn LogoValidation__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_hashMap := i64(jm_toHashMap_0(this))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jgetf_NAME(LogoData__s_getInstance_0()), l_hashMap)
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jgetf_NAME(LogoData__s_getInstance_0()), l_hashMap))
 }
 fn LogoValidation__m_processLogoFile_0(this: i64): i64 {
+    jr_fenterP(2)
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("Processing logoFile: "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(LogoValidation__uget_logoAbPath(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, LogoValidation__uget_logoFile(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_putF_3__hSOS(LogoValidation__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("processLogoFile()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_saveFiles_1__hO(LogoImageFileUtil__new_2(LogoValidation__uget_logoAbPath(this), LogoValidation__uget_logoFile(this)), LogoValidation__uget_logoFileItem(this))
+        jm_saveFiles_1__hO(jr_hold(1, LogoImageFileUtil__new_2(LogoValidation__uget_logoAbPath(this), LogoValidation__uget_logoFile(this))), LogoValidation__uget_logoFileItem(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

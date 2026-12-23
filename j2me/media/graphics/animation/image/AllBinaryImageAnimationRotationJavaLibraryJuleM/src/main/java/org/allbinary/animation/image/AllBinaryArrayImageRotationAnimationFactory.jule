@@ -15,6 +15,7 @@
 
 // jclass AllBinaryArrayImageRotationAnimationFactory extends BaseImageAnimationFactory
 // jfield AllBinaryArrayImageRotationAnimationFactory imageArray angleIncrement
+// jprim AllBinaryArrayImageRotationAnimationFactory angleIncrement
 let mut AllBinaryArrayImageRotationAnimationFactory__sinit: i64 = i64(0)
 fn AllBinaryArrayImageRotationAnimationFactory__clinit(): i64 {
     if (AllBinaryArrayImageRotationAnimationFactory__sinit != 0) {
@@ -32,6 +33,7 @@ fn AllBinaryArrayImageRotationAnimationFactory__initFields(this: i64): i64 {
     return 0
 }
 fn AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII(p_image: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenter(0)
     AllBinaryArrayImageRotationAnimationFactory__clinit()
     mut l_image := i64(p_image)
     _ = l_image
@@ -42,15 +44,16 @@ fn AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII(p_image:
         mut l_arrayImageRotationAnimationFactory := i64(AllBinaryArrayImageRotationAnimationFactory__new_5(l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), jidiv(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0())), AnimationBehaviorFactory__s_getInstance_0()))
         _ = l_arrayImageRotationAnimationFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_initDXY_2__hII(l_arrayImageRotationAnimationFactory, l_dx, l_dy)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_arrayImageRotationAnimationFactory
+        return jr_fret(l_arrayImageRotationAnimationFactory)
 }
 fn AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII(p_image: i64, p_dx: i64, p_dy: i64, p_angleIncrement: i64): i64 {
+    jr_fenter(0)
     AllBinaryArrayImageRotationAnimationFactory__clinit()
     mut l_image := i64(p_image)
     _ = l_image
@@ -63,13 +66,13 @@ fn AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII(p_imag
         mut l_arrayImageRotationAnimationFactory := i64(AllBinaryArrayImageRotationAnimationFactory__new_5(l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), l_angleIncrement, AnimationBehaviorFactory__s_getInstance_0()))
         _ = l_arrayImageRotationAnimationFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_initDXY_2__hII(l_arrayImageRotationAnimationFactory, l_dx, l_dy)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_arrayImageRotationAnimationFactory
+        return jr_fret(l_arrayImageRotationAnimationFactory)
 }
 fn AllBinaryArrayImageRotationAnimationFactory__init_5(this: i64, p_image: i64, p_width: i64, p_height: i64, p_angleIncrement: i64, p_animationBehaviorFactory: i64): i64 {
     mut l_image := i64(p_image)
@@ -105,13 +108,15 @@ fn AllBinaryArrayImageRotationAnimationFactory__new_5(p_image: i64, p_width: i64
     return this
 }
 fn AllBinaryArrayImageRotationAnimationFactory__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setImageArray_1__hU(this, jm_generate_3__hUII(ImageToRotationImageArrayUtil__s_getInstance_0(), jm_getImage_0(this), jm_getAngleIncrement_0(this), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryArrayImageRotationAnimationFactory__m_initDXY_2__pII(this: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(0)
     mut l_dx := i64(p_dx)
     _ = l_dx
     mut l_dy := i64(p_dy)
@@ -120,22 +125,23 @@ fn AllBinaryArrayImageRotationAnimationFactory__m_initDXY_2__pII(this: i64, p_dx
         jsetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this), l_dy)
         jsetf_originalDx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this), l_dx)
         jsetf_originalDy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this), l_dy)
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         mut l_scaledImageArray := i64(jr_newArray(jr_alen(AllBinaryArrayImageRotationAnimationFactory__uget_imageArray(this))))
         _ = l_scaledImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_scaledImageArray))
         _ = l_size
         mut l_image := i64(jm_getImage_0(this))
         _ = l_image
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -157,29 +163,31 @@ _ = jfirst_N74501
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)) || jt(jb(jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)))) {
             jm_processAdjust_1__hO(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return AdjustedImageArrayRotationAnimation__new_6(l_scaledImageArray, AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0(this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory(this)))
+            return jr_fret(AdjustedImageArrayRotationAnimation__new_6(l_scaledImageArray, AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0(this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory(this))))
         } else if jexc == 0 {
-            return ImageArrayRotationAnimation__new_4(l_scaledImageArray, AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0(this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory(this)))
+            return jr_fret(ImageArrayRotationAnimation__new_4(l_scaledImageArray, AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0(this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory(this))))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AllBinaryArrayImageRotationAnimationFactory__m_setImageArray_1__pA__xImageA(this: i64, p_imageArray: i64): i64 {
+    jr_fenterP(0)
     mut l_imageArray := i64(p_imageArray)
     _ = l_imageArray
         AllBinaryArrayImageRotationAnimationFactory__uset_imageArray(this, l_imageArray)
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryArrayImageRotationAnimationFactory__m_getAngleIncrement_0(this: i64): i64 {
-        return AllBinaryArrayImageRotationAnimationFactory__uget_angleIncrement(this)
+    jr_fenterP(0)
+        return jr_fretP(AllBinaryArrayImageRotationAnimationFactory__uget_angleIncrement(this))
 }
 

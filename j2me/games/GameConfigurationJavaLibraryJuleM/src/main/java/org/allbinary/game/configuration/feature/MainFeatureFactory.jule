@@ -19,11 +19,11 @@ let mut MainFeatureFactory__sinit: i64 = i64(0)
 let mut MainFeatureFactory__sv_instance: i64 = i64(0)
 fn MainFeatureFactory__sget_instance(): i64 {
     MainFeatureFactory__clinit()
-    return MainFeatureFactory__sv_instance
+    return jr_rd(MainFeatureFactory__sv_instance)
 }
 fn MainFeatureFactory__sset_instance(v: i64): i64 {
     MainFeatureFactory__clinit()
-    MainFeatureFactory__sv_instance = v
+    MainFeatureFactory__sv_instance = jr_rcswap(v, MainFeatureFactory__sv_instance)
     return v
 }
 fn MainFeatureFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn MainFeatureFactory__clinit(): i64 {
     }
     MainFeatureFactory__sinit = 1
     Object__clinit()
-    MainFeatureFactory__sv_instance = MainFeatureFactory__new_0()
+    MainFeatureFactory__sv_instance = jr_rcswap(MainFeatureFactory__new_0(), MainFeatureFactory__sv_instance)
     return 0
 }
 fn MainFeatureFactory__initFields(this: i64): i64 {
@@ -76,7 +76,8 @@ fn MainFeatureFactory__new_0(): i64 {
     return this
 }
 fn MainFeatureFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MainFeatureFactory__clinit()
-        return MainFeatureFactory__sget_instance()
+        return jr_fret(MainFeatureFactory__sget_instance())
 }
 

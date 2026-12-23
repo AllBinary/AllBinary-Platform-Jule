@@ -15,6 +15,7 @@
 
 // jclass MultipartRequestParams extends RequestParams
 // jfield MultipartRequestParams logUtil special
+// jprim MultipartRequestParams special
 let mut MultipartRequestParams__sinit: i64 = i64(0)
 fn MultipartRequestParams__clinit(): i64 {
     if (MultipartRequestParams__sinit != 0) {
@@ -84,10 +85,12 @@ fn MultipartRequestParams__new_b_1(p_pageContext: i64): i64 {
     return this
 }
 fn MultipartRequestParams__m_setSpecial_0(this: i64): i64 {
+    jr_fenterP(0)
         MultipartRequestParams__uset_special(this, 1)
-    return 0
+    return jr_fretP(0)
 }
 fn MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest(this: i64, p_request: i64): i64 {
+    jr_fenterP(0)
     mut l_request := i64(p_request)
     _ = l_request
         for {
@@ -103,7 +106,7 @@ fn MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest(
     }
             if jr_test(jb(l_multipartRequestList != 0)) {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
-                    jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil(this), jr_concat(jr_str("FileItem List Size: "), jr_strOfLong(jm_size_0(l_multipartRequestList))), this, jr_str("processMultipartRequest()"))
+                    jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil(this), jr_concatF(jr_str("FileItem List Size: "), jr_strOfLong(jm_size_0(l_multipartRequestList)), 0, 1), this, jr_str("processMultipartRequest()"))
                     if (jexc != 0) {
     break
     }
@@ -187,15 +190,15 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil(this), jr_str("Using Normal RequestParams"), this, jr_str("processMultipartRequest()"))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             RequestParams__m_setMap_1__hU(this, jm_getParameterMap_0(l_request))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -204,31 +207,32 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUESTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil(this), jr_str("Should Not Occur"), this, jr_str("processMultipartRequest()"))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             RequestParams__m_setMap_1__hU(this, jm_getParameterMap_0(l_request))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultipartRequestParams__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(MultipartRequestParams__uget_special(this)) {
-            return jm_getMap_0(this)
+            return jr_fret(jm_getMap_0(this))
         } else if jexc == 0 {
-            return RequestParams__m_toHashMap_0(this)
+            return jr_fret(RequestParams__m_toHashMap_0(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

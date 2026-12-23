@@ -18,11 +18,11 @@ let mut VertexAttributePointerOpenGLProcessor__sinit: i64 = i64(0)
 let mut VertexAttributePointerOpenGLProcessor__sv_instance: i64 = i64(0)
 fn VertexAttributePointerOpenGLProcessor__sget_instance(): i64 {
     VertexAttributePointerOpenGLProcessor__clinit()
-    return VertexAttributePointerOpenGLProcessor__sv_instance
+    return jr_rd(VertexAttributePointerOpenGLProcessor__sv_instance)
 }
 fn VertexAttributePointerOpenGLProcessor__sset_instance(v: i64): i64 {
     VertexAttributePointerOpenGLProcessor__clinit()
-    VertexAttributePointerOpenGLProcessor__sv_instance = v
+    VertexAttributePointerOpenGLProcessor__sv_instance = jr_rcswap(v, VertexAttributePointerOpenGLProcessor__sv_instance)
     return v
 }
 fn VertexAttributePointerOpenGLProcessor__clinit(): i64 {
@@ -31,15 +31,16 @@ fn VertexAttributePointerOpenGLProcessor__clinit(): i64 {
     }
     VertexAttributePointerOpenGLProcessor__sinit = 1
     ObjectThreedOpenGLProcessor__clinit()
-    VertexAttributePointerOpenGLProcessor__sv_instance = VertexAttributePointerOpenGLProcessor__new_0()
+    VertexAttributePointerOpenGLProcessor__sv_instance = jr_rcswap(VertexAttributePointerOpenGLProcessor__new_0(), VertexAttributePointerOpenGLProcessor__sv_instance)
     return 0
 }
 fn VertexAttributePointerOpenGLProcessor__initFields(this: i64): i64 {
     return 0
 }
 fn VertexAttributePointerOpenGLProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     VertexAttributePointerOpenGLProcessor__clinit()
-        return VertexAttributePointerOpenGLProcessor__sget_instance()
+        return jr_fret(VertexAttributePointerOpenGLProcessor__sget_instance())
 }
 fn VertexAttributePointerOpenGLProcessor__init_0(this: i64): i64 {
     ObjectThreedOpenGLProcessor__init_0(this)
@@ -60,14 +61,15 @@ fn VertexAttributePointerOpenGLProcessor__new_0(): i64 {
     return this
 }
 fn VertexAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any(this: i64, p_gl: i64, p_anyType: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

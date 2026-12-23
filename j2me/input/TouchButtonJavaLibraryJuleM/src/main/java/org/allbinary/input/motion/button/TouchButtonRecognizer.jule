@@ -84,34 +84,36 @@ fn TouchButtonRecognizer__new_0(): i64 {
     return this
 }
 fn TouchButtonRecognizer__m_processRelease_2__pOI__xTouchButtonInput_int(this: i64, p_touchButtonInput: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
     mut l_deviceId := i64(p_deviceId)
     _ = l_deviceId
         jm_release_2__hOI__xTouchButtonInput_int(TouchButtonRecognizer__uget_releaseHelper(this), l_touchButtonInput, l_deviceId)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameKeyEvent := i64(jm_getGameKeyEvent_0(l_touchButtonInput))
         _ = l_gameKeyEvent
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_fireEvent_1__hO__xGameKeyEvent(TouchButtonRecognizer__uget_upGameKeyEventHandler(this), l_gameKeyEvent)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(TouchButtonRecognizer__uget_upGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_remove_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton(this), l_touchButtonInput)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -123,18 +125,18 @@ fn TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII(this: i64, p_x: i64,
         if jr_test(jm_contains_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton(this), l_touchButtonInput)) {
             TouchButtonRecognizer__uset_lastPressedTouchButtonInput(this, jgetf_NONE(BasicTouchInputFactory__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_processRelease_2__hOI__xTouchButtonInput_int(this, l_touchButtonInput, l_deviceId)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
             mut l_list := i64(jm_getList_0(TouchButtonFactory__s_getInstance_0()))
             _ = l_list
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_rectangle := i64(0)
             _ = l_rectangle
@@ -176,7 +178,7 @@ _ = jfirst_N70838
                     if (jexc != 0) {
     break
     }
-                    return 1
+                    return jr_fretP(1)
                 }
                 if (jexc != 0) {
     break
@@ -184,15 +186,16 @@ _ = jfirst_N70838
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII(this: i64, p_x: i64, p_y: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -202,7 +205,7 @@ fn TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII(this: i64, p_x: i64, p
         mut l_list := i64(jm_getList_0(TouchButtonFactory__s_getInstance_0()))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_rectangle := i64(0)
         _ = l_rectangle
@@ -270,7 +273,7 @@ _ = jfirst_N71653
                 if (jexc != 0) {
     break
     }
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -278,8 +281,8 @@ _ = jfirst_N71653
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 

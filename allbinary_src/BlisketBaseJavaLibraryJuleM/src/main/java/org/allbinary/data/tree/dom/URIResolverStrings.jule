@@ -19,11 +19,11 @@ let mut URIResolverStrings__sinit: i64 = i64(0)
 let mut URIResolverStrings__sv_instance: i64 = i64(0)
 fn URIResolverStrings__sget_instance(): i64 {
     URIResolverStrings__clinit()
-    return URIResolverStrings__sv_instance
+    return jr_rd(URIResolverStrings__sv_instance)
 }
 fn URIResolverStrings__sset_instance(v: i64): i64 {
     URIResolverStrings__clinit()
-    URIResolverStrings__sv_instance = v
+    URIResolverStrings__sv_instance = jr_rcswap(v, URIResolverStrings__sv_instance)
     return v
 }
 fn URIResolverStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn URIResolverStrings__clinit(): i64 {
     }
     URIResolverStrings__sinit = 1
     Object__clinit()
-    URIResolverStrings__sv_instance = URIResolverStrings__new_0()
+    URIResolverStrings__sv_instance = jr_rcswap(URIResolverStrings__new_0(), URIResolverStrings__sv_instance)
     return 0
 }
 fn URIResolverStrings__initFields(this: i64): i64 {
@@ -88,7 +88,8 @@ fn URIResolverStrings__new_0(): i64 {
     return this
 }
 fn URIResolverStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     URIResolverStrings__clinit()
-        return URIResolverStrings__sget_instance()
+        return jr_fret(URIResolverStrings__sget_instance())
 }
 

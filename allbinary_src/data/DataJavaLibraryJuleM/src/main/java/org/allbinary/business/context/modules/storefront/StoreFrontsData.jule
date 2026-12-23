@@ -19,11 +19,11 @@ let mut StoreFrontsData__sinit: i64 = i64(0)
 let mut StoreFrontsData__sv_instance: i64 = i64(0)
 fn StoreFrontsData__sget_instance(): i64 {
     StoreFrontsData__clinit()
-    return StoreFrontsData__sv_instance
+    return jr_rd(StoreFrontsData__sv_instance)
 }
 fn StoreFrontsData__sset_instance(v: i64): i64 {
     StoreFrontsData__clinit()
-    StoreFrontsData__sv_instance = v
+    StoreFrontsData__sv_instance = jr_rcswap(v, StoreFrontsData__sv_instance)
     return v
 }
 fn StoreFrontsData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn StoreFrontsData__clinit(): i64 {
     }
     StoreFrontsData__sinit = 1
     Object__clinit()
-    StoreFrontsData__sv_instance = StoreFrontsData__new_0()
+    StoreFrontsData__sv_instance = jr_rcswap(StoreFrontsData__new_0(), StoreFrontsData__sv_instance)
     return 0
 }
 fn StoreFrontsData__initFields(this: i64): i64 {
@@ -84,7 +84,8 @@ fn StoreFrontsData__new_0(): i64 {
     return this
 }
 fn StoreFrontsData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StoreFrontsData__clinit()
-        return StoreFrontsData__sget_instance()
+        return jr_fret(StoreFrontsData__sget_instance())
 }
 

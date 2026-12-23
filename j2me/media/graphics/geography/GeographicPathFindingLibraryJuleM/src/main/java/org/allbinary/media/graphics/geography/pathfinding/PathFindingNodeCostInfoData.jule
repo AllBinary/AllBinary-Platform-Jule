@@ -15,15 +15,16 @@
 
 // jclass PathFindingNodeCostInfoData extends Object
 // jfield PathFindingNodeCostInfoData MAX_TOTAL_COST MAX_NODE_COST
+// jprim PathFindingNodeCostInfoData MAX_TOTAL_COST MAX_NODE_COST
 let mut PathFindingNodeCostInfoData__sinit: i64 = i64(0)
 let mut PathFindingNodeCostInfoData__sv_instance: i64 = i64(0)
 fn PathFindingNodeCostInfoData__sget_instance(): i64 {
     PathFindingNodeCostInfoData__clinit()
-    return PathFindingNodeCostInfoData__sv_instance
+    return jr_rd(PathFindingNodeCostInfoData__sv_instance)
 }
 fn PathFindingNodeCostInfoData__sset_instance(v: i64): i64 {
     PathFindingNodeCostInfoData__clinit()
-    PathFindingNodeCostInfoData__sv_instance = v
+    PathFindingNodeCostInfoData__sv_instance = jr_rcswap(v, PathFindingNodeCostInfoData__sv_instance)
     return v
 }
 fn PathFindingNodeCostInfoData__clinit(): i64 {
@@ -32,7 +33,7 @@ fn PathFindingNodeCostInfoData__clinit(): i64 {
     }
     PathFindingNodeCostInfoData__sinit = 1
     Object__clinit()
-    PathFindingNodeCostInfoData__sv_instance = PathFindingNodeCostInfoData__new_0()
+    PathFindingNodeCostInfoData__sv_instance = jr_rcswap(PathFindingNodeCostInfoData__new_0(), PathFindingNodeCostInfoData__sv_instance)
     return 0
 }
 fn PathFindingNodeCostInfoData__initFields(this: i64): i64 {
@@ -47,8 +48,9 @@ fn PathFindingNodeCostInfoData__initFields(this: i64): i64 {
     return 0
 }
 fn PathFindingNodeCostInfoData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PathFindingNodeCostInfoData__clinit()
-        return PathFindingNodeCostInfoData__sget_instance()
+        return jr_fret(PathFindingNodeCostInfoData__sget_instance())
 }
 fn PathFindingNodeCostInfoData__init_0(this: i64): i64 {
     Object__init_0(this)

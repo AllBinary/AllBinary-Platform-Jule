@@ -19,11 +19,11 @@ let mut AndroidMediaPlayerWrapper__sinit: i64 = i64(0)
 let mut AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER: i64 = i64(0)
 fn AndroidMediaPlayerWrapper__sget_NULL_ANDROID_MEDIA_PLAYER_WRAPPER(): i64 {
     AndroidMediaPlayerWrapper__clinit()
-    return AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER
+    return jr_rd(AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER)
 }
 fn AndroidMediaPlayerWrapper__sset_NULL_ANDROID_MEDIA_PLAYER_WRAPPER(v: i64): i64 {
     AndroidMediaPlayerWrapper__clinit()
-    AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER = v
+    AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER = jr_rcswap(v, AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER)
     return v
 }
 fn AndroidMediaPlayerWrapper__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AndroidMediaPlayerWrapper__clinit(): i64 {
     }
     AndroidMediaPlayerWrapper__sinit = 1
     BasicPlayer__clinit()
-    AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER = AndroidMediaPlayerWrapper__s_createPlayerWrapper_0()
+    AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER = jr_rcswap(AndroidMediaPlayerWrapper__s_createPlayerWrapper_0(), AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER)
     return 0
 }
 fn AndroidMediaPlayerWrapper__initFields(this: i64): i64 {
@@ -47,6 +47,7 @@ fn AndroidMediaPlayerWrapper__initFields(this: i64): i64 {
     return 0
 }
 fn AndroidMediaPlayerWrapper__s_createPlayerWrapper_0(): i64 {
+    jr_fenter(0)
     AndroidMediaPlayerWrapper__clinit()
         for {
             mut jret_N73348 := i64(AndroidMediaPlayerWrapper__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
@@ -54,7 +55,7 @@ _ = jret_N73348
 if (jexc != 0) {
     break
     }
-return jret_N73348
+return jr_fret(jret_N73348)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -62,13 +63,13 @@ _ = l_e
             jexc = 0
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AndroidMediaPlayerWrapper__init_1(this: i64, p_resource: i64): i64 {
     mut l_resource := i64(p_resource)
@@ -140,56 +141,61 @@ fn AndroidMediaPlayerWrapper__new_1(p_resource: i64): i64 {
     return this
 }
 fn AndroidMediaPlayerWrapper__m_setLoopCount_1__pI(this: i64, p_count: i64): i64 {
+    jr_fenterP(0)
     mut l_count := i64(p_count)
     _ = l_count
         BasicPlayer__m_setLoopCount_1__hI(this, l_count)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jb(AndroidMediaPlayerWrapper__uget_mediaPlayer(this) != NullAndroidCanvas__sget_NULL_MEDIA_PLAYER())) && jt(jb(AndroidMediaPlayerWrapper__uget_mediaPlayer(this) != 0)))) {
             if jr_test(jb(l_count == 0)) {
                 jm_setLooping_1__hZ(AndroidMediaPlayerWrapper__uget_mediaPlayer(this), 0)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO__xPlayerListener(this: i64, p_playerListener: i64): i64 {
+    jr_fenterP(0)
     mut l_playerListener := i64(p_playerListener)
     _ = l_playerListener
         BasicPlayer__m_addPlayerListener_1__hO__xPlayerListener(this, l_playerListener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO__xPlayerListener(this: i64, p_playerListener: i64): i64 {
+    jr_fenterP(0)
     mut l_playerListener := i64(p_playerListener)
     _ = l_playerListener
         BasicPlayer__m_removePlayerListener_1__hO__xPlayerListener(this, l_playerListener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_getState_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jm_isPlaying_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this))) {
-            return Player__sget_STARTED()
+            return jr_fretP(Player__sget_STARTED())
         } else if jexc == 0 {
-            return Player__sget_PREFETCHED()
+            return jr_fretP(Player__sget_PREFETCHED())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_close_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_release_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this))
             if (jexc != 0) {
@@ -204,15 +210,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AndroidMediaPlayerWrapper__uget_logUtil(this), jgetf_EXCEPTION(AndroidMediaPlayerWrapper__uget_commonStrings(this)), this, jgetf_CLOSE(AndroidMediaPlayerWrapper__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_start_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             if jr_test(jm_isPlaying_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this))) {
                 jm_pause_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this))
@@ -243,15 +250,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AndroidMediaPlayerWrapper__uget_logUtil(this), jgetf_EXCEPTION(AndroidMediaPlayerWrapper__uget_commonStrings(this)), this, jgetf_START_METHOD_NAME(AndroidMediaPlayerWrapper__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_stop_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_stop_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this))
             if (jexc != 0) {
@@ -273,25 +281,26 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AndroidMediaPlayerWrapper__uget_logUtil(this), jgetf_EXCEPTION(AndroidMediaPlayerWrapper__uget_commonStrings(this)), this, jr_str("stop"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_update_1__pS(this: i64, p_event: i64): i64 {
+    jr_fenterP(0)
     mut l_event := i64(p_event)
     _ = l_event
         jm_putF_3__hSOS(AndroidMediaPlayerWrapper__uget_logUtil(this), jr_concat(jr_str("LineEvent: "), l_event), this, jgetf_UPDATE(AndroidMediaPlayerWrapper__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(AndroidMediaPlayerWrapper__uget_listenersList(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -318,31 +327,35 @@ _ = jfirst_N75608
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_setVolume_2__pII(this: i64, p_leftVolume: i64, p_rightVolume: i64): i64 {
+    jr_fenterP(0)
     mut l_leftVolume := i64(p_leftVolume)
     _ = l_leftVolume
     mut l_rightVolume := i64(p_rightVolume)
     _ = l_rightVolume
         jm_setVolume_2__hDD(AndroidMediaPlayerWrapper__uget_mediaPlayer(this), jd2f(jd(jf((jd2f(jl2d(l_leftVolume)))) / jf(jd(100.0)))), jd2f(jd(jf((jd2f(jl2d(l_rightVolume)))) / jf(jd(100.0)))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_getDuration_0(this: i64): i64 {
-        return jm_getDuration_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getDuration_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this)))
 }
 fn AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO__xMediaPlayer(this: i64, p_mediaPlayer: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaPlayer := i64(p_mediaPlayer)
     _ = l_mediaPlayer
         AndroidMediaPlayerWrapper__uset_mediaPlayer(this, l_mediaPlayer)
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidMediaPlayerWrapper__m_getMediaPlayer_0(this: i64): i64 {
-        return AndroidMediaPlayerWrapper__uget_mediaPlayer(this)
+    jr_fenter(0)
+        return jr_fret(AndroidMediaPlayerWrapper__uget_mediaPlayer(this))
 }
 

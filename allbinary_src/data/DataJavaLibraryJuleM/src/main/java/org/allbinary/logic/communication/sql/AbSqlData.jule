@@ -18,21 +18,21 @@ let mut AbSqlData__sinit: i64 = i64(0)
 let mut AbSqlData__sv_ANYSINGLECHARACTERMATCH: i64 = i64(0)
 fn AbSqlData__sget_ANYSINGLECHARACTERMATCH(): i64 {
     AbSqlData__clinit()
-    return AbSqlData__sv_ANYSINGLECHARACTERMATCH
+    return jr_rd(AbSqlData__sv_ANYSINGLECHARACTERMATCH)
 }
 fn AbSqlData__sset_ANYSINGLECHARACTERMATCH(v: i64): i64 {
     AbSqlData__clinit()
-    AbSqlData__sv_ANYSINGLECHARACTERMATCH = v
+    AbSqlData__sv_ANYSINGLECHARACTERMATCH = jr_rcswap(v, AbSqlData__sv_ANYSINGLECHARACTERMATCH)
     return v
 }
 let mut AbSqlData__sv_ANYMULTICHARACTERMATCH: i64 = i64(0)
 fn AbSqlData__sget_ANYMULTICHARACTERMATCH(): i64 {
     AbSqlData__clinit()
-    return AbSqlData__sv_ANYMULTICHARACTERMATCH
+    return jr_rd(AbSqlData__sv_ANYMULTICHARACTERMATCH)
 }
 fn AbSqlData__sset_ANYMULTICHARACTERMATCH(v: i64): i64 {
     AbSqlData__clinit()
-    AbSqlData__sv_ANYMULTICHARACTERMATCH = v
+    AbSqlData__sv_ANYMULTICHARACTERMATCH = jr_rcswap(v, AbSqlData__sv_ANYMULTICHARACTERMATCH)
     return v
 }
 let mut AbSqlData__sv_MAXNUM: i64 = i64(0)
@@ -81,8 +81,8 @@ fn AbSqlData__clinit(): i64 {
     }
     AbSqlData__sinit = 1
     Object__clinit()
-    AbSqlData__sv_ANYSINGLECHARACTERMATCH = jr_str("_")
-    AbSqlData__sv_ANYMULTICHARACTERMATCH = jr_str("%")
+    AbSqlData__sv_ANYSINGLECHARACTERMATCH = jr_rcswap(jr_str("_"), AbSqlData__sv_ANYSINGLECHARACTERMATCH)
+    AbSqlData__sv_ANYMULTICHARACTERMATCH = jr_rcswap(jr_str("%"), AbSqlData__sv_ANYMULTICHARACTERMATCH)
     AbSqlData__sv_MAXNUM = 19
     AbSqlData__sv_MINSTRING = 1
     AbSqlData__sv_MAXSTRING = 255

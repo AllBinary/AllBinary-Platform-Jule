@@ -18,11 +18,11 @@ let mut FullScreenUtil__sinit: i64 = i64(0)
 let mut FullScreenUtil__sv_instance: i64 = i64(0)
 fn FullScreenUtil__sget_instance(): i64 {
     FullScreenUtil__clinit()
-    return FullScreenUtil__sv_instance
+    return jr_rd(FullScreenUtil__sv_instance)
 }
 fn FullScreenUtil__sset_instance(v: i64): i64 {
     FullScreenUtil__clinit()
-    FullScreenUtil__sv_instance = v
+    FullScreenUtil__sv_instance = jr_rcswap(v, FullScreenUtil__sv_instance)
     return v
 }
 fn FullScreenUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn FullScreenUtil__clinit(): i64 {
     }
     FullScreenUtil__sinit = 1
     Object__clinit()
-    FullScreenUtil__sv_instance = FullScreenUtil__new_0()
+    FullScreenUtil__sv_instance = jr_rcswap(FullScreenUtil__new_0(), FullScreenUtil__sv_instance)
     return 0
 }
 fn FullScreenUtil__initFields(this: i64): i64 {
@@ -55,29 +55,34 @@ fn FullScreenUtil__new_0(): i64 {
     return this
 }
 fn FullScreenUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FullScreenUtil__clinit()
-        return FullScreenUtil__sget_instance()
+        return jr_fret(FullScreenUtil__sget_instance())
 }
 fn FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener(this: i64, p_fullScreenInterface: i64, p_commandListener: i64): i64 {
+    jr_fenterP(0)
     mut l_fullScreenInterface := i64(p_fullScreenInterface)
     _ = l_fullScreenInterface
     mut l_commandListener := i64(p_commandListener)
     _ = l_commandListener
-    return 0
+    return jr_fretP(0)
 }
 fn FullScreenUtil__m_init_1__pO__xCanvas(this: i64, p_fullScreenInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_fullScreenInterface := i64(p_fullScreenInterface)
     _ = l_fullScreenInterface
-    return 0
+    return jr_fretP(0)
 }
 fn FullScreenUtil__m_isScreenChange_1__pZ(this: i64, p_isFullScreen: i64): i64 {
+    jr_fenterP(0)
     mut l_isFullScreen := i64(p_isFullScreen)
     _ = l_isFullScreen
-        return 0
+        return jr_fretP(0)
 }
 fn FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas(this: i64, p_fullScreenInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_fullScreenInterface := i64(p_fullScreenInterface)
     _ = l_fullScreenInterface
-        return jm_isScreenChange_1__hZ(this, jm_isFullScreenMode_0(l_fullScreenInterface))
+        return jr_fretP(jm_isScreenChange_1__hZ(this, jm_isFullScreenMode_0(l_fullScreenInterface)))
 }
 

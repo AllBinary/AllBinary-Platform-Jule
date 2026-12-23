@@ -57,70 +57,74 @@ fn CompositeGroup__new_1(p_groupInterface: i64): i64 {
     return this
 }
 fn CompositeGroup__m_clear_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(CompositeGroup__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CompositeGroup__m_add_1__pO__xGroup(this: i64, p_groupInterface: i64): i64 {
+    jr_fenterP(1)
     mut l_groupInterface := i64(p_groupInterface)
     _ = l_groupInterface
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_groupCommonFactory := i64(GroupCommonFactory__s_getInstance_0())
         _ = l_groupCommonFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_ADDING_LABEL(l_groupCommonFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(l_groupInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_TO_LABEL(l_groupCommonFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), CompositeGroup__uget_groupInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(CompositeGroup__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_ADD(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO__xGroup(CompositeGroup__uget_list(this), l_groupInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CompositeGroup__m_isInGroup_1__pO__xGroup(this: i64, p_groupInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_groupInterface := i64(p_groupInterface)
     _ = l_groupInterface
         if jr_test(jm_contains_1__hO__xGroup(CompositeGroup__uget_list(this), l_groupInterface)) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CompositeGroup__m_getGroup_0(this: i64): i64 {
-        return CompositeGroup__uget_groupInterface(this)
+    jr_fenter(0)
+        return jr_fret(CompositeGroup__uget_groupInterface(this))
 }
 

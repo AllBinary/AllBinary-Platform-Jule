@@ -19,11 +19,11 @@ let mut TaxFactory__sinit: i64 = i64(0)
 let mut TaxFactory__sv_instance: i64 = i64(0)
 fn TaxFactory__sget_instance(): i64 {
     TaxFactory__clinit()
-    return TaxFactory__sv_instance
+    return jr_rd(TaxFactory__sv_instance)
 }
 fn TaxFactory__sset_instance(v: i64): i64 {
     TaxFactory__clinit()
-    TaxFactory__sv_instance = v
+    TaxFactory__sv_instance = jr_rcswap(v, TaxFactory__sv_instance)
     return v
 }
 fn TaxFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TaxFactory__clinit(): i64 {
     }
     TaxFactory__sinit = 1
     Object__clinit()
-    TaxFactory__sv_instance = TaxFactory__new_0()
+    TaxFactory__sv_instance = jr_rcswap(TaxFactory__new_0(), TaxFactory__sv_instance)
     return 0
 }
 fn TaxFactory__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn TaxFactory__initFields(this: i64): i64 {
     return 0
 }
 fn TaxFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TaxFactory__clinit()
-        return TaxFactory__sget_instance()
+        return jr_fret(TaxFactory__sget_instance())
 }
 fn TaxFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -73,82 +74,83 @@ fn TaxFactory__new_0(): i64 {
     return this
 }
 fn TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface(this: i64, p_abeClientInformation: i64, p_storeFrontInterface: i64): i64 {
+    jr_fenter(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_storeFrontInterface := i64(p_storeFrontInterface)
     _ = l_storeFrontInterface
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFrontInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("generic"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("taxes"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_abPath := i64(AbPath__new_2(jm_toString_0(l_stringBuffer), TaxFactory__uget_TAXATIONFILENAME(this)))
         _ = l_abPath
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformInfoObjectConfigData := i64(TransformInfoObjectConfigData__s_getInstance_0())
         _ = l_transformInfoObjectConfigData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_data := i64(jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(l_transformInfoObjectConfigData), jgetf_ENCRYPTED_EXTENSION(l_transformInfoObjectConfigData)), l_abPath))
         _ = l_data
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_document := i64(DomDocumentHelper__s_create_1__hS(l_data))
         _ = l_document
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_taxNameNodeList := i64(jm_getElementsByTagName_1__hS(l_document, TaxData__sget_NAME()))
         _ = l_taxNameNodeList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74249 := true
-_ = jfirst_N74249
+            mut jfirst_N74252 := true
+_ = jfirst_N74252
             for {
-                if (!jfirst_N74249) {
+                if (!jfirst_N74252) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74249 = false
+                jfirst_N74252 = false
                 if (!jr_test(jb(l_index < jm_getLength_0(l_taxNameNodeList)))) {
                     break
                 }
@@ -174,7 +176,7 @@ _ = jfirst_N74249
                     if (jexc != 0) {
     break
     }
-                    return jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className)
+                    return jr_fret(jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className))
                 } else {
                     if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0()))) {
                         jm_putF_3__hSOS(TaxFactory__uget_logUtil(this), jr_str("Class Node Null"), this, jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this)))
@@ -200,8 +202,8 @@ _ = jfirst_N74249
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return SimpleStateTaxModule__new_0()
+        return jr_fret(SimpleStateTaxModule__new_0())
 }
 

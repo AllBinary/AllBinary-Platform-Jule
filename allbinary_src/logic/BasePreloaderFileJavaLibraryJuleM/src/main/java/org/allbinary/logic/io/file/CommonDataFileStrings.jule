@@ -19,11 +19,11 @@ let mut CommonDataFileStrings__sinit: i64 = i64(0)
 let mut CommonDataFileStrings__sv_instance: i64 = i64(0)
 fn CommonDataFileStrings__sget_instance(): i64 {
     CommonDataFileStrings__clinit()
-    return CommonDataFileStrings__sv_instance
+    return jr_rd(CommonDataFileStrings__sv_instance)
 }
 fn CommonDataFileStrings__sset_instance(v: i64): i64 {
     CommonDataFileStrings__clinit()
-    CommonDataFileStrings__sv_instance = v
+    CommonDataFileStrings__sv_instance = jr_rcswap(v, CommonDataFileStrings__sv_instance)
     return v
 }
 fn CommonDataFileStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CommonDataFileStrings__clinit(): i64 {
     }
     CommonDataFileStrings__sinit = 1
     Object__clinit()
-    CommonDataFileStrings__sv_instance = CommonDataFileStrings__new_0()
+    CommonDataFileStrings__sv_instance = jr_rcswap(CommonDataFileStrings__new_0(), CommonDataFileStrings__sv_instance)
     return 0
 }
 fn CommonDataFileStrings__initFields(this: i64): i64 {
@@ -812,7 +812,8 @@ fn CommonDataFileStrings__new_0(): i64 {
     return this
 }
 fn CommonDataFileStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CommonDataFileStrings__clinit()
-        return CommonDataFileStrings__sget_instance()
+        return jr_fret(CommonDataFileStrings__sget_instance())
 }
 

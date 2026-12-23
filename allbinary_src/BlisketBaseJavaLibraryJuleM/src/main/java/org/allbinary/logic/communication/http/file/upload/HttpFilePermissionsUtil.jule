@@ -18,11 +18,11 @@ let mut HttpFilePermissionsUtil__sinit: i64 = i64(0)
 let mut HttpFilePermissionsUtil__sv_instance: i64 = i64(0)
 fn HttpFilePermissionsUtil__sget_instance(): i64 {
     HttpFilePermissionsUtil__clinit()
-    return HttpFilePermissionsUtil__sv_instance
+    return jr_rd(HttpFilePermissionsUtil__sv_instance)
 }
 fn HttpFilePermissionsUtil__sset_instance(v: i64): i64 {
     HttpFilePermissionsUtil__clinit()
-    HttpFilePermissionsUtil__sv_instance = v
+    HttpFilePermissionsUtil__sv_instance = jr_rcswap(v, HttpFilePermissionsUtil__sv_instance)
     return v
 }
 fn HttpFilePermissionsUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn HttpFilePermissionsUtil__clinit(): i64 {
     }
     HttpFilePermissionsUtil__sinit = 1
     Object__clinit()
-    HttpFilePermissionsUtil__sv_instance = HttpFilePermissionsUtil__new_0()
+    HttpFilePermissionsUtil__sv_instance = jr_rcswap(HttpFilePermissionsUtil__new_0(), HttpFilePermissionsUtil__sv_instance)
     return 0
 }
 fn HttpFilePermissionsUtil__initFields(this: i64): i64 {
@@ -55,26 +55,28 @@ fn HttpFilePermissionsUtil__new_0(): i64 {
     return this
 }
 fn HttpFilePermissionsUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HttpFilePermissionsUtil__clinit()
-        return HttpFilePermissionsUtil__sget_instance()
+        return jr_fret(HttpFilePermissionsUtil__sget_instance())
 }
 fn HttpFilePermissionsUtil__m_create_1__pO__xAbPath(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         mut l_file := i64(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_path))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_isFile_0(l_file))) {
             jm_createNewFile_0(l_file)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

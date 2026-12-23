@@ -56,6 +56,7 @@ fn BasketView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn BasketView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(1)
     mut l_document := i64(p_document)
     _ = l_document
         for {
@@ -96,13 +97,13 @@ fn BasketView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77486 := true
-_ = jfirst_N77486
+                mut jfirst_N77487 := true
+_ = jfirst_N77487
                 for {
-                    if (!jfirst_N77486) {
+                    if (!jfirst_N77487) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77486 = false
+                    jfirst_N77487 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -141,7 +142,7 @@ _ = jfirst_N77486
                     if (jexc != 0) {
     break
     }
-                    mut l_itemTotal := i64(Money__new_1(l_itemPrice))
+                    mut l_itemTotal := i64(jr_hold(0, Money__new_1(l_itemPrice)))
                     _ = l_itemTotal
                     if (jexc != 0) {
     break
@@ -224,7 +225,7 @@ _ = jfirst_N77486
             if (jexc != 0) {
     break
     }
-            return l_basketNode
+            return jr_fret(l_basketNode)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -233,41 +234,43 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasketView__uget_logUtil(this), jgetf_FAILURE(BasketView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasketView__m_addDomNodeInterfaces_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_addDomNodeInterface_1__hO__xDomNodeInterface(this, this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasketView__m_view_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             jm_addDomNodeInterfaces_0(this)
             if (jexc != 0) {
     break
     }
-            mut jret_N79245 := i64(HttpStoreComponentView__m_view_0(this))
-_ = jret_N79245
+            mut jret_N79248 := i64(HttpStoreComponentView__m_view_0(this))
+_ = jret_N79248
 if (jexc != 0) {
     break
     }
-return jret_N79245
+return jr_fret(jret_N79248)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -276,20 +279,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasketView__uget_logUtil(this), jgetf_EXCEPTION(BasketView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

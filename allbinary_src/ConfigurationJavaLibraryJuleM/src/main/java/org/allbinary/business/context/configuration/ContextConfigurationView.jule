@@ -92,25 +92,27 @@ fn ContextConfigurationView__new_b_1(p_contextConfigurationInterface: i64): i64 
     return this
 }
 fn ContextConfigurationView__m_getContextConfigurationInterface_0(this: i64): i64 {
-        return ContextConfigurationView__uget_contextConfigurationInterface(this)
+    jr_fenter(0)
+        return jr_fret(ContextConfigurationView__uget_contextConfigurationInterface(this))
 }
 fn ContextConfigurationView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(1)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(jm_createElement_1__hS(l_document, jgetf_NAME(ContextConfigurationData__s_getInstance_0())))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_emailServerConfigurationView := i64(EmailServerConfigurationView__new_1(jm_getEmailServerConfigurationInterface_0(jm_getContextConfigurationInterface_0(this))))
+        mut l_emailServerConfigurationView := i64(jr_hold(0, EmailServerConfigurationView__new_1(jm_getEmailServerConfigurationInterface_0(jm_getContextConfigurationInterface_0(this)))))
         _ = l_emailServerConfigurationView
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(l_emailServerConfigurationView, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

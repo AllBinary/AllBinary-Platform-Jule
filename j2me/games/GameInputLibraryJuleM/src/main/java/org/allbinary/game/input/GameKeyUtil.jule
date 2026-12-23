@@ -18,11 +18,11 @@ let mut GameKeyUtil__sinit: i64 = i64(0)
 let mut GameKeyUtil__sv_instance: i64 = i64(0)
 fn GameKeyUtil__sget_instance(): i64 {
     GameKeyUtil__clinit()
-    return GameKeyUtil__sv_instance
+    return jr_rd(GameKeyUtil__sv_instance)
 }
 fn GameKeyUtil__sset_instance(v: i64): i64 {
     GameKeyUtil__clinit()
-    GameKeyUtil__sv_instance = v
+    GameKeyUtil__sv_instance = jr_rcswap(v, GameKeyUtil__sv_instance)
     return v
 }
 fn GameKeyUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GameKeyUtil__clinit(): i64 {
     }
     GameKeyUtil__sinit = 1
     Object__clinit()
-    GameKeyUtil__sv_instance = GameKeyUtil__new_0()
+    GameKeyUtil__sv_instance = jr_rcswap(GameKeyUtil__new_0(), GameKeyUtil__sv_instance)
     return 0
 }
 fn GameKeyUtil__initFields(this: i64): i64 {
@@ -55,20 +55,22 @@ fn GameKeyUtil__new_0(): i64 {
     return this
 }
 fn GameKeyUtil__m_isDirectionKey_1__pI(this: i64, p_key: i64): i64 {
+    jr_fenterP(0)
     mut l_key := i64(p_key)
     _ = l_key
         if jr_test(jb(jt(jb(jt(jb(jt(jb(l_key == Canvas__sget_UP())) || jt(jb(l_key == Canvas__sget_DOWN())))) || jt(jb(l_key == Canvas__sget_LEFT())))) || jt(jb(l_key == Canvas__sget_RIGHT())))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameKeyUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameKeyUtil__clinit()
-        return GameKeyUtil__sget_instance()
+        return jr_fret(GameKeyUtil__sget_instance())
 }
 

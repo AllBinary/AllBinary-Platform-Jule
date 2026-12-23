@@ -15,6 +15,7 @@
 
 // jclass HealthBarAnimation extends Animation
 // jfield HealthBarAnimation basicColorFactory x2 thickness location allbinaryLayer
+// jprim HealthBarAnimation x2 thickness location
 let mut HealthBarAnimation__sinit: i64 = i64(0)
 fn HealthBarAnimation__clinit(): i64 {
     if (HealthBarAnimation__sinit != 0) {
@@ -80,58 +81,60 @@ fn HealthBarAnimation__new_2(p_layerInterface: i64, p_location: i64): i64 {
     return this
 }
 fn HealthBarAnimation__m_onHealthChange_1__pI(this: i64, p_newX2: i64): i64 {
+    jr_fenterP(0)
     mut l_newX2 := i64(p_newX2)
     _ = l_newX2
         HealthBarAnimation__uset_x2(this, l_newX2)
         mut l_quarter := i64((jishr(jm_getWidth_0(HealthBarAnimation__uget_allbinaryLayer(this)), 2)))
         _ = l_quarter
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(HealthBarAnimation__uget_x2(this) > ji(l_quarter * 3))) {
             HealthBarAnimation__uset_basicColor(this, jgetf_GREEN(HealthBarAnimation__uget_basicColorFactory(this)))
             HealthBarAnimation__uset_colorP(this, jm_intValue_0(HealthBarAnimation__uget_basicColor(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(HealthBarAnimation__uget_x2(this) > ji(l_quarter * 2))) {
             HealthBarAnimation__uset_basicColor(this, jgetf_YELLOW(HealthBarAnimation__uget_basicColorFactory(this)))
             HealthBarAnimation__uset_colorP(this, jm_intValue_0(HealthBarAnimation__uget_basicColor(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(HealthBarAnimation__uget_x2(this) > l_quarter)) {
             HealthBarAnimation__uset_basicColor(this, jgetf_ORANGE(HealthBarAnimation__uget_basicColorFactory(this)))
             HealthBarAnimation__uset_colorP(this, jm_intValue_0(HealthBarAnimation__uget_basicColor(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             HealthBarAnimation__uset_basicColor(this, jgetf_RED(HealthBarAnimation__uget_basicColorFactory(this)))
             HealthBarAnimation__uset_colorP(this, jm_intValue_0(HealthBarAnimation__uget_basicColor(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HealthBarAnimation__m_getY_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_basicHudFactory := i64(BasicHudFactory__s_getInstance_0())
         _ = l_basicHudFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(HealthBarAnimation__uget_location(this) == jgetf_TOPLEFT(l_basicHudFactory))) {
-            return ji(jm_getY_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(this))) - 4)
+            return jr_fretP(ji(jm_getY_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(this))) - 4))
         } else if jr_test(jb(HealthBarAnimation__uget_location(this) == jgetf_BOTTOMLEFT(l_basicHudFactory))) {
-            return ji(jm_getY2_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(this))) + 4)
+            return jr_fretP(ji(jm_getY2_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(this))) + 4))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return (-1)
+        return jr_fretP((-1))
 }
 

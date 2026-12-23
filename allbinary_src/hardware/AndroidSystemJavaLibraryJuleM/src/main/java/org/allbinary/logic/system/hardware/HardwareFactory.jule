@@ -19,11 +19,11 @@ let mut HardwareFactory__sinit: i64 = i64(0)
 let mut HardwareFactory__sv_instance: i64 = i64(0)
 fn HardwareFactory__sget_instance(): i64 {
     HardwareFactory__clinit()
-    return HardwareFactory__sv_instance
+    return jr_rd(HardwareFactory__sv_instance)
 }
 fn HardwareFactory__sset_instance(v: i64): i64 {
     HardwareFactory__clinit()
-    HardwareFactory__sv_instance = v
+    HardwareFactory__sv_instance = jr_rcswap(v, HardwareFactory__sv_instance)
     return v
 }
 fn HardwareFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HardwareFactory__clinit(): i64 {
     }
     HardwareFactory__sinit = 1
     Object__clinit()
-    HardwareFactory__sv_instance = HardwareFactory__new_0()
+    HardwareFactory__sv_instance = jr_rcswap(HardwareFactory__new_0(), HardwareFactory__sv_instance)
     return 0
 }
 fn HardwareFactory__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn HardwareFactory__initFields(this: i64): i64 {
     return 0
 }
 fn HardwareFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HardwareFactory__clinit()
-        return HardwareFactory__sget_instance()
+        return jr_fret(HardwareFactory__sget_instance())
 }
 fn HardwareFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +70,7 @@ fn HardwareFactory__new_0(): i64 {
     return this
 }
 fn HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: i64, p_os: i64): i64 {
+    jr_fenter(0)
     mut l_os := i64(p_os)
     _ = l_os
         for {
@@ -83,14 +85,14 @@ _ = jret_N68933
 if (jexc != 0) {
     break
     }
-return jret_N68933
+return jr_fret(jret_N68933)
             } else if jr_test(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0)) {
                 mut jret_N68909 := i64(AndroidHardware__new_0())
 _ = jret_N68909
 if (jexc != 0) {
     break
     }
-return jret_N68909
+return jr_fret(jret_N68909)
             }
             if (jexc != 0) {
     break
@@ -108,17 +110,17 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(HardwareFactory__uget_logUtil(this), jr_str("Ignoring Exception Returning NoHardware"), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return NoHardware__new_0()
+            return jr_fret(NoHardware__new_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -55,44 +55,50 @@ fn BufferedImageFrameCacheable__new_2(p_bufferedImage: i64, p_frame: i64): i64 {
     return this
 }
 fn BufferedImageFrameCacheable__m_getKey_0(this: i64): i64 {
-        return BufferedImageFrameCacheable__uget_frame(this)
+    jr_fenter(0)
+        return jr_fret(BufferedImageFrameCacheable__uget_frame(this))
 }
 fn BufferedImageFrameCacheable__m_getBufferedImage_0(this: i64): i64 {
-        return BufferedImageFrameCacheable__uget_bufferedImage(this)
+    jr_fenter(0)
+        return jr_fret(BufferedImageFrameCacheable__uget_bufferedImage(this))
 }
 fn BufferedImageFrameCacheable__m_setBufferedImage_1__pO__xBufferedImage(this: i64, p_bufferedImage: i64): i64 {
+    jr_fenterP(0)
     mut l_bufferedImage := i64(p_bufferedImage)
     _ = l_bufferedImage
         BufferedImageFrameCacheable__uset_bufferedImage(this, l_bufferedImage)
-    return 0
+    return jr_fretP(0)
 }
 fn BufferedImageFrameCacheable__m_getFrame_0(this: i64): i64 {
-        return BufferedImageFrameCacheable__uget_frame(this)
+    jr_fenter(0)
+        return jr_fret(BufferedImageFrameCacheable__uget_frame(this))
 }
 fn BufferedImageFrameCacheable__m_setFrame_1__pO__xLong(this: i64, p_frame: i64): i64 {
+    jr_fenterP(0)
     mut l_frame := i64(p_frame)
     _ = l_frame
         BufferedImageFrameCacheable__uset_frame(this, l_frame)
-    return 0
+    return jr_fretP(0)
 }
 fn BufferedImageFrameCacheable__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_classNameOf(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Frame: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendlong_1__hL(l_stringBuffer, jm_longValue_0(jm_getFrame_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

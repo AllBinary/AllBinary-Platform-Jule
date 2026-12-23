@@ -90,202 +90,229 @@ fn Order__new_6(p_storeName: i64, p_basket: i64, p_id: i64, p_shippingType: i64,
     return this
 }
 fn Order__m_isIdValid_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jb(jt(jb(jt(jb(jt(jb(jm_getId_0(this) == 0)) || jt(jb(jm_compareTo_1__hS(jm_getId_0(this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0)))) || jt(jb(jm_length_0(jm_getId_0(this)) > OrderHistoryData__sget_MAXIDLEN())))) || jt(jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), jm_getId_0(this)))))) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Boolean__s_valueOf_1__hZ(1)
+        return jr_fret(Boolean__s_valueOf_1__hZ(1))
 }
 fn Order__m_isValid_0(this: i64): i64 {
-        return Boolean__s_valueOf_1__hZ(1)
+    jr_fenter(0)
+        return jr_fret(Boolean__s_valueOf_1__hZ(1))
 }
 fn Order__m_getIdValidationInfo_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_EMPTY_STRING := i64(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         _ = l_EMPTY_STRING
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(jt(jb(jt(jb(jm_getId_0(this) == 0)) || jt(jb(jm_compareTo_1__hS(jm_getId_0(this), l_EMPTY_STRING) == 0)))) || jt(jb(jm_length_0(jm_getId_0(this)) > OrderHistoryData__sget_MAXIDLEN())))) || jt(jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), jm_getId_0(this)))))) {
-            return jr_concat(jr_concat(jr_str("Please enter a valid order Id < "), jr_strOfLong(OrderHistoryData__sget_MAXIDLEN())), jr_str(" digits in length.<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_str("Please enter a valid order Id < "), jr_strOfLong(OrderHistoryData__sget_MAXIDLEN()), 0, 1), jr_str(" digits in length.<br>"), 1, 0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_EMPTY_STRING
+        return jr_fret(l_EMPTY_STRING)
 }
 fn Order__m_setShippingMethod_1__pS(this: i64, p_shippingType: i64): i64 {
+    jr_fenterP(0)
     mut l_shippingType := i64(p_shippingType)
     _ = l_shippingType
         Order__uset_shippingType(this, l_shippingType)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_setPaymentMethod_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         Order__uset_paymentMethod(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_setSpecial_1__pS(this: i64, p_special: i64): i64 {
+    jr_fenterP(0)
     mut l_special := i64(p_special)
     _ = l_special
         Order__uset_special(this, l_special)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_setId_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         Order__uset_id(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_setStoreName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         Order__uset_storeName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_setUserComments_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         Order__uset_userComment(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_setUserCancelComments_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         Order__uset_userCancelComment(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_setStoreComments_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         Order__uset_storeComment(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_setStoreCancelComments_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         Order__uset_storeCancelComment(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn Order__m_getBasket_0(this: i64): i64 {
-        return Order__uget_basket(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_basket(this))
 }
 fn Order__m_getShippingMethod_0(this: i64): i64 {
-        return Order__uget_shippingType(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_shippingType(this))
 }
 fn Order__m_getPaymentMethod_0(this: i64): i64 {
-        return Order__uget_paymentMethod(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_paymentMethod(this))
 }
 fn Order__m_getSpecial_0(this: i64): i64 {
-        return Order__uget_special(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_special(this))
 }
 fn Order__m_getId_0(this: i64): i64 {
-        return Order__uget_id(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_id(this))
 }
 fn Order__m_getStoreName_0(this: i64): i64 {
-        return Order__uget_storeName(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_storeName(this))
 }
 fn Order__m_getUserComments_0(this: i64): i64 {
-        return Order__uget_userComment(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_userComment(this))
 }
 fn Order__m_getUserCancelComments_0(this: i64): i64 {
-        return Order__uget_userCancelComment(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_userCancelComment(this))
 }
 fn Order__m_getStoreComments_0(this: i64): i64 {
-        return Order__uget_storeComment(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_storeComment(this))
 }
 fn Order__m_getStoreCancelComments_0(this: i64): i64 {
-        return Order__uget_storeCancelComment(this)
+    jr_fenter(0)
+        return jr_fret(Order__uget_storeCancelComment(this))
 }
 fn Order__m_reviewOrder_1__pS(this: i64, p_paymentMethod: i64): i64 {
+    jr_fenter(0)
     mut l_paymentMethod := i64(p_paymentMethod)
     _ = l_paymentMethod
-        return jr_str("Create your own Order.reviewOrder")
+        return jr_fret(jr_str("Create your own Order.reviewOrder"))
 }
 fn Order__m_viewOrder_1__pS(this: i64, p_paymentMethod: i64): i64 {
+    jr_fenter(0)
     mut l_paymentMethod := i64(p_paymentMethod)
     _ = l_paymentMethod
-        return jr_str("Create your own Order.viewOrder")
+        return jr_fret(jr_str("Create your own Order.viewOrder"))
 }
 fn Order__m_emailOrder_3__pSSO__xString_String_StoreFrontInterface(this: i64, p_userName: i64, p_paymentMethod: i64, p_storeFrontInterface: i64): i64 {
+    jr_fenter(0)
     mut l_userName := i64(p_userName)
     _ = l_userName
     mut l_paymentMethod := i64(p_paymentMethod)
     _ = l_paymentMethod
     mut l_storeFrontInterface := i64(p_storeFrontInterface)
     _ = l_storeFrontInterface
-        return jr_str("Create your own Order.emailOrder")
+        return jr_fret(jr_str("Create your own Order.emailOrder"))
 }
 fn Order__m_toHashMapOrder_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, PaymentData__sget_METHOD(), Order__uget_paymentMethod(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, ShippingMethodData__sget_NAME(), Order__uget_shippingType(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), Order__uget_storeName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_SPECIAL(EntryData__s_getInstance_0()), Order__uget_special(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, OrderData__sget_ID(), Order__uget_id(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, OrderData__sget_CUSTOMERCOMMENT(), Order__uget_userComment(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, OrderData__sget_CUSTOMERCANCELCOMMENT(), Order__uget_userCancelComment(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, OrderData__sget_STORECOMMENT(), Order__uget_storeComment(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, OrderData__sget_STORECANCELCOMMENT(), Order__uget_storeCancelComment(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn Order__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_hashMap := i64(jm_toHashMapOrder_0(this))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_keySet := i64(jm_keySet_0(l_hashMap))
         _ = l_keySet
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_keyArray := i64(jm_toArray_0(l_keySet))
         _ = l_keyArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_keyArray))
         _ = l_size
         mut l_node := i64(jm_createElement_1__hS(l_document, OrderData__sget_ORDER()))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_i := i64(0)
@@ -321,8 +348,8 @@ _ = jfirst_N76273
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

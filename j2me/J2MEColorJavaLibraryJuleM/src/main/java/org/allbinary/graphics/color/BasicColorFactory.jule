@@ -19,11 +19,11 @@ let mut BasicColorFactory__sinit: i64 = i64(0)
 let mut BasicColorFactory__sv_instance: i64 = i64(0)
 fn BasicColorFactory__sget_instance(): i64 {
     BasicColorFactory__clinit()
-    return BasicColorFactory__sv_instance
+    return jr_rd(BasicColorFactory__sv_instance)
 }
 fn BasicColorFactory__sset_instance(v: i64): i64 {
     BasicColorFactory__clinit()
-    BasicColorFactory__sv_instance = v
+    BasicColorFactory__sv_instance = jr_rcswap(v, BasicColorFactory__sv_instance)
     return v
 }
 fn BasicColorFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicColorFactory__clinit(): i64 {
     }
     BasicColorFactory__sinit = 1
     Object__clinit()
-    BasicColorFactory__sv_instance = BasicColorFactory__new_0()
+    BasicColorFactory__sv_instance = jr_rcswap(BasicColorFactory__new_0(), BasicColorFactory__sv_instance)
     return 0
 }
 fn BasicColorFactory__initFields(this: i64): i64 {
@@ -172,31 +172,36 @@ fn BasicColorFactory__new_0(): i64 {
     return this
 }
 fn BasicColorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicColorFactory__clinit()
-        return BasicColorFactory__sget_instance()
+        return jr_fret(BasicColorFactory__sget_instance())
 }
 fn BasicColorFactory__m_createInstance_1__pI(this: i64, p_value: i64): i64 {
+    jr_fenter(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return BasicColor__new_3(jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        return jr_fret(BasicColor__new_3(jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 fn BasicColorFactory__m_createInstanceA_2__pII(this: i64, p_alphaValue: i64, p_value: i64): i64 {
+    jr_fenter(0)
     mut l_alphaValue := i64(p_alphaValue)
     _ = l_alphaValue
     mut l_value := i64(p_value)
     _ = l_value
-        return BasicColor__new_3(l_alphaValue, l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        return jr_fret(BasicColor__new_3(l_alphaValue, l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 fn BasicColorFactory__m_createInstanceAN_3__pIIS(this: i64, p_alphaValue: i64, p_value: i64, p_name: i64): i64 {
+    jr_fenter(0)
     mut l_alphaValue := i64(p_alphaValue)
     _ = l_alphaValue
     mut l_value := i64(p_value)
     _ = l_value
     mut l_name := i64(p_name)
     _ = l_name
-        return BasicColor__new_3(l_alphaValue, l_value, l_name)
+        return jr_fret(BasicColor__new_3(l_alphaValue, l_value, l_name))
 }
 fn BasicColorFactory__m_createInstanceARGB_5__pIIIIS(this: i64, p_alphaValue: i64, p_r: i64, p_g: i64, p_b: i64, p_name: i64): i64 {
+    jr_fenter(0)
     mut l_alphaValue := i64(p_alphaValue)
     _ = l_alphaValue
     mut l_r := i64(p_r)
@@ -209,6 +214,6 @@ fn BasicColorFactory__m_createInstanceARGB_5__pIIIIS(this: i64, p_alphaValue: i6
     _ = l_name
         mut l_ALPHA_MASK := i64(ji(4278190080))
         _ = l_ALPHA_MASK
-        return BasicColor__new_3(l_alphaValue, ji(ji(ji((((jishl(l_alphaValue, 24)) & l_ALPHA_MASK)) + (((jishl(l_r, 16)) & 16711680))) + (((jishl(l_g, 8)) & 65280))) + ((l_b & 255))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        return jr_fret(BasicColor__new_3(l_alphaValue, ji(ji(ji((((jishl(l_alphaValue, 24)) & l_ALPHA_MASK)) + (((jishl(l_r, 16)) & 16711680))) + (((jishl(l_g, 8)) & 65280))) + ((l_b & 255))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 

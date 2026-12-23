@@ -19,11 +19,11 @@ let mut InGameOptionsFormFactory__sinit: i64 = i64(0)
 let mut InGameOptionsFormFactory__sv_instance: i64 = i64(0)
 fn InGameOptionsFormFactory__sget_instance(): i64 {
     InGameOptionsFormFactory__clinit()
-    return InGameOptionsFormFactory__sv_instance
+    return jr_rd(InGameOptionsFormFactory__sv_instance)
 }
 fn InGameOptionsFormFactory__sset_instance(v: i64): i64 {
     InGameOptionsFormFactory__clinit()
-    InGameOptionsFormFactory__sv_instance = v
+    InGameOptionsFormFactory__sv_instance = jr_rcswap(v, InGameOptionsFormFactory__sv_instance)
     return v
 }
 fn InGameOptionsFormFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InGameOptionsFormFactory__clinit(): i64 {
     }
     InGameOptionsFormFactory__sinit = 1
     Object__clinit()
-    InGameOptionsFormFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    InGameOptionsFormFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), InGameOptionsFormFactory__sv_instance)
     return 0
 }
 fn InGameOptionsFormFactory__initFields(this: i64): i64 {
@@ -64,19 +64,21 @@ fn InGameOptionsFormFactory__new_0(): i64 {
     return this
 }
 fn InGameOptionsFormFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InGameOptionsFormFactory__clinit()
         if jr_test(jb(InGameOptionsFormFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             InGameOptionsFormFactory__sset_instance(InGameOptionsFormFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return InGameOptionsFormFactory__sget_instance()
+        return jr_fret(InGameOptionsFormFactory__sget_instance())
 }
 fn InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor(this: i64, p_commandListener: i64, p_initInterface: i64, p_title: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_commandListener := i64(p_commandListener)
     _ = l_commandListener
     mut l_initInterface := i64(p_initInterface)
@@ -110,19 +112,20 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(InGameOptionsFormFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_INIT(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InGameOptionsFormFactory__m_get_0(this: i64): i64 {
-        return InGameOptionsFormFactory__uget_SINGLETON(this)
+    jr_fenter(0)
+        return jr_fret(InGameOptionsFormFactory__uget_SINGLETON(this))
 }
 

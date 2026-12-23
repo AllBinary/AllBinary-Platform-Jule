@@ -19,11 +19,11 @@ let mut MediaDataFactory__sinit: i64 = i64(0)
 let mut MediaDataFactory__sv_instance: i64 = i64(0)
 fn MediaDataFactory__sget_instance(): i64 {
     MediaDataFactory__clinit()
-    return MediaDataFactory__sv_instance
+    return jr_rd(MediaDataFactory__sv_instance)
 }
 fn MediaDataFactory__sset_instance(v: i64): i64 {
     MediaDataFactory__clinit()
-    MediaDataFactory__sv_instance = v
+    MediaDataFactory__sv_instance = jr_rcswap(v, MediaDataFactory__sv_instance)
     return v
 }
 fn MediaDataFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn MediaDataFactory__clinit(): i64 {
     }
     MediaDataFactory__sinit = 1
     Object__clinit()
-    MediaDataFactory__sv_instance = MediaDataFactory__new_0()
+    MediaDataFactory__sv_instance = jr_rcswap(MediaDataFactory__new_0(), MediaDataFactory__sv_instance)
     return 0
 }
 fn MediaDataFactory__initFields(this: i64): i64 {
@@ -136,7 +136,8 @@ fn MediaDataFactory__new_0(): i64 {
     return this
 }
 fn MediaDataFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MediaDataFactory__clinit()
-        return MediaDataFactory__sget_instance()
+        return jr_fret(MediaDataFactory__sget_instance())
 }
 

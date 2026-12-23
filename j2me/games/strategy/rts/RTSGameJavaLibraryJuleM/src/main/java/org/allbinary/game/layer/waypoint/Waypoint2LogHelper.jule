@@ -18,11 +18,11 @@ let mut Waypoint2LogHelper__sinit: i64 = i64(0)
 let mut Waypoint2LogHelper__sv_instance: i64 = i64(0)
 fn Waypoint2LogHelper__sget_instance(): i64 {
     Waypoint2LogHelper__clinit()
-    return Waypoint2LogHelper__sv_instance
+    return jr_rd(Waypoint2LogHelper__sv_instance)
 }
 fn Waypoint2LogHelper__sset_instance(v: i64): i64 {
     Waypoint2LogHelper__clinit()
-    Waypoint2LogHelper__sv_instance = v
+    Waypoint2LogHelper__sv_instance = jr_rcswap(v, Waypoint2LogHelper__sv_instance)
     return v
 }
 fn Waypoint2LogHelper__clinit(): i64 {
@@ -31,7 +31,7 @@ fn Waypoint2LogHelper__clinit(): i64 {
     }
     Waypoint2LogHelper__sinit = 1
     Object__clinit()
-    Waypoint2LogHelper__sv_instance = Waypoint2LogHelper__new_0()
+    Waypoint2LogHelper__sv_instance = jr_rcswap(Waypoint2LogHelper__new_0(), Waypoint2LogHelper__sv_instance)
     return 0
 }
 fn Waypoint2LogHelper__initFields(this: i64): i64 {
@@ -55,19 +55,22 @@ fn Waypoint2LogHelper__new_0(): i64 {
     return this
 }
 fn Waypoint2LogHelper__s_getInstance_0(): i64 {
+    jr_fenter(0)
     Waypoint2LogHelper__clinit()
-        return Waypoint2LogHelper__sget_instance()
+        return jr_fret(Waypoint2LogHelper__sget_instance())
 }
 fn Waypoint2LogHelper__m_initRange_3__pOII__xPathFindingLayerInterface_int_int(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_closeRange: i64, p_sensorRange: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_closeRange := i64(p_closeRange)
     _ = l_closeRange
     mut l_sensorRange := i64(p_sensorRange)
     _ = l_sensorRange
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processPossibleTarget_6__pOOOIZZ__xPathFindingLayerInterface_WaypointBehaviorBase_PathFindingLayerInterface_int_boolean_boolean(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64, p_layerInterface: i64, p_anotherTargetDistance: i64, p_isShorterThanCurrentTargetDistance: i64, p_isCurrentTargetDestroyed: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
@@ -80,9 +83,10 @@ fn Waypoint2LogHelper__m_processPossibleTarget_6__pOOOIZZ__xPathFindingLayerInte
     _ = l_isShorterThanCurrentTargetDistance
     mut l_isCurrentTargetDestroyed := i64(p_isCurrentTargetDestroyed)
     _ = l_isCurrentTargetDestroyed
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processSetTarget_4__pOOOI__xPathFindingLayerInterface_WaypointBehaviorBase_PathFindingLayerInterface_int(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64, p_layerInterface: i64, p_anotherTargetDistance: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
@@ -91,9 +95,10 @@ fn Waypoint2LogHelper__m_processSetTarget_4__pOOOI__xPathFindingLayerInterface_W
     _ = l_layerInterface
     mut l_anotherTargetDistance := i64(p_anotherTargetDistance)
     _ = l_anotherTargetDistance
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processPossibleTargetCloser_4__pOOOI__xPathFindingLayerInterface_WaypointBehaviorBase_PathFindingLayerInterface_int(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64, p_layerInterface: i64, p_anotherTargetDistance: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
@@ -102,9 +107,10 @@ fn Waypoint2LogHelper__m_processPossibleTargetCloser_4__pOOOI__xPathFindingLayer
     _ = l_layerInterface
     mut l_anotherTargetDistance := i64(p_anotherTargetDistance)
     _ = l_anotherTargetDistance
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_setTarget_4__pOOOI__xPathFindingLayerInterface_WaypointBehaviorBase_PathFindingLayerInterface_int(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64, p_layerInterface: i64, p_anotherTargetDistance: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
@@ -113,21 +119,24 @@ fn Waypoint2LogHelper__m_setTarget_4__pOOOI__xPathFindingLayerInterface_Waypoint
     _ = l_layerInterface
     mut l_anotherTargetDistance := i64(p_anotherTargetDistance)
     _ = l_anotherTargetDistance
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_setTargetPath_1__pO__xPathFindingLayerInterface(this: i64, p_associatedAdvancedRTSGameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_setTargetPathIgnoreNewPath_2__pOO__xPathFindingLayerInterface_WaypointBehaviorBase(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
     _ = l_unitWaypointBehavior2
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processWaypoint_4__pOOOI__xPathFindingLayerInterface_WaypointBehaviorBase_PathFindingLayerInterface_int(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64, p_targetLayer: i64, p_size: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
@@ -136,58 +145,66 @@ fn Waypoint2LogHelper__m_processWaypoint_4__pOOOI__xPathFindingLayerInterface_Wa
     _ = l_targetLayer
     mut l_size := i64(p_size)
     _ = l_size
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processWaypointTracked_2__pOO__xPathFindingLayerInterface_WaypointBehaviorBase(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
     _ = l_unitWaypointBehavior2
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processWaypointTrackedVisit_2__pOO__xPathFindingLayerInterface_GeographicMapCellPosition(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processWaypointTrackedWithoutProgress_2__pOS__xPathFindingLayerInterface_String(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_reason: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_reason := i64(p_reason)
     _ = l_reason
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_wander_1__pO__xPathFindingLayerInterface(this: i64, p_associatedAdvancedRTSGameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_targetDestroyed_1__pO__xPathFindingLayerInterface(this: i64, p_associatedAdvancedRTSGameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processTargeting_3__pOII__xPathFindingLayerInterface_int_int(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_dx := i64(p_dx)
     _ = l_dx
     mut l_dy := i64(p_dy)
     _ = l_dy
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_processTargetingNonWayPoint_3__pOII__xPathFindingLayerInterface_int_int(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_dx := i64(p_dx)
     _ = l_dx
     mut l_dy := i64(p_dy)
     _ = l_dy
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_removeWaypoint_4__pOOOS__xPathFindingLayerInterface_WaypointBehaviorBase_PathFindingLayerInterface_String(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64, p_waypointLayer: i64, p_reason: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
@@ -196,37 +213,42 @@ fn Waypoint2LogHelper__m_removeWaypoint_4__pOOOS__xPathFindingLayerInterface_Way
     _ = l_waypointLayer
     mut l_reason := i64(p_reason)
     _ = l_reason
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_removeWaypointList_3__pOOO__xPathFindingLayerInterface_WaypointBehaviorBase_BasicArrayList(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_unitWaypointBehavior2: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_unitWaypointBehavior2 := i64(p_unitWaypointBehavior2)
     _ = l_unitWaypointBehavior2
     mut l_list := i64(p_list)
     _ = l_list
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_removeWaypointClear_1__pO__xPathFindingLayerInterface(this: i64, p_associatedAdvancedRTSGameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_clearTarget_1__pO__xPathFindingLayerInterface(this: i64, p_associatedAdvancedRTSGameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_addWaypointFromUser_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface(this: i64, p_associatedAdvancedRTSGameLayer: i64, p_advancedRTSGameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
     mut l_advancedRTSGameLayer := i64(p_advancedRTSGameLayer)
     _ = l_advancedRTSGameLayer
-    return 0
+    return jr_fretP(0)
 }
 fn Waypoint2LogHelper__m_targetMovedSoRetarget_1__pO__xPathFindingLayerInterface(this: i64, p_associatedAdvancedRTSGameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_associatedAdvancedRTSGameLayer := i64(p_associatedAdvancedRTSGameLayer)
     _ = l_associatedAdvancedRTSGameLayer
-    return 0
+    return jr_fretP(0)
 }
 

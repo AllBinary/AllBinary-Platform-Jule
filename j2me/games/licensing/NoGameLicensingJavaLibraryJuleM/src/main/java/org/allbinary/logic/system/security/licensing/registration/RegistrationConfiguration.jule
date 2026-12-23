@@ -19,11 +19,11 @@ let mut RegistrationConfiguration__sinit: i64 = i64(0)
 let mut RegistrationConfiguration__sv_SINGLETON: i64 = i64(0)
 fn RegistrationConfiguration__sget_SINGLETON(): i64 {
     RegistrationConfiguration__clinit()
-    return RegistrationConfiguration__sv_SINGLETON
+    return jr_rd(RegistrationConfiguration__sv_SINGLETON)
 }
 fn RegistrationConfiguration__sset_SINGLETON(v: i64): i64 {
     RegistrationConfiguration__clinit()
-    RegistrationConfiguration__sv_SINGLETON = v
+    RegistrationConfiguration__sv_SINGLETON = jr_rcswap(v, RegistrationConfiguration__sv_SINGLETON)
     return v
 }
 fn RegistrationConfiguration__clinit(): i64 {
@@ -32,7 +32,7 @@ fn RegistrationConfiguration__clinit(): i64 {
     }
     RegistrationConfiguration__sinit = 1
     Object__clinit()
-    RegistrationConfiguration__sv_SINGLETON = RegistrationConfiguration__new_0()
+    RegistrationConfiguration__sv_SINGLETON = jr_rcswap(RegistrationConfiguration__new_0(), RegistrationConfiguration__sv_SINGLETON)
     return 0
 }
 fn RegistrationConfiguration__initFields(this: i64): i64 {
@@ -65,25 +65,31 @@ fn RegistrationConfiguration__new_0(): i64 {
     return this
 }
 fn RegistrationConfiguration__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RegistrationConfiguration__clinit()
-        return RegistrationConfiguration__sget_SINGLETON()
+        return jr_fret(RegistrationConfiguration__sget_SINGLETON())
 }
 fn RegistrationConfiguration__m_read_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn RegistrationConfiguration__m_write_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn RegistrationConfiguration__m_toString_0(this: i64): i64 {
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Registration Code: ")), jm_getRegistrationCode_0(this)))
+    jr_fenter(1)
+        return jr_fret(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Registration Code: ")), jm_getRegistrationCode_0(this))))
 }
 fn RegistrationConfiguration__m_setRegistrationCode_1__pS(this: i64, p_registrationCode: i64): i64 {
+    jr_fenterP(0)
     mut l_registrationCode := i64(p_registrationCode)
     _ = l_registrationCode
         RegistrationConfiguration__uset_registrationCode(this, l_registrationCode)
-    return 0
+    return jr_fretP(0)
 }
 fn RegistrationConfiguration__m_getRegistrationCode_0(this: i64): i64 {
-        return RegistrationConfiguration__uget_registrationCode(this)
+    jr_fenter(0)
+        return jr_fret(RegistrationConfiguration__uget_registrationCode(this))
 }
 

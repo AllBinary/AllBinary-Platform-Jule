@@ -15,6 +15,7 @@
 
 // jclass ImageMiniMapLayer extends MiniMapLayer
 // jfield ImageMiniMapLayer image anchor
+// jprim ImageMiniMapLayer anchor
 let mut ImageMiniMapLayer__sinit: i64 = i64(0)
 fn ImageMiniMapLayer__clinit(): i64 {
     if (ImageMiniMapLayer__sinit != 0) {
@@ -58,33 +59,35 @@ fn ImageMiniMapLayer__new_2(p_geographicMapInterface: i64, p_viewPosition: i64):
     return this
 }
 fn ImageMiniMapLayer__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_aWidth := i64(jm_getWidth_0(ImageMiniMapLayer__uget_allBinaryTiledLayer(this)))
         _ = l_aWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_aHeight := i64(jm_getHeight_0(ImageMiniMapLayer__uget_allBinaryTiledLayer(this)))
         _ = l_aHeight
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ImageMiniMapLayer__uset_image(this, PaintableToImageUtil__s_getImage_3__hUII(ImageMiniMapLayer__uget_allBinaryTiledLayer(this), l_aWidth, l_aHeight))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageMiniMapLayer__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_drawImage_4__hOIII(l_graphics, ImageMiniMapLayer__uget_image(this), ImageMiniMapLayer__uget_x(this), ImageMiniMapLayer__uget_y(this), ImageMiniMapLayer__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paintDots_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

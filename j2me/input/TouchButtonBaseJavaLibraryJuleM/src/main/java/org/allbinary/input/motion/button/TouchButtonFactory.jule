@@ -15,15 +15,16 @@
 
 // jclass TouchButtonFactory extends Object
 // jfield TouchButtonFactory LIST list savedList saved
+// jprim TouchButtonFactory saved
 let mut TouchButtonFactory__sinit: i64 = i64(0)
 let mut TouchButtonFactory__sv_SINGLETON: i64 = i64(0)
 fn TouchButtonFactory__sget_SINGLETON(): i64 {
     TouchButtonFactory__clinit()
-    return TouchButtonFactory__sv_SINGLETON
+    return jr_rd(TouchButtonFactory__sv_SINGLETON)
 }
 fn TouchButtonFactory__sset_SINGLETON(v: i64): i64 {
     TouchButtonFactory__clinit()
-    TouchButtonFactory__sv_SINGLETON = v
+    TouchButtonFactory__sv_SINGLETON = jr_rcswap(v, TouchButtonFactory__sv_SINGLETON)
     return v
 }
 fn TouchButtonFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn TouchButtonFactory__clinit(): i64 {
     }
     TouchButtonFactory__sinit = 1
     Object__clinit()
-    TouchButtonFactory__sv_SINGLETON = TouchButtonFactory__new_0()
+    TouchButtonFactory__sv_SINGLETON = jr_rcswap(TouchButtonFactory__new_0(), TouchButtonFactory__sv_SINGLETON)
     return 0
 }
 fn TouchButtonFactory__initFields(this: i64): i64 {
@@ -55,8 +56,9 @@ fn TouchButtonFactory__initFields(this: i64): i64 {
     return 0
 }
 fn TouchButtonFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TouchButtonFactory__clinit()
-        return TouchButtonFactory__sget_SINGLETON()
+        return jr_fret(TouchButtonFactory__sget_SINGLETON())
 }
 fn TouchButtonFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -77,14 +79,16 @@ fn TouchButtonFactory__new_0(): i64 {
     return this
 }
 fn TouchButtonFactory__m_defaultList_0(this: i64): i64 {
+    jr_fenterP(0)
         TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_LIST(this))
         jm_toggle_2__hZO(this, 0, TouchButtonFactory__uget_LIST(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList(this: i64, p_save: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_save := i64(p_save)
     _ = l_save
     mut l_list := i64(p_list)
@@ -95,7 +99,7 @@ fn TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList(this: i64, p_sav
                 TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_savedList(this))
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             if jr_test(l_save) {
@@ -106,7 +110,7 @@ fn TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList(this: i64, p_sav
                 } else if jexc == 0 {
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else {
                 TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_savedList(this))
@@ -114,23 +118,25 @@ fn TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList(this: i64, p_sav
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TouchButtonFactory__m_setList_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_list := i64(p_list)
     _ = l_list
         if jr_test(jb(l_list == 0)) {
             jthrow(Exception__new_1(jr_str("Null List")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         TouchButtonFactory__uset_list(this, l_list)
-    return 0
+    return jr_fretP(0)
 }
 fn TouchButtonFactory__m_getList_0(this: i64): i64 {
-        return TouchButtonFactory__uget_list(this)
+    jr_fenter(0)
+        return jr_fret(TouchButtonFactory__uget_list(this))
 }
 

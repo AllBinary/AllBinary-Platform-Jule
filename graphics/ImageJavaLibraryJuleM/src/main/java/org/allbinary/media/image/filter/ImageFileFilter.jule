@@ -44,43 +44,45 @@ fn ImageFileFilter__new_0(): i64 {
     return this
 }
 fn ImageFileFilter__m_accept_1__pO__xFile(this: i64, p_f: i64): i64 {
+    jr_fenterP(0)
     mut l_f := i64(p_f)
     _ = l_f
         if jr_test(jm_isDirectory_0(l_f)) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_s := i64(jm_getName_0(l_f))
         _ = l_s
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_i := i64(String__m_lastIndexOfChar_1(l_s, 46))
         _ = l_i
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jb(l_i > 0)) && jt(jb(l_i < ji(jm_length_0(l_s) - 1))))) {
             mut l_ext := i64(jm_toLowerCase_0(jm_substring_1__hI(l_s, ji(l_i + 1))))
             _ = l_ext
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(jm_equals_1__hS(l_ext, jr_str("jpg"))) || jt(jm_equals_1__hS(l_ext, jr_str("jpeg"))))) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn ImageFileFilter__m_getDescription_0(this: i64): i64 {
-        return jr_str("Accepts .jpg and .jpeg files")
+    jr_fenter(0)
+        return jr_fret(jr_str("Accepts .jpg and .jpeg files"))
 }
 

@@ -17,11 +17,11 @@ let mut AttackSound__sinit: i64 = i64(0)
 let mut AttackSound__sv_soundInterface: i64 = i64(0)
 fn AttackSound__sget_soundInterface(): i64 {
     AttackSound__clinit()
-    return AttackSound__sv_soundInterface
+    return jr_rd(AttackSound__sv_soundInterface)
 }
 fn AttackSound__sset_soundInterface(v: i64): i64 {
     AttackSound__clinit()
-    AttackSound__sv_soundInterface = v
+    AttackSound__sv_soundInterface = jr_rcswap(v, AttackSound__sv_soundInterface)
     return v
 }
 fn AttackSound__clinit(): i64 {
@@ -30,7 +30,7 @@ fn AttackSound__clinit(): i64 {
     }
     AttackSound__sinit = 1
     CompositeSound__clinit()
-    AttackSound__sv_soundInterface = AttackSound__new_0()
+    AttackSound__sv_soundInterface = jr_rcswap(AttackSound__new_0(), AttackSound__sv_soundInterface)
     return 0
 }
 fn AttackSound__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn AttackSound__new_0(): i64 {
     return this
 }
 fn AttackSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AttackSound__clinit()
-        return AttackSound__sget_soundInterface()
+        return jr_fret(AttackSound__sget_soundInterface())
 }
 

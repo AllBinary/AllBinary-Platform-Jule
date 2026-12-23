@@ -112,39 +112,44 @@ fn CategoryProperties__new_c_1(p_categoryPropertiesHashMap: i64): i64 {
     return this
 }
 fn CategoryProperties__m_isRealRoot_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn CategoryProperties__m_isRoot_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn CategoryProperties__m_getKey_0(this: i64): i64 {
-        return jm_getValue_0(this)
+    jr_fenter(0)
+        return jr_fret(jm_getValue_0(this))
 }
 fn CategoryProperties__m_getValue_0(this: i64): i64 {
-        return CategoryProperties__uget_category(this)
+    jr_fenter(0)
+        return jr_fret(CategoryProperties__uget_category(this))
 }
 fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: i64, p_categoryHierarchyInterface: i64): i64 {
+    jr_fenter(2)
     mut l_categoryHierarchyInterface := i64(p_categoryHierarchyInterface)
     _ = l_categoryHierarchyInterface
         mut l_abPathData := i64(AbPathData__s_getInstance_0())
         _ = l_abPathData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_pathStringBuffer := i64(StringMaker__new_0())
+        mut l_pathStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_pathStringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_list := i64(BasicArrayListD__new_0())
+        mut l_list := i64(jr_hold(1, BasicArrayListD__new_0()))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nextParentCategoryInterface := i64(jm_getParent_0(l_categoryHierarchyInterface))
         _ = l_nextParentCategoryInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(this != jm_getProperties_0(l_nextParentCategoryInterface))) {
             mut l_depthIndex := i64(0)
@@ -196,35 +201,35 @@ fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: i64, p
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_pathStringBuffer, 0, jm_length_0(l_pathStringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jm_getValue_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N74456 := true
-_ = jfirst_N74456
+            mut jfirst_N74461 := true
+_ = jfirst_N74461
             for {
-                if (!jfirst_N74456) {
+                if (!jfirst_N74461) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74456 = false
+                jfirst_N74461 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -235,89 +240,98 @@ _ = jfirst_N74456
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CategoryProperties__uget_logUtil(this), jr_concat(jr_str("path = "), jm_toString_0(l_pathStringBuffer)), this, jr_str("getPath"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AbPath__new_2(jm_toString_0(l_pathStringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        return jr_fret(AbPath__new_2(jm_toString_0(l_pathStringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 fn CategoryProperties__m_getFileName_0(this: i64): i64 {
-        return jr_concat(jr_concat(jm_getValue_0(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
+    jr_fenter(0)
+        return jr_fret(jr_concatF(jr_concat(jm_getValue_0(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()), 1, 0))
 }
 fn CategoryProperties__m_getWebAppPath_0(this: i64): i64 {
+    jr_fenter(0)
         jthrow(Exception__new_1(jr_str("Not Root")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CategoryProperties__m_setValue_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         CategoryProperties__uset_category(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn CategoryProperties__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_returnBoolean := i64(Boolean__s_valueOf_1__hZ(0))
         _ = l_returnBoolean
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), CategoryProperties__uget_category(this), 1, AbSqlData__sget_MAXSTRING())) {
             l_returnBoolean = Boolean__s_valueOf_1__hZ(1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_returnBoolean
+        return jr_fret(l_returnBoolean)
 }
 fn CategoryProperties__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_categoryHashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_categoryHashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), CategoryProperties__uget_category(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_categoryHashMap
+        return jr_fret(l_categoryHashMap)
 }
 fn CategoryProperties__m_toVector_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_categoryVector := i64(BasicArrayListD__new_0())
         _ = l_categoryVector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_categoryVector, CategoryProperties__uget_category(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_categoryVector
+        return jr_fret(l_categoryVector)
 }
 fn CategoryProperties__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn CategoryProperties__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn CategoryProperties__m_validationInfo_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 

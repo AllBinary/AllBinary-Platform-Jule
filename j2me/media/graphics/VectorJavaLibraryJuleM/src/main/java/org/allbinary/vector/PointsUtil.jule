@@ -18,11 +18,11 @@ let mut PointsUtil__sinit: i64 = i64(0)
 let mut PointsUtil__sv_instance: i64 = i64(0)
 fn PointsUtil__sget_instance(): i64 {
     PointsUtil__clinit()
-    return PointsUtil__sv_instance
+    return jr_rd(PointsUtil__sv_instance)
 }
 fn PointsUtil__sset_instance(v: i64): i64 {
     PointsUtil__clinit()
-    PointsUtil__sv_instance = v
+    PointsUtil__sv_instance = jr_rcswap(v, PointsUtil__sv_instance)
     return v
 }
 fn PointsUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PointsUtil__clinit(): i64 {
     }
     PointsUtil__sinit = 1
     Object__clinit()
-    PointsUtil__sv_instance = PointsUtil__new_0()
+    PointsUtil__sv_instance = jr_rcswap(PointsUtil__new_0(), PointsUtil__sv_instance)
     return 0
 }
 fn PointsUtil__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn PointsUtil__new_0(): i64 {
     return this
 }
 fn PointsUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PointsUtil__clinit()
-        return PointsUtil__sget_instance()
+        return jr_fret(PointsUtil__sget_instance())
 }
 fn PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int(this: i64, p_points: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(0)
     mut l_points := i64(p_points)
     _ = l_points
     mut l_x := i64(p_x)
@@ -67,10 +69,10 @@ fn PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int(this: i64, p_points: i64, p_x
     _ = l_y
         mut l_size := i64(jr_alen(l_points))
         _ = l_size
-        mut l_newPoints := i64(jr_newArray3(l_size, 0, 0))
+        mut l_newPoints := i64(jr_newArray3P(l_size, 0, 0))
         _ = l_newPoints
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -90,7 +92,7 @@ _ = jfirst_N66030
             if (jexc != 0) {
     break
     }
-            jr_aset(l_newPoints, l_index, jr_newArray2(l_size2, 2))
+            jr_aset(l_newPoints, l_index, jr_newArray2P(l_size2, 2))
             if (jexc != 0) {
     break
     }
@@ -137,28 +139,30 @@ _ = jfirst_N66166
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newPoints
+        return jr_fret(l_newPoints)
 }
 fn PointsUtil__m_adjust_2__pAI__xintAA_int(this: i64, p_points: i64, p_both: i64): i64 {
+    jr_fenter(0)
     mut l_points := i64(p_points)
     _ = l_points
     mut l_both := i64(p_both)
     _ = l_both
-        return jm_adjust_3__hAII__xintAA_int_int(this, l_points, l_both, l_both)
+        return jr_fret(jm_adjust_3__hAII__xintAA_int_int(this, l_points, l_both, l_both))
 }
 fn PointsUtil__m_adjust_3__pAII__xintAA_int_int(this: i64, p_points: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(0)
     mut l_points := i64(p_points)
     _ = l_points
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        mut l_newPoints := i64(jr_newArray2(jr_alen(l_points), 2))
+        mut l_newPoints := i64(jr_newArray2P(jr_alen(l_points), 2))
         _ = l_newPoints
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index2 := i64(0)
@@ -198,8 +202,8 @@ _ = jfirst_N67084
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newPoints
+        return jr_fret(l_newPoints)
 }
 

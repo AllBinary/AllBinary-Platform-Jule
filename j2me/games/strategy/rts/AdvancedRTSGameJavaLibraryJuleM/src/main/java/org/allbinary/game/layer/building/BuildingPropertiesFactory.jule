@@ -19,11 +19,11 @@ let mut BuildingPropertiesFactory__sinit: i64 = i64(0)
 let mut BuildingPropertiesFactory__sv_instance: i64 = i64(0)
 fn BuildingPropertiesFactory__sget_instance(): i64 {
     BuildingPropertiesFactory__clinit()
-    return BuildingPropertiesFactory__sv_instance
+    return jr_rd(BuildingPropertiesFactory__sv_instance)
 }
 fn BuildingPropertiesFactory__sset_instance(v: i64): i64 {
     BuildingPropertiesFactory__clinit()
-    BuildingPropertiesFactory__sv_instance = v
+    BuildingPropertiesFactory__sv_instance = jr_rcswap(v, BuildingPropertiesFactory__sv_instance)
     return v
 }
 fn BuildingPropertiesFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BuildingPropertiesFactory__clinit(): i64 {
     }
     BuildingPropertiesFactory__sinit = 1
     Object__clinit()
-    BuildingPropertiesFactory__sv_instance = BuildingPropertiesFactory__new_0()
+    BuildingPropertiesFactory__sv_instance = jr_rcswap(BuildingPropertiesFactory__new_0(), BuildingPropertiesFactory__sv_instance)
     return 0
 }
 fn BuildingPropertiesFactory__initFields(this: i64): i64 {
@@ -60,64 +60,70 @@ fn BuildingPropertiesFactory__new_0(): i64 {
     return this
 }
 fn BuildingPropertiesFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BuildingPropertiesFactory__clinit()
-        return BuildingPropertiesFactory__sget_instance()
+        return jr_fret(BuildingPropertiesFactory__sget_instance())
 }
 fn BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer(this: i64, p_buildingLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_buildingLayer := i64(p_buildingLayer)
     _ = l_buildingLayer
-        return ji(jidiv(10000, jm_getMaxLevel_0(l_buildingLayer)) + jirem(10000, jm_getMaxLevel_0(l_buildingLayer)))
+        return jr_fretP(ji(jidiv(10000, jm_getMaxLevel_0(l_buildingLayer)) + jirem(10000, jm_getMaxLevel_0(l_buildingLayer))))
 }
 fn BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer(this: i64, p_buildingLayer: i64): i64 {
+    jr_fenter(0)
     mut l_buildingLayer := i64(p_buildingLayer)
     _ = l_buildingLayer
         mut l_damageFloaters := i64(DamageFloaters__s_getInstance_0())
         _ = l_damageFloaters
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_DAMAGE_FLOATERS(GameFeatureFactory__s_getInstance_0()))) {
             l_damageFloaters = PtsDamageFloaters__new_1(l_buildingLayer)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             BuildingPropertiesFactory__uset_damageFloatersPaintableInterface(this, l_damageFloaters)
         } else if jexc == 0 {
             l_damageFloaters = DamageFloaters__new_0()
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_damageFloaters
+        return jr_fret(l_damageFloaters)
 }
 fn BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer(this: i64, p_buildingLayer: i64): i64 {
+    jr_fenter(0)
     mut l_buildingLayer := i64(p_buildingLayer)
     _ = l_buildingLayer
         mut l_healthBar := i64(NullPaintable__s_getInstance_0())
         _ = l_healthBar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_HEALTH_BARS(GameFeatureFactory__s_getInstance_0()))) {
             l_healthBar = HealthBar__new_4(l_buildingLayer, jm_getHealthInterface_0(l_buildingLayer), HealthBarTwodAnimation__new_2(l_buildingLayer, jgetf_BOTTOMLEFT(BasicHudFactory__s_getInstance_0())), (-1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_healthBar
+        return jr_fret(l_healthBar)
 }
 fn BuildingPropertiesFactory__m_getHashtable_0(this: i64): i64 {
-        return jm_createHashtable_0(StdUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jm_createHashtable_0(StdUtil__s_getInstance_0()))
 }
 fn BuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer(this: i64, p_buildingLayer: i64): i64 {
+    jr_fenter(0)
     mut l_buildingLayer := i64(p_buildingLayer)
     _ = l_buildingLayer
-        return TrackingEvent__new_1(l_buildingLayer)
+        return jr_fret(TrackingEvent__new_1(l_buildingLayer))
 }
 

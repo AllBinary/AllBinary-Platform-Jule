@@ -18,31 +18,31 @@ let mut TempInputRobotNames__sinit: i64 = i64(0)
 let mut TempInputRobotNames__sv_LOW_NAME: i64 = i64(0)
 fn TempInputRobotNames__sget_LOW_NAME(): i64 {
     TempInputRobotNames__clinit()
-    return TempInputRobotNames__sv_LOW_NAME
+    return jr_rd(TempInputRobotNames__sv_LOW_NAME)
 }
 fn TempInputRobotNames__sset_LOW_NAME(v: i64): i64 {
     TempInputRobotNames__clinit()
-    TempInputRobotNames__sv_LOW_NAME = v
+    TempInputRobotNames__sv_LOW_NAME = jr_rcswap(v, TempInputRobotNames__sv_LOW_NAME)
     return v
 }
 let mut TempInputRobotNames__sv_SYS_NAME: i64 = i64(0)
 fn TempInputRobotNames__sget_SYS_NAME(): i64 {
     TempInputRobotNames__clinit()
-    return TempInputRobotNames__sv_SYS_NAME
+    return jr_rd(TempInputRobotNames__sv_SYS_NAME)
 }
 fn TempInputRobotNames__sset_SYS_NAME(v: i64): i64 {
     TempInputRobotNames__clinit()
-    TempInputRobotNames__sv_SYS_NAME = v
+    TempInputRobotNames__sv_SYS_NAME = jr_rcswap(v, TempInputRobotNames__sv_SYS_NAME)
     return v
 }
 let mut TempInputRobotNames__sv_DX_NAME: i64 = i64(0)
 fn TempInputRobotNames__sget_DX_NAME(): i64 {
     TempInputRobotNames__clinit()
-    return TempInputRobotNames__sv_DX_NAME
+    return jr_rd(TempInputRobotNames__sv_DX_NAME)
 }
 fn TempInputRobotNames__sset_DX_NAME(v: i64): i64 {
     TempInputRobotNames__clinit()
-    TempInputRobotNames__sv_DX_NAME = v
+    TempInputRobotNames__sv_DX_NAME = jr_rcswap(v, TempInputRobotNames__sv_DX_NAME)
     return v
 }
 fn TempInputRobotNames__clinit(): i64 {
@@ -51,9 +51,9 @@ fn TempInputRobotNames__clinit(): i64 {
     }
     TempInputRobotNames__sinit = 1
     Object__clinit()
-    TempInputRobotNames__sv_LOW_NAME = jr_str("Low Level")
-    TempInputRobotNames__sv_SYS_NAME = jr_str("System Drivers")
-    TempInputRobotNames__sv_DX_NAME = jr_str("DirectX")
+    TempInputRobotNames__sv_LOW_NAME = jr_rcswap(jr_str("Low Level"), TempInputRobotNames__sv_LOW_NAME)
+    TempInputRobotNames__sv_SYS_NAME = jr_rcswap(jr_str("System Drivers"), TempInputRobotNames__sv_SYS_NAME)
+    TempInputRobotNames__sv_DX_NAME = jr_rcswap(jr_str("DirectX"), TempInputRobotNames__sv_DX_NAME)
     return 0
 }
 fn TempInputRobotNames__initFields(this: i64): i64 {

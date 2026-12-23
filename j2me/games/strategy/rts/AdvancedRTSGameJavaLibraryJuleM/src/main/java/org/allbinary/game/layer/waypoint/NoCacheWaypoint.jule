@@ -51,39 +51,44 @@ fn NoCacheWaypoint__new_2(p_ownerLayer: i64, p_sound: i64): i64 {
     return this
 }
 fn NoCacheWaypoint__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager(this: i64, p_allBinaryGameLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryGameLayerManager := i64(p_allBinaryGameLayerManager)
     _ = l_allBinaryGameLayerManager
         WaypointBase__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(this, l_allBinaryGameLayerManager)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NoCacheWaypoint__m_releaseCachedPaths_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NoCacheWaypoint__m_getPathsListFromCacheOnly_1__pO__xGeographicMapCellPosition(this: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
-        return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+        return jr_fret(jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
 }
 fn NoCacheWaypoint__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition(this: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
-        return jm_createPaths_1__hO__xGeographicMapCellPosition(this, l_geographicMapCellPosition)
+        return jr_fret(jm_createPaths_1__hO__xGeographicMapCellPosition(this, l_geographicMapCellPosition))
 }
 fn NoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO__xGeographicMapCellPosition(this: i64, p_startGeographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_startGeographicMapCellPosition := i64(p_startGeographicMapCellPosition)
     _ = l_startGeographicMapCellPosition
         mut l_endList := i64(jm_getEndGeographicMapCellPositionList_0(NoCacheWaypoint__uget_ownerLayer(this)))
         _ = l_endList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_endGeographicMapCellPosition := i64(jm_getRandom_1__hO__xBasicArrayList(BasicArrayListUtil__s_getInstance_0(), l_endList))
         _ = l_endGeographicMapCellPosition
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
             {
@@ -109,33 +114,34 @@ _ = jfirst_N79748
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_endGeographicMapCellPosition
+        return jr_fret(l_endGeographicMapCellPosition)
 }
 fn NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition(this: i64, p_startGeographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_startGeographicMapCellPosition := i64(p_startGeographicMapCellPosition)
     _ = l_startGeographicMapCellPosition
         mut l_endGeographicMapCellPosition := i64(jm_getEndGeographicMapCellPosition_1__hO__xGeographicMapCellPosition(this, l_startGeographicMapCellPosition))
         _ = l_endGeographicMapCellPosition
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_endGeographicMapCellPosition == 0)) {
-            return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+            return jr_fret(jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
         }
         if jr_test(jb(l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
             if jr_test(jm_shouldHandleStartSameAsEnd_0(NoCacheWaypoint__uget_ownerLayer(this))) {
-                return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+                return jr_fret(jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
             } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_concat(jr_str("Start should not be End: "), jr_strOf(l_endGeographicMapCellPosition))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         mut l_geographicMapCompositeInterface := i64(NoCacheWaypoint__uget_allBinaryGameLayerManagerP(this))
@@ -143,98 +149,102 @@ fn NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition(this: i64, p
         mut l_geographicMapInterface := i64(jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0))
         _ = l_geographicMapInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_raceTrackGeographicMap := i64(l_geographicMapInterface)
         _ = l_raceTrackGeographicMap
         mut l_raceTrackGeographicMapCellTypeFactory := i64(jm_getGeographicMapCellTypeFactory_0(l_raceTrackGeographicMap))
         _ = l_raceTrackGeographicMapCellTypeFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_customMapGenerator := i64(jm_getCustomMapGenerator_0(l_raceTrackGeographicMap))
         _ = l_customMapGenerator
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_copyMapIntoCustomMap_0(l_customMapGenerator)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_customMapArray := i64(jm_getCustomMapArray_0(l_customMapGenerator))
         _ = l_customMapArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(jr_aget(l_customMapArray, jm_getRow_0(l_startGeographicMapCellPosition)), jm_getColumn_0(l_startGeographicMapCellPosition), jm_getStartType_0(l_raceTrackGeographicMapCellTypeFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(jr_aget(l_customMapArray, jm_getRow_0(l_endGeographicMapCellPosition)), jm_getColumn_0(l_endGeographicMapCellPosition), jm_getEndType_0(l_raceTrackGeographicMapCellTypeFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pathFindingInfo := i64(jm_getInstancePathFindingInfo_2__hOA__xRaceTrackGeographicMap_intAA(PathFindingInfoFactory__s_getInstance_0(), l_raceTrackGeographicMap, l_customMapArray))
         _ = l_pathFindingInfo
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_list := i64(jm_getInstanceNoCache_3__hOOI__xBasicGeographicMap_PathFindingInfo_int(PathGenerator__s_getInstance_0(), l_geographicMapInterface, l_pathFindingInfo, 2))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_size_0(l_list) < 1)) {
             jthrow(Exception__new_1(jr_str("Path may have been cleared by clearing caching")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 fn NoCacheWaypoint__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NoCacheWaypoint__m_onBuildingEvent_1__pO__xRTSLayerEvent(this: i64, p_event: i64): i64 {
+    jr_fenterP(0)
     mut l_event := i64(p_event)
     _ = l_event
-    return 0
+    return jr_fretP(0)
 }
 fn NoCacheWaypoint__m_reset_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(jm_getConnectedWaypointList_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface(this: i64, p_unitLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_unitLayer := i64(p_unitLayer)
     _ = l_unitLayer
         if jr_test(jb(jr_aget(jm_getGroupInterface_0(l_unitLayer), 0) != jr_aget(jm_getGroupInterface_0(NoCacheWaypoint__uget_ownerLayer(this)), 0))) {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(jm_getConnectedWaypointList_0(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_size > 0)) {
             mut l_unitWaypointBehavior := i64(jm_getWaypointBehavior_0(l_unitLayer))
             _ = l_unitWaypointBehavior
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             for jr_test(jb(jm_size_0(jm_getConnectedWaypointList_0(this)) > 0)) {
                 mut l_rtsLayer := i64(jm_get_1__hI(jm_getConnectedWaypointList_0(this), 0))
@@ -263,9 +273,9 @@ fn NoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface(this: i64, p_unitL
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,11 +18,11 @@ let mut ImageArrayRotationAnimationPool__sinit: i64 = i64(0)
 let mut ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL: i64 = i64(0)
 fn ImageArrayRotationAnimationPool__sget_IMAGE_ROTATION_ANIMATION_POOL(): i64 {
     ImageArrayRotationAnimationPool__clinit()
-    return ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL
+    return jr_rd(ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL)
 }
 fn ImageArrayRotationAnimationPool__sset_IMAGE_ROTATION_ANIMATION_POOL(v: i64): i64 {
     ImageArrayRotationAnimationPool__clinit()
-    ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL = v
+    ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL = jr_rcswap(v, ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL)
     return v
 }
 fn ImageArrayRotationAnimationPool__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ImageArrayRotationAnimationPool__clinit(): i64 {
     }
     ImageArrayRotationAnimationPool__sinit = 1
     BasicArrayListResetablePool__clinit()
-    ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL = ImageArrayRotationAnimationPool__new_1(ImageArrayRotationAnimationCacheableInterfaceFactory__new_0())
+    ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL = jr_rcswap(ImageArrayRotationAnimationPool__new_1(ImageArrayRotationAnimationCacheableInterfaceFactory__new_0()), ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL)
     return 0
 }
 fn ImageArrayRotationAnimationPool__initFields(this: i64): i64 {
@@ -58,16 +58,18 @@ fn ImageArrayRotationAnimationPool__new_1(p_cacheableInterfaceFactoryInterface: 
     return this
 }
 fn ImageArrayRotationAnimationPool__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageArrayRotationAnimationPool__clinit()
-        return ImageArrayRotationAnimationPool__sget_IMAGE_ROTATION_ANIMATION_POOL()
+        return jr_fret(ImageArrayRotationAnimationPool__sget_IMAGE_ROTATION_ANIMATION_POOL())
 }
 fn ImageArrayRotationAnimationPool__m_remove_1__pO__xAny(this: i64, p_key: i64): i64 {
+    jr_fenter(0)
     mut l_key := i64(p_key)
     _ = l_key
         mut l_cacheableInterface := i64(BasicArrayListResetablePool__m_remove_1__hO__xAny(this, l_key))
         _ = l_cacheableInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_allBinaryImageRotationAnimationInfo := i64(l_key)
         _ = l_allBinaryImageRotationAnimationInfo
@@ -75,8 +77,8 @@ fn ImageArrayRotationAnimationPool__m_remove_1__pO__xAny(this: i64, p_key: i64):
         _ = l_imageArrayRotationAnimationCacheable
         jm_setImageArray_1__hU(l_imageArrayRotationAnimationCacheable, jm_getImageArray_0(l_allBinaryImageRotationAnimationInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_cacheableInterface
+        return jr_fret(l_cacheableInterface)
 }
 

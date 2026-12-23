@@ -18,11 +18,11 @@ let mut InputMappingEventHandler__sinit: i64 = i64(0)
 let mut InputMappingEventHandler__sv_gameKeyEventHandler: i64 = i64(0)
 fn InputMappingEventHandler__sget_gameKeyEventHandler(): i64 {
     InputMappingEventHandler__clinit()
-    return InputMappingEventHandler__sv_gameKeyEventHandler
+    return jr_rd(InputMappingEventHandler__sv_gameKeyEventHandler)
 }
 fn InputMappingEventHandler__sset_gameKeyEventHandler(v: i64): i64 {
     InputMappingEventHandler__clinit()
-    InputMappingEventHandler__sv_gameKeyEventHandler = v
+    InputMappingEventHandler__sv_gameKeyEventHandler = jr_rcswap(v, InputMappingEventHandler__sv_gameKeyEventHandler)
     return v
 }
 fn InputMappingEventHandler__clinit(): i64 {
@@ -31,7 +31,7 @@ fn InputMappingEventHandler__clinit(): i64 {
     }
     InputMappingEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    InputMappingEventHandler__sv_gameKeyEventHandler = InputMappingEventHandler__new_0()
+    InputMappingEventHandler__sv_gameKeyEventHandler = jr_rcswap(InputMappingEventHandler__new_0(), InputMappingEventHandler__sv_gameKeyEventHandler)
     return 0
 }
 fn InputMappingEventHandler__initFields(this: i64): i64 {
@@ -56,10 +56,12 @@ fn InputMappingEventHandler__new_0(): i64 {
     return this
 }
 fn InputMappingEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InputMappingEventHandler__clinit()
-        return InputMappingEventHandler__sget_gameKeyEventHandler()
+        return jr_fret(InputMappingEventHandler__sget_gameKeyEventHandler())
 }
 fn InputMappingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -68,8 +70,8 @@ fn InputMappingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListen
         _ = l_inputMappingEventListenerInterface
         jm_onInputMappingEvent_1__hO__xInputMappingEvent(l_inputMappingEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

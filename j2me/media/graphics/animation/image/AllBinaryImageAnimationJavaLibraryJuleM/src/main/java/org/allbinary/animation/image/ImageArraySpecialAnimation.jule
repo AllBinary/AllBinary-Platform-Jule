@@ -15,6 +15,7 @@
 
 // jclass ImageArraySpecialAnimation extends ImageArrayAnimation implements SpecialAnimationInterface
 // jfield ImageArraySpecialAnimation timeDelayHelper loopCount loopCountTotal
+// jprim ImageArraySpecialAnimation loopCount loopCountTotal
 let mut ImageArraySpecialAnimation__sinit: i64 = i64(0)
 fn ImageArraySpecialAnimation__clinit(): i64 {
     if (ImageArraySpecialAnimation__sinit != 0) {
@@ -66,58 +67,64 @@ fn ImageArraySpecialAnimation__new_2(p_imageArray: i64, p_animationBehavior: i64
     return this
 }
 fn ImageArraySpecialAnimation__m_getLoopCount_0(this: i64): i64 {
-        return ImageArraySpecialAnimation__uget_loopCount(this)
+    jr_fenterP(0)
+        return jr_fretP(ImageArraySpecialAnimation__uget_loopCount(this))
 }
 fn ImageArraySpecialAnimation__m_setLastFrame_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setIndex_1__hI(ImageArraySpecialAnimation__uget_circularIndexUtil(this), ji(jm_getSize_0(ImageArraySpecialAnimation__uget_circularIndexUtil(this)) - 1))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArraySpecialAnimation__m_reset_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setFrame_1__hI(this, ji(jm_getSize_0(this) - 1))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ImageArraySpecialAnimation__uset_loopCount(this, 0)
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArraySpecialAnimation__m_nextFrame_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(jm_getFrame_0(this) > 0)) {
             if jr_test(jm_isTime_1__hL(ImageArraySpecialAnimation__uget_timeDelayHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
                 jm_previousFrame_0(this)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(jm_getFrame_0(this) == 0)) {
                     ImageArraySpecialAnimation__uset_loopCount(this, ji(ImageArraySpecialAnimation__uget_loopCount(this) + 1))
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArraySpecialAnimation__m_isComplete_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(jt(jb(ImageArraySpecialAnimation__uget_loopCount(this) < ImageArraySpecialAnimation__uget_loopCountTotal(this))) || jt(jb(jm_getFrame_0(this) != 0)))) {
-            return 0
+            return jr_fretP(0)
         } else if jexc == 0 {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArraySpecialAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_x := i64(p_x)
@@ -126,13 +133,13 @@ fn ImageArraySpecialAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p
     _ = l_y
         l_x = ji(jm_getLastHalfWidth_0(DisplayInfoSingleton__s_getInstance_0()) - (jishr(jm_getWidth_0(jm_getImage_1__hI(this, jm_getIndex_0(ImageArraySpecialAnimation__uget_circularIndexUtil(this)))), 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         l_y = 5
         ImageArrayAnimation__m_paintXY_3__hOII__xGraphics_int_int(this, l_graphics, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

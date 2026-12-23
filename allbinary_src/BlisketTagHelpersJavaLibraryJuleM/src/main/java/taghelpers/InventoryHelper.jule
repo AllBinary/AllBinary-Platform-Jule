@@ -101,13 +101,15 @@ fn InventoryHelper__new_2(p_propertiesHashMap: i64, p_pageContext: i64): i64 {
     return this
 }
 fn InventoryHelper__m_getFormData_0(this: i64): i64 {
+    jr_fenterP(0)
         InventoryHelper__uset_id(this, jm_getParameter_1__hS(InventoryHelper__uget_request(this), jgetf_ID(InventoryHelper__uget_basicItemData(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InventoryHelper__m_viewSummary_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_inventoryViewSearchInterface := i64(InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest(this)))
             _ = l_inventoryViewSearchInterface
@@ -128,7 +130,7 @@ fn InventoryHelper__m_viewSummary_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -139,20 +141,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("viewSummary()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br>"), 1, 0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryHelper__m_search_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_stringUtil := i64(StringUtil__s_getInstance_0())
             _ = l_stringUtil
@@ -165,7 +168,7 @@ fn InventoryHelper__m_search_0(this: i64): i64 {
     break
     }
             if jr_test(jb(jt(jb(l_keywords == 0)) || jt(jb(jm_compareTo_1__hS(l_keywords, jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) {
-                return jr_str("Please enter a keyword in the search field above the Search button.")
+                return jr_fret(jr_str("Please enter a keyword in the search field above the Search button."))
             }
             if (jexc != 0) {
     break
@@ -189,7 +192,7 @@ fn InventoryHelper__m_search_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -200,17 +203,17 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("searchSingleDynamicPage()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br>"), 1, 0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

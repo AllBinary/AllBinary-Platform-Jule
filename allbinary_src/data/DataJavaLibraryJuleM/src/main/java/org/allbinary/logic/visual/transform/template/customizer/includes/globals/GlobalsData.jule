@@ -18,11 +18,11 @@ let mut GlobalsData__sinit: i64 = i64(0)
 let mut GlobalsData__sv_NAME: i64 = i64(0)
 fn GlobalsData__sget_NAME(): i64 {
     GlobalsData__clinit()
-    return GlobalsData__sv_NAME
+    return jr_rd(GlobalsData__sv_NAME)
 }
 fn GlobalsData__sset_NAME(v: i64): i64 {
     GlobalsData__clinit()
-    GlobalsData__sv_NAME = v
+    GlobalsData__sv_NAME = jr_rcswap(v, GlobalsData__sv_NAME)
     return v
 }
 fn GlobalsData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GlobalsData__clinit(): i64 {
     }
     GlobalsData__sinit = 1
     Object__clinit()
-    GlobalsData__sv_NAME = jr_str("GLOBALS_NAME")
+    GlobalsData__sv_NAME = jr_rcswap(jr_str("GLOBALS_NAME"), GlobalsData__sv_NAME)
     return 0
 }
 fn GlobalsData__initFields(this: i64): i64 {

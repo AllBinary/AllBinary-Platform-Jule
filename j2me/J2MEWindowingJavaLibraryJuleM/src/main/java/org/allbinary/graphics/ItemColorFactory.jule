@@ -15,15 +15,16 @@
 
 // jclass ItemColorFactory extends Object
 // jfield ItemColorFactory INVERT_PAINT PAINT TEXT_FIELD_NO_FOCUS
+// jprim ItemColorFactory INVERT_PAINT PAINT TEXT_FIELD_NO_FOCUS
 let mut ItemColorFactory__sinit: i64 = i64(0)
 let mut ItemColorFactory__sv_instance: i64 = i64(0)
 fn ItemColorFactory__sget_instance(): i64 {
     ItemColorFactory__clinit()
-    return ItemColorFactory__sv_instance
+    return jr_rd(ItemColorFactory__sv_instance)
 }
 fn ItemColorFactory__sset_instance(v: i64): i64 {
     ItemColorFactory__clinit()
-    ItemColorFactory__sv_instance = v
+    ItemColorFactory__sv_instance = jr_rcswap(v, ItemColorFactory__sv_instance)
     return v
 }
 fn ItemColorFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn ItemColorFactory__clinit(): i64 {
     }
     ItemColorFactory__sinit = 1
     Object__clinit()
-    ItemColorFactory__sv_instance = ItemColorFactory__new_0()
+    ItemColorFactory__sv_instance = jr_rcswap(ItemColorFactory__new_0(), ItemColorFactory__sv_instance)
     return 0
 }
 fn ItemColorFactory__initFields(this: i64): i64 {
@@ -68,7 +69,8 @@ fn ItemColorFactory__new_0(): i64 {
     return this
 }
 fn ItemColorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ItemColorFactory__clinit()
-        return ItemColorFactory__sget_instance()
+        return jr_fret(ItemColorFactory__sget_instance())
 }
 

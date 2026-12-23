@@ -19,11 +19,11 @@ let mut HttpFileUploadUtil__sinit: i64 = i64(0)
 let mut HttpFileUploadUtil__sv_instance: i64 = i64(0)
 fn HttpFileUploadUtil__sget_instance(): i64 {
     HttpFileUploadUtil__clinit()
-    return HttpFileUploadUtil__sv_instance
+    return jr_rd(HttpFileUploadUtil__sv_instance)
 }
 fn HttpFileUploadUtil__sset_instance(v: i64): i64 {
     HttpFileUploadUtil__clinit()
-    HttpFileUploadUtil__sv_instance = v
+    HttpFileUploadUtil__sv_instance = jr_rcswap(v, HttpFileUploadUtil__sv_instance)
     return v
 }
 fn HttpFileUploadUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HttpFileUploadUtil__clinit(): i64 {
     }
     HttpFileUploadUtil__sinit = 1
     Object__clinit()
-    HttpFileUploadUtil__sv_instance = HttpFileUploadUtil__new_0()
+    HttpFileUploadUtil__sv_instance = jr_rcswap(HttpFileUploadUtil__new_0(), HttpFileUploadUtil__sv_instance)
     return 0
 }
 fn HttpFileUploadUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn HttpFileUploadUtil__initFields(this: i64): i64 {
     return 0
 }
 fn HttpFileUploadUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HttpFileUploadUtil__clinit()
-        return HttpFileUploadUtil__sget_instance()
+        return jr_fret(HttpFileUploadUtil__sget_instance())
 }
 fn HttpFileUploadUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,182 +66,185 @@ fn HttpFileUploadUtil__new_0(): i64 {
     return this
 }
 fn HttpFileUploadUtil__m_isValid_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenterP(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         if jr_test(jb(jt(jb(l_anyType != 0)) && jt(jnot((jb(jisa(jclass(l_anyType), jcid_String))))))) {
             if jr_test(jb(jisa(jclass(l_anyType), jcid_FileItem))) {
-                return 1
+                return jr_fretP(1)
             } else {
                 jthrow(Exception__new_1(jr_concat(jr_str("Object Not Instance Of FileItem but is: "), ClassUtil__s_viewAll_2__hOS__xAny_String(l_anyType, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
         }
-        return 0
+        return jr_fretP(0)
 }
 fn HttpFileUploadUtil__s_log_1__pO__xFileItemStream(p_fileItem: i64): i64 {
+    jr_fenterP(1)
     HttpFileUploadUtil__clinit()
     mut l_fileItem := i64(p_fileItem)
     _ = l_fileItem
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("FileItem Log:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Content Type:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hU(l_stringBuffer, jm_getContentType_0(l_fileItem))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Field Name:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hU(l_stringBuffer, jm_getFieldName_0(l_fileItem))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Name:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(l_fileItem))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Size:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Not Calculated Yet"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(l_logUtil, jm_toString_0(l_stringBuffer), HttpFileUploadUtil__s_getInstance_0(), jr_str("log()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HttpFileUploadUtil__s_log_1__pO__xFileItem(p_fileItem: i64): i64 {
+    jr_fenterP(1)
     HttpFileUploadUtil__clinit()
     mut l_fileItem := i64(p_fileItem)
     _ = l_fileItem
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("FileItem Log:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Content Type:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hU(l_stringBuffer, jm_getContentType_0(l_fileItem))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Field Name:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hU(l_stringBuffer, jm_getFieldName_0(l_fileItem))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Name:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(l_fileItem))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Size:"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendlong_1__hU(l_stringBuffer, jm_getSize_0(l_fileItem))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(l_logUtil, jm_toString_0(l_stringBuffer), HttpFileUploadUtil__s_getInstance_0(), jr_str("log()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

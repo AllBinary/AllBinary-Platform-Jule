@@ -18,11 +18,11 @@ let mut NullRecordStore__sinit: i64 = i64(0)
 let mut NullRecordStore__sv_NULL_RECORD_STORE: i64 = i64(0)
 fn NullRecordStore__sget_NULL_RECORD_STORE(): i64 {
     NullRecordStore__clinit()
-    return NullRecordStore__sv_NULL_RECORD_STORE
+    return jr_rd(NullRecordStore__sv_NULL_RECORD_STORE)
 }
 fn NullRecordStore__sset_NULL_RECORD_STORE(v: i64): i64 {
     NullRecordStore__clinit()
-    NullRecordStore__sv_NULL_RECORD_STORE = v
+    NullRecordStore__sv_NULL_RECORD_STORE = jr_rcswap(v, NullRecordStore__sv_NULL_RECORD_STORE)
     return v
 }
 fn NullRecordStore__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullRecordStore__clinit(): i64 {
     }
     NullRecordStore__sinit = 1
     RecordStore__clinit()
-    NullRecordStore__sv_NULL_RECORD_STORE = NullRecordStore__new_0()
+    NullRecordStore__sv_NULL_RECORD_STORE = jr_rcswap(NullRecordStore__new_0(), NullRecordStore__sv_NULL_RECORD_STORE)
     return 0
 }
 fn NullRecordStore__initFields(this: i64): i64 {

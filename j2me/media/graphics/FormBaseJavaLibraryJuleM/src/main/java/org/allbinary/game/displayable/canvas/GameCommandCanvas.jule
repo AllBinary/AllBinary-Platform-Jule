@@ -15,6 +15,7 @@
 
 // jclass GameCommandCanvas extends MyCanvas implements MenuListener DisplayChangeEventListener UpdateMyFontInterface
 // jfield GameCommandCanvas repaintProcessor gameInputStrings foregroundBasicColor backgroundBasicColor inputToGameKeyMapping gameKeyFactory gameKeyEventFactory downGameKeyEventHandler upGameKeyEventHandler repaintBehavior updateMyFontProcessor myFontProcessor foregroundColor backgroundColor menuInputProcessor menuPaintable menuForm isSingleKeyRepeatableProcessing fontHeight
+// jprim GameCommandCanvas foregroundColor backgroundColor isSingleKeyRepeatableProcessing fontHeight
 let mut GameCommandCanvas__sinit: i64 = i64(0)
 let mut GameCommandCanvas__sv_id: i64 = i64(0)
 fn GameCommandCanvas__sget_id(): i64 {
@@ -167,6 +168,7 @@ fn GameCommandCanvas__new_4(p_cmdListener: i64, p_name: i64, p_backgroundBasicCo
     return this
 }
 fn GameCommandCanvas__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(1)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         for {
@@ -175,7 +177,7 @@ fn GameCommandCanvas__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START(GameCommandCanvas__uget_commonStrings(this))), jgetf_FD_WIDTH(GameCommandCanvas__uget_canvasStrings(this))), MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font)), jgetf_FD_HEIGHT(GameCommandCanvas__uget_canvasStrings(this))), jm_getHeight_0(l_font))), this, jgetf_UPDATE_MEASUREMENT(GameCommandCanvas__uget_canvasStrings(this)))
+            jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_START(GameCommandCanvas__uget_commonStrings(this))), jgetf_FD_WIDTH(GameCommandCanvas__uget_canvasStrings(this))), MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font)), jgetf_FD_HEIGHT(GameCommandCanvas__uget_canvasStrings(this))), jm_getHeight_0(l_font))), this, jgetf_UPDATE_MEASUREMENT(GameCommandCanvas__uget_canvasStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -204,94 +206,100 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(GameCommandCanvas__uget_logUtil(this), jgetf_EXCEPTION(GameCommandCanvas__uget_commonStrings(this)), this, jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameCommandCanvas__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent(this: i64, p_displayChangeEvent: i64): i64 {
+    jr_fenterP(1)
     mut l_displayChangeEvent := i64(p_displayChangeEvent)
     _ = l_displayChangeEvent
-        jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START(GameCommandCanvas__uget_commonStrings(this))), jm_toString_0(DisplayInfoSingleton__s_getInstance_0()))), this, jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings(this)))
+        jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_START(GameCommandCanvas__uget_commonStrings(this))), jm_toString_0(DisplayInfoSingleton__s_getInstance_0()))), this, jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameCommandCanvas__uset_myFontProcessor(this, GameCommandCanvas__uget_updateMyFontProcessor(this))
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_initCommands_1__pO__xCommandListener(this: i64, p_cmdListener: i64): i64 {
+    jr_fenterP(0)
     mut l_cmdListener := i64(p_cmdListener)
     _ = l_cmdListener
         jm_removeAllCommands_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_initMenu_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_form := i64(jm_createForm_0(this))
         _ = l_form
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameCommandCanvas__uset_menuForm(this, l_form)
         if jr_test(jb(l_form != ScrollSelectionFormNoneFactory__s_getInstance_0())) {
             jm_setMenuInputProcessor_1__hO__xImmediateCommandFormInputProcessor(this, ImmediateCommandFormInputProcessor__new_4(BasicArrayListD__new_0(), (-1), this, l_form))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             GameCommandCanvas__uset_menuPaintable(this, FormPaintable__new_1(l_form))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_onChangeRepaint_1__hO(GameCommandCanvas__uget_repaintBehavior(this), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_createForm_0(this: i64): i64 {
-        mut l_items := i64(jm_getInstance_3__hUOO(CommandTextItemArrayFactory__new_1(AllCommandsVisitor__new_0()), jm_getCommandStack_0(this), GameCommandCanvas__uget_backgroundBasicColor(this), GameCommandCanvas__uget_foregroundBasicColor(this)))
+    jr_fenter(1)
+        mut l_items := i64(jm_getInstance_3__hUOO(jr_hold(0, CommandTextItemArrayFactory__new_1(AllCommandsVisitor__new_0())), jm_getCommandStack_0(this), GameCommandCanvas__uget_backgroundBasicColor(this), GameCommandCanvas__uget_foregroundBasicColor(this)))
         _ = l_items
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_rectangle := i64(jm_createRectangle_1__hI(this, jr_alen(l_items)))
         _ = l_rectangle
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return CommandCurrentSelectionFormFactory__s_getInstance_8__hSAOUIZOO(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_items, l_rectangle, jgetf_VERTICAL_CENTER_FORM(FormTypeFactory__s_getInstance_0()), 15, 0, GameCommandCanvas__uget_backgroundBasicColor(this), GameCommandCanvas__uget_foregroundBasicColor(this))
+        return jr_fret(CommandCurrentSelectionFormFactory__s_getInstance_8__hSAOUIZOO(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_items, l_rectangle, jgetf_VERTICAL_CENTER_FORM(FormTypeFactory__s_getInstance_0()), 15, 0, GameCommandCanvas__uget_backgroundBasicColor(this), GameCommandCanvas__uget_foregroundBasicColor(this)))
 }
 fn GameCommandCanvas__m_createRectangle_1__pI(this: i64, p_size: i64): i64 {
+    jr_fenter(0)
     mut l_size := i64(p_size)
     _ = l_size
         mut l_height := i64(ji(l_size * GameCommandCanvas__uget_fontHeight(this)))
@@ -299,122 +307,132 @@ fn GameCommandCanvas__m_createRectangle_1__pI(this: i64, p_size: i64): i64 {
         mut l_startY := i64(ji((jidiv(ji(jm_getLastHeight_0(GameCommandCanvas__uget_displayInfo(this)) * 2), 3)) - l_height))
         _ = l_startY
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pointFactory := i64(PointFactory__s_getInstance_0())
         _ = l_pointFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_rectangle := i64(Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, 30, l_startY), ji(jm_getLastWidth_0(GameCommandCanvas__uget_displayInfo(this)) - 30), l_startY))
         _ = l_rectangle
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_rectangle
+        return jr_fret(l_rectangle)
 }
 fn GameCommandCanvas__m_open_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jgetf_START(GameCommandCanvas__uget_commonStrings(this)), this, jr_str("open"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addListenerInterface_1__hO(BasicMotionGesturesHandler__s_getInstance_0(), jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addListener_1__hO(GameKeyEventHandler__s_getInstance_0(), jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addListenerInterface_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_close_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jgetf_START(GameCommandCanvas__uget_commonStrings(this)), this, jgetf_CLOSE(GameCommandCanvas__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeListener_1__hO(BasicMotionGesturesHandler__s_getInstance_0(), jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeListener_1__hO(GameKeyEventHandler__s_getInstance_0(), jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeListener_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_update_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_process_0(GameCommandCanvas__uget_repaintProcessor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_getSourceId_0(this: i64): i64 {
-        return GameCommandCanvas__sget_id()
+    jr_fenterP(0)
+        return jr_fretP(GameCommandCanvas__sget_id())
 }
 fn GameCommandCanvas__m_keyPressed_1__pI(this: i64, p_keyCode: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
         jm_keyPressedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_keyReleased_1__pI(this: i64, p_keyCode: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
         jm_keyReleasedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_keyRepeated_1__pI(this: i64, p_keyCode: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
         jm_keyRepeatedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_keyPressedByDevice_2__pII(this: i64, p_keyCode: i64, p_deviceId: i64): i64 {
+    jr_fenterP(1)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
     _ = l_deviceId
-        jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_keyCode)), this, jgetf_KEY_PRESSED(GameCommandCanvas__uget_gameInputStrings(this)))
+        jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_keyCode)), this, jgetf_KEY_PRESSED(GameCommandCanvas__uget_gameInputStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addGameKeyEvent_3__hIIZ(this, l_keyCode, 0, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_keyReleasedByDevice_2__pII(this: i64, p_keyCode: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
     _ = l_deviceId
         jm_removeGameKeyEvent_3__hIIZ(this, l_keyCode, l_deviceId, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_keyRepeatedByDevice_2__pII(this: i64, p_keyCode: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
@@ -422,15 +440,16 @@ fn GameCommandCanvas__m_keyRepeatedByDevice_2__pII(this: i64, p_keyCode: i64, p_
         if jr_test(GameCommandCanvas__uget_isSingleKeyRepeatableProcessing(this)) {
             jm_addGameKeyEvent_3__hIIZ(this, l_keyCode, l_deviceId, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_addGameKeyEvent_3__pIIZ(this: i64, p_keyCode: i64, p_deviceId: i64, p_repeated: i64): i64 {
+    jr_fenterP(1)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
@@ -458,7 +477,7 @@ fn GameCommandCanvas__m_addGameKeyEvent_3__pIIZ(this: i64, p_keyCode: i64, p_dev
     break
     }
             } else if jexc == 0 {
-                jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_ADD_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)))
+                jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_ADD_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -474,15 +493,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(GameCommandCanvas__uget_logUtil(this), jr_str("Key Event Error"), this, jgetf_ADD_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ(this: i64, p_keyCode: i64, p_deviceId: i64, p_repeated: i64): i64 {
+    jr_fenterP(1)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
@@ -510,7 +530,7 @@ fn GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ(this: i64, p_keyCode: i64, p_
     break
     }
             } else if jexc == 0 {
-                jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_REMOVE_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)))
+                jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_REMOVE_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -526,38 +546,41 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(GameCommandCanvas__uget_logUtil(this), jr_str("Key Event Error"), this, jgetf_REMOVE_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(GameCommandCanvas__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paint_1__hO__xGraphics(GameCommandCanvas__uget_menuPaintable(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_repaint_1__hO(GameCommandCanvas__uget_repaintBehavior(this), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_setMenuInputProcessor_1__pO__xBasicMenuInputProcessor(this: i64, p_menuInputProcessor: i64): i64 {
+    jr_fenterP(0)
     mut l_menuInputProcessor := i64(p_menuInputProcessor)
     _ = l_menuInputProcessor
         GameCommandCanvas__uset_menuInputProcessor(this, l_menuInputProcessor)
-    return 0
+    return jr_fretP(0)
 }
 fn GameCommandCanvas__m_getMenuInputProcessor_0(this: i64): i64 {
-        return GameCommandCanvas__uget_menuInputProcessor(this)
+    jr_fenter(0)
+        return jr_fret(GameCommandCanvas__uget_menuInputProcessor(this))
 }
 

@@ -19,11 +19,11 @@ let mut PaymentTransactionInterfaceRequestFactory__sinit: i64 = i64(0)
 let mut PaymentTransactionInterfaceRequestFactory__sv_instance: i64 = i64(0)
 fn PaymentTransactionInterfaceRequestFactory__sget_instance(): i64 {
     PaymentTransactionInterfaceRequestFactory__clinit()
-    return PaymentTransactionInterfaceRequestFactory__sv_instance
+    return jr_rd(PaymentTransactionInterfaceRequestFactory__sv_instance)
 }
 fn PaymentTransactionInterfaceRequestFactory__sset_instance(v: i64): i64 {
     PaymentTransactionInterfaceRequestFactory__clinit()
-    PaymentTransactionInterfaceRequestFactory__sv_instance = v
+    PaymentTransactionInterfaceRequestFactory__sv_instance = jr_rcswap(v, PaymentTransactionInterfaceRequestFactory__sv_instance)
     return v
 }
 fn PaymentTransactionInterfaceRequestFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PaymentTransactionInterfaceRequestFactory__clinit(): i64 {
     }
     PaymentTransactionInterfaceRequestFactory__sinit = 1
     Object__clinit()
-    PaymentTransactionInterfaceRequestFactory__sv_instance = PaymentTransactionInterfaceRequestFactory__new_0()
+    PaymentTransactionInterfaceRequestFactory__sv_instance = jr_rcswap(PaymentTransactionInterfaceRequestFactory__new_0(), PaymentTransactionInterfaceRequestFactory__sv_instance)
     return 0
 }
 fn PaymentTransactionInterfaceRequestFactory__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn PaymentTransactionInterfaceRequestFactory__initFields(this: i64): i64 {
     return 0
 }
 fn PaymentTransactionInterfaceRequestFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PaymentTransactionInterfaceRequestFactory__clinit()
-        return PaymentTransactionInterfaceRequestFactory__sget_instance()
+        return jr_fret(PaymentTransactionInterfaceRequestFactory__sget_instance())
 }
 fn PaymentTransactionInterfaceRequestFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +70,7 @@ fn PaymentTransactionInterfaceRequestFactory__new_0(): i64 {
     return this
 }
 fn PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface(this: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
         for {
@@ -95,7 +97,7 @@ _ = jret_N77767
 if (jexc != 0) {
     break
     }
-return jret_N77767
+return jr_fret(jret_N77767)
             } else if jexc == 0 {
                 mut l_propertiesHashMap := i64(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface))
                 _ = l_propertiesHashMap
@@ -163,7 +165,7 @@ return jret_N77767
                 if (jexc != 0) {
     break
     }
-                return l_paymentTransactionInterface
+                return jr_fret(l_paymentTransactionInterface)
             }
             if (jexc != 0) {
     break
@@ -177,23 +179,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil(this), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings(this)), this, jr_str("getPaymentTransactionInterface()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface(this: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
         for {
@@ -445,7 +448,7 @@ fn PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTra
             if (jexc != 0) {
     break
     }
-            return l_paymentTransactionInterface
+            return jr_fret(l_paymentTransactionInterface)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -454,20 +457,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil(this), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings(this)), this, jr_str("generatePaymentTransactionInterfaceFromTestData()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

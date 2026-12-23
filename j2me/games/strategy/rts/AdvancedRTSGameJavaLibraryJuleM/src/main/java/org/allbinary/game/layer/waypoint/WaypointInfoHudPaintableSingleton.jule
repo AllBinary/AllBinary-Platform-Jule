@@ -18,11 +18,11 @@ let mut WaypointInfoHudPaintableSingleton__sinit: i64 = i64(0)
 let mut WaypointInfoHudPaintableSingleton__sv_instance: i64 = i64(0)
 fn WaypointInfoHudPaintableSingleton__sget_instance(): i64 {
     WaypointInfoHudPaintableSingleton__clinit()
-    return WaypointInfoHudPaintableSingleton__sv_instance
+    return jr_rd(WaypointInfoHudPaintableSingleton__sv_instance)
 }
 fn WaypointInfoHudPaintableSingleton__sset_instance(v: i64): i64 {
     WaypointInfoHudPaintableSingleton__clinit()
-    WaypointInfoHudPaintableSingleton__sv_instance = v
+    WaypointInfoHudPaintableSingleton__sv_instance = jr_rcswap(v, WaypointInfoHudPaintableSingleton__sv_instance)
     return v
 }
 fn WaypointInfoHudPaintableSingleton__clinit(): i64 {
@@ -31,7 +31,7 @@ fn WaypointInfoHudPaintableSingleton__clinit(): i64 {
     }
     WaypointInfoHudPaintableSingleton__sinit = 1
     Object__clinit()
-    WaypointInfoHudPaintableSingleton__sv_instance = WaypointInfoHudPaintable__new_0()
+    WaypointInfoHudPaintableSingleton__sv_instance = jr_rcswap(WaypointInfoHudPaintable__new_0(), WaypointInfoHudPaintableSingleton__sv_instance)
     return 0
 }
 fn WaypointInfoHudPaintableSingleton__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn WaypointInfoHudPaintableSingleton__new_0(): i64 {
     return this
 }
 fn WaypointInfoHudPaintableSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     WaypointInfoHudPaintableSingleton__clinit()
-        return WaypointInfoHudPaintableSingleton__sget_instance()
+        return jr_fret(WaypointInfoHudPaintableSingleton__sget_instance())
 }
 

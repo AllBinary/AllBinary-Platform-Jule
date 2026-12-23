@@ -19,11 +19,11 @@ let mut CloudStreamUtil__sinit: i64 = i64(0)
 let mut CloudStreamUtil__sv_instance: i64 = i64(0)
 fn CloudStreamUtil__sget_instance(): i64 {
     CloudStreamUtil__clinit()
-    return CloudStreamUtil__sv_instance
+    return jr_rd(CloudStreamUtil__sv_instance)
 }
 fn CloudStreamUtil__sset_instance(v: i64): i64 {
     CloudStreamUtil__clinit()
-    CloudStreamUtil__sv_instance = v
+    CloudStreamUtil__sv_instance = jr_rcswap(v, CloudStreamUtil__sv_instance)
     return v
 }
 fn CloudStreamUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CloudStreamUtil__clinit(): i64 {
     }
     CloudStreamUtil__sinit = 1
     Object__clinit()
-    CloudStreamUtil__sv_instance = CloudStreamUtil__new_0()
+    CloudStreamUtil__sv_instance = jr_rcswap(CloudStreamUtil__new_0(), CloudStreamUtil__sv_instance)
     return 0
 }
 fn CloudStreamUtil__initFields(this: i64): i64 {
@@ -60,105 +60,109 @@ fn CloudStreamUtil__new_0(): i64 {
     return this
 }
 fn CloudStreamUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CloudStreamUtil__clinit()
-        return CloudStreamUtil__sget_instance()
+        return jr_fret(CloudStreamUtil__sget_instance())
 }
 fn CloudStreamUtil__m_getFile_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
         mut l_inputStream := i64(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
         _ = l_inputStream
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_available := i64(jm_available_0(l_inputStream))
         _ = l_available
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_available > 0)) {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this), jr_concat(jr_str("Cloud File Bytes: "), jr_strOfLong(l_available)), this, jr_str("processRequest()"))
+                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this), jr_concatF(jr_str("Cloud File Bytes: "), jr_strOfLong(l_available), 0, 1), this, jr_str("processRequest()"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_inputStream
+        return jr_fret(l_inputStream)
 }
 fn CloudStreamUtil__m_getFileAnyWhere_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
         mut l_inputStream := i64(AbFileLocalInputStream__new_1(l_file))
         _ = l_inputStream
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_available := i64(jm_available_0(l_inputStream))
         _ = l_available
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_available > 0)) {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this), jr_concat(jr_str("Local File Bytes: "), jr_strOfLong(l_available)), this, jr_str("processRequest()"))
+                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this), jr_concatF(jr_str("Local File Bytes: "), jr_strOfLong(l_available), 0, 1), this, jr_str("processRequest()"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             l_available = jm_available_0(l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_available > 0)) {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-                    jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this), jr_concat(jr_str("Cloud File Bytes: "), jr_strOfLong(l_available)), this, jr_str("processRequest()"))
+                    jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this), jr_concatF(jr_str("Cloud File Bytes: "), jr_strOfLong(l_available), 0, 1), this, jr_str("processRequest()"))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-        return l_inputStream
+        return jr_fret(l_inputStream)
 }
 fn CloudStreamUtil__m_getFileLocal_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
         mut l_inputStream := i64(AbFileLocalInputStream__new_1(l_file))
         _ = l_inputStream
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_available := i64(jm_available_0(l_inputStream))
         _ = l_available
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_available > 0)) {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this), jr_concat(jr_str("Local File Bytes: "), jr_strOfLong(l_available)), this, jr_str("processRequest()"))
+                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this), jr_concatF(jr_str("Local File Bytes: "), jr_strOfLong(l_available), 0, 1), this, jr_str("processRequest()"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_inputStream
+        return jr_fret(l_inputStream)
 }
 

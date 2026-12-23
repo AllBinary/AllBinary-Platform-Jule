@@ -53,6 +53,7 @@ fn DownloadableItemValidation__new_1(p_downloadableItem: i64): i64 {
     return this
 }
 fn DownloadableItemValidation__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             if jr_test(jb(jt(jb(jt(jb(jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0)) || jt(jb(jm_length_0(jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)))) || jt(jb(jm_length_0(jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this))) > AbSqlData__sget_MAXNUM())))) {
                 mut jret_N71041 := i64(Boolean__s_valueOf_1__hZ(0))
@@ -60,7 +61,7 @@ _ = jret_N71041
 if (jexc != 0) {
     break
     }
-return jret_N71041
+return jr_fret(jret_N71041)
             }
             if (jexc != 0) {
     break
@@ -71,7 +72,7 @@ _ = jret_N71161
 if (jexc != 0) {
     break
     }
-return jret_N71161
+return jr_fret(jret_N71161)
             }
             if (jexc != 0) {
     break
@@ -82,7 +83,7 @@ _ = jret_N71324
 if (jexc != 0) {
     break
     }
-return jret_N71324
+return jr_fret(jret_N71324)
             }
             if (jexc != 0) {
     break
@@ -93,7 +94,7 @@ _ = jret_N71487
 if (jexc != 0) {
     break
     }
-return jret_N71487
+return jr_fret(jret_N71487)
             }
             if (jexc != 0) {
     break
@@ -104,7 +105,7 @@ _ = jret_N71650
 if (jexc != 0) {
     break
     }
-return jret_N71650
+return jr_fret(jret_N71650)
             }
             if (jexc != 0) {
     break
@@ -115,7 +116,7 @@ _ = jret_N71813
 if (jexc != 0) {
     break
     }
-return jret_N71813
+return jr_fret(jret_N71813)
             }
             if (jexc != 0) {
     break
@@ -126,7 +127,7 @@ _ = jret_N71976
 if (jexc != 0) {
     break
     }
-return jret_N71976
+return jr_fret(jret_N71976)
             }
             if (jexc != 0) {
     break
@@ -137,7 +138,7 @@ _ = jret_N72203
 if (jexc != 0) {
     break
     }
-return jret_N72203
+return jr_fret(jret_N72203)
             } else if jexc == 0 {
                 mut l_size := i64(jm_toString_0(jm_getSize_0(DownloadableItemValidation__uget_downloadableItem(this))))
                 _ = l_size
@@ -150,7 +151,7 @@ _ = jret_N72173
 if (jexc != 0) {
     break
     }
-return jret_N72173
+return jr_fret(jret_N72173)
                 }
                 if (jexc != 0) {
     break
@@ -165,7 +166,7 @@ _ = jret_N72434
 if (jexc != 0) {
     break
     }
-return jret_N72434
+return jr_fret(jret_N72434)
             } else if jexc == 0 {
                 mut l_size := i64(jm_toString_0(jm_getValidTime_0(DownloadableItemValidation__uget_downloadableItem(this))))
                 _ = l_size
@@ -178,7 +179,7 @@ _ = jret_N72404
 if (jexc != 0) {
     break
     }
-return jret_N72404
+return jr_fret(jret_N72404)
                 }
                 if (jexc != 0) {
     break
@@ -193,7 +194,7 @@ _ = jret_N72663
 if (jexc != 0) {
     break
     }
-return jret_N72663
+return jr_fret(jret_N72663)
             } else if jexc == 0 {
                 mut l_size := i64(jm_toString_0(jm_getRetries_0(DownloadableItemValidation__uget_downloadableItem(this))))
                 _ = l_size
@@ -206,7 +207,7 @@ _ = jret_N72633
 if (jexc != 0) {
     break
     }
-return jret_N72633
+return jr_fret(jret_N72633)
                 }
                 if (jexc != 0) {
     break
@@ -220,7 +221,7 @@ _ = jret_N72686
 if (jexc != 0) {
     break
     }
-return jret_N72686
+return jr_fret(jret_N72686)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -229,22 +230,23 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(DownloadableItemValidation__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(DownloadableItemValidation__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DownloadableItemValidation__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -456,12 +458,12 @@ fn DownloadableItemValidation__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut jret_N75440 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N75440
+            mut jret_N75443 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N75443
 if (jexc != 0) {
     break
     }
-return jret_N75440
+return jr_fret(jret_N75443)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -470,25 +472,27 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(DownloadableItemValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DownloadableItemValidation__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn DownloadableItemValidation__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 

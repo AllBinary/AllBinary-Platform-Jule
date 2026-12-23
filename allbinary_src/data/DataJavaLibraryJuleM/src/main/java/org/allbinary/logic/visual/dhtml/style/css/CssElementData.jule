@@ -19,11 +19,11 @@ let mut CssElementData__sinit: i64 = i64(0)
 let mut CssElementData__sv_instance: i64 = i64(0)
 fn CssElementData__sget_instance(): i64 {
     CssElementData__clinit()
-    return CssElementData__sv_instance
+    return jr_rd(CssElementData__sv_instance)
 }
 fn CssElementData__sset_instance(v: i64): i64 {
     CssElementData__clinit()
-    CssElementData__sv_instance = v
+    CssElementData__sv_instance = jr_rcswap(v, CssElementData__sv_instance)
     return v
 }
 fn CssElementData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CssElementData__clinit(): i64 {
     }
     CssElementData__sinit = 1
     Object__clinit()
-    CssElementData__sv_instance = CssElementData__new_0()
+    CssElementData__sv_instance = jr_rcswap(CssElementData__new_0(), CssElementData__sv_instance)
     return 0
 }
 fn CssElementData__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn CssElementData__initFields(this: i64): i64 {
     return 0
 }
 fn CssElementData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CssElementData__clinit()
-        return CssElementData__sget_instance()
+        return jr_fret(CssElementData__sget_instance())
 }
 fn CssElementData__init_0(this: i64): i64 {
     Object__init_0(this)

@@ -52,6 +52,7 @@ fn AddTaxValidationView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn AddTaxValidationView__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             AddTaxValidationView__uset_streetAddress(this, StreetAddress__new_1(jm_getRequest_0(this)))
             if (jexc != 0) {
@@ -73,7 +74,7 @@ _ = jret_N76526
 if (jexc != 0) {
     break
     }
-return jret_N76526
+return jr_fret(jret_N76526)
             }
             if jr_test(jb(jm_isValid_2__hUO(l_taxInterface, AddTaxValidationView__uget_streetAddress(this), l_storeFrontInterface) == Boolean__s_valueOf_1__hZ(0))) {
                 mut jret_N76617 := i64(Boolean__s_valueOf_1__hZ(0))
@@ -81,7 +82,7 @@ _ = jret_N76617
 if (jexc != 0) {
     break
     }
-return jret_N76617
+return jr_fret(jret_N76617)
             }
             if (jexc != 0) {
     break
@@ -102,7 +103,7 @@ _ = jret_N76774
 if (jexc != 0) {
     break
     }
-return jret_N76774
+return jr_fret(jret_N76774)
             }
             mut l_size := i64(jm_size_0(l_streetAddressList))
             _ = l_size
@@ -133,7 +134,7 @@ _ = jret_N76983
 if (jexc != 0) {
     break
     }
-return jret_N76983
+return jr_fret(jret_N76983)
                 }
                 if (jexc != 0) {
     break
@@ -148,7 +149,7 @@ _ = jret_N77077
 if (jexc != 0) {
     break
     }
-return jret_N77077
+return jr_fret(jret_N77077)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -157,22 +158,23 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AddTaxValidationView__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(AddTaxValidationView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddTaxValidationView__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -221,13 +223,13 @@ fn AddTaxValidationView__m_validationInfo_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77818 := true
-_ = jfirst_N77818
+                mut jfirst_N77821 := true
+_ = jfirst_N77821
                 for {
-                    if (!jfirst_N77818) {
+                    if (!jfirst_N77821) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77818 = false
+                    jfirst_N77821 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -250,12 +252,12 @@ _ = jfirst_N77818
             if (jexc != 0) {
     break
     }
-            mut jret_N78058 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N78058
+            mut jret_N78061 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N78061
 if (jexc != 0) {
     break
     }
-return jret_N78058
+return jr_fret(jret_N78061)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -264,28 +266,31 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AddTaxValidationView__uget_logUtil(this), jr_str("Failed to create validateInfo"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Creating ValidationInfo")
+            return jr_fret(jr_str("Error Creating ValidationInfo"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddTaxValidationView__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn AddTaxValidationView__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn AddTaxValidationView__m_getTransformInfoInterface_0(this: i64): i64 {
-        return ShippingAddressView__m_getTransformInfoInterface_0(this)
+    jr_fenter(0)
+        return jr_fret(ShippingAddressView__m_getTransformInfoInterface_0(this))
 }
 

@@ -18,11 +18,11 @@ let mut NoButtonsTouchInputFactory__sinit: i64 = i64(0)
 let mut NoButtonsTouchInputFactory__sv_instance: i64 = i64(0)
 fn NoButtonsTouchInputFactory__sget_instance(): i64 {
     NoButtonsTouchInputFactory__clinit()
-    return NoButtonsTouchInputFactory__sv_instance
+    return jr_rd(NoButtonsTouchInputFactory__sv_instance)
 }
 fn NoButtonsTouchInputFactory__sset_instance(v: i64): i64 {
     NoButtonsTouchInputFactory__clinit()
-    NoButtonsTouchInputFactory__sv_instance = v
+    NoButtonsTouchInputFactory__sv_instance = jr_rcswap(v, NoButtonsTouchInputFactory__sv_instance)
     return v
 }
 fn NoButtonsTouchInputFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NoButtonsTouchInputFactory__clinit(): i64 {
     }
     NoButtonsTouchInputFactory__sinit = 1
     Object__clinit()
-    NoButtonsTouchInputFactory__sv_instance = BaseTouchInput__new_0()
+    NoButtonsTouchInputFactory__sv_instance = jr_rcswap(BaseTouchInput__new_0(), NoButtonsTouchInputFactory__sv_instance)
     return 0
 }
 fn NoButtonsTouchInputFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn NoButtonsTouchInputFactory__new_0(): i64 {
     return this
 }
 fn NoButtonsTouchInputFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoButtonsTouchInputFactory__clinit()
-        return NoButtonsTouchInputFactory__sget_instance()
+        return jr_fret(NoButtonsTouchInputFactory__sget_instance())
 }
 

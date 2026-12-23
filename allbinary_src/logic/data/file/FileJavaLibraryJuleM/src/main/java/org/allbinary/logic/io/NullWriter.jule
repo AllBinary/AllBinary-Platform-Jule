@@ -18,11 +18,11 @@ let mut NullWriter__sinit: i64 = i64(0)
 let mut NullWriter__sv_NULL_WRITER: i64 = i64(0)
 fn NullWriter__sget_NULL_WRITER(): i64 {
     NullWriter__clinit()
-    return NullWriter__sv_NULL_WRITER
+    return jr_rd(NullWriter__sv_NULL_WRITER)
 }
 fn NullWriter__sset_NULL_WRITER(v: i64): i64 {
     NullWriter__clinit()
-    NullWriter__sv_NULL_WRITER = v
+    NullWriter__sv_NULL_WRITER = jr_rcswap(v, NullWriter__sv_NULL_WRITER)
     return v
 }
 fn NullWriter__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullWriter__clinit(): i64 {
     }
     NullWriter__sinit = 1
     Writer__clinit()
-    NullWriter__sv_NULL_WRITER = NullWriter__new_0()
+    NullWriter__sv_NULL_WRITER = jr_rcswap(NullWriter__new_0(), NullWriter__sv_NULL_WRITER)
     return 0
 }
 fn NullWriter__initFields(this: i64): i64 {
@@ -55,37 +55,43 @@ fn NullWriter__new_0(): i64 {
     return this
 }
 fn NullWriter__m_write_1__pI(this: i64, p_c: i64): i64 {
+    jr_fenterP(0)
     mut l_c := i64(p_c)
     _ = l_c
-    return 0
+    return jr_fretP(0)
 }
 fn NullWriter__m_write_3__pAII__xcharA_int_int(this: i64, p_cbuf: i64, p_off: i64, p_len: i64): i64 {
+    jr_fenterP(0)
     mut l_cbuf := i64(p_cbuf)
     _ = l_cbuf
     mut l_off := i64(p_off)
     _ = l_off
     mut l_len := i64(p_len)
     _ = l_len
-    return 0
+    return jr_fretP(0)
 }
 fn NullWriter__m_write_1__pS(this: i64, p_str: i64): i64 {
+    jr_fenterP(0)
     mut l_str := i64(p_str)
     _ = l_str
-    return 0
+    return jr_fretP(0)
 }
 fn NullWriter__m_write_3__pSII(this: i64, p_str: i64, p_off: i64, p_len: i64): i64 {
+    jr_fenterP(0)
     mut l_str := i64(p_str)
     _ = l_str
     mut l_off := i64(p_off)
     _ = l_off
     mut l_len := i64(p_len)
     _ = l_len
-    return 0
+    return jr_fretP(0)
 }
 fn NullWriter__m_flush_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NullWriter__m_close_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

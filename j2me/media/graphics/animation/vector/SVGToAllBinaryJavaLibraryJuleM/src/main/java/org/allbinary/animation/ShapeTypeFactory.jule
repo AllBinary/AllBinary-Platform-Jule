@@ -19,11 +19,11 @@ let mut ShapeTypeFactory__sinit: i64 = i64(0)
 let mut ShapeTypeFactory__sv_instance: i64 = i64(0)
 fn ShapeTypeFactory__sget_instance(): i64 {
     ShapeTypeFactory__clinit()
-    return ShapeTypeFactory__sv_instance
+    return jr_rd(ShapeTypeFactory__sv_instance)
 }
 fn ShapeTypeFactory__sset_instance(v: i64): i64 {
     ShapeTypeFactory__clinit()
-    ShapeTypeFactory__sv_instance = v
+    ShapeTypeFactory__sv_instance = jr_rcswap(v, ShapeTypeFactory__sv_instance)
     return v
 }
 fn ShapeTypeFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ShapeTypeFactory__clinit(): i64 {
     }
     ShapeTypeFactory__sinit = 1
     Object__clinit()
-    ShapeTypeFactory__sv_instance = ShapeTypeFactory__new_0()
+    ShapeTypeFactory__sv_instance = jr_rcswap(ShapeTypeFactory__new_0(), ShapeTypeFactory__sv_instance)
     return 0
 }
 fn ShapeTypeFactory__initFields(this: i64): i64 {
@@ -55,8 +55,9 @@ fn ShapeTypeFactory__initFields(this: i64): i64 {
     return 0
 }
 fn ShapeTypeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ShapeTypeFactory__clinit()
-        return ShapeTypeFactory__sget_instance()
+        return jr_fret(ShapeTypeFactory__sget_instance())
 }
 fn ShapeTypeFactory__init_0(this: i64): i64 {
     Object__init_0(this)

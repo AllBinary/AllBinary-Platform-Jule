@@ -15,6 +15,7 @@
 
 // jclass RootStoreCategoryProperties extends Object implements RootCategoryPropertiesInterface CategoryPropertiesInterface
 // jfield RootStoreCategoryProperties logUtil pathData fileAbPath abPath category isRealRoot webAppAbPath transformInfoInterface
+// jprim RootStoreCategoryProperties isRealRoot
 let mut RootStoreCategoryProperties__sinit: i64 = i64(0)
 fn RootStoreCategoryProperties__clinit(): i64 {
     if (RootStoreCategoryProperties__sinit != 0) {
@@ -228,125 +229,144 @@ fn RootStoreCategoryProperties__new_c_2(p_transformInfoInterface: i64, p_categor
     return this
 }
 fn RootStoreCategoryProperties__m_initPath_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_transformInfoHttpStoreInterface := i64(RootStoreCategoryProperties__uget_transformInfoInterface(this))
         _ = l_transformInfoHttpStoreInterface
         mut l_storeFrontInterface := i64(StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_transformInfoHttpStoreInterface)))
         _ = l_storeFrontInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_postPath := i64(jr_concat(jm_getCurrentHostNamePath_0(l_storeFrontInterface), jm_getCategoryPath_0(l_storeFrontInterface)))
         _ = l_postPath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_httpServletRequest := i64(jm_getRequest_0(jm_getPageContext_0(l_transformInfoHttpStoreInterface)))
         _ = l_httpServletRequest
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         RootStoreCategoryProperties__uset_webAppAbPath(this, AbPath__new_2(jr_concat(jr_strOf(jm_getContextPath_0(l_httpServletRequest)), l_postPath), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setRootFilePath_1__hO__xAbPath(this, AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), l_postPath), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RootStoreCategoryProperties__m_isRealRoot_0(this: i64): i64 {
-        return RootStoreCategoryProperties__uget_isRealRoot(this)
+    jr_fenterP(0)
+        return jr_fretP(RootStoreCategoryProperties__uget_isRealRoot(this))
 }
 fn RootStoreCategoryProperties__m_isRoot_0(this: i64): i64 {
-        return 1
+    jr_fenterP(0)
+        return jr_fretP(1)
 }
 fn RootStoreCategoryProperties__m_getKey_0(this: i64): i64 {
-        return jm_getValue_0(this)
+    jr_fenter(0)
+        return jr_fret(jm_getValue_0(this))
 }
 fn RootStoreCategoryProperties__m_setPath_1__pO__xAbPath(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         RootStoreCategoryProperties__uset_abPath(this, l_path)
-    return 0
+    return jr_fretP(0)
 }
 fn RootStoreCategoryProperties__m_setRootFilePath_1__pO__xAbPath(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         RootStoreCategoryProperties__uset_fileAbPath(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn RootStoreCategoryProperties__m_getRootFilePath_0(this: i64): i64 {
-        return RootStoreCategoryProperties__uget_fileAbPath(this)
+    jr_fenter(0)
+        return jr_fret(RootStoreCategoryProperties__uget_fileAbPath(this))
 }
 fn RootStoreCategoryProperties__m_getValue_0(this: i64): i64 {
-        return RootStoreCategoryProperties__uget_category(this)
+    jr_fenter(0)
+        return jr_fret(RootStoreCategoryProperties__uget_category(this))
 }
 fn RootStoreCategoryProperties__m_getWebAppPath_0(this: i64): i64 {
-        return RootStoreCategoryProperties__uget_webAppAbPath(this)
+    jr_fenter(0)
+        return jr_fret(RootStoreCategoryProperties__uget_webAppAbPath(this))
 }
 fn RootStoreCategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: i64, p_categoryHierarchyInterface: i64): i64 {
+    jr_fenter(0)
     mut l_categoryHierarchyInterface := i64(p_categoryHierarchyInterface)
     _ = l_categoryHierarchyInterface
-        return RootStoreCategoryProperties__uget_abPath(this)
+        return jr_fret(RootStoreCategoryProperties__uget_abPath(this))
 }
 fn RootStoreCategoryProperties__m_getFileName_0(this: i64): i64 {
-        return jr_concat(jr_concat(jm_getValue_0(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
+    jr_fenter(0)
+        return jr_fret(jr_concatF(jr_concat(jm_getValue_0(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()), 1, 0))
 }
 fn RootStoreCategoryProperties__m_setValue_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         RootStoreCategoryProperties__uset_category(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn RootStoreCategoryProperties__m_isValid_0(this: i64): i64 {
-        return Boolean__s_valueOf_1__hZ(1)
+    jr_fenter(0)
+        return jr_fret(Boolean__s_valueOf_1__hZ(1))
 }
 fn RootStoreCategoryProperties__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_categoryHashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_categoryHashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), jm_getValue_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_categoryHashMap
+        return jr_fret(l_categoryHashMap)
 }
 fn RootStoreCategoryProperties__m_toVector_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_categoryVector := i64(BasicArrayListD__new_0())
         _ = l_categoryVector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_categoryVector, jm_getValue_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_categoryVector
+        return jr_fret(l_categoryVector)
 }
 fn RootStoreCategoryProperties__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn RootStoreCategoryProperties__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn RootStoreCategoryProperties__m_validationInfo_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn RootStoreCategoryProperties__m_log_0(this: i64): i64 {
+    jr_fenterP(1)
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
-            jm_putF_3__hSOS(RootStoreCategoryProperties__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("filePath = ")), jm_toString_0(RootStoreCategoryProperties__uget_fileAbPath(this))), jr_str("\x0apath = ")), jm_toString_0(RootStoreCategoryProperties__uget_abPath(this))), jr_str("\x0acategory = ")), RootStoreCategoryProperties__uget_category(this))), this, jr_str("log()"))
+            jm_putF_3__hSOS(RootStoreCategoryProperties__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("filePath = ")), jm_toString_0(RootStoreCategoryProperties__uget_fileAbPath(this))), jr_str("\x0apath = ")), jm_toString_0(RootStoreCategoryProperties__uget_abPath(this))), jr_str("\x0acategory = ")), RootStoreCategoryProperties__uget_category(this))), this, jr_str("log()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

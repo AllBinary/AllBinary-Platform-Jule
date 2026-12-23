@@ -19,11 +19,11 @@ let mut MirrorImageUtil__sinit: i64 = i64(0)
 let mut MirrorImageUtil__sv_instance: i64 = i64(0)
 fn MirrorImageUtil__sget_instance(): i64 {
     MirrorImageUtil__clinit()
-    return MirrorImageUtil__sv_instance
+    return jr_rd(MirrorImageUtil__sv_instance)
 }
 fn MirrorImageUtil__sset_instance(v: i64): i64 {
     MirrorImageUtil__clinit()
-    MirrorImageUtil__sv_instance = v
+    MirrorImageUtil__sv_instance = jr_rcswap(v, MirrorImageUtil__sv_instance)
     return v
 }
 fn MirrorImageUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn MirrorImageUtil__clinit(): i64 {
     }
     MirrorImageUtil__sinit = 1
     Object__clinit()
-    MirrorImageUtil__sv_instance = MirrorImageUtil__new_0()
+    MirrorImageUtil__sv_instance = jr_rcswap(MirrorImageUtil__new_0(), MirrorImageUtil__sv_instance)
     return 0
 }
 fn MirrorImageUtil__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn MirrorImageUtil__initFields(this: i64): i64 {
     return 0
 }
 fn MirrorImageUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MirrorImageUtil__clinit()
-        return MirrorImageUtil__sget_instance()
+        return jr_fret(MirrorImageUtil__sget_instance())
 }
 fn MirrorImageUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +70,7 @@ fn MirrorImageUtil__new_0(): i64 {
     return this
 }
 fn MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean(this: i64, p_bufferedImage: i64, p_verticle: i64, p_horizontal: i64): i64 {
+    jr_fenter(0)
     mut l_bufferedImage := i64(p_bufferedImage)
     _ = l_bufferedImage
     mut l_verticle := i64(p_verticle)
@@ -77,69 +79,70 @@ fn MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean(this: i64
     _ = l_horizontal
         jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil(this), jr_str("Starting"), this, jr_str("getImage"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_newBufferedImage := i64(jm_create_2__hII(MirrorImageUtil__uget_imageUtil(this), jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0)))
         _ = l_newBufferedImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_g := i64(jm_createGraphics_0(l_newBufferedImage))
         _ = l_g
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(l_verticle) {
             mut l_tx := i64(AffineTransform__s_getScaleInstance_2__hDD(jl2d(1), jl2d((-1))))
             _ = l_tx
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_translate_2__hDD(l_tx, jl2d(0), jl2d(ji(0 - jm_getHeight_1__hN(l_bufferedImage, 0))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_op := i64(AffineTransformOp__new_2(l_tx, AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR()))
             _ = l_op
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             l_bufferedImage = jm_filter_2__hON(l_op, l_bufferedImage, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jr_test(l_horizontal) {
             mut l_tx := i64(AffineTransform__s_getScaleInstance_2__hDD(jl2d((-1)), jl2d(1)))
             _ = l_tx
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_translate_2__hDD(l_tx, jl2d(ji(0 - jm_getWidth_1__hN(l_bufferedImage, 0))), jl2d(0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_op := i64(AffineTransformOp__new_2(l_tx, AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR()))
             _ = l_op
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             l_bufferedImage = jm_filter_2__hON(l_op, l_bufferedImage, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_drawImage_6__hOIIIIN(l_g, l_bufferedImage, 0, 0, jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_dispose_0(l_g)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newBufferedImage
+        return jr_fret(l_newBufferedImage)
 }
 fn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean(this: i64, p_bufferedImage: i64, p_verticle: i64, p_horizontal: i64): i64 {
+    jr_fenter(0)
     mut l_bufferedImage := i64(p_bufferedImage)
     _ = l_bufferedImage
     mut l_verticle := i64(p_verticle)
@@ -149,12 +152,12 @@ fn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean(this: i6
         mut l_width := i64(jm_getWidth_0(l_bufferedImage))
         _ = l_width
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_height := i64(jm_getHeight_0(l_bufferedImage))
         _ = l_height
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_cellHeight := i64(l_height)
         _ = l_cellHeight
@@ -163,7 +166,7 @@ fn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean(this: i6
         mut l_numberOfFramesPerOrientation := i64(jidiv(l_width, l_cellWidth))
         _ = l_numberOfFramesPerOrientation
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_numberOfFrames := i64(l_numberOfFramesPerOrientation)
         _ = l_numberOfFrames
@@ -173,14 +176,14 @@ fn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean(this: i6
         if jr_test(l_horizontal) {
             l_numberOfFrames = ji(l_numberOfFrames * 2)
         }
-        jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("numberOfFramesPerOrientation: "), jr_strOfLong(l_numberOfFramesPerOrientation)), jr_str(" numberOfFrames: ")), jr_strOfLong(l_numberOfFrames)), this, jr_str("getImages"))
+        jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_str("numberOfFramesPerOrientation: "), jr_strOfLong(l_numberOfFramesPerOrientation), 0, 1), jr_str(" numberOfFrames: "), 1, 0), jr_strOfLong(l_numberOfFrames), 1, 1), this, jr_str("getImages"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_bufferedImageArray := i64(jr_newArray(l_numberOfFrames))
         _ = l_bufferedImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_y := i64(0)
         _ = l_y
@@ -206,7 +209,7 @@ _ = jfirst_N71585
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -228,8 +231,8 @@ _ = jfirst_N71797
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_bufferedImageArray
+        return jr_fret(l_bufferedImageArray)
 }
 

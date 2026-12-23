@@ -19,11 +19,11 @@ let mut StringUtil__sinit: i64 = i64(0)
 let mut StringUtil__sv_instance: i64 = i64(0)
 fn StringUtil__sget_instance(): i64 {
     StringUtil__clinit()
-    return StringUtil__sv_instance
+    return jr_rd(StringUtil__sv_instance)
 }
 fn StringUtil__sset_instance(v: i64): i64 {
     StringUtil__clinit()
-    StringUtil__sv_instance = v
+    StringUtil__sv_instance = jr_rcswap(v, StringUtil__sv_instance)
     return v
 }
 fn StringUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn StringUtil__clinit(): i64 {
     }
     StringUtil__sinit = 1
     Object__clinit()
-    StringUtil__sv_instance = StringUtil__new_0()
+    StringUtil__sv_instance = jr_rcswap(StringUtil__new_0(), StringUtil__sv_instance)
     return 0
 }
 fn StringUtil__initFields(this: i64): i64 {
@@ -63,8 +63,9 @@ fn StringUtil__initFields(this: i64): i64 {
     return 0
 }
 fn StringUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StringUtil__clinit()
-        return StringUtil__sget_instance()
+        return jr_fret(StringUtil__sget_instance())
 }
 fn StringUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -85,14 +86,17 @@ fn StringUtil__new_0(): i64 {
     return this
 }
 fn StringUtil__m_getNonNull_1__pS(this: i64, p_string: i64): i64 {
+    jr_fenter(0)
     mut l_string := i64(p_string)
     _ = l_string
-        return l_string
+        return jr_fret(l_string)
 }
 fn StringUtil__m_getArrayInstance_0(this: i64): i64 {
-        return StringUtil__uget_stringArray(this)
+    jr_fenter(0)
+        return jr_fret(StringUtil__uget_stringArray(this))
 }
 fn StringUtil__m_count_2__pSC(this: i64, p_string: i64, p_aChar: i64): i64 {
+    jr_fenterP(0)
     mut l_string := i64(p_string)
     _ = l_string
     mut l_aChar := i64(p_aChar)
@@ -102,7 +106,7 @@ fn StringUtil__m_count_2__pSC(this: i64, p_string: i64, p_aChar: i64): i64 {
         mut l_size := i64(jm_length_0(l_string))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -126,18 +130,19 @@ _ = jfirst_N66899
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_count
+        return jr_fretP(l_count)
 }
 fn StringUtil__m_toString_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         if jr_test(jb(l_anyType != 0)) {
-            return jm_toString_0(l_anyType)
+            return jr_fret(jm_toString_0(l_anyType))
         } else {
-            return StringUtil__uget_NULL_STRING(this)
+            return jr_fret(StringUtil__uget_NULL_STRING(this))
         }
-    return 0
+    return jr_fret(0)
 }
 

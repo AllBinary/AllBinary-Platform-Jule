@@ -19,11 +19,11 @@ let mut CheatGameInputProcessor__sinit: i64 = i64(0)
 let mut CheatGameInputProcessor__sv_inputProcessor: i64 = i64(0)
 fn CheatGameInputProcessor__sget_inputProcessor(): i64 {
     CheatGameInputProcessor__clinit()
-    return CheatGameInputProcessor__sv_inputProcessor
+    return jr_rd(CheatGameInputProcessor__sv_inputProcessor)
 }
 fn CheatGameInputProcessor__sset_inputProcessor(v: i64): i64 {
     CheatGameInputProcessor__clinit()
-    CheatGameInputProcessor__sv_inputProcessor = v
+    CheatGameInputProcessor__sv_inputProcessor = jr_rcswap(v, CheatGameInputProcessor__sv_inputProcessor)
     return v
 }
 fn CheatGameInputProcessor__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CheatGameInputProcessor__clinit(): i64 {
     }
     CheatGameInputProcessor__sinit = 1
     PlayerGameInput__clinit()
-    CheatGameInputProcessor__sv_inputProcessor = SpecialGameInputFactory__sget_NO_SPECIAL_GAME_INPUT()
+    CheatGameInputProcessor__sv_inputProcessor = jr_rcswap(SpecialGameInputFactory__sget_NO_SPECIAL_GAME_INPUT(), CheatGameInputProcessor__sv_inputProcessor)
     return 0
 }
 fn CheatGameInputProcessor__initFields(this: i64): i64 {
@@ -68,6 +68,7 @@ fn CheatGameInputProcessor__new_1(p_gameCanvas: i64): i64 {
     return this
 }
 fn CheatGameInputProcessor__m_update_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             mut l_gameLayerManager := i64(jm_getLayerManager_0(CheatGameInputProcessor__uget_gameCanvas(this)))
             _ = l_gameLayerManager
@@ -180,12 +181,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(CheatGameInputProcessor__uget_logUtil(this), jgetf_EXCEPTION(CheatGameInputProcessor__uget_commonStrings(this)), this, jgetf_UPDATE(CheatGameInputProcessor__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

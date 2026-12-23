@@ -19,11 +19,11 @@ let mut HealthResources__sinit: i64 = i64(0)
 let mut HealthResources__sv_SINGLETON: i64 = i64(0)
 fn HealthResources__sget_SINGLETON(): i64 {
     HealthResources__clinit()
-    return HealthResources__sv_SINGLETON
+    return jr_rd(HealthResources__sv_SINGLETON)
 }
 fn HealthResources__sset_SINGLETON(v: i64): i64 {
     HealthResources__clinit()
-    HealthResources__sv_SINGLETON = v
+    HealthResources__sv_SINGLETON = jr_rcswap(v, HealthResources__sv_SINGLETON)
     return v
 }
 fn HealthResources__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HealthResources__clinit(): i64 {
     }
     HealthResources__sinit = 1
     Object__clinit()
-    HealthResources__sv_SINGLETON = HealthResources__new_0()
+    HealthResources__sv_SINGLETON = jr_rcswap(HealthResources__new_0(), HealthResources__sv_SINGLETON)
     return 0
 }
 fn HealthResources__initFields(this: i64): i64 {
@@ -61,7 +61,8 @@ fn HealthResources__new_0(): i64 {
     return this
 }
 fn HealthResources__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HealthResources__clinit()
-        return HealthResources__sget_SINGLETON()
+        return jr_fret(HealthResources__sget_SINGLETON())
 }
 

@@ -15,15 +15,16 @@
 
 // jclass AbPath extends Object
 // jfield AbPath commonSeps abPathData abPathUtil EMPTY_STRING schema path nameP hasSchemaP numberOfSeps
+// jprim AbPath hasSchemaP numberOfSeps
 let mut AbPath__sinit: i64 = i64(0)
 let mut AbPath__sv_NETWORK_SEP: i64 = i64(0)
 fn AbPath__sget_NETWORK_SEP(): i64 {
     AbPath__clinit()
-    return AbPath__sv_NETWORK_SEP
+    return jr_rd(AbPath__sv_NETWORK_SEP)
 }
 fn AbPath__sset_NETWORK_SEP(v: i64): i64 {
     AbPath__clinit()
-    AbPath__sv_NETWORK_SEP = v
+    AbPath__sv_NETWORK_SEP = jr_rcswap(v, AbPath__sv_NETWORK_SEP)
     return v
 }
 fn AbPath__clinit(): i64 {
@@ -32,7 +33,7 @@ fn AbPath__clinit(): i64 {
     }
     AbPath__sinit = 1
     Object__clinit()
-    AbPath__sv_NETWORK_SEP = jr_str(":/")
+    AbPath__sv_NETWORK_SEP = jr_rcswap(jr_str(":/"), AbPath__sv_NETWORK_SEP)
     return 0
 }
 fn AbPath__initFields(this: i64): i64 {
@@ -75,6 +76,7 @@ fn AbPath__initFields(this: i64): i64 {
     return 0
 }
 fn AbPath__s_createAbPath_0(): i64 {
+    jr_fenter(0)
     AbPath__clinit()
         for {
             mut l_EMPTY_STRING := i64(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
@@ -87,7 +89,7 @@ _ = jret_N67068
 if (jexc != 0) {
     break
     }
-return jret_N67068
+return jr_fret(jret_N67068)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_ex := i64(jexc)
@@ -95,13 +97,13 @@ _ = l_ex
             jexc = 0
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbPath__init_2(this: i64, p_aPath: i64, p_name: i64): i64 {
     mut l_aPath := i64(p_aPath)
@@ -156,52 +158,56 @@ fn AbPath__new_2(p_aPath: i64, p_name: i64): i64 {
     return this
 }
 fn AbPath__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         AbPath__uset_schema(this, AbPath__uget_EMPTY_STRING(this))
         jm_setPath_1__hS(this, jgetf_SEPARATOR(AbPath__uget_abPathData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         AbPath__uset_nameP(this, AbPath__uget_EMPTY_STRING(this))
-    return 0
+    return jr_fretP(0)
 }
 fn AbPath__m_getSchema_1__pS(this: i64, p_aPath: i64): i64 {
+    jr_fenter(0)
     mut l_aPath := i64(p_aPath)
     _ = l_aPath
         mut l_beginIndex := i64(jm_indexOf_1__hS(l_aPath, jgetf_COLON(AbPath__uget_commonSeps(this))))
         _ = l_beginIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_beginIndex >= 0)) {
             AbPath__uset_hasSchemaP(this, 1)
-            return jm_substring_2__hII(l_aPath, 0, l_beginIndex)
+            return jr_fret(jm_substring_2__hII(l_aPath, 0, l_beginIndex))
         }
         AbPath__uset_hasSchemaP(this, 0)
-        return AbPath__uget_EMPTY_STRING(this)
+        return jr_fret(AbPath__uget_EMPTY_STRING(this))
 }
 fn AbPath__m_hasSchema_0(this: i64): i64 {
-        return AbPath__uget_hasSchemaP(this)
+    jr_fenterP(0)
+        return jr_fretP(AbPath__uget_hasSchemaP(this))
 }
 fn AbPath__m_getPathFromPath_1__pS(this: i64, p_aPath: i64): i64 {
+    jr_fenter(0)
     mut l_aPath := i64(p_aPath)
     _ = l_aPath
         mut l_filePathData := i64(FilePathData__s_getInstance_0())
         _ = l_filePathData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_tempPath := i64(l_aPath)
         _ = l_tempPath
         if jr_test(jnot(jm_hasSchema_0(this))) {
             l_tempPath = jm_adjustStart_1__hS(AbPath__uget_abPathUtil(this), l_tempPath)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             mut l_beginIndex := i64(jm_indexOf_1__hS(l_tempPath, jgetf_COLON(AbPath__uget_commonSeps(this))))
             _ = l_beginIndex
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_beginIndex >= 0)) {
                 l_beginIndex = ji(l_beginIndex + 1)
@@ -219,105 +225,111 @@ fn AbPath__m_getPathFromPath_1__pS(this: i64, p_aPath: i64): i64 {
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 l_tempPath = jm_substring_2__hII(l_tempPath, l_beginIndex, jm_length_0(l_tempPath))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_tempPath
+        return jr_fret(l_tempPath)
 }
 fn AbPath__m_setName_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         AbPath__uset_nameP(this, l_name)
-    return 0
+    return jr_fretP(0)
 }
 fn AbPath__m_getName_0(this: i64): i64 {
-        return AbPath__uget_nameP(this)
+    jr_fenter(0)
+        return jr_fret(AbPath__uget_nameP(this))
 }
 fn AbPath__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_hasSchema_0(this)) {
             jm_append_1__hS(l_stringBuffer, AbPath__uget_schema(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, AbPath__sget_NETWORK_SEP())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getPath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, AbPath__uget_nameP(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn AbPath__m_toFileSystemString_0(this: i64): i64 {
+    jr_fenter(1)
         if jr_test(jm_hasSchema_0(this)) {
             mut l_filePathData := i64(FilePathData__s_getInstance_0())
             _ = l_filePathData
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, AbPath__uget_schema(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_COLON(AbPath__uget_commonSeps(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_PATH_START(l_filePathData))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, FilePathUtil__s_adjust_1__hS(jm_getPath_0(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, AbPath__uget_nameP(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_toString_0(l_stringBuffer)
+            return jr_fret(jm_toString_0(l_stringBuffer))
         } else if jexc == 0 {
-            return jr_concat(FilePathUtil__s_adjust_1__hS(jm_getPath_0(this)), AbPath__uget_nameP(this))
+            return jr_fret(jr_concat(FilePathUtil__s_adjust_1__hS(jm_getPath_0(this)), AbPath__uget_nameP(this)))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbPath__m_getPath_0(this: i64): i64 {
-        return AbPath__uget_path(this)
+    jr_fenter(0)
+        return jr_fret(AbPath__uget_path(this))
 }
 fn AbPath__m_setPath_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         AbPath__uset_path(this, l_path)
-    return 0
+    return jr_fretP(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass ImageRotationAnimationFactory extends BaseImageAnimationFactory
 // jfield ImageRotationAnimationFactory angleIncrement
+// jprim ImageRotationAnimationFactory angleIncrement
 let mut ImageRotationAnimationFactory__sinit: i64 = i64(0)
 fn ImageRotationAnimationFactory__clinit(): i64 {
     if (ImageRotationAnimationFactory__sinit != 0) {
@@ -63,23 +64,25 @@ fn ImageRotationAnimationFactory__new_7(p_image: i64, p_width: i64, p_height: i6
     return this
 }
 fn ImageRotationAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         if jr_test(jb(jt(jb(jgetf_dx(ImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)) || jt(jb(jgetf_dy(ImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)))) {
             jm_processAdjust_1__hO(ImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return AdjustedImageBaseRotationAnimation__new_6(jm_getImage_0(this), AngleInfo__s_getInstance_1__hI(ImageRotationAnimationFactory__uget_angleIncrement(this)), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jgetf_dx(ImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(ImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(ImageRotationAnimationFactory__uget_animationBehaviorFactory(this)))
+            return jr_fret(AdjustedImageBaseRotationAnimation__new_6(jm_getImage_0(this), AngleInfo__s_getInstance_1__hI(ImageRotationAnimationFactory__uget_angleIncrement(this)), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jgetf_dx(ImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(ImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(ImageRotationAnimationFactory__uget_animationBehaviorFactory(this))))
         } else if jexc == 0 {
-            return ImageBaseRotationAnimation__new_4(jm_getImage_0(this), AngleInfo__s_getInstance_1__hI(ImageRotationAnimationFactory__uget_angleIncrement(this)), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jm_getOrCreateInstance_0(ImageRotationAnimationFactory__uget_animationBehaviorFactory(this)))
+            return jr_fret(ImageBaseRotationAnimation__new_4(jm_getImage_0(this), AngleInfo__s_getInstance_1__hI(ImageRotationAnimationFactory__uget_angleIncrement(this)), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()), jm_getOrCreateInstance_0(ImageRotationAnimationFactory__uget_animationBehaviorFactory(this))))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageRotationAnimationFactory__m_getAngleIncrementP_0(this: i64): i64 {
-        return ImageRotationAnimationFactory__uget_angleIncrement(this)
+    jr_fenterP(0)
+        return jr_fretP(ImageRotationAnimationFactory__uget_angleIncrement(this))
 }
 

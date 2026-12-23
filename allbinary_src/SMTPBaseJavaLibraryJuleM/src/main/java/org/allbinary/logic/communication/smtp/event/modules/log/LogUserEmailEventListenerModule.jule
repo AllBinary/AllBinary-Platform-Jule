@@ -50,22 +50,23 @@ fn LogUserEmailEventListenerModule__new_0(): i64 {
     return this
 }
 fn LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent(this: i64, p_userEmailInfoEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_userEmailInfoEvent := i64(p_userEmailInfoEvent)
     _ = l_userEmailInfoEvent
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_message := i64(jr_concat(jr_str("Logging EmailEvent - Temporary Listener for debugging.\x0a\x0a"), jm_toString_0(l_userEmailInfoEvent)))
             _ = l_message
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_putF_3__hSOS(LogUserEmailEventListenerModule__uget_logUtil(this), l_message, this, jr_str("onEmailSendRequest"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

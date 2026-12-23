@@ -28,32 +28,36 @@ fn AbFileOutputStream__initFields(this: i64): i64 {
     return 0
 }
 fn AbFileOutputStream__s_createFromAbFile_1__pO(p_file: i64): i64 {
+    jr_fenter(0)
     AbFileOutputStream__clinit()
     mut l_file := i64(p_file)
     _ = l_file
-        return AbFileOutputStream__new_1(FileOutputStream__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)))
+        return jr_fret(AbFileOutputStream__new_1(FileOutputStream__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file))))
 }
 fn AbFileOutputStream__s_createFromAbFileAppend_2__pOZ(p_file: i64, p_append: i64): i64 {
+    jr_fenter(0)
     AbFileOutputStream__clinit()
     mut l_file := i64(p_file)
     _ = l_file
     mut l_append := i64(p_append)
     _ = l_append
-        return AbFileOutputStream__new_1(FileOutputStream__new_1(jm_getPath_0(l_file)))
+        return jr_fret(AbFileOutputStream__new_1(FileOutputStream__new_1(jm_getPath_0(l_file))))
 }
 fn AbFileOutputStream__s_createFromFilePath_1__pS(p_name: i64): i64 {
+    jr_fenter(0)
     AbFileOutputStream__clinit()
     mut l_name := i64(p_name)
     _ = l_name
-        return AbFileOutputStream__new_1(FileOutputStream__new_1(l_name))
+        return jr_fret(AbFileOutputStream__new_1(FileOutputStream__new_1(l_name)))
 }
 fn AbFileOutputStream__s_createFromFilePathAppend_2__pSZ(p_name: i64, p_append: i64): i64 {
+    jr_fenter(0)
     AbFileOutputStream__clinit()
     mut l_name := i64(p_name)
     _ = l_name
     mut l_append := i64(p_append)
     _ = l_append
-        return AbFileOutputStream__new_1(FileOutputStream__new_1(l_name))
+        return jr_fret(AbFileOutputStream__new_1(FileOutputStream__new_1(l_name)))
 }
 fn AbFileOutputStream__init_1(this: i64, p_fileOutputStream: i64): i64 {
     mut l_fileOutputStream := i64(p_fileOutputStream)
@@ -77,25 +81,29 @@ fn AbFileOutputStream__new_1(p_fileOutputStream: i64): i64 {
     return this
 }
 fn AbFileOutputStream__m_close_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_close_0(AbFileOutputStream__uget_fileOutputStream(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileOutputStream__m_getChannel_0(this: i64): i64 {
-        return jm_getChannel_0(AbFileOutputStream__uget_fileOutputStream(this))
+    jr_fenter(0)
+        return jr_fret(jm_getChannel_0(AbFileOutputStream__uget_fileOutputStream(this)))
 }
 fn AbFileOutputStream__m_write_1__pA__xbyteA(this: i64, p_buffer: i64): i64 {
+    jr_fenterP(0)
     mut l_buffer := i64(p_buffer)
     _ = l_buffer
         jm_write_1__hA__xbyteA(AbFileOutputStream__uget_fileOutputStream(this), l_buffer)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileOutputStream__m_write_3__pAII__xbyteA_int_int(this: i64, p_buffer: i64, p_offset: i64, p_count: i64): i64 {
+    jr_fenterP(0)
     mut l_buffer := i64(p_buffer)
     _ = l_buffer
     mut l_offset := i64(p_offset)
@@ -104,17 +112,18 @@ fn AbFileOutputStream__m_write_3__pAII__xbyteA_int_int(this: i64, p_buffer: i64,
     _ = l_count
         jm_write_3__hAII__xbyteA_int_int(AbFileOutputStream__uget_fileOutputStream(this), l_buffer, l_offset, l_count)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileOutputStream__m_write_1__pI(this: i64, p_b: i64): i64 {
+    jr_fenterP(0)
     mut l_b := i64(p_b)
     _ = l_b
         jm_write_1__hI(AbFileOutputStream__uget_fileOutputStream(this), l_b)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

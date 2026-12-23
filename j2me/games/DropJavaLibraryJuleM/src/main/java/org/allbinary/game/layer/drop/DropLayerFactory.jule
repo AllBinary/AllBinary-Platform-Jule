@@ -19,11 +19,11 @@ let mut DropLayerFactory__sinit: i64 = i64(0)
 let mut DropLayerFactory__sv_DROP_LAYER_FACTORY: i64 = i64(0)
 fn DropLayerFactory__sget_DROP_LAYER_FACTORY(): i64 {
     DropLayerFactory__clinit()
-    return DropLayerFactory__sv_DROP_LAYER_FACTORY
+    return jr_rd(DropLayerFactory__sv_DROP_LAYER_FACTORY)
 }
 fn DropLayerFactory__sset_DROP_LAYER_FACTORY(v: i64): i64 {
     DropLayerFactory__clinit()
-    DropLayerFactory__sv_DROP_LAYER_FACTORY = v
+    DropLayerFactory__sv_DROP_LAYER_FACTORY = jr_rcswap(v, DropLayerFactory__sv_DROP_LAYER_FACTORY)
     return v
 }
 fn DropLayerFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn DropLayerFactory__clinit(): i64 {
     }
     DropLayerFactory__sinit = 1
     Object__clinit()
-    DropLayerFactory__sv_DROP_LAYER_FACTORY = DropLayerFactory__new_0()
+    DropLayerFactory__sv_DROP_LAYER_FACTORY = jr_rcswap(DropLayerFactory__new_0(), DropLayerFactory__sv_DROP_LAYER_FACTORY)
     return 0
 }
 fn DropLayerFactory__initFields(this: i64): i64 {
@@ -65,32 +65,38 @@ fn DropLayerFactory__new_0(): i64 {
     return this
 }
 fn DropLayerFactory__m_clear_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(DropLayerFactory__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DropLayerFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DropLayerFactory__clinit()
-        return DropLayerFactory__sget_DROP_LAYER_FACTORY()
+        return jr_fret(DropLayerFactory__sget_DROP_LAYER_FACTORY())
 }
 fn DropLayerFactory__m_getSize_0(this: i64): i64 {
-        return jm_size_0(DropLayerFactory__uget_list(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_size_0(DropLayerFactory__uget_list(this)))
 }
 fn DropLayerFactory__m_getRandomInstance_0(this: i64): i64 {
-        return jm_getRandom_1__hO(DropLayerFactory__uget_basicArrayListUtil(this), DropLayerFactory__uget_list(this))
+    jr_fenter(0)
+        return jr_fret(jm_getRandom_1__hO(DropLayerFactory__uget_basicArrayListUtil(this), DropLayerFactory__uget_list(this)))
 }
 fn DropLayerFactory__m_add_1__pO__xPickedUpLayerInterfaceFactoryInterface(this: i64, p_layerInterfaceFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterfaceFactoryInterface := i64(p_layerInterfaceFactoryInterface)
     _ = l_layerInterfaceFactoryInterface
         jm_add_1__hO__xPickedUpLayerInterfaceFactoryInterface(DropLayerFactory__uget_list(this), l_layerInterfaceFactoryInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DropLayerFactory__m_getList_0(this: i64): i64 {
-        return DropLayerFactory__uget_list(this)
+    jr_fenter(0)
+        return jr_fret(DropLayerFactory__uget_list(this))
 }
 

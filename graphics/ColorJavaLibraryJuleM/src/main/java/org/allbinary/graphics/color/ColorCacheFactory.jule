@@ -18,11 +18,11 @@ let mut ColorCacheFactory__sinit: i64 = i64(0)
 let mut ColorCacheFactory__sv_cacheInterface: i64 = i64(0)
 fn ColorCacheFactory__sget_cacheInterface(): i64 {
     ColorCacheFactory__clinit()
-    return ColorCacheFactory__sv_cacheInterface
+    return jr_rd(ColorCacheFactory__sv_cacheInterface)
 }
 fn ColorCacheFactory__sset_cacheInterface(v: i64): i64 {
     ColorCacheFactory__clinit()
-    ColorCacheFactory__sv_cacheInterface = v
+    ColorCacheFactory__sv_cacheInterface = jr_rcswap(v, ColorCacheFactory__sv_cacheInterface)
     return v
 }
 fn ColorCacheFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ColorCacheFactory__clinit(): i64 {
     }
     ColorCacheFactory__sinit = 1
     Object__clinit()
-    ColorCacheFactory__sv_cacheInterface = 0
+    ColorCacheFactory__sv_cacheInterface = jr_rcswap(0, ColorCacheFactory__sv_cacheInterface)
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
@@ -95,7 +95,8 @@ fn ColorCacheFactory__new_0(): i64 {
     return this
 }
 fn ColorCacheFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ColorCacheFactory__clinit()
-        return ColorCacheFactory__sget_cacheInterface()
+        return jr_fret(ColorCacheFactory__sget_cacheInterface())
 }
 

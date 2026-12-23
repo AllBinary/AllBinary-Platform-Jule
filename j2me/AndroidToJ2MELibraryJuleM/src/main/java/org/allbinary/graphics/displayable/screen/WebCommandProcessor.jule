@@ -19,11 +19,11 @@ let mut WebCommandProcessor__sinit: i64 = i64(0)
 let mut WebCommandProcessor__sv_instance: i64 = i64(0)
 fn WebCommandProcessor__sget_instance(): i64 {
     WebCommandProcessor__clinit()
-    return WebCommandProcessor__sv_instance
+    return jr_rd(WebCommandProcessor__sv_instance)
 }
 fn WebCommandProcessor__sset_instance(v: i64): i64 {
     WebCommandProcessor__clinit()
-    WebCommandProcessor__sv_instance = v
+    WebCommandProcessor__sv_instance = jr_rcswap(v, WebCommandProcessor__sv_instance)
     return v
 }
 fn WebCommandProcessor__clinit(): i64 {
@@ -32,7 +32,7 @@ fn WebCommandProcessor__clinit(): i64 {
     }
     WebCommandProcessor__sinit = 1
     Object__clinit()
-    WebCommandProcessor__sv_instance = WebCommandProcessor__new_0()
+    WebCommandProcessor__sv_instance = jr_rcswap(WebCommandProcessor__new_0(), WebCommandProcessor__sv_instance)
     return 0
 }
 fn WebCommandProcessor__initFields(this: i64): i64 {
@@ -72,10 +72,12 @@ fn WebCommandProcessor__new_0(): i64 {
     return this
 }
 fn WebCommandProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     WebCommandProcessor__clinit()
-        return WebCommandProcessor__sget_instance()
+        return jr_fret(WebCommandProcessor__sget_instance())
 }
 fn WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas(this: i64, p_midletCommandListener: i64, p_command: i64, p_canvas: i64): i64 {
+    jr_fenterP(0)
     mut l_midletCommandListener := i64(p_midletCommandListener)
     _ = l_midletCommandListener
     mut l_command := i64(p_command)
@@ -114,16 +116,16 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("process"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

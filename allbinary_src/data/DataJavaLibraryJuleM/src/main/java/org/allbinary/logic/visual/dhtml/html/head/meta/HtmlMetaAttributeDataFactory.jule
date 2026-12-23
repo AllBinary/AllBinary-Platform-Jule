@@ -19,11 +19,11 @@ let mut HtmlMetaAttributeDataFactory__sinit: i64 = i64(0)
 let mut HtmlMetaAttributeDataFactory__sv_instance: i64 = i64(0)
 fn HtmlMetaAttributeDataFactory__sget_instance(): i64 {
     HtmlMetaAttributeDataFactory__clinit()
-    return HtmlMetaAttributeDataFactory__sv_instance
+    return jr_rd(HtmlMetaAttributeDataFactory__sv_instance)
 }
 fn HtmlMetaAttributeDataFactory__sset_instance(v: i64): i64 {
     HtmlMetaAttributeDataFactory__clinit()
-    HtmlMetaAttributeDataFactory__sv_instance = v
+    HtmlMetaAttributeDataFactory__sv_instance = jr_rcswap(v, HtmlMetaAttributeDataFactory__sv_instance)
     return v
 }
 fn HtmlMetaAttributeDataFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HtmlMetaAttributeDataFactory__clinit(): i64 {
     }
     HtmlMetaAttributeDataFactory__sinit = 1
     Object__clinit()
-    HtmlMetaAttributeDataFactory__sv_instance = HtmlMetaAttributeDataFactory__new_0()
+    HtmlMetaAttributeDataFactory__sv_instance = jr_rcswap(HtmlMetaAttributeDataFactory__new_0(), HtmlMetaAttributeDataFactory__sv_instance)
     return 0
 }
 fn HtmlMetaAttributeDataFactory__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn HtmlMetaAttributeDataFactory__initFields(this: i64): i64 {
     return 0
 }
 fn HtmlMetaAttributeDataFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HtmlMetaAttributeDataFactory__clinit()
-        return HtmlMetaAttributeDataFactory__sget_instance()
+        return jr_fret(HtmlMetaAttributeDataFactory__sget_instance())
 }
 fn HtmlMetaAttributeDataFactory__init_0(this: i64): i64 {
     Object__init_0(this)

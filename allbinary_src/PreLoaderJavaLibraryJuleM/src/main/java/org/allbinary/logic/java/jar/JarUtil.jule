@@ -49,10 +49,11 @@ fn JarUtil__new_1(p_jarURL: i64): i64 {
     return this
 }
 fn JarUtil__m_show_0(this: i64): i64 {
-        mut l_cache := i64(jr_newArray(1024))
+    jr_fenterP(0)
+        mut l_cache := i64(jr_newArrayP(1024))
         _ = l_cache
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             mut l_conn := i64(jm_openConnection_0(JarUtil__uget_jarURL(this)))
@@ -80,7 +81,7 @@ fn JarUtil__m_show_0(this: i64): i64 {
                         for jr_test(jb((jasg(&l_i, jm_read_3__hAII__xbyteA_int_int(l_jis, l_cache, l_offset, ji(jr_alen(l_cache) - l_offset)))) != (-1))) {
                             l_offset = ji(l_offset + l_i)
                             if jr_test(jb(l_offset >= jr_alen(l_cache))) {
-                                mut l_newcache := i64(jr_newArray(ji(jr_alen(l_cache) + 1024)))
+                                mut l_newcache := i64(jr_newArrayP(ji(jr_alen(l_cache) + 1024)))
                                 _ = l_newcache
                                 if (jexc != 0) {
     break
@@ -98,7 +99,7 @@ fn JarUtil__m_show_0(this: i64): i64 {
                         if (jexc != 0) {
     break
     }
-                        mut l_tmp := i64(jr_newArray(l_offset))
+                        mut l_tmp := i64(jr_newArrayP(l_offset))
                         _ = l_tmp
                         if (jexc != 0) {
     break
@@ -130,26 +131,27 @@ _ = l_ex
             jexc = 0
             jr_eprintln(jr_strOf(l_ex))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_printStackTrace_0(l_ex)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn JarUtil__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(1)
     JarUtil__clinit()
     mut l_args := i64(p_args)
     _ = l_args
-        jm_show_0(JarUtil__new_1(URL__new_1(jr_str("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar"))))
+        jm_show_0(jr_hold(0, JarUtil__new_1(URL__new_1(jr_str("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar")))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

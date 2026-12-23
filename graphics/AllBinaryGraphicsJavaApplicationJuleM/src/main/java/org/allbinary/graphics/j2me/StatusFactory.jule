@@ -19,11 +19,11 @@ let mut StatusFactory__sinit: i64 = i64(0)
 let mut StatusFactory__sv_instance: i64 = i64(0)
 fn StatusFactory__sget_instance(): i64 {
     StatusFactory__clinit()
-    return StatusFactory__sv_instance
+    return jr_rd(StatusFactory__sv_instance)
 }
 fn StatusFactory__sset_instance(v: i64): i64 {
     StatusFactory__clinit()
-    StatusFactory__sv_instance = v
+    StatusFactory__sv_instance = jr_rcswap(v, StatusFactory__sv_instance)
     return v
 }
 fn StatusFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn StatusFactory__clinit(): i64 {
     }
     StatusFactory__sinit = 1
     Object__clinit()
-    StatusFactory__sv_instance = StatusFactory__new_0()
+    StatusFactory__sv_instance = jr_rcswap(StatusFactory__new_0(), StatusFactory__sv_instance)
     return 0
 }
 fn StatusFactory__initFields(this: i64): i64 {
@@ -68,29 +68,32 @@ fn StatusFactory__new_0(): i64 {
     return this
 }
 fn StatusFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StatusFactory__clinit()
-        return StatusFactory__sget_instance()
+        return jr_fret(StatusFactory__sget_instance())
 }
 fn StatusFactory__m_setStatusNoLog_1__pS(this: i64, p_status: i64): i64 {
+    jr_fenterP(0)
     mut l_status := i64(p_status)
     _ = l_status
         jm_setText_1__hS(MyFrame__sget_statusJLabel(), l_status)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StatusFactory__m_setStatus_1__pS(this: i64, p_status: i64): i64 {
+    jr_fenterP(0)
     mut l_status := i64(p_status)
     _ = l_status
         jm_setStatusNoLog_1__hS(this, l_status)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(StatusFactory__uget_logUtil(this), jr_concat(StatusFactory__uget_STATUS_LABEL(this), l_status), this, StatusFactory__uget_SETSTATUS(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

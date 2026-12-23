@@ -18,11 +18,11 @@ let mut ColorChangeEventHandler__sinit: i64 = i64(0)
 let mut ColorChangeEventHandler__sv_eventHandler: i64 = i64(0)
 fn ColorChangeEventHandler__sget_eventHandler(): i64 {
     ColorChangeEventHandler__clinit()
-    return ColorChangeEventHandler__sv_eventHandler
+    return jr_rd(ColorChangeEventHandler__sv_eventHandler)
 }
 fn ColorChangeEventHandler__sset_eventHandler(v: i64): i64 {
     ColorChangeEventHandler__clinit()
-    ColorChangeEventHandler__sv_eventHandler = v
+    ColorChangeEventHandler__sv_eventHandler = jr_rcswap(v, ColorChangeEventHandler__sv_eventHandler)
     return v
 }
 fn ColorChangeEventHandler__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ColorChangeEventHandler__clinit(): i64 {
     }
     ColorChangeEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    ColorChangeEventHandler__sv_eventHandler = ColorChangeEventHandler__new_0()
+    ColorChangeEventHandler__sv_eventHandler = jr_rcswap(ColorChangeEventHandler__new_0(), ColorChangeEventHandler__sv_eventHandler)
     return 0
 }
 fn ColorChangeEventHandler__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn ColorChangeEventHandler__new_0(): i64 {
     return this
 }
 fn ColorChangeEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ColorChangeEventHandler__clinit()
-        return ColorChangeEventHandler__sget_eventHandler()
+        return jr_fret(ColorChangeEventHandler__sget_eventHandler())
 }
 

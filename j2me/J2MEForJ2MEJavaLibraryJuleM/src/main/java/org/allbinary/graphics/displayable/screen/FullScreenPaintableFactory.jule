@@ -19,11 +19,11 @@ let mut FullScreenPaintableFactory__sinit: i64 = i64(0)
 let mut FullScreenPaintableFactory__sv_instance: i64 = i64(0)
 fn FullScreenPaintableFactory__sget_instance(): i64 {
     FullScreenPaintableFactory__clinit()
-    return FullScreenPaintableFactory__sv_instance
+    return jr_rd(FullScreenPaintableFactory__sv_instance)
 }
 fn FullScreenPaintableFactory__sset_instance(v: i64): i64 {
     FullScreenPaintableFactory__clinit()
-    FullScreenPaintableFactory__sv_instance = v
+    FullScreenPaintableFactory__sv_instance = jr_rcswap(v, FullScreenPaintableFactory__sv_instance)
     return v
 }
 fn FullScreenPaintableFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn FullScreenPaintableFactory__clinit(): i64 {
     }
     FullScreenPaintableFactory__sinit = 1
     Object__clinit()
-    FullScreenPaintableFactory__sv_instance = FullScreenPaintableFactory__new_0()
+    FullScreenPaintableFactory__sv_instance = jr_rcswap(FullScreenPaintableFactory__new_0(), FullScreenPaintableFactory__sv_instance)
     return 0
 }
 fn FullScreenPaintableFactory__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn FullScreenPaintableFactory__new_0(): i64 {
     return this
 }
 fn FullScreenPaintableFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FullScreenPaintableFactory__clinit()
-        return FullScreenPaintableFactory__sget_instance()
+        return jr_fret(FullScreenPaintableFactory__sget_instance())
 }
 

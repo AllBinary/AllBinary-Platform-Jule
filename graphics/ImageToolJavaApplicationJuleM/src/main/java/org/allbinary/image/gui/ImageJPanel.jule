@@ -15,6 +15,7 @@
 
 // jclass ImageJPanel extends JPanel
 // jfield ImageJPanel logUtil commonStrings canvasStrings isDrawn bufferedImage
+// jprim ImageJPanel isDrawn
 let mut ImageJPanel__sinit: i64 = i64(0)
 fn ImageJPanel__clinit(): i64 {
     if (ImageJPanel__sinit != 0) {
@@ -73,42 +74,44 @@ fn ImageJPanel__new_1(p_bufferedImage: i64): i64 {
     return this
 }
 fn ImageJPanel__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         if jr_test(jnot(ImageJPanel__uget_isDrawn(this))) {
             jm_putF_3__hSOS(ImageJPanel__uget_logUtil(this), jgetf_START(ImageJPanel__uget_commonStrings(this)), this, jgetf_PAINT(ImageJPanel__uget_canvasStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_drawImage_6__hOIIIIN(l_graphics, ImageJPanel__uget_bufferedImage(this), 0, 0, jm_getWidth_1__hN(ImageJPanel__uget_bufferedImage(this), 0), jm_getHeight_1__hN(ImageJPanel__uget_bufferedImage(this), 0), 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             ImageJPanel__uset_isDrawn(this, 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageJPanel__m_initComponents_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_layout := i64(GroupLayout__new_1(this))
         _ = l_layout
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setLayout_1__hO__xGroupLayout(this, l_layout)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setHorizontalGroup_1__hU(l_layout, jm_addGap_3__hIII(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), 0, 400, Short__sget_MAX_VALUE()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setVerticalGroup_1__hU(l_layout, jm_addGap_3__hIII(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), 0, 300, Short__sget_MAX_VALUE()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

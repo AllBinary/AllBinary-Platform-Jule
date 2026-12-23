@@ -18,11 +18,11 @@ let mut PickupLayerCircularStaticPool__sinit: i64 = i64(0)
 let mut PickupLayerCircularStaticPool__sv_SINGLETON: i64 = i64(0)
 fn PickupLayerCircularStaticPool__sget_SINGLETON(): i64 {
     PickupLayerCircularStaticPool__clinit()
-    return PickupLayerCircularStaticPool__sv_SINGLETON
+    return jr_rd(PickupLayerCircularStaticPool__sv_SINGLETON)
 }
 fn PickupLayerCircularStaticPool__sset_SINGLETON(v: i64): i64 {
     PickupLayerCircularStaticPool__clinit()
-    PickupLayerCircularStaticPool__sv_SINGLETON = v
+    PickupLayerCircularStaticPool__sv_SINGLETON = jr_rcswap(v, PickupLayerCircularStaticPool__sv_SINGLETON)
     return v
 }
 fn PickupLayerCircularStaticPool__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PickupLayerCircularStaticPool__clinit(): i64 {
     }
     PickupLayerCircularStaticPool__sinit = 1
     AllBinaryLayerCircularPool__clinit()
-    PickupLayerCircularStaticPool__sv_SINGLETON = PickupLayerCircularStaticPool__new_0()
+    PickupLayerCircularStaticPool__sv_SINGLETON = jr_rcswap(PickupLayerCircularStaticPool__new_0(), PickupLayerCircularStaticPool__sv_SINGLETON)
     return 0
 }
 fn PickupLayerCircularStaticPool__initFields(this: i64): i64 {
@@ -56,10 +56,12 @@ fn PickupLayerCircularStaticPool__new_0(): i64 {
     return this
 }
 fn PickupLayerCircularStaticPool__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PickupLayerCircularStaticPool__clinit()
-        return PickupLayerCircularStaticPool__sget_SINGLETON()
+        return jr_fret(PickupLayerCircularStaticPool__sget_SINGLETON())
 }
 fn PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII__xPickedUpLayerInterfaceFactoryInterface_int_int_int(this: i64, p_pickedUpLayerInterfaceFactoryInterface: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenter(0)
     mut l_pickedUpLayerInterfaceFactoryInterface := i64(p_pickedUpLayerInterfaceFactoryInterface)
     _ = l_pickedUpLayerInterfaceFactoryInterface
     mut l_x := i64(p_x)
@@ -71,16 +73,16 @@ fn PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII__xPickedUpLayerInter
         mut l_pickupLayer := i64(jm_getNextInstance_0(this))
         _ = l_pickupLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_initXYZ_3__hIII(l_pickupLayer, l_x, l_y, l_z)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_init_2__hOU(l_pickupLayer, l_pickedUpLayerInterfaceFactoryInterface, jm_getAnimationInterface_0(l_pickedUpLayerInterfaceFactoryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_pickupLayer
+        return jr_fret(l_pickupLayer)
 }
 

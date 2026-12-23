@@ -18,11 +18,11 @@ let mut NullClip__sinit: i64 = i64(0)
 let mut NullClip__sv_NULL_CONTROL: i64 = i64(0)
 fn NullClip__sget_NULL_CONTROL(): i64 {
     NullClip__clinit()
-    return NullClip__sv_NULL_CONTROL
+    return jr_rd(NullClip__sv_NULL_CONTROL)
 }
 fn NullClip__sset_NULL_CONTROL(v: i64): i64 {
     NullClip__clinit()
-    NullClip__sv_NULL_CONTROL = v
+    NullClip__sv_NULL_CONTROL = jr_rcswap(v, NullClip__sv_NULL_CONTROL)
     return v
 }
 fn NullClip__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullClip__clinit(): i64 {
     }
     NullClip__sinit = 1
     Object__clinit()
-    NullClip__sv_NULL_CONTROL = NullJ2SEControl__new_1(jgetf_MUTE(BooleanControl__sget_Type()))
+    NullClip__sv_NULL_CONTROL = jr_rcswap(NullJ2SEControl__new_1(jgetf_MUTE(BooleanControl__sget_Type())), NullClip__sv_NULL_CONTROL)
     return 0
 }
 fn NullClip__initFields(this: i64): i64 {
@@ -55,6 +55,7 @@ fn NullClip__new_0(): i64 {
     return this
 }
 fn NullClip__m_open_4__pOAII__xAudioFormat_byteA_int_int(this: i64, p_format: i64, p_data: i64, p_offset: i64, p_bufferSize: i64): i64 {
+    jr_fenterP(0)
     mut l_format := i64(p_format)
     _ = l_format
     mut l_data := i64(p_data)
@@ -63,113 +64,142 @@ fn NullClip__m_open_4__pOAII__xAudioFormat_byteA_int_int(this: i64, p_format: i6
     _ = l_offset
     mut l_bufferSize := i64(p_bufferSize)
     _ = l_bufferSize
-    return 0
+    return jr_fretP(0)
 }
 fn NullClip__m_open_1__pO__xAudioInputStream(this: i64, p_stream: i64): i64 {
+    jr_fenterP(0)
     mut l_stream := i64(p_stream)
     _ = l_stream
-    return 0
+    return jr_fretP(0)
 }
 fn NullClip__m_getFrameLength_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_getMicrosecondLength_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_setFramePosition_1__pI(this: i64, p_frames: i64): i64 {
+    jr_fenterP(0)
     mut l_frames := i64(p_frames)
     _ = l_frames
-    return 0
+    return jr_fretP(0)
 }
 fn NullClip__m_setMicrosecondPosition_1__pL(this: i64, p_microseconds: i64): i64 {
+    jr_fenterP(0)
     mut l_microseconds := i64(p_microseconds)
     _ = l_microseconds
-    return 0
+    return jr_fretP(0)
 }
 fn NullClip__m_setLoopPoints_2__pII(this: i64, p_start: i64, p_end: i64): i64 {
+    jr_fenterP(0)
     mut l_start := i64(p_start)
     _ = l_start
     mut l_end := i64(p_end)
     _ = l_end
-    return 0
+    return jr_fretP(0)
 }
 fn NullClip__m_loop_1__pI(this: i64, p_count: i64): i64 {
+    jr_fenterP(0)
     mut l_count := i64(p_count)
     _ = l_count
-    return 0
+    return jr_fretP(0)
 }
 fn NullClip__m_drain_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NullClip__m_flush_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NullClip__m_start_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NullClip__m_stop_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NullClip__m_isRunning_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_isActive_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_getFormat_0(this: i64): i64 {
-        return NullAudioFormat__sget_NULL_AUDIO_FORMAT()
+    jr_fenter(0)
+        return jr_fret(NullAudioFormat__sget_NULL_AUDIO_FORMAT())
 }
 fn NullClip__m_getBufferSize_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_available_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_getFramePosition_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_getLongFramePosition_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_getMicrosecondPosition_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_getLevel_0(this: i64): i64 {
-        return jd(0.0)
+    jr_fenterP(0)
+        return jr_fretP(jd(0.0))
 }
 fn NullClip__m_getLineInfo_0(this: i64): i64 {
-        return Info__new_2(jr_classNameOf(this), NullAudioFormat__sget_NULL_AUDIO_FORMAT())
+    jr_fenter(0)
+        return jr_fret(Info__new_2(jr_classNameOf(this), NullAudioFormat__sget_NULL_AUDIO_FORMAT()))
 }
 fn NullClip__m_open_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NullClip__m_close_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NullClip__m_isOpen_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullClip__m_getControls_0(this: i64): i64 {
-        return jr_newArray(0)
+    jr_fenter(0)
+        return jr_fret(jr_newArray(0))
 }
 fn NullClip__m_isControlSupported_1__pO__xType(this: i64, p_control: i64): i64 {
+    jr_fenterP(0)
     mut l_control := i64(p_control)
     _ = l_control
-        return 0
+        return jr_fretP(0)
 }
 fn NullClip__m_getControl_1__pO__xType(this: i64, p_control: i64): i64 {
+    jr_fenter(0)
     mut l_control := i64(p_control)
     _ = l_control
-        return NullClip__sget_NULL_CONTROL()
+        return jr_fret(NullClip__sget_NULL_CONTROL())
 }
 fn NullClip__m_addLineListener_1__pO__xLineListener(this: i64, p_listener: i64): i64 {
+    jr_fenterP(0)
     mut l_listener := i64(p_listener)
     _ = l_listener
-    return 0
+    return jr_fretP(0)
 }
 fn NullClip__m_removeLineListener_1__pO__xLineListener(this: i64, p_listener: i64): i64 {
+    jr_fenterP(0)
     mut l_listener := i64(p_listener)
     _ = l_listener
-    return 0
+    return jr_fretP(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass ThreadPool extends Object
 // jfield ThreadPool logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil isAlive taskQueue numThreads runningTask currentPriorityRunnable
+// jprim ThreadPool isAlive numThreads runningTask
 let mut ThreadPool__sinit: i64 = i64(0)
 let mut ThreadPool__sv_NORMAL_PRIORITY: i64 = i64(0)
 fn ThreadPool__sget_NORMAL_PRIORITY(): i64 {
@@ -91,87 +92,91 @@ fn ThreadPool__new_3(p_poolName: i64, p_numThreads: i64, p_priority: i64): i64 {
     return this
 }
 fn ThreadPool__m_runAPriorityTask_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jnot(jm_isDone_0(ThreadPool__uget_currentPriorityRunnable(this)))) {
             jm_run_0(ThreadPool__uget_currentPriorityRunnable(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             mut l_runnable := i64(jm_getTask_0(this))
             _ = l_runnable
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(l_runnable == ThreadPool__uget_NULL_RUNNABLE(this))) {
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             ThreadPool__uset_currentPriorityRunnable(this, l_runnable)
             if jr_test(jnot((jb(ThreadPool__uget_currentPriorityRunnable(this) == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))))) {
                 jm_reset_0(ThreadPool__uget_currentPriorityRunnable(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_run_0(ThreadPool__uget_currentPriorityRunnable(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_runATask_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_runnable := i64(jm_getTask_0(this))
         _ = l_runnable
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_runnable != 0)) {
             jm_run_0(l_runnable)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jnot(ThreadPool__uget_isAlive(this))) {
             ThreadPool__uset_isAlive(this, 1)
             ThreadPool__uset_taskQueue(this, BasicArrayListD__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(0)
     mut l_task := i64(p_task)
     _ = l_task
         if jr_test(jnot(ThreadPool__uget_isAlive(this))) {
             jm_init_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_task != 0)) {
             mut l_size := i64(jm_size_0(ThreadPool__uget_taskQueue(this)))
             _ = l_size
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_runnable := i64(0)
             _ = l_runnable
@@ -204,135 +209,145 @@ _ = jfirst_N69296
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))) {
                 jm_add_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(this), l_task)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jexc == 0 {
                 mut l_index := i64(jm_indexOf_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(this), l_lowerPriorityRunnable))
                 _ = l_index
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_addAt_2__hIO__xint_PriorityRunnable(ThreadPool__uget_taskQueue(this), l_index, l_task)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_runTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(0)
     mut l_task := i64(p_task)
     _ = l_task
         if jr_test(jnot(ThreadPool__uget_isAlive(this))) {
             jm_init_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_task != 0)) {
             jm_add_1__hO__xRunnable(ThreadPool__uget_taskQueue(this), l_task)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_getTask_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jm_isEmpty_0(ThreadPool__uget_taskQueue(this))) {
-            return ThreadPool__uget_NULL_RUNNABLE(this)
+            return jr_fret(ThreadPool__uget_NULL_RUNNABLE(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_removeAt_1__hI(ThreadPool__uget_taskQueue(this), 0)
+        return jr_fret(jm_removeAt_1__hI(ThreadPool__uget_taskQueue(this), 0))
 }
 fn ThreadPool__m_clear_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(ThreadPool__uget_taskQueue(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_close_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(ThreadPool__uget_isAlive(this)) {
             ThreadPool__uset_isAlive(this, 0)
             jm_clear_0(ThreadPool__uget_taskQueue(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             ThreadPool__uset_currentPriorityRunnable(this, jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_join_0(this: i64): i64 {
+    jr_fenterP(0)
         ThreadPool__uset_isAlive(this, 0)
         jm_clear_0(ThreadPool__uget_taskQueue(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ThreadPool__uset_currentPriorityRunnable(this, jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_isBusy_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jnot(ThreadPool__uget_isAlive(this))) {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_size_0(ThreadPool__uget_taskQueue(this)) > 0)) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(ThreadPool__uget_runningTask(this)) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn ThreadPool__m_threadStarted_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn ThreadPool__m_threadStopped_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(ThreadPool__uget_numThreads(this) == 1)) {
             ThreadPool__uset_isAlive(this, 0)
             jm_clear_0(ThreadPool__uget_taskQueue(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             ThreadPool__uset_currentPriorityRunnable(this, jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_startTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(0)
     mut l_task := i64(p_task)
     _ = l_task
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadPool__m_completedTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(0)
     mut l_task := i64(p_task)
     _ = l_task
-    return 0
+    return jr_fretP(0)
 }
 

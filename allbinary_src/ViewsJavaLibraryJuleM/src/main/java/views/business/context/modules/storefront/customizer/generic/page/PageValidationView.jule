@@ -61,6 +61,7 @@ fn PageValidationView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn PageValidationView__m_isValid_0(this: i64): i64 {
+    jr_fenter(1)
         for {
             mut l_isValid := i64(Boolean__s_valueOf_1__hZ(1))
             _ = l_isValid
@@ -92,7 +93,7 @@ fn PageValidationView__m_isValid_0(this: i64): i64 {
     break
     }
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOS(PageValidationView__uget_logUtil(this), jr_concat(jr_str("Views To Be Modified: "), jr_strOfLong(jm_size_0(l_allViewsToBeModifiedVector))), this, jr_str("get(transformInfoInterface)"))
+                jm_putF_3__hSOS(PageValidationView__uget_logUtil(this), jr_concatF(jr_str("Views To Be Modified: "), jr_strOfLong(jm_size_0(l_allViewsToBeModifiedVector)), 0, 1), this, jr_str("get(transformInfoInterface)"))
                 if (jexc != 0) {
     break
     }
@@ -108,13 +109,13 @@ fn PageValidationView__m_isValid_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77770 := true
-_ = jfirst_N77770
+                mut jfirst_N77771 := true
+_ = jfirst_N77771
                 for {
-                    if (!jfirst_N77770) {
+                    if (!jfirst_N77771) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77770 = false
+                    jfirst_N77771 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -129,7 +130,7 @@ _ = jfirst_N77770
     break
     }
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                    mut l_stringBuffer := i64(StringMaker__new_0())
+                    mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                     _ = l_stringBuffer
                     if (jexc != 0) {
     break
@@ -165,7 +166,7 @@ _ = jfirst_N77770
     break
     }
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                    mut l_stringBuffer := i64(StringMaker__new_0())
+                    mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                     _ = l_stringBuffer
                     if (jexc != 0) {
     break
@@ -206,7 +207,7 @@ _ = jfirst_N77770
     break
     }
                 } else if jexc == 0 {
-                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" -")), l_title))
+                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concatF(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" -")), l_title, 1, 0))
                     if (jexc != 0) {
     break
     }
@@ -244,7 +245,7 @@ _ = jfirst_N77770
     break
     }
                     if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                        mut l_stringBuffer := i64(StringMaker__new_0())
+                        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                         _ = l_stringBuffer
                         if (jexc != 0) {
     break
@@ -290,7 +291,7 @@ _ = jfirst_N77770
             if (jexc != 0) {
     break
     }
-            return l_isValid
+            return jr_fret(l_isValid)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -299,22 +300,23 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PageValidationView__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidationView__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -347,13 +349,13 @@ fn PageValidationView__m_validationInfo_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N80172 := true
-_ = jfirst_N80172
+                mut jfirst_N80182 := true
+_ = jfirst_N80182
                 for {
-                    if (!jfirst_N80172) {
+                    if (!jfirst_N80182) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N80172 = false
+                    jfirst_N80182 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -388,7 +390,7 @@ _ = jfirst_N80172
     break
     }
                 } else if jexc == 0 {
-                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" -")), l_title))
+                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concatF(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" -")), l_title, 1, 0))
                     if (jexc != 0) {
     break
     }
@@ -423,12 +425,12 @@ _ = jfirst_N80172
             if (jexc != 0) {
     break
     }
-            mut jret_N81049 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N81049
+            mut jret_N81059 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N81059
 if (jexc != 0) {
     break
     }
-return jret_N81049
+return jr_fret(jret_N81059)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -437,28 +439,31 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PageValidationView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("An auto generated page name was invalid.")
+            return jr_fret(jr_str("An auto generated page name was invalid."))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidationView__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn PageValidationView__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn PageValidationView__m_getTransformInfoInterface_0(this: i64): i64 {
-        return PageView__m_getTransformInfoInterface_0(this)
+    jr_fenter(0)
+        return jr_fret(PageView__m_getTransformInfoInterface_0(this))
 }
 

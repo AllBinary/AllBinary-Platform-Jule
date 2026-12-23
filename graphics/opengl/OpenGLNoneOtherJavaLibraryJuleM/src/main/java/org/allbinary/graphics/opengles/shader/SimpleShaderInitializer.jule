@@ -18,11 +18,11 @@ let mut SimpleShaderInitializer__sinit: i64 = i64(0)
 let mut SimpleShaderInitializer__sv_instanceC: i64 = i64(0)
 fn SimpleShaderInitializer__sget_instanceC(): i64 {
     SimpleShaderInitializer__clinit()
-    return SimpleShaderInitializer__sv_instanceC
+    return jr_rd(SimpleShaderInitializer__sv_instanceC)
 }
 fn SimpleShaderInitializer__sset_instanceC(v: i64): i64 {
     SimpleShaderInitializer__clinit()
-    SimpleShaderInitializer__sv_instanceC = v
+    SimpleShaderInitializer__sv_instanceC = jr_rcswap(v, SimpleShaderInitializer__sv_instanceC)
     return v
 }
 fn SimpleShaderInitializer__clinit(): i64 {
@@ -31,7 +31,7 @@ fn SimpleShaderInitializer__clinit(): i64 {
     }
     SimpleShaderInitializer__sinit = 1
     ShaderInitializer__clinit()
-    SimpleShaderInitializer__sv_instanceC = SimpleShaderInitializer__new_0()
+    SimpleShaderInitializer__sv_instanceC = jr_rcswap(SimpleShaderInitializer__new_0(), SimpleShaderInitializer__sv_instanceC)
     return 0
 }
 fn SimpleShaderInitializer__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn SimpleShaderInitializer__new_0(): i64 {
     return this
 }
 fn SimpleShaderInitializer__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SimpleShaderInitializer__clinit()
-        return SimpleShaderInitializer__sget_instanceC()
+        return jr_fret(SimpleShaderInitializer__sget_instanceC())
 }
 

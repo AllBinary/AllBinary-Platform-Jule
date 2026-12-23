@@ -18,11 +18,11 @@ let mut EchoResponseTypeTwoData__sinit: i64 = i64(0)
 let mut EchoResponseTypeTwoData__sv_NAME: i64 = i64(0)
 fn EchoResponseTypeTwoData__sget_NAME(): i64 {
     EchoResponseTypeTwoData__clinit()
-    return EchoResponseTypeTwoData__sv_NAME
+    return jr_rd(EchoResponseTypeTwoData__sv_NAME)
 }
 fn EchoResponseTypeTwoData__sset_NAME(v: i64): i64 {
     EchoResponseTypeTwoData__clinit()
-    EchoResponseTypeTwoData__sv_NAME = v
+    EchoResponseTypeTwoData__sv_NAME = jr_rcswap(v, EchoResponseTypeTwoData__sv_NAME)
     return v
 }
 fn EchoResponseTypeTwoData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn EchoResponseTypeTwoData__clinit(): i64 {
     }
     EchoResponseTypeTwoData__sinit = 1
     Object__clinit()
-    EchoResponseTypeTwoData__sv_NAME = jr_str("ECHOTYPE2")
+    EchoResponseTypeTwoData__sv_NAME = jr_rcswap(jr_str("ECHOTYPE2"), EchoResponseTypeTwoData__sv_NAME)
     return 0
 }
 fn EchoResponseTypeTwoData__initFields(this: i64): i64 {

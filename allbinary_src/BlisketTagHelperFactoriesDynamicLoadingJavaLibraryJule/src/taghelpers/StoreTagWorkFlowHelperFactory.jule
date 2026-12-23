@@ -18,21 +18,21 @@ let mut StoreTagWorkFlowHelperFactory__sinit: i64 = i64(0)
 let mut StoreTagWorkFlowHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn StoreTagWorkFlowHelperFactory__sget_CLASSNAME(): i64 {
     StoreTagWorkFlowHelperFactory__clinit()
-    return StoreTagWorkFlowHelperFactory__sv_CLASSNAME
+    return jr_rd(StoreTagWorkFlowHelperFactory__sv_CLASSNAME)
 }
 fn StoreTagWorkFlowHelperFactory__sset_CLASSNAME(v: i64): i64 {
     StoreTagWorkFlowHelperFactory__clinit()
-    StoreTagWorkFlowHelperFactory__sv_CLASSNAME = v
+    StoreTagWorkFlowHelperFactory__sv_CLASSNAME = jr_rcswap(v, StoreTagWorkFlowHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut StoreTagWorkFlowHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn StoreTagWorkFlowHelperFactory__sget_FACTORYNAME(): i64 {
     StoreTagWorkFlowHelperFactory__clinit()
-    return StoreTagWorkFlowHelperFactory__sv_FACTORYNAME
+    return jr_rd(StoreTagWorkFlowHelperFactory__sv_FACTORYNAME)
 }
 fn StoreTagWorkFlowHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     StoreTagWorkFlowHelperFactory__clinit()
-    StoreTagWorkFlowHelperFactory__sv_FACTORYNAME = v
+    StoreTagWorkFlowHelperFactory__sv_FACTORYNAME = jr_rcswap(v, StoreTagWorkFlowHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn StoreTagWorkFlowHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn StoreTagWorkFlowHelperFactory__clinit(): i64 {
     }
     StoreTagWorkFlowHelperFactory__sinit = 1
     Object__clinit()
-    StoreTagWorkFlowHelperFactory__sv_CLASSNAME = jr_str("taghelpers.StoreTagWorkFlowHelper")
-    StoreTagWorkFlowHelperFactory__sv_FACTORYNAME = jr_str("taghelpers.StoreTagWorkFlowHelperFactory")
+    StoreTagWorkFlowHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("taghelpers.StoreTagWorkFlowHelper"), StoreTagWorkFlowHelperFactory__sv_CLASSNAME)
+    StoreTagWorkFlowHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("taghelpers.StoreTagWorkFlowHelperFactory"), StoreTagWorkFlowHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn StoreTagWorkFlowHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn StoreTagWorkFlowHelperFactory__new_0(): i64 {
     return this
 }
 fn StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_propertiesHashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_propertiesHashMap := i64(p_propertiesHashMap)
     _ = l_propertiesHashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(StoreTagWorkFlowHelperFactory__uget_FACTORYNAME(this), StoreTagWorkFlowHelperFactory__uget_CLASSNAME(this), l_propertiesHashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(StoreTagWorkFlowHelperFactory__uget_FACTORYNAME(this), StoreTagWorkFlowHelperFactory__uget_CLASSNAME(this), l_propertiesHashMap, l_pageContext))
 }
 

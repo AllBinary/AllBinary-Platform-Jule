@@ -19,11 +19,11 @@ let mut BasicUserRoles__sinit: i64 = i64(0)
 let mut BasicUserRoles__sv_instance: i64 = i64(0)
 fn BasicUserRoles__sget_instance(): i64 {
     BasicUserRoles__clinit()
-    return BasicUserRoles__sv_instance
+    return jr_rd(BasicUserRoles__sv_instance)
 }
 fn BasicUserRoles__sset_instance(v: i64): i64 {
     BasicUserRoles__clinit()
-    BasicUserRoles__sv_instance = v
+    BasicUserRoles__sv_instance = jr_rcswap(v, BasicUserRoles__sv_instance)
     return v
 }
 fn BasicUserRoles__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicUserRoles__clinit(): i64 {
     }
     BasicUserRoles__sinit = 1
     Object__clinit()
-    BasicUserRoles__sv_instance = BasicUserRoles__new_0()
+    BasicUserRoles__sv_instance = jr_rcswap(BasicUserRoles__new_0(), BasicUserRoles__sv_instance)
     return 0
 }
 fn BasicUserRoles__initFields(this: i64): i64 {
@@ -60,21 +60,23 @@ fn BasicUserRoles__new_0(): i64 {
     return this
 }
 fn BasicUserRoles__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicUserRoles__clinit()
-        return BasicUserRoles__sget_instance()
+        return jr_fret(BasicUserRoles__sget_instance())
 }
 fn BasicUserRoles__m_getRole_1__pS(this: i64, p_role: i64): i64 {
+    jr_fenter(0)
     mut l_role := i64(p_role)
     _ = l_role
         mut l_roleVector := i64(jm_getAll_0(this))
         _ = l_roleVector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_roleVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -95,7 +97,7 @@ _ = jfirst_N66692
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0)) {
-                return l_userRole
+                return jr_fret(l_userRole)
             }
             if (jexc != 0) {
     break
@@ -103,15 +105,16 @@ _ = jfirst_N66692
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_str("Unable to get role - Unknown Role")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicUserRoles__m_getAll_0(this: i64): i64 {
-        return BasicUserRoles__uget_roleVector(this)
+    jr_fenter(0)
+        return jr_fret(BasicUserRoles__uget_roleVector(this))
 }
 

@@ -51,13 +51,14 @@ fn TopToBottomImageAnimationFactory__new_3(p_image: i64, p_sequenceArray: i64, p
     return this
 }
 fn TopToBottomImageAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         mut l_scaledImage := i64(jm_createImage_5__hUIIII(TopToBottomImageAnimationFactory__uget_animationFactoryImageScaleUtil(this), jm_getImage_0(this), jgetf_width(TopToBottomImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_height(TopToBottomImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_scaleWidth(TopToBottomImageAnimationFactory__uget_scaleProperties(this)), jgetf_scaleHeight(TopToBottomImageAnimationFactory__uget_scaleProperties(this))))
         _ = l_scaledImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return TopToBottomImageAnimation__new_3(l_scaledImage, jm_getSequenceArray_0(this), jm_getOrCreateInstance_0(TopToBottomImageAnimationFactory__uget_animationBehaviorFactory(this)))
+        return jr_fret(TopToBottomImageAnimation__new_3(l_scaledImage, jm_getSequenceArray_0(this), jm_getOrCreateInstance_0(TopToBottomImageAnimationFactory__uget_animationBehaviorFactory(this))))
 }
 

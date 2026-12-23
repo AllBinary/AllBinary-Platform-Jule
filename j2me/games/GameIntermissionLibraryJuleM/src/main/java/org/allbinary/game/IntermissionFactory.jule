@@ -19,11 +19,11 @@ let mut IntermissionFactory__sinit: i64 = i64(0)
 let mut IntermissionFactory__sv_instance: i64 = i64(0)
 fn IntermissionFactory__sget_instance(): i64 {
     IntermissionFactory__clinit()
-    return IntermissionFactory__sv_instance
+    return jr_rd(IntermissionFactory__sv_instance)
 }
 fn IntermissionFactory__sset_instance(v: i64): i64 {
     IntermissionFactory__clinit()
-    IntermissionFactory__sv_instance = v
+    IntermissionFactory__sv_instance = jr_rcswap(v, IntermissionFactory__sv_instance)
     return v
 }
 fn IntermissionFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn IntermissionFactory__clinit(): i64 {
     }
     IntermissionFactory__sinit = 1
     Object__clinit()
-    IntermissionFactory__sv_instance = IntermissionFactory__new_0()
+    IntermissionFactory__sv_instance = jr_rcswap(IntermissionFactory__new_0(), IntermissionFactory__sv_instance)
     return 0
 }
 fn IntermissionFactory__initFields(this: i64): i64 {
@@ -72,7 +72,8 @@ fn IntermissionFactory__new_0(): i64 {
     return this
 }
 fn IntermissionFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     IntermissionFactory__clinit()
-        return IntermissionFactory__sget_instance()
+        return jr_fret(IntermissionFactory__sget_instance())
 }
 

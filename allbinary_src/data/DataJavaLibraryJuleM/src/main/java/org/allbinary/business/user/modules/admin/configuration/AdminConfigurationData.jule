@@ -18,11 +18,11 @@ let mut AdminConfigurationData__sinit: i64 = i64(0)
 let mut AdminConfigurationData__sv_CONTEXTNAME: i64 = i64(0)
 fn AdminConfigurationData__sget_CONTEXTNAME(): i64 {
     AdminConfigurationData__clinit()
-    return AdminConfigurationData__sv_CONTEXTNAME
+    return jr_rd(AdminConfigurationData__sv_CONTEXTNAME)
 }
 fn AdminConfigurationData__sset_CONTEXTNAME(v: i64): i64 {
     AdminConfigurationData__clinit()
-    AdminConfigurationData__sv_CONTEXTNAME = v
+    AdminConfigurationData__sv_CONTEXTNAME = jr_rcswap(v, AdminConfigurationData__sv_CONTEXTNAME)
     return v
 }
 fn AdminConfigurationData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AdminConfigurationData__clinit(): i64 {
     }
     AdminConfigurationData__sinit = 1
     Object__clinit()
-    AdminConfigurationData__sv_CONTEXTNAME = jr_str("Admin")
+    AdminConfigurationData__sv_CONTEXTNAME = jr_rcswap(jr_str("Admin"), AdminConfigurationData__sv_CONTEXTNAME)
     return 0
 }
 fn AdminConfigurationData__initFields(this: i64): i64 {

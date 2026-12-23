@@ -18,11 +18,11 @@ let mut VirtualKeyboard__sinit: i64 = i64(0)
 let mut VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD: i64 = i64(0)
 fn VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD(): i64 {
     VirtualKeyboard__clinit()
-    return VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD
+    return jr_rd(VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD)
 }
 fn VirtualKeyboard__sset_NULL_VIRTUAL_KEYBOARD(v: i64): i64 {
     VirtualKeyboard__clinit()
-    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD = v
+    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD = jr_rcswap(v, VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD)
     return v
 }
 fn VirtualKeyboard__clinit(): i64 {
@@ -31,7 +31,7 @@ fn VirtualKeyboard__clinit(): i64 {
     }
     VirtualKeyboard__sinit = 1
     Object__clinit()
-    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD = VirtualKeyboard__new_0()
+    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD = jr_rcswap(VirtualKeyboard__new_0(), VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD)
     return 0
 }
 fn VirtualKeyboard__initFields(this: i64): i64 {
@@ -55,23 +55,27 @@ fn VirtualKeyboard__new_0(): i64 {
     return this
 }
 fn VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent(this: i64, p_virtualKeyboardEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_virtualKeyboardEvent := i64(p_virtualKeyboardEvent)
     _ = l_virtualKeyboardEvent
-    return 0
+    return jr_fretP(0)
 }
 fn VirtualKeyboard__m_forceHide_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn VirtualKeyboard__m_hide_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

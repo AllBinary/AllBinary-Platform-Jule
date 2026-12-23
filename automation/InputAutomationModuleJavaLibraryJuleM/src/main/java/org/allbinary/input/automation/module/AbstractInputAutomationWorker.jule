@@ -15,6 +15,7 @@
 
 // jclass AbstractInputAutomationWorker extends Object implements RunnableInterface
 // jfield AbstractInputAutomationWorker logUtil commonStrings index running inputAutomationActionInterface captureWorkerInterface imageComparisonWorker motionRectanglesWorker captureThread
+// jprim AbstractInputAutomationWorker index running
 let mut AbstractInputAutomationWorker__sinit: i64 = i64(0)
 fn AbstractInputAutomationWorker__clinit(): i64 {
     if (AbstractInputAutomationWorker__sinit != 0) {
@@ -56,49 +57,55 @@ fn AbstractInputAutomationWorker__new_1(p_inputAutomationActionInterface: i64): 
     return this
 }
 fn AbstractInputAutomationWorker__m_setThread_1__pO__xThread(this: i64, p_thread: i64): i64 {
+    jr_fenterP(0)
     mut l_thread := i64(p_thread)
     _ = l_thread
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_isRunning_0(this: i64): i64 {
-        return AbstractInputAutomationWorker__uget_running(this)
+    jr_fenterP(0)
+        return jr_fretP(AbstractInputAutomationWorker__uget_running(this))
 }
 fn AbstractInputAutomationWorker__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
+    jr_fenterP(0)
     mut l_running := i64(p_running)
     _ = l_running
         AbstractInputAutomationWorker__uset_running(this, l_running)
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(jt(jb(AbstractInputAutomationWorker__uget_captureThread(this) != 0)) && jt((jb(jt(jb(jt(jb(jt(jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread(this))) || jt(jm_isRunning_0(jm_getCaptureWorker_0(this))))) || jt(jm_isRunning_0(jm_getMotionRectanglesWorker_0(this))))) || jt(jm_isRunning_0(jm_getImageComparisonWorker_0(this)))))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_startDataWorkers_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this))) {
             AbstractInputAutomationWorker__uset_captureThread(this, Thread__new_1(jm_getCaptureWorker_0(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this), jr_concat(jr_str("Starting CaptureWorkers - Need more images - Thread State: "), jm_toString_0(jm_getState_0(AbstractInputAutomationWorker__uget_captureThread(this)))), this, jr_str("startCaptureWorkers"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_start_0(AbstractInputAutomationWorker__uget_captureThread(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_waitForDataWorkers_0(this: i64): i64 {
+    jr_fenterP(0)
         for jr_test(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this)) {
             jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this), jr_str("Waiting"), this, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -110,25 +117,28 @@ fn AbstractInputAutomationWorker__m_waitForDataWorkers_0(this: i64): i64 {
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_stopDataWorkers_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setRunning_1__hZ(jm_getCaptureWorker_0(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_process_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this), jgetf_START(AbstractInputAutomationWorker__uget_commonStrings(this)), this, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -153,7 +163,7 @@ fn AbstractInputAutomationWorker__m_run_0(this: i64): i64 {
     break
     }
                 AbstractInputAutomationWorker__uset_index(this, jladd(AbstractInputAutomationWorker__uget_index(this), 1))
-                jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), jr_str(" Index: ")), jr_strOfLong(AbstractInputAutomationWorker__uget_index(this))), this, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)))
+                jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)), 0, 1), jr_str(" Index: "), 1, 0), jr_strOfLong(AbstractInputAutomationWorker__uget_index(this)), 1, 1), this, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -181,48 +191,56 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AbstractInputAutomationWorker__uget_logUtil(this), jgetf_EXCEPTION(AbstractInputAutomationWorker__uget_commonStrings(this)), this, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_getInputAutomationActionInterface_0(this: i64): i64 {
-        return AbstractInputAutomationWorker__uget_inputAutomationActionInterface(this)
+    jr_fenter(0)
+        return jr_fret(AbstractInputAutomationWorker__uget_inputAutomationActionInterface(this))
 }
 fn AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO__xInputAutomationActionInterface(this: i64, p_inputAutomationActionInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_inputAutomationActionInterface := i64(p_inputAutomationActionInterface)
     _ = l_inputAutomationActionInterface
         AbstractInputAutomationWorker__uset_inputAutomationActionInterface(this, l_inputAutomationActionInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_getCaptureWorker_0(this: i64): i64 {
-        return AbstractInputAutomationWorker__uget_captureWorkerInterface(this)
+    jr_fenter(0)
+        return jr_fret(AbstractInputAutomationWorker__uget_captureWorkerInterface(this))
 }
 fn AbstractInputAutomationWorker__m_setCaptureWorker_1__pO__xCaptureWorkerInterface(this: i64, p_captureWorkerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_captureWorkerInterface := i64(p_captureWorkerInterface)
     _ = l_captureWorkerInterface
         AbstractInputAutomationWorker__uset_captureWorkerInterface(this, l_captureWorkerInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_getImageComparisonWorker_0(this: i64): i64 {
-        return AbstractInputAutomationWorker__uget_imageComparisonWorker(this)
+    jr_fenter(0)
+        return jr_fret(AbstractInputAutomationWorker__uget_imageComparisonWorker(this))
 }
 fn AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO__xImageComparisonWorker(this: i64, p_imageComparisonWorker: i64): i64 {
+    jr_fenterP(0)
     mut l_imageComparisonWorker := i64(p_imageComparisonWorker)
     _ = l_imageComparisonWorker
         AbstractInputAutomationWorker__uset_imageComparisonWorker(this, l_imageComparisonWorker)
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0(this: i64): i64 {
-        return AbstractInputAutomationWorker__uget_motionRectanglesWorker(this)
+    jr_fenter(0)
+        return jr_fret(AbstractInputAutomationWorker__uget_motionRectanglesWorker(this))
 }
 fn AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO__xMotionRectanglesWorker(this: i64, p_motionRectanglesWorker: i64): i64 {
+    jr_fenterP(0)
     mut l_motionRectanglesWorker := i64(p_motionRectanglesWorker)
     _ = l_motionRectanglesWorker
         AbstractInputAutomationWorker__uset_motionRectanglesWorker(this, l_motionRectanglesWorker)
-    return 0
+    return jr_fretP(0)
 }
 

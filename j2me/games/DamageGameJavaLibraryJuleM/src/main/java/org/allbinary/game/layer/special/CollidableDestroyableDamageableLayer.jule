@@ -15,25 +15,26 @@
 
 // jclass CollidableDestroyableDamageableLayer extends CollidableCompositeLayer implements DestroyableInterface DamageableInterface PickupCompositeInterface SpecialGameInputInterface
 // jfield CollidableDestroyableDamageableLayer groupInterface readyForExplosion initWidth initHeight initX initY initZ partInterfaceArrayP pickupBehavior allBinaryGameLayerManagerP isDraggable isDragged isDropped
+// jprim CollidableDestroyableDamageableLayer readyForExplosion initWidth initHeight initX initY initZ isDraggable isDragged isDropped
 let mut CollidableDestroyableDamageableLayer__sinit: i64 = i64(0)
 let mut CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER: i64 = i64(0)
 fn CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(): i64 {
     CollidableDestroyableDamageableLayer__clinit()
-    return CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
+    return jr_rd(CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)
 }
 fn CollidableDestroyableDamageableLayer__sset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(v: i64): i64 {
     CollidableDestroyableDamageableLayer__clinit()
-    CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = v
+    CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jr_rcswap(v, CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)
     return v
 }
 let mut CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION: i64 = i64(0)
 fn CollidableDestroyableDamageableLayer__sget_READYFOREXPLOSION(): i64 {
     CollidableDestroyableDamageableLayer__clinit()
-    return CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION
+    return jr_rd(CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION)
 }
 fn CollidableDestroyableDamageableLayer__sset_READYFOREXPLOSION(v: i64): i64 {
     CollidableDestroyableDamageableLayer__clinit()
-    CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION = v
+    CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION = jr_rcswap(v, CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION)
     return v
 }
 fn CollidableDestroyableDamageableLayer__clinit(): i64 {
@@ -42,8 +43,8 @@ fn CollidableDestroyableDamageableLayer__clinit(): i64 {
     }
     CollidableDestroyableDamageableLayer__sinit = 1
     CollidableCompositeLayer__clinit()
-    CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
-    CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION = jr_str("ReadyForExplosion: ")
+    CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)
+    CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION = jr_rcswap(jr_str("ReadyForExplosion: "), CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION)
     return 0
 }
 fn CollidableDestroyableDamageableLayer__initFields(this: i64): i64 {
@@ -70,17 +71,18 @@ fn CollidableDestroyableDamageableLayer__initFields(this: i64): i64 {
     return 0
 }
 fn CollidableDestroyableDamageableLayer__s_getNullInstance_0(): i64 {
+    jr_fenter(0)
     CollidableDestroyableDamageableLayer__clinit()
         if jr_test(jb(CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             CollidableDestroyableDamageableLayer__sset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer__new_4(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), RectangleFactory__sget_SINGLETON(), ViewPositionBase__sget_NULL_VIEW_POSITION()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER()
+        return jr_fret(CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER())
 }
 fn CollidableDestroyableDamageableLayer__init_4(this: i64, p_groupInterface: i64, p_name: i64, p_layerInfo: i64, p_viewPosition: i64): i64 {
     mut l_groupInterface := i64(p_groupInterface)
@@ -122,13 +124,15 @@ fn CollidableDestroyableDamageableLayer__new_4(p_groupInterface: i64, p_name: i6
     return this
 }
 fn CollidableDestroyableDamageableLayer__m_initPosition_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setPosition_3__hIII(this, CollidableDestroyableDamageableLayer__uget_initX(this), CollidableDestroyableDamageableLayer__uget_initY(this), CollidableDestroyableDamageableLayer__uget_initZ(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_initPositionXYZ_3__pIII(this: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -138,240 +142,278 @@ fn CollidableDestroyableDamageableLayer__m_initPositionXYZ_3__pIII(this: i64, p_
         CollidableDestroyableDamageableLayer__uset_initX(this, l_x)
         CollidableDestroyableDamageableLayer__uset_initY(this, l_y)
         CollidableDestroyableDamageableLayer__uset_initZ(this, l_z)
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         CollidableCompositeLayer__m_paint_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_damage_2__pII(this: i64, p_damage: i64, p_damageType: i64): i64 {
+    jr_fenterP(0)
     mut l_damage := i64(p_damage)
     _ = l_damage
     mut l_damageType := i64(p_damageType)
     _ = l_damageType
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_getDamage_1__pI(this: i64, p_damageType: i64): i64 {
+    jr_fenterP(0)
     mut l_damageType := i64(p_damageType)
     _ = l_damageType
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_isDestroyed_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_getGroupInterface_0(this: i64): i64 {
-        return CollidableDestroyableDamageableLayer__uget_groupInterface(this)
+    jr_fenter(0)
+        return jr_fret(CollidableDestroyableDamageableLayer__uget_groupInterface(this))
 }
 fn CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA__xGroupA(this: i64, p_teamInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_teamInterface := i64(p_teamInterface)
     _ = l_teamInterface
         CollidableDestroyableDamageableLayer__uset_groupInterface(this, l_teamInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager(this: i64, p_allBinaryGameLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryGameLayerManager := i64(p_allBinaryGameLayerManager)
     _ = l_allBinaryGameLayerManager
         CollidableDestroyableDamageableLayer__uset_allBinaryGameLayerManagerP(this, l_allBinaryGameLayerManager)
         if jr_test(jb(CollidableDestroyableDamageableLayer__uget_allBinaryGameLayerManagerP(this) == 0)) {
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_isReadyForExplosion_0(this: i64): i64 {
-        return CollidableDestroyableDamageableLayer__uget_readyForExplosion(this)
+    jr_fenterP(0)
+        return jr_fretP(CollidableDestroyableDamageableLayer__uget_readyForExplosion(this))
 }
 fn CollidableDestroyableDamageableLayer__m_setReadyForExplosion_1__pZ(this: i64, p_isReadyForExplosion: i64): i64 {
+    jr_fenterP(0)
     mut l_isReadyForExplosion := i64(p_isReadyForExplosion)
     _ = l_isReadyForExplosion
         CollidableDestroyableDamageableLayer__uset_readyForExplosion(this, l_isReadyForExplosion)
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_getInitWidth_0(this: i64): i64 {
-        return CollidableDestroyableDamageableLayer__uget_initWidth(this)
+    jr_fenterP(0)
+        return jr_fretP(CollidableDestroyableDamageableLayer__uget_initWidth(this))
 }
 fn CollidableDestroyableDamageableLayer__m_getInitHeight_0(this: i64): i64 {
-        return CollidableDestroyableDamageableLayer__uget_initHeight(this)
+    jr_fenterP(0)
+        return jr_fretP(CollidableDestroyableDamageableLayer__uget_initHeight(this))
 }
 fn CollidableDestroyableDamageableLayer__m_getInitX_0(this: i64): i64 {
-        return CollidableDestroyableDamageableLayer__uget_initX(this)
+    jr_fenterP(0)
+        return jr_fretP(CollidableDestroyableDamageableLayer__uget_initX(this))
 }
 fn CollidableDestroyableDamageableLayer__m_getInitY_0(this: i64): i64 {
-        return CollidableDestroyableDamageableLayer__uget_initY(this)
+    jr_fenterP(0)
+        return jr_fretP(CollidableDestroyableDamageableLayer__uget_initY(this))
 }
 fn CollidableDestroyableDamageableLayer__m_up_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_down_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_right_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_left_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_strafeLeft_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_strafeRight_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_layerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManager := i64(p_layerManager)
     _ = l_layerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_special1_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_layerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManager := i64(p_layerManager)
     _ = l_layerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_special2_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_layerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManager := i64(p_layerManager)
     _ = l_layerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_special3_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_layerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManager := i64(p_layerManager)
     _ = l_layerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_special4_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_layerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManager := i64(p_layerManager)
     _ = l_layerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_special5_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_layerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManager := i64(p_layerManager)
     _ = l_layerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_upAnalog_1__pI(this: i64, p_yAnalogValue: i64): i64 {
+    jr_fenterP(0)
     mut l_yAnalogValue := i64(p_yAnalogValue)
     _ = l_yAnalogValue
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_downAnalog_1__pI(this: i64, p_yAnalogValue: i64): i64 {
+    jr_fenterP(0)
     mut l_yAnalogValue := i64(p_yAnalogValue)
     _ = l_yAnalogValue
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_rightAnalog_1__pI(this: i64, p_xAnalogValue: i64): i64 {
+    jr_fenterP(0)
     mut l_xAnalogValue := i64(p_xAnalogValue)
     _ = l_xAnalogValue
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_leftAnalog_1__pI(this: i64, p_xAnalogValue: i64): i64 {
+    jr_fenterP(0)
     mut l_xAnalogValue := i64(p_xAnalogValue)
     _ = l_xAnalogValue
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int(this: i64, p_layerManager: i64, p_gameKeyEvent: i64, p_xAnalogValue: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManager := i64(p_layerManager)
     _ = l_layerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
     mut l_xAnalogValue := i64(p_xAnalogValue)
     _ = l_xAnalogValue
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int(this: i64, p_layerManager: i64, p_gameKeyEvent: i64, p_xAnalogValue: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManager := i64(p_layerManager)
     _ = l_layerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
     mut l_xAnalogValue := i64(p_xAnalogValue)
     _ = l_xAnalogValue
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO__xDestroyedEvent(this: i64, p_destroyedEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_destroyedEvent := i64(p_destroyedEvent)
     _ = l_destroyedEvent
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_getPickupBehavior_0(this: i64): i64 {
-        return CollidableDestroyableDamageableLayer__uget_pickupBehavior(this)
+    jr_fenter(0)
+        return jr_fret(CollidableDestroyableDamageableLayer__uget_pickupBehavior(this))
 }
 fn CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO__xPickupBehavior(this: i64, p_pickupBehavior: i64): i64 {
+    jr_fenterP(0)
     mut l_pickupBehavior := i64(p_pickupBehavior)
     _ = l_pickupBehavior
         CollidableDestroyableDamageableLayer__uset_pickupBehavior(this, l_pickupBehavior)
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_addPart_1__pO__xPickedUpLayerInterfaceFactoryInterface(this: i64, p_pickedUpLayerInterfaceFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_pickedUpLayerInterfaceFactoryInterface := i64(p_pickedUpLayerInterfaceFactoryInterface)
     _ = l_pickedUpLayerInterfaceFactoryInterface
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA__xPartInterfaceA(this: i64, p_partInterfaceArray: i64): i64 {
+    jr_fenterP(0)
     mut l_partInterfaceArray := i64(p_partInterfaceArray)
     _ = l_partInterfaceArray
         CollidableDestroyableDamageableLayer__uset_partInterfaceArrayP(this, l_partInterfaceArray)
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_getPartInterfaceArray_0(this: i64): i64 {
-        return CollidableDestroyableDamageableLayer__uget_partInterfaceArrayP(this)
+    jr_fenter(0)
+        return jr_fret(CollidableDestroyableDamageableLayer__uget_partInterfaceArrayP(this))
 }
 fn CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker(this: i64, p_stringBuffer: i64): i64 {
+    jr_fenterP(0)
     mut l_stringBuffer := i64(p_stringBuffer)
     _ = l_stringBuffer
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_positionStrings := i64(PositionStrings__s_getInstance_0())
         _ = l_positionStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CollidableCompositeLayer__m_toStringAppend_1__hO__xStringMaker(this, l_stringBuffer)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_groupInterfaceArray := i64(jm_getGroupInterface_0(this))
         _ = l_groupInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_groupInterfaceArray))
         _ = l_size
@@ -399,83 +441,84 @@ _ = jfirst_N82154
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_pickupBehavior := i64(jm_getPickupBehavior_0(this))
         _ = l_pickupBehavior
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_pickupBehavior != 0)) {
             jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(l_pickupBehavior))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, CollidableDestroyableDamageableLayer__sget_READYFOREXPLOSION())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, CollidableDestroyableDamageableLayer__uget_readyForExplosion(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_INIT(CollidableDestroyableDamageableLayer__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_X_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, CollidableDestroyableDamageableLayer__uget_initX(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_Y_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, CollidableDestroyableDamageableLayer__uget_initX(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_Z_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, CollidableDestroyableDamageableLayer__uget_initZ(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableDestroyableDamageableLayer__m_toString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringBuffer := i64(StringMaker__new_0())
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_toStringAppend_1__hO__xStringMaker(this, l_stringBuffer)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

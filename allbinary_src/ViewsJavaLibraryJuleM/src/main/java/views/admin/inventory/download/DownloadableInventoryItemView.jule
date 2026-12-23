@@ -101,41 +101,45 @@ fn DownloadableInventoryItemView__new_2(p_transformInfoInterface: i64, p_empty: 
     return this
 }
 fn DownloadableInventoryItemView__m_getTypeId_0(this: i64): i64 {
-        return DownloadableInventoryItemView__sget_TYPE_ID()
+    jr_fenterP(0)
+        return jr_fretP(DownloadableInventoryItemView__sget_TYPE_ID())
 }
 fn DownloadableInventoryItemView__m_getFormData_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setRequestHashMap_1__hU(this, jm_toHashMap_0(MultipartRequestParams__new_1(DownloadableInventoryItemView__uget_request(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         DownloadableInventoryItemView__uset_id(this, jm_get_1__hS(jm_getRequestHashMap_0(this), jgetf_ID(DownloadableInventoryItemView__uget_basicItemData(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownloadableInventoryItemView__m_addDomNodeInterfaces_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_vector := i64(BasicArrayListD__new_0())
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(DownloadableInventoryItemView__uget_downloadableItem(this) != 0)) {
             jm_add_1__hO__xDownloadableItemView(l_vector, DownloadableItemView__new_1(DownloadableInventoryItemView__uget_downloadableItem(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addDomNodeInterface_1__hO__xBasicItemView(this, BasicItemView__new_2(DownloadableInventoryItemView__uget_itemInterface(this), l_vector))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownloadableInventoryItemView__m_view_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             jm_addDomNodeInterfaces_0(this)
             if (jexc != 0) {
@@ -146,7 +150,7 @@ _ = jret_N78121
 if (jexc != 0) {
     break
     }
-return jret_N78121
+return jr_fret(jret_N78121)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -155,190 +159,196 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(DownloadableInventoryItemView__uget_logUtil(this), jgetf_EXCEPTION(DownloadableInventoryItemView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DownloadableInventoryItemView__m_processFile_1__pO__xFileItem(this: i64, p_fileItem: i64): i64 {
+    jr_fenterP(1)
     mut l_fileItem := i64(p_fileItem)
     _ = l_fileItem
         mut l_fileName := i64(jm_getName_0(l_fileItem))
         _ = l_fileName
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_fullPath := i64(jm_getItemFilePath_0(this))
         _ = l_fullPath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_itemResourceFile := i64(AbFile__s_createAbFile_1__hS(l_fullPath))
         _ = l_itemResourceFile
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_mkdir_0(l_itemResourceFile)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_fullPath)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_fileName)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil(this), jr_concat(jr_str("FileName: "), l_fileName), this, jr_str("processFile()"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_file := i64(AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer)))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil(this), jm_getPath_0(l_file), this, jr_str("processFiles()"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_createNewFile_0(l_file)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_byteArray := i64(jm_get_0(l_fileItem))
         _ = l_byteArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_write_2__hOO__xByteArrayInputStream_AbFile(FileUtil__s_getInstance_0(), ByteArrayInputStream__new_1(l_byteArray), l_file)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownloadableInventoryItemView__m_unzip_1__pO__xFileItem(this: i64, p_fileItem: i64): i64 {
+    jr_fenterP(1)
     mut l_fileItem := i64(p_fileItem)
     _ = l_fileItem
         mut l_fileName := i64(jm_getName_0(l_fileItem))
         _ = l_fileName
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_fullPath := i64(jm_getItemFilePath_0(this))
         _ = l_fullPath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_fullPath)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_fileName)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil(this), jr_concat(jr_str("FileName: "), l_fileName), this, jr_str("unzip()"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_file := i64(AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer)))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil(this), jm_getPath_0(l_file), this, jr_str("unzip()"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_unzip_3__hSOS__xString_AbFile_String(ZipFileUtil__s_getInstance_0(), l_fullPath, l_file, l_fileName)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownloadableInventoryItemView__m_getItemFilePath_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_storeFrontInterface := i64(StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this))))
         _ = l_storeFrontInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_filePathData := i64(FilePathData__s_getInstance_0())
         _ = l_filePathData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getCurrentHostNamePath_0(l_storeFrontInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getCategory_0(DownloadableInventoryItemView__uget_itemInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendchar_1__hC(l_stringBuffer, jgetf_SEPARATORCHAR(l_filePathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getId_0(DownloadableInventoryItemView__uget_itemInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendchar_1__hC(l_stringBuffer, jgetf_SEPARATORCHAR(l_filePathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getId_0(DownloadableInventoryItemView__uget_downloadableItem(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendchar_1__hC(l_stringBuffer, jgetf_SEPARATORCHAR(l_filePathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn DownloadableInventoryItemView__m_setRequestHashMap_1__pO__xHashMap(this: i64, p_requestHashMap: i64): i64 {
+    jr_fenterP(0)
     mut l_requestHashMap := i64(p_requestHashMap)
     _ = l_requestHashMap
         DownloadableInventoryItemView__uset_requestHashMap(this, l_requestHashMap)
-    return 0
+    return jr_fretP(0)
 }
 fn DownloadableInventoryItemView__m_getRequestHashMap_0(this: i64): i64 {
-        return DownloadableInventoryItemView__uget_requestHashMap(this)
+    jr_fenter(0)
+        return jr_fret(DownloadableInventoryItemView__uget_requestHashMap(this))
 }
 fn DownloadableInventoryItemView__m_getDownloadableItem_0(this: i64): i64 {
-        return DownloadableInventoryItemView__uget_downloadableItem(this)
+    jr_fenter(0)
+        return jr_fret(DownloadableInventoryItemView__uget_downloadableItem(this))
 }
 

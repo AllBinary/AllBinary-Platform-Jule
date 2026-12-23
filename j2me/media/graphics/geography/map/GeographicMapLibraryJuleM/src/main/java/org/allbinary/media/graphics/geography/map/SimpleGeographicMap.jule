@@ -86,64 +86,74 @@ fn SimpleGeographicMap__new_6(p_id: i64, p_name: i64, p_cellTypeIdToGeographicMa
     return this
 }
 fn SimpleGeographicMap__m_getId_0(this: i64): i64 {
-        return SimpleGeographicMap__uget_id(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__uget_id(this))
 }
 fn SimpleGeographicMap__m_getName_0(this: i64): i64 {
-        return SimpleGeographicMap__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__uget_name(this))
 }
 fn SimpleGeographicMap__m_reset_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn SimpleGeographicMap__m_getAllBinaryTiledLayer_0(this: i64): i64 {
-        return SimpleGeographicMap__uget_tiledLayer(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__uget_tiledLayer(this))
 }
 fn SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition(this: i64, p_cellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_cellPosition := i64(p_cellPosition)
     _ = l_cellPosition
         mut l_i_column := i64(jm_getColumn_0(l_cellPosition))
         _ = l_i_column
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_row := i64(jm_getRow_0(l_cellPosition))
         _ = l_i_row
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_cellTypeId := i64(jm_getCell_2__hII(SimpleGeographicMap__uget_tiledLayer(this), l_i_column, l_i_row))
         _ = l_cellTypeId
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_cellTypeId < 0)) {
             l_cellTypeId = jm_getAnimatedTile_1__hI(SimpleGeographicMap__uget_tiledLayer(this), l_cellTypeId)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jm_get_1__hI(SimpleGeographicMap__uget_geographicMapCellTypeFactory(this), jr_aget(SimpleGeographicMap__uget_cellTypeIdToGeographicMapCellType(this), l_cellTypeId))
+        return jr_fret(jm_get_1__hI(SimpleGeographicMap__uget_geographicMapCellTypeFactory(this), jr_aget(SimpleGeographicMap__uget_cellTypeIdToGeographicMapCellType(this), l_cellTypeId)))
 }
 fn SimpleGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI(this: i64, p_cellTypeId: i64): i64 {
+    jr_fenterP(0)
     mut l_cellTypeId := i64(p_cellTypeId)
     _ = l_cellTypeId
-        return jr_aget(SimpleGeographicMap__uget_cellTypeIdToGeographicMapCellType(this), l_cellTypeId)
+        return jr_fretP(jr_aget(SimpleGeographicMap__uget_cellTypeIdToGeographicMapCellType(this), l_cellTypeId))
 }
 fn SimpleGeographicMap__m_getForegroundBasicColor_0(this: i64): i64 {
-        return SimpleGeographicMap__uget_foregroundBasicColor(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__uget_foregroundBasicColor(this))
 }
 fn SimpleGeographicMap__m_setForegroundBasicColor_1__pO__xBasicColor(this: i64, p_foregroundBasicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_foregroundBasicColor := i64(p_foregroundBasicColor)
     _ = l_foregroundBasicColor
         SimpleGeographicMap__uset_foregroundBasicColor(this, l_foregroundBasicColor)
-    return 0
+    return jr_fretP(0)
 }
 fn SimpleGeographicMap__m_getBackgroundBasicColor_0(this: i64): i64 {
-        return SimpleGeographicMap__uget_backgroundBasicColor(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__uget_backgroundBasicColor(this))
 }
 fn SimpleGeographicMap__m_setBackgroundBasicColor_1__pO__xBasicColor(this: i64, p_backgroundBasicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_backgroundBasicColor := i64(p_backgroundBasicColor)
     _ = l_backgroundBasicColor
         SimpleGeographicMap__uset_backgroundBasicColor(this, l_backgroundBasicColor)
-    return 0
+    return jr_fretP(0)
 }
 

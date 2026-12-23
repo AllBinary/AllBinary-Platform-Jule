@@ -98,23 +98,25 @@ fn HtmlCell__new_4(p_before: i64, p_width: i64, p_height: i64, p_after: i64): i6
     return this
 }
 fn HtmlCell__m_addText_1__pS(this: i64, p_body: i64): i64 {
+    jr_fenterP(0)
     mut l_body := i64(p_body)
     _ = l_body
         HtmlCell__uset_body(this, l_body)
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlCell__m_toString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_result := i64(jgetf_EMPTY_STRING(l_stringUtil))
         _ = l_result
         mut l_attributeKeys := i64(jm_toArray_0(jm_keySet_0(HtmlCell__uget_otherAttributes(this))))
         _ = l_attributeKeys
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_attributeSize := i64(jr_alen(l_attributeKeys))
         _ = l_attributeSize
@@ -156,12 +158,12 @@ _ = jfirst_N67328
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_result = jr_concat(l_result, HtmlCell__uget_END(this))
         l_result = jr_concat(l_result, HtmlCell__uget_body(this))
         l_result = jr_concat(l_result, HtmlCell__uget_ENDTAG(this))
         l_result = jr_concat(l_result, HtmlCell__uget_after(this))
-        return l_result
+        return jr_fret(l_result)
 }
 

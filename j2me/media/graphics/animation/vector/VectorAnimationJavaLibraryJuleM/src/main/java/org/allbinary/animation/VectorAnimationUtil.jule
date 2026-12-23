@@ -18,11 +18,11 @@ let mut VectorAnimationUtil__sinit: i64 = i64(0)
 let mut VectorAnimationUtil__sv_instance: i64 = i64(0)
 fn VectorAnimationUtil__sget_instance(): i64 {
     VectorAnimationUtil__clinit()
-    return VectorAnimationUtil__sv_instance
+    return jr_rd(VectorAnimationUtil__sv_instance)
 }
 fn VectorAnimationUtil__sset_instance(v: i64): i64 {
     VectorAnimationUtil__clinit()
-    VectorAnimationUtil__sv_instance = v
+    VectorAnimationUtil__sv_instance = jr_rcswap(v, VectorAnimationUtil__sv_instance)
     return v
 }
 fn VectorAnimationUtil__clinit(): i64 {
@@ -31,15 +31,16 @@ fn VectorAnimationUtil__clinit(): i64 {
     }
     VectorAnimationUtil__sinit = 1
     Object__clinit()
-    VectorAnimationUtil__sv_instance = VectorAnimationUtil__new_0()
+    VectorAnimationUtil__sv_instance = jr_rcswap(VectorAnimationUtil__new_0(), VectorAnimationUtil__sv_instance)
     return 0
 }
 fn VectorAnimationUtil__initFields(this: i64): i64 {
     return 0
 }
 fn VectorAnimationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     VectorAnimationUtil__clinit()
-        return VectorAnimationUtil__sget_instance()
+        return jr_fret(VectorAnimationUtil__sget_instance())
 }
 fn VectorAnimationUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,6 +61,7 @@ fn VectorAnimationUtil__new_0(): i64 {
     return this
 }
 fn VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int(this: i64, p_vector: i64, p_pointsPerFrame: i64): i64 {
+    jr_fenter(0)
     mut l_vector := i64(p_vector)
     _ = l_vector
     mut l_pointsPerFrame := i64(p_pointsPerFrame)
@@ -67,12 +69,12 @@ fn VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_
         mut l_size := i64(jm_size_0(l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_points := i64(jr_newArray3(l_size, l_pointsPerFrame, 2))
+        mut l_points := i64(jr_newArray3P(l_size, l_pointsPerFrame, 2))
         _ = l_points
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nextBasicArrayList := i64(0)
         _ = l_nextBasicArrayList
@@ -128,22 +130,23 @@ _ = jfirst_N66793
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_points
+        return jr_fret(l_points)
 }
 fn VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList(this: i64, p_vector: i64): i64 {
+    jr_fenter(0)
     mut l_vector := i64(p_vector)
     _ = l_vector
         mut l_size := i64(jm_size_0(l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_points := i64(jr_newArray3(l_size, 0, 0))
+        mut l_points := i64(jr_newArray3P(l_size, 0, 0))
         _ = l_points
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nextBasicArrayList := i64(0)
         _ = l_nextBasicArrayList
@@ -170,7 +173,7 @@ _ = jfirst_N67422
             if (jexc != 0) {
     break
     }
-            jr_aset(l_points, l_index, jr_newArray2(jr_alen(l_framePoints), 2))
+            jr_aset(l_points, l_index, jr_newArray2P(jr_alen(l_framePoints), 2))
             if (jexc != 0) {
     break
     }
@@ -203,22 +206,23 @@ _ = jfirst_N67606
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_points
+        return jr_fret(l_points)
 }
 fn VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
+    jr_fenter(0)
     mut l_list := i64(p_list)
     _ = l_list
-        mut l_points := i64(jr_newArray2(jm_size_0(l_list), 2))
+        mut l_points := i64(jr_newArray2P(jm_size_0(l_list), 2))
         _ = l_points
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -249,8 +253,8 @@ _ = jfirst_N68140
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_points
+        return jr_fret(l_points)
 }
 

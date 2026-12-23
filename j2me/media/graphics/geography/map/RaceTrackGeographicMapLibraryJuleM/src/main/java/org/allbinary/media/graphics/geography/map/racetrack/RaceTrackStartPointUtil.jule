@@ -44,6 +44,7 @@ fn RaceTrackStartPointUtil__new_0(): i64 {
     return this
 }
 fn RaceTrackStartPointUtil__s_get_3__pOOI(p_geographicMapInterface: i64, p_pathFindingInfo: i64, p_index: i64): i64 {
+    jr_fenter(0)
     RaceTrackStartPointUtil__clinit()
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
@@ -54,20 +55,20 @@ fn RaceTrackStartPointUtil__s_get_3__pOOI(p_geographicMapInterface: i64, p_pathF
         mut l_list := i64(jm_getStartPathFindingNodeList_0(l_pathFindingInfo))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_startPathFindingNode := i64(jm_get_1__hI(l_list, l_index))
         _ = l_startPathFindingNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicMapCellPosition := i64(jgetf_geographicMapCellPosition(l_startPathFindingNode))
         _ = l_geographicMapCellPosition
         mut l_point := i64(jm_getPoint_0(l_geographicMapCellPosition))
         _ = l_point
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getX_0(l_point), ji(jm_getY_0(l_point) + jm_getHalfCellHeight_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))
+        return jr_fret(jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getX_0(l_point), ji(jm_getY_0(l_point) + jm_getHalfCellHeight_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)))))
 }
 

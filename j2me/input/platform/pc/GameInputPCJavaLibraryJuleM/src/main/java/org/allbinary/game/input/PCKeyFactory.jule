@@ -19,11 +19,11 @@ let mut PCKeyFactory__sinit: i64 = i64(0)
 let mut PCKeyFactory__sv_SINGLETON: i64 = i64(0)
 fn PCKeyFactory__sget_SINGLETON(): i64 {
     PCKeyFactory__clinit()
-    return PCKeyFactory__sv_SINGLETON
+    return jr_rd(PCKeyFactory__sv_SINGLETON)
 }
 fn PCKeyFactory__sset_SINGLETON(v: i64): i64 {
     PCKeyFactory__clinit()
-    PCKeyFactory__sv_SINGLETON = v
+    PCKeyFactory__sv_SINGLETON = jr_rcswap(v, PCKeyFactory__sv_SINGLETON)
     return v
 }
 fn PCKeyFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PCKeyFactory__clinit(): i64 {
     }
     PCKeyFactory__sinit = 1
     Object__clinit()
-    PCKeyFactory__sv_SINGLETON = PCKeyFactory__new_0()
+    PCKeyFactory__sv_SINGLETON = jr_rcswap(PCKeyFactory__new_0(), PCKeyFactory__sv_SINGLETON)
     return 0
 }
 fn PCKeyFactory__initFields(this: i64): i64 {
@@ -380,95 +380,104 @@ fn PCKeyFactory__new_0(): i64 {
     return this
 }
 fn PCKeyFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PCKeyFactory__clinit()
-        return PCKeyFactory__sget_SINGLETON()
+        return jr_fret(PCKeyFactory__sget_SINGLETON())
 }
 fn PCKeyFactory__m_isSubmission_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
         if jr_test(jb(l_input == PCKeyFactory__uget_ENTER(this))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn PCKeyFactory__m_isDelete_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
         if jr_test(jb(l_input == PCKeyFactory__uget_DEL(this))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn PCKeyFactory__m_isBackSpace_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
         if jr_test(jb(l_input == PCKeyFactory__uget_BACK_SPACE(this))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn PCKeyFactory__m_isUp_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
         if jr_test(jb(jt(jb(l_input == PCKeyFactory__uget_DPAD_UP(this))) || jt(jb(l_input == PCKeyFactory__uget_DPAD_UP2(this))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn PCKeyFactory__m_isDown_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
         if jr_test(jb(jt(jb(l_input == PCKeyFactory__uget_DPAD_DOWN(this))) || jt(jb(l_input == PCKeyFactory__uget_DPAD_DOWN2(this))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn PCKeyFactory__m_isLeft_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
         if jr_test(jb(jt(jb(l_input == PCKeyFactory__uget_DPAD_LEFT(this))) || jt(jb(l_input == PCKeyFactory__uget_DPAD_LEFT2(this))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn PCKeyFactory__m_isRight_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
         if jr_test(jb(jt(jb(l_input == PCKeyFactory__uget_DPAD_RIGHT(this))) || jt(jb(l_input == PCKeyFactory__uget_DPAD_RIGHT2(this))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn PCKeyFactory__m_isEnter_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
         if jr_test(jb(l_input == PCKeyFactory__uget_ENTER(this))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 

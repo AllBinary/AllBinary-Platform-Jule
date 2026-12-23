@@ -15,15 +15,16 @@
 
 // jclass CanvasDrawLineString extends Object implements UpdateMyFontInterface
 // jfield CanvasDrawLineString drawStringUtil myFontProcessor x y fontHeight
+// jprim CanvasDrawLineString x y fontHeight
 let mut CanvasDrawLineString__sinit: i64 = i64(0)
 let mut CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING: i64 = i64(0)
 fn CanvasDrawLineString__sget_NULL_CANVAS_DRAW_LINE_STRING(): i64 {
     CanvasDrawLineString__clinit()
-    return CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING
+    return jr_rd(CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING)
 }
 fn CanvasDrawLineString__sset_NULL_CANVAS_DRAW_LINE_STRING(v: i64): i64 {
     CanvasDrawLineString__clinit()
-    CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING = v
+    CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING = jr_rcswap(v, CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING)
     return v
 }
 fn CanvasDrawLineString__clinit(): i64 {
@@ -32,7 +33,7 @@ fn CanvasDrawLineString__clinit(): i64 {
     }
     CanvasDrawLineString__sinit = 1
     Object__clinit()
-    CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING = CanvasDrawLineString__new_2(0, 0)
+    CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING = jr_rcswap(CanvasDrawLineString__new_2(0, 0), CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING)
     return 0
 }
 fn CanvasDrawLineString__initFields(this: i64): i64 {
@@ -75,24 +76,26 @@ fn CanvasDrawLineString__new_2(p_x: i64, p_y: i64): i64 {
     return this
 }
 fn CanvasDrawLineString__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CanvasDrawLineString__uset_fontHeight(this, jm_getHeight_0(l_font))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CanvasDrawLineString__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CanvasDrawLineString__m_paint_3__pOSI__xGraphics_String_int(this: i64, p_graphics: i64, p_string: i64, p_line: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_string := i64(p_string)
@@ -101,12 +104,12 @@ fn CanvasDrawLineString__m_paint_3__pOSI__xGraphics_String_int(this: i64, p_grap
     _ = l_line
         jm_process_1__hO__xGraphics(CanvasDrawLineString__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawCenterString_6__hOSIIII__xGraphics_String_int_int_int_int(CanvasDrawLineString__uget_drawStringUtil(this), l_graphics, l_string, 0, jm_length_0(l_string), CanvasDrawLineString__uget_x(this), ji(CanvasDrawLineString__uget_y(this) + (ji(l_line * CanvasDrawLineString__uget_fontHeight(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

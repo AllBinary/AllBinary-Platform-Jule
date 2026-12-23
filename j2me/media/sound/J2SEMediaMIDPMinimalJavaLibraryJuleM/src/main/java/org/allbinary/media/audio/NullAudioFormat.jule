@@ -18,11 +18,11 @@ let mut NullAudioFormat__sinit: i64 = i64(0)
 let mut NullAudioFormat__sv_NULL_AUDIO_FORMAT: i64 = i64(0)
 fn NullAudioFormat__sget_NULL_AUDIO_FORMAT(): i64 {
     NullAudioFormat__clinit()
-    return NullAudioFormat__sv_NULL_AUDIO_FORMAT
+    return jr_rd(NullAudioFormat__sv_NULL_AUDIO_FORMAT)
 }
 fn NullAudioFormat__sset_NULL_AUDIO_FORMAT(v: i64): i64 {
     NullAudioFormat__clinit()
-    NullAudioFormat__sv_NULL_AUDIO_FORMAT = v
+    NullAudioFormat__sv_NULL_AUDIO_FORMAT = jr_rcswap(v, NullAudioFormat__sv_NULL_AUDIO_FORMAT)
     return v
 }
 fn NullAudioFormat__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullAudioFormat__clinit(): i64 {
     }
     NullAudioFormat__sinit = 1
     Object__clinit()
-    NullAudioFormat__sv_NULL_AUDIO_FORMAT = AudioFormat__new_7(jgetf_PCM_UNSIGNED(AudioFormat__sget_Encoding()), jd(0.0), 0, 0, 0, jd(0.0), 0)
+    NullAudioFormat__sv_NULL_AUDIO_FORMAT = jr_rcswap(AudioFormat__new_7(jgetf_PCM_UNSIGNED(AudioFormat__sget_Encoding()), jd(0.0), 0, 0, 0, jd(0.0), 0), NullAudioFormat__sv_NULL_AUDIO_FORMAT)
     return 0
 }
 fn NullAudioFormat__initFields(this: i64): i64 {

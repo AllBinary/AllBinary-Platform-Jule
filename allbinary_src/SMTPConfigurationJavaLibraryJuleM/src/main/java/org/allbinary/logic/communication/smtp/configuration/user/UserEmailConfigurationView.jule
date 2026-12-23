@@ -109,45 +109,47 @@ fn UserEmailConfigurationView__new_b_1(p_userEmailConfigurationInterface: i64): 
     return this
 }
 fn UserEmailConfigurationView__m_getEmailConfigurationInterface_0(this: i64): i64 {
-        return UserEmailConfigurationView__uget_userEmailConfigurationInterface(this)
+    jr_fenter(0)
+        return jr_fret(UserEmailConfigurationView__uget_userEmailConfigurationInterface(this))
 }
 fn UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(1)
     mut l_document := i64(p_document)
     _ = l_document
-        mut l_emailConfigurationMapping := i64(UserEmailConfigurationMapping__new_1(UserEmailConfigurationView__uget_userEmailConfigurationInterface(this)))
+        mut l_emailConfigurationMapping := i64(jr_hold(0, UserEmailConfigurationMapping__new_1(UserEmailConfigurationView__uget_userEmailConfigurationInterface(this))))
         _ = l_emailConfigurationMapping
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hashMap := i64(jm_toHashMap_0(l_emailConfigurationMapping))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_node := i64(ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, UserEmailConfigurationData__sget_NAME(), l_hashMap))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_userEmailConfigurationInterface := i64(jm_getEmailConfigurationInterface_0(this))
         _ = l_userEmailConfigurationInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_userEmailEventsConfigurationInterface := i64(jm_getUserEmailEventsConfigurationInterface_0(l_userEmailConfigurationInterface))
         _ = l_userEmailEventsConfigurationInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_userEmailEventsConfigurationView := i64(UserEmailEventsConfigurationView__new_1(l_userEmailEventsConfigurationInterface))
         _ = l_userEmailEventsConfigurationView
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(l_userEmailEventsConfigurationView, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

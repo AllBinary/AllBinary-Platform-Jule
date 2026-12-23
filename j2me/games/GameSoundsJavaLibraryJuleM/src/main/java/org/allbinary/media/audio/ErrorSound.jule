@@ -18,11 +18,11 @@ let mut ErrorSound__sinit: i64 = i64(0)
 let mut ErrorSound__sv_soundInterface: i64 = i64(0)
 fn ErrorSound__sget_soundInterface(): i64 {
     ErrorSound__clinit()
-    return ErrorSound__sv_soundInterface
+    return jr_rd(ErrorSound__sv_soundInterface)
 }
 fn ErrorSound__sset_soundInterface(v: i64): i64 {
     ErrorSound__clinit()
-    ErrorSound__sv_soundInterface = v
+    ErrorSound__sv_soundInterface = jr_rcswap(v, ErrorSound__sv_soundInterface)
     return v
 }
 fn ErrorSound__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ErrorSound__clinit(): i64 {
     }
     ErrorSound__sinit = 1
     CompositeSound__clinit()
-    ErrorSound__sv_soundInterface = ErrorSound__new_0()
+    ErrorSound__sv_soundInterface = jr_rcswap(ErrorSound__new_0(), ErrorSound__sv_soundInterface)
     return 0
 }
 fn ErrorSound__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn ErrorSound__new_0(): i64 {
     return this
 }
 fn ErrorSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ErrorSound__clinit()
-        return ErrorSound__sget_soundInterface()
+        return jr_fret(ErrorSound__sget_soundInterface())
 }
 

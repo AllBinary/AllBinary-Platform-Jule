@@ -19,11 +19,11 @@ let mut ResourceLoadingLevelFactory__sinit: i64 = i64(0)
 let mut ResourceLoadingLevelFactory__sv_instance: i64 = i64(0)
 fn ResourceLoadingLevelFactory__sget_instance(): i64 {
     ResourceLoadingLevelFactory__clinit()
-    return ResourceLoadingLevelFactory__sv_instance
+    return jr_rd(ResourceLoadingLevelFactory__sv_instance)
 }
 fn ResourceLoadingLevelFactory__sset_instance(v: i64): i64 {
     ResourceLoadingLevelFactory__clinit()
-    ResourceLoadingLevelFactory__sv_instance = v
+    ResourceLoadingLevelFactory__sv_instance = jr_rcswap(v, ResourceLoadingLevelFactory__sv_instance)
     return v
 }
 fn ResourceLoadingLevelFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ResourceLoadingLevelFactory__clinit(): i64 {
     }
     ResourceLoadingLevelFactory__sinit = 1
     Object__clinit()
-    ResourceLoadingLevelFactory__sv_instance = ResourceLoadingLevelFactory__new_0()
+    ResourceLoadingLevelFactory__sv_instance = jr_rcswap(ResourceLoadingLevelFactory__new_0(), ResourceLoadingLevelFactory__sv_instance)
     return 0
 }
 fn ResourceLoadingLevelFactory__initFields(this: i64): i64 {
@@ -84,10 +84,12 @@ fn ResourceLoadingLevelFactory__new_0(): i64 {
     return this
 }
 fn ResourceLoadingLevelFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ResourceLoadingLevelFactory__clinit()
-        return ResourceLoadingLevelFactory__sget_instance()
+        return jr_fret(ResourceLoadingLevelFactory__sget_instance())
 }
 fn ResourceLoadingLevelFactory__m_getLevelString_1__pI(this: i64, p_level: i64): i64 {
+    jr_fenter(0)
     mut l_level := i64(p_level)
     _ = l_level
         {
@@ -104,7 +106,7 @@ _ = jfirst_N66747
                     break
                 }
             if jr_test(jb(l_level == jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index)))) {
-                return jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index))
+                return jr_fret(jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index)))
             }
             if (jexc != 0) {
     break
@@ -112,8 +114,8 @@ _ = jfirst_N66747
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_strOfLong(l_level)
+        return jr_fret(jr_strOfLong(l_level))
 }
 

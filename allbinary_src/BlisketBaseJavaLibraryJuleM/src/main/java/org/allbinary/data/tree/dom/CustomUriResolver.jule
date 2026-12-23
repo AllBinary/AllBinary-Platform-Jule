@@ -60,12 +60,13 @@ fn CustomUriResolver__new_2(p_path: i64, p_basicURIResolver: i64): i64 {
     return this
 }
 fn CustomUriResolver__m_resolve_2__pSS(this: i64, p_href: i64, p_base: i64): i64 {
+    jr_fenter(1)
     mut l_href := i64(p_href)
     _ = l_href
     mut l_base := i64(p_base)
     _ = l_base
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -140,12 +141,12 @@ fn CustomUriResolver__m_resolve_2__pSS(this: i64, p_href: i64, p_base: i64): i64
             if (jexc != 0) {
     break
     }
-            mut jret_N70952 := i64(StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath)))
-_ = jret_N70952
+            mut jret_N70955 := i64(StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath)))
+_ = jret_N70955
 if (jexc != 0) {
     break
     }
-return jret_N70952
+return jr_fret(jret_N70955)
         }
         if (jexc != 0 && (jr_catch(jcid_TransformerException))) {
             mut l_e := i64(jexc)
@@ -153,7 +154,7 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -161,15 +162,16 @@ _ = l_e
             jexc = 0
             jthrow(TransformerException__new_1(l_e))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomUriResolver__m_toString_0(this: i64): i64 {
-        return CustomUriResolver__uget_path(this)
+    jr_fenter(0)
+        return jr_fret(CustomUriResolver__uget_path(this))
 }
 

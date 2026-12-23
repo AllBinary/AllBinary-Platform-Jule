@@ -19,21 +19,21 @@ let mut WeblisketFinder__sinit: i64 = i64(0)
 let mut WeblisketFinder__sv_instance: i64 = i64(0)
 fn WeblisketFinder__sget_instance(): i64 {
     WeblisketFinder__clinit()
-    return WeblisketFinder__sv_instance
+    return jr_rd(WeblisketFinder__sv_instance)
 }
 fn WeblisketFinder__sset_instance(v: i64): i64 {
     WeblisketFinder__clinit()
-    WeblisketFinder__sv_instance = v
+    WeblisketFinder__sv_instance = jr_rcswap(v, WeblisketFinder__sv_instance)
     return v
 }
 let mut WeblisketFinder__sv_KEY: i64 = i64(0)
 fn WeblisketFinder__sget_KEY(): i64 {
     WeblisketFinder__clinit()
-    return WeblisketFinder__sv_KEY
+    return jr_rd(WeblisketFinder__sv_KEY)
 }
 fn WeblisketFinder__sset_KEY(v: i64): i64 {
     WeblisketFinder__clinit()
-    WeblisketFinder__sv_KEY = v
+    WeblisketFinder__sv_KEY = jr_rcswap(v, WeblisketFinder__sv_KEY)
     return v
 }
 fn WeblisketFinder__clinit(): i64 {
@@ -42,8 +42,8 @@ fn WeblisketFinder__clinit(): i64 {
     }
     WeblisketFinder__sinit = 1
     Object__clinit()
-    WeblisketFinder__sv_instance = WeblisketFinder__new_0()
-    WeblisketFinder__sv_KEY = jr_str("installerdata.dat")
+    WeblisketFinder__sv_instance = jr_rcswap(WeblisketFinder__new_0(), WeblisketFinder__sv_instance)
+    WeblisketFinder__sv_KEY = jr_rcswap(jr_str("installerdata.dat"), WeblisketFinder__sv_KEY)
     return 0
 }
 fn WeblisketFinder__initFields(this: i64): i64 {
@@ -62,8 +62,9 @@ fn WeblisketFinder__initFields(this: i64): i64 {
     return 0
 }
 fn WeblisketFinder__s_getInstance_0(): i64 {
+    jr_fenter(0)
     WeblisketFinder__clinit()
-        return WeblisketFinder__sget_instance()
+        return jr_fret(WeblisketFinder__sget_instance())
 }
 fn WeblisketFinder__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -84,6 +85,7 @@ fn WeblisketFinder__new_0(): i64 {
     return this
 }
 fn WeblisketFinder__m_findAll_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenter(0)
     mut l_path := i64(p_path)
     _ = l_path
         for {
@@ -96,7 +98,7 @@ _ = jret_N70617
 if (jexc != 0) {
     break
     }
-return jret_N70617
+return jr_fret(jret_N70617)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -104,25 +106,26 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("findAll"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("findAll"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WeblisketFinder__m_getInstallationPath_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
         for {
@@ -137,14 +140,14 @@ fn WeblisketFinder__m_getInstallationPath_1__pO__xAbFile(this: i64, p_file: i64)
     break
     }
             if jr_test(jb(l_end < 0)) {
-                return 0
+                return jr_fret(0)
             }
             mut jret_N71114 := i64(jm_substring_2__hII(l_filePath, 0, l_end))
 _ = jret_N71114
 if (jexc != 0) {
     break
     }
-return jret_N71114
+return jr_fret(jret_N71114)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -153,37 +156,38 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("getInstallationPath"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WeblisketFinder__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(0)
     WeblisketFinder__clinit()
     mut l_args := i64(p_args)
     _ = l_args
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_vector := i64(jm_findAll_1__hS(WeblisketFinder__s_getInstance_0(), jgetf_EMPTY_STRING(l_stringUtil)))
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(jr_strOfLong(jm_size_0(l_vector)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

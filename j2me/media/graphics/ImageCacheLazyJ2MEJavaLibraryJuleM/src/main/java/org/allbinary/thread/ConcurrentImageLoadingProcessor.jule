@@ -56,16 +56,17 @@ fn ConcurrentImageLoadingProcessor__new_1(p_imageCache: i64): i64 {
     return this
 }
 fn ConcurrentImageLoadingProcessor__m_runTask_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this)))) {
             jm_runTask_1__hO(ImageThreadPool__s_getInstance_0(), ConcurrentImageLoadingProcessor__uget_runnable(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass ImageCacheRunnable extends ABRunnable
@@ -106,10 +107,11 @@ fn ImageCacheRunnable__new_2(p_jouter: i64, p_imageCache: i64): i64 {
     return this
 }
 fn ImageCacheRunnable__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
             mut l_logUtil := i64(LogUtil__s_getInstance_0())
             _ = l_logUtil
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             for {
                 jm_setRunning_1__hZ(this, 1)
@@ -154,21 +156,21 @@ _ = l_e
                 jexc = 0
                 jm_setRunning_1__hZ(this, 0)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

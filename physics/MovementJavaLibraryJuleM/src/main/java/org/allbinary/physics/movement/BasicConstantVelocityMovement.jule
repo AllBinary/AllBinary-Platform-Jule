@@ -63,6 +63,7 @@ fn BasicConstantVelocityMovement__new_2(p_basicDecimal: i64, p_velocityPropertie
     return this
 }
 fn BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int(this: i64, p_speedBasicDecimal: i64, p_angle: i64, p_otherAngle: i64): i64 {
+    jr_fenterP(0)
     mut l_speedBasicDecimal := i64(p_speedBasicDecimal)
     _ = l_speedBasicDecimal
     mut l_angle := i64(p_angle)
@@ -73,15 +74,16 @@ fn BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int(this: i6
         mut l_angleFactory := i64(AngleFactory__s_getInstance_0())
         _ = l_angleFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setVelocityWithBigDecimal_3__hOUU(BasicConstantVelocityMovement__uget_velocityProperties(this), l_speedBasicDecimal, jm_getAt_1__hI(l_angleFactory, l_angle), jm_getAt_1__hI(l_angleFactory, l_otherAngle))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int(this: i64, p_layer: i64, p_radius: i64, p_angle: i64, p_otherAngle: i64): i64 {
+    jr_fenterP(0)
     mut l_layer := i64(p_layer)
     _ = l_layer
     mut l_radius := i64(p_radius)
@@ -93,64 +95,71 @@ fn BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_
         mut l_scaleFactorValue := i64(jm_getScaledFactorValue_0(BasicConstantVelocityMovement__uget_speedBasicDecimal(this)))
         _ = l_scaleFactorValue
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_xVector := i64(ji((jldiv(jm_calculateX_2__hLI(BasicConstantVelocityMovement__uget_axisMathVectorUtil(this), l_radius, l_angle), l_scaleFactorValue))))
         _ = l_xVector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_yVector := i64(ji((jldiv(jm_calculateY_2__hLI(BasicConstantVelocityMovement__uget_axisMathVectorUtil(this), l_radius, l_angle), l_scaleFactorValue))))
         _ = l_yVector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_zVector := i64(ji((jldiv(jm_calculateZ_2__hLI(BasicConstantVelocityMovement__uget_axisMathVectorUtil(this), l_radius, l_otherAngle), l_scaleFactorValue))))
         _ = l_zVector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_moveDXYZ_3__hIII(l_layer, l_xVector, l_yVector, l_zVector)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer(this: i64, p_layer: i64): i64 {
+    jr_fenterP(0)
     mut l_layer := i64(p_layer)
     _ = l_layer
         jm_moveDXYZ_3__hIII(l_layer, jm_getScaled_0(jm_getVelocityXBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties(this))), jm_getScaled_0(jm_getVelocityYBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties(this))), jm_getScaled_0(jm_getVelocityZBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicConstantVelocityMovement__m_toString_0(this: i64): i64 {
-        return jm_toString_0(BasicConstantVelocityMovement__uget_velocityProperties(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(BasicConstantVelocityMovement__uget_velocityProperties(this)))
 }
 fn BasicConstantVelocityMovement__m_stop_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_zero_0(BasicConstantVelocityMovement__uget_velocityProperties(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicConstantVelocityMovement__m_getVelocityProperties_0(this: i64): i64 {
-        return BasicConstantVelocityMovement__uget_velocityProperties(this)
+    jr_fenter(0)
+        return jr_fret(BasicConstantVelocityMovement__uget_velocityProperties(this))
 }
 fn BasicConstantVelocityMovement__m_setVelocityProperties_1__pO__xBasicVelocityProperties(this: i64, p_velocityProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_velocityProperties := i64(p_velocityProperties)
     _ = l_velocityProperties
         BasicConstantVelocityMovement__uset_velocityProperties(this, l_velocityProperties)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicConstantVelocityMovement__m_setSpeedBasicDecimal_1__pO__xBasicDecimal(this: i64, p_speedBasicDecimal: i64): i64 {
+    jr_fenterP(0)
     mut l_speedBasicDecimal := i64(p_speedBasicDecimal)
     _ = l_speedBasicDecimal
         BasicConstantVelocityMovement__uset_speedBasicDecimal(this, l_speedBasicDecimal)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicConstantVelocityMovement__m_getSpeedBasicDecimal_0(this: i64): i64 {
-        return BasicConstantVelocityMovement__uget_speedBasicDecimal(this)
+    jr_fenter(0)
+        return jr_fret(BasicConstantVelocityMovement__uget_speedBasicDecimal(this))
 }
 

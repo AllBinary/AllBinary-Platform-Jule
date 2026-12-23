@@ -18,11 +18,11 @@ let mut StaticPagesDbInitInfo__sinit: i64 = i64(0)
 let mut StaticPagesDbInitInfo__sv_INITFILE: i64 = i64(0)
 fn StaticPagesDbInitInfo__sget_INITFILE(): i64 {
     StaticPagesDbInitInfo__clinit()
-    return StaticPagesDbInitInfo__sv_INITFILE
+    return jr_rd(StaticPagesDbInitInfo__sv_INITFILE)
 }
 fn StaticPagesDbInitInfo__sset_INITFILE(v: i64): i64 {
     StaticPagesDbInitInfo__clinit()
-    StaticPagesDbInitInfo__sv_INITFILE = v
+    StaticPagesDbInitInfo__sv_INITFILE = jr_rcswap(v, StaticPagesDbInitInfo__sv_INITFILE)
     return v
 }
 fn StaticPagesDbInitInfo__clinit(): i64 {
@@ -31,7 +31,7 @@ fn StaticPagesDbInitInfo__clinit(): i64 {
     }
     StaticPagesDbInitInfo__sinit = 1
     DbInitInfo__clinit()
-    StaticPagesDbInitInfo__sv_INITFILE = jr_str("staticpagesbinitdata.dat")
+    StaticPagesDbInitInfo__sv_INITFILE = jr_rcswap(jr_str("staticpagesbinitdata.dat"), StaticPagesDbInitInfo__sv_INITFILE)
     return 0
 }
 fn StaticPagesDbInitInfo__initFields(this: i64): i64 {

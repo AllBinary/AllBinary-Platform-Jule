@@ -18,11 +18,11 @@ let mut TransformTemplateCustomizersData__sinit: i64 = i64(0)
 let mut TransformTemplateCustomizersData__sv_NAME: i64 = i64(0)
 fn TransformTemplateCustomizersData__sget_NAME(): i64 {
     TransformTemplateCustomizersData__clinit()
-    return TransformTemplateCustomizersData__sv_NAME
+    return jr_rd(TransformTemplateCustomizersData__sv_NAME)
 }
 fn TransformTemplateCustomizersData__sset_NAME(v: i64): i64 {
     TransformTemplateCustomizersData__clinit()
-    TransformTemplateCustomizersData__sv_NAME = v
+    TransformTemplateCustomizersData__sv_NAME = jr_rcswap(v, TransformTemplateCustomizersData__sv_NAME)
     return v
 }
 fn TransformTemplateCustomizersData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn TransformTemplateCustomizersData__clinit(): i64 {
     }
     TransformTemplateCustomizersData__sinit = 1
     Object__clinit()
-    TransformTemplateCustomizersData__sv_NAME = jr_str("TEMPLATE_CUSTOMIZERS_NAME")
+    TransformTemplateCustomizersData__sv_NAME = jr_rcswap(jr_str("TEMPLATE_CUSTOMIZERS_NAME"), TransformTemplateCustomizersData__sv_NAME)
     return 0
 }
 fn TransformTemplateCustomizersData__initFields(this: i64): i64 {

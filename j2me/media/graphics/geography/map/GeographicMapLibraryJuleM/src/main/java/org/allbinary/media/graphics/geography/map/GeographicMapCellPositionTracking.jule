@@ -62,6 +62,7 @@ fn GeographicMapCellPositionTracking__new_0(): i64 {
     return this
 }
 fn GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO__xBasicGeographicMap(this: i64, p_geographicMap: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMap := i64(p_geographicMap)
     _ = l_geographicMap
         mut l_geographicMapCellPosition := i64(GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))
@@ -69,15 +70,16 @@ fn GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO__xBasicGeog
         if jr_test(jb(l_geographicMapCellPosition != GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this))) {
             GeographicMapCellPositionTracking__uset_currentCellType(this, jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(l_geographicMap, l_geographicMapCellPosition))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return GeographicMapCellPositionTracking__uget_currentCellType(this)
+        return jr_fret(GeographicMapCellPositionTracking__uget_currentCellType(this))
 }
 fn GeographicMapCellPositionTracking__m_updateStart_2__pOO__xAllBinaryGameCanvasInterface_AllBinaryLayer(this: i64, p_gameCanvasInterface: i64, p_layer: i64): i64 {
+    jr_fenterP(0)
     mut l_gameCanvasInterface := i64(p_gameCanvasInterface)
     _ = l_gameCanvasInterface
     mut l_layer := i64(p_layer)
@@ -86,44 +88,47 @@ fn GeographicMapCellPositionTracking__m_updateStart_2__pOO__xAllBinaryGameCanvas
             mut l_geographicMapCompositeInterface := i64(jm_getLayerManager_0(l_gameCanvasInterface))
             _ = l_geographicMapCompositeInterface
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_geographicMapInterface := i64(jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0))
             _ = l_geographicMapInterface
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             GeographicMapCellPositionTracking__uset_newGeographicMapCellPosition(this, jm_getCellPositionAtXY_2__hII(l_geographicMapInterface, ji(jm_getXP_0(l_layer) + jm_getHalfWidth_0(l_layer)), ji(jm_getYP_0(l_layer) + jm_getHalfHeight_0(l_layer))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition(this) != GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))) {
                 GeographicMapCellPositionTracking__uset_currentGeographicMapCellPosition(this, GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition(this))
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn GeographicMapCellPositionTracking__m_updateEnd_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this) != GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this))) {
             GeographicMapCellPositionTracking__uset_previousGeographicMapCellPosition(this, GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn GeographicMapCellPositionTracking__m_getPreviousGeographicMapCellPosition_0(this: i64): i64 {
-        return GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this)
+    jr_fenter(0)
+        return jr_fret(GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this))
 }
 fn GeographicMapCellPositionTracking__m_getCurrentGeographicMapCellPosition_0(this: i64): i64 {
-        return GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this)
+    jr_fenter(0)
+        return jr_fret(GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))
 }
 

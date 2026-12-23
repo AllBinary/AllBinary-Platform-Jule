@@ -62,37 +62,42 @@ fn Log__new_4(p_specialMessage: i64, p_anyType: i64, p_functionName: i64, p_exce
     return this
 }
 fn Log__m_getSpecialMessage_0(this: i64): i64 {
-        return Log__uget_specialMessage(this)
+    jr_fenter(0)
+        return jr_fret(Log__uget_specialMessage(this))
 }
 fn Log__m_getObject_0(this: i64): i64 {
-        return Log__uget_anyType(this)
+    jr_fenter(0)
+        return jr_fret(Log__uget_anyType(this))
 }
 fn Log__m_getFunctionName_0(this: i64): i64 {
-        return Log__uget_functionName(this)
+    jr_fenter(0)
+        return jr_fret(Log__uget_functionName(this))
 }
 fn Log__m_getThrowable_0(this: i64): i64 {
-        return Log__uget_exception(this)
+    jr_fenter(0)
+        return jr_fret(Log__uget_exception(this))
 }
 fn Log__m_toString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_className := i64(jgetf_EMPTY(CommonStrings__s_getInstance_0()))
         _ = l_className
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_clazz := i64(jr_classNameOf(Log__uget_anyType(this)))
         _ = l_clazz
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_getName_0(l_clazz) != 0)) {
             l_className = jm_getName_0(l_clazz)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_4__hSSSO(Log__uget_logFormatUtil(this), l_className, Log__uget_functionName(this), Log__uget_specialMessage(this), Log__uget_exception(this))
+        return jr_fret(jm_get_4__hSSSO(Log__uget_logFormatUtil(this), l_className, Log__uget_functionName(this), Log__uget_specialMessage(this), Log__uget_exception(this)))
 }
 

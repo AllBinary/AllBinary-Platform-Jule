@@ -19,11 +19,11 @@ let mut AdvertisementData__sinit: i64 = i64(0)
 let mut AdvertisementData__sv_instance: i64 = i64(0)
 fn AdvertisementData__sget_instance(): i64 {
     AdvertisementData__clinit()
-    return AdvertisementData__sv_instance
+    return jr_rd(AdvertisementData__sv_instance)
 }
 fn AdvertisementData__sset_instance(v: i64): i64 {
     AdvertisementData__clinit()
-    AdvertisementData__sv_instance = v
+    AdvertisementData__sv_instance = jr_rcswap(v, AdvertisementData__sv_instance)
     return v
 }
 fn AdvertisementData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AdvertisementData__clinit(): i64 {
     }
     AdvertisementData__sinit = 1
     Object__clinit()
-    AdvertisementData__sv_instance = AdvertisementData__new_0()
+    AdvertisementData__sv_instance = jr_rcswap(AdvertisementData__new_0(), AdvertisementData__sv_instance)
     return 0
 }
 fn AdvertisementData__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn AdvertisementData__initFields(this: i64): i64 {
     return 0
 }
 fn AdvertisementData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AdvertisementData__clinit()
-        return AdvertisementData__sget_instance()
+        return jr_fret(AdvertisementData__sget_instance())
 }
 fn AdvertisementData__init_0(this: i64): i64 {
     Object__init_0(this)

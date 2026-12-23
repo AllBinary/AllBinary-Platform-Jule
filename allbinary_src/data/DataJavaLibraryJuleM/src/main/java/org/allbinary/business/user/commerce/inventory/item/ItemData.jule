@@ -18,11 +18,11 @@ let mut ItemData__sinit: i64 = i64(0)
 let mut ItemData__sv_ITEM: i64 = i64(0)
 fn ItemData__sget_ITEM(): i64 {
     ItemData__clinit()
-    return ItemData__sv_ITEM
+    return jr_rd(ItemData__sv_ITEM)
 }
 fn ItemData__sset_ITEM(v: i64): i64 {
     ItemData__clinit()
-    ItemData__sv_ITEM = v
+    ItemData__sv_ITEM = jr_rcswap(v, ItemData__sv_ITEM)
     return v
 }
 fn ItemData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ItemData__clinit(): i64 {
     }
     ItemData__sinit = 1
     Object__clinit()
-    ItemData__sv_ITEM = jr_str("ITEM")
+    ItemData__sv_ITEM = jr_rcswap(jr_str("ITEM"), ItemData__sv_ITEM)
     return 0
 }
 fn ItemData__initFields(this: i64): i64 {

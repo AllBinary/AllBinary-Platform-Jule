@@ -18,11 +18,11 @@ let mut ItemIndexDx__sinit: i64 = i64(0)
 let mut ItemIndexDx__sv_instance: i64 = i64(0)
 fn ItemIndexDx__sget_instance(): i64 {
     ItemIndexDx__clinit()
-    return ItemIndexDx__sv_instance
+    return jr_rd(ItemIndexDx__sv_instance)
 }
 fn ItemIndexDx__sset_instance(v: i64): i64 {
     ItemIndexDx__clinit()
-    ItemIndexDx__sv_instance = v
+    ItemIndexDx__sv_instance = jr_rcswap(v, ItemIndexDx__sv_instance)
     return v
 }
 fn ItemIndexDx__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ItemIndexDx__clinit(): i64 {
     }
     ItemIndexDx__sinit = 1
     Object__clinit()
-    ItemIndexDx__sv_instance = ItemIndexDx__new_0()
+    ItemIndexDx__sv_instance = jr_rcswap(ItemIndexDx__new_0(), ItemIndexDx__sv_instance)
     return 0
 }
 fn ItemIndexDx__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ItemIndexDx__new_0(): i64 {
     return this
 }
 fn ItemIndexDx__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ItemIndexDx__clinit()
-        return ItemIndexDx__sget_instance()
+        return jr_fret(ItemIndexDx__sget_instance())
 }
 fn ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int(this: i64, p_index: i64, p_item: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(0)
     mut l_index := i64(p_index)
     _ = l_index
     mut l_item := i64(p_item)
@@ -67,6 +69,6 @@ fn ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int(this: i64, p_index: 
     _ = l_dx
     mut l_dy := i64(p_dy)
     _ = l_dy
-        return 0
+        return jr_fretP(0)
 }
 

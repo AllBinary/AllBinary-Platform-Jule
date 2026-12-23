@@ -6,11 +6,11 @@ let mut PGUtil__sinit: i64 = i64(0)
 let mut PGUtil__sv_instance: i64 = i64(0)
 fn PGUtil__sget_instance(): i64 {
     PGUtil__clinit()
-    return PGUtil__sv_instance
+    return jr_rd(PGUtil__sv_instance)
 }
 fn PGUtil__sset_instance(v: i64): i64 {
     PGUtil__clinit()
-    PGUtil__sv_instance = v
+    PGUtil__sv_instance = jr_rcswap(v, PGUtil__sv_instance)
     return v
 }
 fn PGUtil__clinit(): i64 {
@@ -19,7 +19,7 @@ fn PGUtil__clinit(): i64 {
     }
     PGUtil__sinit = 1
     Object__clinit()
-    PGUtil__sv_instance = PGUtil__new_0()
+    PGUtil__sv_instance = jr_rcswap(PGUtil__new_0(), PGUtil__sv_instance)
     return 0
 }
 fn PGUtil__initFields(this: i64): i64 {
@@ -43,10 +43,12 @@ fn PGUtil__new_0(): i64 {
     return this
 }
 fn PGUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PGUtil__clinit()
-        return PGUtil__sget_instance()
+        return jr_fret(PGUtil__sget_instance())
 }
 fn PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int(this: i64, p_x0: i64, p_y0: i64, p_x1: i64, p_y1: i64, p_x2: i64, p_y2: i64, p_x3: i64, p_y3: i64, p_outX: i64, p_outY: i64, p_count: i64, p_maxPoints: i64): i64 {
+    jr_fenterP(0)
     mut l_x0 := i64(p_x0)
     _ = l_x0
     mut l_y0 := i64(p_y0)
@@ -74,7 +76,7 @@ fn PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_
         mut l_fixedPoint := i64(FixedPoint__s_getInstance_0())
         _ = l_fixedPoint
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_steps := i64(10)
         _ = l_steps
@@ -148,8 +150,8 @@ _ = jfirst_N65848
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

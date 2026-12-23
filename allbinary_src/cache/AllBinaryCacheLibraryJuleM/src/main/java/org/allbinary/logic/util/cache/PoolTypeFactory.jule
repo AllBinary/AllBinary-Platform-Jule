@@ -7,11 +7,11 @@ let mut PoolTypeFactory__sinit: i64 = i64(0)
 let mut PoolTypeFactory__sv_instance: i64 = i64(0)
 fn PoolTypeFactory__sget_instance(): i64 {
     PoolTypeFactory__clinit()
-    return PoolTypeFactory__sv_instance
+    return jr_rd(PoolTypeFactory__sv_instance)
 }
 fn PoolTypeFactory__sset_instance(v: i64): i64 {
     PoolTypeFactory__clinit()
-    PoolTypeFactory__sv_instance = v
+    PoolTypeFactory__sv_instance = jr_rcswap(v, PoolTypeFactory__sv_instance)
     return v
 }
 fn PoolTypeFactory__clinit(): i64 {
@@ -20,7 +20,7 @@ fn PoolTypeFactory__clinit(): i64 {
     }
     PoolTypeFactory__sinit = 1
     Object__clinit()
-    PoolTypeFactory__sv_instance = PoolTypeFactory__new_0()
+    PoolTypeFactory__sv_instance = jr_rcswap(PoolTypeFactory__new_0(), PoolTypeFactory__sv_instance)
     return 0
 }
 fn PoolTypeFactory__initFields(this: i64): i64 {
@@ -48,7 +48,8 @@ fn PoolTypeFactory__new_0(): i64 {
     return this
 }
 fn PoolTypeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PoolTypeFactory__clinit()
-        return PoolTypeFactory__sget_instance()
+        return jr_fret(PoolTypeFactory__sget_instance())
 }
 

@@ -19,11 +19,11 @@ let mut MirrorMotionGestureEventUtil__sinit: i64 = i64(0)
 let mut MirrorMotionGestureEventUtil__sv_instance: i64 = i64(0)
 fn MirrorMotionGestureEventUtil__sget_instance(): i64 {
     MirrorMotionGestureEventUtil__clinit()
-    return MirrorMotionGestureEventUtil__sv_instance
+    return jr_rd(MirrorMotionGestureEventUtil__sv_instance)
 }
 fn MirrorMotionGestureEventUtil__sset_instance(v: i64): i64 {
     MirrorMotionGestureEventUtil__clinit()
-    MirrorMotionGestureEventUtil__sv_instance = v
+    MirrorMotionGestureEventUtil__sv_instance = jr_rcswap(v, MirrorMotionGestureEventUtil__sv_instance)
     return v
 }
 fn MirrorMotionGestureEventUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn MirrorMotionGestureEventUtil__clinit(): i64 {
     }
     MirrorMotionGestureEventUtil__sinit = 1
     Object__clinit()
-    MirrorMotionGestureEventUtil__sv_instance = MirrorMotionGestureEventUtil__new_0()
+    MirrorMotionGestureEventUtil__sv_instance = jr_rcswap(MirrorMotionGestureEventUtil__new_0(), MirrorMotionGestureEventUtil__sv_instance)
     return 0
 }
 fn MirrorMotionGestureEventUtil__initFields(this: i64): i64 {
@@ -61,6 +61,7 @@ fn MirrorMotionGestureEventUtil__new_0(): i64 {
     return this
 }
 fn MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int(this: i64, p_motionGestureEvent: i64, p_halfWidth: i64): i64 {
+    jr_fenter(0)
     mut l_motionGestureEvent := i64(p_motionGestureEvent)
     _ = l_motionGestureEvent
     mut l_halfWidth := i64(p_halfWidth)
@@ -68,44 +69,45 @@ fn MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_in
         mut l_event := i64(jm_getInstance_1__hU(MirrorMotionGestureEventUtil__uget_motionEventCircularPool(this), jm_getMotionGesture_0(l_motionGestureEvent)))
         _ = l_event
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_previousNewX := i64(jm_getNewX_2__hII(this, jm_getX_0(jm_getPreviousPoint_0(l_motionGestureEvent)), l_halfWidth))
         _ = l_previousNewX
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_currentNewX := i64(jm_getNewX_2__hII(this, jm_getX_0(jm_getCurrentPoint_0(l_motionGestureEvent)), l_halfWidth))
         _ = l_currentNewX
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pointFactory := i64(PointFactory__s_getInstance_0())
         _ = l_pointFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_mirroredPreviousPoint := i64(jm_createXY_2__hII(l_pointFactory, l_previousNewX, jm_getY_0(jm_getPreviousPoint_0(l_motionGestureEvent))))
         _ = l_mirroredPreviousPoint
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_mirroredCurrentPoint := i64(jm_createXY_2__hII(l_pointFactory, l_currentNewX, jm_getY_0(jm_getCurrentPoint_0(l_motionGestureEvent))))
         _ = l_mirroredCurrentPoint
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setPreviousPoint_1__hO__xGPoint(l_event, l_mirroredPreviousPoint)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCurrentPoint_1__hO__xGPoint(l_event, l_mirroredCurrentPoint)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_event
+        return jr_fret(l_event)
 }
 fn MirrorMotionGestureEventUtil__m_getNewX_2__pII(this: i64, p_x: i64, p_halfWidth: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_halfWidth := i64(p_halfWidth)
@@ -117,10 +119,11 @@ fn MirrorMotionGestureEventUtil__m_getNewX_2__pII(this: i64, p_x: i64, p_halfWid
         } else {
             l_newX = ji(l_halfWidth + (ji(l_halfWidth - l_x)))
         }
-        return l_newX
+        return jr_fretP(l_newX)
 }
 fn MirrorMotionGestureEventUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MirrorMotionGestureEventUtil__clinit()
-        return MirrorMotionGestureEventUtil__sget_instance()
+        return jr_fret(MirrorMotionGestureEventUtil__sget_instance())
 }
 

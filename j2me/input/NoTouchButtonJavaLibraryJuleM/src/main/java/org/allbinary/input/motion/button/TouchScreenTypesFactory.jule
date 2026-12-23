@@ -19,11 +19,11 @@ let mut TouchScreenTypesFactory__sinit: i64 = i64(0)
 let mut TouchScreenTypesFactory__sv_instance: i64 = i64(0)
 fn TouchScreenTypesFactory__sget_instance(): i64 {
     TouchScreenTypesFactory__clinit()
-    return TouchScreenTypesFactory__sv_instance
+    return jr_rd(TouchScreenTypesFactory__sv_instance)
 }
 fn TouchScreenTypesFactory__sset_instance(v: i64): i64 {
     TouchScreenTypesFactory__clinit()
-    TouchScreenTypesFactory__sv_instance = v
+    TouchScreenTypesFactory__sv_instance = jr_rcswap(v, TouchScreenTypesFactory__sv_instance)
     return v
 }
 fn TouchScreenTypesFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TouchScreenTypesFactory__clinit(): i64 {
     }
     TouchScreenTypesFactory__sinit = 1
     Object__clinit()
-    TouchScreenTypesFactory__sv_instance = TouchScreenTypesFactory__new_0()
+    TouchScreenTypesFactory__sv_instance = jr_rcswap(TouchScreenTypesFactory__new_0(), TouchScreenTypesFactory__sv_instance)
     return 0
 }
 fn TouchScreenTypesFactory__initFields(this: i64): i64 {
@@ -72,7 +72,8 @@ fn TouchScreenTypesFactory__new_0(): i64 {
     return this
 }
 fn TouchScreenTypesFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TouchScreenTypesFactory__clinit()
-        return TouchScreenTypesFactory__sget_instance()
+        return jr_fret(TouchScreenTypesFactory__sget_instance())
 }
 

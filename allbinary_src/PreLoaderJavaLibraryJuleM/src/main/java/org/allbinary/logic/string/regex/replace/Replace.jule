@@ -129,19 +129,21 @@ fn Replace__new_1(p_hashMap: i64): i64 {
     return this
 }
 fn Replace__m_all_1__pS(this: i64, p_replace: i64): i64 {
+    jr_fenter(0)
     mut l_replace := i64(p_replace)
     _ = l_replace
-        return jm_upTo_2__hSI(this, l_replace, Integer__sget_MIN_VALUE())
+        return jr_fret(jm_upTo_2__hSI(this, l_replace, Integer__sget_MIN_VALUE()))
 }
 fn Replace__m_upTo_2__pSI(this: i64, p_replace: i64, p_total: i64): i64 {
+    jr_fenter(1)
     mut l_replace := i64(p_replace)
     _ = l_replace
     mut l_total := i64(p_total)
     _ = l_total
-        mut l_newStringBuffer := i64(StringMaker__new_0())
+        mut l_newStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_newStringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_totalNumberOfReplaces := i64(0)
         _ = l_totalNumberOfReplaces
@@ -152,20 +154,20 @@ fn Replace__m_upTo_2__pSI(this: i64, p_replace: i64, p_total: i64): i64 {
         mut l_keyArray := i64(jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(this), Replace__uget_hashMap(this)))
         _ = l_keyArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_keyArray))
         _ = l_size
         {
             mut l_index2 := i64(0)
         _ = l_index2
-            mut jfirst_N71646 := true
-_ = jfirst_N71646
+            mut jfirst_N71649 := true
+_ = jfirst_N71649
             for {
-                if (!jfirst_N71646) {
+                if (!jfirst_N71649) {
                     l_index2 = ji(l_index2 + 1)
                 }
-                jfirst_N71646 = false
+                jfirst_N71649 = false
                 if (!jr_test(jb(l_index2 < l_size))) {
                     break
                 }
@@ -198,7 +200,7 @@ _ = jfirst_N71646
                 if jr_test(jb(l_begin != (-1))) {
                     l_foundTotal = jladd(l_foundTotal, 1)
                     if jr_test(jb(jlrem(l_foundTotal, 100) == 0)) {
-                        jr_println(jr_concat(Replace__uget_FOUND_KEY(this), jr_strOfLong(l_foundTotal)))
+                        jr_println(jr_concatF(Replace__uget_FOUND_KEY(this), jr_strOfLong(l_foundTotal), 0, 1))
                         if (jexc != 0) {
     break
     }
@@ -299,28 +301,29 @@ _ = jfirst_N71646
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_totalNumberOfReplaces > 0)) {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOS(Replace__uget_logUtil(this), jr_concat(jr_str("Total Number Of Replaces: "), jr_strOfLong(l_totalNumberOfReplaces)), this, Replace__uget_ALL(this))
+                jm_putF_3__hSOS(Replace__uget_logUtil(this), jr_concatF(jr_str("Total Number Of Replaces: "), jr_strOfLong(l_totalNumberOfReplaces), 0, 1), this, Replace__uget_ALL(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_replace
+        return jr_fret(l_replace)
 }
 fn Replace__m_line_1__pS(this: i64, p_replace: i64): i64 {
+    jr_fenter(1)
     mut l_replace := i64(p_replace)
     _ = l_replace
-        mut l_newStringBuffer := i64(StringMaker__new_0())
+        mut l_newStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_newStringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_totalNumberOfReplaces := i64(0)
         _ = l_totalNumberOfReplaces
@@ -331,20 +334,20 @@ fn Replace__m_line_1__pS(this: i64, p_replace: i64): i64 {
         mut l_keyArray := i64(jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(this), Replace__uget_hashMap(this)))
         _ = l_keyArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_keyArray))
         _ = l_size
         {
             mut l_index2 := i64(0)
         _ = l_index2
-            mut jfirst_N73771 := true
-_ = jfirst_N73771
+            mut jfirst_N73777 := true
+_ = jfirst_N73777
             for {
-                if (!jfirst_N73771) {
+                if (!jfirst_N73777) {
                     l_index2 = ji(l_index2 + 1)
                 }
-                jfirst_N73771 = false
+                jfirst_N73777 = false
                 if (!jr_test(jb(l_index2 < l_size))) {
                     break
                 }
@@ -407,20 +410,21 @@ _ = jfirst_N73771
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0()))) {
-            jm_putF_3__hSOS(Replace__uget_logUtil(this), jr_concat(jr_str("Total Number Of Replaces: "), jr_strOfLong(l_totalNumberOfReplaces)), this, Replace__uget_ALL(this))
+            jm_putF_3__hSOS(Replace__uget_logUtil(this), jr_concatF(jr_str("Total Number Of Replaces: "), jr_strOfLong(l_totalNumberOfReplaces), 0, 1), this, Replace__uget_ALL(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_replace
+        return jr_fret(l_replace)
 }
 fn Replace__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(3)
     Replace__clinit()
     mut l_args := i64(p_args)
     _ = l_args
@@ -450,7 +454,7 @@ fn Replace__s_main_1__pA(p_args: i64): i64 {
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_str("Old String: "), l_testString))
+            jr_println(jr_hold(0, jr_concat(jr_str("Old String: "), l_testString)))
             if (jexc != 0) {
     break
     }
@@ -458,7 +462,7 @@ fn Replace__s_main_1__pA(p_args: i64): i64 {
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_str("New String: "), l_testString))
+            jr_println(jr_hold(1, jr_concat(jr_str("New String: "), l_testString)))
             if (jexc != 0) {
     break
     }
@@ -471,7 +475,7 @@ fn Replace__s_main_1__pA(p_args: i64): i64 {
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_str("New String: "), l_testString))
+            jr_println(jr_hold(2, jr_concat(jr_str("New String: "), l_testString)))
             if (jexc != 0) {
     break
     }
@@ -483,8 +487,8 @@ _ = l_e
             jexc = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

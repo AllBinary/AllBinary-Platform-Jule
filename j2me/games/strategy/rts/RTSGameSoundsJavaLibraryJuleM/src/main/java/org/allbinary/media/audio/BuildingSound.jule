@@ -17,11 +17,11 @@ let mut BuildingSound__sinit: i64 = i64(0)
 let mut BuildingSound__sv_soundInterface: i64 = i64(0)
 fn BuildingSound__sget_soundInterface(): i64 {
     BuildingSound__clinit()
-    return BuildingSound__sv_soundInterface
+    return jr_rd(BuildingSound__sv_soundInterface)
 }
 fn BuildingSound__sset_soundInterface(v: i64): i64 {
     BuildingSound__clinit()
-    BuildingSound__sv_soundInterface = v
+    BuildingSound__sv_soundInterface = jr_rcswap(v, BuildingSound__sv_soundInterface)
     return v
 }
 fn BuildingSound__clinit(): i64 {
@@ -30,7 +30,7 @@ fn BuildingSound__clinit(): i64 {
     }
     BuildingSound__sinit = 1
     CompositeSound__clinit()
-    BuildingSound__sv_soundInterface = BuildingSound__new_0()
+    BuildingSound__sv_soundInterface = jr_rcswap(BuildingSound__new_0(), BuildingSound__sv_soundInterface)
     return 0
 }
 fn BuildingSound__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn BuildingSound__new_0(): i64 {
     return this
 }
 fn BuildingSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BuildingSound__clinit()
-        return BuildingSound__sget_soundInterface()
+        return jr_fret(BuildingSound__sget_soundInterface())
 }
 

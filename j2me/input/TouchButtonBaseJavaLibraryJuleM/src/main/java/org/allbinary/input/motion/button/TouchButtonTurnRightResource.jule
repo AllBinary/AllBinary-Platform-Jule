@@ -18,11 +18,11 @@ let mut TouchButtonTurnRightResource__sinit: i64 = i64(0)
 let mut TouchButtonTurnRightResource__sv_instance: i64 = i64(0)
 fn TouchButtonTurnRightResource__sget_instance(): i64 {
     TouchButtonTurnRightResource__clinit()
-    return TouchButtonTurnRightResource__sv_instance
+    return jr_rd(TouchButtonTurnRightResource__sv_instance)
 }
 fn TouchButtonTurnRightResource__sset_instance(v: i64): i64 {
     TouchButtonTurnRightResource__clinit()
-    TouchButtonTurnRightResource__sv_instance = v
+    TouchButtonTurnRightResource__sv_instance = jr_rcswap(v, TouchButtonTurnRightResource__sv_instance)
     return v
 }
 fn TouchButtonTurnRightResource__clinit(): i64 {
@@ -31,15 +31,16 @@ fn TouchButtonTurnRightResource__clinit(): i64 {
     }
     TouchButtonTurnRightResource__sinit = 1
     TouchButtonResource__clinit()
-    TouchButtonTurnRightResource__sv_instance = TouchButtonTurnRightResource__new_0()
+    TouchButtonTurnRightResource__sv_instance = jr_rcswap(TouchButtonTurnRightResource__new_0(), TouchButtonTurnRightResource__sv_instance)
     return 0
 }
 fn TouchButtonTurnRightResource__initFields(this: i64): i64 {
     return 0
 }
 fn TouchButtonTurnRightResource__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TouchButtonTurnRightResource__clinit()
-        return TouchButtonTurnRightResource__sget_instance()
+        return jr_fret(TouchButtonTurnRightResource__sget_instance())
 }
 fn TouchButtonTurnRightResource__init_0(this: i64): i64 {
         TouchButtonResource__init_2(this, jr_str("/touch_button_turn_right_arrow_64_by_64.png"), jr_str("/touch_button_turn_right_arrow_hint_64_by_64.png"))

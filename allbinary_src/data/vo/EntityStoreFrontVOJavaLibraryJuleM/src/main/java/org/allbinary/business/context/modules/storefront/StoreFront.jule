@@ -15,15 +15,16 @@
 
 // jclass StoreFront extends Object implements StoreFrontInterface
 // jfield StoreFront logUtil commonStrings directory stringUtil abPathUtil name basketName homeHostName homeHostNamePath hostName hostNamePath testHomeHostName testHomeHostNamePath testHostName testHostNamePath imagePath staticPath categoryPath inventoryControl contextConfigurationInterface subStores tagLocation packageLocation ftp ftpPath ftpUserName ftpPassword testFtp testFtpPath testFtpUserName testFtpPassword timeCreated lastModified MINCHAR MINSTORENAMELENGTH MAXCHAR EMPTY_STRING ONE_EMPTY_STRING_ARRAY
+// jprim StoreFront MINCHAR MINSTORENAMELENGTH MAXCHAR
 let mut StoreFront__sinit: i64 = i64(0)
 let mut StoreFront__sv_RESOURCES: i64 = i64(0)
 fn StoreFront__sget_RESOURCES(): i64 {
     StoreFront__clinit()
-    return StoreFront__sv_RESOURCES
+    return jr_rd(StoreFront__sv_RESOURCES)
 }
 fn StoreFront__sset_RESOURCES(v: i64): i64 {
     StoreFront__clinit()
-    StoreFront__sv_RESOURCES = v
+    StoreFront__sv_RESOURCES = jr_rcswap(v, StoreFront__sv_RESOURCES)
     return v
 }
 fn StoreFront__clinit(): i64 {
@@ -32,7 +33,7 @@ fn StoreFront__clinit(): i64 {
     }
     StoreFront__sinit = 1
     Object__clinit()
-    StoreFront__sv_RESOURCES = jr_concat(jr_str(" Resources"), jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+    StoreFront__sv_RESOURCES = jr_rcswap(jr_concat(jr_str(" Resources"), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), StoreFront__sv_RESOURCES)
     return 0
 }
 fn StoreFront__initFields(this: i64): i64 {
@@ -286,42 +287,47 @@ fn StoreFront__new_b_1(p_hashMap: i64): i64 {
     return this
 }
 fn StoreFront__m_isColumn_1__pS(this: i64, p_columnName: i64): i64 {
+    jr_fenterP(0)
     mut l_columnName := i64(p_columnName)
     _ = l_columnName
         if jr_test(jb(jt(jb(jm_compareTo_1__hS(l_columnName, jgetf_NAME(StoreFrontData__s_getInstance_0())) == 0)) || jt(jb(jm_compareTo_1__hS(l_columnName, UserData__sget_MAINEMAIL()) == 0)))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_createPath_2__pSO__xString_HashMap(this: i64, p_key: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     mut l_key := i64(p_key)
     _ = l_key
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
-        return AbPath__new_2(jm_create_3__hSSO__xString_String_HashMap(this, StoreFront__uget_EMPTY_STRING(this), l_key, l_hashMap), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        return jr_fret(AbPath__new_2(jm_create_3__hSSO__xString_String_HashMap(this, StoreFront__uget_EMPTY_STRING(this), l_key, l_hashMap), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 fn StoreFront__m_createPath_3__pSSO__xString_String_HashMap(this: i64, p_append: i64, p_key: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     mut l_append := i64(p_append)
     _ = l_append
     mut l_key := i64(p_key)
     _ = l_key
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
-        return AbPath__new_2(jm_create_3__hSSO__xString_String_HashMap(this, l_append, l_key, l_hashMap), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        return jr_fret(AbPath__new_2(jm_create_3__hSSO__xString_String_HashMap(this, l_append, l_key, l_hashMap), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 fn StoreFront__m_get_2__pSO__xString_HashMap(this: i64, p_key: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     mut l_key := i64(p_key)
     _ = l_key
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
-        return jm_create_3__hSSO__xString_String_HashMap(this, StoreFront__uget_EMPTY_STRING(this), l_key, l_hashMap)
+        return jr_fret(jm_create_3__hSSO__xString_String_HashMap(this, StoreFront__uget_EMPTY_STRING(this), l_key, l_hashMap))
 }
 fn StoreFront__m_create_3__pSSO__xString_String_HashMap(this: i64, p_append: i64, p_key: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     mut l_append := i64(p_append)
     _ = l_append
     mut l_key := i64(p_key)
@@ -331,164 +337,166 @@ fn StoreFront__m_create_3__pSSO__xString_String_HashMap(this: i64, p_append: i64
         mut l_path := i64(jm_get_1__hS(l_hashMap, l_key))
         _ = l_path
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path)) {
-            return StoreFront__uget_EMPTY_STRING(this)
+            return jr_fret(StoreFront__uget_EMPTY_STRING(this))
         } else if jexc == 0 {
             if jr_test(jm_isColumn_1__hS(this, l_path)) {
-                return jr_concat(jm_get_1__hS(l_hashMap, l_path), l_append)
+                return jr_fret(jr_concat(jm_get_1__hS(l_hashMap, l_path), l_append))
             } else if jexc == 0 {
-                return l_path
+                return jr_fret(l_path)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFront__m_getFormData_1__pO__xHashMap(this: i64, p_storeHashMap: i64): i64 {
+    jr_fenterP(0)
     mut l_storeHashMap := i64(p_storeHashMap)
     _ = l_storeHashMap
         mut l_storeFrontData := i64(StoreFrontData__s_getInstance_0())
         _ = l_storeFrontData
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_name(this, jm_get_1__hS(l_storeHashMap, jgetf_NAME(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_basketName(this, jm_get_1__hS(l_storeHashMap, jgetf_NAME(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_homeHostName(this, jm_get_1__hS(l_storeHashMap, jgetf_HOMEHOSTNAME(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_homeHostNamePath(this, jm_createPath_2__hSO__xString_HashMap(this, jgetf_HOMEHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_hostName(this, jm_get_1__hS(l_storeHashMap, jgetf_HOSTNAME(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_hostNamePath(this, jm_createPath_2__hSO__xString_HashMap(this, jgetf_HOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_testHomeHostName(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOMEHOSTNAME(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_testHomeHostNamePath(this, jm_createPath_2__hSO__xString_HashMap(this, jgetf_TESTHOMEHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_testHostName(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOSTNAME(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_testHostNamePath(this, jm_createPath_2__hSO__xString_HashMap(this, jgetf_TESTHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_imagePath(this, jm_createPath_3__hSSO__xString_String_HashMap(this, StoreFront__sget_RESOURCES(), jgetf_IMAGEPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_staticPath(this, jm_createPath_3__hSSO__xString_String_HashMap(this, jr_concat(jr_str(" Products"), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), jgetf_STATICPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_categoryPath(this, jm_createPath_3__hSSO__xString_String_HashMap(this, StoreFront__sget_RESOURCES(), jgetf_CATEGORYPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_inventoryControl(this, jm_get_1__hS(l_storeHashMap, jgetf_INVENTORYCONTROL(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_subStores(this, jm_get_1__hS(l_storeHashMap, jgetf_SUBSTORES(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_tagLocation(this, jm_get_1__hS(l_storeHashMap, jgetf_TAGLOCATION(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_packageLocation(this, jm_get_1__hS(l_storeHashMap, jgetf_PACKAGELOCATION(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_ftp(this, jm_get_1__hS(l_storeHashMap, jgetf_FTP(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_ftpPath(this, jm_createPath_2__hSO__xString_HashMap(this, jgetf_FTPPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_ftpUserName(this, jm_get_1__hS(l_storeHashMap, jgetf_FTPUSERNAME(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_ftpPassword(this, jm_get_1__hS(l_storeHashMap, jgetf_FTPPASSWORD(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_testFtp(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTP(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_testFtpPath(this, jm_createPath_2__hSO__xString_HashMap(this, jgetf_TESTFTPPATH(l_storeFrontData), l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_testFtpUserName(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPUSERNAME(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_testFtpPassword(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPPASSWORD(l_storeFrontData)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_timeCreated(this, jm_get_1__hS(l_storeHashMap, jgetf_TIMECREATED(EntryData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFront__uset_lastModified(this, jm_get_1__hS(l_storeHashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_isNameValid_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), StoreFront__uget_name(this), StoreFront__uget_MINSTORENAMELENGTH(this), StoreFront__uget_MAXCHAR(this)))) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         } else if jexc == 0 {
             mut l_isEscapedCharactersContained := i64(0)
             _ = l_isEscapedCharactersContained
             mut l_storeNameEscaped := i64(StringEscapeUtils__s_escapeHtml3_1__hS(StoreFront__uget_name(this)))
             _ = l_storeNameEscaped
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(jm_compareTo_1__hS(StoreFront__uget_name(this), l_storeNameEscaped) != 0)) {
                 l_isEscapedCharactersContained = 1
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
             _ = l_stringValidationUtil
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_isSpacesContained := i64(0)
             _ = l_isSpacesContained
@@ -496,309 +504,312 @@ fn StoreFront__m_isNameValid_0(this: i64): i64 {
                 l_isSpacesContained = 1
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(jt(l_isSpacesContained) || jt(l_isEscapedCharactersContained))) {
                 mut l_hashMap := i64(SpecialCharacterUtil__s_getHashMap_0())
                 _ = l_hashMap
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_2__hAA(l_hashMap, jr_arrayOf([i64(jgetf_SPACE(CommonSeps__s_getInstance_0()))]), StoreFront__uget_ONE_EMPTY_STRING_ARRAY(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 StoreFront__uset_name(this, jm_all_1__hS(Replace__new_1(l_hashMap), StoreFront__uget_name(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Boolean__s_valueOf_1__hZ(1)
+        return jr_fret(Boolean__s_valueOf_1__hZ(1))
 }
 fn StoreFront__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_valid := i64(Boolean__s_valueOf_1__hZ(1))
         _ = l_valid
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_valid = jm_isNameValid_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
         _ = l_stringValidationUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_basketName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_homeHostName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_homeHostNamePath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_hostName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_hostNamePath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHomeHostName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHostName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHostNamePath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_imagePath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_staticPath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_categoryPath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_inventoryControl(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_subStores(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_tagLocation(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_packageLocation(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftp(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_ftpPath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpUserName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpPassword(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtp(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testFtpPath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpUserName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpPassword(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
             l_valid = Boolean__s_valueOf_1__hZ(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_booleanValue_0(l_valid) == 1)) {
-            return Boolean__s_valueOf_1__hZ(1)
+            return jr_fret(Boolean__s_valueOf_1__hZ(1))
         } else if jexc == 0 {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFront__m_nameValidationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
         _ = l_stringValidationUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_name(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("Name is invalid. Must be < "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters.<br>"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_toString_0(l_stringBuffer)
+            return jr_fret(jm_toString_0(l_stringBuffer))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return StoreFront__uget_EMPTY_STRING(this)
+        return jr_fret(StoreFront__uget_EMPTY_STRING(this))
 }
 fn StoreFront__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
             mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
             _ = l_stringValidationUtil
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -893,7 +904,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHomeHostName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test home host name is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Test home host name is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -902,7 +913,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test home host name path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Test home host name path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -911,7 +922,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHostName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test host name is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Test host name is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -920,7 +931,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHostNamePath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test host name path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Test host name path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -929,7 +940,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_imagePath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Image path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Image path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -938,7 +949,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_staticPath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Static path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Static path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -947,7 +958,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_categoryPath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Category path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Category path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -956,7 +967,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_inventoryControl(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Inventory control is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Inventory control is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -965,7 +976,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_subStores(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Sub stores is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Sub stores is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -974,7 +985,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_tagLocation(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Tag location is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Tag location is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -983,7 +994,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_packageLocation(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Package location is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Package location is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -992,7 +1003,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftp(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Ftp is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Ftp is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -1001,7 +1012,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_ftpPath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Ftp path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Ftp path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -1010,7 +1021,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpUserName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Ftp username is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Ftp username is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -1019,7 +1030,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpPassword(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Ftp password is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Ftp password is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -1028,7 +1039,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtp(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test ftp is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Test ftp is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -1037,7 +1048,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testFtpPath(this)), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test ftp Path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Test ftp Path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -1046,7 +1057,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpUserName(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test ftp username is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Test ftp username is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -1055,7 +1066,7 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpPassword(this), StoreFront__uget_MINCHAR(this), StoreFront__uget_MAXCHAR(this)))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test ftp password is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Test ftp password is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this)), 0, 1), jr_str(" and > 0 characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -1063,12 +1074,12 @@ fn StoreFront__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut jret_N90216 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N90216
+            mut jret_N90222 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N90222
 if (jexc != 0) {
     break
     }
-return jret_N90216
+return jr_fret(jret_N90222)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -1077,140 +1088,159 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StoreFront__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFront__m_getTestHtmlPath_0(this: i64): i64 {
-        return jr_concat(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this))
+    jr_fenter(0)
+        return jr_fret(jr_concat(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this)))
 }
 fn StoreFront__m_getCurrentHostName_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_location := i64(StoreFront__uget_EMPTY_STRING(this))
         _ = l_location
         if jr_test(URLGLOBALS__s_isTestingMode_0()) {
             l_location = jm_getTestHostName_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             l_location = jm_getHostName_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_location
+        return jr_fret(l_location)
 }
 fn StoreFront__m_getCurrentHostNamePath_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_location := i64(StoreFront__uget_EMPTY_STRING(this))
         _ = l_location
         if jr_test(URLGLOBALS__s_isTestingMode_0()) {
             l_location = jm_getTestHostNamePath_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             l_location = jm_getHostNamePath_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_location
+        return jr_fret(l_location)
 }
 fn StoreFront__m_getCurrentHomeHostName_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_location := i64(StoreFront__uget_EMPTY_STRING(this))
         _ = l_location
         if jr_test(URLGLOBALS__s_isTestingMode_0()) {
             l_location = jm_getTestHomeHostName_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             l_location = jm_getHomeHostName_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_location
+        return jr_fret(l_location)
 }
 fn StoreFront__m_getCurrentHomeHostNamePath_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_location := i64(StoreFront__uget_EMPTY_STRING(this))
         _ = l_location
         if jr_test(URLGLOBALS__s_isTestingMode_0()) {
             l_location = jm_getTestHomeHostNamePath_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             l_location = jm_getHomeHostNamePath_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_location
+        return jr_fret(l_location)
 }
 fn StoreFront__m_getName_0(this: i64): i64 {
-        return StoreFront__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_name(this))
 }
 fn StoreFront__m_getBasketName_0(this: i64): i64 {
-        return StoreFront__uget_basketName(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_basketName(this))
 }
 fn StoreFront__m_getHomeHostName_0(this: i64): i64 {
-        return StoreFront__uget_homeHostName(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_homeHostName(this))
 }
 fn StoreFront__m_getHomeHostNamePath_0(this: i64): i64 {
-        return jm_toString_0(StoreFront__uget_homeHostNamePath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(StoreFront__uget_homeHostNamePath(this)))
 }
 fn StoreFront__m_getHostName_0(this: i64): i64 {
-        return StoreFront__uget_hostName(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_hostName(this))
 }
 fn StoreFront__m_getHostNamePath_0(this: i64): i64 {
-        return jm_toString_0(StoreFront__uget_hostNamePath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(StoreFront__uget_hostNamePath(this)))
 }
 fn StoreFront__m_getTestHomeHostName_0(this: i64): i64 {
-        return StoreFront__uget_testHomeHostName(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_testHomeHostName(this))
 }
 fn StoreFront__m_getTestHomeHostNamePath_0(this: i64): i64 {
-        return jm_toString_0(StoreFront__uget_testHomeHostNamePath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)))
 }
 fn StoreFront__m_getTestHostName_0(this: i64): i64 {
-        return StoreFront__uget_testHostName(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_testHostName(this))
 }
 fn StoreFront__m_getTestHostNamePath_0(this: i64): i64 {
-        return jm_toString_0(StoreFront__uget_testHostNamePath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(StoreFront__uget_testHostNamePath(this)))
 }
 fn StoreFront__m_getStaticPath_0(this: i64): i64 {
-        return jm_toString_0(StoreFront__uget_staticPath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(StoreFront__uget_staticPath(this)))
 }
 fn StoreFront__m_getCategoryPath_0(this: i64): i64 {
-        return jm_toString_0(StoreFront__uget_categoryPath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(StoreFront__uget_categoryPath(this)))
 }
 fn StoreFront__m_getInventoryControl_0(this: i64): i64 {
-        return StoreFront__uget_inventoryControl(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_inventoryControl(this))
 }
 fn StoreFront__m_getSubStores_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_tokenizer := i64(Tokenizer__new_1(jgetf_SEMICOLON(CommonSeps__s_getInstance_0())))
+            mut l_tokenizer := i64(jr_hold(0, Tokenizer__new_1(jgetf_SEMICOLON(CommonSeps__s_getInstance_0()))))
             _ = l_tokenizer
             if (jexc != 0) {
     break
@@ -1220,7 +1250,7 @@ fn StoreFront__m_getSubStores_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_subStoreVector
+            return jr_fret(l_subStoreVector)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -1228,272 +1258,314 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFront__m_getTagLocation_0(this: i64): i64 {
-        return StoreFront__uget_tagLocation(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_tagLocation(this))
 }
 fn StoreFront__m_getPackageLocation_0(this: i64): i64 {
-        return StoreFront__uget_packageLocation(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_packageLocation(this))
 }
 fn StoreFront__m_getFtp_0(this: i64): i64 {
-        return StoreFront__uget_ftp(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_ftp(this))
 }
 fn StoreFront__m_getFtpUserName_0(this: i64): i64 {
-        return StoreFront__uget_ftpUserName(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_ftpUserName(this))
 }
 fn StoreFront__m_getFtpPassword_0(this: i64): i64 {
-        return StoreFront__uget_ftpPassword(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_ftpPassword(this))
 }
 fn StoreFront__m_getTestFtp_0(this: i64): i64 {
-        return StoreFront__uget_testFtp(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_testFtp(this))
 }
 fn StoreFront__m_getTestFtpUserName_0(this: i64): i64 {
-        return StoreFront__uget_testFtpUserName(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_testFtpUserName(this))
 }
 fn StoreFront__m_getTestFtpPassword_0(this: i64): i64 {
-        return StoreFront__uget_testFtpPassword(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_testFtpPassword(this))
 }
 fn StoreFront__m_getFtpPath_0(this: i64): i64 {
-        return jm_toString_0(StoreFront__uget_ftpPath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(StoreFront__uget_ftpPath(this)))
 }
 fn StoreFront__m_getTestFtpPath_0(this: i64): i64 {
-        return jm_toString_0(StoreFront__uget_testFtpPath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(StoreFront__uget_testFtpPath(this)))
 }
 fn StoreFront__m_getTimeCreated_0(this: i64): i64 {
-        return StoreFront__uget_timeCreated(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_timeCreated(this))
 }
 fn StoreFront__m_getLastModified_0(this: i64): i64 {
-        return StoreFront__uget_lastModified(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_lastModified(this))
 }
 fn StoreFront__m_setName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_name(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setBasketName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_basketName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setHomeHostName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_homeHostName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setHomeHostNamePath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_homeHostNamePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setHostName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_hostName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setHostNamePath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_hostNamePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTestHomeHostName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_testHomeHostName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTestHomeHostNamePath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_testHomeHostNamePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTestHostName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_testHostName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTestHostNamePath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_testHostNamePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setImagePath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_imagePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setStaticPath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_staticPath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setCategoryPath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_categoryPath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setSubStores_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_subStores(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTagLocation_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_tagLocation(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setPackageLocation_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_packageLocation(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setInventoryControl_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_inventoryControl(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_getPackageLocation_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_packageLocation(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setFtp_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_ftp(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setFtpUserName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_ftpUserName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setFtpPassword_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_ftpPassword(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTestFtp_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_testFtp(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTestFtpUserName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_testFtpUserName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTestFtpPassword_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_testFtpPassword(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTimeCreated_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_timeCreated(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setLastModified_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_lastModified(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setFtpPath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_ftpPath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_setTestFtpPath_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         StoreFront__uset_testFtpPath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_createDirectories_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_storeAbPath := i64(AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_getCurrentHomeHostNamePath_0(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         _ = l_storeAbPath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory(this), l_storeAbPath))) {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory(this), AbPath__new_2(jr_concat(jr_strOf(l_storeAbPath), jm_getCategoryPath_0(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))))) {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory(this), AbPath__new_2(jr_concat(jr_strOf(l_storeAbPath), jm_getStaticPath_0(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))))) {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 1
+        return jr_fretP(1)
 }
 fn StoreFront__m_install_2__pII(this: i64, p_current: i64, p_total: i64): i64 {
+    jr_fenterP(1)
     mut l_current := i64(p_current)
     _ = l_current
     mut l_total := i64(p_total)
@@ -1508,7 +1580,7 @@ fn StoreFront__m_install_2__pII(this: i64, p_current: i64, p_total: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -1653,23 +1725,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StoreFront__uget_logUtil(this), jgetf_EXCEPTION(StoreFront__uget_commonStrings(this)), this, jr_str("install()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int(this: i64, p_fromDirectoryAbPath: i64, p_toDirectoryAbPath: i64, p_current: i64, p_total: i64): i64 {
+    jr_fenterP(0)
     mut l_fromDirectoryAbPath := i64(p_fromDirectoryAbPath)
     _ = l_fromDirectoryAbPath
     mut l_toDirectoryAbPath := i64(p_toDirectoryAbPath)
@@ -1680,395 +1753,402 @@ fn StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int(this: i64, p_from
     _ = l_total
         jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0(), l_fromDirectoryAbPath, l_toDirectoryAbPath, 1, 0, l_current, l_total)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_installResources_3__pOII__xAbPath_int_int(this: i64, p_fromDirectoryAbPath: i64, p_current: i64, p_total: i64): i64 {
+    jr_fenterP(1)
     mut l_fromDirectoryAbPath := i64(p_fromDirectoryAbPath)
     _ = l_fromDirectoryAbPath
     mut l_current := i64(p_current)
     _ = l_current
     mut l_total := i64(p_total)
     _ = l_total
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromDirectoryAbPath))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Resources"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_installCategoryAbPath := i64(AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         _ = l_installCategoryAbPath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getCurrentHomeHostNamePath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getCategoryPath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_categoryAbPath := i64(AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         _ = l_categoryAbPath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0(), l_installCategoryAbPath, l_categoryAbPath, 1, 0, l_current, l_total)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_installMedia_3__pOII__xAbPath_int_int(this: i64, p_fromDirectoryAbPath: i64, p_current: i64, p_total: i64): i64 {
+    jr_fenterP(1)
     mut l_fromDirectoryAbPath := i64(p_fromDirectoryAbPath)
     _ = l_fromDirectoryAbPath
     mut l_current := i64(p_current)
     _ = l_current
     mut l_total := i64(p_total)
     _ = l_total
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromDirectoryAbPath))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_TEMPLATEPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("images"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_viewStoreImagesDirectoryAbPath := i64(AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         _ = l_viewStoreImagesDirectoryAbPath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_storeAbPath := i64(AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_getCurrentHomeHostNamePath_0(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         _ = l_storeAbPath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0(), l_viewStoreImagesDirectoryAbPath, l_storeAbPath, 1, 0, l_current, l_total)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFront__m_toVector_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_dataVector := i64(BasicArrayListD__new_0())
         _ = l_dataVector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_name(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_homeHostName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_homeHostNamePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_hostName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_hostNamePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_testHomeHostName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_testHostName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testHostNamePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_imagePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_staticPath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_categoryPath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_inventoryControl(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_contextConfigurationDomDocumentMapping := i64(ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this)))
+        mut l_contextConfigurationDomDocumentMapping := i64(jr_hold(0, ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this))))
         _ = l_contextConfigurationDomDocumentMapping
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toDomDocumentString_0(l_contextConfigurationDomDocumentMapping))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_subStores(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_tagLocation(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_packageLocation(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_ftp(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_ftpPath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_ftpUserName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_ftpPassword(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_testFtp(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testFtpPath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_testFtpUserName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, StoreFront__uget_testFtpPassword(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_calendar := i64(Calendar__s_getInstance_0())
         _ = l_calendar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_time := i64(jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))))
         _ = l_time
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_dataVector, l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_dataVector
+        return jr_fret(l_dataVector)
 }
 fn StoreFront__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_storeFrontData := i64(StoreFrontData__s_getInstance_0())
         _ = l_storeFrontData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_dataHashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_dataHashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_NAME(l_storeFrontData), StoreFront__uget_name(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_HOMEHOSTNAME(l_storeFrontData), StoreFront__uget_homeHostName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_HOMEHOSTNAMEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_homeHostNamePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_HOSTNAME(l_storeFrontData), StoreFront__uget_hostName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_HOSTNAMEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_hostNamePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TESTHOMEHOSTNAME(l_storeFrontData), StoreFront__uget_testHomeHostName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TESTHOMEHOSTNAMEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TESTHOSTNAME(l_storeFrontData), StoreFront__uget_testHostName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TESTHOSTNAMEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_testHostNamePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_IMAGEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_imagePath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_STATICPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_staticPath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_CATEGORYPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_categoryPath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_INVENTORYCONTROL(l_storeFrontData), StoreFront__uget_inventoryControl(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_contextConfigurationDomDocumentMapping := i64(ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this)))
+        mut l_contextConfigurationDomDocumentMapping := i64(jr_hold(0, ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this))))
         _ = l_contextConfigurationDomDocumentMapping
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_CONFIGURATION(l_storeFrontData), jm_toDomDocumentString_0(l_contextConfigurationDomDocumentMapping))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_SUBSTORES(l_storeFrontData), StoreFront__uget_subStores(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TAGLOCATION(l_storeFrontData), StoreFront__uget_tagLocation(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_PACKAGELOCATION(l_storeFrontData), StoreFront__uget_packageLocation(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_FTP(l_storeFrontData), StoreFront__uget_ftp(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_FTPPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_ftpPath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_FTPUSERNAME(l_storeFrontData), StoreFront__uget_ftpUserName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_FTPPASSWORD(l_storeFrontData), StoreFront__uget_ftpPassword(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TESTFTP(l_storeFrontData), StoreFront__uget_testFtp(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TESTFTPPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_testFtpPath(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TESTFTPUSERNAME(l_storeFrontData), StoreFront__uget_testFtpUserName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_TESTFTPPASSWORD(l_storeFrontData), StoreFront__uget_testFtpPassword(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_calendar := i64(Calendar__s_getInstance_0())
         _ = l_calendar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_time := i64(jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))))
         _ = l_time
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_dataHashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_dataHashMap
+        return jr_fret(l_dataHashMap)
 }
 fn StoreFront__m_getKey_0(this: i64): i64 {
-        return jm_getName_0(this)
+    jr_fenter(0)
+        return jr_fret(jm_getName_0(this))
 }
 fn StoreFront__m_getContextConfigurationInterface_0(this: i64): i64 {
-        return StoreFront__uget_contextConfigurationInterface(this)
+    jr_fenter(0)
+        return jr_fret(StoreFront__uget_contextConfigurationInterface(this))
 }
 fn StoreFront__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface(this: i64, p_contextConfigurationInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_contextConfigurationInterface := i64(p_contextConfigurationInterface)
     _ = l_contextConfigurationInterface
         StoreFront__uset_contextConfigurationInterface(this, l_contextConfigurationInterface)
-    return 0
+    return jr_fretP(0)
 }
 

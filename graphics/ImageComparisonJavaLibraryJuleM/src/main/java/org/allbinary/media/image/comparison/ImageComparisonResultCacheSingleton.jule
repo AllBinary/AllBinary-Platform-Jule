@@ -19,11 +19,11 @@ let mut ImageComparisonResultCacheSingleton__sinit: i64 = i64(0)
 let mut ImageComparisonResultCacheSingleton__sv_cacheInterface: i64 = i64(0)
 fn ImageComparisonResultCacheSingleton__sget_cacheInterface(): i64 {
     ImageComparisonResultCacheSingleton__clinit()
-    return ImageComparisonResultCacheSingleton__sv_cacheInterface
+    return jr_rd(ImageComparisonResultCacheSingleton__sv_cacheInterface)
 }
 fn ImageComparisonResultCacheSingleton__sset_cacheInterface(v: i64): i64 {
     ImageComparisonResultCacheSingleton__clinit()
-    ImageComparisonResultCacheSingleton__sv_cacheInterface = v
+    ImageComparisonResultCacheSingleton__sv_cacheInterface = jr_rcswap(v, ImageComparisonResultCacheSingleton__sv_cacheInterface)
     return v
 }
 fn ImageComparisonResultCacheSingleton__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ImageComparisonResultCacheSingleton__clinit(): i64 {
     }
     ImageComparisonResultCacheSingleton__sinit = 1
     Object__clinit()
-    ImageComparisonResultCacheSingleton__sv_cacheInterface = 0
+    ImageComparisonResultCacheSingleton__sv_cacheInterface = jr_rcswap(0, ImageComparisonResultCacheSingleton__sv_cacheInterface)
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
@@ -102,7 +102,8 @@ fn ImageComparisonResultCacheSingleton__new_0(): i64 {
     return this
 }
 fn ImageComparisonResultCacheSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageComparisonResultCacheSingleton__clinit()
-        return ImageComparisonResultCacheSingleton__sget_cacheInterface()
+        return jr_fret(ImageComparisonResultCacheSingleton__sget_cacheInterface())
 }
 

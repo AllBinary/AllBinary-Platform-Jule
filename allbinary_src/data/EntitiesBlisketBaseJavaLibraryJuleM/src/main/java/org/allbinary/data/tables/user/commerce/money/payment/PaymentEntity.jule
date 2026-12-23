@@ -58,11 +58,13 @@ fn PaymentEntity__new_0(): i64 {
     return this
 }
 fn PaymentEntity__m_getLastId_1__pS(this: i64, p_userName: i64): i64 {
+    jr_fenter(0)
     mut l_userName := i64(p_userName)
     _ = l_userName
-        return AbSqlBean__m_getLargestIntegerInColumnWhere_3__hSSS(this, PaymentData__sget_ID(), UserData__sget_USERNAME(), l_userName)
+        return jr_fret(AbSqlBean__m_getLargestIntegerInColumnWhere_3__hSSS(this, PaymentData__sget_ID(), UserData__sget_USERNAME(), l_userName))
 }
 fn PaymentEntity__m_setDefault_2__pSO__xString_Integer(this: i64, p_userName: i64, p_index: i64): i64 {
+    jr_fenterP(0)
     mut l_userName := i64(p_userName)
     _ = l_userName
     mut l_index := i64(p_index)
@@ -131,19 +133,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jr_str("setDefault"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PaymentEntity__m_get_1__pS(this: i64, p_userName: i64): i64 {
+    jr_fenter(0)
     mut l_userName := i64(p_userName)
     _ = l_userName
         for {
@@ -205,7 +208,7 @@ _ = jfirst_N78428
             if (jexc != 0) {
     break
     }
-            return l_paymentVector
+            return jr_fret(l_paymentVector)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -214,20 +217,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jgetf_GET(PaymentEntity__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentEntity__m_getDefault_1__pS(this: i64, p_userName: i64): i64 {
+    jr_fenter(0)
     mut l_userName := i64(p_userName)
     _ = l_userName
         for {
@@ -268,9 +272,9 @@ fn PaymentEntity__m_getDefault_1__pS(this: i64, p_userName: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                return l_payment
+                return jr_fret(l_payment)
             } else {
-                return 0
+                return jr_fret(0)
             }
             break
         }
@@ -281,20 +285,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jr_str("getDefault"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentEntity__m_remove_2__pSO__xString_Integer(this: i64, p_userName: i64, p_index: i64): i64 {
+    jr_fenterP(0)
     mut l_userName := i64(p_userName)
     _ = l_userName
     mut l_index := i64(p_index)
@@ -335,19 +340,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jr_str("remove"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PaymentEntity__m_add_2__pSO__xString_PaymentInterface(this: i64, p_userName: i64, p_paymentInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_userName := i64(p_userName)
     _ = l_userName
     mut l_paymentInterface := i64(p_paymentInterface)
@@ -431,51 +437,56 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this)), this, jr_str("add"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PaymentEntity__m_createTableStatement_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_entryData := i64(EntryData__s_getInstance_0())
         _ = l_entryData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(PaymentEntity__uget_sqlStrings(this))), PaymentEntity__uget_tableName(this)), jgetf_START(PaymentEntity__uget_sqlStrings(this))), PaymentData__sget_ID()), jgetf_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), UserData__sget_USERNAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), jgetf_DEFAULT(l_entryData)), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), PaymentData__sget_NAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), PaymentData__sget_TYPE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), PaymentData__sget_EXPIRATION()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), PaymentData__sget_NUMBER()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), jgetf_ENCRYPTION(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), jgetf_TIMECREATED(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this))), jgetf_PRIMARY_KEY(PaymentEntity__uget_sqlStrings(this))), PaymentData__sget_ID()), jgetf_END(PaymentEntity__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn PaymentEntity__m_createTable_0(this: i64): i64 {
-        return AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this))
+    jr_fenter(0)
+        return jr_fret(AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this)))
 }
 fn PaymentEntity__m_drop_0(this: i64): i64 {
-        return AbSqlBean__m_dropTable_0(this)
+    jr_fenter(0)
+        return jr_fret(AbSqlBean__m_dropTable_0(this))
 }
 fn PaymentEntity__m_insert_1__pO__xBasicArrayList(this: i64, p_values: i64): i64 {
+    jr_fenterP(0)
     mut l_values := i64(p_values)
     _ = l_values
         AbSqlBean__m_insert_1__hO__xBasicArrayList(this, l_values)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PaymentEntity__m_dropTable_0(this: i64): i64 {
-        return AbSqlBean__m_dropTable_0(this)
+    jr_fenter(0)
+        return jr_fret(AbSqlBean__m_dropTable_0(this))
 }
 

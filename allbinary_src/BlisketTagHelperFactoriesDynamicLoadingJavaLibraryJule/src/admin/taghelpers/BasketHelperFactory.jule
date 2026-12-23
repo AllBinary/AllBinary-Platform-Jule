@@ -18,21 +18,21 @@ let mut BasketHelperFactory__sinit: i64 = i64(0)
 let mut BasketHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn BasketHelperFactory__sget_CLASSNAME(): i64 {
     BasketHelperFactory__clinit()
-    return BasketHelperFactory__sv_CLASSNAME
+    return jr_rd(BasketHelperFactory__sv_CLASSNAME)
 }
 fn BasketHelperFactory__sset_CLASSNAME(v: i64): i64 {
     BasketHelperFactory__clinit()
-    BasketHelperFactory__sv_CLASSNAME = v
+    BasketHelperFactory__sv_CLASSNAME = jr_rcswap(v, BasketHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut BasketHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn BasketHelperFactory__sget_FACTORYNAME(): i64 {
     BasketHelperFactory__clinit()
-    return BasketHelperFactory__sv_FACTORYNAME
+    return jr_rd(BasketHelperFactory__sv_FACTORYNAME)
 }
 fn BasketHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     BasketHelperFactory__clinit()
-    BasketHelperFactory__sv_FACTORYNAME = v
+    BasketHelperFactory__sv_FACTORYNAME = jr_rcswap(v, BasketHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn BasketHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn BasketHelperFactory__clinit(): i64 {
     }
     BasketHelperFactory__sinit = 1
     Object__clinit()
-    BasketHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.BasketHelper")
-    BasketHelperFactory__sv_FACTORYNAME = jr_str("BasketHelperFactory")
+    BasketHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.BasketHelper"), BasketHelperFactory__sv_CLASSNAME)
+    BasketHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("BasketHelperFactory"), BasketHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn BasketHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn BasketHelperFactory__new_0(): i64 {
     return this
 }
 fn BasketHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasketHelperFactory__uget_FACTORYNAME(this), BasketHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasketHelperFactory__uget_FACTORYNAME(this), BasketHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

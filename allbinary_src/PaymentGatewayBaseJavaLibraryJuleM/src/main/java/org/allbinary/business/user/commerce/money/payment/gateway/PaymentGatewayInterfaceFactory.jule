@@ -50,12 +50,13 @@ fn PaymentGatewayInterfaceFactory__new_0(): i64 {
     return this
 }
 fn PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHttpServletRequest(this: i64, p_httpServletRequest: i64): i64 {
+    jr_fenter(0)
     mut l_httpServletRequest := i64(p_httpServletRequest)
     _ = l_httpServletRequest
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()))) {
@@ -72,7 +73,7 @@ _ = jret_N71467
 if (jexc != 0) {
     break
     }
-return jret_N71467
+return jr_fret(jret_N71467)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -81,43 +82,45 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayInterfaceFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getInstance(HttpServletRequest)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xBasicPaymentType(this: i64, p_paymentType: i64): i64 {
+    jr_fenter(0)
     mut l_paymentType := i64(p_paymentType)
     _ = l_paymentType
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_NAME()), jm_getName_0(l_paymentType))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getInstance_1__hO__xHashMap(this, l_hashMap)
+        return jr_fret(jm_getInstance_1__hO__xHashMap(this, l_hashMap))
 }
 fn PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             mut l_gatewayName := i64(jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_NAME())))
@@ -131,7 +134,7 @@ fn PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap(this: i64, p_ha
     break
     }
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOS(PaymentGatewayInterfaceFactory__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Getting PaymentGatewayInterface for PaymentType: "), jm_getName_0(l_paymentType)), jr_str(" with: ")), jr_strOf(l_hashMap)), this, jgetf_GET_INSTANCE(l_commonStrings))
+                jm_putF_3__hSOS(PaymentGatewayInterfaceFactory__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("Getting PaymentGatewayInterface for PaymentType: "), jm_getName_0(l_paymentType)), jr_str(" with: "), 1, 0), jr_strOf(l_hashMap), 1, 0), this, jgetf_GET_INSTANCE(l_commonStrings))
                 if (jexc != 0) {
     break
     }
@@ -149,7 +152,7 @@ _ = jret_N72355
 if (jexc != 0) {
     break
     }
-return jret_N72355
+return jr_fret(jret_N72355)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -158,20 +161,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayInterfaceFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

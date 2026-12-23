@@ -44,6 +44,7 @@ fn KeyPressesAIFactory__new_0(): i64 {
     return this
 }
 fn KeyPressesAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput(this: i64, p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
@@ -53,13 +54,13 @@ fn KeyPressesAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameI
         mut l_isSingleKeyProcessing := i64(jm_isSingleKeyProcessing_0(InputFeatureFactory__s_getInstance_0()))
         _ = l_isSingleKeyProcessing
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(l_isSingleKeyProcessing) {
-            return KeyPressesAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput)
+            return jr_fret(KeyPressesAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput))
         } else {
-            return MultiKeyPressesAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput)
+            return jr_fret(MultiKeyPressesAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput))
         }
-    return 0
+    return jr_fret(0)
 }
 

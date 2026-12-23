@@ -19,11 +19,11 @@ let mut BasicWeaponPart__sinit: i64 = i64(0)
 let mut BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART: i64 = i64(0)
 fn BasicWeaponPart__sget_NULL_BASIC_WEAPON_PART(): i64 {
     BasicWeaponPart__clinit()
-    return BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART
+    return jr_rd(BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART)
 }
 fn BasicWeaponPart__sset_NULL_BASIC_WEAPON_PART(v: i64): i64 {
     BasicWeaponPart__clinit()
-    BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART = v
+    BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART = jr_rcswap(v, BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART)
     return v
 }
 fn BasicWeaponPart__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicWeaponPart__clinit(): i64 {
     }
     BasicWeaponPart__sinit = 1
     Object__clinit()
-    BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART = BasicWeaponPart__s_createBasicWeaponPart_1__hU(jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
+    BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART = jr_rcswap(BasicWeaponPart__s_createBasicWeaponPart_1__hU(jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0)), BasicWeaponPart__sv_NULL_BASIC_WEAPON_PART)
     return 0
 }
 fn BasicWeaponPart__initFields(this: i64): i64 {
@@ -59,10 +59,11 @@ fn BasicWeaponPart__initFields(this: i64): i64 {
     return 0
 }
 fn BasicWeaponPart__s_createBasicWeaponPart_1__pO(p_animationInterface: i64): i64 {
+    jr_fenter(0)
     BasicWeaponPart__clinit()
     mut l_animationInterface := i64(p_animationInterface)
     _ = l_animationInterface
-        return BasicWeaponPart__new_5(l_animationInterface, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER(), WeaponProperties__sget_NULL_WEAPON_PROPERTIES(), NoScoreable__s_getInstance_0(), RelativeRelationship__sget_NULL_RELATIVE_RELATIONSHIP())
+        return jr_fret(BasicWeaponPart__new_5(l_animationInterface, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER(), WeaponProperties__sget_NULL_WEAPON_PROPERTIES(), NoScoreable__s_getInstance_0(), RelativeRelationship__sget_NULL_RELATIVE_RELATIONSHIP()))
 }
 fn BasicWeaponPart__init_5(this: i64, p_animationInterface: i64, p_sourceLayerInterface: i64, p_weaponProperties: i64, p_scoreableInterface: i64, p_relativeRelationship: i64): i64 {
     mut l_animationInterface := i64(p_animationInterface)
@@ -101,6 +102,7 @@ fn BasicWeaponPart__new_5(p_animationInterface: i64, p_sourceLayerInterface: i64
     return this
 }
 fn BasicWeaponPart__m_init_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship(this: i64, p_sourceLayerInterface: i64, p_weaponProperties: i64, p_scoreableInterface: i64, p_relativeRelationship: i64): i64 {
+    jr_fenterP(0)
     mut l_sourceLayerInterface := i64(p_sourceLayerInterface)
     _ = l_sourceLayerInterface
     mut l_weaponProperties := i64(p_weaponProperties)
@@ -111,17 +113,18 @@ fn BasicWeaponPart__m_init_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableI
     _ = l_relativeRelationship
         jm_setOwnerLayerInterface_1__hO__xAllBinaryLayer(this, l_sourceLayerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setWeaponProperties_1__hO__xWeaponProperties(this, l_weaponProperties)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicWeaponPart__uset_scoreableInterface(this, l_scoreableInterface)
         BasicWeaponPart__uset_relativeRelationship(this, l_relativeRelationship)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicWeaponPart__m_process_3__pOII__xAllBinaryLayerManager_short_short(this: i64, p_allbinaryLayerManager: i64, p_angle: i64, p_otherAngle: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_angle := i64(p_angle)
@@ -130,11 +133,12 @@ fn BasicWeaponPart__m_process_3__pOII__xAllBinaryLayerManager_short_short(this: 
     _ = l_otherAngle
         jm_processScore_5__hOIIOO(this, l_allbinaryLayerManager, l_angle, l_otherAngle, jm_getWeaponProperties_0(this), BasicWeaponPart__uget_scoreableInterface(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface(this: i64, p_allbinaryLayerManager: i64, p_angle: i64, p_otherAngle: i64, p_weaponProperties: i64, p_scoreableInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_angle := i64(p_angle)
@@ -147,64 +151,72 @@ fn BasicWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short
     _ = l_scoreableInterface
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicWeaponPart__m_getOwnerLayerInterface_0(this: i64): i64 {
-        return BasicWeaponPart__uget_ownerLayerInterface(this)
+    jr_fenter(0)
+        return jr_fret(BasicWeaponPart__uget_ownerLayerInterface(this))
 }
 fn BasicWeaponPart__m_setOwnerLayerInterface_1__pO__xAllBinaryLayer(this: i64, p_ownerLayerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
     _ = l_ownerLayerInterface
         BasicWeaponPart__uset_ownerLayerInterface(this, l_ownerLayerInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicWeaponPart__m_getAnimationInterface_0(this: i64): i64 {
-        return BasicWeaponPart__uget_animationInterface(this)
+    jr_fenter(0)
+        return jr_fret(BasicWeaponPart__uget_animationInterface(this))
 }
 fn BasicWeaponPart__m_setAnimationInterface_1__pO__xAnimation(this: i64, p_animationInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_animationInterface := i64(p_animationInterface)
     _ = l_animationInterface
         BasicWeaponPart__uset_animationInterface(this, l_animationInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicWeaponPart__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_viewPosition := i64(jm_getViewPosition_0(jm_getOwnerLayerInterface_0(this)))
         _ = l_viewPosition
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_viewX := i64(jm_getX_0(l_viewPosition))
         _ = l_viewX
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_viewY := i64(jm_getY_0(l_viewPosition))
         _ = l_viewY
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paintXY_3__hOII__xGraphics_int_int(BasicWeaponPart__uget_animationInterface(this), l_graphics, l_viewX, l_viewY)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicWeaponPart__m_paintThreed_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 fn BasicWeaponPart__m_getWeaponProperties_0(this: i64): i64 {
-        return BasicWeaponPart__uget_weaponProperties(this)
+    jr_fenter(0)
+        return jr_fret(BasicWeaponPart__uget_weaponProperties(this))
 }
 fn BasicWeaponPart__m_setWeaponProperties_1__pO__xWeaponProperties(this: i64, p_weaponProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_weaponProperties := i64(p_weaponProperties)
     _ = l_weaponProperties
         BasicWeaponPart__uset_weaponProperties(this, l_weaponProperties)
-    return 0
+    return jr_fretP(0)
 }
 

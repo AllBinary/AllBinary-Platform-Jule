@@ -15,15 +15,16 @@
 
 // jclass BasicUserRoleFactory extends Object
 // jfield BasicUserRoleFactory INACTIVITYTIMEOUT CUSTOMERTIMEOUT CUSTOMERMAXSESSIONTIME MAXSESSIONTIME INSTALLER ADMINISTRATOR CUSTOMER SUBSCRIBERCUSTOMER WHOLESALECUSTOMER STOREMANAGER PRODUCTMANAGER CUSTOMERMANAGER PAYMENTMANAGER ORDERMANAGER WEBMANAGER REVIEWER SHIPPING ADJUSTER WORKFLOWEDITOR WIZARD VIEWEDITOR
+// jprim BasicUserRoleFactory INACTIVITYTIMEOUT CUSTOMERTIMEOUT CUSTOMERMAXSESSIONTIME MAXSESSIONTIME
 let mut BasicUserRoleFactory__sinit: i64 = i64(0)
 let mut BasicUserRoleFactory__sv_instance: i64 = i64(0)
 fn BasicUserRoleFactory__sget_instance(): i64 {
     BasicUserRoleFactory__clinit()
-    return BasicUserRoleFactory__sv_instance
+    return jr_rd(BasicUserRoleFactory__sv_instance)
 }
 fn BasicUserRoleFactory__sset_instance(v: i64): i64 {
     BasicUserRoleFactory__clinit()
-    BasicUserRoleFactory__sv_instance = v
+    BasicUserRoleFactory__sv_instance = jr_rcswap(v, BasicUserRoleFactory__sv_instance)
     return v
 }
 fn BasicUserRoleFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn BasicUserRoleFactory__clinit(): i64 {
     }
     BasicUserRoleFactory__sinit = 1
     Object__clinit()
-    BasicUserRoleFactory__sv_instance = BasicUserRoleFactory__new_0()
+    BasicUserRoleFactory__sv_instance = jr_rcswap(BasicUserRoleFactory__new_0(), BasicUserRoleFactory__sv_instance)
     return 0
 }
 fn BasicUserRoleFactory__initFields(this: i64): i64 {
@@ -140,7 +141,8 @@ fn BasicUserRoleFactory__new_0(): i64 {
     return this
 }
 fn BasicUserRoleFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicUserRoleFactory__clinit()
-        return BasicUserRoleFactory__sget_instance()
+        return jr_fret(BasicUserRoleFactory__sget_instance())
 }
 

@@ -19,11 +19,11 @@ let mut DistanceUtil__sinit: i64 = i64(0)
 let mut DistanceUtil__sv_instance: i64 = i64(0)
 fn DistanceUtil__sget_instance(): i64 {
     DistanceUtil__clinit()
-    return DistanceUtil__sv_instance
+    return jr_rd(DistanceUtil__sv_instance)
 }
 fn DistanceUtil__sset_instance(v: i64): i64 {
     DistanceUtil__clinit()
-    DistanceUtil__sv_instance = v
+    DistanceUtil__sv_instance = jr_rcswap(v, DistanceUtil__sv_instance)
     return v
 }
 fn DistanceUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn DistanceUtil__clinit(): i64 {
     }
     DistanceUtil__sinit = 1
     Object__clinit()
-    DistanceUtil__sv_instance = DistanceUtil__new_0()
+    DistanceUtil__sv_instance = jr_rcswap(DistanceUtil__new_0(), DistanceUtil__sv_instance)
     return 0
 }
 fn DistanceUtil__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn DistanceUtil__new_0(): i64 {
     return this
 }
 fn DistanceUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DistanceUtil__clinit()
-        return DistanceUtil__sget_instance()
+        return jr_fret(DistanceUtil__sget_instance())
 }
 fn DistanceUtil__m_getDistance_4__pIIII(this: i64, p_x1: i64, p_y1: i64, p_x2: i64, p_y2: i64): i64 {
+    jr_fenterP(0)
     mut l_x1 := i64(p_x1)
     _ = l_x1
     mut l_y1 := i64(p_y1)
@@ -76,6 +78,6 @@ fn DistanceUtil__m_getDistance_4__pIIII(this: i64, p_x1: i64, p_y1: i64, p_x2: i
         _ = l_dx
         mut l_dy := i64(ji(l_y1 - l_y2))
         _ = l_dy
-        return jm_sqrt_1__hI(DistanceUtil__uget_mathUtil(this), ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy))))
+        return jr_fretP(jm_sqrt_1__hI(DistanceUtil__uget_mathUtil(this), ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy)))))
 }
 

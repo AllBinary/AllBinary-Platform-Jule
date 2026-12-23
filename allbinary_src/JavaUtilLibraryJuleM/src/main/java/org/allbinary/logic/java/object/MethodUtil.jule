@@ -45,39 +45,40 @@ fn MethodUtil__new_0(): i64 {
     return this
 }
 fn MethodUtil__s_viewAll_2__pOS(p_myClass: i64, p_lineBreak: i64): i64 {
+    jr_fenter(1)
     MethodUtil__clinit()
     mut l_myClass := i64(p_myClass)
     _ = l_myClass
     mut l_lineBreak := i64(p_lineBreak)
     _ = l_lineBreak
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_method := i64(jm_getMethods_0(l_myClass))
         _ = l_method
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Methods: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67640 := true
-_ = jfirst_N67640
+            mut jfirst_N67643 := true
+_ = jfirst_N67643
             for {
-                if (!jfirst_N67640) {
+                if (!jfirst_N67643) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67640 = false
+                jfirst_N67643 = false
                 if (!jr_test(jb(l_index < jr_alen(l_method)))) {
                     break
                 }
@@ -112,8 +113,8 @@ _ = jfirst_N67640
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

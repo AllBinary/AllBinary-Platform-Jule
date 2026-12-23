@@ -18,11 +18,11 @@ let mut NullLayer__sinit: i64 = i64(0)
 let mut NullLayer__sv_instance: i64 = i64(0)
 fn NullLayer__sget_instance(): i64 {
     NullLayer__clinit()
-    return NullLayer__sv_instance
+    return jr_rd(NullLayer__sv_instance)
 }
 fn NullLayer__sset_instance(v: i64): i64 {
     NullLayer__clinit()
-    NullLayer__sv_instance = v
+    NullLayer__sv_instance = jr_rcswap(v, NullLayer__sv_instance)
     return v
 }
 fn NullLayer__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NullLayer__clinit(): i64 {
     }
     NullLayer__sinit = 1
     Layer__clinit()
-    NullLayer__sv_instance = NullLayer__new_0()
+    NullLayer__sv_instance = jr_rcswap(NullLayer__new_0(), NullLayer__sv_instance)
     return 0
 }
 fn NullLayer__initFields(this: i64): i64 {
     return 0
 }
 fn NullLayer__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullLayer__clinit()
-        return NullLayer__sget_instance()
+        return jr_fret(NullLayer__sget_instance())
 }
 fn NullLayer__init_0(this: i64): i64 {
         Layer__init_2(this, 0, 0)
@@ -60,8 +61,9 @@ fn NullLayer__new_0(): i64 {
     return this
 }
 fn NullLayer__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 

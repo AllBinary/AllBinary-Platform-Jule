@@ -15,6 +15,7 @@
 
 // jclass MotionEventCircularPool extends Object
 // jfield MotionEventCircularPool MIN eventPool
+// jprim MotionEventCircularPool MIN
 let mut MotionEventCircularPool__sinit: i64 = i64(0)
 fn MotionEventCircularPool__clinit(): i64 {
     if (MotionEventCircularPool__sinit != 0) {
@@ -36,10 +37,11 @@ fn MotionEventCircularPool__initFields(this: i64): i64 {
     return 0
 }
 fn MotionEventCircularPool__s_createPool_1__pI(p_id: i64): i64 {
+    jr_fenter(0)
     MotionEventCircularPool__clinit()
     mut l_id := i64(p_id)
     _ = l_id
-        return MotionEventCircularPool__new_1(l_id)
+        return jr_fret(MotionEventCircularPool__new_1(l_id))
 }
 fn MotionEventCircularPool__init_1(this: i64, p_id: i64): i64 {
     mut l_id := i64(p_id)
@@ -66,8 +68,9 @@ fn MotionEventCircularPool__new_1(p_id: i64): i64 {
     return this
 }
 fn MotionEventCircularPool__m_getInstance_1__pO__xMotionGestureInput(this: i64, p_motionGestureInput: i64): i64 {
+    jr_fenter(0)
     mut l_motionGestureInput := i64(p_motionGestureInput)
     _ = l_motionGestureInput
-        return jm_getInstance_1__hI(MotionEventCircularPool__uget_eventPool(this), ji(jm_getId_0(l_motionGestureInput) - MotionEventCircularPool__uget_MIN(this)))
+        return jr_fret(jm_getInstance_1__hI(MotionEventCircularPool__uget_eventPool(this), ji(jm_getId_0(l_motionGestureInput) - MotionEventCircularPool__uget_MIN(this))))
 }
 

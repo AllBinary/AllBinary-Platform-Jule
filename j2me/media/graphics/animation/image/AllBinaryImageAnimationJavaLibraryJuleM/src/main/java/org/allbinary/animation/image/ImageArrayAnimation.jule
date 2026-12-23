@@ -15,6 +15,7 @@
 
 // jclass ImageArrayAnimation extends IndexedAnimation
 // jfield ImageArrayAnimation imageArray totalFrames circularIndexUtil anchor
+// jprim ImageArrayAnimation totalFrames anchor
 let mut ImageArrayAnimation__sinit: i64 = i64(0)
 fn ImageArrayAnimation__clinit(): i64 {
     if (ImageArrayAnimation__sinit != 0) {
@@ -66,65 +67,77 @@ fn ImageArrayAnimation__new_2(p_imageArray: i64, p_animationBehavior: i64): i64 
     return this
 }
 fn ImageArrayAnimation__m_getAnimationSize_0(this: i64): i64 {
-        return jm_getSize_0(this)
+    jr_fenterP(0)
+        return jr_fretP(jm_getSize_0(this))
 }
 fn ImageArrayAnimation__m_nextFrame_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_next_0(ImageArrayAnimation__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArrayAnimation__m_previousFrame_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_previous_0(ImageArrayAnimation__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArrayAnimation__m_setFrame_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenterP(0)
     mut l_index := i64(p_index)
     _ = l_index
         jm_setIndex_1__hI(ImageArrayAnimation__uget_circularIndexUtil(this), l_index)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArrayAnimation__m_getFrame_0(this: i64): i64 {
-        return jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil(this)))
 }
 fn ImageArrayAnimation__m_getSize_0(this: i64): i64 {
-        return ImageArrayAnimation__uget_totalFrames(this)
+    jr_fenterP(0)
+        return jr_fretP(ImageArrayAnimation__uget_totalFrames(this))
 }
 fn ImageArrayAnimation__m_setSequence_1__pA__xintA(this: i64, p_sequence: i64): i64 {
+    jr_fenterP(0)
     mut l_sequence := i64(p_sequence)
     _ = l_sequence
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArrayAnimation__m_getSequence_0(this: i64): i64 {
-        return PrimitiveIntUtil__s_getArrayInstance_0()
+    jr_fenter(0)
+        return jr_fret(PrimitiveIntUtil__s_getArrayInstance_0())
 }
 fn ImageArrayAnimation__m_getImage_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jr_aget(ImageArrayAnimation__uget_imageArray(this), l_index)
+        return jr_fret(jr_aget(ImageArrayAnimation__uget_imageArray(this), l_index))
 }
 fn ImageArrayAnimation__m_getImageArray_0(this: i64): i64 {
-        return ImageArrayAnimation__uget_imageArray(this)
+    jr_fenter(0)
+        return jr_fret(ImageArrayAnimation__uget_imageArray(this))
 }
 fn ImageArrayAnimation__m_setImageArray_1__pA__xImageA(this: i64, p_imageArray: i64): i64 {
+    jr_fenterP(0)
     mut l_imageArray := i64(p_imageArray)
     _ = l_imageArray
         ImageArrayAnimation__uset_imageArray(this, l_imageArray)
         ImageArrayAnimation__uset_totalFrames(this, jr_alen(l_imageArray))
         ImageArrayAnimation__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(ImageArrayAnimation__uget_totalFrames(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageArrayAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_x := i64(p_x)
@@ -133,8 +146,8 @@ fn ImageArrayAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphi
     _ = l_y
         jm_drawImage_4__hOIII(l_graphics, jr_aget(ImageArrayAnimation__uget_imageArray(this), jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil(this))), l_x, l_y, ImageArrayAnimation__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

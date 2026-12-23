@@ -15,6 +15,7 @@
 
 // jclass HtmlSelect extends HtmlTag
 // jfield HtmlSelect END STARTSELECT ENDSELECT SIZE NAME STARTOPTION SELETED ENDOPTION before name after size selected options multiple isMultipleSelect
+// jprim HtmlSelect isMultipleSelect
 let mut HtmlSelect__sinit: i64 = i64(0)
 fn HtmlSelect__clinit(): i64 {
     if (HtmlSelect__sinit != 0) {
@@ -102,15 +103,17 @@ fn HtmlSelect__new_4(p_before: i64, p_size: i64, p_name: i64, p_after: i64): i64
     return this
 }
 fn HtmlSelect__m_addOption_1__pS(this: i64, p_key: i64): i64 {
+    jr_fenterP(0)
     mut l_key := i64(p_key)
     _ = l_key
         jm_add_1__hS(HtmlSelect__uget_options(this), l_key)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlSelect__m_addOptions_1__pS(this: i64, p_fileName: i64): i64 {
+    jr_fenterP(0)
     mut l_fileName := i64(p_fileName)
     _ = l_fileName
         for {
@@ -141,41 +144,45 @@ _ = l_e
             jexc = 0
             jm_addOption_1__hS(this, jr_str("Error"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlSelect__m_setSelected_1__pS(this: i64, p_selected: i64): i64 {
+    jr_fenterP(0)
     mut l_selected := i64(p_selected)
     _ = l_selected
         HtmlSelect__uset_selected(this, l_selected)
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlSelect__m_isMultiple_0(this: i64): i64 {
-        return HtmlSelect__uget_isMultipleSelect(this)
+    jr_fenterP(0)
+        return jr_fretP(HtmlSelect__uget_isMultipleSelect(this))
 }
 fn HtmlSelect__m_setMultiple_1__pZ(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         HtmlSelect__uset_isMultipleSelect(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlSelect__m_getOptions_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_result := i64(jgetf_EMPTY_STRING(l_stringUtil))
         _ = l_result
         mut l_optionsArray := i64(jm_toArray_0(HtmlSelect__uget_options(this)))
         _ = l_optionsArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_optionsSize := i64(jr_alen(l_optionsArray))
         _ = l_optionsSize
@@ -209,22 +216,23 @@ _ = jfirst_N71276
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_result
+        return jr_fret(l_result)
 }
 fn HtmlSelect__m_toString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_result := i64(jgetf_EMPTY_STRING(l_stringUtil))
         _ = l_result
         mut l_attributeKeys := i64(jm_toArray_0(jm_keySet_0(HtmlSelect__uget_otherAttributes(this))))
         _ = l_attributeKeys
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_attributeSize := i64(jr_alen(l_attributeKeys))
         _ = l_attributeSize
@@ -271,21 +279,21 @@ _ = jfirst_N72091
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isMultiple_0(this)) {
-            l_result = jr_concat(l_result, jr_concat(jr_concat(jr_str(" "), HtmlSelect__uget_multiple(this)), jr_str(" ")))
+            l_result = jr_concat(l_result, jr_concatF(jr_concat(jr_str(" "), HtmlSelect__uget_multiple(this)), jr_str(" "), 1, 0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_result = jr_concat(l_result, HtmlSelect__uget_END(this))
         l_result = jr_concat(l_result, jm_getOptions_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_result = jr_concat(l_result, HtmlSelect__uget_ENDSELECT(this))
         l_result = jr_concat(l_result, HtmlSelect__uget_after(this))
-        return l_result
+        return jr_fret(l_result)
 }
 

@@ -18,11 +18,11 @@ let mut AllBinaryRenderer__sinit: i64 = i64(0)
 let mut AllBinaryRenderer__sv_instance: i64 = i64(0)
 fn AllBinaryRenderer__sget_instance(): i64 {
     AllBinaryRenderer__clinit()
-    return AllBinaryRenderer__sv_instance
+    return jr_rd(AllBinaryRenderer__sv_instance)
 }
 fn AllBinaryRenderer__sset_instance(v: i64): i64 {
     AllBinaryRenderer__clinit()
-    AllBinaryRenderer__sv_instance = v
+    AllBinaryRenderer__sv_instance = jr_rcswap(v, AllBinaryRenderer__sv_instance)
     return v
 }
 fn AllBinaryRenderer__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AllBinaryRenderer__clinit(): i64 {
     }
     AllBinaryRenderer__sinit = 1
     Object__clinit()
-    AllBinaryRenderer__sv_instance = AllBinaryRenderer__new_0()
+    AllBinaryRenderer__sv_instance = jr_rcswap(AllBinaryRenderer__new_0(), AllBinaryRenderer__sv_instance)
     return 0
 }
 fn AllBinaryRenderer__initFields(this: i64): i64 {
@@ -55,15 +55,18 @@ fn AllBinaryRenderer__new_0(): i64 {
     return this
 }
 fn AllBinaryRenderer__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AllBinaryRenderer__clinit()
-        return AllBinaryRenderer__sget_instance()
+        return jr_fret(AllBinaryRenderer__sget_instance())
 }
 fn AllBinaryRenderer__m_setRunnable_1__pO__xRunnable(this: i64, p_runnable: i64): i64 {
+    jr_fenterP(0)
     mut l_runnable := i64(p_runnable)
     _ = l_runnable
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryRenderer__m_clearRunnable_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

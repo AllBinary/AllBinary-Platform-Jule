@@ -19,11 +19,11 @@ let mut SetLicenseInitInfo__sinit: i64 = i64(0)
 let mut SetLicenseInitInfo__sv_stdinput: i64 = i64(0)
 fn SetLicenseInitInfo__sget_stdinput(): i64 {
     SetLicenseInitInfo__clinit()
-    return SetLicenseInitInfo__sv_stdinput
+    return jr_rd(SetLicenseInitInfo__sv_stdinput)
 }
 fn SetLicenseInitInfo__sset_stdinput(v: i64): i64 {
     SetLicenseInitInfo__clinit()
-    SetLicenseInitInfo__sv_stdinput = v
+    SetLicenseInitInfo__sv_stdinput = jr_rcswap(v, SetLicenseInitInfo__sv_stdinput)
     return v
 }
 fn SetLicenseInitInfo__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SetLicenseInitInfo__clinit(): i64 {
     }
     SetLicenseInitInfo__sinit = 1
     Object__clinit()
-    SetLicenseInitInfo__sv_stdinput = BufferedReader__new_1(InputStreamReader__new_1(System__sget_in()))
+    SetLicenseInitInfo__sv_stdinput = jr_rcswap(BufferedReader__new_1(InputStreamReader__new_1(System__sget_in())), SetLicenseInitInfo__sv_stdinput)
     return 0
 }
 fn SetLicenseInitInfo__initFields(this: i64): i64 {
@@ -89,22 +89,24 @@ fn SetLicenseInitInfo__new_1(p_options: i64): i64 {
     return this
 }
 fn SetLicenseInitInfo__m_getLicenseInitInfo_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_licenseInitInfoUtil := i64(LicenseInitInfoUtil__s_getInstance_0())
         _ = l_licenseInitInfoUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isFile_1__hS(FileFactory__s_getInstance_0(), jgetf_INITFILENAME(l_licenseInitInfoUtil))) {
-            return jm_read_0(l_licenseInitInfoUtil)
+            return jr_fret(jm_read_0(l_licenseInitInfoUtil))
         } else if jexc == 0 {
-            return LicenseInitInfo__new_0()
+            return jr_fret(LicenseInitInfo__new_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList(this: i64, p_licenceServerVector: i64): i64 {
+    jr_fenterP(1)
     mut l_licenceServerVector := i64(p_licenceServerVector)
     _ = l_licenceServerVector
         for {
@@ -165,33 +167,34 @@ fn SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList(this: i
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jr_print(jr_concat(jr_str("Error: "), jr_strOf(l_e)))
+            jr_print(jr_hold(0, jr_concat(jr_str("Error: "), jr_strOf(l_e))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SetLicenseInitInfo__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(1)
     SetLicenseInitInfo__clinit()
     mut l_args := i64(p_args)
     _ = l_args
-        mut l_initInfo := i64(SetLicenseInitInfo__new_1(l_args))
+        mut l_initInfo := i64(jr_hold(0, SetLicenseInitInfo__new_1(l_args)))
         _ = l_initInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_createNewLicenseInitInfo_1__hO__xBasicArrayListD(l_initInfo, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

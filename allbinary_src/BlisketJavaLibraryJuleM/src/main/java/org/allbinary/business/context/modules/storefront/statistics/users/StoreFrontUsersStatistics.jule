@@ -108,55 +108,59 @@ fn StoreFrontUsersStatistics__new_1(p_storeFrontInterface: i64): i64 {
     return this
 }
 fn StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole(this: i64, p_userRole: i64): i64 {
+    jr_fenter(0)
     mut l_userRole := i64(p_userRole)
     _ = l_userRole
         mut l_numberOfUsersForRoleLong := i64(jm_get_1__hO__xUserRole(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this), l_userRole))
         _ = l_numberOfUsersForRoleLong
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_numberOfUsersForRoleLong == 0)) {
             l_numberOfUsersForRoleLong = Long__new_1(0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return Long__new_1(jladd(jm_longValue_0(l_numberOfUsersForRoleLong), 1))
+        return jr_fret(Long__new_1(jladd(jm_longValue_0(l_numberOfUsersForRoleLong), 1)))
 }
 fn StoreFrontUsersStatistics__m_getNumberOfUsers_0(this: i64): i64 {
-        return StoreFrontUsersStatistics__uget_totalNumberOfUsers(this)
+    jr_fenter(0)
+        return jr_fret(StoreFrontUsersStatistics__uget_totalNumberOfUsers(this))
 }
 fn StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS(this: i64, p_role: i64): i64 {
+    jr_fenter(0)
     mut l_role := i64(p_role)
     _ = l_role
         mut l_totalForRole := i64(jm_get_1__hS(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this), l_role))
         _ = l_totalForRole
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_totalForRole
+        return jr_fret(l_totalForRole)
 }
 fn StoreFrontUsersStatistics__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_NUMBEROFUSERS(StoreFrontUsersStatisticsData__s_getInstance_0()), jm_toString_0(jm_getNumberOfUsers_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_setOfUserRoles := i64(jm_keySet_0(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this)))
         _ = l_setOfUserRoles
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nextUserRole := i64(0)
         _ = l_nextUserRole
         mut l_userRoleArray := i64(jm_toArray_0(l_setOfUserRoles))
         _ = l_userRoleArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_userRoleArray))
         _ = l_size
@@ -189,14 +193,16 @@ _ = jfirst_N72225
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn StoreFrontUsersStatistics__m_toVector_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn StoreFrontUsersStatistics__m_getKey_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 

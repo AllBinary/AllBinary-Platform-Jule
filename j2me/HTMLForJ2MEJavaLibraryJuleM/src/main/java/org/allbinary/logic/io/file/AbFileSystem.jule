@@ -19,11 +19,11 @@ let mut AbFileSystem__sinit: i64 = i64(0)
 let mut AbFileSystem__sv_instance: i64 = i64(0)
 fn AbFileSystem__sget_instance(): i64 {
     AbFileSystem__clinit()
-    return AbFileSystem__sv_instance
+    return jr_rd(AbFileSystem__sv_instance)
 }
 fn AbFileSystem__sset_instance(v: i64): i64 {
     AbFileSystem__clinit()
-    AbFileSystem__sv_instance = v
+    AbFileSystem__sv_instance = jr_rcswap(v, AbFileSystem__sv_instance)
     return v
 }
 fn AbFileSystem__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AbFileSystem__clinit(): i64 {
     }
     AbFileSystem__sinit = 1
     Object__clinit()
-    AbFileSystem__sv_instance = AbFileSystem__new_0()
+    AbFileSystem__sv_instance = jr_rcswap(AbFileSystem__new_0(), AbFileSystem__sv_instance)
     return 0
 }
 fn AbFileSystem__initFields(this: i64): i64 {
@@ -64,42 +64,49 @@ fn AbFileSystem__new_0(): i64 {
     return this
 }
 fn AbFileSystem__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AbFileSystem__clinit()
-        return AbFileSystem__sget_instance()
+        return jr_fret(AbFileSystem__sget_instance())
 }
 fn AbFileSystem__m_isDirectoryOrFile_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
-        return 0
+        return jr_fretP(0)
 }
 fn AbFileSystem__m_isDirectory_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
-        return 0
+        return jr_fretP(0)
 }
 fn AbFileSystem__m_getFilesAsStringArrayForPath_1__pS(this: i64, p_currentDirPath: i64): i64 {
+    jr_fenter(0)
     mut l_currentDirPath := i64(p_currentDirPath)
     _ = l_currentDirPath
-        return jm_getArrayInstance_0(StringUtil__s_getInstance_0())
+        return jr_fret(jm_getArrayInstance_0(StringUtil__s_getInstance_0()))
 }
 fn AbFileSystem__m_readAsString_1__pS(this: i64, p_fileName: i64): i64 {
+    jr_fenter(0)
     mut l_fileName := i64(p_fileName)
     _ = l_fileName
-        mut l_bytes := i64(jr_newArray(1000000))
+        mut l_bytes := i64(jr_newArrayP(1000000))
         _ = l_bytes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_readAsString_2__hSA__xString_byteA(this, l_fileName, l_bytes)
+        return jr_fret(jm_readAsString_2__hSA__xString_byteA(this, l_fileName, l_bytes))
 }
 fn AbFileSystem__m_readAsString_2__pSA__xString_byteA(this: i64, p_fileName: i64, p_bytes: i64): i64 {
+    jr_fenter(0)
     mut l_fileName := i64(p_fileName)
     _ = l_fileName
     mut l_bytes := i64(p_bytes)
     _ = l_bytes
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn AbFileSystem__m_close_1__pO__xAny(this: i64, p_closeable: i64): i64 {
+    jr_fenterP(0)
     mut l_closeable := i64(p_closeable)
     _ = l_closeable
         for {
@@ -111,7 +118,7 @@ fn AbFileSystem__m_close_1__pO__xAny(this: i64, p_closeable: i64): i64 {
     break
     }
             }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -119,13 +126,13 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AbFileSystem__uget_logUtil(this), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this)), this, jgetf_CLOSE(AbFileSystem__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

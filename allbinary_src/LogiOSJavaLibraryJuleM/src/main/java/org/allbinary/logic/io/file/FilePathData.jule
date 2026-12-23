@@ -15,15 +15,16 @@
 
 // jclass FilePathData extends Object
 // jfield FilePathData SEPARATORCHAR PATH_START
+// jprim FilePathData SEPARATORCHAR
 let mut FilePathData__sinit: i64 = i64(0)
 let mut FilePathData__sv_instance: i64 = i64(0)
 fn FilePathData__sget_instance(): i64 {
     FilePathData__clinit()
-    return FilePathData__sv_instance
+    return jr_rd(FilePathData__sv_instance)
 }
 fn FilePathData__sset_instance(v: i64): i64 {
     FilePathData__clinit()
-    FilePathData__sv_instance = v
+    FilePathData__sv_instance = jr_rcswap(v, FilePathData__sv_instance)
     return v
 }
 fn FilePathData__clinit(): i64 {
@@ -32,7 +33,7 @@ fn FilePathData__clinit(): i64 {
     }
     FilePathData__sinit = 1
     Object__clinit()
-    FilePathData__sv_instance = FilePathData__new_0()
+    FilePathData__sv_instance = jr_rcswap(FilePathData__new_0(), FilePathData__sv_instance)
     return 0
 }
 fn FilePathData__initFields(this: i64): i64 {
@@ -47,8 +48,9 @@ fn FilePathData__initFields(this: i64): i64 {
     return 0
 }
 fn FilePathData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FilePathData__clinit()
-        return FilePathData__sget_instance()
+        return jr_fret(FilePathData__sget_instance())
 }
 fn FilePathData__init_0(this: i64): i64 {
     Object__init_0(this)

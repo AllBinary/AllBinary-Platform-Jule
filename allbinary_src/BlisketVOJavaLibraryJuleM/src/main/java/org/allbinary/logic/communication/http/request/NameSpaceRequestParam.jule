@@ -194,88 +194,92 @@ fn NameSpaceRequestParam__new_2(p_nameSpace: i64, p_value: i64): i64 {
     return this
 }
 fn NameSpaceRequestParam__m_getPackages_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil(this), jr_concat(jr_str("NameSpace: "), jm_toString_0(NameSpaceRequestParam__uget_nameSpaceVector(this))), this, jr_str("getPackages()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return NameSpaceRequestParam__uget_nameSpaceVector(this)
+        return jr_fret(NameSpaceRequestParam__uget_nameSpaceVector(this))
 }
 fn NameSpaceRequestParam__m_getPackageProperties_1__pI(this: i64, p_packageIndex: i64): i64 {
+    jr_fenter(0)
     mut l_packageIndex := i64(p_packageIndex)
     _ = l_packageIndex
         mut l_packagePropertiesHashMap := i64(jm_get_1__hS(NameSpaceRequestParam__uget_nameSpacePropertiesHashMap(this), jr_strOfLong(l_packageIndex)))
         _ = l_packagePropertiesHashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_packagePropertiesHashMap == 0)) {
             l_packagePropertiesHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil(this), jr_concat(jr_str("Package Properties: "), jm_toString_0(l_packagePropertiesHashMap)), this, jr_str("getPackagesProperties()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_packagePropertiesHashMap
+        return jr_fret(l_packagePropertiesHashMap)
 }
 fn NameSpaceRequestParam__m_getValue_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil(this), jr_concat(jr_str("\x0aValue: "), NameSpaceRequestParam__uget_value(this)), this, jr_str("getValue()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return NameSpaceRequestParam__uget_value(this)
+        return jr_fret(NameSpaceRequestParam__uget_value(this))
 }
 fn NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS(this: i64, p_properties: i64): i64 {
+    jr_fenter(2)
     mut l_properties := i64(p_properties)
     _ = l_properties
-        mut l_propertiesTokenizer := i64(Tokenizer__new_1(NameSpaceRequestParamData__sget_PROPERTIESSEPARATOR()))
+        mut l_propertiesTokenizer := i64(jr_hold(1, Tokenizer__new_1(NameSpaceRequestParamData__sget_PROPERTIESSEPARATOR())))
         _ = l_propertiesTokenizer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_packagePropertiesHashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_packagePropertiesHashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_propertyVector := i64(jm_getTokensFromString_2__hSO__xString_BasicArrayListD(l_propertiesTokenizer, l_properties, BasicArrayListD__new_0()))
         _ = l_propertyVector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_list := i64(BasicArrayListD__new_0())
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_propertyTokenizer := i64(Tokenizer__new_1(jgetf_EQUALS(HtmlNameMathData__s_getInstance_0())))
+        mut l_propertyTokenizer := i64(jr_hold(0, Tokenizer__new_1(jgetf_EQUALS(HtmlNameMathData__s_getInstance_0()))))
         _ = l_propertyTokenizer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_index := i64(0)
         _ = l_index
         mut l_size := i64(jm_size_0(l_propertyVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jr_test(jb(l_index < l_size)) {
             mut l_property := i64(jm_get_1__hI(l_propertyVector, l_index))
@@ -307,7 +311,7 @@ fn NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS(this: i64, p_
     break
     }
                     if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) {
-                        jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("\x0aProperty Name: "), l_propertyName), jr_str("\x0aProperty Value: ")), l_propertyValue), this, jr_str("generatePackagePropertiesHashMap()"))
+                        jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("\x0aProperty Name: "), l_propertyName), jr_str("\x0aProperty Value: "), 1, 0), l_propertyValue, 1, 0), this, jr_str("generatePackagePropertiesHashMap()"))
                         if (jexc != 0) {
     break
     }
@@ -334,8 +338,8 @@ fn NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS(this: i64, p_
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_packagePropertiesHashMap
+        return jr_fret(l_packagePropertiesHashMap)
 }
 

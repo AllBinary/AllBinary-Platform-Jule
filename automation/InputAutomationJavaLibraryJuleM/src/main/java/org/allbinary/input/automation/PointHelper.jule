@@ -56,19 +56,20 @@ fn PointHelper__new_0(): i64 {
     return this
 }
 fn PointHelper__s_getCenterPoint_1__pO(p_rectangle: i64): i64 {
+    jr_fenter(0)
     PointHelper__clinit()
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
         mut l_x := i64(jd(jf(jm_getX_0(l_rectangle)) + jf(jd(jf(jm_getWidth_0(l_rectangle)) / jf(PointHelper__sget_two())))))
         _ = l_x
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_y := i64(jd(jf(jm_getY_0(l_rectangle)) + jf(jd(jf(jm_getHeight_0(l_rectangle)) / jf(PointHelper__sget_two())))))
         _ = l_y
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PointFactory__s_getInstance_2__hII(jr_d2i(l_x), jr_d2i(l_y))
+        return jr_fret(PointFactory__s_getInstance_2__hII(jr_d2i(l_x), jr_d2i(l_y)))
 }
 

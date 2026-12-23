@@ -18,11 +18,11 @@ let mut NotificationBuilder__sinit: i64 = i64(0)
 let mut NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER: i64 = i64(0)
 fn NotificationBuilder__sget_NULL_NOTIFICATION_BUILDER(): i64 {
     NotificationBuilder__clinit()
-    return NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER
+    return jr_rd(NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER)
 }
 fn NotificationBuilder__sset_NULL_NOTIFICATION_BUILDER(v: i64): i64 {
     NotificationBuilder__clinit()
-    NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER = v
+    NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER = jr_rcswap(v, NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER)
     return v
 }
 fn NotificationBuilder__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NotificationBuilder__clinit(): i64 {
     }
     NotificationBuilder__sinit = 1
     Object__clinit()
-    NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER = NotificationBuilder__new_0()
+    NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER = jr_rcswap(NotificationBuilder__new_0(), NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER)
     return 0
 }
 fn NotificationBuilder__initFields(this: i64): i64 {
@@ -55,6 +55,7 @@ fn NotificationBuilder__new_0(): i64 {
     return this
 }
 fn NotificationBuilder__m_build_5__pOOSOO__xContext_Command_String_Integer_PendingIntent(this: i64, p_context: i64, p_command: i64, p_message: i64, p_integer: i64, p_pendingIntent: i64): i64 {
+    jr_fenter(0)
     mut l_context := i64(p_context)
     _ = l_context
     mut l_command := i64(p_command)
@@ -65,6 +66,6 @@ fn NotificationBuilder__m_build_5__pOOSOO__xContext_Command_String_Integer_Pendi
     _ = l_integer
     mut l_pendingIntent := i64(p_pendingIntent)
     _ = l_pendingIntent
-        return NullParcelable__sget_NULL_PARCELABLE()
+        return jr_fret(NullParcelable__sget_NULL_PARCELABLE())
 }
 

@@ -18,11 +18,11 @@ let mut NullDemoPaintable__sinit: i64 = i64(0)
 let mut NullDemoPaintable__sv_NULL_DEMO_PAINTABLE: i64 = i64(0)
 fn NullDemoPaintable__sget_NULL_DEMO_PAINTABLE(): i64 {
     NullDemoPaintable__clinit()
-    return NullDemoPaintable__sv_NULL_DEMO_PAINTABLE
+    return jr_rd(NullDemoPaintable__sv_NULL_DEMO_PAINTABLE)
 }
 fn NullDemoPaintable__sset_NULL_DEMO_PAINTABLE(v: i64): i64 {
     NullDemoPaintable__clinit()
-    NullDemoPaintable__sv_NULL_DEMO_PAINTABLE = v
+    NullDemoPaintable__sv_NULL_DEMO_PAINTABLE = jr_rcswap(v, NullDemoPaintable__sv_NULL_DEMO_PAINTABLE)
     return v
 }
 fn NullDemoPaintable__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullDemoPaintable__clinit(): i64 {
     }
     NullDemoPaintable__sinit = 1
     Object__clinit()
-    NullDemoPaintable__sv_NULL_DEMO_PAINTABLE = NullDemoPaintable__new_0()
+    NullDemoPaintable__sv_NULL_DEMO_PAINTABLE = jr_rcswap(NullDemoPaintable__new_0(), NullDemoPaintable__sv_NULL_DEMO_PAINTABLE)
     return 0
 }
 fn NullDemoPaintable__initFields(this: i64): i64 {
@@ -55,6 +55,7 @@ fn NullDemoPaintable__new_0(): i64 {
     return this
 }
 fn NullDemoPaintable__m_showGamePaintable_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

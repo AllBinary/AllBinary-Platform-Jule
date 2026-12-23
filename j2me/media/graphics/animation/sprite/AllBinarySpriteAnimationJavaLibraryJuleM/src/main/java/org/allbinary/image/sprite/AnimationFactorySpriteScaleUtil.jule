@@ -19,11 +19,11 @@ let mut AnimationFactorySpriteScaleUtil__sinit: i64 = i64(0)
 let mut AnimationFactorySpriteScaleUtil__sv_instance: i64 = i64(0)
 fn AnimationFactorySpriteScaleUtil__sget_instance(): i64 {
     AnimationFactorySpriteScaleUtil__clinit()
-    return AnimationFactorySpriteScaleUtil__sv_instance
+    return jr_rd(AnimationFactorySpriteScaleUtil__sv_instance)
 }
 fn AnimationFactorySpriteScaleUtil__sset_instance(v: i64): i64 {
     AnimationFactorySpriteScaleUtil__clinit()
-    AnimationFactorySpriteScaleUtil__sv_instance = v
+    AnimationFactorySpriteScaleUtil__sv_instance = jr_rcswap(v, AnimationFactorySpriteScaleUtil__sv_instance)
     return v
 }
 fn AnimationFactorySpriteScaleUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AnimationFactorySpriteScaleUtil__clinit(): i64 {
     }
     AnimationFactorySpriteScaleUtil__sinit = 1
     Object__clinit()
-    AnimationFactorySpriteScaleUtil__sv_instance = AnimationFactorySpriteScaleUtil__new_0()
+    AnimationFactorySpriteScaleUtil__sv_instance = jr_rcswap(AnimationFactorySpriteScaleUtil__new_0(), AnimationFactorySpriteScaleUtil__sv_instance)
     return 0
 }
 fn AnimationFactorySpriteScaleUtil__initFields(this: i64): i64 {
@@ -76,10 +76,12 @@ fn AnimationFactorySpriteScaleUtil__new_0(): i64 {
     return this
 }
 fn AnimationFactorySpriteScaleUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AnimationFactorySpriteScaleUtil__clinit()
-        return AnimationFactorySpriteScaleUtil__sget_instance()
+        return jr_fret(AnimationFactorySpriteScaleUtil__sget_instance())
 }
 fn AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int(this: i64, p_image: i64, p_width: i64, p_height: i64, p_scaleWidth: i64, p_scaleHeight: i64): i64 {
+    jr_fenter(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_width := i64(p_width)
@@ -93,7 +95,7 @@ fn AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_
         mut l_spriteFactory := i64(SpriteFactory__s_getInstance_0())
         _ = l_spriteFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_sprite := i64(0)
         _ = l_sprite
@@ -103,33 +105,33 @@ fn AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_
             mut l_scaleX := i64(jd2f(jd(jf((jd2f(jl2d(l_scaleWidth)))) / jf((jd2f(jl2d(l_width)))))))
             _ = l_scaleX
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_scaleY := i64(jd2f(jd(jf((jd2f(jl2d(l_scaleHeight)))) / jf((jd2f(jl2d(l_height)))))))
             _ = l_scaleY
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(jt((jb(jt(jb(jf(l_scaleX) == jf(jd(1.0)))) && jt(jb(jf(l_scaleY) == jf(jd(1.0))))))) || jt((jb(jt(jb(jf(l_scaleX) == jf(jd(0.0)))) || jt(jb(jf(l_scaleY) == jf(jd(0.0))))))))) {
                 l_scaledImage = jm_addImage_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLUtil(this), l_image)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 l_sprite = jm_createSprite_3__hOII__xImage_int_int(l_spriteFactory, l_scaledImage, l_width, l_height)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else {
                 if jr_test(jm_isCustomScaling_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLESImageExclusionUtil(this), l_image)) {
                     mut l_width2 := i64(jm_round_1__hD(AnimationFactorySpriteScaleUtil__uget_j2seMath(this), jd2f(jd(jf(jd2f(jl2d((l_scaleWidth)))) - jf(jd(0.5))))))
                     _ = l_width2
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     mut l_height2 := i64(jm_round_1__hD(AnimationFactorySpriteScaleUtil__uget_j2seMath(this), jd2f(jd(jf(jd2f(jl2d((l_scaleHeight)))) - jf(jd(0.5))))))
                     _ = l_height2
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     mut l_multiplesOf16Width := i64(jidiv(l_width2, 16))
                     _ = l_multiplesOf16Width
@@ -137,7 +139,7 @@ fn AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_
                     _ = l_by16Width
                     l_scaleX = jd2f(jd(jf((jd2f(jl2d(l_by16Width)))) / jf(jd2f(jl2d(l_width)))))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     mut l_multiplesOf16Height := i64(jidiv(l_height2, 16))
                     _ = l_multiplesOf16Height
@@ -145,7 +147,7 @@ fn AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_
                     _ = l_by16Height
                     l_scaleY = jd2f(jd(jf((jd2f(jl2d(l_by16Height)))) / jf(jd2f(jl2d(l_height)))))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     if jr_test(jb(l_scaleWidth < l_width)) {
                         l_scaleX = jd2f(jd(jf(l_scaleX) * jf(jd(2.35))))
@@ -155,27 +157,27 @@ fn AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_
                     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 l_scaledImage = jm_createImage2_7__hOODDDDZ(AnimationFactorySpriteScaleUtil__uget_imageScaleUtil(this), AnimationFactorySpriteScaleUtil__uget_imageCache(this), l_image, l_scaleX, jd(1.0), l_scaleY, jd(1.0), 1)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 l_sprite = jm_createSprite_3__hOII__xImage_int_int(l_spriteFactory, l_scaledImage, jr_d2i((jd2f(jd(jf(jd2f(jl2d(l_width))) * jf(l_scaleX))))), jr_d2i((jd2f(jd(jf(jd2f(jl2d(l_height))) * jf(l_scaleY))))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         } else {
             l_scaledImage = jm_addImage_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLUtil(this), l_image)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             l_sprite = jm_createSprite_3__hOII__xImage_int_int(l_spriteFactory, l_scaledImage, l_width, l_height)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_sprite
+        return jr_fret(l_sprite)
 }
 

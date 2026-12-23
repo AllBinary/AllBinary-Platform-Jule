@@ -18,11 +18,11 @@ let mut ChangeColorProcessor__sinit: i64 = i64(0)
 let mut ChangeColorProcessor__sv_instanceC: i64 = i64(0)
 fn ChangeColorProcessor__sget_instanceC(): i64 {
     ChangeColorProcessor__clinit()
-    return ChangeColorProcessor__sv_instanceC
+    return jr_rd(ChangeColorProcessor__sv_instanceC)
 }
 fn ChangeColorProcessor__sset_instanceC(v: i64): i64 {
     ChangeColorProcessor__clinit()
-    ChangeColorProcessor__sv_instanceC = v
+    ChangeColorProcessor__sv_instanceC = jr_rcswap(v, ChangeColorProcessor__sv_instanceC)
     return v
 }
 fn ChangeColorProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ChangeColorProcessor__clinit(): i64 {
     }
     ChangeColorProcessor__sinit = 1
     ModifierBaseProcessor__clinit()
-    ChangeColorProcessor__sv_instanceC = ChangeColorProcessor__new_0()
+    ChangeColorProcessor__sv_instanceC = jr_rcswap(ChangeColorProcessor__new_0(), ChangeColorProcessor__sv_instanceC)
     return 0
 }
 fn ChangeColorProcessor__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ChangeColorProcessor__new_0(): i64 {
     return this
 }
 fn ChangeColorProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ChangeColorProcessor__clinit()
-        return ChangeColorProcessor__sget_instanceC()
+        return jr_fret(ChangeColorProcessor__sget_instanceC())
 }
 fn ChangeColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor(this: i64, p_imageModifierUtil: i64, p_originalImage: i64, p_imageToShow: i64, p_index: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_imageModifierUtil := i64(p_imageModifierUtil)
     _ = l_imageModifierUtil
     mut l_originalImage := i64(p_originalImage)
@@ -71,8 +73,8 @@ fn ChangeColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image
     _ = l_basicColor
         jm_changeColor_4__hOOIO__xImage_Image_int_BasicColor(l_imageModifierUtil, l_originalImage, l_imageToShow, l_index, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

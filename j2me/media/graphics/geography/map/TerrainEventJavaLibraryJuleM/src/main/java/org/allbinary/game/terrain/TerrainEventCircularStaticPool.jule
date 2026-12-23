@@ -19,11 +19,11 @@ let mut TerrainEventCircularStaticPool__sinit: i64 = i64(0)
 let mut TerrainEventCircularStaticPool__sv_instance: i64 = i64(0)
 fn TerrainEventCircularStaticPool__sget_instance(): i64 {
     TerrainEventCircularStaticPool__clinit()
-    return TerrainEventCircularStaticPool__sv_instance
+    return jr_rd(TerrainEventCircularStaticPool__sv_instance)
 }
 fn TerrainEventCircularStaticPool__sset_instance(v: i64): i64 {
     TerrainEventCircularStaticPool__clinit()
-    TerrainEventCircularStaticPool__sv_instance = v
+    TerrainEventCircularStaticPool__sv_instance = jr_rcswap(v, TerrainEventCircularStaticPool__sv_instance)
     return v
 }
 fn TerrainEventCircularStaticPool__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TerrainEventCircularStaticPool__clinit(): i64 {
     }
     TerrainEventCircularStaticPool__sinit = 1
     Object__clinit()
-    TerrainEventCircularStaticPool__sv_instance = TerrainEventCircularStaticPool__new_0()
+    TerrainEventCircularStaticPool__sv_instance = jr_rcswap(TerrainEventCircularStaticPool__new_0(), TerrainEventCircularStaticPool__sv_instance)
     return 0
 }
 fn TerrainEventCircularStaticPool__initFields(this: i64): i64 {
@@ -60,28 +60,31 @@ fn TerrainEventCircularStaticPool__new_0(): i64 {
     return this
 }
 fn TerrainEventCircularStaticPool__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TerrainEventCircularStaticPool__clinit()
-        return TerrainEventCircularStaticPool__sget_instance()
+        return jr_fret(TerrainEventCircularStaticPool__sget_instance())
 }
 fn TerrainEventCircularStaticPool__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_initAllBinaryEventCircularPool_1__hO__xTerrainEventFactory(TerrainEventCircularStaticPool__uget_EVENT_POOL(this), TerrainEventFactory__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TerrainEventCircularStaticPool__m_getNext_1__pO__xBasicTerrainInfo(this: i64, p_basicTerrainInfo: i64): i64 {
+    jr_fenter(0)
     mut l_basicTerrainInfo := i64(p_basicTerrainInfo)
     _ = l_basicTerrainInfo
         mut l_trackingEvent := i64(jm_getNextInstance_0(TerrainEventCircularStaticPool__uget_EVENT_POOL(this)))
         _ = l_trackingEvent
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setBasicTerrainInfoForCircularStaticPool_1__hO__xBasicTerrainInfo(l_trackingEvent, l_basicTerrainInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_trackingEvent
+        return jr_fret(l_trackingEvent)
 }
 

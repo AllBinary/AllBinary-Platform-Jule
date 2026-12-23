@@ -44,6 +44,7 @@ fn CommandCurrentSelectionFormFactory__new_0(): i64 {
     return this
 }
 fn CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO(p_title: i64, p_items: i64, p_rectangle: i64, p_formType: i64, p_border: i64, p_moveForSmallScreen: i64, p_backgroundBasicColor: i64, p_foregroundBasicColor: i64): i64 {
+    jr_fenter(0)
     CommandCurrentSelectionFormFactory__clinit()
     mut l_title := i64(p_title)
     _ = l_title
@@ -65,19 +66,19 @@ fn CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO(p_title: i64, 
             mut l_scrollSelectionForm := i64(CommandCurrentSelectionForm__new_6(l_title, l_items, l_border, l_moveForSmallScreen, l_backgroundBasicColor, l_foregroundBasicColor))
             _ = l_scrollSelectionForm
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_init_2__hOO__xRectangle_FormType(l_scrollSelectionForm, l_rectangle, l_formType)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_scrollSelectionForm
+            return jr_fret(l_scrollSelectionForm)
         } else if jexc == 0 {
-            return ScrollSelectionFormNoneFactory__s_getInstance_0()
+            return jr_fret(ScrollSelectionFormNoneFactory__s_getInstance_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -19,11 +19,11 @@ let mut GeographicMapCellTypeFactory__sinit: i64 = i64(0)
 let mut GeographicMapCellTypeFactory__sv_instance: i64 = i64(0)
 fn GeographicMapCellTypeFactory__sget_instance(): i64 {
     GeographicMapCellTypeFactory__clinit()
-    return GeographicMapCellTypeFactory__sv_instance
+    return jr_rd(GeographicMapCellTypeFactory__sv_instance)
 }
 fn GeographicMapCellTypeFactory__sset_instance(v: i64): i64 {
     GeographicMapCellTypeFactory__clinit()
-    GeographicMapCellTypeFactory__sv_instance = v
+    GeographicMapCellTypeFactory__sv_instance = jr_rcswap(v, GeographicMapCellTypeFactory__sv_instance)
     return v
 }
 fn GeographicMapCellTypeFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GeographicMapCellTypeFactory__clinit(): i64 {
     }
     GeographicMapCellTypeFactory__sinit = 1
     Object__clinit()
-    GeographicMapCellTypeFactory__sv_instance = GeographicMapCellTypeFactory__new_0()
+    GeographicMapCellTypeFactory__sv_instance = jr_rcswap(GeographicMapCellTypeFactory__new_0(), GeographicMapCellTypeFactory__sv_instance)
     return 0
 }
 fn GeographicMapCellTypeFactory__initFields(this: i64): i64 {
@@ -64,45 +64,52 @@ fn GeographicMapCellTypeFactory__new_0(): i64 {
     return this
 }
 fn GeographicMapCellTypeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GeographicMapCellTypeFactory__clinit()
-        return GeographicMapCellTypeFactory__sget_instance()
+        return jr_fret(GeographicMapCellTypeFactory__sget_instance())
 }
 fn GeographicMapCellTypeFactory__m_get_1__pI(this: i64, p_type: i64): i64 {
+    jr_fenter(0)
     mut l_type := i64(p_type)
     _ = l_type
-        return jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this), l_type)
+        return jr_fret(jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this), l_type))
 }
 fn GeographicMapCellTypeFactory__m_getGeographicMapCellTypeArray_0(this: i64): i64 {
-        return GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this)
+    jr_fenter(0)
+        return jr_fret(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this))
 }
 fn GeographicMapCellTypeFactory__m_getStartType_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapCellTypeFactory__m_getEndType_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapCellTypeFactory__m_getEmptyType_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType(this: i64, p_cellType: i64): i64 {
+    jr_fenterP(0)
     mut l_cellType := i64(p_cellType)
     _ = l_cellType
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

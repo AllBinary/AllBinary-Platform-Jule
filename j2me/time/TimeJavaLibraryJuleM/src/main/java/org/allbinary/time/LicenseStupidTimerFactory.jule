@@ -18,11 +18,11 @@ let mut LicenseStupidTimerFactory__sinit: i64 = i64(0)
 let mut LicenseStupidTimerFactory__sv_instance: i64 = i64(0)
 fn LicenseStupidTimerFactory__sget_instance(): i64 {
     LicenseStupidTimerFactory__clinit()
-    return LicenseStupidTimerFactory__sv_instance
+    return jr_rd(LicenseStupidTimerFactory__sv_instance)
 }
 fn LicenseStupidTimerFactory__sset_instance(v: i64): i64 {
     LicenseStupidTimerFactory__clinit()
-    LicenseStupidTimerFactory__sv_instance = v
+    LicenseStupidTimerFactory__sv_instance = jr_rcswap(v, LicenseStupidTimerFactory__sv_instance)
     return v
 }
 fn LicenseStupidTimerFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LicenseStupidTimerFactory__clinit(): i64 {
     }
     LicenseStupidTimerFactory__sinit = 1
     Object__clinit()
-    LicenseStupidTimerFactory__sv_instance = StupidTimer__new_0()
+    LicenseStupidTimerFactory__sv_instance = jr_rcswap(StupidTimer__new_0(), LicenseStupidTimerFactory__sv_instance)
     return 0
 }
 fn LicenseStupidTimerFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn LicenseStupidTimerFactory__new_0(): i64 {
     return this
 }
 fn LicenseStupidTimerFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LicenseStupidTimerFactory__clinit()
-        return LicenseStupidTimerFactory__sget_instance()
+        return jr_fret(LicenseStupidTimerFactory__sget_instance())
 }
 

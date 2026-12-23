@@ -15,6 +15,7 @@
 
 // jclass AllBinaryTiledLayer extends Layer implements NamedInterface PaintableInterface
 // jfield AllBinaryTiledLayer cellWidth cellHeight halfWidth halfHeight halfCellWidth halfCellHeight dataId
+// jprim AllBinaryTiledLayer cellWidth cellHeight halfWidth halfHeight halfCellWidth halfCellHeight
 let mut AllBinaryTiledLayer__sinit: i64 = i64(0)
 fn AllBinaryTiledLayer__clinit(): i64 {
     if (AllBinaryTiledLayer__sinit != 0) {
@@ -81,82 +82,83 @@ fn AllBinaryTiledLayer__new_5(p_dataId: i64, p_width: i64, p_height: i64, p_cell
     return this
 }
 fn AllBinaryTiledLayer__m_setCells_1__pA__xintAA(this: i64, p_mapTwoDArray: i64): i64 {
+    jr_fenterP(1)
     mut l_mapTwoDArray := i64(p_mapTwoDArray)
     _ = l_mapTwoDArray
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Start: r: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jr_alen(l_mapTwoDArray))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" c: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jr_alen(jr_aget(l_mapTwoDArray, 0)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" rows: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getRows_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" columns: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getColumns_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(AllBinaryTiledLayer__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("setCells"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_rows := i64(jm_getRows_0(this))
         _ = l_rows
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_columns := i64(jm_getColumns_0(this))
         _ = l_columns
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_col := i64(0)
         _ = l_col
-            mut jfirst_N70312 := true
-_ = jfirst_N70312
+            mut jfirst_N70315 := true
+_ = jfirst_N70315
             for {
-                if (!jfirst_N70312) {
+                if (!jfirst_N70315) {
                     l_col = ji(l_col + 1)
                 }
-                jfirst_N70312 = false
+                jfirst_N70315 = false
                 if (!jr_test(jb(l_col < l_columns))) {
                     break
                 }
             {
                 mut l_row := i64(0)
             _ = l_row
-                mut jfirst_N70320 := true
-_ = jfirst_N70320
+                mut jfirst_N70323 := true
+_ = jfirst_N70323
                 for {
-                    if (!jfirst_N70320) {
+                    if (!jfirst_N70323) {
                         l_row = ji(l_row + 1)
                     }
-                    jfirst_N70320 = false
+                    jfirst_N70323 = false
                     if (!jr_test(jb(l_row < l_rows))) {
                         break
                     }
@@ -172,11 +174,12 @@ _ = jfirst_N70320
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int(this: i64, p_mapTwoDArray: i64, p_fromTileId: i64, p_toTileId: i64): i64 {
+    jr_fenterP(0)
     mut l_mapTwoDArray := i64(p_mapTwoDArray)
     _ = l_mapTwoDArray
     mut l_fromTileId := i64(p_fromTileId)
@@ -186,36 +189,36 @@ fn AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int(this: i64, p_mapTw
         mut l_rows := i64(jm_getRows_0(this))
         _ = l_rows
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_columns := i64(jm_getColumns_0(this))
         _ = l_columns
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_col := i64(0)
         _ = l_col
-            mut jfirst_N70689 := true
-_ = jfirst_N70689
+            mut jfirst_N70692 := true
+_ = jfirst_N70692
             for {
-                if (!jfirst_N70689) {
+                if (!jfirst_N70692) {
                     l_col = ji(l_col + 1)
                 }
-                jfirst_N70689 = false
+                jfirst_N70692 = false
                 if (!jr_test(jb(l_col < l_columns))) {
                     break
                 }
             {
                 mut l_row := i64(0)
             _ = l_row
-                mut jfirst_N70697 := true
-_ = jfirst_N70697
+                mut jfirst_N70700 := true
+_ = jfirst_N70700
                 for {
-                    if (!jfirst_N70697) {
+                    if (!jfirst_N70700) {
                         l_row = ji(l_row + 1)
                     }
-                    jfirst_N70697 = false
+                    jfirst_N70700 = false
                     if (!jr_test(jb(l_row < l_rows))) {
                         break
                     }
@@ -240,93 +243,112 @@ _ = jfirst_N70697
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryTiledLayer__m_getName_0(this: i64): i64 {
-        return jr_classNameOf(this)
+    jr_fenter(0)
+        return jr_fret(jr_classNameOf(this))
 }
 fn AllBinaryTiledLayer__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryTiledLayer__m_paintThreed_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryTiledLayer__m_getX2_0(this: i64): i64 {
-        return ji(AllBinaryTiledLayer__uget_x(this) + jm_getWidth_0(this))
+    jr_fenterP(0)
+        return jr_fretP(ji(AllBinaryTiledLayer__uget_x(this) + jm_getWidth_0(this)))
 }
 fn AllBinaryTiledLayer__m_getY2_0(this: i64): i64 {
-        return ji(AllBinaryTiledLayer__uget_y(this) + jm_getHeight_0(this))
+    jr_fenterP(0)
+        return jr_fretP(ji(AllBinaryTiledLayer__uget_y(this) + jm_getHeight_0(this)))
 }
 fn AllBinaryTiledLayer__m_getZ2_0(this: i64): i64 {
-        return ji((jladd(AllBinaryTiledLayer__uget_z(this), jm_getDepth_0(this))))
+    jr_fenterP(0)
+        return jr_fretP(ji((jladd(AllBinaryTiledLayer__uget_z(this), jm_getDepth_0(this)))))
 }
 fn AllBinaryTiledLayer__m_getCellWidth_0(this: i64): i64 {
-        return AllBinaryTiledLayer__uget_cellWidth(this)
+    jr_fenterP(0)
+        return jr_fretP(AllBinaryTiledLayer__uget_cellWidth(this))
 }
 fn AllBinaryTiledLayer__m_getCellHeight_0(this: i64): i64 {
-        return AllBinaryTiledLayer__uget_cellHeight(this)
+    jr_fenterP(0)
+        return jr_fretP(AllBinaryTiledLayer__uget_cellHeight(this))
 }
 fn AllBinaryTiledLayer__m_getCell_2__pII(this: i64, p_col: i64, p_row: i64): i64 {
+    jr_fenterP(0)
     mut l_col := i64(p_col)
     _ = l_col
     mut l_row := i64(p_row)
     _ = l_row
-        return (-1)
+        return jr_fretP((-1))
 }
 fn AllBinaryTiledLayer__m_getColumns_0(this: i64): i64 {
-        return (-1)
+    jr_fenterP(0)
+        return jr_fretP((-1))
 }
 fn AllBinaryTiledLayer__m_getRows_0(this: i64): i64 {
-        return (-1)
+    jr_fenterP(0)
+        return jr_fretP((-1))
 }
 fn AllBinaryTiledLayer__m_setCell_3__pIII(this: i64, p_col: i64, p_row: i64, p_tileIndex: i64): i64 {
+    jr_fenterP(0)
     mut l_col := i64(p_col)
     _ = l_col
     mut l_row := i64(p_row)
     _ = l_row
     mut l_tileIndex := i64(p_tileIndex)
     _ = l_tileIndex
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryTiledLayer__m_getHalfWidth_0(this: i64): i64 {
-        return AllBinaryTiledLayer__uget_halfWidth(this)
+    jr_fenterP(0)
+        return jr_fretP(AllBinaryTiledLayer__uget_halfWidth(this))
 }
 fn AllBinaryTiledLayer__m_getHalfHeight_0(this: i64): i64 {
-        return AllBinaryTiledLayer__uget_halfHeight(this)
+    jr_fenterP(0)
+        return jr_fretP(AllBinaryTiledLayer__uget_halfHeight(this))
 }
 fn AllBinaryTiledLayer__m_getDataId_0(this: i64): i64 {
-        return AllBinaryTiledLayer__uget_dataId(this)
+    jr_fenter(0)
+        return jr_fret(AllBinaryTiledLayer__uget_dataId(this))
 }
 fn AllBinaryTiledLayer__m_getHalfCellWidth_0(this: i64): i64 {
-        return AllBinaryTiledLayer__uget_halfCellWidth(this)
+    jr_fenterP(0)
+        return jr_fretP(AllBinaryTiledLayer__uget_halfCellWidth(this))
 }
 fn AllBinaryTiledLayer__m_getHalfCellHeight_0(this: i64): i64 {
-        return AllBinaryTiledLayer__uget_halfCellHeight(this)
+    jr_fenterP(0)
+        return jr_fretP(AllBinaryTiledLayer__uget_halfCellHeight(this))
 }
 fn AllBinaryTiledLayer__m_isOnTileLayer_2__pII(this: i64, p_column: i64, p_row: i64): i64 {
+    jr_fenterP(0)
     mut l_column := i64(p_column)
     _ = l_column
     mut l_row := i64(p_row)
     _ = l_row
         if jr_test(jb(jt(jb(jt(jb(jt(jb(jm_getColumns_0(this) > l_column)) && jt(jb(jm_getRows_0(this) > l_row)))) && jt(jb(l_row >= 0)))) && jt(jb(l_column >= 0)))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryTiledLayer__m_getAnimatedTile_1__pI(this: i64, p_animationTileIndex: i64): i64 {
+    jr_fenterP(0)
     mut l_animationTileIndex := i64(p_animationTileIndex)
     _ = l_animationTileIndex
-        return l_animationTileIndex
+        return jr_fretP(l_animationTileIndex)
 }
 

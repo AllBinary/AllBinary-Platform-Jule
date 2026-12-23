@@ -15,6 +15,7 @@
 
 // jclass RotationAnimationFactory extends Object implements AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 // jfield RotationAnimationFactory totalAngle angleIncrement
+// jprim RotationAnimationFactory totalAngle angleIncrement
 let mut RotationAnimationFactory__sinit: i64 = i64(0)
 fn RotationAnimationFactory__clinit(): i64 {
     if (RotationAnimationFactory__sinit != 0) {
@@ -28,13 +29,14 @@ fn RotationAnimationFactory__initFields(this: i64): i64 {
     return 0
 }
 fn RotationAnimationFactory__s_createFactory_0(): i64 {
+    jr_fenter(0)
     RotationAnimationFactory__clinit()
         mut l_totalAngle := i64(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()))
         _ = l_totalAngle
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return RotationAnimationFactory__new_2(l_totalAngle, jr_i16((jidiv(l_totalAngle, jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0())))))
+        return jr_fret(RotationAnimationFactory__new_2(l_totalAngle, jr_i16((jidiv(l_totalAngle, jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0()))))))
 }
 fn RotationAnimationFactory__init_2(this: i64, p_totalAngle: i64, p_angleIncrement: i64): i64 {
     mut l_totalAngle := i64(p_totalAngle)
@@ -61,18 +63,21 @@ fn RotationAnimationFactory__new_2(p_totalAngle: i64, p_angleIncrement: i64): i6
     return this
 }
 fn RotationAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
-        return NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement(this)), RotationAnimationFactory__uget_totalAngle(this), AnimationBehavior__s_getInstance_0())
+        return jr_fret(NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement(this)), RotationAnimationFactory__uget_totalAngle(this), AnimationBehavior__s_getInstance_0()))
 }
 fn RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation(this: i64, p_animationInterface: i64): i64 {
+    jr_fenter(0)
     mut l_animationInterface := i64(p_animationInterface)
     _ = l_animationInterface
-        return NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement(this)), RotationAnimationFactory__uget_totalAngle(this), AnimationBehavior__s_getInstance_0())
+        return jr_fret(NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement(this)), RotationAnimationFactory__uget_totalAngle(this), AnimationBehavior__s_getInstance_0()))
 }
 fn RotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
-    return 0
+    return jr_fretP(0)
 }
 

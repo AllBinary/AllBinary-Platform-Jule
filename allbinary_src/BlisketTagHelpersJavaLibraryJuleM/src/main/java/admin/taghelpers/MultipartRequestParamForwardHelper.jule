@@ -68,6 +68,7 @@ fn MultipartRequestParamForwardHelper__new_5(p_parentHelperTag: i64, p_page: i64
     return this
 }
 fn MultipartRequestParamForwardHelper__m_forward_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             if jr_test(jm_shouldForward_0(this)) {
                 mut l_params := i64(jm_getParams_0(this))
@@ -75,7 +76,7 @@ fn MultipartRequestParamForwardHelper__m_forward_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -105,28 +106,29 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(MultipartRequestParamForwardHelper__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("forward()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultipartRequestParamForwardHelper__m_getParams_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_AMP := i64(jgetf_AMPERSAND(l_commonSeps))
         _ = l_AMP
@@ -137,28 +139,28 @@ fn MultipartRequestParamForwardHelper__m_getParams_0(this: i64): i64 {
         mut l_hashMap := i64(jm_getRequestHashMap_0(MultipartRequestParamForwardHelper__uget_requestMapInterface(this)))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(MultipartRequestParamForwardHelper__uget_paramVector(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71807 := true
-_ = jfirst_N71807
+            mut jfirst_N71813 := true
+_ = jfirst_N71813
             for {
-                if (!jfirst_N71807) {
+                if (!jfirst_N71813) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71807 = false
+                jfirst_N71813 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -198,27 +200,28 @@ _ = jfirst_N71807
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn MultipartRequestParamForwardHelper__m_shouldForward_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_hashMap := i64(jm_getRequestHashMap_0(MultipartRequestParamForwardHelper__uget_requestMapInterface(this)))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_requestCommand := i64(jm_get_1__hS(l_hashMap, GLOBALS2__sget_ADMINCOMMAND()))
         _ = l_requestCommand
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), MultipartRequestParamForwardHelper__uget_command(this))) || jt((jb(jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_requestCommand))) && jt(jb(jm_compareTo_1__hS(MultipartRequestParamForwardHelper__uget_command(this), l_requestCommand) == 0))))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 

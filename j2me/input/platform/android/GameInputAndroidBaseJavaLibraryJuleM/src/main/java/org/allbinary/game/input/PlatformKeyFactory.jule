@@ -7,11 +7,11 @@ let mut PlatformKeyFactory__sinit: i64 = i64(0)
 let mut PlatformKeyFactory__sv_instance: i64 = i64(0)
 fn PlatformKeyFactory__sget_instance(): i64 {
     PlatformKeyFactory__clinit()
-    return PlatformKeyFactory__sv_instance
+    return jr_rd(PlatformKeyFactory__sv_instance)
 }
 fn PlatformKeyFactory__sset_instance(v: i64): i64 {
     PlatformKeyFactory__clinit()
-    PlatformKeyFactory__sv_instance = v
+    PlatformKeyFactory__sv_instance = jr_rcswap(v, PlatformKeyFactory__sv_instance)
     return v
 }
 fn PlatformKeyFactory__clinit(): i64 {
@@ -20,7 +20,7 @@ fn PlatformKeyFactory__clinit(): i64 {
     }
     PlatformKeyFactory__sinit = 1
     Object__clinit()
-    PlatformKeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    PlatformKeyFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), PlatformKeyFactory__sv_instance)
     return 0
 }
 fn PlatformKeyFactory__initFields(this: i64): i64 {
@@ -48,61 +48,71 @@ fn PlatformKeyFactory__new_0(): i64 {
     return this
 }
 fn PlatformKeyFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PlatformKeyFactory__clinit()
         if jr_test(jb(PlatformKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             PlatformKeyFactory__sset_instance(PlatformKeyFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PlatformKeyFactory__sget_instance()
+        return jr_fret(PlatformKeyFactory__sget_instance())
 }
 fn PlatformKeyFactory__m_getString_1__pI(this: i64, p_keyCode: i64): i64 {
+    jr_fenter(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
-        return AndroidGameKey__s_getString_1__hI(l_keyCode)
+        return jr_fret(AndroidGameKey__s_getString_1__hI(l_keyCode))
 }
 fn PlatformKeyFactory__m_isSubmission_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
-        return jm_isSubmission_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input)
+        return jr_fretP(jm_isSubmission_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input))
 }
 fn PlatformKeyFactory__m_isDelete_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
-        return jm_isDelete_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input)
+        return jr_fretP(jm_isDelete_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input))
 }
 fn PlatformKeyFactory__m_isBackSpace_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
-        return jm_isBackSpace_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input)
+        return jr_fretP(jm_isBackSpace_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input))
 }
 fn PlatformKeyFactory__m_isLeft_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
-        return jm_isLeft_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input)
+        return jr_fretP(jm_isLeft_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input))
 }
 fn PlatformKeyFactory__m_isRight_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
-        return jm_isRight_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input)
+        return jr_fretP(jm_isRight_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input))
 }
 fn PlatformKeyFactory__m_isUp_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
-        return jm_isUp_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input)
+        return jr_fretP(jm_isUp_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input))
 }
 fn PlatformKeyFactory__m_isDown_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
-        return jm_isDown_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input)
+        return jr_fretP(jm_isDown_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input))
 }
 fn PlatformKeyFactory__m_isEnter_1__pO__xInput(this: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_input := i64(p_input)
     _ = l_input
-        return jm_isEnter_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input)
+        return jr_fretP(jm_isEnter_1__hO__xInput(PlatformKeyFactory__uget_androidKeyFactory(this), l_input))
 }
 

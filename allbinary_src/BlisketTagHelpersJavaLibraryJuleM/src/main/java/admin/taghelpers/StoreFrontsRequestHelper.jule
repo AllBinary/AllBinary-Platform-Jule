@@ -75,17 +75,19 @@ fn StoreFrontsRequestHelper__new_2(p_hashMap: i64, p_pageContext: i64): i64 {
     return this
 }
 fn StoreFrontsRequestHelper__m_getFormData_0(this: i64): i64 {
+    jr_fenterP(0)
         StoreFrontsRequestHelper__uset_storeName(this, jm_getStoreName_0(StoreFrontsRequestHelper__uget_weblisketSession(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StoreFrontsRequestHelper__uset_modifyingStoreFrontInterface(this, StoreFront__new_1(StoreFrontsRequestHelper__uget_request(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFrontsRequestHelper__m_update_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jr_str("Updated Successfully"))
             _ = l_success
@@ -107,7 +109,7 @@ fn StoreFrontsRequestHelper__m_update_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -118,135 +120,137 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__m_sendStoreCreatedEmails_0(this: i64): i64 {
+    jr_fenterP(1)
         mut l_storeManagerEmailSubject := i64(jr_concat(jr_str("Store Manager Nofification For Store: "), jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this))))
         _ = l_storeManagerEmailSubject
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminEmailSubject := i64(jr_concat(jr_str("Admin Notification For Store: "), jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this))))
         _ = l_adminEmailSubject
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Store Created: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\x0a\x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Click here for the Admin Interface:\x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getCurrentHomeHostName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("/admin/login.jsp\x0a\x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Goto Your Store:\x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getCurrentHomeHostName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("/index.jsp"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\x0a\x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("UserName: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getUserName_0(StoreFrontsRequestHelper__uget_weblisketSession(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminEmailTextBody := i64(jm_toString_0(l_stringBuffer))
         _ = l_adminEmailTextBody
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminBasicEmailInfo := i64(AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody))
         _ = l_adminBasicEmailInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_storeAdminBasicEmailInfo := i64(StoreEmailInfo__new_3(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this), l_storeManagerEmailSubject, l_adminEmailTextBody))
         _ = l_storeAdminBasicEmailInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_storeAdminEmailInfo := i64(EmailInfo__new_1(l_storeAdminBasicEmailInfo))
         _ = l_storeAdminEmailInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminEmailInfo := i64(EmailInfo__new_1(l_adminBasicEmailInfo))
         _ = l_adminEmailInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminUserEmailEventHandler := i64(jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), StoreFrontsRequestHelper__uget_abeClientInformation(this), UserEmailEventNameData__sget_STORECREATED()))
         _ = l_adminUserEmailEventHandler
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_storeAdminUserEmailEventHandler := i64(jm_getInstance_3__hUOO(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(), UserEmailEventNameData__sget_STORECREATED(), StoreFrontsRequestHelper__uget_abeClientInformation(this), StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         _ = l_storeAdminUserEmailEventHandler
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_receiveEmailInfo_2__hUO(l_storeAdminUserEmailEventHandler, UserEmailEventNameData__sget_STORECREATED(), l_storeAdminEmailInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_STORECREATED(), l_adminEmailInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StoreFrontsRequestHelper__m_install_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -285,7 +289,7 @@ fn StoreFrontsRequestHelper__m_install_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -296,20 +300,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings(this)), this, jr_str("install()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__m_insert_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jr_str("Added Successfully"))
             _ = l_success
@@ -331,7 +336,7 @@ fn StoreFrontsRequestHelper__m_insert_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -342,20 +347,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings(this)), this, jr_str("insert()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__m_delete_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jr_str("Delete Successfully"))
             _ = l_success
@@ -372,7 +378,7 @@ fn StoreFrontsRequestHelper__m_delete_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -383,17 +389,17 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings(this)), this, jr_str("delete()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

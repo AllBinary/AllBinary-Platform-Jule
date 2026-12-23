@@ -18,11 +18,11 @@ let mut DynamicObjectData__sinit: i64 = i64(0)
 let mut DynamicObjectData__sv_NAME: i64 = i64(0)
 fn DynamicObjectData__sget_NAME(): i64 {
     DynamicObjectData__clinit()
-    return DynamicObjectData__sv_NAME
+    return jr_rd(DynamicObjectData__sv_NAME)
 }
 fn DynamicObjectData__sset_NAME(v: i64): i64 {
     DynamicObjectData__clinit()
-    DynamicObjectData__sv_NAME = v
+    DynamicObjectData__sv_NAME = jr_rcswap(v, DynamicObjectData__sv_NAME)
     return v
 }
 fn DynamicObjectData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn DynamicObjectData__clinit(): i64 {
     }
     DynamicObjectData__sinit = 1
     Object__clinit()
-    DynamicObjectData__sv_NAME = jr_str("DYNAMICCOMPONENT_NAME")
+    DynamicObjectData__sv_NAME = jr_rcswap(jr_str("DYNAMICCOMPONENT_NAME"), DynamicObjectData__sv_NAME)
     return 0
 }
 fn DynamicObjectData__initFields(this: i64): i64 {

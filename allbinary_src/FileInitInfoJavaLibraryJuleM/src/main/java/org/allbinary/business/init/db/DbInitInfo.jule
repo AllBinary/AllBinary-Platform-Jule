@@ -15,6 +15,7 @@
 
 // jclass DbInitInfo extends DbConnectionInfo
 // jfield DbInitInfo commonStrings directory httpData GET_URL PACKAGE initFileName hasRead
+// jprim DbInitInfo hasRead
 let mut DbInitInfo__sinit: i64 = i64(0)
 fn DbInitInfo__clinit(): i64 {
     if (DbInitInfo__sinit != 0) {
@@ -86,36 +87,38 @@ fn DbInitInfo__new_2(p_initFileName: i64, p_read: i64): i64 {
     return this
 }
 fn DbInitInfo__m_getUrl_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_url := i64(DbConnectionInfo__m_getUrl_0(this))
         _ = l_url
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
             PreLogUtil__s_put_3__hSOS(jr_concat(jgetf_URL_LABEL(DbInitInfo__uget_httpData(this)), l_url), this, DbInitInfo__uget_GET_URL(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_url
+        return jr_fret(l_url)
 }
 fn DbInitInfo__m_write_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_PATH := i64(AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         _ = l_PATH
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_create_1__hO__xAbPath(DbInitInfo__uget_directory(this), l_PATH)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_FILEABPATH := i64(AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), DbInitInfo__uget_initFileName(this)))
         _ = l_FILEABPATH
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             mut l_newFile := i64(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
@@ -223,23 +226,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str("Failed Write: "), jm_toString_0(l_FILEABPATH)), this, jr_str("write"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DbInitInfo__m_load_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_FILEABPATH := i64(AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), DbInitInfo__uget_initFileName(this)))
         _ = l_FILEABPATH
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             mut l_file := i64(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
@@ -368,25 +372,27 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str("Failed Loading: "), jm_toString_0(l_FILEABPATH)), this, jgetf_LOAD(DbInitInfo__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DbInitInfo__m_setHasRead_1__pZ(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         DbInitInfo__uset_hasRead(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn DbInitInfo__m_updateIfNeeded_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             if jr_test(jnot(DbInitInfo__uget_hasRead(this))) {
                 DbInitInfo__uset_hasRead(this, 1)
@@ -407,76 +413,82 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(DbInitInfo__uget_commonStrings(this)), this, jr_str("updateIfNeeded"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DbInitInfo__m_getName_0(this: i64): i64 {
+    jr_fenter(0)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
             PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Name: "), DbConnectionInfo__m_getName_0(this)), this, jr_str("getName"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getName_0(this)
+        return jr_fret(DbConnectionInfo__m_getName_0(this))
 }
 fn DbInitInfo__m_getUserName_0(this: i64): i64 {
+    jr_fenter(0)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
             PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Name: "), DbConnectionInfo__m_getUserName_0(this)), this, jr_str("getUserName"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getUserName_0(this)
+        return jr_fret(DbConnectionInfo__m_getUserName_0(this))
 }
 fn DbInitInfo__m_getPassword_0(this: i64): i64 {
+    jr_fenter(0)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getPassword_0(this)
+        return jr_fret(DbConnectionInfo__m_getPassword_0(this))
 }
 fn DbInitInfo__m_getSchema_0(this: i64): i64 {
+    jr_fenter(0)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getSchema_0(this)
+        return jr_fret(DbConnectionInfo__m_getSchema_0(this))
 }
 fn DbInitInfo__m_getServer_0(this: i64): i64 {
+    jr_fenter(0)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getServer_0(this)
+        return jr_fret(DbConnectionInfo__m_getServer_0(this))
 }
 fn DbInitInfo__m_getPort_0(this: i64): i64 {
+    jr_fenter(0)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getPort_0(this)
+        return jr_fret(DbConnectionInfo__m_getPort_0(this))
 }
 

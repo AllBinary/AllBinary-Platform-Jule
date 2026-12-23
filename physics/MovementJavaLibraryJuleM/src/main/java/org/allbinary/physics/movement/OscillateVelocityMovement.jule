@@ -15,6 +15,7 @@
 
 // jclass OscillateVelocityMovement extends BasicConstantVelocityMovement
 // jfield OscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
+// jprim OscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
 let mut OscillateVelocityMovement__sinit: i64 = i64(0)
 fn OscillateVelocityMovement__clinit(): i64 {
     if (OscillateVelocityMovement__sinit != 0) {
@@ -54,11 +55,12 @@ fn OscillateVelocityMovement__new_3(p_speedBasicDecimal: i64, p_oscillateMin: i6
     return this
 }
 fn OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer(this: i64, p_layer: i64): i64 {
+    jr_fenterP(0)
     mut l_layer := i64(p_layer)
     _ = l_layer
         BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer(this, l_layer)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(OscillateVelocityMovement__uget_oscillate(this) < OscillateVelocityMovement__uget_oscillateMin(this))) {
             OscillateVelocityMovement__uset_oscillatePositive(this, 1)
@@ -66,24 +68,24 @@ fn OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer(this: i64, p_
             OscillateVelocityMovement__uset_oscillatePositive(this, 0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(OscillateVelocityMovement__uget_oscillatePositive(this)) {
             OscillateVelocityMovement__uset_oscillate(this, ji(OscillateVelocityMovement__uget_oscillate(this) + 1))
             jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 2000)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             OscillateVelocityMovement__uset_oscillate(this, ji(OscillateVelocityMovement__uget_oscillate(this) - 1))
             jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 2000)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

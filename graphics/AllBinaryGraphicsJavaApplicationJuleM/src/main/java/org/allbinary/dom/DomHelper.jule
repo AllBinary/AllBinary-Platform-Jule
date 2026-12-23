@@ -19,11 +19,11 @@ let mut DomHelper__sinit: i64 = i64(0)
 let mut DomHelper__sv_instance: i64 = i64(0)
 fn DomHelper__sget_instance(): i64 {
     DomHelper__clinit()
-    return DomHelper__sv_instance
+    return jr_rd(DomHelper__sv_instance)
 }
 fn DomHelper__sset_instance(v: i64): i64 {
     DomHelper__clinit()
-    DomHelper__sv_instance = v
+    DomHelper__sv_instance = jr_rcswap(v, DomHelper__sv_instance)
     return v
 }
 fn DomHelper__clinit(): i64 {
@@ -32,7 +32,7 @@ fn DomHelper__clinit(): i64 {
     }
     DomHelper__sinit = 1
     Object__clinit()
-    DomHelper__sv_instance = DomHelper__new_0()
+    DomHelper__sv_instance = jr_rcswap(DomHelper__new_0(), DomHelper__sv_instance)
     return 0
 }
 fn DomHelper__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn DomHelper__initFields(this: i64): i64 {
     return 0
 }
 fn DomHelper__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DomHelper__clinit()
-        return DomHelper__sget_instance()
+        return jr_fret(DomHelper__sget_instance())
 }
 fn DomHelper__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn DomHelper__new_0(): i64 {
     return this
 }
 fn DomHelper__m_createDocument_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_factory := i64(DocumentBuilderFactory__s_newInstance_0())
             _ = l_factory
@@ -81,20 +83,21 @@ fn DomHelper__m_createDocument_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_document
+            return jr_fret(l_document)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_createDocument_1__pO__xFile(this: i64, p_xmlFile: i64): i64 {
+    jr_fenter(0)
     mut l_xmlFile := i64(p_xmlFile)
     _ = l_xmlFile
         for {
@@ -113,7 +116,7 @@ fn DomHelper__m_createDocument_1__pO__xFile(this: i64, p_xmlFile: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_document
+            return jr_fret(l_document)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -121,15 +124,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_toString_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         for {
@@ -167,7 +171,7 @@ _ = jret_N72098
 if (jexc != 0) {
     break
     }
-return jret_N72098
+return jr_fret(jret_N72098)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -175,15 +179,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_save_2__pOO__xFile_Document(this: i64, p_file: i64, p_document: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_document := i64(p_document)
@@ -225,15 +230,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DomHelper__m_getChildNodeList_2__pSO__xString_NodeList(this: i64, p_nodeName: i64, p_nodeList: i64): i64 {
+    jr_fenter(0)
     mut l_nodeName := i64(p_nodeName)
     _ = l_nodeName
     mut l_nodeList := i64(p_nodeList)
@@ -241,7 +247,7 @@ fn DomHelper__m_getChildNodeList_2__pSO__xString_NodeList(this: i64, p_nodeName:
         mut l_numberOfNodes := i64(jm_getLength_0(l_nodeList))
         _ = l_numberOfNodes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -262,7 +268,7 @@ _ = jfirst_N72639
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) {
-                return jm_getChildNodes_0(l_node)
+                return jr_fret(jm_getChildNodes_0(l_node))
             }
             if (jexc != 0) {
     break
@@ -270,15 +276,16 @@ _ = jfirst_N72639
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(l_nodeName, jr_str(" Node Not Found"))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList(this: i64, p_nodeName: i64, p_nodeList: i64): i64 {
+    jr_fenter(0)
     mut l_nodeName := i64(p_nodeName)
     _ = l_nodeName
     mut l_nodeList := i64(p_nodeList)
@@ -286,17 +293,17 @@ fn DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList(this: i64, 
         mut l_list := i64(BasicArrayListD__new_0())
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_childNodeList := i64(jm_getChildNodeList_2__hSO__xString_NodeList(this, l_nodeName, l_nodeList))
         _ = l_childNodeList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_numberOfChildren := i64(jm_getLength_0(l_childNodeList))
         _ = l_numberOfChildren
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -328,22 +335,23 @@ _ = jfirst_N73103
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 fn DomHelper__m_getWithoutTextNodes_1__pO__xNodeList(this: i64, p_nodeList: i64): i64 {
+    jr_fenter(0)
     mut l_nodeList := i64(p_nodeList)
     _ = l_nodeList
         mut l_list := i64(BasicArrayListD__new_0())
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_numberOfChildren := i64(jm_getLength_0(l_nodeList))
         _ = l_numberOfChildren
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -375,11 +383,12 @@ _ = jfirst_N73487
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 fn DomHelper__m_searchNodeList_2__pSO__xString_NodeList(this: i64, p_nodeName: i64, p_nodeList: i64): i64 {
+    jr_fenter(0)
     mut l_nodeName := i64(p_nodeName)
     _ = l_nodeName
     mut l_nodeList := i64(p_nodeList)
@@ -387,7 +396,7 @@ fn DomHelper__m_searchNodeList_2__pSO__xString_NodeList(this: i64, p_nodeName: i
         mut l_numberOfNodes := i64(jm_getLength_0(l_nodeList))
         _ = l_numberOfNodes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -412,7 +421,7 @@ _ = jfirst_N73815
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) {
-                return l_node
+                return jr_fret(l_node)
             }
             if (jexc != 0) {
     break
@@ -420,15 +429,16 @@ _ = jfirst_N73815
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(l_nodeName, jr_str(" Node Not Found in search"))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList(this: i64, p_nodeName: i64, p_nodeList: i64): i64 {
+    jr_fenter(0)
     mut l_nodeName := i64(p_nodeName)
     _ = l_nodeName
     mut l_nodeList := i64(p_nodeList)
@@ -436,7 +446,7 @@ fn DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList(this: i64, p_nodeN
         mut l_numberOfNodes := i64(jm_size_0(l_nodeList))
         _ = l_numberOfNodes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -461,7 +471,7 @@ _ = jfirst_N74233
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) {
-                return l_node
+                return jr_fret(l_node)
             }
             if (jexc != 0) {
     break
@@ -469,12 +479,12 @@ _ = jfirst_N74233
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(l_nodeName, jr_str(" Node Not Found in search"))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

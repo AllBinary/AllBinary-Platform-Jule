@@ -18,11 +18,11 @@ let mut LicenseUtil__sinit: i64 = i64(0)
 let mut LicenseUtil__sv_instance: i64 = i64(0)
 fn LicenseUtil__sget_instance(): i64 {
     LicenseUtil__clinit()
-    return LicenseUtil__sv_instance
+    return jr_rd(LicenseUtil__sv_instance)
 }
 fn LicenseUtil__sset_instance(v: i64): i64 {
     LicenseUtil__clinit()
-    LicenseUtil__sv_instance = v
+    LicenseUtil__sv_instance = jr_rcswap(v, LicenseUtil__sv_instance)
     return v
 }
 fn LicenseUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LicenseUtil__clinit(): i64 {
     }
     LicenseUtil__sinit = 1
     Object__clinit()
-    LicenseUtil__sv_instance = LicenseUtil__new_0()
+    LicenseUtil__sv_instance = jr_rcswap(LicenseUtil__new_0(), LicenseUtil__sv_instance)
     return 0
 }
 fn LicenseUtil__initFields(this: i64): i64 {
@@ -55,23 +55,28 @@ fn LicenseUtil__new_0(): i64 {
     return this
 }
 fn LicenseUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LicenseUtil__clinit()
-        return LicenseUtil__sget_instance()
+        return jr_fret(LicenseUtil__sget_instance())
 }
 fn LicenseUtil__m_init_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn LicenseUtil__m_isRunning_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn LicenseUtil__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
+    jr_fenterP(0)
     mut l_running := i64(p_running)
     _ = l_running
-    return 0
+    return jr_fretP(0)
 }
 fn LicenseUtil__m_shouldWait_1__pO__xCommandListener(this: i64, p_commandListener: i64): i64 {
+    jr_fenterP(0)
     mut l_commandListener := i64(p_commandListener)
     _ = l_commandListener
-        return jm_isRunning_0(this)
+        return jr_fretP(jm_isRunning_0(this))
 }
 

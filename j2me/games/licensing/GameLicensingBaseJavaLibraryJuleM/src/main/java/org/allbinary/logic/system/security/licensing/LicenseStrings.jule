@@ -19,11 +19,11 @@ let mut LicenseStrings__sinit: i64 = i64(0)
 let mut LicenseStrings__sv_instance: i64 = i64(0)
 fn LicenseStrings__sget_instance(): i64 {
     LicenseStrings__clinit()
-    return LicenseStrings__sv_instance
+    return jr_rd(LicenseStrings__sv_instance)
 }
 fn LicenseStrings__sset_instance(v: i64): i64 {
     LicenseStrings__clinit()
-    LicenseStrings__sv_instance = v
+    LicenseStrings__sv_instance = jr_rcswap(v, LicenseStrings__sv_instance)
     return v
 }
 fn LicenseStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LicenseStrings__clinit(): i64 {
     }
     LicenseStrings__sinit = 1
     Object__clinit()
-    LicenseStrings__sv_instance = LicenseStrings__new_0()
+    LicenseStrings__sv_instance = jr_rcswap(LicenseStrings__new_0(), LicenseStrings__sv_instance)
     return 0
 }
 fn LicenseStrings__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn LicenseStrings__new_0(): i64 {
     return this
 }
 fn LicenseStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LicenseStrings__clinit()
-        return LicenseStrings__sget_instance()
+        return jr_fret(LicenseStrings__sget_instance())
 }
 

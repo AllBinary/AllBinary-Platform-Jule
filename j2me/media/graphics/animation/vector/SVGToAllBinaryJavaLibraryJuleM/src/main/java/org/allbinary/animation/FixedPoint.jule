@@ -3,15 +3,16 @@
 
 // jclass FixedPoint extends Object
 // jfield FixedPoint ONE
+// jprim FixedPoint ONE
 let mut FixedPoint__sinit: i64 = i64(0)
 let mut FixedPoint__sv_instance: i64 = i64(0)
 fn FixedPoint__sget_instance(): i64 {
     FixedPoint__clinit()
-    return FixedPoint__sv_instance
+    return jr_rd(FixedPoint__sv_instance)
 }
 fn FixedPoint__sset_instance(v: i64): i64 {
     FixedPoint__clinit()
-    FixedPoint__sv_instance = v
+    FixedPoint__sv_instance = jr_rcswap(v, FixedPoint__sv_instance)
     return v
 }
 fn FixedPoint__clinit(): i64 {
@@ -20,7 +21,7 @@ fn FixedPoint__clinit(): i64 {
     }
     FixedPoint__sinit = 1
     Object__clinit()
-    FixedPoint__sv_instance = FixedPoint__new_0()
+    FixedPoint__sv_instance = jr_rcswap(FixedPoint__new_0(), FixedPoint__sv_instance)
     return 0
 }
 fn FixedPoint__initFields(this: i64): i64 {
@@ -48,36 +49,42 @@ fn FixedPoint__new_0(): i64 {
     return this
 }
 fn FixedPoint__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FixedPoint__clinit()
-        return FixedPoint__sget_instance()
+        return jr_fret(FixedPoint__sget_instance())
 }
 fn FixedPoint__m_toFixed_1__pD__xdouble(this: i64, p_val: i64): i64 {
+    jr_fenterP(0)
     mut l_val := i64(p_val)
     _ = l_val
-        return jr_d2i((jd(jf(l_val) * jf(jd(65536.0)))))
+        return jr_fretP(jr_d2i((jd(jf(l_val) * jf(jd(65536.0))))))
 }
 fn FixedPoint__m_toFixed_1__pD__xfloat(this: i64, p_val: i64): i64 {
+    jr_fenterP(0)
     mut l_val := i64(p_val)
     _ = l_val
-        return jr_d2i((jd2f(jd(jf(l_val) * jf(jd(65536.0))))))
+        return jr_fretP(jr_d2i((jd2f(jd(jf(l_val) * jf(jd(65536.0)))))))
 }
 fn FixedPoint__m_mul_2__pII(this: i64, p_a: i64, p_b: i64): i64 {
+    jr_fenterP(0)
     mut l_a := i64(p_a)
     _ = l_a
     mut l_b := i64(p_b)
     _ = l_b
-        return ji((jlshr((jlmul(l_a, l_b)), 16)))
+        return jr_fretP(ji((jlshr((jlmul(l_a, l_b)), 16))))
 }
 fn FixedPoint__m_div_2__pII(this: i64, p_a: i64, p_b: i64): i64 {
+    jr_fenterP(0)
     mut l_a := i64(p_a)
     _ = l_a
     mut l_b := i64(p_b)
     _ = l_b
-        return ji((jldiv((jlshl((l_a), 16)), l_b)))
+        return jr_fretP(ji((jldiv((jlshl((l_a), 16)), l_b))))
 }
 fn FixedPoint__m_toInt_1__pI(this: i64, p_fixed: i64): i64 {
+    jr_fenterP(0)
     mut l_fixed := i64(p_fixed)
     _ = l_fixed
-        return jishr(l_fixed, 16)
+        return jr_fretP(jishr(l_fixed, 16))
 }
 

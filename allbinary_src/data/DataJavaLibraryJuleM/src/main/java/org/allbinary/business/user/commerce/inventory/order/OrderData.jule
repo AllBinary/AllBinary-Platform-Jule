@@ -18,71 +18,71 @@ let mut OrderData__sinit: i64 = i64(0)
 let mut OrderData__sv_ORDERS: i64 = i64(0)
 fn OrderData__sget_ORDERS(): i64 {
     OrderData__clinit()
-    return OrderData__sv_ORDERS
+    return jr_rd(OrderData__sv_ORDERS)
 }
 fn OrderData__sset_ORDERS(v: i64): i64 {
     OrderData__clinit()
-    OrderData__sv_ORDERS = v
+    OrderData__sv_ORDERS = jr_rcswap(v, OrderData__sv_ORDERS)
     return v
 }
 let mut OrderData__sv_ORDER: i64 = i64(0)
 fn OrderData__sget_ORDER(): i64 {
     OrderData__clinit()
-    return OrderData__sv_ORDER
+    return jr_rd(OrderData__sv_ORDER)
 }
 fn OrderData__sset_ORDER(v: i64): i64 {
     OrderData__clinit()
-    OrderData__sv_ORDER = v
+    OrderData__sv_ORDER = jr_rcswap(v, OrderData__sv_ORDER)
     return v
 }
 let mut OrderData__sv_ID: i64 = i64(0)
 fn OrderData__sget_ID(): i64 {
     OrderData__clinit()
-    return OrderData__sv_ID
+    return jr_rd(OrderData__sv_ID)
 }
 fn OrderData__sset_ID(v: i64): i64 {
     OrderData__clinit()
-    OrderData__sv_ID = v
+    OrderData__sv_ID = jr_rcswap(v, OrderData__sv_ID)
     return v
 }
 let mut OrderData__sv_CUSTOMERCOMMENT: i64 = i64(0)
 fn OrderData__sget_CUSTOMERCOMMENT(): i64 {
     OrderData__clinit()
-    return OrderData__sv_CUSTOMERCOMMENT
+    return jr_rd(OrderData__sv_CUSTOMERCOMMENT)
 }
 fn OrderData__sset_CUSTOMERCOMMENT(v: i64): i64 {
     OrderData__clinit()
-    OrderData__sv_CUSTOMERCOMMENT = v
+    OrderData__sv_CUSTOMERCOMMENT = jr_rcswap(v, OrderData__sv_CUSTOMERCOMMENT)
     return v
 }
 let mut OrderData__sv_CUSTOMERCANCELCOMMENT: i64 = i64(0)
 fn OrderData__sget_CUSTOMERCANCELCOMMENT(): i64 {
     OrderData__clinit()
-    return OrderData__sv_CUSTOMERCANCELCOMMENT
+    return jr_rd(OrderData__sv_CUSTOMERCANCELCOMMENT)
 }
 fn OrderData__sset_CUSTOMERCANCELCOMMENT(v: i64): i64 {
     OrderData__clinit()
-    OrderData__sv_CUSTOMERCANCELCOMMENT = v
+    OrderData__sv_CUSTOMERCANCELCOMMENT = jr_rcswap(v, OrderData__sv_CUSTOMERCANCELCOMMENT)
     return v
 }
 let mut OrderData__sv_STORECOMMENT: i64 = i64(0)
 fn OrderData__sget_STORECOMMENT(): i64 {
     OrderData__clinit()
-    return OrderData__sv_STORECOMMENT
+    return jr_rd(OrderData__sv_STORECOMMENT)
 }
 fn OrderData__sset_STORECOMMENT(v: i64): i64 {
     OrderData__clinit()
-    OrderData__sv_STORECOMMENT = v
+    OrderData__sv_STORECOMMENT = jr_rcswap(v, OrderData__sv_STORECOMMENT)
     return v
 }
 let mut OrderData__sv_STORECANCELCOMMENT: i64 = i64(0)
 fn OrderData__sget_STORECANCELCOMMENT(): i64 {
     OrderData__clinit()
-    return OrderData__sv_STORECANCELCOMMENT
+    return jr_rd(OrderData__sv_STORECANCELCOMMENT)
 }
 fn OrderData__sset_STORECANCELCOMMENT(v: i64): i64 {
     OrderData__clinit()
-    OrderData__sv_STORECANCELCOMMENT = v
+    OrderData__sv_STORECANCELCOMMENT = jr_rcswap(v, OrderData__sv_STORECANCELCOMMENT)
     return v
 }
 fn OrderData__clinit(): i64 {
@@ -91,13 +91,13 @@ fn OrderData__clinit(): i64 {
     }
     OrderData__sinit = 1
     Object__clinit()
-    OrderData__sv_ORDERS = jr_str("ORDERS")
-    OrderData__sv_ORDER = jr_str("ORDER")
-    OrderData__sv_ID = jr_str("ORDER_ID")
-    OrderData__sv_CUSTOMERCOMMENT = jr_str("ORDER_CUSTOMER_COMMENT")
-    OrderData__sv_CUSTOMERCANCELCOMMENT = jr_str("ORDER_CUSTOMER_CANCEL_COMMENT")
-    OrderData__sv_STORECOMMENT = jr_str("ORDER_STORE_COMMENT")
-    OrderData__sv_STORECANCELCOMMENT = jr_str("ORDER_STORE_CANCEL_COMMENT")
+    OrderData__sv_ORDERS = jr_rcswap(jr_str("ORDERS"), OrderData__sv_ORDERS)
+    OrderData__sv_ORDER = jr_rcswap(jr_str("ORDER"), OrderData__sv_ORDER)
+    OrderData__sv_ID = jr_rcswap(jr_str("ORDER_ID"), OrderData__sv_ID)
+    OrderData__sv_CUSTOMERCOMMENT = jr_rcswap(jr_str("ORDER_CUSTOMER_COMMENT"), OrderData__sv_CUSTOMERCOMMENT)
+    OrderData__sv_CUSTOMERCANCELCOMMENT = jr_rcswap(jr_str("ORDER_CUSTOMER_CANCEL_COMMENT"), OrderData__sv_CUSTOMERCANCELCOMMENT)
+    OrderData__sv_STORECOMMENT = jr_rcswap(jr_str("ORDER_STORE_COMMENT"), OrderData__sv_STORECOMMENT)
+    OrderData__sv_STORECANCELCOMMENT = jr_rcswap(jr_str("ORDER_STORE_CANCEL_COMMENT"), OrderData__sv_STORECANCELCOMMENT)
     return 0
 }
 fn OrderData__initFields(this: i64): i64 {

@@ -18,11 +18,11 @@ let mut SelectRTSLayerVisitorFactory__sinit: i64 = i64(0)
 let mut SelectRTSLayerVisitorFactory__sv_instance: i64 = i64(0)
 fn SelectRTSLayerVisitorFactory__sget_instance(): i64 {
     SelectRTSLayerVisitorFactory__clinit()
-    return SelectRTSLayerVisitorFactory__sv_instance
+    return jr_rd(SelectRTSLayerVisitorFactory__sv_instance)
 }
 fn SelectRTSLayerVisitorFactory__sset_instance(v: i64): i64 {
     SelectRTSLayerVisitorFactory__clinit()
-    SelectRTSLayerVisitorFactory__sv_instance = v
+    SelectRTSLayerVisitorFactory__sv_instance = jr_rcswap(v, SelectRTSLayerVisitorFactory__sv_instance)
     return v
 }
 fn SelectRTSLayerVisitorFactory__clinit(): i64 {
@@ -31,15 +31,16 @@ fn SelectRTSLayerVisitorFactory__clinit(): i64 {
     }
     SelectRTSLayerVisitorFactory__sinit = 1
     Object__clinit()
-    SelectRTSLayerVisitorFactory__sv_instance = SelectRTSLayerVisitorFactory__new_0()
+    SelectRTSLayerVisitorFactory__sv_instance = jr_rcswap(SelectRTSLayerVisitorFactory__new_0(), SelectRTSLayerVisitorFactory__sv_instance)
     return 0
 }
 fn SelectRTSLayerVisitorFactory__initFields(this: i64): i64 {
     return 0
 }
 fn SelectRTSLayerVisitorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SelectRTSLayerVisitorFactory__clinit()
-        return SelectRTSLayerVisitorFactory__sget_instance()
+        return jr_fret(SelectRTSLayerVisitorFactory__sget_instance())
 }
 fn SelectRTSLayerVisitorFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,8 +61,9 @@ fn SelectRTSLayerVisitorFactory__new_0(): i64 {
     return this
 }
 fn SelectRTSLayerVisitorFactory__m_create_1__pO__xSelectedRTSLayersPlayerGameInput(this: i64, p_selectedRTSLayersPlayerGameInput: i64): i64 {
+    jr_fenter(0)
     mut l_selectedRTSLayersPlayerGameInput := i64(p_selectedRTSLayersPlayerGameInput)
     _ = l_selectedRTSLayersPlayerGameInput
-        return SelectRTSLayerVisitor__new_0()
+        return jr_fret(SelectRTSLayerVisitor__new_0())
 }
 

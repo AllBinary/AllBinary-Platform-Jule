@@ -18,11 +18,11 @@ let mut ResizableListenerHandler__sinit: i64 = i64(0)
 let mut ResizableListenerHandler__sv_instance: i64 = i64(0)
 fn ResizableListenerHandler__sget_instance(): i64 {
     ResizableListenerHandler__clinit()
-    return ResizableListenerHandler__sv_instance
+    return jr_rd(ResizableListenerHandler__sv_instance)
 }
 fn ResizableListenerHandler__sset_instance(v: i64): i64 {
     ResizableListenerHandler__clinit()
-    ResizableListenerHandler__sv_instance = v
+    ResizableListenerHandler__sv_instance = jr_rcswap(v, ResizableListenerHandler__sv_instance)
     return v
 }
 fn ResizableListenerHandler__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ResizableListenerHandler__clinit(): i64 {
     }
     ResizableListenerHandler__sinit = 1
     Object__clinit()
-    ResizableListenerHandler__sv_instance = ResizableListenerHandler__new_0()
+    ResizableListenerHandler__sv_instance = jr_rcswap(ResizableListenerHandler__new_0(), ResizableListenerHandler__sv_instance)
     return 0
 }
 fn ResizableListenerHandler__initFields(this: i64): i64 {
@@ -55,22 +55,26 @@ fn ResizableListenerHandler__new_0(): i64 {
     return this
 }
 fn ResizableListenerHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ResizableListenerHandler__clinit()
-        return ResizableListenerHandler__sget_instance()
+        return jr_fret(ResizableListenerHandler__sget_instance())
 }
 fn ResizableListenerHandler__m_setListener_1__pO__xResizableListenerInterface(this: i64, p_resizableListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_resizableListenerInterface := i64(p_resizableListenerInterface)
     _ = l_resizableListenerInterface
-    return 0
+    return jr_fretP(0)
 }
 fn ResizableListenerHandler__m_fire_1__pZ(this: i64, p_isFullScreen: i64): i64 {
+    jr_fenterP(0)
     mut l_isFullScreen := i64(p_isFullScreen)
     _ = l_isFullScreen
-    return 0
+    return jr_fretP(0)
 }
 fn ResizableListenerHandler__m_fireEvent_1__pZ(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
-    return 0
+    return jr_fretP(0)
 }
 

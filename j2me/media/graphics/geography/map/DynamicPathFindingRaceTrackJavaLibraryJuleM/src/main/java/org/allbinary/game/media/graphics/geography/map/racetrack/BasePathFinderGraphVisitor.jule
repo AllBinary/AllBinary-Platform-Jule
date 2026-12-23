@@ -15,6 +15,7 @@
 
 // jclass BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase
 // jfield BasePathFinderGraphVisitor geographicMapInterface edgeMinimum minPathWeight maxPathWeight
+// jprim BasePathFinderGraphVisitor edgeMinimum minPathWeight maxPathWeight
 let mut BasePathFinderGraphVisitor__sinit: i64 = i64(0)
 fn BasePathFinderGraphVisitor__clinit(): i64 {
     if (BasePathFinderGraphVisitor__sinit != 0) {
@@ -58,15 +59,17 @@ fn BasePathFinderGraphVisitor__new_4(p_geographicMapInterface: i64, p_edgeMinimu
     return this
 }
 fn BasePathFinderGraphVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList(this: i64, p_graph: i64, p_startPathFindingNodeList: i64, p_endPathFindingNodeList: i64): i64 {
+    jr_fenterP(0)
     mut l_graph := i64(p_graph)
     _ = l_graph
     mut l_startPathFindingNodeList := i64(p_startPathFindingNodeList)
     _ = l_startPathFindingNodeList
     mut l_endPathFindingNodeList := i64(p_endPathFindingNodeList)
     _ = l_endPathFindingNodeList
-    return 0
+    return jr_fretP(0)
 }
 fn BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList(this: i64, p_startPathFindingNodeList: i64, p_endPathFindingNodeList: i64, p_pathList: i64): i64 {
+    jr_fenterP(0)
     mut l_startPathFindingNodeList := i64(p_startPathFindingNodeList)
     _ = l_startPathFindingNodeList
     mut l_endPathFindingNodeList := i64(p_endPathFindingNodeList)
@@ -102,58 +105,60 @@ _ = jfirst_N70316
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath(this: i64, p_graphPath: i64): i64 {
+    jr_fenterP(0)
     mut l_graphPath := i64(p_graphPath)
     _ = l_graphPath
         if jr_test(jb(jt(jb(jt(jb(jm_size_0(jm_getEdgeList_0(l_graphPath)) > BasePathFinderGraphVisitor__uget_edgeMinimum(this))) && jt(jb(jm_getWeight_0(l_graphPath) < BasePathFinderGraphVisitor__uget_maxPathWeight(this))))) && jt(jb(jm_getWeight_0(l_graphPath) > BasePathFinderGraphVisitor__uget_minPathWeight(this))))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath(this: i64, p_graphPath: i64): i64 {
+    jr_fenter(1)
     mut l_graphPath := i64(p_graphPath)
     _ = l_graphPath
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_size_0(jm_getEdgeList_0(l_graphPath)) < BasePathFinderGraphVisitor__uget_edgeMinimum(this))) {
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_str("Ignoring Small: "), jr_strOfLong(jm_size_0(jm_getEdgeList_0(l_graphPath)))))
+            jm_append_1__hS(l_stringBuffer, jr_concatF(jr_str("Ignoring Small: "), jr_strOfLong(jm_size_0(jm_getEdgeList_0(l_graphPath))), 0, 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_getWeight_0(l_graphPath) <= BasePathFinderGraphVisitor__uget_minPathWeight(this))) {
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(" Low Weighted Path: "), jr_strOfLong(jm_getWeight_0(l_graphPath))))
+            jm_append_1__hS(l_stringBuffer, jr_concatF(jr_str(" Low Weighted Path: "), jr_strOfLong(jm_getWeight_0(l_graphPath)), 0, 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_getWeight_0(l_graphPath) >= BasePathFinderGraphVisitor__uget_maxPathWeight(this))) {
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(" To High Weighted Path: "), jr_strOfLong(jm_getWeight_0(l_graphPath))))
+            jm_append_1__hS(l_stringBuffer, jr_concatF(jr_str(" To High Weighted Path: "), jr_strOfLong(jm_getWeight_0(l_graphPath)), 0, 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

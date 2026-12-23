@@ -15,6 +15,7 @@
 
 // jclass AndroidHardware extends Object implements HardwareInterface
 // jfield AndroidHardware logUtil commonStrings componentInterfaceVector PROC_BUS_INPUT_DIRECTORY DEVICES MINHARDWARE
+// jprim AndroidHardware MINHARDWARE
 let mut AndroidHardware__sinit: i64 = i64(0)
 fn AndroidHardware__clinit(): i64 {
     if (AndroidHardware__sinit != 0) {
@@ -88,6 +89,7 @@ fn AndroidHardware__new_0(): i64 {
     return this
 }
 fn AndroidHardware__m_init_1__pS(this: i64, p_filePath: i64): i64 {
+    jr_fenterP(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
         mut l_lineNumberReader := i64(NullCloseable__sget_NULL_CLOSEABLE())
@@ -122,7 +124,7 @@ _ = jsave_N71036
             if jr_test(jb(l_lineNumberReader != 0)) {
                 jm_close_0(l_lineNumberReader)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc == 0) {
@@ -130,35 +132,36 @@ _ = jsave_N71036
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidHardware__m_get_1__pS(this: i64, p_filePath: i64): i64 {
+    jr_fenter(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
         AndroidHardware__uset_componentInterfaceVector(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pciFile := i64(FileReader__new_1(l_filePath))
         _ = l_pciFile
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_lineNumberReader := i64(LineNumberReader__new_1(l_pciFile))
         _ = l_lineNumberReader
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(AndroidHardware__uget_logUtil(this), jr_str("File Found"), this, jgetf_CONSTRUCTOR(AndroidHardware__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nextLine := i64(jm_readLine_0(l_lineNumberReader))
         _ = l_nextLine
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jr_test(jb(l_nextLine != 0)) {
             l_nextLine = jm_readLine_0(l_lineNumberReader)
@@ -173,36 +176,38 @@ fn AndroidHardware__m_get_1__pS(this: i64, p_filePath: i64): i64 {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_lineNumberReader
+        return jr_fret(l_lineNumberReader)
 }
 fn AndroidHardware__m_getComponent_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(AndroidHardware__uget_componentInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(AndroidHardware__uget_componentInterfaceVector(this), l_index))
 }
 fn AndroidHardware__m_toString_0(this: i64): i64 {
-        mut l_stringBuilder := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuilder := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuilder
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(AndroidHardware__uget_componentInterfaceVector(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72016 := true
-_ = jfirst_N72016
+            mut jfirst_N72019 := true
+_ = jfirst_N72019
             for {
-                if (!jfirst_N72016) {
+                if (!jfirst_N72019) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72016 = false
+                jfirst_N72019 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -222,18 +227,20 @@ _ = jfirst_N72016
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuilder)
+        return jr_fret(jm_toString_0(l_stringBuilder))
 }
 fn AndroidHardware__m_compareTo_1__pO__xHardwareInterface(this: i64, p_hardwareInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_hardwareInterface := i64(p_hardwareInterface)
     _ = l_hardwareInterface
-        return 1
+        return jr_fretP(1)
 }
 fn AndroidHardware__m_difference_1__pO__xHardwareInterface(this: i64, p_hardwareInterface: i64): i64 {
+    jr_fenter(0)
     mut l_hardwareInterface := i64(p_hardwareInterface)
     _ = l_hardwareInterface
-        return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
+        return jr_fret(jgetf_NULL_TABLE(StdUtil__s_getInstance_0()))
 }
 

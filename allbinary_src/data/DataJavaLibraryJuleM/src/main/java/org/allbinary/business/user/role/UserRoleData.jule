@@ -18,11 +18,11 @@ let mut UserRoleData__sinit: i64 = i64(0)
 let mut UserRoleData__sv_NAME: i64 = i64(0)
 fn UserRoleData__sget_NAME(): i64 {
     UserRoleData__clinit()
-    return UserRoleData__sv_NAME
+    return jr_rd(UserRoleData__sv_NAME)
 }
 fn UserRoleData__sset_NAME(v: i64): i64 {
     UserRoleData__clinit()
-    UserRoleData__sv_NAME = v
+    UserRoleData__sv_NAME = jr_rcswap(v, UserRoleData__sv_NAME)
     return v
 }
 fn UserRoleData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn UserRoleData__clinit(): i64 {
     }
     UserRoleData__sinit = 1
     Object__clinit()
-    UserRoleData__sv_NAME = jr_str("ROLE")
+    UserRoleData__sv_NAME = jr_rcswap(jr_str("ROLE"), UserRoleData__sv_NAME)
     return 0
 }
 fn UserRoleData__initFields(this: i64): i64 {

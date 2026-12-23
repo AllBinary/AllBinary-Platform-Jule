@@ -18,11 +18,11 @@ let mut J2SEMath__sinit: i64 = i64(0)
 let mut J2SEMath__sv_instance: i64 = i64(0)
 fn J2SEMath__sget_instance(): i64 {
     J2SEMath__clinit()
-    return J2SEMath__sv_instance
+    return jr_rd(J2SEMath__sv_instance)
 }
 fn J2SEMath__sset_instance(v: i64): i64 {
     J2SEMath__clinit()
-    J2SEMath__sv_instance = v
+    J2SEMath__sv_instance = jr_rcswap(v, J2SEMath__sv_instance)
     return v
 }
 fn J2SEMath__clinit(): i64 {
@@ -31,7 +31,7 @@ fn J2SEMath__clinit(): i64 {
     }
     J2SEMath__sinit = 1
     Object__clinit()
-    J2SEMath__sv_instance = J2SEMath__new_0()
+    J2SEMath__sv_instance = jr_rcswap(J2SEMath__new_0(), J2SEMath__sv_instance)
     return 0
 }
 fn J2SEMath__initFields(this: i64): i64 {
@@ -55,22 +55,26 @@ fn J2SEMath__new_0(): i64 {
     return this
 }
 fn J2SEMath__s_getInstance_0(): i64 {
+    jr_fenter(0)
     J2SEMath__clinit()
-        return J2SEMath__sget_instance()
+        return jr_fret(J2SEMath__sget_instance())
 }
 fn J2SEMath__m_round_1__pD(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return Math__s_roundFloat_1(l_value)
+        return jr_fretP(Math__s_roundFloat_1(l_value))
 }
 fn J2SEMath__m_abs_1__pD(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return fn(): i64 { if jr_test((jb(jf(l_value) < jf(jd(0.0))))) { return i64(jd(0.0 - jf(l_value))) }; return i64(l_value) }()
+        return jr_fretP(fn(): i64 { if jr_test((jb(jf(l_value) < jf(jd(0.0))))) { return i64(jd(0.0 - jf(l_value))) }; return i64(l_value) }())
 }
 fn J2SEMath__m_absdouble_1__pD(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return fn(): i64 { if jr_test((jb(jf(l_value) < jf(jd(0.0))))) { return i64(jd(0.0 - jf(l_value))) }; return i64(l_value) }()
+        return jr_fretP(fn(): i64 { if jr_test((jb(jf(l_value) < jf(jd(0.0))))) { return i64(jd(0.0 - jf(l_value))) }; return i64(l_value) }())
 }
 

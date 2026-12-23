@@ -18,21 +18,21 @@ let mut GenericProfileActionScriptOutputData__sinit: i64 = i64(0)
 let mut GenericProfileActionScriptOutputData__sv_NAME: i64 = i64(0)
 fn GenericProfileActionScriptOutputData__sget_NAME(): i64 {
     GenericProfileActionScriptOutputData__clinit()
-    return GenericProfileActionScriptOutputData__sv_NAME
+    return jr_rd(GenericProfileActionScriptOutputData__sv_NAME)
 }
 fn GenericProfileActionScriptOutputData__sset_NAME(v: i64): i64 {
     GenericProfileActionScriptOutputData__clinit()
-    GenericProfileActionScriptOutputData__sv_NAME = v
+    GenericProfileActionScriptOutputData__sv_NAME = jr_rcswap(v, GenericProfileActionScriptOutputData__sv_NAME)
     return v
 }
 let mut GenericProfileActionScriptOutputData__sv_TYPE: i64 = i64(0)
 fn GenericProfileActionScriptOutputData__sget_TYPE(): i64 {
     GenericProfileActionScriptOutputData__clinit()
-    return GenericProfileActionScriptOutputData__sv_TYPE
+    return jr_rd(GenericProfileActionScriptOutputData__sv_TYPE)
 }
 fn GenericProfileActionScriptOutputData__sset_TYPE(v: i64): i64 {
     GenericProfileActionScriptOutputData__clinit()
-    GenericProfileActionScriptOutputData__sv_TYPE = v
+    GenericProfileActionScriptOutputData__sv_TYPE = jr_rcswap(v, GenericProfileActionScriptOutputData__sv_TYPE)
     return v
 }
 fn GenericProfileActionScriptOutputData__clinit(): i64 {
@@ -41,8 +41,8 @@ fn GenericProfileActionScriptOutputData__clinit(): i64 {
     }
     GenericProfileActionScriptOutputData__sinit = 1
     Object__clinit()
-    GenericProfileActionScriptOutputData__sv_NAME = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_NAME")
-    GenericProfileActionScriptOutputData__sv_TYPE = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_TYPE")
+    GenericProfileActionScriptOutputData__sv_NAME = jr_rcswap(jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_NAME"), GenericProfileActionScriptOutputData__sv_NAME)
+    GenericProfileActionScriptOutputData__sv_TYPE = jr_rcswap(jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_TYPE"), GenericProfileActionScriptOutputData__sv_TYPE)
     return 0
 }
 fn GenericProfileActionScriptOutputData__initFields(this: i64): i64 {

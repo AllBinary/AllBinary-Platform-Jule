@@ -18,11 +18,11 @@ let mut AnimationBehaviorFactory__sinit: i64 = i64(0)
 let mut AnimationBehaviorFactory__sv_instance: i64 = i64(0)
 fn AnimationBehaviorFactory__sget_instance(): i64 {
     AnimationBehaviorFactory__clinit()
-    return AnimationBehaviorFactory__sv_instance
+    return jr_rd(AnimationBehaviorFactory__sv_instance)
 }
 fn AnimationBehaviorFactory__sset_instance(v: i64): i64 {
     AnimationBehaviorFactory__clinit()
-    AnimationBehaviorFactory__sv_instance = v
+    AnimationBehaviorFactory__sv_instance = jr_rcswap(v, AnimationBehaviorFactory__sv_instance)
     return v
 }
 fn AnimationBehaviorFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AnimationBehaviorFactory__clinit(): i64 {
     }
     AnimationBehaviorFactory__sinit = 1
     Object__clinit()
-    AnimationBehaviorFactory__sv_instance = AnimationBehaviorFactory__new_0()
+    AnimationBehaviorFactory__sv_instance = jr_rcswap(AnimationBehaviorFactory__new_0(), AnimationBehaviorFactory__sv_instance)
     return 0
 }
 fn AnimationBehaviorFactory__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn AnimationBehaviorFactory__new_0(): i64 {
     return this
 }
 fn AnimationBehaviorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AnimationBehaviorFactory__clinit()
-        return AnimationBehaviorFactory__sget_instance()
+        return jr_fret(AnimationBehaviorFactory__sget_instance())
 }
 fn AnimationBehaviorFactory__m_getOrCreateInstance_0(this: i64): i64 {
-        return AnimationBehavior__s_getInstance_0()
+    jr_fenter(0)
+        return jr_fret(AnimationBehavior__s_getInstance_0())
 }
 

@@ -15,6 +15,7 @@
 
 // jclass CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior
 // jfield CollidableVehicleBehavior totalImpactVelocity halfImpactVelocityX halfImpactVelocityY
+// jprim CollidableVehicleBehavior totalImpactVelocity halfImpactVelocityX halfImpactVelocityY
 let mut CollidableVehicleBehavior__sinit: i64 = i64(0)
 fn CollidableVehicleBehavior__clinit(): i64 {
     if (CollidableVehicleBehavior__sinit != 0) {
@@ -52,6 +53,7 @@ fn CollidableVehicleBehavior__new_1(p_collidable: i64): i64 {
     return this
 }
 fn CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer(this: i64, p_ownerLayer: i64, p_collidableInterfaceCompositeInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_ownerLayer := i64(p_ownerLayer)
     _ = l_ownerLayer
     mut l_collidableInterfaceCompositeInterface := i64(p_collidableInterfaceCompositeInterface)
@@ -59,48 +61,50 @@ fn CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_Collid
         mut l_collisionTypeFactory := i64(CollisionTypeFactory__s_getInstance_0())
         _ = l_collisionTypeFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_collisionType := i64(jm_getCollisionTypeWith_1__hO__xCollidableCompositeLayer(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer))
         _ = l_collisionType
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_collisionType == jgetf_PICKUP(l_collisionTypeFactory))) {
             mut l_collidableDestroyableDamageableLayer := i64((l_ownerLayer))
             _ = l_collidableDestroyableDamageableLayer
             jm_doPickupLayer_1__hO__xPickedUpLayerInterface(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_collisionType == jgetf_COLLISION(l_collisionTypeFactory))) {
             CollidableDestroyableDamageableBehavior__m_collide_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_collideVehicle_2__hOO__xCollidableCompositeLayer_VehiclePropertiesCompositeInterface(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableVehicleBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(this: i64, p_ownerLayer: i64, p_collidableInterfaceCompositeInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_ownerLayer := i64(p_ownerLayer)
     _ = l_ownerLayer
     mut l_collidableInterfaceCompositeInterface := i64(p_collidableInterfaceCompositeInterface)
     _ = l_collidableInterfaceCompositeInterface
         ForcedLogUtil__s_log_2__hSO(jr_str("Don't Use Interface Version It Is Slower"), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableVehicleBehavior__m_collideVehicle_2__pOO__xCollidableCompositeLayer_VehiclePropertiesCompositeInterface(this: i64, p_ownerLayer: i64, p_vehiclePropertiesCompositeInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_ownerLayer := i64(p_ownerLayer)
     _ = l_ownerLayer
     mut l_vehiclePropertiesCompositeInterface := i64(p_vehiclePropertiesCompositeInterface)
@@ -110,32 +114,32 @@ fn CollidableVehicleBehavior__m_collideVehicle_2__pOO__xCollidableCompositeLayer
         mut l_ownerVehicleProperties := i64(jm_getVehicleProperties_0(l_ownerVehicleLayerInterface))
         _ = l_ownerVehicleProperties
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_vehicleProperties := i64(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface))
         _ = l_vehicleProperties
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_impactVelocityX := i64(jlsub(jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties))), jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties)))))
         _ = l_impactVelocityX
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_impactVelocityY := i64(jlsub(jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties))), jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties)))))
         _ = l_impactVelocityY
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_impactVelocityX != 0)) {
             CollidableVehicleBehavior__uset_halfImpactVelocityX(this, (jlshr(l_impactVelocityX, 1)))
             jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties)), CollidableVehicleBehavior__uget_halfImpactVelocityX(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties)), CollidableVehicleBehavior__uget_halfImpactVelocityX(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else {
         }
@@ -143,37 +147,38 @@ fn CollidableVehicleBehavior__m_collideVehicle_2__pOO__xCollidableCompositeLayer
             CollidableVehicleBehavior__uset_halfImpactVelocityY(this, (jlshr(l_impactVelocityY, 1)))
             jm_addlong_1__hL(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties)), CollidableVehicleBehavior__uget_halfImpactVelocityY(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties)), CollidableVehicleBehavior__uget_halfImpactVelocityY(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else {
         }
         jm_collideFriction_1__hO__xVehiclePropertiesCompositeInterface(this, l_ownerVehicleLayerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_collideFriction_1__hO__xVehiclePropertiesCompositeInterface(this, l_vehiclePropertiesCompositeInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CollidableVehicleBehavior__uset_totalImpactVelocity(this, jladd(l_impactVelocityX, l_impactVelocityY))
-    return 0
+    return jr_fretP(0)
 }
 fn CollidableVehicleBehavior__m_collideFriction_1__pO__xVehiclePropertiesCompositeInterface(this: i64, p_vehiclePropertiesCompositeInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_vehiclePropertiesCompositeInterface := i64(p_vehiclePropertiesCompositeInterface)
     _ = l_vehiclePropertiesCompositeInterface
         mut l_vehicleFrictionProperties := i64(jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface)))
         _ = l_vehicleFrictionProperties
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_friction_2__hUI(jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface)), jm_getVelocityProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface)), jm_getCrashFrictionNominator_0(l_vehicleFrictionProperties))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

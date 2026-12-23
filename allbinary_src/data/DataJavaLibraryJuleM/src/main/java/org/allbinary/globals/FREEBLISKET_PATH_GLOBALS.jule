@@ -19,11 +19,11 @@ let mut FREEBLISKET_PATH_GLOBALS__sinit: i64 = i64(0)
 let mut FREEBLISKET_PATH_GLOBALS__sv_instance: i64 = i64(0)
 fn FREEBLISKET_PATH_GLOBALS__sget_instance(): i64 {
     FREEBLISKET_PATH_GLOBALS__clinit()
-    return FREEBLISKET_PATH_GLOBALS__sv_instance
+    return jr_rd(FREEBLISKET_PATH_GLOBALS__sv_instance)
 }
 fn FREEBLISKET_PATH_GLOBALS__sset_instance(v: i64): i64 {
     FREEBLISKET_PATH_GLOBALS__clinit()
-    FREEBLISKET_PATH_GLOBALS__sv_instance = v
+    FREEBLISKET_PATH_GLOBALS__sv_instance = jr_rcswap(v, FREEBLISKET_PATH_GLOBALS__sv_instance)
     return v
 }
 fn FREEBLISKET_PATH_GLOBALS__clinit(): i64 {
@@ -32,7 +32,7 @@ fn FREEBLISKET_PATH_GLOBALS__clinit(): i64 {
     }
     FREEBLISKET_PATH_GLOBALS__sinit = 1
     Object__clinit()
-    FREEBLISKET_PATH_GLOBALS__sv_instance = FREEBLISKET_PATH_GLOBALS__new_0()
+    FREEBLISKET_PATH_GLOBALS__sv_instance = jr_rcswap(FREEBLISKET_PATH_GLOBALS__new_0(), FREEBLISKET_PATH_GLOBALS__sv_instance)
     return 0
 }
 fn FREEBLISKET_PATH_GLOBALS__initFields(this: i64): i64 {
@@ -40,19 +40,19 @@ fn FREEBLISKET_PATH_GLOBALS__initFields(this: i64): i64 {
     if (jexc != 0) {
         return 0
     }
-    FREEBLISKET_PATH_GLOBALS__uset_STYLEPATH(this, jr_concat(jr_concat(FREEBLISKET_PATH_GLOBALS__uget_TEMPLATEPATH(this), jr_str("style")), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
+    FREEBLISKET_PATH_GLOBALS__uset_STYLEPATH(this, jr_concatF(jr_concat(FREEBLISKET_PATH_GLOBALS__uget_TEMPLATEPATH(this), jr_str("style")), jgetf_SEPARATOR(AbPathData__s_getInstance_0()), 1, 0))
     if (jexc != 0) {
         return 0
     }
-    FREEBLISKET_PATH_GLOBALS__uset_THEMEPATH(this, jr_concat(jr_concat(FREEBLISKET_PATH_GLOBALS__uget_STYLEPATH(this), jr_str("theme")), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
+    FREEBLISKET_PATH_GLOBALS__uset_THEMEPATH(this, jr_concatF(jr_concat(FREEBLISKET_PATH_GLOBALS__uget_STYLEPATH(this), jr_str("theme")), jgetf_SEPARATOR(AbPathData__s_getInstance_0()), 1, 0))
     if (jexc != 0) {
         return 0
     }
-    FREEBLISKET_PATH_GLOBALS__uset_DBINITPATH(this, jr_concat(jr_concat(jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()), jr_str("db")), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
+    FREEBLISKET_PATH_GLOBALS__uset_DBINITPATH(this, jr_concatF(jr_concat(jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()), jr_str("db")), jgetf_SEPARATOR(AbPathData__s_getInstance_0()), 1, 0))
     if (jexc != 0) {
         return 0
     }
-    FREEBLISKET_PATH_GLOBALS__uset_LINEDATAPATH(this, jr_concat(jr_concat(jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()), jr_str("lineData")), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
+    FREEBLISKET_PATH_GLOBALS__uset_LINEDATAPATH(this, jr_concatF(jr_concat(jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()), jr_str("lineData")), jgetf_SEPARATOR(AbPathData__s_getInstance_0()), 1, 0))
     if (jexc != 0) {
         return 0
     }
@@ -67,8 +67,9 @@ fn FREEBLISKET_PATH_GLOBALS__initFields(this: i64): i64 {
     return 0
 }
 fn FREEBLISKET_PATH_GLOBALS__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FREEBLISKET_PATH_GLOBALS__clinit()
-        return FREEBLISKET_PATH_GLOBALS__sget_instance()
+        return jr_fret(FREEBLISKET_PATH_GLOBALS__sget_instance())
 }
 fn FREEBLISKET_PATH_GLOBALS__init_0(this: i64): i64 {
     Object__init_0(this)

@@ -65,17 +65,19 @@ fn LayerManager__new_1(p_layerManagerLogging: i64): i64 {
     return this
 }
 fn LayerManager__m_contains_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
-        return jm_contains_1__hO__xAllBinaryLayer(LayerManager__uget_list(this), l_layerInterface)
+        return jr_fretP(jm_contains_1__hO__xAllBinaryLayer(LayerManager__uget_list(this), l_layerInterface))
 }
 fn LayerManager__m_update_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
         mut l_had := i64(jm_remove_1__hO__xAllBinaryLayer(LayerManager__uget_list(this), l_layerInterface))
         _ = l_had
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(l_had) {
             mut l_nextLayerInterface := i64(0)
@@ -83,7 +85,7 @@ fn LayerManager__m_update_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i6
             mut l_size := i64(jm_size_0(LayerManager__uget_list(this)))
             _ = l_size
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             {
                 mut l_index := i64(0)
@@ -107,7 +109,7 @@ _ = jfirst_N71548
                     if (jexc != 0) {
     break
     }
-                    return 0
+                    return jr_fretP(0)
                 }
                 if (jexc != 0) {
     break
@@ -115,16 +117,17 @@ _ = jfirst_N71548
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_add_1__hO__xAllBinaryLayer(LayerManager__uget_list(this), l_layerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerManager__m_insert_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
         mut l_nextLayerInterface := i64(0)
@@ -132,7 +135,7 @@ fn LayerManager__m_insert_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i6
         mut l_size := i64(jm_size_0(LayerManager__uget_list(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -156,7 +159,7 @@ _ = jfirst_N71962
                 if (jexc != 0) {
     break
     }
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
     break
@@ -164,92 +167,99 @@ _ = jfirst_N71962
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hO__xAllBinaryLayer(this, l_layerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerManager__m_append_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
         jm_append_1__hO__xAllBinaryLayer(LayerManager__uget_layerManagerLogging(this), l_layerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO__xAllBinaryLayer(LayerManager__uget_list(this), l_layerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int(this: i64, p_layerInterface: i64, p_index: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
     mut l_index := i64(p_index)
     _ = l_index
         jm_appendAt_2__hOI__xAllBinaryLayer_int(LayerManager__uget_layerManagerLogging(this), l_layerInterface, l_index)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addAt_2__hIO__xint_AllBinaryLayer(LayerManager__uget_list(this), l_index, l_layerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerManager__m_remove_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
         {
             jm_remove_1__hO__xAllBinaryLayer(LayerManager__uget_layerManagerLogging(this), l_layerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_result := i64(jm_remove_1__hO__xAllBinaryLayer(LayerManager__uget_list(this), l_layerInterface))
             _ = l_result
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_removeResult_3__hOOZ(LayerManager__uget_layerManagerLogging(this), this, l_layerInterface, l_result)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerManager__m_getLayerAt_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jr_aget(jgetf_objectArray(LayerManager__uget_list(this)), l_index)
+        return jr_fret(jr_aget(jgetf_objectArray(LayerManager__uget_list(this)), l_index))
 }
 fn LayerManager__m_getSize_0(this: i64): i64 {
-        return jm_size_0(LayerManager__uget_list(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_size_0(LayerManager__uget_list(this)))
 }
 fn LayerManager__m_cleanup_0(this: i64): i64 {
+    jr_fenterP(0)
         {
             jm_clear_0(LayerManager__uget_list(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_clear_0(LayerManager__uget_layerManagerLogging(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_gc_0(LayerManager__uget_tsUtil(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_gc_0(LayerManager__uget_tsUtil(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerManager__m_paint_3__pOII__xGraphics_int_int(this: i64, p_g: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_g := i64(p_g)
     _ = l_g
     mut l_x := i64(p_x)
@@ -285,9 +295,9 @@ _ = jfirst_N73151
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 

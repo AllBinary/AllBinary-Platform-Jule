@@ -18,11 +18,11 @@ let mut LicenseLevelUtil__sinit: i64 = i64(0)
 let mut LicenseLevelUtil__sv_instance: i64 = i64(0)
 fn LicenseLevelUtil__sget_instance(): i64 {
     LicenseLevelUtil__clinit()
-    return LicenseLevelUtil__sv_instance
+    return jr_rd(LicenseLevelUtil__sv_instance)
 }
 fn LicenseLevelUtil__sset_instance(v: i64): i64 {
     LicenseLevelUtil__clinit()
-    LicenseLevelUtil__sv_instance = v
+    LicenseLevelUtil__sv_instance = jr_rcswap(v, LicenseLevelUtil__sv_instance)
     return v
 }
 fn LicenseLevelUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LicenseLevelUtil__clinit(): i64 {
     }
     LicenseLevelUtil__sinit = 1
     Object__clinit()
-    LicenseLevelUtil__sv_instance = LicenseLevelUtil__new_0()
+    LicenseLevelUtil__sv_instance = jr_rcswap(LicenseLevelUtil__new_0(), LicenseLevelUtil__sv_instance)
     return 0
 }
 fn LicenseLevelUtil__initFields(this: i64): i64 {
@@ -55,14 +55,16 @@ fn LicenseLevelUtil__new_0(): i64 {
     return this
 }
 fn LicenseLevelUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LicenseLevelUtil__clinit()
-        return LicenseLevelUtil__sget_instance()
+        return jr_fret(LicenseLevelUtil__sget_instance())
 }
 fn LicenseLevelUtil__m_getMaxLevel_2__pII(this: i64, p_maxLevel: i64, p_demoLevel: i64): i64 {
+    jr_fenterP(0)
     mut l_maxLevel := i64(p_maxLevel)
     _ = l_maxLevel
     mut l_demoLevel := i64(p_demoLevel)
     _ = l_demoLevel
-        return l_demoLevel
+        return jr_fretP(l_demoLevel)
 }
 

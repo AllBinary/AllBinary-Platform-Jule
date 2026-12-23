@@ -45,25 +45,26 @@ fn ParamsUtil__new_0(): i64 {
     return this
 }
 fn ParamsUtil__s_viewParams_1__pA(p_params: i64): i64 {
+    jr_fenter(1)
     ParamsUtil__clinit()
     mut l_params := i64(p_params)
     _ = l_params
         if jr_test(jb(l_params != 0)) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N66552 := true
-_ = jfirst_N66552
+                mut jfirst_N66555 := true
+_ = jfirst_N66555
                 for {
-                    if (!jfirst_N66552) {
+                    if (!jfirst_N66555) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N66552 = false
+                    jfirst_N66555 = false
                     if (!jr_test(jb(l_index < jr_alen(l_params)))) {
                         break
                     }
@@ -78,12 +79,12 @@ _ = jfirst_N66552
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_toString_0(l_stringBuffer)
+            return jr_fret(jm_toString_0(l_stringBuffer))
         } else {
-            return jr_str("Params Null")
+            return jr_fret(jr_str("Params Null"))
         }
-    return 0
+    return jr_fret(0)
 }
 

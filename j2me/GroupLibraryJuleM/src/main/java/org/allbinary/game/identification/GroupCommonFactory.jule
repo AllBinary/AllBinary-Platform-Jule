@@ -19,11 +19,11 @@ let mut GroupCommonFactory__sinit: i64 = i64(0)
 let mut GroupCommonFactory__sv_instance: i64 = i64(0)
 fn GroupCommonFactory__sget_instance(): i64 {
     GroupCommonFactory__clinit()
-    return GroupCommonFactory__sv_instance
+    return jr_rd(GroupCommonFactory__sv_instance)
 }
 fn GroupCommonFactory__sset_instance(v: i64): i64 {
     GroupCommonFactory__clinit()
-    GroupCommonFactory__sv_instance = v
+    GroupCommonFactory__sv_instance = jr_rcswap(v, GroupCommonFactory__sv_instance)
     return v
 }
 fn GroupCommonFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GroupCommonFactory__clinit(): i64 {
     }
     GroupCommonFactory__sinit = 1
     Object__clinit()
-    GroupCommonFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GroupCommonFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), GroupCommonFactory__sv_instance)
     return 0
 }
 fn GroupCommonFactory__initFields(this: i64): i64 {
@@ -76,16 +76,17 @@ fn GroupCommonFactory__new_0(): i64 {
     return this
 }
 fn GroupCommonFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GroupCommonFactory__clinit()
         if jr_test(jb(GroupCommonFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             GroupCommonFactory__sset_instance(GroupCommonFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return GroupCommonFactory__sget_instance()
+        return jr_fret(GroupCommonFactory__sget_instance())
 }
 

@@ -19,11 +19,11 @@ let mut DemoGameMidletStateFactory__sinit: i64 = i64(0)
 let mut DemoGameMidletStateFactory__sv_STATE: i64 = i64(0)
 fn DemoGameMidletStateFactory__sget_STATE(): i64 {
     DemoGameMidletStateFactory__clinit()
-    return DemoGameMidletStateFactory__sv_STATE
+    return jr_rd(DemoGameMidletStateFactory__sv_STATE)
 }
 fn DemoGameMidletStateFactory__sset_STATE(v: i64): i64 {
     DemoGameMidletStateFactory__clinit()
-    DemoGameMidletStateFactory__sv_STATE = v
+    DemoGameMidletStateFactory__sv_STATE = jr_rcswap(v, DemoGameMidletStateFactory__sv_STATE)
     return v
 }
 fn DemoGameMidletStateFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn DemoGameMidletStateFactory__clinit(): i64 {
     }
     DemoGameMidletStateFactory__sinit = 1
     Object__clinit()
-    DemoGameMidletStateFactory__sv_STATE = DemoGameMidletStateFactory__new_0()
+    DemoGameMidletStateFactory__sv_STATE = jr_rcswap(DemoGameMidletStateFactory__new_0(), DemoGameMidletStateFactory__sv_STATE)
     return 0
 }
 fn DemoGameMidletStateFactory__initFields(this: i64): i64 {
@@ -73,7 +73,8 @@ fn DemoGameMidletStateFactory__new_0(): i64 {
     return this
 }
 fn DemoGameMidletStateFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DemoGameMidletStateFactory__clinit()
-        return DemoGameMidletStateFactory__sget_STATE()
+        return jr_fret(DemoGameMidletStateFactory__sget_STATE())
 }
 

@@ -19,11 +19,11 @@ let mut UploadMediaSingleton__sinit: i64 = i64(0)
 let mut UploadMediaSingleton__sv_uploadMedia: i64 = i64(0)
 fn UploadMediaSingleton__sget_uploadMedia(): i64 {
     UploadMediaSingleton__clinit()
-    return UploadMediaSingleton__sv_uploadMedia
+    return jr_rd(UploadMediaSingleton__sv_uploadMedia)
 }
 fn UploadMediaSingleton__sset_uploadMedia(v: i64): i64 {
     UploadMediaSingleton__clinit()
-    UploadMediaSingleton__sv_uploadMedia = v
+    UploadMediaSingleton__sv_uploadMedia = jr_rcswap(v, UploadMediaSingleton__sv_uploadMedia)
     return v
 }
 fn UploadMediaSingleton__clinit(): i64 {
@@ -215,55 +215,63 @@ fn UploadMediaSingleton__new_0(): i64 {
     return this
 }
 fn UploadMediaSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     UploadMediaSingleton__clinit()
         if jr_test(jb(UploadMediaSingleton__sget_uploadMedia() == 0)) {
             UploadMediaSingleton__sset_uploadMedia(UploadMediaSingleton__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return UploadMediaSingleton__sget_uploadMedia()
+        return jr_fret(UploadMediaSingleton__sget_uploadMedia())
 }
 fn UploadMediaSingleton__m_isReaderSupported_1__pS(this: i64, p_mediaFileType: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaFileType := i64(p_mediaFileType)
     _ = l_mediaFileType
-        return jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType)
+        return jr_fretP(jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType))
 }
 fn UploadMediaSingleton__m_isWriterSupported_1__pS(this: i64, p_mediaFileType: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaFileType := i64(p_mediaFileType)
     _ = l_mediaFileType
-        return jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType)
+        return jr_fretP(jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType))
 }
 fn UploadMediaSingleton__m_isSupported_1__pS(this: i64, p_mediaFileType: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaFileType := i64(p_mediaFileType)
     _ = l_mediaFileType
-        return jb(jt(jm_isReaderSupported_1__hS(this, l_mediaFileType)) && jt(jm_isWriterSupported_1__hS(this, l_mediaFileType)))
+        return jr_fretP(jb(jt(jm_isReaderSupported_1__hS(this, l_mediaFileType)) && jt(jm_isWriterSupported_1__hS(this, l_mediaFileType))))
 }
 fn UploadMediaSingleton__m_isMedia_2__pSS(this: i64, p_mediaFileType: i64, p_aMediaType: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaFileType := i64(p_mediaFileType)
     _ = l_mediaFileType
     mut l_aMediaType := i64(p_aMediaType)
     _ = l_aMediaType
-        return jb(jt(jm_isReaderMedia_2__hSS(this, l_mediaFileType, l_aMediaType)) && jt(jm_isWriterMedia_2__hSS(this, l_mediaFileType, l_aMediaType)))
+        return jr_fretP(jb(jt(jm_isReaderMedia_2__hSS(this, l_mediaFileType, l_aMediaType)) && jt(jm_isWriterMedia_2__hSS(this, l_mediaFileType, l_aMediaType))))
 }
 fn UploadMediaSingleton__m_isReaderMedia_2__pSS(this: i64, p_mediaFileType: i64, p_aMediaType: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaFileType := i64(p_mediaFileType)
     _ = l_mediaFileType
     mut l_aMediaType := i64(p_aMediaType)
     _ = l_aMediaType
-        return jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_readerFileTypesHashMap(this))
+        return jr_fretP(jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_readerFileTypesHashMap(this)))
 }
 fn UploadMediaSingleton__m_isWriterMedia_2__pSS(this: i64, p_mediaFileType: i64, p_aMediaType: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaFileType := i64(p_mediaFileType)
     _ = l_mediaFileType
     mut l_aMediaType := i64(p_aMediaType)
     _ = l_aMediaType
-        return jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_writerFileTypesHashMap(this))
+        return jr_fretP(jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_writerFileTypesHashMap(this)))
 }
 fn UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap(this: i64, p_mediaFileType: i64, p_aMediaType: i64, p_hashMap: i64): i64 {
+    jr_fenterP(0)
     mut l_mediaFileType := i64(p_mediaFileType)
     _ = l_mediaFileType
     mut l_aMediaType := i64(p_aMediaType)
@@ -274,22 +282,22 @@ fn UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap(this: i64, p_
             mut l_mediaType := i64(jm_get_1__hS(l_hashMap, l_mediaFileType))
             _ = l_mediaType
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jm_compareTo_1__hS(l_mediaType, l_aMediaType) == 0)) {
-                return 1
+                return jr_fretP(1)
             } else if jexc == 0 {
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

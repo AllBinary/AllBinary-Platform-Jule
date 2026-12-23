@@ -19,11 +19,11 @@ let mut TransformInfoObjectConfigData__sinit: i64 = i64(0)
 let mut TransformInfoObjectConfigData__sv_instance: i64 = i64(0)
 fn TransformInfoObjectConfigData__sget_instance(): i64 {
     TransformInfoObjectConfigData__clinit()
-    return TransformInfoObjectConfigData__sv_instance
+    return jr_rd(TransformInfoObjectConfigData__sv_instance)
 }
 fn TransformInfoObjectConfigData__sset_instance(v: i64): i64 {
     TransformInfoObjectConfigData__clinit()
-    TransformInfoObjectConfigData__sv_instance = v
+    TransformInfoObjectConfigData__sv_instance = jr_rcswap(v, TransformInfoObjectConfigData__sv_instance)
     return v
 }
 fn TransformInfoObjectConfigData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TransformInfoObjectConfigData__clinit(): i64 {
     }
     TransformInfoObjectConfigData__sinit = 1
     Object__clinit()
-    TransformInfoObjectConfigData__sv_instance = TransformInfoObjectConfigData__new_0()
+    TransformInfoObjectConfigData__sv_instance = jr_rcswap(TransformInfoObjectConfigData__new_0(), TransformInfoObjectConfigData__sv_instance)
     return 0
 }
 fn TransformInfoObjectConfigData__initFields(this: i64): i64 {
@@ -55,8 +55,9 @@ fn TransformInfoObjectConfigData__initFields(this: i64): i64 {
     return 0
 }
 fn TransformInfoObjectConfigData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TransformInfoObjectConfigData__clinit()
-        return TransformInfoObjectConfigData__sget_instance()
+        return jr_fret(TransformInfoObjectConfigData__sget_instance())
 }
 fn TransformInfoObjectConfigData__init_0(this: i64): i64 {
     Object__init_0(this)

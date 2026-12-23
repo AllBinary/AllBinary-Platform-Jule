@@ -18,11 +18,11 @@ let mut PathFindingThreadPool__sinit: i64 = i64(0)
 let mut PathFindingThreadPool__sv_instance: i64 = i64(0)
 fn PathFindingThreadPool__sget_instance(): i64 {
     PathFindingThreadPool__clinit()
-    return PathFindingThreadPool__sv_instance
+    return jr_rd(PathFindingThreadPool__sv_instance)
 }
 fn PathFindingThreadPool__sset_instance(v: i64): i64 {
     PathFindingThreadPool__clinit()
-    PathFindingThreadPool__sv_instance = v
+    PathFindingThreadPool__sv_instance = jr_rcswap(v, PathFindingThreadPool__sv_instance)
     return v
 }
 fn PathFindingThreadPool__clinit(): i64 {
@@ -31,15 +31,16 @@ fn PathFindingThreadPool__clinit(): i64 {
     }
     PathFindingThreadPool__sinit = 1
     ThreadPool__clinit()
-    PathFindingThreadPool__sv_instance = PathFindingThreadPool__new_3(jr_str("PathFinding"), 1, 1)
+    PathFindingThreadPool__sv_instance = jr_rcswap(PathFindingThreadPool__new_3(jr_str("PathFinding"), 1, 1), PathFindingThreadPool__sv_instance)
     return 0
 }
 fn PathFindingThreadPool__initFields(this: i64): i64 {
     return 0
 }
 fn PathFindingThreadPool__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PathFindingThreadPool__clinit()
-        return PathFindingThreadPool__sget_instance()
+        return jr_fret(PathFindingThreadPool__sget_instance())
 }
 fn PathFindingThreadPool__init_3(this: i64, p_poolName: i64, p_numThreads: i64, p_priority: i64): i64 {
     mut l_poolName := i64(p_poolName)
@@ -66,31 +67,35 @@ fn PathFindingThreadPool__new_3(p_poolName: i64, p_numThreads: i64, p_priority: 
     return this
 }
 fn PathFindingThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(0)
     mut l_task := i64(p_task)
     _ = l_task
         ThreadPool__m_runTaskWithPriority_1__hO__xPriorityRunnable(this, l_task)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PathFindingThreadPool__m_runTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(0)
     mut l_task := i64(p_task)
     _ = l_task
         ThreadPool__m_runTask_1__hO__xRunnable(this, l_task)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PathFindingThreadPool__m_startTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(0)
     mut l_task := i64(p_task)
     _ = l_task
-    return 0
+    return jr_fretP(0)
 }
 fn PathFindingThreadPool__m_completedTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(0)
     mut l_task := i64(p_task)
     _ = l_task
-    return 0
+    return jr_fretP(0)
 }
 

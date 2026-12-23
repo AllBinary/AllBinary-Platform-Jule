@@ -19,11 +19,11 @@ let mut LogTableEntityFactory__sinit: i64 = i64(0)
 let mut LogTableEntityFactory__sv_instance: i64 = i64(0)
 fn LogTableEntityFactory__sget_instance(): i64 {
     LogTableEntityFactory__clinit()
-    return LogTableEntityFactory__sv_instance
+    return jr_rd(LogTableEntityFactory__sv_instance)
 }
 fn LogTableEntityFactory__sset_instance(v: i64): i64 {
     LogTableEntityFactory__clinit()
-    LogTableEntityFactory__sv_instance = v
+    LogTableEntityFactory__sv_instance = jr_rcswap(v, LogTableEntityFactory__sv_instance)
     return v
 }
 fn LogTableEntityFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LogTableEntityFactory__clinit(): i64 {
     }
     LogTableEntityFactory__sinit = 1
     Object__clinit()
-    LogTableEntityFactory__sv_instance = LogTableEntityFactory__new_0()
+    LogTableEntityFactory__sv_instance = jr_rcswap(LogTableEntityFactory__new_0(), LogTableEntityFactory__sv_instance)
     return 0
 }
 fn LogTableEntityFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn LogTableEntityFactory__initFields(this: i64): i64 {
     return 0
 }
 fn LogTableEntityFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LogTableEntityFactory__clinit()
-        return LogTableEntityFactory__sget_instance()
+        return jr_fret(LogTableEntityFactory__sget_instance())
 }
 fn LogTableEntityFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,13 +66,14 @@ fn LogTableEntityFactory__new_0(): i64 {
     return this
 }
 fn LogTableEntityFactory__m_getLogTableEntityInstance_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N71133 := i64(LogTableEntity__new_0())
 _ = jret_N71133
 if (jexc != 0) {
     break
     }
-return jret_N71133
+return jr_fret(jret_N71133)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -81,21 +83,21 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(LogTableEntityFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

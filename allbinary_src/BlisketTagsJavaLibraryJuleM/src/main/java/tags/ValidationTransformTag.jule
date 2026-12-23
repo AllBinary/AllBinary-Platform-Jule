@@ -15,6 +15,7 @@
 
 // jclass ValidationTransformTag extends TransformTag
 // jfield ValidationTransformTag logUtil xslFile logic
+// jprim ValidationTransformTag logic
 let mut ValidationTransformTag__sinit: i64 = i64(0)
 fn ValidationTransformTag__clinit(): i64 {
     if (ValidationTransformTag__sinit != 0) {
@@ -51,22 +52,25 @@ fn ValidationTransformTag__new_0(): i64 {
     return this
 }
 fn ValidationTransformTag__m_setXsl_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         ValidationTransformTag__uset_xslFile(this, l_value)
         jm_setTemplateFile_1__hS(this, ValidationTransformTag__uget_xslFile(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ValidationTransformTag__m_setLogic_1__pZ(this: i64, p_logic: i64): i64 {
+    jr_fenterP(0)
     mut l_logic := i64(p_logic)
     _ = l_logic
         ValidationTransformTag__uset_logic(this, l_logic)
-    return 0
+    return jr_fretP(0)
 }
 fn ValidationTransformTag__m_isValid_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             mut l_helperClass := i64(jr_classNameOf(jm_getHelper_0(this)))
             _ = l_helperClass
@@ -88,7 +92,7 @@ _ = jret_N70808
 if (jexc != 0) {
     break
     }
-return jret_N70808
+return jr_fretP(jret_N70808)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -97,23 +101,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ValidationTransformTag__uget_logUtil(this), jgetf_EXCEPTION(ValidationTransformTag__uget_commonStrings(this)), this, jgetf_IS_VALID(ValidationTransformTag__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ValidationTransformTag__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_addressHelperClass := i64(jr_classNameOf(jm_getHelper_0(this)))
             _ = l_addressHelperClass
@@ -130,7 +135,7 @@ fn ValidationTransformTag__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -139,26 +144,27 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ValidationTransformTag__uget_logUtil(this), jgetf_EXCEPTION(ValidationTransformTag__uget_commonStrings(this)), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -210,7 +216,7 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
     break
     }
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
-                    mut l_stringBuffer := i64(StringMaker__new_0())
+                    mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                     _ = l_stringBuffer
                     if (jexc != 0) {
     break
@@ -240,9 +246,9 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
     break
     }
                 if jr_test(ValidationTransformTag__uget_logic(this)) {
-                    return ValidationTransformTag__uget_EVAL_BODY_INCLUDE(this)
+                    return jr_fretP(ValidationTransformTag__uget_EVAL_BODY_INCLUDE(this))
                 } else if jexc == 0 {
-                    return ValidationTransformTag__uget_SKIP_BODY(this)
+                    return jr_fretP(ValidationTransformTag__uget_SKIP_BODY(this))
                 }
                 if (jexc != 0) {
     break
@@ -253,7 +259,7 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
     break
     }
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
-                    mut l_stringBuffer := i64(StringMaker__new_0())
+                    mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                     _ = l_stringBuffer
                     if (jexc != 0) {
     break
@@ -287,9 +293,9 @@ fn ValidationTransformTag__m_doStartTag_0(this: i64): i64 {
     break
     }
                 if jr_test(ValidationTransformTag__uget_logic(this)) {
-                    return ValidationTransformTag__uget_SKIP_BODY(this)
+                    return jr_fretP(ValidationTransformTag__uget_SKIP_BODY(this))
                 } else if jexc == 0 {
-                    return ValidationTransformTag__uget_EVAL_BODY_INCLUDE(this)
+                    return jr_fretP(ValidationTransformTag__uget_EVAL_BODY_INCLUDE(this))
                 }
                 if (jexc != 0) {
     break
@@ -306,35 +312,36 @@ _ = l_e
             jexc = 0
             AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(ValidationTransformTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return ValidationTransformTag__uget_SKIP_BODY(this)
+            return jr_fretP(ValidationTransformTag__uget_SKIP_BODY(this))
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
             AbResponseHandler__s_sendJspTagRedirect_2__hUU(ValidationTransformTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return ValidationTransformTag__uget_SKIP_BODY(this)
+            return jr_fretP(ValidationTransformTag__uget_SKIP_BODY(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ValidationTransformTag__m_doEndTag_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(ValidationTransformTag__uget_logUtil(this), jr_str("Tag Ended"), this, jr_str("doEndTag"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ValidationTransformTag__uset_logic(this, 1)
-        return TransformTag__m_doEndTag_0(this)
+        return jr_fretP(TransformTag__m_doEndTag_0(this))
 }
 

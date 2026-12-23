@@ -128,57 +128,59 @@ fn UserEmailEventsConfigurationView__new_b_1(p_userEmailEventsConfigurationInter
     return this
 }
 fn UserEmailEventsConfigurationView__m_getUserEmailEventsConfigurationInterface_0(this: i64): i64 {
-        return UserEmailEventsConfigurationView__uget_userEmailEventsConfigurationInterface(this)
+    jr_fenter(0)
+        return jr_fret(UserEmailEventsConfigurationView__uget_userEmailEventsConfigurationInterface(this))
 }
 fn UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(1)
     mut l_document := i64(p_document)
     _ = l_document
-        mut l_userEmailConfigurationMapping := i64(UserEmailEventsConfigurationMapping__new_1(UserEmailEventsConfigurationView__uget_userEmailEventsConfigurationInterface(this)))
+        mut l_userEmailConfigurationMapping := i64(jr_hold(0, UserEmailEventsConfigurationMapping__new_1(UserEmailEventsConfigurationView__uget_userEmailEventsConfigurationInterface(this))))
         _ = l_userEmailConfigurationMapping
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_node := i64(jm_createElement_1__hS(l_document, UserEmailEventsConfigurationData__sget_NAME()))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_emailEventHashMap := i64(jm_getEventConfigurationHashMap_0(jm_getUserEmailEventsConfigurationInterface_0(this)))
         _ = l_emailEventHashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_set := i64(jm_keySet_0(l_emailEventHashMap))
         _ = l_set
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-            jm_putF_3__hSOS(UserEmailEventsConfigurationView__uget_logUtil(this), jr_concat(jr_str("Number Of Email Events Specified in file: "), jr_strOfLong(jm_size_0(l_set))), this, jgetf_CONSTRUCTOR(UserEmailEventsConfigurationView__uget_commonStrings(this)))
+            jm_putF_3__hSOS(UserEmailEventsConfigurationView__uget_logUtil(this), jr_concatF(jr_str("Number Of Email Events Specified in file: "), jr_strOfLong(jm_size_0(l_set)), 0, 1), this, jgetf_CONSTRUCTOR(UserEmailEventsConfigurationView__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_eventNameArray := i64(jm_toArray_0(l_set))
         _ = l_eventNameArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_eventNameArray))
         _ = l_size
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72940 := true
-_ = jfirst_N72940
+            mut jfirst_N72943 := true
+_ = jfirst_N72943
             for {
-                if (!jfirst_N72940) {
+                if (!jfirst_N72943) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72940 = false
+                jfirst_N72943 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -204,8 +206,8 @@ _ = jfirst_N72940
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

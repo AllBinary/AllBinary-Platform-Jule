@@ -70,57 +70,63 @@ fn BasicEmailInfo__new_2(p_subject: i64, p_textBody: i64): i64 {
     return this
 }
 fn BasicEmailInfo__m_getSubject_0(this: i64): i64 {
-        return BasicEmailInfo__uget_subject(this)
+    jr_fenter(0)
+        return jr_fret(BasicEmailInfo__uget_subject(this))
 }
 fn BasicEmailInfo__m_getTextBody_0(this: i64): i64 {
-        return BasicEmailInfo__uget_textBody(this)
+    jr_fenter(0)
+        return jr_fret(BasicEmailInfo__uget_textBody(this))
 }
 fn BasicEmailInfo__m_getEmailServerConfigurationInterface_0(this: i64): i64 {
-        return BasicEmailInfo__uget_emailServerConfigurationInterface(this)
+    jr_fenter(0)
+        return jr_fret(BasicEmailInfo__uget_emailServerConfigurationInterface(this))
 }
 fn BasicEmailInfo__m_setEmailServerConfigurationInterface_1__pO__xEmailServerConfigurationInterface(this: i64, p_emailServerConfigurationInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_emailServerConfigurationInterface := i64(p_emailServerConfigurationInterface)
     _ = l_emailServerConfigurationInterface
         BasicEmailInfo__uset_emailServerConfigurationInterface(this, l_emailServerConfigurationInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicEmailInfo__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getEmailServerConfigurationInterface_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Subject: \x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getSubject_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\x0aText Body: \x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTextBody_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn BasicEmailInfo__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

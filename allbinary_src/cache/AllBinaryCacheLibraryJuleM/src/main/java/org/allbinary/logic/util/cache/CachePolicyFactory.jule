@@ -19,11 +19,11 @@ let mut CachePolicyFactory__sinit: i64 = i64(0)
 let mut CachePolicyFactory__sv_instance: i64 = i64(0)
 fn CachePolicyFactory__sget_instance(): i64 {
     CachePolicyFactory__clinit()
-    return CachePolicyFactory__sv_instance
+    return jr_rd(CachePolicyFactory__sv_instance)
 }
 fn CachePolicyFactory__sset_instance(v: i64): i64 {
     CachePolicyFactory__clinit()
-    CachePolicyFactory__sv_instance = v
+    CachePolicyFactory__sv_instance = jr_rcswap(v, CachePolicyFactory__sv_instance)
     return v
 }
 fn CachePolicyFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CachePolicyFactory__clinit(): i64 {
     }
     CachePolicyFactory__sinit = 1
     Object__clinit()
-    CachePolicyFactory__sv_instance = CachePolicyFactory__new_0()
+    CachePolicyFactory__sv_instance = jr_rcswap(CachePolicyFactory__new_0(), CachePolicyFactory__sv_instance)
     return 0
 }
 fn CachePolicyFactory__initFields(this: i64): i64 {
@@ -84,7 +84,8 @@ fn CachePolicyFactory__new_0(): i64 {
     return this
 }
 fn CachePolicyFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CachePolicyFactory__clinit()
-        return CachePolicyFactory__sget_instance()
+        return jr_fret(CachePolicyFactory__sget_instance())
 }
 

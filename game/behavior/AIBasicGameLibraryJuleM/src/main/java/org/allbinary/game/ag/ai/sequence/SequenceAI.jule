@@ -15,15 +15,16 @@
 
 // jclass SequenceAI extends ArrayAI
 // jfield SequenceAI index
+// jprim SequenceAI index
 let mut SequenceAI__sinit: i64 = i64(0)
 let mut SequenceAI__sv_SEQUENCE_AI: i64 = i64(0)
 fn SequenceAI__sget_SEQUENCE_AI(): i64 {
     SequenceAI__clinit()
-    return SequenceAI__sv_SEQUENCE_AI
+    return jr_rd(SequenceAI__sv_SEQUENCE_AI)
 }
 fn SequenceAI__sset_SEQUENCE_AI(v: i64): i64 {
     SequenceAI__clinit()
-    SequenceAI__sv_SEQUENCE_AI = v
+    SequenceAI__sv_SEQUENCE_AI = jr_rcswap(v, SequenceAI__sv_SEQUENCE_AI)
     return v
 }
 fn SequenceAI__clinit(): i64 {
@@ -32,7 +33,7 @@ fn SequenceAI__clinit(): i64 {
     }
     SequenceAI__sinit = 1
     ArrayAI__clinit()
-    SequenceAI__sv_SEQUENCE_AI = jr_str("Sequence AI")
+    SequenceAI__sv_SEQUENCE_AI = jr_rcswap(jr_str("Sequence AI"), SequenceAI__sv_SEQUENCE_AI)
     return 0
 }
 fn SequenceAI__initFields(this: i64): i64 {
@@ -63,67 +64,74 @@ fn SequenceAI__new_3(p_artificialIntelligenceInterfaceArray: i64, p_ownerLayerIn
     return this
 }
 fn SequenceAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         jm_processAI_1__hO__xAllBinaryLayerManager(jr_aget(jm_getArtificialIntelligenceInterface_0(this), SequenceAI__uget_index(this)), l_allBinaryLayerManager)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SequenceAI__m_next_0(this: i64): i64 {
+    jr_fenterP(0)
         SequenceAI__uset_index(this, ji(SequenceAI__uget_index(this) + 1))
         mut l_artificialIntelligenceInterface := i64(jm_getSelectedArtificialIntelligenceInterface_0(this))
         _ = l_artificialIntelligenceInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_getId_0(l_artificialIntelligenceInterface) == ArtificialIntelligence__sget_AI_ID())) {
             mut l_artificialIntelligenceTransitionInterface := i64(l_artificialIntelligenceInterface)
             _ = l_artificialIntelligenceTransitionInterface
             jm_transition_0(l_artificialIntelligenceTransitionInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SequenceAI__m_getIndex_0(this: i64): i64 {
-        return SequenceAI__uget_index(this)
+    jr_fenterP(0)
+        return jr_fretP(SequenceAI__uget_index(this))
 }
 fn SequenceAI__m_setIndex_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenterP(0)
     mut l_index := i64(p_index)
     _ = l_index
         SequenceAI__uset_index(this, l_index)
-    return 0
+    return jr_fretP(0)
 }
 fn SequenceAI__m_getSelectedArtificialIntelligenceInterface_0(this: i64): i64 {
-        return jr_aget(jm_getArtificialIntelligenceInterface_0(this), SequenceAI__uget_index(this))
+    jr_fenter(0)
+        return jr_fret(jr_aget(jm_getArtificialIntelligenceInterface_0(this), SequenceAI__uget_index(this)))
 }
 fn SequenceAI__m_getName_0(this: i64): i64 {
-        return SequenceAI__sget_SEQUENCE_AI()
+    jr_fenter(0)
+        return jr_fret(SequenceAI__sget_SEQUENCE_AI())
 }
 fn SequenceAI__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ArrayAI__m_toString_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Selected AI: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getSelectedArtificialIntelligenceInterface_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

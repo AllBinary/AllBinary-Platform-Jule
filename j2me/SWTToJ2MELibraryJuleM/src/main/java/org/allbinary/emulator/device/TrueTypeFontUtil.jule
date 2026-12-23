@@ -15,15 +15,16 @@
 
 // jclass TrueTypeFontUtil extends TrueTypeFontUtilBase
 // jfield TrueTypeFontUtil preResourceImageUtil widthFloatArray fontImage widthScale
+// jprim TrueTypeFontUtil widthScale
 let mut TrueTypeFontUtil__sinit: i64 = i64(0)
 let mut TrueTypeFontUtil__sv_instance: i64 = i64(0)
 fn TrueTypeFontUtil__sget_instance(): i64 {
     TrueTypeFontUtil__clinit()
-    return TrueTypeFontUtil__sv_instance
+    return jr_rd(TrueTypeFontUtil__sv_instance)
 }
 fn TrueTypeFontUtil__sset_instance(v: i64): i64 {
     TrueTypeFontUtil__clinit()
-    TrueTypeFontUtil__sv_instance = v
+    TrueTypeFontUtil__sv_instance = jr_rcswap(v, TrueTypeFontUtil__sv_instance)
     return v
 }
 fn TrueTypeFontUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn TrueTypeFontUtil__clinit(): i64 {
     }
     TrueTypeFontUtil__sinit = 1
     TrueTypeFontUtilBase__clinit()
-    TrueTypeFontUtil__sv_instance = TrueTypeFontUtil__new_0()
+    TrueTypeFontUtil__sv_instance = jr_rcswap(TrueTypeFontUtil__new_0(), TrueTypeFontUtil__sv_instance)
     return 0
 }
 fn TrueTypeFontUtil__initFields(this: i64): i64 {
@@ -47,8 +48,9 @@ fn TrueTypeFontUtil__initFields(this: i64): i64 {
     return 0
 }
 fn TrueTypeFontUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TrueTypeFontUtil__clinit()
-        return TrueTypeFontUtil__sget_instance()
+        return jr_fret(TrueTypeFontUtil__sget_instance())
 }
 fn TrueTypeFontUtil__init_0(this: i64): i64 {
         TrueTypeFontUtilBase__init_1(this, 2)
@@ -57,12 +59,12 @@ fn TrueTypeFontUtil__init_0(this: i64): i64 {
     }
         TrueTypeFontUtil__initFields(this)
         if jr_test(AvianUtil__s_isAvian_0()) {
-            TrueTypeFontUtil__uset_widthFloatArray(this, jr_arrayOf([i64(jd(1504.0)), i64(jd(967.0)), i64(jd(527.0)), i64(jd(961.0)), i64(jd(957.0)), i64(jd(1087.0)), i64(jd(920.0)), i64(jd(954.0)), i64(jd(973.0)), i64(jd(961.0)), i64(jd(955.0)), i64(jd(1296.0)), i64(jd(1013.0)), i64(jd(1106.0)), i64(jd(1167.0)), i64(jd(815.0)), i64(jd(815.0)), i64(jd(1216.0)), i64(jd(1110.0)), i64(jd(170.0)), i64(jd(520.0)), i64(jd(1056.0)), i64(jd(815.0)), i64(jd(1448.0)), i64(jd(1142.0)), i64(jd(1345.0)), i64(jd(927.0)), i64(jd(1345.0)), i64(jd(1030.0)), i64(jd(920.0)), i64(jd(1096.0)), i64(jd(1119.0)), i64(jd(1219.0)), i64(jd(1841.0)), i64(jd(1166.0)), i64(jd(1147.0)), i64(jd(1005.0)), i64(jd(879.0)), i64(jd(965.0)), i64(jd(792.0)), i64(jd(964.0)), i64(jd(927.0)), i64(jd(753.0)), i64(jd(1034.0)), i64(jd(916.0)), i64(jd(196.0)), i64(jd(469.0)), i64(jd(877.0)), i64(jd(166.0)), i64(jd(1563.0)), i64(jd(916.0)), i64(jd(1007.0)), i64(jd(965.0)), i64(jd(964.0)), i64(jd(631.0)), i64(jd(777.0)), i64(jd(649.0)), i64(jd(917.0)), i64(jd(1026.0)), i64(jd(1548.0)), i64(jd(993.0)), i64(jd(1028.0)), i64(jd(795.0)), i64(jd(241.0)), i64(jd(798.0)), i64(jd(241.0)), i64(jd(905.0)), i64(jd(1477.0)), i64(jd(393.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(555.0)), i64(jd(1029.0)), i64(jd(1010.0)), i64(jd(1378.0)), i64(jd(952.0)), i64(jd(952.0)), i64(jd(952.0)), i64(jd(952.0)), i64(jd(463.0)), i64(jd(463.0)), i64(jd(926.0)), i64(jd(961.0)), i64(jd(491.0)), i64(jd(930.0)), i64(jd(457.0)), i64(jd(457.0)), i64(jd(644.0)), i64(jd(643.0)), i64(jd(326.0)), i64(jd(186.0)), i64(jd(1219.0)), i64(jd(241.0)), i64(jd(1599.0)), i64(jd(961.0)), i64(jd(302.0)), i64(jd(711.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(710.0)), i64(jd(141.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0))]))
+            TrueTypeFontUtil__uset_widthFloatArray(this, jr_arrayOfP([i64(jd(1504.0)), i64(jd(967.0)), i64(jd(527.0)), i64(jd(961.0)), i64(jd(957.0)), i64(jd(1087.0)), i64(jd(920.0)), i64(jd(954.0)), i64(jd(973.0)), i64(jd(961.0)), i64(jd(955.0)), i64(jd(1296.0)), i64(jd(1013.0)), i64(jd(1106.0)), i64(jd(1167.0)), i64(jd(815.0)), i64(jd(815.0)), i64(jd(1216.0)), i64(jd(1110.0)), i64(jd(170.0)), i64(jd(520.0)), i64(jd(1056.0)), i64(jd(815.0)), i64(jd(1448.0)), i64(jd(1142.0)), i64(jd(1345.0)), i64(jd(927.0)), i64(jd(1345.0)), i64(jd(1030.0)), i64(jd(920.0)), i64(jd(1096.0)), i64(jd(1119.0)), i64(jd(1219.0)), i64(jd(1841.0)), i64(jd(1166.0)), i64(jd(1147.0)), i64(jd(1005.0)), i64(jd(879.0)), i64(jd(965.0)), i64(jd(792.0)), i64(jd(964.0)), i64(jd(927.0)), i64(jd(753.0)), i64(jd(1034.0)), i64(jd(916.0)), i64(jd(196.0)), i64(jd(469.0)), i64(jd(877.0)), i64(jd(166.0)), i64(jd(1563.0)), i64(jd(916.0)), i64(jd(1007.0)), i64(jd(965.0)), i64(jd(964.0)), i64(jd(631.0)), i64(jd(777.0)), i64(jd(649.0)), i64(jd(917.0)), i64(jd(1026.0)), i64(jd(1548.0)), i64(jd(993.0)), i64(jd(1028.0)), i64(jd(795.0)), i64(jd(241.0)), i64(jd(798.0)), i64(jd(241.0)), i64(jd(905.0)), i64(jd(1477.0)), i64(jd(393.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(555.0)), i64(jd(1029.0)), i64(jd(1010.0)), i64(jd(1378.0)), i64(jd(952.0)), i64(jd(952.0)), i64(jd(952.0)), i64(jd(952.0)), i64(jd(463.0)), i64(jd(463.0)), i64(jd(926.0)), i64(jd(961.0)), i64(jd(491.0)), i64(jd(930.0)), i64(jd(457.0)), i64(jd(457.0)), i64(jd(644.0)), i64(jd(643.0)), i64(jd(326.0)), i64(jd(186.0)), i64(jd(1219.0)), i64(jd(241.0)), i64(jd(1599.0)), i64(jd(961.0)), i64(jd(302.0)), i64(jd(711.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(710.0)), i64(jd(141.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0)), i64(jd(1504.0))]))
             if (jexc != 0) {
     return 0
     }
         } else if jexc == 0 {
-            TrueTypeFontUtil__uset_widthFloatArray(this, jr_arrayOf([i64(jd(1504.0)), i64(jd(967.0)), i64(jd(527.0)), i64(jd(961.0)), i64(jd(957.0)), i64(jd(1087.0)), i64(jd(920.0)), i64(jd(954.0)), i64(jd(973.0)), i64(jd(961.0)), i64(jd(955.0)), i64(jd(1296.0)), i64(jd(1013.0)), i64(jd(1106.0)), i64(jd(1167.0)), i64(jd(815.0)), i64(jd(815.0)), i64(jd(1216.0)), i64(jd(1110.0)), i64(jd(170.0)), i64(jd(520.0)), i64(jd(1056.0)), i64(jd(815.0)), i64(jd(1448.0)), i64(jd(1142.0)), i64(jd(1345.0)), i64(jd(927.0)), i64(jd(1345.0)), i64(jd(1030.0)), i64(jd(920.0)), i64(jd(1096.0)), i64(jd(1119.0)), i64(jd(1219.0)), i64(jd(1841.0)), i64(jd(1166.0)), i64(jd(1147.0)), i64(jd(1005.0)), i64(jd(879.0)), i64(jd(965.0)), i64(jd(792.0)), i64(jd(964.0)), i64(jd(927.0)), i64(jd(753.0)), i64(jd(1034.0)), i64(jd(916.0)), i64(jd(196.0)), i64(jd(469.0)), i64(jd(877.0)), i64(jd(166.0)), i64(jd(1563.0)), i64(jd(916.0)), i64(jd(1007.0)), i64(jd(965.0)), i64(jd(964.0)), i64(jd(631.0)), i64(jd(777.0)), i64(jd(649.0)), i64(jd(917.0)), i64(jd(1026.0)), i64(jd(1548.0)), i64(jd(993.0)), i64(jd(1028.0)), i64(jd(795.0)), i64(jd(241.0)), i64(jd(798.0)), i64(jd(241.0)), i64(jd(905.0)), i64(jd(1477.0)), i64(jd(393.0)), i64(jd(961.0)), i64(jd(555.0)), i64(jd(1029.0)), i64(jd(1010.0)), i64(jd(1378.0)), i64(jd(952.0)), i64(jd(463.0)), i64(jd(463.0)), i64(jd(926.0)), i64(jd(961.0)), i64(jd(491.0)), i64(jd(930.0)), i64(jd(457.0)), i64(jd(457.0)), i64(jd(644.0)), i64(jd(643.0)), i64(jd(326.0)), i64(jd(186.0)), i64(jd(1219.0)), i64(jd(241.0)), i64(jd(1599.0)), i64(jd(961.0)), i64(jd(302.0)), i64(jd(711.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(710.0)), i64(jd(141.0)), i64(jd(1504.0)), i64(jd(1504.0))]))
+            TrueTypeFontUtil__uset_widthFloatArray(this, jr_arrayOfP([i64(jd(1504.0)), i64(jd(967.0)), i64(jd(527.0)), i64(jd(961.0)), i64(jd(957.0)), i64(jd(1087.0)), i64(jd(920.0)), i64(jd(954.0)), i64(jd(973.0)), i64(jd(961.0)), i64(jd(955.0)), i64(jd(1296.0)), i64(jd(1013.0)), i64(jd(1106.0)), i64(jd(1167.0)), i64(jd(815.0)), i64(jd(815.0)), i64(jd(1216.0)), i64(jd(1110.0)), i64(jd(170.0)), i64(jd(520.0)), i64(jd(1056.0)), i64(jd(815.0)), i64(jd(1448.0)), i64(jd(1142.0)), i64(jd(1345.0)), i64(jd(927.0)), i64(jd(1345.0)), i64(jd(1030.0)), i64(jd(920.0)), i64(jd(1096.0)), i64(jd(1119.0)), i64(jd(1219.0)), i64(jd(1841.0)), i64(jd(1166.0)), i64(jd(1147.0)), i64(jd(1005.0)), i64(jd(879.0)), i64(jd(965.0)), i64(jd(792.0)), i64(jd(964.0)), i64(jd(927.0)), i64(jd(753.0)), i64(jd(1034.0)), i64(jd(916.0)), i64(jd(196.0)), i64(jd(469.0)), i64(jd(877.0)), i64(jd(166.0)), i64(jd(1563.0)), i64(jd(916.0)), i64(jd(1007.0)), i64(jd(965.0)), i64(jd(964.0)), i64(jd(631.0)), i64(jd(777.0)), i64(jd(649.0)), i64(jd(917.0)), i64(jd(1026.0)), i64(jd(1548.0)), i64(jd(993.0)), i64(jd(1028.0)), i64(jd(795.0)), i64(jd(241.0)), i64(jd(798.0)), i64(jd(241.0)), i64(jd(905.0)), i64(jd(1477.0)), i64(jd(393.0)), i64(jd(961.0)), i64(jd(555.0)), i64(jd(1029.0)), i64(jd(1010.0)), i64(jd(1378.0)), i64(jd(952.0)), i64(jd(463.0)), i64(jd(463.0)), i64(jd(926.0)), i64(jd(961.0)), i64(jd(491.0)), i64(jd(930.0)), i64(jd(457.0)), i64(jd(457.0)), i64(jd(644.0)), i64(jd(643.0)), i64(jd(326.0)), i64(jd(186.0)), i64(jd(1219.0)), i64(jd(241.0)), i64(jd(1599.0)), i64(jd(961.0)), i64(jd(302.0)), i64(jd(711.0)), i64(jd(961.0)), i64(jd(961.0)), i64(jd(710.0)), i64(jd(141.0)), i64(jd(1504.0)), i64(jd(1504.0))]))
             if (jexc != 0) {
     return 0
     }
@@ -84,6 +86,7 @@ fn TrueTypeFontUtil__new_0(): i64 {
     return this
 }
 fn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor(this: i64, p_gl: i64, p_filename: i64, p_cellSize: i64, p_basicColor: i64): i64 {
+    jr_fenter(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_filename := i64(p_filename)
@@ -161,14 +164,14 @@ _ = jret_N81222
 if (jexc != 0) {
     break
     }
-return jret_N81222
+return jr_fret(jret_N81222)
             } else if jexc == 0 {
                 mut jret_N80308 := i64(TrueTypeFontUtil__uget_fontImage(this))
 _ = jret_N80308
 if (jexc != 0) {
     break
     }
-return jret_N80308
+return jr_fret(jret_N80308)
             }
             if (jexc != 0) {
     break
@@ -182,56 +185,57 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jgetf_EXCEPTION(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TrueTypeFontUtil__m_saveFontAtlasAsFile_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_image := i64(jm_getFontBitmap_3__hNIU(this, 0, TrueTypeFontUtil__uget_cellSize(this), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
         _ = l_image
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_imageLoader := i64(ImageLoader__new_0())
         _ = l_imageLoader
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_width := i64(jm_getWidth_0(l_image))
         _ = l_width
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_height := i64(jm_getHeight_0(l_image))
         _ = l_height
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_pixels := i64(jr_newArray(ji(l_width * l_height)))
+        mut l_pixels := i64(jr_newArrayP(ji(l_width * l_height)))
         _ = l_pixels
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_getRGB_7__hAIIIIII__xintA_int_int_int_int_int_int(l_image, l_pixels, 0, l_width, 0, 0, l_width, l_height)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_imageData := i64(ImageData__new_4(l_width, l_height, 32, PaletteData__new_3(16711680, 65280, 255)))
         _ = l_imageData
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -253,7 +257,7 @@ _ = jfirst_N82009
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_row := i64(0)
@@ -275,23 +279,24 @@ _ = jfirst_N82134
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jsetf_transparentPixel(l_imageData, jm_getPixel_2__hII(l_imageData, 0, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jsetf_data(l_imageLoader, jr_arrayOf([i64(l_imageData)]))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_save_2__hSI(l_imageLoader, jr_concat(jgetf_PERIOD(CommonSeps__s_getInstance_0()), jgetf_FONT_ATLAS(CanvasStrings__s_getInstance_0())), SWT__sget_IMAGE_PNG())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TrueTypeFontUtil__m_getFontBitmap_3__pSIO__xString_int_BasicColor(this: i64, p_filename: i64, p_cellSize: i64, p_basicColor: i64): i64 {
+    jr_fenter(0)
     mut l_filename := i64(p_filename)
     _ = l_filename
     mut l_cellSize := i64(p_cellSize)
@@ -313,23 +318,23 @@ fn TrueTypeFontUtil__m_getFontBitmap_3__pSIO__xString_int_BasicColor(this: i64, 
         mut l_image := i64(Image__s_createImageWH_2(TrueTypeFontUtil__uget_textureSize(this), TrueTypeFontUtil__uget_textureSize(this)))
         _ = l_image
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_graphics := i64(jm_getGraphics_0(l_image))
         _ = l_graphics
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setColor_1__hI(l_graphics, jm_intValue_0(l_basicColor))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_biggestHeight := i64(0)
         _ = l_biggestHeight
         mut l_bounds := i64(Rectangle__new_3(jm_createXY_2__hII(PointFactory__s_getInstance_0(), 0, 0), l_cellSize, l_cellSize))
         _ = l_bounds
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_x := i64(0)
         _ = l_x
@@ -408,11 +413,12 @@ _ = jfirst_N83192
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_image
+        return jr_fret(l_image)
 }
 fn TrueTypeFontUtil__m_getFontWidths_2__pSI(this: i64, p_filename: i64, p_fontSize: i64): i64 {
+    jr_fenter(0)
     mut l_filename := i64(p_filename)
     _ = l_filename
     mut l_fontSize := i64(p_fontSize)
@@ -420,7 +426,7 @@ fn TrueTypeFontUtil__m_getFontWidths_2__pSI(this: i64, p_filename: i64, p_fontSi
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -524,8 +530,8 @@ _ = jfirst_N84446
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return TrueTypeFontUtil__uget__characterWidth(this)
+        return jr_fret(TrueTypeFontUtil__uget__characterWidth(this))
 }
 

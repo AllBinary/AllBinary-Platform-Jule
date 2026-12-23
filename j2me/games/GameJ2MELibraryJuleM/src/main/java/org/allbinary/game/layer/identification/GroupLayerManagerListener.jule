@@ -19,11 +19,11 @@ let mut GroupLayerManagerListener__sinit: i64 = i64(0)
 let mut GroupLayerManagerListener__sv_SINGLETON: i64 = i64(0)
 fn GroupLayerManagerListener__sget_SINGLETON(): i64 {
     GroupLayerManagerListener__clinit()
-    return GroupLayerManagerListener__sv_SINGLETON
+    return jr_rd(GroupLayerManagerListener__sv_SINGLETON)
 }
 fn GroupLayerManagerListener__sset_SINGLETON(v: i64): i64 {
     GroupLayerManagerListener__clinit()
-    GroupLayerManagerListener__sv_SINGLETON = v
+    GroupLayerManagerListener__sv_SINGLETON = jr_rcswap(v, GroupLayerManagerListener__sv_SINGLETON)
     return v
 }
 fn GroupLayerManagerListener__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GroupLayerManagerListener__clinit(): i64 {
     }
     GroupLayerManagerListener__sinit = 1
     LayerManagerEventListener__clinit()
-    GroupLayerManagerListener__sv_SINGLETON = GroupLayerManagerListener__new_0()
+    GroupLayerManagerListener__sv_SINGLETON = jr_rcswap(GroupLayerManagerListener__new_0(), GroupLayerManagerListener__sv_SINGLETON)
     return 0
 }
 fn GroupLayerManagerListener__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn GroupLayerManagerListener__initFields(this: i64): i64 {
     return 0
 }
 fn GroupLayerManagerListener__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GroupLayerManagerListener__clinit()
-        return GroupLayerManagerListener__sget_SINGLETON()
+        return jr_fret(GroupLayerManagerListener__sget_SINGLETON())
 }
 fn GroupLayerManagerListener__init_0(this: i64): i64 {
     LayerManagerEventListener__init_0(this)
@@ -73,12 +74,13 @@ fn GroupLayerManagerListener__new_0(): i64 {
     return this
 }
 fn GroupLayerManagerListener__m_clear_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_groupList := i64(0)
         _ = l_groupList
         mut l_size := i64(jm_size_0(GroupLayerManagerListener__uget_list(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(ji(l_size - 1))
@@ -104,88 +106,94 @@ _ = jfirst_N72582
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInterfaceCompositeInterface(this: i64, p_groupInterfaceCompositeInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_groupInterfaceCompositeInterface := i64(p_groupInterfaceCompositeInterface)
     _ = l_groupInterfaceCompositeInterface
         mut l_groupInterfaceArray := i64(jm_getGroupInterface_0(l_groupInterfaceCompositeInterface))
         _ = l_groupInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jm_getGroupSize_1__hO(this, jr_aget(l_groupInterfaceArray, 0))
+        return jr_fretP(jm_getGroupSize_1__hO(this, jr_aget(l_groupInterfaceArray, 0)))
 }
 fn GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup(this: i64, p_groupInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_groupInterface := i64(p_groupInterface)
     _ = l_groupInterface
         mut l_id := i64(jm_getGroupId_0(l_groupInterface))
         _ = l_id
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jm_getGroupSizeById_1__hI(this, l_id)
+        return jr_fretP(jm_getGroupSizeById_1__hI(this, l_id))
 }
 fn GroupLayerManagerListener__m_getList_1__pO__xGroup(this: i64, p_groupInterface: i64): i64 {
+    jr_fenter(0)
     mut l_groupInterface := i64(p_groupInterface)
     _ = l_groupInterface
         mut l_id := i64(jm_getGroupId_0(l_groupInterface))
         _ = l_id
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getListById_1__hI(this, l_id)
+        return jr_fret(jm_getListById_1__hI(this, l_id))
 }
 fn GroupLayerManagerListener__m_getListById_1__pI(this: i64, p_groupId: i64): i64 {
+    jr_fenter(0)
     mut l_groupId := i64(p_groupId)
     _ = l_groupId
         mut l_groupList := i64(jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(this)), l_groupId))
         _ = l_groupList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_groupList
+        return jr_fret(l_groupList)
 }
 fn GroupLayerManagerListener__m_getGroupSizeById_1__pI(this: i64, p_groupId: i64): i64 {
+    jr_fenterP(0)
     mut l_groupId := i64(p_groupId)
     _ = l_groupId
         mut l_groupList := i64(jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(this)), l_groupId))
         _ = l_groupList
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_groupList))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_size
+        return jr_fretP(l_size)
 }
 fn GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup(this: i64, p_groupInterface: i64): i64 {
+    jr_fenterP(1)
     mut l_groupInterface := i64(p_groupInterface)
     _ = l_groupInterface
         mut l_id := i64(jm_getGroupId_0(l_groupInterface))
         _ = l_id
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(GroupLayerManagerListener__uget_list(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(ji(l_size - 1))
         _ = l_index
-            mut jfirst_N73642 := true
-_ = jfirst_N73642
+            mut jfirst_N73643 := true
+_ = jfirst_N73643
             for {
-                if (!jfirst_N73642) {
+                if (!jfirst_N73643) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N73642 = false
+                jfirst_N73643 = false
                 if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
@@ -196,21 +204,22 @@ _ = jfirst_N73642
     break
     }
                 if jr_test(jb(l_groupSize != 0)) {
-                    jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Group Size: ")), l_groupSize)), this, jr_str("areAllOtherGroupsEmpty"))
+                    jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Group Size: ")), l_groupSize)), this, jr_str("areAllOtherGroupsEmpty"))
                     if (jexc != 0) {
     break
     }
-                    return 0
+                    return jr_fretP(0)
                 }
             }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 1
+        return jr_fretP(1)
 }
 fn GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList(this: i64, p_id: i64, p_excludeGroupList: i64): i64 {
+    jr_fenterP(0)
     mut l_id := i64(p_id)
     _ = l_id
     mut l_excludeGroupList := i64(p_excludeGroupList)
@@ -218,7 +227,7 @@ fn GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList(this: i64
         mut l_size := i64(jm_size_0(l_excludeGroupList))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_groupInterfaceArray := i64(0)
         _ = l_groupInterfaceArray
@@ -229,13 +238,13 @@ fn GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList(this: i64
         {
             mut l_index := i64(ji(l_size - 1))
         _ = l_index
-            mut jfirst_N74130 := true
-_ = jfirst_N74130
+            mut jfirst_N74135 := true
+_ = jfirst_N74135
             for {
-                if (!jfirst_N74130) {
+                if (!jfirst_N74135) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N74130 = false
+                jfirst_N74135 = false
                 if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
@@ -248,13 +257,13 @@ _ = jfirst_N74130
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N74253 := true
-_ = jfirst_N74253
+                mut jfirst_N74258 := true
+_ = jfirst_N74258
                 for {
-                    if (!jfirst_N74253) {
+                    if (!jfirst_N74258) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N74253 = false
+                    jfirst_N74258 = false
                     if (!jr_test(jb(l_index2 < l_size2))) {
                         break
                     }
@@ -267,7 +276,7 @@ _ = jfirst_N74253
     break
     }
                 if jr_test(jb(l_groupId == l_id)) {
-                    return 1
+                    return jr_fretP(1)
                 }
                 }
             }
@@ -277,11 +286,12 @@ _ = jfirst_N74253
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int(this: i64, p_excludeGroupList: i64, p_maxSize: i64): i64 {
+    jr_fenterP(0)
     mut l_excludeGroupList := i64(p_excludeGroupList)
     _ = l_excludeGroupList
     mut l_maxSize := i64(p_maxSize)
@@ -289,18 +299,18 @@ fn GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayLis
         mut l_size := i64(jm_size_0(GroupLayerManagerListener__uget_list(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(ji(l_size - 1))
         _ = l_index
-            mut jfirst_N74675 := true
-_ = jfirst_N74675
+            mut jfirst_N74680 := true
+_ = jfirst_N74680
             for {
-                if (!jfirst_N74675) {
+                if (!jfirst_N74680) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N74675 = false
+                jfirst_N74680 = false
                 if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
@@ -311,7 +321,7 @@ _ = jfirst_N74675
     break
     }
                 if jr_test(jb(l_groupSize >= l_maxSize)) {
-                    return 0
+                    return jr_fretP(0)
                 }
             }
             if (jexc != 0) {
@@ -320,11 +330,12 @@ _ = jfirst_N74675
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 1
+        return jr_fretP(1)
 }
 fn GroupLayerManagerListener__m_init_1__pI(this: i64, p_total: i64): i64 {
+    jr_fenterP(0)
     mut l_total := i64(p_total)
     _ = l_total
         for jr_test(jb(jm_size_0(GroupLayerManagerListener__uget_list(this)) <= ji(l_total + 1))) {
@@ -334,31 +345,33 @@ fn GroupLayerManagerListener__m_init_1__pI(this: i64, p_total: i64): i64 {
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GroupLayerManagerListener__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent(this: i64, p_layerManagerEvent: i64): i64 {
+    jr_fenterP(1)
     mut l_layerManagerEvent := i64(p_layerManagerEvent)
     _ = l_layerManagerEvent
         mut l_layerInterface := i64(jm_getLayerInterface_0(l_layerManagerEvent))
         _ = l_layerInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_groupInterfaceArray := i64(jm_getGroupInterface_0(l_layerInterface))
         _ = l_groupInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_groupInterfaceArray))
         _ = l_size
@@ -369,13 +382,13 @@ fn GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEv
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75450 := true
-_ = jfirst_N75450
+            mut jfirst_N75456 := true
+_ = jfirst_N75456
             for {
-                if (!jfirst_N75450) {
+                if (!jfirst_N75456) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75450 = false
+                jfirst_N75456 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -388,7 +401,7 @@ _ = jfirst_N75450
     break
     }
             if jr_test(jb(l_groupList == 0)) {
-                jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("id: ")), l_id)), this, jr_str("onCreateLayerManagerEvent"))
+                jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("id: ")), l_id)), this, jr_str("onCreateLayerManagerEvent"))
                 if (jexc != 0) {
     break
     }
@@ -406,22 +419,23 @@ _ = jfirst_N75450
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent(this: i64, p_layerManagerEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_layerManagerEvent := i64(p_layerManagerEvent)
     _ = l_layerManagerEvent
         mut l_layerInterface := i64(jm_getLayerInterface_0(l_layerManagerEvent))
         _ = l_layerInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_groupInterfaceArray := i64(jm_getGroupInterface_0(l_layerInterface))
         _ = l_groupInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_groupInterfaceArray))
         _ = l_size
@@ -432,13 +446,13 @@ fn GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEv
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76137 := true
-_ = jfirst_N76137
+            mut jfirst_N76147 := true
+_ = jfirst_N76147
             for {
-                if (!jfirst_N76137) {
+                if (!jfirst_N76147) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76137 = false
+                jfirst_N76147 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -457,43 +471,44 @@ _ = jfirst_N76137
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GroupLayerManagerListener__m_log_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenterP(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_GROUP := i64(jr_str("Group: "))
         _ = l_GROUP
         mut l_SPACE := i64(jgetf_SPACE(CommonSeps__s_getInstance_0()))
         _ = l_SPACE
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_TOTAL_LABEL := i64(jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()))
         _ = l_TOTAL_LABEL
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(GroupLayerManagerListener__uget_list(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(ji(l_size - 1))
         _ = l_index
-            mut jfirst_N76692 := true
-_ = jfirst_N76692
+            mut jfirst_N76705 := true
+_ = jfirst_N76705
             for {
-                if (!jfirst_N76692) {
+                if (!jfirst_N76705) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N76692 = false
+                jfirst_N76705 = false
                 if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
@@ -529,12 +544,12 @@ _ = jfirst_N76692
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("log"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -19,11 +19,11 @@ let mut SubDirectory__sinit: i64 = i64(0)
 let mut SubDirectory__sv_instance: i64 = i64(0)
 fn SubDirectory__sget_instance(): i64 {
     SubDirectory__clinit()
-    return SubDirectory__sv_instance
+    return jr_rd(SubDirectory__sv_instance)
 }
 fn SubDirectory__sset_instance(v: i64): i64 {
     SubDirectory__clinit()
-    SubDirectory__sv_instance = v
+    SubDirectory__sv_instance = jr_rcswap(v, SubDirectory__sv_instance)
     return v
 }
 fn SubDirectory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SubDirectory__clinit(): i64 {
     }
     SubDirectory__sinit = 1
     Object__clinit()
-    SubDirectory__sv_instance = SubDirectory__new_0()
+    SubDirectory__sv_instance = jr_rcswap(SubDirectory__new_0(), SubDirectory__sv_instance)
     return 0
 }
 fn SubDirectory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn SubDirectory__initFields(this: i64): i64 {
     return 0
 }
 fn SubDirectory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SubDirectory__clinit()
-        return SubDirectory__sget_instance()
+        return jr_fret(SubDirectory__sget_instance())
 }
 fn SubDirectory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,60 +66,65 @@ fn SubDirectory__new_0(): i64 {
     return this
 }
 fn SubDirectory__m_search_2__pOO__xFileFilter_AbFile(this: i64, p_fileFilter: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_fileFilter := i64(p_fileFilter)
     _ = l_fileFilter
     mut l_file := i64(p_file)
     _ = l_file
-        return jm_search_3__hOOZ__xFileFilter_AbFile_boolean(SubDirectory__uget_directory(this), l_fileFilter, l_file, 1)
+        return jr_fret(jm_search_3__hOOZ__xFileFilter_AbFile_boolean(SubDirectory__uget_directory(this), l_fileFilter, l_file, 1))
 }
 fn SubDirectory__m_search_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
-        return jm_search_2__hOZ__xAbFile_boolean(SubDirectory__uget_directory(this), l_file, 1)
+        return jr_fret(jm_search_2__hOZ__xAbFile_boolean(SubDirectory__uget_directory(this), l_file, 1))
 }
 fn SubDirectory__m_search_2__pSO__xString_AbFile(this: i64, p_searchValue: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_searchValue := i64(p_searchValue)
     _ = l_searchValue
     mut l_file := i64(p_file)
     _ = l_file
-        return jm_search_3__hSOZ__xString_AbFile_boolean(SubDirectory__uget_directory(this), l_searchValue, l_file, 1)
+        return jr_fret(jm_search_3__hSOZ__xString_AbFile_boolean(SubDirectory__uget_directory(this), l_searchValue, l_file, 1))
 }
 fn SubDirectory__m_search_2__pIO__xint_AbFile(this: i64, p_level: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_level := i64(p_level)
     _ = l_level
     mut l_file := i64(p_file)
     _ = l_file
-        return jm_search_3__hIOZ__xint_AbFile_boolean(SubDirectory__uget_directory(this), l_level, l_file, 1)
+        return jr_fret(jm_search_3__hIOZ__xint_AbFile_boolean(SubDirectory__uget_directory(this), l_level, l_file, 1))
 }
 fn SubDirectory__s_toString_1__pO(p_files: i64): i64 {
+    jr_fenter(1)
     SubDirectory__clinit()
     mut l_files := i64(p_files)
     _ = l_files
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_NEW_LINE := i64(jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
         _ = l_NEW_LINE
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_files))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68594 := true
-_ = jfirst_N68594
+            mut jfirst_N68597 := true
+_ = jfirst_N68597
             for {
-                if (!jfirst_N68594) {
+                if (!jfirst_N68597) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68594 = false
+                jfirst_N68597 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -138,8 +144,8 @@ _ = jfirst_N68594
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

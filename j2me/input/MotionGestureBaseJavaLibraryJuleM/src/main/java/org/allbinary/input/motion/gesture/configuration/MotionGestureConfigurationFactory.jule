@@ -18,11 +18,11 @@ let mut MotionGestureConfigurationFactory__sinit: i64 = i64(0)
 let mut MotionGestureConfigurationFactory__sv_config: i64 = i64(0)
 fn MotionGestureConfigurationFactory__sget_config(): i64 {
     MotionGestureConfigurationFactory__clinit()
-    return MotionGestureConfigurationFactory__sv_config
+    return jr_rd(MotionGestureConfigurationFactory__sv_config)
 }
 fn MotionGestureConfigurationFactory__sset_config(v: i64): i64 {
     MotionGestureConfigurationFactory__clinit()
-    MotionGestureConfigurationFactory__sv_config = v
+    MotionGestureConfigurationFactory__sv_config = jr_rcswap(v, MotionGestureConfigurationFactory__sv_config)
     return v
 }
 fn MotionGestureConfigurationFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn MotionGestureConfigurationFactory__clinit(): i64 {
     }
     MotionGestureConfigurationFactory__sinit = 1
     Object__clinit()
-    MotionGestureConfigurationFactory__sv_config = MotionGestureConfiguration__new_0()
+    MotionGestureConfigurationFactory__sv_config = jr_rcswap(MotionGestureConfiguration__new_0(), MotionGestureConfigurationFactory__sv_config)
     return 0
 }
 fn MotionGestureConfigurationFactory__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn MotionGestureConfigurationFactory__new_0(): i64 {
     return this
 }
 fn MotionGestureConfigurationFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MotionGestureConfigurationFactory__clinit()
-        return MotionGestureConfigurationFactory__sget_config()
+        return jr_fret(MotionGestureConfigurationFactory__sget_config())
 }
 

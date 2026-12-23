@@ -19,11 +19,11 @@ let mut StoreFrontInventoryStatisticsData__sinit: i64 = i64(0)
 let mut StoreFrontInventoryStatisticsData__sv_instance: i64 = i64(0)
 fn StoreFrontInventoryStatisticsData__sget_instance(): i64 {
     StoreFrontInventoryStatisticsData__clinit()
-    return StoreFrontInventoryStatisticsData__sv_instance
+    return jr_rd(StoreFrontInventoryStatisticsData__sv_instance)
 }
 fn StoreFrontInventoryStatisticsData__sset_instance(v: i64): i64 {
     StoreFrontInventoryStatisticsData__clinit()
-    StoreFrontInventoryStatisticsData__sv_instance = v
+    StoreFrontInventoryStatisticsData__sv_instance = jr_rcswap(v, StoreFrontInventoryStatisticsData__sv_instance)
     return v
 }
 fn StoreFrontInventoryStatisticsData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn StoreFrontInventoryStatisticsData__clinit(): i64 {
     }
     StoreFrontInventoryStatisticsData__sinit = 1
     Object__clinit()
-    StoreFrontInventoryStatisticsData__sv_instance = StoreFrontInventoryStatisticsData__new_0()
+    StoreFrontInventoryStatisticsData__sv_instance = jr_rcswap(StoreFrontInventoryStatisticsData__new_0(), StoreFrontInventoryStatisticsData__sv_instance)
     return 0
 }
 fn StoreFrontInventoryStatisticsData__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn StoreFrontInventoryStatisticsData__initFields(this: i64): i64 {
     return 0
 }
 fn StoreFrontInventoryStatisticsData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StoreFrontInventoryStatisticsData__clinit()
-        return StoreFrontInventoryStatisticsData__sget_instance()
+        return jr_fret(StoreFrontInventoryStatisticsData__sget_instance())
 }
 fn StoreFrontInventoryStatisticsData__init_0(this: i64): i64 {
     Object__init_0(this)

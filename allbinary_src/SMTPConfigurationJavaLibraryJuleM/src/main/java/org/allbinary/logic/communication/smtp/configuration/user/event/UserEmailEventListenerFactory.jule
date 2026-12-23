@@ -45,6 +45,7 @@ fn UserEmailEventListenerFactory__new_0(): i64 {
     return this
 }
 fn UserEmailEventListenerFactory__s_getInstance_3__pOOO(p_abeClientInformation: i64, p_userEmailEventConfigurationInterface: i64, p_userInterface: i64): i64 {
+    jr_fenter(0)
     UserEmailEventListenerFactory__clinit()
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
@@ -55,21 +56,21 @@ fn UserEmailEventListenerFactory__s_getInstance_3__pOOO(p_abeClientInformation: 
         mut l_params := i64(jr_newArray(1))
         _ = l_params
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_classes := i64(jr_newArray(1))
         _ = l_classes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_classes, 0, jr_str("UserInterface"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_params, 0, l_userInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(AbeFactory__s_getInstance_0(), l_abeClientInformation, jm_getEventListenerClassPath_0(l_userEmailEventConfigurationInterface), l_classes, l_params)
+        return jr_fret(jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(AbeFactory__s_getInstance_0(), l_abeClientInformation, jm_getEventListenerClassPath_0(l_userEmailEventConfigurationInterface), l_classes, l_params))
 }
 

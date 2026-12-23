@@ -65,22 +65,24 @@ fn J2MEGameKey__new_2(p_key: i64, p_keyName: i64): i64 {
     return this
 }
 fn J2MEGameKey__m_toString_0(this: i64): i64 {
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("J2MEGameKey: ")), Input__m_toString_0(this)))
+    jr_fenter(1)
+        return jr_fret(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("J2MEGameKey: ")), Input__m_toString_0(this))))
 }
 fn J2MEGameKey__s_getString_1__pI(p_keyCode: i64): i64 {
+    jr_fenter(0)
     J2MEGameKey__clinit()
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
         mut l_input := i64(jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode))
         _ = l_input
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_input != 0)) {
-            return jm_getName_0(l_input)
+            return jr_fret(jm_getName_0(l_input))
         } else {
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
-    return 0
+    return jr_fret(0)
 }
 

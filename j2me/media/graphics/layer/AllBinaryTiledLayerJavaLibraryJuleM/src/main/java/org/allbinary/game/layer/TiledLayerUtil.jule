@@ -18,11 +18,11 @@ let mut TiledLayerUtil__sinit: i64 = i64(0)
 let mut TiledLayerUtil__sv_instance: i64 = i64(0)
 fn TiledLayerUtil__sget_instance(): i64 {
     TiledLayerUtil__clinit()
-    return TiledLayerUtil__sv_instance
+    return jr_rd(TiledLayerUtil__sv_instance)
 }
 fn TiledLayerUtil__sset_instance(v: i64): i64 {
     TiledLayerUtil__clinit()
-    TiledLayerUtil__sv_instance = v
+    TiledLayerUtil__sv_instance = jr_rcswap(v, TiledLayerUtil__sv_instance)
     return v
 }
 fn TiledLayerUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn TiledLayerUtil__clinit(): i64 {
     }
     TiledLayerUtil__sinit = 1
     Object__clinit()
-    TiledLayerUtil__sv_instance = TiledLayerUtil__new_0()
+    TiledLayerUtil__sv_instance = jr_rcswap(TiledLayerUtil__new_0(), TiledLayerUtil__sv_instance)
     return 0
 }
 fn TiledLayerUtil__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn TiledLayerUtil__new_0(): i64 {
     return this
 }
 fn TiledLayerUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TiledLayerUtil__clinit()
-        return TiledLayerUtil__sget_instance()
+        return jr_fret(TiledLayerUtil__sget_instance())
 }
 fn TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII__xAllBinaryTiledLayer_int_int_int(this: i64, p_terrainTiledLayer: i64, p_x: i64, p_width: i64, p_mapBorderBufferWidth: i64): i64 {
+    jr_fenterP(0)
     mut l_terrainTiledLayer := i64(p_terrainTiledLayer)
     _ = l_terrainTiledLayer
     mut l_x := i64(p_x)
@@ -72,7 +74,7 @@ fn TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII__xAllBinaryTiledLayer_int_int_in
         mut l_maxRight := i64(ji(ji(jm_getWidth_0(l_terrainTiledLayer) - l_width) - l_mapBorderBufferWidth))
         _ = l_maxRight
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(ji(l_x + l_width) > l_maxRight)) {
             l_newX = l_maxRight
@@ -80,9 +82,10 @@ fn TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII__xAllBinaryTiledLayer_int_int_in
         if jr_test(jb(l_x < l_mapBorderBufferWidth)) {
             l_newX = l_mapBorderBufferWidth
         }
-        return l_newX
+        return jr_fretP(l_newX)
 }
 fn TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII__xAllBinaryTiledLayer_int_int_int(this: i64, p_terrainTiledLayer: i64, p_y: i64, p_height: i64, p_mapBorderBufferHeight: i64): i64 {
+    jr_fenterP(0)
     mut l_terrainTiledLayer := i64(p_terrainTiledLayer)
     _ = l_terrainTiledLayer
     mut l_y := i64(p_y)
@@ -96,7 +99,7 @@ fn TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII__xAllBinaryTiledLayer_int_int_in
         mut l_maxBottom := i64(ji(ji(jm_getHeight_0(l_terrainTiledLayer) - l_height) - l_mapBorderBufferHeight))
         _ = l_maxBottom
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(ji(l_y + l_height) > l_maxBottom)) {
             l_newY = l_maxBottom
@@ -104,9 +107,10 @@ fn TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII__xAllBinaryTiledLayer_int_int_in
         if jr_test(jb(l_y < l_mapBorderBufferHeight)) {
             l_newY = l_mapBorderBufferHeight
         }
-        return l_newY
+        return jr_fretP(l_newY)
 }
 fn TiledLayerUtil__m_keepOnMapX_3__pOII__xAllBinaryTiledLayer_int_int(this: i64, p_terrainTiledLayer: i64, p_x: i64, p_width: i64): i64 {
+    jr_fenterP(0)
     mut l_terrainTiledLayer := i64(p_terrainTiledLayer)
     _ = l_terrainTiledLayer
     mut l_x := i64(p_x)
@@ -118,7 +122,7 @@ fn TiledLayerUtil__m_keepOnMapX_3__pOII__xAllBinaryTiledLayer_int_int(this: i64,
         mut l_maxRight := i64(ji(jm_getWidth_0(l_terrainTiledLayer) - l_width))
         _ = l_maxRight
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_x >= l_maxRight)) {
             l_newX = l_maxRight
@@ -126,9 +130,10 @@ fn TiledLayerUtil__m_keepOnMapX_3__pOII__xAllBinaryTiledLayer_int_int(this: i64,
         if jr_test(jb(l_x < 0)) {
             l_newX = 0
         }
-        return l_newX
+        return jr_fretP(l_newX)
 }
 fn TiledLayerUtil__m_keepOnMapY_3__pOII__xAllBinaryTiledLayer_int_int(this: i64, p_terrainTiledLayer: i64, p_y: i64, p_height: i64): i64 {
+    jr_fenterP(0)
     mut l_terrainTiledLayer := i64(p_terrainTiledLayer)
     _ = l_terrainTiledLayer
     mut l_y := i64(p_y)
@@ -140,7 +145,7 @@ fn TiledLayerUtil__m_keepOnMapY_3__pOII__xAllBinaryTiledLayer_int_int(this: i64,
         mut l_maxBottom := i64(ji(jm_getHeight_0(l_terrainTiledLayer) - l_height))
         _ = l_maxBottom
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_y >= l_maxBottom)) {
             l_newY = l_maxBottom
@@ -148,6 +153,6 @@ fn TiledLayerUtil__m_keepOnMapY_3__pOII__xAllBinaryTiledLayer_int_int(this: i64,
         if jr_test(jb(l_y < 0)) {
             l_newY = 0
         }
-        return l_newY
+        return jr_fretP(l_newY)
 }
 

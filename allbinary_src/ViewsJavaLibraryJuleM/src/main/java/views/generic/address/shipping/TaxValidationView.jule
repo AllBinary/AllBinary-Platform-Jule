@@ -47,23 +47,24 @@ fn TaxValidationView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn TaxValidationView__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_billingAddressesEntity := i64(ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this))))
         _ = l_billingAddressesEntity
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_streetAddressList := i64(jm_get_0(l_billingAddressesEntity))
         _ = l_streetAddressList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_streetAddressList == 0)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         mut l_size := i64(jm_size_0(l_streetAddressList))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -85,7 +86,7 @@ _ = jfirst_N73739
     }
             if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_aStreetAddress), ShippingAddressData__sget_TAX()) == 0)) {
                 TaxValidationView__uset_streetAddress(this, l_aStreetAddress)
-                return Boolean__s_valueOf_1__hZ(1)
+                return jr_fret(Boolean__s_valueOf_1__hZ(1))
             }
             if (jexc != 0) {
     break
@@ -93,22 +94,26 @@ _ = jfirst_N73739
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Boolean__s_valueOf_1__hZ(0)
+        return jr_fret(Boolean__s_valueOf_1__hZ(0))
 }
 fn TaxValidationView__m_validationInfo_0(this: i64): i64 {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn TaxValidationView__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn TaxValidationView__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn TaxValidationView__m_getTransformInfoInterface_0(this: i64): i64 {
-        return ShippingAddressView__m_getTransformInfoInterface_0(this)
+    jr_fenter(0)
+        return jr_fret(ShippingAddressView__m_getTransformInfoInterface_0(this))
 }
 

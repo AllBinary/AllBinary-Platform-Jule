@@ -18,11 +18,11 @@ let mut FullScreenUtil__sinit: i64 = i64(0)
 let mut FullScreenUtil__sv_instance: i64 = i64(0)
 fn FullScreenUtil__sget_instance(): i64 {
     FullScreenUtil__clinit()
-    return FullScreenUtil__sv_instance
+    return jr_rd(FullScreenUtil__sv_instance)
 }
 fn FullScreenUtil__sset_instance(v: i64): i64 {
     FullScreenUtil__clinit()
-    FullScreenUtil__sv_instance = v
+    FullScreenUtil__sv_instance = jr_rcswap(v, FullScreenUtil__sv_instance)
     return v
 }
 fn FullScreenUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn FullScreenUtil__clinit(): i64 {
     }
     FullScreenUtil__sinit = 1
     Object__clinit()
-    FullScreenUtil__sv_instance = FullScreenUtil__new_0()
+    FullScreenUtil__sv_instance = jr_rcswap(FullScreenUtil__new_0(), FullScreenUtil__sv_instance)
     return 0
 }
 fn FullScreenUtil__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn FullScreenUtil__new_0(): i64 {
     return this
 }
 fn FullScreenUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FullScreenUtil__clinit()
-        return FullScreenUtil__sget_instance()
+        return jr_fret(FullScreenUtil__sget_instance())
 }
 fn FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener(this: i64, p_fullScreenInterface: i64, p_commandListener: i64): i64 {
+    jr_fenterP(0)
     mut l_fullScreenInterface := i64(p_fullScreenInterface)
     _ = l_fullScreenInterface
     mut l_commandListener := i64(p_commandListener)
@@ -66,40 +68,43 @@ fn FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener(this: i64, p_full
         if jr_test(jb(l_commandListener != 0)) {
             jm_init_1__hO__xCanvas(this, l_fullScreenInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn FullScreenUtil__m_init_1__pO__xCanvas(this: i64, p_fullScreenInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_fullScreenInterface := i64(p_fullScreenInterface)
     _ = l_fullScreenInterface
-    return 0
+    return jr_fretP(0)
 }
 fn FullScreenUtil__m_isScreenChange_1__pZ(this: i64, p_isFullScreen: i64): i64 {
+    jr_fenterP(0)
     mut l_isFullScreen := i64(p_isFullScreen)
     _ = l_isFullScreen
         mut l_mainFeatureFactory := i64(MainFeatureFactory__s_getInstance_0())
         _ = l_mainFeatureFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_features := i64(Features__s_getInstance_0())
         _ = l_features
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != l_isFullScreen)) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas(this: i64, p_fullScreenInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_fullScreenInterface := i64(p_fullScreenInterface)
     _ = l_fullScreenInterface
-        return jm_isScreenChange_1__hZ(this, 0)
+        return jr_fretP(jm_isScreenChange_1__hZ(this, 0))
 }
 

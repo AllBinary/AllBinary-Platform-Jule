@@ -19,11 +19,11 @@ let mut OrthogonalLightingOpenGLProcessorFactory__sinit: i64 = i64(0)
 let mut OrthogonalLightingOpenGLProcessorFactory__sv_instance: i64 = i64(0)
 fn OrthogonalLightingOpenGLProcessorFactory__sget_instance(): i64 {
     OrthogonalLightingOpenGLProcessorFactory__clinit()
-    return OrthogonalLightingOpenGLProcessorFactory__sv_instance
+    return jr_rd(OrthogonalLightingOpenGLProcessorFactory__sv_instance)
 }
 fn OrthogonalLightingOpenGLProcessorFactory__sset_instance(v: i64): i64 {
     OrthogonalLightingOpenGLProcessorFactory__clinit()
-    OrthogonalLightingOpenGLProcessorFactory__sv_instance = v
+    OrthogonalLightingOpenGLProcessorFactory__sv_instance = jr_rcswap(v, OrthogonalLightingOpenGLProcessorFactory__sv_instance)
     return v
 }
 fn OrthogonalLightingOpenGLProcessorFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn OrthogonalLightingOpenGLProcessorFactory__clinit(): i64 {
     }
     OrthogonalLightingOpenGLProcessorFactory__sinit = 1
     Object__clinit()
-    OrthogonalLightingOpenGLProcessorFactory__sv_instance = OrthogonalLightingOpenGLProcessorFactory__new_0()
+    OrthogonalLightingOpenGLProcessorFactory__sv_instance = jr_rcswap(OrthogonalLightingOpenGLProcessorFactory__new_0(), OrthogonalLightingOpenGLProcessorFactory__sv_instance)
     return 0
 }
 fn OrthogonalLightingOpenGLProcessorFactory__initFields(this: i64): i64 {
@@ -64,7 +64,8 @@ fn OrthogonalLightingOpenGLProcessorFactory__new_0(): i64 {
     return this
 }
 fn OrthogonalLightingOpenGLProcessorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OrthogonalLightingOpenGLProcessorFactory__clinit()
-        return OrthogonalLightingOpenGLProcessorFactory__sget_instance()
+        return jr_fret(OrthogonalLightingOpenGLProcessorFactory__sget_instance())
 }
 

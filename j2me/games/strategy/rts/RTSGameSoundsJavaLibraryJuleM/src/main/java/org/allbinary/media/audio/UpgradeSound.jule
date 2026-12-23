@@ -17,11 +17,11 @@ let mut UpgradeSound__sinit: i64 = i64(0)
 let mut UpgradeSound__sv_soundInterface: i64 = i64(0)
 fn UpgradeSound__sget_soundInterface(): i64 {
     UpgradeSound__clinit()
-    return UpgradeSound__sv_soundInterface
+    return jr_rd(UpgradeSound__sv_soundInterface)
 }
 fn UpgradeSound__sset_soundInterface(v: i64): i64 {
     UpgradeSound__clinit()
-    UpgradeSound__sv_soundInterface = v
+    UpgradeSound__sv_soundInterface = jr_rcswap(v, UpgradeSound__sv_soundInterface)
     return v
 }
 fn UpgradeSound__clinit(): i64 {
@@ -30,7 +30,7 @@ fn UpgradeSound__clinit(): i64 {
     }
     UpgradeSound__sinit = 1
     CompositeSound__clinit()
-    UpgradeSound__sv_soundInterface = UpgradeSound__new_0()
+    UpgradeSound__sv_soundInterface = jr_rcswap(UpgradeSound__new_0(), UpgradeSound__sv_soundInterface)
     return 0
 }
 fn UpgradeSound__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn UpgradeSound__new_0(): i64 {
     return this
 }
 fn UpgradeSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     UpgradeSound__clinit()
-        return UpgradeSound__sget_soundInterface()
+        return jr_fret(UpgradeSound__sget_soundInterface())
 }
 

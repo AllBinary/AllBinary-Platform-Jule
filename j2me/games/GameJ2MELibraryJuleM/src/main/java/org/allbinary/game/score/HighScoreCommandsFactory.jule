@@ -18,11 +18,11 @@ let mut HighScoreCommandsFactory__sinit: i64 = i64(0)
 let mut HighScoreCommandsFactory__sv_instance: i64 = i64(0)
 fn HighScoreCommandsFactory__sget_instance(): i64 {
     HighScoreCommandsFactory__clinit()
-    return HighScoreCommandsFactory__sv_instance
+    return jr_rd(HighScoreCommandsFactory__sv_instance)
 }
 fn HighScoreCommandsFactory__sset_instance(v: i64): i64 {
     HighScoreCommandsFactory__clinit()
-    HighScoreCommandsFactory__sv_instance = v
+    HighScoreCommandsFactory__sv_instance = jr_rcswap(v, HighScoreCommandsFactory__sv_instance)
     return v
 }
 fn HighScoreCommandsFactory__clinit(): i64 {
@@ -31,15 +31,16 @@ fn HighScoreCommandsFactory__clinit(): i64 {
     }
     HighScoreCommandsFactory__sinit = 1
     HighScoreCommandsBaseFactory__clinit()
-    HighScoreCommandsFactory__sv_instance = HighScoreCommandsFactory__new_0()
+    HighScoreCommandsFactory__sv_instance = jr_rcswap(HighScoreCommandsFactory__new_0(), HighScoreCommandsFactory__sv_instance)
     return 0
 }
 fn HighScoreCommandsFactory__initFields(this: i64): i64 {
     return 0
 }
 fn HighScoreCommandsFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HighScoreCommandsFactory__clinit()
-        return HighScoreCommandsFactory__sget_instance()
+        return jr_fret(HighScoreCommandsFactory__sget_instance())
 }
 fn HighScoreCommandsFactory__init_0(this: i64): i64 {
         HighScoreCommandsBaseFactory__init_1(this, jr_arrayOf([i64(jgetf_PERSONAL(HighScoreCommands__s_getInstance_0())), i64(jgetf_WORLD(HighScoreCommands__s_getInstance_0()))]))

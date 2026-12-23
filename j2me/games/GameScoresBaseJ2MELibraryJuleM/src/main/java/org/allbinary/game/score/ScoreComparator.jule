@@ -15,6 +15,7 @@
 
 // jclass ScoreComparator extends Object implements RecordComparator
 // jfield ScoreComparator logUtil isHighestBest
+// jprim ScoreComparator isHighestBest
 let mut ScoreComparator__sinit: i64 = i64(0)
 fn ScoreComparator__clinit(): i64 {
     if (ScoreComparator__sinit != 0) {
@@ -53,9 +54,11 @@ fn ScoreComparator__new_1(p_isHighestBest: i64): i64 {
     return this
 }
 fn ScoreComparator__m_getBestScore_0(this: i64): i64 {
-        return fn(): i64 { if jr_test(ScoreComparator__uget_isHighestBest(this)) { return i64(Long__sget_MAX_VALUE()) }; return i64(0) }()
+    jr_fenterP(0)
+        return jr_fretP(fn(): i64 { if jr_test(ScoreComparator__uget_isHighestBest(this)) { return i64(Long__sget_MAX_VALUE()) }; return i64(0) }())
 }
 fn ScoreComparator__m_compare_2__pAA__xbyteA_byteA(this: i64, p_recordOne: i64, p_recordTwo: i64): i64 {
+    jr_fenterP(0)
     mut l_recordOne := i64(p_recordOne)
     _ = l_recordOne
     mut l_recordTwo := i64(p_recordTwo)
@@ -63,22 +66,22 @@ fn ScoreComparator__m_compare_2__pAA__xbyteA_byteA(this: i64, p_recordOne: i64, 
         mut l_byteArrayInputStreamOne := i64(ByteArrayInputStream__new_1(l_recordOne))
         _ = l_byteArrayInputStreamOne
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_inputStreamOne := i64(DataInputStream__new_1(l_byteArrayInputStreamOne))
         _ = l_inputStreamOne
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_byteArrayInputStreamTwo := i64(ByteArrayInputStream__new_1(l_recordTwo))
         _ = l_byteArrayInputStreamTwo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_inputStreamTwo := i64(DataInputStream__new_1(l_byteArrayInputStreamTwo))
         _ = l_inputStreamTwo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_scoreOne := i64(0)
         _ = l_scoreOne
@@ -110,11 +113,11 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("compare"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_IOException))) {
             mut l_e := i64(jexc)
@@ -123,11 +126,11 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("compare"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -136,52 +139,54 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("compare"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(ScoreComparator__uget_isHighestBest(this)) {
-            return jm_getHighTooLow_2__hLL(this, l_scoreOne, l_scoreTwo)
+            return jr_fretP(jm_getHighTooLow_2__hLL(this, l_scoreOne, l_scoreTwo))
         } else if jexc == 0 {
-            return jm_getLowTooHigh_2__hLL(this, l_scoreOne, l_scoreTwo)
+            return jr_fretP(jm_getLowTooHigh_2__hLL(this, l_scoreOne, l_scoreTwo))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ScoreComparator__m_getHighTooLow_2__pLL(this: i64, p_scoreOne: i64, p_scoreTwo: i64): i64 {
+    jr_fenterP(0)
     mut l_scoreOne := i64(p_scoreOne)
     _ = l_scoreOne
     mut l_scoreTwo := i64(p_scoreTwo)
     _ = l_scoreTwo
         if jr_test(jb(l_scoreOne > l_scoreTwo)) {
-            return RecordComparator__sget_PRECEDES()
+            return jr_fretP(RecordComparator__sget_PRECEDES())
         } else if jr_test(jb(l_scoreOne < l_scoreTwo)) {
-            return RecordComparator__sget_FOLLOWS()
+            return jr_fretP(RecordComparator__sget_FOLLOWS())
         } else {
-            return RecordComparator__sget_EQUIVALENT()
+            return jr_fretP(RecordComparator__sget_EQUIVALENT())
         }
-    return 0
+    return jr_fretP(0)
 }
 fn ScoreComparator__m_getLowTooHigh_2__pLL(this: i64, p_scoreOne: i64, p_scoreTwo: i64): i64 {
+    jr_fenterP(0)
     mut l_scoreOne := i64(p_scoreOne)
     _ = l_scoreOne
     mut l_scoreTwo := i64(p_scoreTwo)
     _ = l_scoreTwo
         if jr_test(jb(l_scoreOne < l_scoreTwo)) {
-            return RecordComparator__sget_PRECEDES()
+            return jr_fretP(RecordComparator__sget_PRECEDES())
         } else if jr_test(jb(l_scoreOne > l_scoreTwo)) {
-            return RecordComparator__sget_FOLLOWS()
+            return jr_fretP(RecordComparator__sget_FOLLOWS())
         } else {
-            return RecordComparator__sget_EQUIVALENT()
+            return jr_fretP(RecordComparator__sget_EQUIVALENT())
         }
-    return 0
+    return jr_fretP(0)
 }
 

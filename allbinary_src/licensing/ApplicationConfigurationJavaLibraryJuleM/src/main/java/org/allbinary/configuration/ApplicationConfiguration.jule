@@ -3,15 +3,16 @@
 
 // jclass ApplicationConfiguration extends Object
 // jfield ApplicationConfiguration logUtil fullscreen showTitleBar progressBarView FILE
+// jprim ApplicationConfiguration fullscreen showTitleBar progressBarView
 let mut ApplicationConfiguration__sinit: i64 = i64(0)
 let mut ApplicationConfiguration__sv_instance: i64 = i64(0)
 fn ApplicationConfiguration__sget_instance(): i64 {
     ApplicationConfiguration__clinit()
-    return ApplicationConfiguration__sv_instance
+    return jr_rd(ApplicationConfiguration__sv_instance)
 }
 fn ApplicationConfiguration__sset_instance(v: i64): i64 {
     ApplicationConfiguration__clinit()
-    ApplicationConfiguration__sv_instance = v
+    ApplicationConfiguration__sv_instance = jr_rcswap(v, ApplicationConfiguration__sv_instance)
     return v
 }
 fn ApplicationConfiguration__clinit(): i64 {
@@ -20,7 +21,7 @@ fn ApplicationConfiguration__clinit(): i64 {
     }
     ApplicationConfiguration__sinit = 1
     Object__clinit()
-    ApplicationConfiguration__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    ApplicationConfiguration__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), ApplicationConfiguration__sv_instance)
     return 0
 }
 fn ApplicationConfiguration__initFields(this: i64): i64 {
@@ -47,17 +48,18 @@ fn ApplicationConfiguration__initFields(this: i64): i64 {
     return 0
 }
 fn ApplicationConfiguration__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ApplicationConfiguration__clinit()
         if jr_test(jb(ApplicationConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             ApplicationConfiguration__sset_instance(ApplicationConfiguration__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ApplicationConfiguration__sget_instance()
+        return jr_fret(ApplicationConfiguration__sget_instance())
 }
 fn ApplicationConfiguration__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -112,91 +114,93 @@ fn ApplicationConfiguration__new_0(): i64 {
     return this
 }
 fn ApplicationConfiguration__m_read_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_fileInputStreamFactory := i64(FileStreamFactory__s_getInstance_0())
         _ = l_fileInputStreamFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_fileInputStream := i64(jm_getFileInputStreamInstance_2__hSS(l_fileInputStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), ApplicationConfiguration__uget_FILE(this)))
         _ = l_fileInputStream
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_dataInputStream := i64(AbDataInputStream__new_1(l_fileInputStream))
         _ = l_dataInputStream
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_fullScreen := i64(jm_readInt_0(l_dataInputStream))
         _ = l_fullScreen
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_fullScreen == 0)) {
             jm_setFullscreen_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_fullScreen == 1)) {
             jm_setFullscreen_1__hZ(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else {
             jthrow(Exception__new_1(jr_str("Invalid FullScreen ActivityConfiguration")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         mut l_progressBarView := i64(jm_readInt_0(l_dataInputStream))
         _ = l_progressBarView
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_progressBarView == 0)) {
             jm_setProgressBarView_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_progressBarView == 1)) {
             jm_setProgressBarView_1__hZ(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else {
             jthrow(Exception__new_1(jr_str("Invalid ProgressBarView ActivityConfiguration")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         mut l_showTitleBar := i64(jm_readInt_0(l_dataInputStream))
         _ = l_showTitleBar
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_showTitleBar == 0)) {
             jm_setShowTitleBar_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_showTitleBar == 1)) {
             jm_setShowTitleBar_1__hZ(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else {
             jthrow(Exception__new_1(jr_str("Invalid ShowTitleBar ActivityConfiguration")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         jm_putF_3__hSOS(ApplicationConfiguration__uget_logUtil(this), jr_concat(jr_str("Read Configuration: "), jm_toString_0(this)), this, jr_str("read"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ApplicationConfiguration__m_write_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_closeable := i64(NullCloseable__sget_NULL_CLOSEABLE())
         _ = l_closeable
         for {
@@ -286,121 +290,129 @@ _ = jsave_N73430
             jexc = 0
             jm_close_1__hO__xCloseable(StreamUtil__s_getInstance_0(), l_closeable)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
     jexc = jsave_N73430
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ApplicationConfiguration__m_update_1__pO__xFeature(this: i64, p_gameFeature: i64): i64 {
+    jr_fenterP(0)
     mut l_gameFeature := i64(p_gameFeature)
     _ = l_gameFeature
         if jr_test(jb(l_gameFeature == jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0()))) {
             mut l_features := i64(Features__s_getInstance_0())
             _ = l_features
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature)) {
                 if jr_test(jnot(jm_isFullscreen_0(this))) {
                     jm_setFullscreen_1__hZ(this, 1)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_write_0(this)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jexc == 0 {
                 if jr_test(jm_isFullscreen_0(this)) {
                     jm_setFullscreen_1__hZ(this, 0)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_write_0(this)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ApplicationConfiguration__m_setFullscreen_1__pZ(this: i64, p_fullscreen: i64): i64 {
+    jr_fenterP(0)
     mut l_fullscreen := i64(p_fullscreen)
     _ = l_fullscreen
         ApplicationConfiguration__uset_fullscreen(this, l_fullscreen)
-    return 0
+    return jr_fretP(0)
 }
 fn ApplicationConfiguration__m_isFullscreen_0(this: i64): i64 {
-        return ApplicationConfiguration__uget_fullscreen(this)
+    jr_fenterP(0)
+        return jr_fretP(ApplicationConfiguration__uget_fullscreen(this))
 }
 fn ApplicationConfiguration__m_setShowTitleBar_1__pZ(this: i64, p_showTitleBar: i64): i64 {
+    jr_fenterP(0)
     mut l_showTitleBar := i64(p_showTitleBar)
     _ = l_showTitleBar
         ApplicationConfiguration__uset_showTitleBar(this, l_showTitleBar)
-    return 0
+    return jr_fretP(0)
 }
 fn ApplicationConfiguration__m_isShowTitleBar_0(this: i64): i64 {
-        return ApplicationConfiguration__uget_showTitleBar(this)
+    jr_fenterP(0)
+        return jr_fretP(ApplicationConfiguration__uget_showTitleBar(this))
 }
 fn ApplicationConfiguration__m_setProgressBarView_1__pZ(this: i64, p_progressBarView: i64): i64 {
+    jr_fenterP(0)
     mut l_progressBarView := i64(p_progressBarView)
     _ = l_progressBarView
         ApplicationConfiguration__uset_progressBarView(this, l_progressBarView)
-    return 0
+    return jr_fretP(0)
 }
 fn ApplicationConfiguration__m_isProgressBarView_0(this: i64): i64 {
-        return ApplicationConfiguration__uget_progressBarView(this)
+    jr_fenterP(0)
+        return jr_fretP(ApplicationConfiguration__uget_progressBarView(this))
 }
 fn ApplicationConfiguration__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("isFullscreen: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isFullscreen_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" isProgressBarView: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isProgressBarView_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" isShowTitleBar: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isShowTitleBar_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

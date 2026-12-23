@@ -18,11 +18,11 @@ let mut NullIntermissionEnableListener__sinit: i64 = i64(0)
 let mut NullIntermissionEnableListener__sv_SINGLETON: i64 = i64(0)
 fn NullIntermissionEnableListener__sget_SINGLETON(): i64 {
     NullIntermissionEnableListener__clinit()
-    return NullIntermissionEnableListener__sv_SINGLETON
+    return jr_rd(NullIntermissionEnableListener__sv_SINGLETON)
 }
 fn NullIntermissionEnableListener__sset_SINGLETON(v: i64): i64 {
     NullIntermissionEnableListener__clinit()
-    NullIntermissionEnableListener__sv_SINGLETON = v
+    NullIntermissionEnableListener__sv_SINGLETON = jr_rcswap(v, NullIntermissionEnableListener__sv_SINGLETON)
     return v
 }
 fn NullIntermissionEnableListener__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NullIntermissionEnableListener__clinit(): i64 {
     }
     NullIntermissionEnableListener__sinit = 1
     Object__clinit()
-    NullIntermissionEnableListener__sv_SINGLETON = NullIntermissionEnableListener__new_0()
+    NullIntermissionEnableListener__sv_SINGLETON = jr_rcswap(NullIntermissionEnableListener__new_0(), NullIntermissionEnableListener__sv_SINGLETON)
     return 0
 }
 fn NullIntermissionEnableListener__initFields(this: i64): i64 {
     return 0
 }
 fn NullIntermissionEnableListener__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullIntermissionEnableListener__clinit()
-        return NullIntermissionEnableListener__sget_SINGLETON()
+        return jr_fret(NullIntermissionEnableListener__sget_SINGLETON())
 }
 fn NullIntermissionEnableListener__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,8 +61,9 @@ fn NullIntermissionEnableListener__new_0(): i64 {
     return this
 }
 fn NullIntermissionEnableListener__m_notifyIntermission_1__pZ(this: i64, p_enable: i64): i64 {
+    jr_fenterP(0)
     mut l_enable := i64(p_enable)
     _ = l_enable
-    return 0
+    return jr_fretP(0)
 }
 

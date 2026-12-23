@@ -19,11 +19,11 @@ let mut SWTProcessor__sinit: i64 = i64(0)
 let mut SWTProcessor__sv_instance: i64 = i64(0)
 fn SWTProcessor__sget_instance(): i64 {
     SWTProcessor__clinit()
-    return SWTProcessor__sv_instance
+    return jr_rd(SWTProcessor__sv_instance)
 }
 fn SWTProcessor__sset_instance(v: i64): i64 {
     SWTProcessor__clinit()
-    SWTProcessor__sv_instance = v
+    SWTProcessor__sv_instance = jr_rcswap(v, SWTProcessor__sv_instance)
     return v
 }
 fn SWTProcessor__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SWTProcessor__clinit(): i64 {
     }
     SWTProcessor__sinit = 1
     Object__clinit()
-    SWTProcessor__sv_instance = SWTProcessor__new_0()
+    SWTProcessor__sv_instance = jr_rcswap(SWTProcessor__new_0(), SWTProcessor__sv_instance)
     return 0
 }
 fn SWTProcessor__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn SWTProcessor__initFields(this: i64): i64 {
     return 0
 }
 fn SWTProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SWTProcessor__clinit()
-        return SWTProcessor__sget_instance()
+        return jr_fret(SWTProcessor__sget_instance())
 }
 fn SWTProcessor__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,12 +66,13 @@ fn SWTProcessor__new_0(): i64 {
     return this
 }
 fn SWTProcessor__m_process_1__pO__xEclipseDisplay(this: i64, p_display: i64): i64 {
+    jr_fenterP(0)
     mut l_display := i64(p_display)
     _ = l_display
         jm_sleep_0(l_display)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

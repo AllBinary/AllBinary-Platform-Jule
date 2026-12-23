@@ -19,11 +19,11 @@ let mut DirectionFactory__sinit: i64 = i64(0)
 let mut DirectionFactory__sv_instance: i64 = i64(0)
 fn DirectionFactory__sget_instance(): i64 {
     DirectionFactory__clinit()
-    return DirectionFactory__sv_instance
+    return jr_rd(DirectionFactory__sv_instance)
 }
 fn DirectionFactory__sset_instance(v: i64): i64 {
     DirectionFactory__clinit()
-    DirectionFactory__sv_instance = v
+    DirectionFactory__sv_instance = jr_rcswap(v, DirectionFactory__sv_instance)
     return v
 }
 fn DirectionFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn DirectionFactory__clinit(): i64 {
     }
     DirectionFactory__sinit = 1
     Object__clinit()
-    DirectionFactory__sv_instance = DirectionFactory__new_0()
+    DirectionFactory__sv_instance = jr_rcswap(DirectionFactory__new_0(), DirectionFactory__sv_instance)
     return 0
 }
 fn DirectionFactory__initFields(this: i64): i64 {
@@ -79,8 +79,9 @@ fn DirectionFactory__initFields(this: i64): i64 {
     return 0
 }
 fn DirectionFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DirectionFactory__clinit()
-        return DirectionFactory__sget_instance()
+        return jr_fret(DirectionFactory__sget_instance())
 }
 fn DirectionFactory__init_0(this: i64): i64 {
     Object__init_0(this)

@@ -61,26 +61,28 @@ fn TechRTSFormInput__new_1(p_groupInterface: i64): i64 {
     return this
 }
 fn TechRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager(this: i64, p_allBinaryGameLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryGameLayerManager := i64(p_allBinaryGameLayerManager)
     _ = l_allBinaryGameLayerManager
         RTSFormInput__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(this, l_allBinaryGameLayerManager)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_geographicMapCompositeInterface := i64(l_allBinaryGameLayerManager)
         _ = l_geographicMapCompositeInterface
         mut l_geographicMapInterface := i64(jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0))
         _ = l_geographicMapInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setBasicColorP_1__hU(TechRTSFormInput__uget_noMoneyGameNotificationEvent(this), jm_getForegroundBasicColor_0(l_geographicMapInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int(this: i64, p_associatedRtsLayer: i64, p_rtsPlayerLayerInterface: i64, p_layerManager: i64, p_item: i64, p_itemIndex: i64): i64 {
+    jr_fenterP(1)
     mut l_associatedRtsLayer := i64(p_associatedRtsLayer)
     _ = l_associatedRtsLayer
     mut l_rtsPlayerLayerInterface := i64(p_rtsPlayerLayerInterface)
@@ -93,91 +95,91 @@ fn TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDama
     _ = l_itemIndex
         RTSFormInput__m_process_1__hO__xAllBinaryLayerManager(this, l_layerManager)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_technologyRTSInterfaceImageItem := i64(l_item)
         _ = l_technologyRTSInterfaceImageItem
         mut l_rtsInterface := i64(jm_getRtsInterface_0(l_technologyRTSInterfaceImageItem))
         _ = l_rtsInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(TechRTSFormInput__uget_logUtil(this), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringMaker, jr_str("isUpgradeable: ")), jm_isUpgradeable_0(l_rtsInterface))), this, jgetf_PROCESS(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isUpgradeable_0(l_rtsInterface)) {
             mut l_cost := i64(jm_getUpgradeCost_0(l_rtsInterface))
             _ = l_cost
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_capital := i64(jm_getCapital_0(l_rtsPlayerLayerInterface))
             _ = l_capital
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_putF_3__hSOS(TechRTSFormInput__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(l_stringMaker, l_cost), jr_str("<=")), jm_getTotalMoney_0(l_capital))), this, jgetf_PROCESS(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(l_cost <= jm_getTotalMoney_0(l_capital))) {
                 jm_add_1__hU(l_rtsPlayerLayerInterface, BuildingSound__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_removeMoney_1__hI(l_capital, l_cost)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_upgrade_0(l_rtsInterface)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_update_0(l_technologyRTSInterfaceImageItem)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_fireEvent_1__hO(TechEventHandler__s_getInstance_0(), TechRTSFormInput__uget_EVENT(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jexc == 0 {
                 jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
                     jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), TechRTSFormInput__uget_noMoneyGameNotificationEvent(this))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

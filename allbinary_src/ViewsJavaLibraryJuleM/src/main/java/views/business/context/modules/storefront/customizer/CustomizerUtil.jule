@@ -19,11 +19,11 @@ let mut CustomizerUtil__sinit: i64 = i64(0)
 let mut CustomizerUtil__sv_instance: i64 = i64(0)
 fn CustomizerUtil__sget_instance(): i64 {
     CustomizerUtil__clinit()
-    return CustomizerUtil__sv_instance
+    return jr_rd(CustomizerUtil__sv_instance)
 }
 fn CustomizerUtil__sset_instance(v: i64): i64 {
     CustomizerUtil__clinit()
-    CustomizerUtil__sv_instance = v
+    CustomizerUtil__sv_instance = jr_rcswap(v, CustomizerUtil__sv_instance)
     return v
 }
 fn CustomizerUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CustomizerUtil__clinit(): i64 {
     }
     CustomizerUtil__sinit = 1
     Object__clinit()
-    CustomizerUtil__sv_instance = CustomizerUtil__new_0()
+    CustomizerUtil__sv_instance = jr_rcswap(CustomizerUtil__new_0(), CustomizerUtil__sv_instance)
     return 0
 }
 fn CustomizerUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn CustomizerUtil__initFields(this: i64): i64 {
     return 0
 }
 fn CustomizerUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CustomizerUtil__clinit()
-        return CustomizerUtil__sget_instance()
+        return jr_fret(CustomizerUtil__sget_instance())
 }
 fn CustomizerUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn CustomizerUtil__new_0(): i64 {
     return this
 }
 fn CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface(this: i64, p_customizerTransformInfoInterface: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_customizerTransformInfoInterface := i64(p_customizerTransformInfoInterface)
     _ = l_customizerTransformInfoInterface
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
@@ -72,32 +74,33 @@ fn CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfo
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_customizerTransformInfoInterface)), this, jr_str("getTransformInfoInterfaceToCustomize()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformInfoEntityInterface := i64(TransformInfoEntityBuilder__s_getInstance_0())
         _ = l_transformInfoEntityInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_viewName := i64(jm_getName_0(l_transformInfoInterface))
         _ = l_viewName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_httpTransformInfoInterface := i64(l_customizerTransformInfoInterface)
         _ = l_httpTransformInfoInterface
         mut l_customizedTransformInfoInterface := i64(jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewName, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface)))
         _ = l_customizedTransformInfoInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_customizedTransformInfoInterface
+        return jr_fret(l_customizedTransformInfoInterface)
 }
 fn CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface(this: i64, p_customizerTransformInfoInterface: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_customizerTransformInfoInterface := i64(p_customizerTransformInfoInterface)
     _ = l_customizerTransformInfoInterface
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
@@ -105,70 +108,73 @@ fn CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pO
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_customizerTransformInfoInterface)), this, jr_str("getTransformInfoObjectConfigComponentNodesToCustomize()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformInfoEntityInterface := i64(TransformInfoEntityBuilder__s_getInstance_0())
         _ = l_transformInfoEntityInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_viewName := i64(jm_getName_0(l_transformInfoInterface))
         _ = l_viewName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_httpTransformInfoInterface := i64(l_customizerTransformInfoInterface)
         _ = l_httpTransformInfoInterface
         mut l_customizedTransformInfoInterface := i64(jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewName, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface)))
         _ = l_customizedTransformInfoInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getTransformInfoObjectConfigComponentNodes_1__hO__xTransformInfoInterface(this, l_customizedTransformInfoInterface)
+        return jr_fret(jm_getTransformInfoObjectConfigComponentNodes_1__hO__xTransformInfoInterface(this, l_customizedTransformInfoInterface))
 }
 fn CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface(this: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("getTransformInfoObjectConfigComponentNodes()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformInfoObjectConfigInterface := i64(jm_getObjectConfigInterface_0(l_transformInfoInterface))
         _ = l_transformInfoObjectConfigInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getTransforms_0(l_transformInfoObjectConfigInterface)
+        return jr_fret(jm_getTransforms_0(l_transformInfoObjectConfigInterface))
 }
 fn CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface(this: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("getTransformInfoObjectConfigComponentNodes()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformInfoObjectConfigInterface := i64(jm_getObjectConfigInterface_0(l_transformInfoInterface))
         _ = l_transformInfoObjectConfigInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getGroupTransforms_0(l_transformInfoObjectConfigInterface)
+        return jr_fret(jm_getGroupTransforms_0(l_transformInfoObjectConfigInterface))
 }
 fn CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface(this: i64, p_transformInfoInterface: i64, p_domNodeInterface: i64): i64 {
+    jr_fenterP(1)
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
     mut l_domNodeInterface := i64(p_domNodeInterface)
@@ -176,85 +182,85 @@ fn CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface(thi
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("insert()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_transformInfoEntityInterface := i64(TransformInfoEntityBuilder__s_getInstance_0())
         _ = l_transformInfoEntityInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_allViewsToBeModified := i64(jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO__xTransformInfoInterface(this, l_transformInfoInterface))
         _ = l_allViewsToBeModified
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_document := i64(DomDocumentHelper__s_create_0())
         _ = l_document
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendChild_1__hU(l_document, jm_toXmlNode_1__hO__xDocument(l_domNodeInterface, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_documentString := i64(XmlDocumentHelper__s_toString_1__hO__xDocument(l_document))
         _ = l_documentString
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_append_1__hS(l_stringBuffer, jr_str("Total Views For Modification: "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_allViewsToBeModified))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str(" New Xml/Data: "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, l_documentString)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("insert()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setData_1__hS(l_transformInfoInterface, l_documentString)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_allViewsToBeModified))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76736 := true
-_ = jfirst_N76736
+            mut jfirst_N76739 := true
+_ = jfirst_N76739
             for {
-                if (!jfirst_N76736) {
+                if (!jfirst_N76739) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76736 = false
+                jfirst_N76739 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -332,7 +338,7 @@ _ = jfirst_N76736
     }
             } else {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-                    jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concat(jr_concat(jm_getName_0(l_transformInfoInterface), jr_str(" is adding data to view: ")), l_viewNameOfViewToBeModified), this, jr_str("insert()"))
+                    jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concatF(jr_concat(jm_getName_0(l_transformInfoInterface), jr_str(" is adding data to view: ")), l_viewNameOfViewToBeModified, 1, 0), this, jr_str("insert()"))
                     if (jexc != 0) {
     break
     }
@@ -381,11 +387,12 @@ _ = jfirst_N76736
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String(this: i64, p_specifiedTransformInfoInterface: i64, p_documentString: i64): i64 {
+    jr_fenterP(0)
     mut l_specifiedTransformInfoInterface := i64(p_specifiedTransformInfoInterface)
     _ = l_specifiedTransformInfoInterface
     mut l_documentString := i64(p_documentString)
@@ -393,69 +400,70 @@ fn CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String(this: i64, p_s
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_specifiedTransformInfoInterface)), this, jr_str("write()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_transformInfoEntityInterface := i64(TransformInfoEntityBuilder__s_getInstance_0())
         _ = l_transformInfoEntityInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setData_1__hS(l_specifiedTransformInfoInterface, l_documentString)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_update_1__hU(l_transformInfoEntityInterface, jm_toHashMap_0(l_specifiedTransformInfoInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface(this: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("getViewDataForComponentsInObjectConfig()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformInfoObjectConfigInterface := i64(jm_getObjectConfigInterface_0(l_transformInfoInterface))
         _ = l_transformInfoObjectConfigInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_allViewsToBeModified := i64(jm_getGroupTransforms_0(l_transformInfoObjectConfigInterface))
         _ = l_allViewsToBeModified
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformInfoEntityInterface := i64(TransformInfoEntityBuilder__s_getInstance_0())
         _ = l_transformInfoEntityInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_allViewsToBeModified))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N78832 := true
-_ = jfirst_N78832
+            mut jfirst_N78835 := true
+_ = jfirst_N78835
             for {
-                if (!jfirst_N78832) {
+                if (!jfirst_N78835) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N78832 = false
+                jfirst_N78835 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -476,16 +484,16 @@ _ = jfirst_N78832
             if (jexc != 0) {
     break
     }
-            return jm_getDataDocument_0(l_specifiedTransformInfoInterface)
+            return jr_fret(jm_getDataDocument_0(l_specifiedTransformInfoInterface))
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_str("No Components Specified in ObjectConfig")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -19,11 +19,11 @@ let mut RTSGameStrings__sinit: i64 = i64(0)
 let mut RTSGameStrings__sv_instance: i64 = i64(0)
 fn RTSGameStrings__sget_instance(): i64 {
     RTSGameStrings__clinit()
-    return RTSGameStrings__sv_instance
+    return jr_rd(RTSGameStrings__sv_instance)
 }
 fn RTSGameStrings__sset_instance(v: i64): i64 {
     RTSGameStrings__clinit()
-    RTSGameStrings__sv_instance = v
+    RTSGameStrings__sv_instance = jr_rcswap(v, RTSGameStrings__sv_instance)
     return v
 }
 fn RTSGameStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn RTSGameStrings__clinit(): i64 {
     }
     RTSGameStrings__sinit = 1
     Object__clinit()
-    RTSGameStrings__sv_instance = RTSGameStrings__new_0()
+    RTSGameStrings__sv_instance = jr_rcswap(RTSGameStrings__new_0(), RTSGameStrings__sv_instance)
     return 0
 }
 fn RTSGameStrings__initFields(this: i64): i64 {
@@ -120,7 +120,8 @@ fn RTSGameStrings__new_0(): i64 {
     return this
 }
 fn RTSGameStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RTSGameStrings__clinit()
-        return RTSGameStrings__sget_instance()
+        return jr_fret(RTSGameStrings__sget_instance())
 }
 

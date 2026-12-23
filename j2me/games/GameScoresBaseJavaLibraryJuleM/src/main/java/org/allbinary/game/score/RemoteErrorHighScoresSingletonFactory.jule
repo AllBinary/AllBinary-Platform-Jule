@@ -18,11 +18,11 @@ let mut RemoteErrorHighScoresSingletonFactory__sinit: i64 = i64(0)
 let mut RemoteErrorHighScoresSingletonFactory__sv_SINGLETON: i64 = i64(0)
 fn RemoteErrorHighScoresSingletonFactory__sget_SINGLETON(): i64 {
     RemoteErrorHighScoresSingletonFactory__clinit()
-    return RemoteErrorHighScoresSingletonFactory__sv_SINGLETON
+    return jr_rd(RemoteErrorHighScoresSingletonFactory__sv_SINGLETON)
 }
 fn RemoteErrorHighScoresSingletonFactory__sset_SINGLETON(v: i64): i64 {
     RemoteErrorHighScoresSingletonFactory__clinit()
-    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = v
+    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = jr_rcswap(v, RemoteErrorHighScoresSingletonFactory__sv_SINGLETON)
     return v
 }
 fn RemoteErrorHighScoresSingletonFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn RemoteErrorHighScoresSingletonFactory__clinit(): i64 {
     }
     RemoteErrorHighScoresSingletonFactory__sinit = 1
     Object__clinit()
-    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str("Remote High Scores Did Not Load"), jgetf_PERIODS(CommonStrings__s_getInstance_0()))
+    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = jr_rcswap(HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str("Remote High Scores Did Not Load"), jgetf_PERIODS(CommonStrings__s_getInstance_0())), RemoteErrorHighScoresSingletonFactory__sv_SINGLETON)
     return 0
 }
 fn RemoteErrorHighScoresSingletonFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn RemoteErrorHighScoresSingletonFactory__new_0(): i64 {
     return this
 }
 fn RemoteErrorHighScoresSingletonFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RemoteErrorHighScoresSingletonFactory__clinit()
-        return RemoteErrorHighScoresSingletonFactory__sget_SINGLETON()
+        return jr_fret(RemoteErrorHighScoresSingletonFactory__sget_SINGLETON())
 }
 

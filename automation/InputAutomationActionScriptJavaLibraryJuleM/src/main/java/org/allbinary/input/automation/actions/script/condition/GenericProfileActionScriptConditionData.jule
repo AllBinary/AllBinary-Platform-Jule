@@ -18,11 +18,11 @@ let mut GenericProfileActionScriptConditionData__sinit: i64 = i64(0)
 let mut GenericProfileActionScriptConditionData__sv_NAME: i64 = i64(0)
 fn GenericProfileActionScriptConditionData__sget_NAME(): i64 {
     GenericProfileActionScriptConditionData__clinit()
-    return GenericProfileActionScriptConditionData__sv_NAME
+    return jr_rd(GenericProfileActionScriptConditionData__sv_NAME)
 }
 fn GenericProfileActionScriptConditionData__sset_NAME(v: i64): i64 {
     GenericProfileActionScriptConditionData__clinit()
-    GenericProfileActionScriptConditionData__sv_NAME = v
+    GenericProfileActionScriptConditionData__sv_NAME = jr_rcswap(v, GenericProfileActionScriptConditionData__sv_NAME)
     return v
 }
 fn GenericProfileActionScriptConditionData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GenericProfileActionScriptConditionData__clinit(): i64 {
     }
     GenericProfileActionScriptConditionData__sinit = 1
     Object__clinit()
-    GenericProfileActionScriptConditionData__sv_NAME = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME")
+    GenericProfileActionScriptConditionData__sv_NAME = jr_rcswap(jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME"), GenericProfileActionScriptConditionData__sv_NAME)
     return 0
 }
 fn GenericProfileActionScriptConditionData__initFields(this: i64): i64 {

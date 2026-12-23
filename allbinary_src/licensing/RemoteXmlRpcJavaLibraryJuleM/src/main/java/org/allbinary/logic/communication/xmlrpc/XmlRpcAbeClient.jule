@@ -15,6 +15,7 @@
 
 // jclass XmlRpcAbeClient extends Object
 // jfield XmlRpcAbeClient logUtil commonStrings remoteMethod clientInfo client server start maxServers isDone START_SERVER TRYING SEP CLIENT_INFO RESULT INVALID EXCEPTION_IN_CLIENT SERVER_REPORTED_ERROR UNKNOWN_ERROR TRYING_OTHER_SERVERS HOST_NOT_RESOLVED_MSG HOST_NOT_RESOLVED myRandomFactory
+// jprim XmlRpcAbeClient server start maxServers isDone
 let mut XmlRpcAbeClient__sinit: i64 = i64(0)
 let mut XmlRpcAbeClient__sv_isOnline: i64 = i64(0)
 fn XmlRpcAbeClient__sget_isOnline(): i64 {
@@ -170,97 +171,111 @@ fn XmlRpcAbeClient__new_2(p_clientInfo: i64, p_remoteMethod: i64): i64 {
     return this
 }
 fn XmlRpcAbeClient__m_get_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(XmlRpcAbeClient__uget_commonStrings(this)), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+        return jr_fret(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
 }
 fn XmlRpcAbeClient__m_tryAnother_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         if jr_test(jb(XmlRpcAbeClient__u_getServer_0(this) < XmlRpcAbeClient__u_getMaxServers_0(this))) {
             jm_setServer_1__hI(this, ji(XmlRpcAbeClient__u_getServer_0(this) + 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_setServer_1__hI(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(XmlRpcAbeClient__u_getServer_0(this) != XmlRpcAbeClient__u_getStart_0(this))) && jt(jnot(XmlRpcAbeClient__u_isIsDone_0(this))))) {
-            return jm_get_1__hO__xAny(this, l_anyType)
+            return jr_fret(jm_get_1__hO__xAny(this, l_anyType))
         } else if jexc == 0 {
             jm_setIsDone_1__hZ(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_str("Tried All Servers But Still Failed")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XmlRpcAbeClient__m_getClientInfo_0(this: i64): i64 {
-        return XmlRpcAbeClient__uget_clientInfo(this)
+    jr_fenter(0)
+        return jr_fret(XmlRpcAbeClient__uget_clientInfo(this))
 }
 fn XmlRpcAbeClient__m_getClient_0(this: i64): i64 {
-        return XmlRpcAbeClient__uget_client(this)
+    jr_fenter(0)
+        return jr_fret(XmlRpcAbeClient__uget_client(this))
 }
 fn XmlRpcAbeClient__m_setClient_1__pO__xXmlRpcClient(this: i64, p_client: i64): i64 {
+    jr_fenterP(0)
     mut l_client := i64(p_client)
     _ = l_client
         XmlRpcAbeClient__uset_client(this, l_client)
-    return 0
+    return jr_fretP(0)
 }
 fn XmlRpcAbeClient__m_getServer_0(this: i64): i64 {
-        return XmlRpcAbeClient__uget_server(this)
+    jr_fenterP(0)
+        return jr_fretP(XmlRpcAbeClient__uget_server(this))
 }
 fn XmlRpcAbeClient__m_setServer_1__pI(this: i64, p_server: i64): i64 {
+    jr_fenterP(0)
     mut l_server := i64(p_server)
     _ = l_server
         XmlRpcAbeClient__uset_server(this, l_server)
-    return 0
+    return jr_fretP(0)
 }
 fn XmlRpcAbeClient__m_getStart_0(this: i64): i64 {
-        return XmlRpcAbeClient__uget_start(this)
+    jr_fenterP(0)
+        return jr_fretP(XmlRpcAbeClient__uget_start(this))
 }
 fn XmlRpcAbeClient__m_setStart_1__pI(this: i64, p_start: i64): i64 {
+    jr_fenterP(0)
     mut l_start := i64(p_start)
     _ = l_start
         XmlRpcAbeClient__uset_start(this, l_start)
-    return 0
+    return jr_fretP(0)
 }
 fn XmlRpcAbeClient__m_getMaxServers_0(this: i64): i64 {
-        return XmlRpcAbeClient__uget_maxServers(this)
+    jr_fenterP(0)
+        return jr_fretP(XmlRpcAbeClient__uget_maxServers(this))
 }
 fn XmlRpcAbeClient__m_setMaxServers_1__pI(this: i64, p_maxServers: i64): i64 {
+    jr_fenterP(0)
     mut l_maxServers := i64(p_maxServers)
     _ = l_maxServers
         XmlRpcAbeClient__uset_maxServers(this, l_maxServers)
-    return 0
+    return jr_fretP(0)
 }
 fn XmlRpcAbeClient__m_isIsDone_0(this: i64): i64 {
-        return XmlRpcAbeClient__uget_isDone(this)
+    jr_fenterP(0)
+        return jr_fretP(XmlRpcAbeClient__uget_isDone(this))
 }
 fn XmlRpcAbeClient__m_setIsDone_1__pZ(this: i64, p_isDone: i64): i64 {
+    jr_fenterP(0)
     mut l_isDone := i64(p_isDone)
     _ = l_isDone
         XmlRpcAbeClient__uset_isDone(this, l_isDone)
-    return 0
+    return jr_fretP(0)
 }
 fn XmlRpcAbeClient__m_getRemoteMethod_0(this: i64): i64 {
-        return XmlRpcAbeClient__uget_remoteMethod(this)
+    jr_fenter(0)
+        return jr_fret(XmlRpcAbeClient__uget_remoteMethod(this))
 }
 

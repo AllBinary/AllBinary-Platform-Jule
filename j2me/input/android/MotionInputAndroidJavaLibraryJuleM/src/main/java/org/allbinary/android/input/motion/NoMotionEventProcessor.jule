@@ -18,11 +18,11 @@ let mut NoMotionEventProcessor__sinit: i64 = i64(0)
 let mut NoMotionEventProcessor__sv_SINGLETON: i64 = i64(0)
 fn NoMotionEventProcessor__sget_SINGLETON(): i64 {
     NoMotionEventProcessor__clinit()
-    return NoMotionEventProcessor__sv_SINGLETON
+    return jr_rd(NoMotionEventProcessor__sv_SINGLETON)
 }
 fn NoMotionEventProcessor__sset_SINGLETON(v: i64): i64 {
     NoMotionEventProcessor__clinit()
-    NoMotionEventProcessor__sv_SINGLETON = v
+    NoMotionEventProcessor__sv_SINGLETON = jr_rcswap(v, NoMotionEventProcessor__sv_SINGLETON)
     return v
 }
 fn NoMotionEventProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NoMotionEventProcessor__clinit(): i64 {
     }
     NoMotionEventProcessor__sinit = 1
     MotionEventProcessor__clinit()
-    NoMotionEventProcessor__sv_SINGLETON = MotionEventProcessor__new_0()
+    NoMotionEventProcessor__sv_SINGLETON = jr_rcswap(MotionEventProcessor__new_0(), NoMotionEventProcessor__sv_SINGLETON)
     return 0
 }
 fn NoMotionEventProcessor__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn NoMotionEventProcessor__new_0(): i64 {
     return this
 }
 fn NoMotionEventProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoMotionEventProcessor__clinit()
-        return NoMotionEventProcessor__sget_SINGLETON()
+        return jr_fret(NoMotionEventProcessor__sget_SINGLETON())
 }
 

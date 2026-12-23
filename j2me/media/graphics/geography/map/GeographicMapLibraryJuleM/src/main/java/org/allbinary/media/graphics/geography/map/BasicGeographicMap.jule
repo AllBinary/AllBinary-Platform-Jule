@@ -19,11 +19,11 @@ let mut BasicGeographicMap__sinit: i64 = i64(0)
 let mut BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY: i64 = i64(0)
 fn BasicGeographicMap__sget_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(): i64 {
     BasicGeographicMap__clinit()
-    return BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
+    return jr_rd(BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY)
 }
 fn BasicGeographicMap__sset_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(v: i64): i64 {
     BasicGeographicMap__clinit()
-    BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = v
+    BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = jr_rcswap(v, BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY)
     return v
 }
 fn BasicGeographicMap__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicGeographicMap__clinit(): i64 {
     }
     BasicGeographicMap__sinit = 1
     SimpleGeographicMap__clinit()
-    BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = jr_newArray(0)
+    BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = jr_rcswap(jr_newArray(0), BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY)
     return 0
 }
 fn BasicGeographicMap__initFields(this: i64): i64 {
@@ -85,6 +85,7 @@ fn BasicGeographicMap__new_9(p_id: i64, p_name: i64, p_cellTypeIdToGeographicMap
     return this
 }
 fn BasicGeographicMap__m_getCellPosition_2__pIO__xint_GeographicMapCellPosition(this: i64, p_direction: i64, p_oldGeographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_direction := i64(p_direction)
     _ = l_direction
     mut l_oldGeographicMapCellPosition := i64(p_oldGeographicMapCellPosition)
@@ -95,13 +96,13 @@ _ = jcont_N69616
             mut jswitch_N69616 := i64(l_direction)
 _ = jswitch_N69616
             if (jswitch_N69616 == 0) {
-                return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), ji(jm_getColumn_0(l_oldGeographicMapCellPosition) - 1), jm_getRow_0(l_oldGeographicMapCellPosition))
+                return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), ji(jm_getColumn_0(l_oldGeographicMapCellPosition) - 1), jm_getRow_0(l_oldGeographicMapCellPosition)))
             } else if (jswitch_N69616 == 1) {
-                return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), ji(jm_getColumn_0(l_oldGeographicMapCellPosition) + 1), jm_getRow_0(l_oldGeographicMapCellPosition))
+                return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), ji(jm_getColumn_0(l_oldGeographicMapCellPosition) + 1), jm_getRow_0(l_oldGeographicMapCellPosition)))
             } else if (jswitch_N69616 == 2) {
-                return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), jm_getColumn_0(l_oldGeographicMapCellPosition), ji(jm_getRow_0(l_oldGeographicMapCellPosition) - 1))
+                return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), jm_getColumn_0(l_oldGeographicMapCellPosition), ji(jm_getRow_0(l_oldGeographicMapCellPosition) - 1)))
             } else if (jswitch_N69616 == 3) {
-                return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), jm_getColumn_0(l_oldGeographicMapCellPosition), ji(jm_getRow_0(l_oldGeographicMapCellPosition) + 1))
+                return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), jm_getColumn_0(l_oldGeographicMapCellPosition), ji(jm_getRow_0(l_oldGeographicMapCellPosition) + 1)))
             } else {
                 jthrow(Exception__new_1(jr_str("Only Four Directions")))
                 if (jexc != 0) {
@@ -111,11 +112,12 @@ _ = jswitch_N69616
             break
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGeographicMap__m_getCellPositionNoThrow_2__pIO__xint_GeographicMapCellPosition(this: i64, p_direction: i64, p_oldGeographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_direction := i64(p_direction)
     _ = l_direction
     mut l_oldGeographicMapCellPosition := i64(p_oldGeographicMapCellPosition)
@@ -127,51 +129,52 @@ _ = jcont_N70100
 _ = jswitch_N70100
             if (jswitch_N70100 == 0) {
                 if jr_test(jb(ji(jm_getColumn_0(l_oldGeographicMapCellPosition) - 1) >= 0)) {
-                    return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), ji(jm_getColumn_0(l_oldGeographicMapCellPosition) - 1), jm_getRow_0(l_oldGeographicMapCellPosition))
+                    return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), ji(jm_getColumn_0(l_oldGeographicMapCellPosition) - 1), jm_getRow_0(l_oldGeographicMapCellPosition)))
                 } else if jexc == 0 {
-                    return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+                    return jr_fret(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
                 }
                 if (jexc != 0) {
     break
     }
             } else if (jswitch_N70100 == 1) {
                 if jr_test(jb(ji(jm_getColumn_0(l_oldGeographicMapCellPosition) + 1) < jm_getColumns_0(jm_getAllBinaryTiledLayer_0(this)))) {
-                    return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), ji(jm_getColumn_0(l_oldGeographicMapCellPosition) + 1), jm_getRow_0(l_oldGeographicMapCellPosition))
+                    return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), ji(jm_getColumn_0(l_oldGeographicMapCellPosition) + 1), jm_getRow_0(l_oldGeographicMapCellPosition)))
                 } else if jexc == 0 {
-                    return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+                    return jr_fret(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
                 }
                 if (jexc != 0) {
     break
     }
             } else if (jswitch_N70100 == 2) {
                 if jr_test(jb(ji(jm_getRow_0(l_oldGeographicMapCellPosition) - 1) >= 0)) {
-                    return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), jm_getColumn_0(l_oldGeographicMapCellPosition), ji(jm_getRow_0(l_oldGeographicMapCellPosition) - 1))
+                    return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), jm_getColumn_0(l_oldGeographicMapCellPosition), ji(jm_getRow_0(l_oldGeographicMapCellPosition) - 1)))
                 } else if jexc == 0 {
-                    return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+                    return jr_fret(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
                 }
                 if (jexc != 0) {
     break
     }
             } else if (jswitch_N70100 == 3) {
                 if jr_test(jb(ji(jm_getRow_0(l_oldGeographicMapCellPosition) + 1) < jm_getRows_0(jm_getAllBinaryTiledLayer_0(this)))) {
-                    return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), jm_getColumn_0(l_oldGeographicMapCellPosition), ji(jm_getRow_0(l_oldGeographicMapCellPosition) + 1))
+                    return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), jm_getColumn_0(l_oldGeographicMapCellPosition), ji(jm_getRow_0(l_oldGeographicMapCellPosition) + 1)))
                 } else if jexc == 0 {
-                    return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+                    return jr_fret(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
                 }
                 if (jexc != 0) {
     break
     }
             } else {
-                return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+                return jr_fret(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
             }
             break
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGeographicMap__m_isOfFourDirections_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition(this: i64, p_oldGeographicMapCellPosition: i64, p_newGeographicMapCellPosition: i64): i64 {
+    jr_fenterP(0)
     mut l_oldGeographicMapCellPosition := i64(p_oldGeographicMapCellPosition)
     _ = l_oldGeographicMapCellPosition
     mut l_newGeographicMapCellPosition := i64(p_newGeographicMapCellPosition)
@@ -190,7 +193,7 @@ _ = jfirst_N70909
                     break
                 }
             if jr_test(jb(l_newGeographicMapCellPosition == jm_getCellPositionNoThrow_2__hIO__xint_GeographicMapCellPosition(this, l_index, l_oldGeographicMapCellPosition))) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -198,11 +201,12 @@ _ = jfirst_N70909
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn BasicGeographicMap__m_getCellPositionAtXY_2__pII(this: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -210,21 +214,22 @@ fn BasicGeographicMap__m_getCellPositionAtXY_2__pII(this: i64, p_x: i64, p_y: i6
         mut l_allBinaryTiledLayer := i64(jm_getAllBinaryTiledLayer_0(this))
         _ = l_allBinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_column := i64(jm_abs_1__hI(BasicGeographicMap__uget_mathUtil(this), jidiv(l_x, jm_getCellHeight_0(l_allBinaryTiledLayer))))
         _ = l_i_column
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_row := i64(jm_abs_1__hI(BasicGeographicMap__uget_mathUtil(this), jidiv(l_y, jm_getCellWidth_0(l_allBinaryTiledLayer))))
         _ = l_i_row
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), l_i_column, l_i_row)
+        return jr_fret(jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), l_i_column, l_i_row))
 }
 fn BasicGeographicMap__m_getCellPositionAtXYNoThrow_2__pII(this: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -232,17 +237,17 @@ fn BasicGeographicMap__m_getCellPositionAtXYNoThrow_2__pII(this: i64, p_x: i64, 
         mut l_allBinaryTiledLayer := i64(jm_getAllBinaryTiledLayer_0(this))
         _ = l_allBinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_column := i64(jm_abs_1__hI(BasicGeographicMap__uget_mathUtil(this), jidiv(l_x, jm_getCellHeight_0(l_allBinaryTiledLayer))))
         _ = l_i_column
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_row := i64(jm_abs_1__hI(BasicGeographicMap__uget_mathUtil(this), jidiv(l_y, jm_getCellWidth_0(l_allBinaryTiledLayer))))
         _ = l_i_row
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(jm_getColumns_0(l_allBinaryTiledLayer) > l_i_column)) && jt(jb(jm_getRows_0(l_allBinaryTiledLayer) > l_i_row)))) {
             for {
@@ -251,54 +256,56 @@ _ = jret_N71825
 if (jexc != 0) {
     break
     }
-return jret_N71825
+return jr_fret(jret_N71825)
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
                 mut l_e := i64(jexc)
 _ = l_e
                 jexc = 0
-                return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+                return jr_fret(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+            return jr_fret(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGeographicMap__m_isOnMap_1__pO__xGeographicMapCellPosition(this: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
         mut l_allBinaryTiledLayer := i64(jm_getAllBinaryTiledLayer_0(this))
         _ = l_allBinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_i_column := i64(jm_getColumn_0(l_geographicMapCellPosition))
         _ = l_i_column
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_i_row := i64(jm_getRow_0(l_geographicMapCellPosition))
         _ = l_i_row
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jb(jm_getColumns_0(l_allBinaryTiledLayer) > l_i_column)) && jt(jb(jm_getRows_0(l_allBinaryTiledLayer) > l_i_row)))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicGeographicMap__m_getCellPositionAtNoThrow_5__pIIIIO__xint_int_int_int_BasicArrayList(this: i64, p_x: i64, p_y: i64, p_x2: i64, p_y2: i64, p_geographicMapCellPositionList: i64): i64 {
+    jr_fenter(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -311,32 +318,32 @@ fn BasicGeographicMap__m_getCellPositionAtNoThrow_5__pIIIIO__xint_int_int_int_Ba
     _ = l_geographicMapCellPositionList
         jm_clear_0(l_geographicMapCellPositionList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_allBinaryTiledLayer := i64(jm_getAllBinaryTiledLayer_0(this))
         _ = l_allBinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_columnMin := i64(jm_abs_1__hI(BasicGeographicMap__uget_mathUtil(this), jidiv(l_x, jm_getCellHeight_0(l_allBinaryTiledLayer))))
         _ = l_i_columnMin
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_rowMin := i64(jm_abs_1__hI(BasicGeographicMap__uget_mathUtil(this), jidiv(l_y, jm_getCellWidth_0(l_allBinaryTiledLayer))))
         _ = l_i_rowMin
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_columnMax := i64(ji(jm_abs_1__hI(BasicGeographicMap__uget_mathUtil(this), jidiv(l_x2, jm_getCellHeight_0(l_allBinaryTiledLayer))) + 1))
         _ = l_i_columnMax
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_i_rowMax := i64(ji(jm_abs_1__hI(BasicGeographicMap__uget_mathUtil(this), jidiv(l_y2, jm_getCellWidth_0(l_allBinaryTiledLayer))) + 1))
         _ = l_i_rowMax
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_columnIndex := i64(l_i_columnMin)
@@ -381,11 +388,12 @@ _ = jfirst_N72750
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_geographicMapCellPositionList
+        return jr_fret(l_geographicMapCellPositionList)
 }
 fn BasicGeographicMap__m_getCellPositionsAt_3__pOAA__xLayer_GeographicMapCellPositionAA_GeographicMapCellPositionAA(this: i64, p_layer: i64, p_currentCellPositionArray: i64, p_cellPositionArray: i64): i64 {
+    jr_fenterP(0)
     mut l_layer := i64(p_layer)
     _ = l_layer
     mut l_currentCellPositionArray := i64(p_currentCellPositionArray)
@@ -399,17 +407,17 @@ fn BasicGeographicMap__m_getCellPositionsAt_3__pOAA__xLayer_GeographicMapCellPos
         mut l_size2 := i64(jr_alen(jr_aget(l_cellPositionArray, 0)))
         _ = l_size2
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_xPortion := i64(jidiv(jm_getXP_0(l_layer), (ji(l_size - 1))))
         _ = l_xPortion
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_yPortion := i64(jidiv(jm_getYP_0(l_layer), (ji(l_size - 1))))
         _ = l_yPortion
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -459,11 +467,12 @@ _ = jfirst_N73509
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_hasChanged
+        return jr_fretP(l_hasChanged)
 }
 fn BasicGeographicMap__m_getCellTypeAtXY_2__pII(this: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
@@ -471,49 +480,60 @@ fn BasicGeographicMap__m_getCellTypeAtXY_2__pII(this: i64, p_x: i64, p_y: i64): 
         mut l_cellPosition := i64(jm_getCellPositionAtXY_2__hII(this, l_x, l_y))
         _ = l_cellPosition
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(this, l_cellPosition)
+        return jr_fret(jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(this, l_cellPosition))
 }
 fn BasicGeographicMap__m_getGeographicMapCellPositionFactory_0(this: i64): i64 {
-        return BasicGeographicMap__uget_geographicMapCellPositionFactory(this)
+    jr_fenter(0)
+        return jr_fret(BasicGeographicMap__uget_geographicMapCellPositionFactory(this))
 }
 fn BasicGeographicMap__m_getGeographicMapCellPositionFactoryInterface_0(this: i64): i64 {
-        return BasicGeographicMap__uget_geographicMapCellPositionFactoryInterface(this)
+    jr_fenter(0)
+        return jr_fret(BasicGeographicMap__uget_geographicMapCellPositionFactoryInterface(this))
 }
 fn BasicGeographicMap__m_getGeographicMapCellTypeFactory_0(this: i64): i64 {
-        return BasicGeographicMap__uget_geographicMapCellTypeFactory(this)
+    jr_fenter(0)
+        return jr_fret(BasicGeographicMap__uget_geographicMapCellTypeFactory(this))
 }
 fn BasicGeographicMap__m_getId_0(this: i64): i64 {
-        return SimpleGeographicMap__m_getId_0(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__m_getId_0(this))
 }
 fn BasicGeographicMap__m_getName_0(this: i64): i64 {
-        return SimpleGeographicMap__m_getName_0(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__m_getName_0(this))
 }
 fn BasicGeographicMap__m_reset_0(this: i64): i64 {
+    jr_fenterP(0)
         SimpleGeographicMap__m_reset_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicGeographicMap__m_getAllBinaryTiledLayer_0(this: i64): i64 {
-        return SimpleGeographicMap__m_getAllBinaryTiledLayer_0(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__m_getAllBinaryTiledLayer_0(this))
 }
 fn BasicGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI(this: i64, p_cellTypeId: i64): i64 {
+    jr_fenterP(0)
     mut l_cellTypeId := i64(p_cellTypeId)
     _ = l_cellTypeId
-        return SimpleGeographicMap__m_getCellTypeFromMapCellTypeInt_1__hI(this, l_cellTypeId)
+        return jr_fretP(SimpleGeographicMap__m_getCellTypeFromMapCellTypeInt_1__hI(this, l_cellTypeId))
 }
 fn BasicGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition(this: i64, p_cellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_cellPosition := i64(p_cellPosition)
     _ = l_cellPosition
-        return SimpleGeographicMap__m_getCellTypeAt_1__hO__xGeographicMapCellPosition(this, l_cellPosition)
+        return jr_fret(SimpleGeographicMap__m_getCellTypeAt_1__hO__xGeographicMapCellPosition(this, l_cellPosition))
 }
 fn BasicGeographicMap__m_getForegroundBasicColor_0(this: i64): i64 {
-        return SimpleGeographicMap__m_getForegroundBasicColor_0(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__m_getForegroundBasicColor_0(this))
 }
 fn BasicGeographicMap__m_getBackgroundBasicColor_0(this: i64): i64 {
-        return SimpleGeographicMap__m_getBackgroundBasicColor_0(this)
+    jr_fenter(0)
+        return jr_fret(SimpleGeographicMap__m_getBackgroundBasicColor_0(this))
 }
 

@@ -15,6 +15,7 @@
 
 // jclass ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMyFontInterface
 // jfield ScrollCurrentSelectionForm moveForSmallScreen updateMyFontProcessor myFontProcessor processor preItemIndexDx dx dy maxWidth
+// jprim ScrollCurrentSelectionForm moveForSmallScreen dx dy maxWidth
 let mut ScrollCurrentSelectionForm__sinit: i64 = i64(0)
 fn ScrollCurrentSelectionForm__clinit(): i64 {
     if (ScrollCurrentSelectionForm__sinit != 0) {
@@ -83,81 +84,85 @@ fn ScrollCurrentSelectionForm__new_8(p_title: i64, p_items: i64, p_formPaintable
     return this
 }
 fn ScrollCurrentSelectionForm__m_init_2__pOO__xRectangle_FormType(this: i64, p_rectangle: i64, p_formType: i64): i64 {
+    jr_fenterP(0)
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
     mut l_formType := i64(p_formType)
     _ = l_formType
         ScrollSelectionForm__m_init_2__hOO__xRectangle_FormType(this, l_rectangle, l_formType)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_formTypeFactory := i64(FormTypeFactory__s_getInstance_0())
         _ = l_formTypeFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_formType == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory))) {
             ScrollCurrentSelectionForm__uset_processor(this, TempHorizontalFormProcessor__new_1(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             ScrollCurrentSelectionForm__uset_preItemIndexDx(this, TempHorizontalItemIndexDx__new_1(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_formType == jgetf_HORIZONTAL_FORM(l_formTypeFactory))) {
             ScrollCurrentSelectionForm__uset_processor(this, HorizontalFormProcessor__new_1(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             ScrollCurrentSelectionForm__uset_preItemIndexDx(this, HorizontalItemIndexDx__new_1(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_formType == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory))) {
             ScrollCurrentSelectionForm__uset_processor(this, VerticalFormProcessor__new_1(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             ScrollCurrentSelectionForm__uset_preItemIndexDx(this, VerticalItemIndexDx__new_1(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_formType == jgetf_NULL_FORM_TYPE(l_formTypeFactory))) {
         } else if jexc == 0 {
             jm_putF_3__hSOS(ScrollCurrentSelectionForm__uget_logUtil(this), jgetf_UNK(l_formTypeFactory), this, jgetf_INIT(ScrollCurrentSelectionForm__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ScrollCurrentSelectionForm__uset_myFontProcessor(this, ScrollCurrentSelectionForm__uget_updateMyFontProcessor(this))
-    return 0
+    return jr_fretP(0)
 }
 fn ScrollCurrentSelectionForm__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         ScrollCurrentSelectionForm__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ScrollCurrentSelectionForm__m_processTempHorizontalForm_0(this: i64): i64 {
+    jr_fenterP(0)
         ScrollCurrentSelectionForm__uset_dx(this, ji(ji(ScrollCurrentSelectionForm__uget_x(this) - 30) + (jishr(jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this)), 1))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ScrollCurrentSelectionForm__uset_dy(this, ScrollCurrentSelectionForm__uget_y(this))
-    return 0
+    return jr_fretP(0)
 }
 fn ScrollCurrentSelectionForm__m_processHorizontalForm_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_size := i64(jm_size_0(this))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_totalWidth := i64(0)
         _ = l_totalWidth
@@ -187,15 +192,15 @@ _ = jfirst_N75152
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ScrollCurrentSelectionForm__uset_dx(this, ji(ji(ScrollCurrentSelectionForm__uget_x(this) + (jishr(jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this)), 1))) - (jishr(l_totalWidth, 1))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ScrollCurrentSelectionForm__uset_dy(this, ji(ScrollCurrentSelectionForm__uget_y(this) + (jishr(jm_getHeight_0(ScrollCurrentSelectionForm__uget_rectangle(this)), 1))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(ScrollCurrentSelectionForm__uget_moveForSmallScreen(this)) {
             mut l_maxTitleHeight := i64(175)
@@ -204,21 +209,22 @@ _ = jfirst_N75152
                 ScrollCurrentSelectionForm__uset_dy(this, l_maxTitleHeight)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ScrollCurrentSelectionForm__m_processVerticalForm_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_totalHeight := i64(0)
         _ = l_totalHeight
         mut l_size := i64(jm_size_0(this))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_item2 := i64(0)
         _ = l_item2
@@ -255,16 +261,16 @@ _ = jfirst_N75746
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ScrollCurrentSelectionForm__uset_dx(this, (jidiv((ji(jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this)) - ScrollCurrentSelectionForm__uget_maxWidth(this))), 2)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_size_0(this) > 0)) {
             ScrollCurrentSelectionForm__uset_dy(this, ji(ScrollCurrentSelectionForm__uget_y(this) + (jidiv((ji(jm_getHeight_0(ScrollCurrentSelectionForm__uget_rectangle(this)) - l_totalHeight)), 2))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(ScrollCurrentSelectionForm__uget_moveForSmallScreen(this)) {
                 mut l_maxTitleHeight := i64(175)
@@ -273,21 +279,22 @@ _ = jfirst_N75746
                     ScrollCurrentSelectionForm__uset_dy(this, l_maxTitleHeight)
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             ScrollCurrentSelectionForm__uset_dy(this, ScrollCurrentSelectionForm__uget_y(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ScrollCurrentSelectionForm__m_getXTempHorizontalForm_4__pIOII__xint_ABCustomItem_int_int(this: i64, p_index: i64, p_item: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(0)
     mut l_index := i64(p_index)
     _ = l_index
     mut l_item := i64(p_item)
@@ -296,9 +303,10 @@ fn ScrollCurrentSelectionForm__m_getXTempHorizontalForm_4__pIOII__xint_ABCustomI
     _ = l_dx
     mut l_dy := i64(p_dy)
     _ = l_dy
-        return jm_getDiffX_1__hO__xABCustomItem(this, l_item)
+        return jr_fretP(jm_getDiffX_1__hO__xABCustomItem(this, l_item))
 }
 fn ScrollCurrentSelectionForm__m_getXHorizontalForm_4__pIOII__xint_ABCustomItem_int_int(this: i64, p_index: i64, p_item: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(0)
     mut l_index := i64(p_index)
     _ = l_index
     mut l_item := i64(p_item)
@@ -307,9 +315,10 @@ fn ScrollCurrentSelectionForm__m_getXHorizontalForm_4__pIOII__xint_ABCustomItem_
     _ = l_dx
     mut l_dy := i64(p_dy)
     _ = l_dy
-        return 0
+        return jr_fretP(0)
 }
 fn ScrollCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int(this: i64, p_index: i64, p_item: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(0)
     mut l_index := i64(p_index)
     _ = l_index
     mut l_item := i64(p_item)
@@ -318,20 +327,24 @@ fn ScrollCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_in
     _ = l_dx
     mut l_dy := i64(p_dy)
     _ = l_dy
-        return ji(jm_getDiffX_1__hO__xABCustomItem(this, l_item) + ScrollCurrentSelectionForm__uget_halfBorder(this))
+        return jr_fretP(ji(jm_getDiffX_1__hO__xABCustomItem(this, l_item) + ScrollCurrentSelectionForm__uget_halfBorder(this)))
 }
 fn ScrollCurrentSelectionForm__m_getDiffX_1__pO__xABCustomItem(this: i64, p_item: i64): i64 {
+    jr_fenterP(0)
     mut l_item := i64(p_item)
     _ = l_item
-        return (jishr((ji(ScrollCurrentSelectionForm__uget_maxWidth(this) - jm_getMinimumWidth_0(l_item))), 1))
+        return jr_fretP((jishr((ji(ScrollCurrentSelectionForm__uget_maxWidth(this) - jm_getMinimumWidth_0(l_item))), 1)))
 }
 fn ScrollCurrentSelectionForm__m_getDx_0(this: i64): i64 {
-        return ScrollCurrentSelectionForm__uget_dx(this)
+    jr_fenterP(0)
+        return jr_fretP(ScrollCurrentSelectionForm__uget_dx(this))
 }
 fn ScrollCurrentSelectionForm__m_getDy_0(this: i64): i64 {
-        return ScrollCurrentSelectionForm__uget_dy(this)
+    jr_fenterP(0)
+        return jr_fretP(ScrollCurrentSelectionForm__uget_dy(this))
 }
 fn ScrollCurrentSelectionForm__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         for {
@@ -434,12 +447,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(ScrollCurrentSelectionForm__uget_logUtil(this), jgetf_EXCEPTION(ScrollCurrentSelectionForm__uget_commonStrings(this)), this, jgetf_PAINT(ScrollCurrentSelectionForm__uget_canvasStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

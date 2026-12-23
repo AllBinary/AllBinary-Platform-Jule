@@ -52,15 +52,17 @@ fn KeyValuePersistance__new_1(p_recordId: i64): i64 {
     return this
 }
 fn KeyValuePersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
+    jr_fenterP(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
         jm_loadAllSize_2__hOI__xAbeClientInformationInterface_int(this, l_abeClientInformation, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int(this: i64, p_abeClientInformation: i64, p_size: i64): i64 {
+    jr_fenterP(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_size := i64(p_size)
@@ -88,7 +90,7 @@ fn KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -133,13 +135,13 @@ fn KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int
                     {
                         mut l_index := i64(0)
                     _ = l_index
-                        mut jfirst_N73437 := true
-_ = jfirst_N73437
+                        mut jfirst_N73440 := true
+_ = jfirst_N73440
                         for {
-                            if (!jfirst_N73437) {
+                            if (!jfirst_N73440) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N73437 = false
+                            jfirst_N73440 = false
                             if (!jr_test(jb(l_index < l_size))) {
                                 break
                             }
@@ -192,29 +194,30 @@ _ = l_e
             }
         }
         {
-            mut jsave_N72448 := i64(jexc)
-_ = jsave_N72448
+            mut jsave_N72449 := i64(jexc)
+_ = jsave_N72449
             jexc = 0
             if jr_test(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings(this)), this, jgetf_LOAD_ALL(KeyValuePersistance__uget_persistanceStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_closeRecordStore_0(l_recordStore)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N72448
+    jexc = jsave_N72449
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(this: i64, p_abeClientInformation: i64, p_hashtable: i64): i64 {
+    jr_fenterP(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_hashtable := i64(p_hashtable)
@@ -222,7 +225,7 @@ fn KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtabl
         mut l_recordStore := i64(NullRecordStore__sget_NULL_RECORD_STORE())
         _ = l_recordStore
         for {
-            jm_putF_3__hSOS(KeyValuePersistance__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings(this))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this)))
+            jm_putF_3__hSOS(KeyValuePersistance__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings(this))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -259,13 +262,13 @@ fn KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtabl
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N74598 := true
-_ = jfirst_N74598
+                mut jfirst_N74605 := true
+_ = jfirst_N74605
                 for {
-                    if (!jfirst_N74598) {
+                    if (!jfirst_N74605) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N74598 = false
+                    jfirst_N74605 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -323,36 +326,37 @@ _ = l_e
             }
         }
         {
-            mut jsave_N73928 := i64(jexc)
-_ = jsave_N73928
+            mut jsave_N73932 := i64(jexc)
+_ = jsave_N73932
             jexc = 0
             if jr_test(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings(this)), this, jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_closeRecordStore_0(l_recordStore)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N73928
+    jexc = jsave_N73932
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn KeyValuePersistance__m_get_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
         mut l_hashtable := i64(jr_aget(jgetf_objectArray(KeyValuePersistance__uget_valueList(this)), l_index))
         _ = l_hashtable
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashtable
+        return jr_fret(l_hashtable)
 }
 

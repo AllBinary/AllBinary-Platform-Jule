@@ -56,6 +56,7 @@ fn InputPersistance__new_1(p_name: i64): i64 {
     return this
 }
 fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
+    jr_fenterP(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
         mut l_recordStore := i64(NullRecordStore__sget_NULL_RECORD_STORE())
@@ -85,7 +86,7 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: i64, 
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -270,29 +271,30 @@ _ = l_e
             }
         }
         {
-            mut jsave_N74101 := i64(jexc)
-_ = jsave_N74101
+            mut jsave_N74102 := i64(jexc)
+_ = jsave_N74102
             jexc = 0
             if jr_test(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(InputPersistance__uget_persistanceStrings(this)), this, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_closeRecordStore_0(l_recordStore)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N74101
+    jexc = jsave_N74102
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(this: i64, p_abeClientInformation: i64, p_hashtable: i64): i64 {
+    jr_fenterP(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_hashtable := i64(p_hashtable)
@@ -300,7 +302,7 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
         mut l_recordStore := i64(NullRecordStore__sget_NULL_RECORD_STORE())
         _ = l_recordStore
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -351,13 +353,13 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N77482 := true
-_ = jfirst_N77482
+                mut jfirst_N77488 := true
+_ = jfirst_N77488
                 for {
-                    if (!jfirst_N77482) {
+                    if (!jfirst_N77488) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77482 = false
+                    jfirst_N77488 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -372,13 +374,13 @@ _ = jfirst_N77482
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N77623 := true
-_ = jfirst_N77623
+                    mut jfirst_N77629 := true
+_ = jfirst_N77629
                     for {
-                        if (!jfirst_N77623) {
+                        if (!jfirst_N77629) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N77623 = false
+                        jfirst_N77629 = false
                         if (!jr_test(jb(l_index2 < jm_size_0(l_list)))) {
                             break
                         }
@@ -441,26 +443,26 @@ _ = l_e
             }
         }
         {
-            mut jsave_N76683 := i64(jexc)
-_ = jsave_N76683
+            mut jsave_N76687 := i64(jexc)
+_ = jsave_N76687
             jexc = 0
             if jr_test(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(InputPersistance__uget_persistanceStrings(this)), this, jgetf_SAVE(InputPersistance__uget_commonStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_closeRecordStore_0(l_recordStore)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N76683
+    jexc = jsave_N76687
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

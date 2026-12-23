@@ -18,11 +18,11 @@ let mut NormalRaceTrackGeographicMapCellTypeFactory__sinit: i64 = i64(0)
 let mut NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC: i64 = i64(0)
 fn NormalRaceTrackGeographicMapCellTypeFactory__sget_instanceC(): i64 {
     NormalRaceTrackGeographicMapCellTypeFactory__clinit()
-    return NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC
+    return jr_rd(NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC)
 }
 fn NormalRaceTrackGeographicMapCellTypeFactory__sset_instanceC(v: i64): i64 {
     NormalRaceTrackGeographicMapCellTypeFactory__clinit()
-    NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC = v
+    NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC = jr_rcswap(v, NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC)
     return v
 }
 fn NormalRaceTrackGeographicMapCellTypeFactory__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NormalRaceTrackGeographicMapCellTypeFactory__clinit(): i64 {
     }
     NormalRaceTrackGeographicMapCellTypeFactory__sinit = 1
     RaceTrackGeographicMapCellTypeFactory__clinit()
-    NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC = NormalRaceTrackGeographicMapCellTypeFactory__new_0()
+    NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC = jr_rcswap(NormalRaceTrackGeographicMapCellTypeFactory__new_0(), NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC)
     return 0
 }
 fn NormalRaceTrackGeographicMapCellTypeFactory__initFields(this: i64): i64 {
     return 0
 }
 fn NormalRaceTrackGeographicMapCellTypeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NormalRaceTrackGeographicMapCellTypeFactory__clinit()
-        return NormalRaceTrackGeographicMapCellTypeFactory__sget_instanceC()
+        return jr_fret(NormalRaceTrackGeographicMapCellTypeFactory__sget_instanceC())
 }
 fn NormalRaceTrackGeographicMapCellTypeFactory__init_0(this: i64): i64 {
     RaceTrackGeographicMapCellTypeFactory__init_0(this)

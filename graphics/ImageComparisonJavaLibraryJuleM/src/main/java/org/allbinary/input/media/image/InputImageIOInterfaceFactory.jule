@@ -45,24 +45,25 @@ fn InputImageIOInterfaceFactory__new_0(): i64 {
     return this
 }
 fn InputImageIOInterfaceFactory__s_getInstance_1__pO(p_imageType: i64): i64 {
+    jr_fenter(0)
     InputImageIOInterfaceFactory__clinit()
     mut l_imageType := i64(p_imageType)
     _ = l_imageType
         if jr_test(jb(l_imageType == InputImageType__sget_CAPTURE())) {
-            return CapturedImageInputOutput__new_0()
+            return jr_fret(CapturedImageInputOutput__new_0())
         } else if jr_test(jb(l_imageType == InputImageType__sget_COMPARISON())) {
-            return ComparisonImageInputOutput__new_0()
+            return jr_fret(ComparisonImageInputOutput__new_0())
         } else if jr_test(jb(l_imageType == InputImageType__sget_MOTION())) {
-            return MotionRectanglesImageInputOutput__new_0()
+            return jr_fret(MotionRectanglesImageInputOutput__new_0())
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_concat(jr_str("No ImageIOInterface for: "), jm_toString_0(l_imageType))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

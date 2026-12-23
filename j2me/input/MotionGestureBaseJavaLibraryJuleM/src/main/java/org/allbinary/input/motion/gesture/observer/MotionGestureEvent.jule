@@ -15,25 +15,26 @@
 
 // jclass MotionGestureEvent extends AllBinaryEventObject
 // jfield MotionGestureEvent motionGesture id previousPoint currentPoint commonLabels
+// jprim MotionGestureEvent id
 let mut MotionGestureEvent__sinit: i64 = i64(0)
 let mut MotionGestureEvent__sv_PREVIOUS: i64 = i64(0)
 fn MotionGestureEvent__sget_PREVIOUS(): i64 {
     MotionGestureEvent__clinit()
-    return MotionGestureEvent__sv_PREVIOUS
+    return jr_rd(MotionGestureEvent__sv_PREVIOUS)
 }
 fn MotionGestureEvent__sset_PREVIOUS(v: i64): i64 {
     MotionGestureEvent__clinit()
-    MotionGestureEvent__sv_PREVIOUS = v
+    MotionGestureEvent__sv_PREVIOUS = jr_rcswap(v, MotionGestureEvent__sv_PREVIOUS)
     return v
 }
 let mut MotionGestureEvent__sv_HASHCODE: i64 = i64(0)
 fn MotionGestureEvent__sget_HASHCODE(): i64 {
     MotionGestureEvent__clinit()
-    return MotionGestureEvent__sv_HASHCODE
+    return jr_rd(MotionGestureEvent__sv_HASHCODE)
 }
 fn MotionGestureEvent__sset_HASHCODE(v: i64): i64 {
     MotionGestureEvent__clinit()
-    MotionGestureEvent__sv_HASHCODE = v
+    MotionGestureEvent__sv_HASHCODE = jr_rcswap(v, MotionGestureEvent__sv_HASHCODE)
     return v
 }
 fn MotionGestureEvent__clinit(): i64 {
@@ -42,8 +43,8 @@ fn MotionGestureEvent__clinit(): i64 {
     }
     MotionGestureEvent__sinit = 1
     AllBinaryEventObject__clinit()
-    MotionGestureEvent__sv_PREVIOUS = jr_str(" Previous: ")
-    MotionGestureEvent__sv_HASHCODE = jr_str(" hashcode: ")
+    MotionGestureEvent__sv_PREVIOUS = jr_rcswap(jr_str(" Previous: "), MotionGestureEvent__sv_PREVIOUS)
+    MotionGestureEvent__sv_HASHCODE = jr_rcswap(jr_str(" hashcode: "), MotionGestureEvent__sv_HASHCODE)
     return 0
 }
 fn MotionGestureEvent__initFields(this: i64): i64 {
@@ -95,74 +96,82 @@ fn MotionGestureEvent__new_3(p_source: i64, p_id: i64, p_motionGesture: i64): i6
     return this
 }
 fn MotionGestureEvent__m_getMotionGesture_0(this: i64): i64 {
-        return MotionGestureEvent__uget_motionGesture(this)
+    jr_fenter(0)
+        return jr_fret(MotionGestureEvent__uget_motionGesture(this))
 }
 fn MotionGestureEvent__m_setMotionGesture_1__pO__xMotionGestureInput(this: i64, p_motionGesture: i64): i64 {
+    jr_fenterP(0)
     mut l_motionGesture := i64(p_motionGesture)
     _ = l_motionGesture
         MotionGestureEvent__uset_motionGesture(this, l_motionGesture)
-    return 0
+    return jr_fretP(0)
 }
 fn MotionGestureEvent__m_getPreviousPoint_0(this: i64): i64 {
-        return MotionGestureEvent__uget_previousPoint(this)
+    jr_fenter(0)
+        return jr_fret(MotionGestureEvent__uget_previousPoint(this))
 }
 fn MotionGestureEvent__m_setPreviousPoint_1__pO__xGPoint(this: i64, p_previousPoint: i64): i64 {
+    jr_fenterP(0)
     mut l_previousPoint := i64(p_previousPoint)
     _ = l_previousPoint
         MotionGestureEvent__uset_previousPoint(this, l_previousPoint)
-    return 0
+    return jr_fretP(0)
 }
 fn MotionGestureEvent__m_getCurrentPoint_0(this: i64): i64 {
-        return MotionGestureEvent__uget_currentPoint(this)
+    jr_fenter(0)
+        return jr_fret(MotionGestureEvent__uget_currentPoint(this))
 }
 fn MotionGestureEvent__m_setCurrentPoint_1__pO__xGPoint(this: i64, p_currentPoint: i64): i64 {
+    jr_fenterP(0)
     mut l_currentPoint := i64(p_currentPoint)
     _ = l_currentPoint
         MotionGestureEvent__uset_currentPoint(this, l_currentPoint)
-    return 0
+    return jr_fretP(0)
 }
 fn MotionGestureEvent__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_motionGesture(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_CURRENT(MotionGestureEvent__uget_commonLabels(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_currentPoint(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, MotionGestureEvent__sget_PREVIOUS())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_previousPoint(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, MotionGestureEvent__sget_HASHCODE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_hashCode_1__hO(TsUtil__s_getInstance_0(), this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn MotionGestureEvent__m_getId_0(this: i64): i64 {
-        return MotionGestureEvent__uget_id(this)
+    jr_fenterP(0)
+        return jr_fretP(MotionGestureEvent__uget_id(this))
 }
 

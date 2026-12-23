@@ -18,11 +18,11 @@ let mut AnimationEventHandler__sinit: i64 = i64(0)
 let mut AnimationEventHandler__sv_eventHandler: i64 = i64(0)
 fn AnimationEventHandler__sget_eventHandler(): i64 {
     AnimationEventHandler__clinit()
-    return AnimationEventHandler__sv_eventHandler
+    return jr_rd(AnimationEventHandler__sv_eventHandler)
 }
 fn AnimationEventHandler__sset_eventHandler(v: i64): i64 {
     AnimationEventHandler__clinit()
-    AnimationEventHandler__sv_eventHandler = v
+    AnimationEventHandler__sv_eventHandler = jr_rcswap(v, AnimationEventHandler__sv_eventHandler)
     return v
 }
 fn AnimationEventHandler__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AnimationEventHandler__clinit(): i64 {
     }
     AnimationEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    AnimationEventHandler__sv_eventHandler = AnimationEventHandler__new_0()
+    AnimationEventHandler__sv_eventHandler = jr_rcswap(AnimationEventHandler__new_0(), AnimationEventHandler__sv_eventHandler)
     return 0
 }
 fn AnimationEventHandler__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn AnimationEventHandler__new_0(): i64 {
     return this
 }
 fn AnimationEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AnimationEventHandler__clinit()
-        return AnimationEventHandler__sget_eventHandler()
+        return jr_fret(AnimationEventHandler__sget_eventHandler())
 }
 

@@ -44,6 +44,7 @@ fn IndexedAnimationToImageArrayUtil__new_0(): i64 {
     return this
 }
 fn IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO(p_width: i64, p_height: i64, p_sequentialAnimationInterface: i64): i64 {
+    jr_fenter(0)
     IndexedAnimationToImageArrayUtil__clinit()
     mut l_width := i64(p_width)
     _ = l_width
@@ -54,12 +55,12 @@ fn IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO(p_width: i64, p_heigh
         mut l_size := i64(jm_getAnimationSize_0(l_sequentialAnimationInterface))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_imageArray := i64(jr_newArray(l_size))
         _ = l_imageArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -85,8 +86,8 @@ _ = jfirst_N71313
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_imageArray
+        return jr_fret(l_imageArray)
 }
 

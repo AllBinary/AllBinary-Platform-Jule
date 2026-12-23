@@ -54,45 +54,46 @@ fn ScreenScavangerRobot__new_0(): i64 {
     return this
 }
 fn ScreenScavangerRobot__m_getScreenAsBufferedImages_0(this: i64): i64 {
+    jr_fenter(0)
         jm_putF_3__hSOS(ScreenScavangerRobot__uget_logUtil(this), jgetf_START(ScreenScavangerRobot__uget_commonStrings(this)), this, jr_str("getScreenAsBufferedImages"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_dimScreenSize := i64(jm_getScreenSize_0(Toolkit__s_getDefaultToolkit_0()))
         _ = l_dimScreenSize
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_rectScreenSize := i64(Rectangle__new_1(l_dimScreenSize))
         _ = l_rectScreenSize
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_robotHashtable := i64(jm_get_0(InputRobotFactory__s_getInstance_0()))
         _ = l_robotHashtable
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_bufferedImageArray := i64(jr_newArray(1))
         _ = l_bufferedImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_index := i64(0)
         _ = l_index
         mut l_inputRobotInterface := i64(jm_get_1__hS(l_robotHashtable, jr_str("Java Robot")))
         _ = l_inputRobotInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_bufferedImageArray, l_index, jm_createScreenCapture_1__hO__xRectangle(l_inputRobotInterface, l_rectScreenSize))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(ScreenScavangerRobot__uget_logUtil(this), jr_str("Finish"), this, jr_str("getScreenAsBufferedImages"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_bufferedImageArray
+        return jr_fret(l_bufferedImageArray)
 }
 

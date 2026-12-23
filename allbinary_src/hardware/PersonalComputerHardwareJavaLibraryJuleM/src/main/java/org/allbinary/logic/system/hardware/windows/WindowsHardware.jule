@@ -15,6 +15,7 @@
 
 // jclass WindowsHardware extends Object implements HardwareInterface
 // jfield WindowsHardware componentInterfaceVector videoInterfaceVector hardDriveControllerInterfaceVector cpuInterfaceVector usbInterfaceVector ethernetInterfaceVector multimediaInterfaceVector fireWireInterfaceVector bridgeInterfaceVector hardDriveInterfaceVector macInterfaceVector monitorInterfaceVector NAME MINHARDWARE componentFactory
+// jprim WindowsHardware MINHARDWARE
 let mut WindowsHardware__sinit: i64 = i64(0)
 fn WindowsHardware__clinit(): i64 {
     if (WindowsHardware__sinit != 0) {
@@ -130,111 +131,125 @@ fn WindowsHardware__new_0(): i64 {
     return this
 }
 fn WindowsHardware__m_getComponentType_1__pS(this: i64, p_component: i64): i64 {
+    jr_fenter(0)
     mut l_component := i64(p_component)
     _ = l_component
         if jr_test(jb(jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_ETHERNET(WindowsHardware__uget_componentFactory(this)))) >= 0)) {
-            return jm_toString_0(jgetf_ETHERNET(WindowsHardware__uget_componentFactory(this)))
+            return jr_fret(jm_toString_0(jgetf_ETHERNET(WindowsHardware__uget_componentFactory(this))))
         } else if jr_test(jb(jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_BRIDGE(WindowsHardware__uget_componentFactory(this)))) >= 0)) {
-            return jm_toString_0(jgetf_BRIDGE(WindowsHardware__uget_componentFactory(this)))
+            return jr_fret(jm_toString_0(jgetf_BRIDGE(WindowsHardware__uget_componentFactory(this))))
         } else if jr_test(jb(jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_IDE(WindowsHardware__uget_componentFactory(this)))) >= 0)) {
-            return jm_toString_0(jgetf_IDE(WindowsHardware__uget_componentFactory(this)))
+            return jr_fret(jm_toString_0(jgetf_IDE(WindowsHardware__uget_componentFactory(this))))
         } else if jr_test(jb(jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_MULTIMEDIA(WindowsHardware__uget_componentFactory(this)))) >= 0)) {
-            return jm_toString_0(jgetf_MULTIMEDIA(WindowsHardware__uget_componentFactory(this)))
+            return jr_fret(jm_toString_0(jgetf_MULTIMEDIA(WindowsHardware__uget_componentFactory(this))))
         } else if jr_test(jb(jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_SCSI(WindowsHardware__uget_componentFactory(this)))) >= 0)) {
-            return jm_toString_0(jgetf_SCSI(WindowsHardware__uget_componentFactory(this)))
+            return jr_fret(jm_toString_0(jgetf_SCSI(WindowsHardware__uget_componentFactory(this))))
         } else if jr_test(jb(jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_USB(WindowsHardware__uget_componentFactory(this)))) >= 0)) {
-            return jm_toString_0(jgetf_USB(WindowsHardware__uget_componentFactory(this)))
+            return jr_fret(jm_toString_0(jgetf_USB(WindowsHardware__uget_componentFactory(this))))
         } else if jr_test(jb(jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_VGA(WindowsHardware__uget_componentFactory(this)))) >= 0)) {
-            return jm_toString_0(jgetf_VGA(WindowsHardware__uget_componentFactory(this)))
+            return jr_fret(jm_toString_0(jgetf_VGA(WindowsHardware__uget_componentFactory(this))))
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WindowsHardware__m_getMultimedia_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_multimediaInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_multimediaInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getBridge_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_bridgeInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_bridgeInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getCpu_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_cpuInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_cpuInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getEthernet_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_ethernetInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_ethernetInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getFireWire_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_fireWireInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_fireWireInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getHardDriveController_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_hardDriveControllerInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_hardDriveControllerInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getHardDrive_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_hardDriveInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_hardDriveInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getMachineAccessControlAddress_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_macInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_macInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getMonitor_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_monitorInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_monitorInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getUsb_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_usbInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_usbInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getVideo_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_videoInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_videoInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_getComponent_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jm_get_1__hI(WindowsHardware__uget_componentInterfaceVector(this), l_index)
+        return jr_fret(jm_get_1__hI(WindowsHardware__uget_componentInterfaceVector(this), l_index))
 }
 fn WindowsHardware__m_toString_0(this: i64): i64 {
-        mut l_hardwareBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_hardwareBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_hardwareBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(WindowsHardware__uget_componentInterfaceVector(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72853 := true
-_ = jfirst_N72853
+            mut jfirst_N72856 := true
+_ = jfirst_N72856
             for {
-                if (!jfirst_N72853) {
+                if (!jfirst_N72856) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72853 = false
+                jfirst_N72856 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -254,18 +269,20 @@ _ = jfirst_N72853
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_hardwareBuffer)
+        return jr_fret(jm_toString_0(l_hardwareBuffer))
 }
 fn WindowsHardware__m_compareTo_1__pO__xHardwareInterface(this: i64, p_hardwareInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_hardwareInterface := i64(p_hardwareInterface)
     _ = l_hardwareInterface
-        return 1
+        return jr_fretP(1)
 }
 fn WindowsHardware__m_difference_1__pO__xHardwareInterface(this: i64, p_hardwareInterface: i64): i64 {
+    jr_fenter(0)
     mut l_hardwareInterface := i64(p_hardwareInterface)
     _ = l_hardwareInterface
-        return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
+        return jr_fret(jgetf_NULL_TABLE(StdUtil__s_getInstance_0()))
 }
 

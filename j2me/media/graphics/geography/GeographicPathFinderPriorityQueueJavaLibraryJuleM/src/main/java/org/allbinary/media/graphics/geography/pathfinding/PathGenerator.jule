@@ -18,11 +18,11 @@ let mut PathGenerator__sinit: i64 = i64(0)
 let mut PathGenerator__sv_SINGLETON: i64 = i64(0)
 fn PathGenerator__sget_SINGLETON(): i64 {
     PathGenerator__clinit()
-    return PathGenerator__sv_SINGLETON
+    return jr_rd(PathGenerator__sv_SINGLETON)
 }
 fn PathGenerator__sset_SINGLETON(v: i64): i64 {
     PathGenerator__clinit()
-    PathGenerator__sv_SINGLETON = v
+    PathGenerator__sv_SINGLETON = jr_rcswap(v, PathGenerator__sv_SINGLETON)
     return v
 }
 fn PathGenerator__clinit(): i64 {
@@ -31,15 +31,16 @@ fn PathGenerator__clinit(): i64 {
     }
     PathGenerator__sinit = 1
     Object__clinit()
-    PathGenerator__sv_SINGLETON = PathGenerator__new_0()
+    PathGenerator__sv_SINGLETON = jr_rcswap(PathGenerator__new_0(), PathGenerator__sv_SINGLETON)
     return 0
 }
 fn PathGenerator__initFields(this: i64): i64 {
     return 0
 }
 fn PathGenerator__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PathGenerator__clinit()
-        return PathGenerator__sget_SINGLETON()
+        return jr_fret(PathGenerator__sget_SINGLETON())
 }
 fn PathGenerator__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,13 +61,15 @@ fn PathGenerator__new_0(): i64 {
     return this
 }
 fn PathGenerator__m_init_2__pOI__xAny_int(this: i64, p_geographicMapInterface: i64, p_totalPaths: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_totalPaths := i64(p_totalPaths)
     _ = l_totalPaths
-    return 0
+    return jr_fretP(0)
 }
 fn PathGenerator__m_getInstanceNoCache_3__pOOI__xBasicGeographicMap_PathFindingInfo_int(this: i64, p_geographicMapInterface: i64, p_pathFindingInfo: i64, p_totalPaths: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_pathFindingInfo := i64(p_pathFindingInfo)
@@ -76,11 +79,12 @@ fn PathGenerator__m_getInstanceNoCache_3__pOOI__xBasicGeographicMap_PathFindingI
         mut l_geographicMapCellPositionBasicArrayList := i64(jm_create_3__hOOI__xBasicGeographicMap_PathFindingInfo_int(this, l_geographicMapInterface, l_pathFindingInfo, l_totalPaths))
         _ = l_geographicMapCellPositionBasicArrayList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_geographicMapCellPositionBasicArrayList
+        return jr_fret(l_geographicMapCellPositionBasicArrayList)
 }
 fn PathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMapCellHistory_PathFindingInfo_int(this: i64, p_geographicMapInterface: i64, p_geographicMapCellHistory: i64, p_pathFindingInfo: i64, p_totalPaths: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_geographicMapCellHistory := i64(p_geographicMapCellHistory)
@@ -91,11 +95,12 @@ fn PathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMapCellHi
     _ = l_totalPaths
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathGenerator__m_create_3__pOOI__xBasicGeographicMap_PathFindingInfo_int(this: i64, p_geographicMapInterface: i64, p_pathFindingInfo: i64, p_totalPaths: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_pathFindingInfo := i64(p_pathFindingInfo)
@@ -105,26 +110,27 @@ fn PathGenerator__m_create_3__pOOI__xBasicGeographicMap_PathFindingInfo_int(this
         mut l_startPathFindingNodeList := i64(jm_getStartPathFindingNodeList_0(l_pathFindingInfo))
         _ = l_startPathFindingNodeList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_endPathFindingNodeList := i64(jm_getEndPathFindingNodeList_0(l_pathFindingInfo))
         _ = l_endPathFindingNodeList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicPathFinderInterface := i64(jm_getPathFinder_0(l_pathFindingInfo))
         _ = l_geographicPathFinderInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicMapCellPositionBasicArrayList := i64(jm_searchTotalPath_3__hOOI__xBasicArrayList_BasicArrayList_int(l_geographicPathFinderInterface, l_startPathFindingNodeList, l_endPathFindingNodeList, l_totalPaths))
         _ = l_geographicMapCellPositionBasicArrayList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_geographicMapCellPositionBasicArrayList
+        return jr_fret(l_geographicMapCellPositionBasicArrayList)
 }
 fn PathGenerator__m_createN_4__pOOIO__xBasicGeographicMap_PathFindingInfo_int_MultipassState(this: i64, p_geographicMapInterface: i64, p_pathFindingInfo: i64, p_totalPaths: i64, p_multipassState: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_pathFindingInfo := i64(p_pathFindingInfo)
@@ -136,34 +142,35 @@ fn PathGenerator__m_createN_4__pOOIO__xBasicGeographicMap_PathFindingInfo_int_Mu
         mut l_startPathFindingNodeList := i64(jm_getStartPathFindingNodeList_0(l_pathFindingInfo))
         _ = l_startPathFindingNodeList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_endPathFindingNodeList := i64(jm_getEndPathFindingNodeList_0(l_pathFindingInfo))
         _ = l_endPathFindingNodeList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicPathFinderInterface := i64(jm_getPathFinder_0(l_pathFindingInfo))
         _ = l_geographicPathFinderInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicMapCellPositionBasicArrayList := i64(jm_searchTotalPathN_4__hOOIO__xBasicArrayList_BasicArrayList_int_MultipassState(l_geographicPathFinderInterface, l_startPathFindingNodeList, l_endPathFindingNodeList, l_totalPaths, l_multipassState))
         _ = l_geographicMapCellPositionBasicArrayList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_geographicMapCellPositionBasicArrayList
+        return jr_fret(l_geographicMapCellPositionBasicArrayList)
 }
 fn PathGenerator__m_isValid_2__pOO__xBasicArrayList_GeographicMapCellHistory(this: i64, p_pathList: i64, p_geographicMapCellHistory: i64): i64 {
+    jr_fenterP(0)
     mut l_pathList := i64(p_pathList)
     _ = l_pathList
     mut l_geographicMapCellHistory := i64(p_geographicMapCellHistory)
     _ = l_geographicMapCellHistory
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

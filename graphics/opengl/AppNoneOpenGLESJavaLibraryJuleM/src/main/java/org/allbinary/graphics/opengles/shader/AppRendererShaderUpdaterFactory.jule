@@ -19,11 +19,11 @@ let mut AppRendererShaderUpdaterFactory__sinit: i64 = i64(0)
 let mut AppRendererShaderUpdaterFactory__sv_instanceC: i64 = i64(0)
 fn AppRendererShaderUpdaterFactory__sget_instanceC(): i64 {
     AppRendererShaderUpdaterFactory__clinit()
-    return AppRendererShaderUpdaterFactory__sv_instanceC
+    return jr_rd(AppRendererShaderUpdaterFactory__sv_instanceC)
 }
 fn AppRendererShaderUpdaterFactory__sset_instanceC(v: i64): i64 {
     AppRendererShaderUpdaterFactory__clinit()
-    AppRendererShaderUpdaterFactory__sv_instanceC = v
+    AppRendererShaderUpdaterFactory__sv_instanceC = jr_rcswap(v, AppRendererShaderUpdaterFactory__sv_instanceC)
     return v
 }
 fn AppRendererShaderUpdaterFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AppRendererShaderUpdaterFactory__clinit(): i64 {
     }
     AppRendererShaderUpdaterFactory__sinit = 1
     ShaderUpdater__clinit()
-    AppRendererShaderUpdaterFactory__sv_instanceC = AppRendererShaderUpdaterFactory__new_0()
+    AppRendererShaderUpdaterFactory__sv_instanceC = jr_rcswap(AppRendererShaderUpdaterFactory__new_0(), AppRendererShaderUpdaterFactory__sv_instanceC)
     return 0
 }
 fn AppRendererShaderUpdaterFactory__initFields(this: i64): i64 {
@@ -68,15 +68,18 @@ fn AppRendererShaderUpdaterFactory__new_0(): i64 {
     return this
 }
 fn AppRendererShaderUpdaterFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AppRendererShaderUpdaterFactory__clinit()
-        return AppRendererShaderUpdaterFactory__sget_instanceC()
+        return jr_fret(AppRendererShaderUpdaterFactory__sget_instanceC())
 }
 fn AppRendererShaderUpdaterFactory__m_getTestShaders_0(this: i64): i64 {
-        return AppRendererShaderUpdaterFactory__uget_shaderOpenGLProcessorArray(this)
+    jr_fenter(0)
+        return jr_fret(AppRendererShaderUpdaterFactory__uget_shaderOpenGLProcessorArray(this))
 }
 fn AppRendererShaderUpdaterFactory__m_setShaderComposite_1__pO__xAny(this: i64, p_object3d: i64): i64 {
+    jr_fenterP(0)
     mut l_object3d := i64(p_object3d)
     _ = l_object3d
-    return 0
+    return jr_fretP(0)
 }
 

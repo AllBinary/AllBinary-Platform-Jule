@@ -19,11 +19,11 @@ let mut AbFile__sinit: i64 = i64(0)
 let mut AbFile__sv_NULL_FILE: i64 = i64(0)
 fn AbFile__sget_NULL_FILE(): i64 {
     AbFile__clinit()
-    return AbFile__sv_NULL_FILE
+    return jr_rd(AbFile__sv_NULL_FILE)
 }
 fn AbFile__sset_NULL_FILE(v: i64): i64 {
     AbFile__clinit()
-    AbFile__sv_NULL_FILE = v
+    AbFile__sv_NULL_FILE = jr_rcswap(v, AbFile__sv_NULL_FILE)
     return v
 }
 fn AbFile__clinit(): i64 {
@@ -32,45 +32,50 @@ fn AbFile__clinit(): i64 {
     }
     AbFile__sinit = 1
     Object__clinit()
-    AbFile__sv_NULL_FILE = AbFile__s_createAbFileFromRawPath_1__hS(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    AbFile__sv_NULL_FILE = jr_rcswap(AbFile__s_createAbFileFromRawPath_1__hS(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), AbFile__sv_NULL_FILE)
     return 0
 }
 fn AbFile__initFields(this: i64): i64 {
     return 0
 }
 fn AbFile__s_createAbFileWithChild_2__pOS(p_file: i64, p_childPathName: i64): i64 {
+    jr_fenter(0)
     AbFile__clinit()
     mut l_file := i64(p_file)
     _ = l_file
     mut l_childPathName := i64(p_childPathName)
     _ = l_childPathName
-        return AbFile__new_1(File__new_2(jm_getFile_0(l_file), l_childPathName))
+        return jr_fret(AbFile__new_1(File__new_2(jm_getFile_0(l_file), l_childPathName)))
 }
 fn AbFile__s_createAbFile_1__pS(p_filePath: i64): i64 {
+    jr_fenter(0)
     AbFile__clinit()
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
-        return AbFile__new_1(File__new_1(jm_toFileSystemString_0(AbPath__new_2(l_filePath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))))
+        return jr_fret(AbFile__new_1(File__new_1(jm_toFileSystemString_0(AbPath__new_2(l_filePath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))))))
 }
 fn AbFile__s_createAbFilePathAndName_2__pSS(p_filePath: i64, p_fileName: i64): i64 {
+    jr_fenter(0)
     AbFile__clinit()
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
     mut l_fileName := i64(p_fileName)
     _ = l_fileName
-        return AbFile__new_1(File__new_2(jm_toFileSystemString_0(AbPath__new_2(l_filePath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))), l_fileName))
+        return jr_fret(AbFile__new_1(File__new_2(jm_toFileSystemString_0(AbPath__new_2(l_filePath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))), l_fileName)))
 }
 fn AbFile__s_createAbFileFromAbPath_1__pO(p_abPath: i64): i64 {
+    jr_fenter(0)
     AbFile__clinit()
     mut l_abPath := i64(p_abPath)
     _ = l_abPath
-        return AbFile__new_1(File__new_1(jm_toFileSystemString_0(l_abPath)))
+        return jr_fret(AbFile__new_1(File__new_1(jm_toFileSystemString_0(l_abPath))))
 }
 fn AbFile__s_createAbFileFromRawPath_1__pS(p_filePath: i64): i64 {
+    jr_fenter(0)
     AbFile__clinit()
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
-        return AbFile__new_1(File__new_1(l_filePath))
+        return jr_fret(AbFile__new_1(File__new_1(l_filePath)))
 }
 fn AbFile__init_1(this: i64, p_file: i64): i64 {
     mut l_file := i64(p_file)
@@ -94,177 +99,223 @@ fn AbFile__new_1(p_file: i64): i64 {
     return this
 }
 fn AbFile__m_getFile_0(this: i64): i64 {
-        return AbFile__uget_file(this)
+    jr_fenter(0)
+        return jr_fret(AbFile__uget_file(this))
 }
 fn AbFile__m_getName_0(this: i64): i64 {
-        return jm_getName_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_getName_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getParent_0(this: i64): i64 {
-        return jm_getParent_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_getParent_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getParentFile_0(this: i64): i64 {
-        return jm_getParentFile_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_getParentFile_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getPath_0(this: i64): i64 {
-        return jm_getPath_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_getPath_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_isAbsolute_0(this: i64): i64 {
-        return jm_isAbsolute_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_isAbsolute_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getAbsolutePath_0(this: i64): i64 {
-        return jm_getAbsolutePath_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_getAbsolutePath_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getAbsoluteFile_0(this: i64): i64 {
-        return jm_getAbsoluteFile_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_getAbsoluteFile_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getCanonicalPath_0(this: i64): i64 {
-        return jm_getCanonicalPath_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_getCanonicalPath_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getCanonicalFile_0(this: i64): i64 {
-        return jm_getCanonicalFile_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_getCanonicalFile_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_toURI_0(this: i64): i64 {
-        return jm_toURI_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_toURI_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_canRead_0(this: i64): i64 {
-        return jm_canRead_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_canRead_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_canWrite_0(this: i64): i64 {
-        return jm_canWrite_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_canWrite_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_exists_0(this: i64): i64 {
-        return jm_exists_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_exists_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_isDirectory_0(this: i64): i64 {
-        return jm_isDirectory_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_isDirectory_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_isFile_0(this: i64): i64 {
-        return jm_isFile_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_isFile_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_isHidden_0(this: i64): i64 {
-        return jm_isHidden_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_isHidden_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_lastModified_0(this: i64): i64 {
-        return jm_lastModified_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_lastModified_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_length_0(this: i64): i64 {
-        return jm_length_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_length_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_createNewFile_0(this: i64): i64 {
-        return jm_createNewFile_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_createNewFile_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_delete_0(this: i64): i64 {
-        return jm_delete_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_delete_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_deleteOnExit_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_deleteOnExit_0(AbFile__uget_file(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbFile__m_list_0(this: i64): i64 {
-        return jm_list_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_list_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_listWithFilter_1__pO__xFilenameFilter(this: i64, p_filter: i64): i64 {
+    jr_fenter(0)
     mut l_filter := i64(p_filter)
     _ = l_filter
-        return jm_list_1__hO__xFilenameFilter(AbFile__uget_file(this), l_filter)
+        return jr_fret(jm_list_1__hO__xFilenameFilter(AbFile__uget_file(this), l_filter))
 }
 fn AbFile__m_listFiles_0(this: i64): i64 {
-        return jm_listFiles_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_listFiles_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter(this: i64, p_filter: i64): i64 {
+    jr_fenter(0)
     mut l_filter := i64(p_filter)
     _ = l_filter
-        return jm_listFiles_1__hO__xFilenameFilter(AbFile__uget_file(this), l_filter)
+        return jr_fret(jm_listFiles_1__hO__xFilenameFilter(AbFile__uget_file(this), l_filter))
 }
 fn AbFile__m_listFilesFileFilter_1__pO__xFileFilter(this: i64, p_filter: i64): i64 {
+    jr_fenter(0)
     mut l_filter := i64(p_filter)
     _ = l_filter
-        return jm_listFiles_1__hO__xFileFilter(AbFile__uget_file(this), l_filter)
+        return jr_fret(jm_listFiles_1__hO__xFileFilter(AbFile__uget_file(this), l_filter))
 }
 fn AbFile__m_mkdir_0(this: i64): i64 {
-        return jm_mkdir_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_mkdir_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_mkdirs_0(this: i64): i64 {
-        return jm_mkdirs_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_mkdirs_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_renameTo_1__pO__xAbFile(this: i64, p_dest: i64): i64 {
+    jr_fenterP(0)
     mut l_dest := i64(p_dest)
     _ = l_dest
-        return jm_renameTo_1__hO(AbFile__uget_file(this), jm_getFile_0(l_dest))
+        return jr_fretP(jm_renameTo_1__hO(AbFile__uget_file(this), jm_getFile_0(l_dest)))
 }
 fn AbFile__m_setLastModified_1__pL(this: i64, p_time: i64): i64 {
+    jr_fenterP(0)
     mut l_time := i64(p_time)
     _ = l_time
-        return jm_setLastModified_1__hL(AbFile__uget_file(this), l_time)
+        return jr_fretP(jm_setLastModified_1__hL(AbFile__uget_file(this), l_time))
 }
 fn AbFile__m_setReadOnly_0(this: i64): i64 {
-        return jm_setReadOnly_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_setReadOnly_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_setWritable_2__pZZ(this: i64, p_writable: i64, p_ownerOnly: i64): i64 {
+    jr_fenterP(0)
     mut l_writable := i64(p_writable)
     _ = l_writable
     mut l_ownerOnly := i64(p_ownerOnly)
     _ = l_ownerOnly
-        return jm_setExecutable_2__hZZ(AbFile__uget_file(this), l_writable, l_ownerOnly)
+        return jr_fretP(jm_setExecutable_2__hZZ(AbFile__uget_file(this), l_writable, l_ownerOnly))
 }
 fn AbFile__m_setWritable_1__pZ(this: i64, p_writable: i64): i64 {
+    jr_fenterP(0)
     mut l_writable := i64(p_writable)
     _ = l_writable
-        return jm_setWritable_1__hZ(AbFile__uget_file(this), l_writable)
+        return jr_fretP(jm_setWritable_1__hZ(AbFile__uget_file(this), l_writable))
 }
 fn AbFile__m_setReadable_2__pZZ(this: i64, p_readable: i64, p_ownerOnly: i64): i64 {
+    jr_fenterP(0)
     mut l_readable := i64(p_readable)
     _ = l_readable
     mut l_ownerOnly := i64(p_ownerOnly)
     _ = l_ownerOnly
-        return jm_setReadable_2__hZZ(AbFile__uget_file(this), l_readable, l_ownerOnly)
+        return jr_fretP(jm_setReadable_2__hZZ(AbFile__uget_file(this), l_readable, l_ownerOnly))
 }
 fn AbFile__m_setReadable_1__pZ(this: i64, p_readable: i64): i64 {
+    jr_fenterP(0)
     mut l_readable := i64(p_readable)
     _ = l_readable
-        return jm_setReadable_1__hZ(AbFile__uget_file(this), l_readable)
+        return jr_fretP(jm_setReadable_1__hZ(AbFile__uget_file(this), l_readable))
 }
 fn AbFile__m_setExecutable_2__pZZ(this: i64, p_executable: i64, p_ownerOnly: i64): i64 {
+    jr_fenterP(0)
     mut l_executable := i64(p_executable)
     _ = l_executable
     mut l_ownerOnly := i64(p_ownerOnly)
     _ = l_ownerOnly
-        return jm_setExecutable_2__hZZ(AbFile__uget_file(this), l_executable, l_ownerOnly)
+        return jr_fretP(jm_setExecutable_2__hZZ(AbFile__uget_file(this), l_executable, l_ownerOnly))
 }
 fn AbFile__m_setExecutable_1__pZ(this: i64, p_executable: i64): i64 {
+    jr_fenterP(0)
     mut l_executable := i64(p_executable)
     _ = l_executable
-        return jm_setExecutable_1__hZ(AbFile__uget_file(this), l_executable)
+        return jr_fretP(jm_setExecutable_1__hZ(AbFile__uget_file(this), l_executable))
 }
 fn AbFile__m_canExecute_0(this: i64): i64 {
-        return jm_canExecute_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_canExecute_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getTotalSpace_0(this: i64): i64 {
-        return jm_getTotalSpace_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getTotalSpace_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getFreeSpace_0(this: i64): i64 {
-        return jm_getFreeSpace_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getFreeSpace_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_getUsableSpace_0(this: i64): i64 {
-        return jm_getUsableSpace_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getUsableSpace_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_compareTo_1__pO__xFile(this: i64, p_pathname: i64): i64 {
+    jr_fenterP(0)
     mut l_pathname := i64(p_pathname)
     _ = l_pathname
-        return jm_compareTo_1__hO__xFile(AbFile__uget_file(this), l_pathname)
+        return jr_fretP(jm_compareTo_1__hO__xFile(AbFile__uget_file(this), l_pathname))
 }
 fn AbFile__m_equals_1__pO__xAny(this: i64, p_obj: i64): i64 {
+    jr_fenterP(0)
     mut l_obj := i64(p_obj)
     _ = l_obj
-        return jm_equalsNotstring_2__hOO(TsUtil__s_getInstance_0(), AbFile__uget_file(this), l_obj)
+        return jr_fretP(jm_equalsNotstring_2__hOO(TsUtil__s_getInstance_0(), AbFile__uget_file(this), l_obj))
 }
 fn AbFile__m_hashCode_0(this: i64): i64 {
-        return jm_hashCode_0(AbFile__uget_file(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_hashCode_0(AbFile__uget_file(this)))
 }
 fn AbFile__m_toString_0(this: i64): i64 {
-        return jm_toString_0(AbFile__uget_file(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(AbFile__uget_file(this)))
 }
 

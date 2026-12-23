@@ -18,11 +18,11 @@ let mut NullLocationPaintable__sinit: i64 = i64(0)
 let mut NullLocationPaintable__sv_instanceC: i64 = i64(0)
 fn NullLocationPaintable__sget_instanceC(): i64 {
     NullLocationPaintable__clinit()
-    return NullLocationPaintable__sv_instanceC
+    return jr_rd(NullLocationPaintable__sv_instanceC)
 }
 fn NullLocationPaintable__sset_instanceC(v: i64): i64 {
     NullLocationPaintable__clinit()
-    NullLocationPaintable__sv_instanceC = v
+    NullLocationPaintable__sv_instanceC = jr_rcswap(v, NullLocationPaintable__sv_instanceC)
     return v
 }
 fn NullLocationPaintable__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullLocationPaintable__clinit(): i64 {
     }
     NullLocationPaintable__sinit = 1
     LocationPaintable__clinit()
-    NullLocationPaintable__sv_instanceC = NullLocationPaintable__new_0()
+    NullLocationPaintable__sv_instanceC = jr_rcswap(NullLocationPaintable__new_0(), NullLocationPaintable__sv_instanceC)
     return 0
 }
 fn NullLocationPaintable__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn NullLocationPaintable__new_0(): i64 {
     return this
 }
 fn NullLocationPaintable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullLocationPaintable__clinit()
-        return NullLocationPaintable__sget_instanceC()
+        return jr_fret(NullLocationPaintable__sget_instanceC())
 }
 

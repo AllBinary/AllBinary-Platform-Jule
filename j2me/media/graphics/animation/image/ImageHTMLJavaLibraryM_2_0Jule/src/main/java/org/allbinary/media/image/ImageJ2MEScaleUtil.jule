@@ -19,11 +19,11 @@ let mut ImageJ2MEScaleUtil__sinit: i64 = i64(0)
 let mut ImageJ2MEScaleUtil__sv_instance: i64 = i64(0)
 fn ImageJ2MEScaleUtil__sget_instance(): i64 {
     ImageJ2MEScaleUtil__clinit()
-    return ImageJ2MEScaleUtil__sv_instance
+    return jr_rd(ImageJ2MEScaleUtil__sv_instance)
 }
 fn ImageJ2MEScaleUtil__sset_instance(v: i64): i64 {
     ImageJ2MEScaleUtil__clinit()
-    ImageJ2MEScaleUtil__sv_instance = v
+    ImageJ2MEScaleUtil__sv_instance = jr_rcswap(v, ImageJ2MEScaleUtil__sv_instance)
     return v
 }
 fn ImageJ2MEScaleUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ImageJ2MEScaleUtil__clinit(): i64 {
     }
     ImageJ2MEScaleUtil__sinit = 1
     Object__clinit()
-    ImageJ2MEScaleUtil__sv_instance = ImageJ2MEScaleUtil__new_0()
+    ImageJ2MEScaleUtil__sv_instance = jr_rcswap(ImageJ2MEScaleUtil__new_0(), ImageJ2MEScaleUtil__sv_instance)
     return 0
 }
 fn ImageJ2MEScaleUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn ImageJ2MEScaleUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ImageJ2MEScaleUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageJ2MEScaleUtil__clinit()
-        return ImageJ2MEScaleUtil__sget_instance()
+        return jr_fret(ImageJ2MEScaleUtil__sget_instance())
 }
 fn ImageJ2MEScaleUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn ImageJ2MEScaleUtil__new_0(): i64 {
     return this
 }
 fn ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(this: i64, p_images: i64, p_width: i64, p_height: i64): i64 {
+    jr_fenter(0)
     mut l_images := i64(p_images)
     _ = l_images
     mut l_width := i64(p_width)
@@ -74,7 +76,7 @@ fn ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(this: i64, p_images
         mut l_scaledImages := i64(jr_newArray(jr_alen(l_images)))
         _ = l_scaledImages
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(jr_alen(l_images))
@@ -93,11 +95,12 @@ _ = jfirst_N72152
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledImages
+        return jr_fret(l_scaledImages)
 }
 fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: i64, p_image: i64, p_width: i64, p_height: i64): i64 {
+    jr_fenter(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_width := i64(p_width)
@@ -111,40 +114,40 @@ fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: i64, p_image: i64, 
             _ = l_originalHTMLImage
             l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             mut l_originalHTMLImage := i64(l_image)
             _ = l_originalHTMLImage
             l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_scaledImage := i64(Image__s_createImageWH_2__hII(l_width, l_height))
         _ = l_scaledImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_htmlImage := i64(l_scaledImage)
         _ = l_htmlImage
         mut l_scaledPlayNImage := i64(jm_getImage_0(l_htmlImage))
         _ = l_scaledPlayNImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_canvas := i64(jm_get_1__hO__xHtmlImage((jm_graphics_0(PlayN__s_getInstance_0())), l_scaledPlayNImage))
         _ = l_canvas
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_drawScale_9__hOIIIIIIII__xCoreImage_int_int_int_int_int_int_int_int(l_canvas, l_originalPlayNImage, 0, 0, jm_getWidth_0(l_scaledImage), jm_getHeight_0(l_scaledImage), 0, 0, jm_getWidth_0(l_image), jm_getHeight_0(l_image))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledImage
+        return jr_fret(l_scaledImage)
 }
 

@@ -49,28 +49,29 @@ fn DemoCanvasBasicStartInputProcessor__new_2(p_gameKeyEventList: i64, p_gameCanv
     return this
 }
 fn DemoCanvasBasicStartInputProcessor__m_processInputList_0(this: i64): i64 {
+    jr_fenterP(1)
         mut l_list := i64(jm_getGameKeyEventList_0(this))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameKeyEvent := i64(0)
         _ = l_gameKeyEvent
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76844 := true
-_ = jfirst_N76844
+            mut jfirst_N76845 := true
+_ = jfirst_N76845
             for {
-                if (!jfirst_N76844) {
+                if (!jfirst_N76845) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76844 = false
+                jfirst_N76845 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -78,19 +79,19 @@ _ = jfirst_N76844
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(DemoCanvasBasicStartInputProcessor__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Start GameKey: ")), jm_toString_1__hO__xGameKeyEvent(StringUtil__s_getInstance_0(), l_gameKeyEvent))), this, jgetf_PROCESS_INPUT(GameInputStrings__s_getInstance_0()))
+            jm_putF_3__hSOS(DemoCanvasBasicStartInputProcessor__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Start GameKey: ")), jm_toString_1__hO__xGameKeyEvent(StringUtil__s_getInstance_0(), l_gameKeyEvent))), this, jgetf_PROCESS_INPUT(GameInputStrings__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_commandAction_2__hUU(jm_getCustomCommandListener_0(jm_getCanvas_0(this)), jgetf_START_COMMAND(GameCommandsFactory__s_getInstance_0()), NullCanvas__sget_NULL_CANVAS())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_size
+        return jr_fretP(l_size)
 }
 

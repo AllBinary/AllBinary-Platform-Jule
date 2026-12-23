@@ -15,6 +15,7 @@
 
 // jclass SimpleTextPaintable extends Paintable implements UpdateMyFontInterface
 // jfield SimpleTextPaintable displayInfoSingleton updateMyFontProcessor myFontProcessor text basicColor topScoresWidth fontHeight anchor
+// jprim SimpleTextPaintable topScoresWidth fontHeight anchor
 let mut SimpleTextPaintable__sinit: i64 = i64(0)
 fn SimpleTextPaintable__clinit(): i64 {
     if (SimpleTextPaintable__sinit != 0) {
@@ -76,66 +77,72 @@ fn SimpleTextPaintable__new_2(p_text: i64, p_basicColor: i64): i64 {
     return this
 }
 fn SimpleTextPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         SimpleTextPaintable__uset_topScoresWidth(this, (jishr(jm_stringWidth_1__hS(l_font, SimpleTextPaintable__uget_text(this)), 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         SimpleTextPaintable__uset_fontHeight(this, jm_getHeight_0(l_font))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         SimpleTextPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SimpleTextPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(SimpleTextPaintable__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_width := i64(jr_aget(jm_getLast_0(SimpleTextPaintable__uget_displayInfoSingleton(this)), jgetf_WIDTH(SimpleTextPaintable__uget_displayInfoSingleton(this))))
         _ = l_width
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setColor_1__hI(l_graphics, jm_intValue_0(jm_getBasicColorP_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, SimpleTextPaintable__uget_text(this), ji((jishr(l_width, 1)) - SimpleTextPaintable__uget_topScoresWidth(this)), SimpleTextPaintable__uget_fontHeight(this), SimpleTextPaintable__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SimpleTextPaintable__m_setBasicColorP_1__pO__xBasicColor(this: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
         SimpleTextPaintable__uset_basicColor(this, l_basicColor)
-    return 0
+    return jr_fretP(0)
 }
 fn SimpleTextPaintable__m_getBasicColorP_0(this: i64): i64 {
-        return SimpleTextPaintable__uget_basicColor(this)
+    jr_fenter(0)
+        return jr_fret(SimpleTextPaintable__uget_basicColor(this))
 }
 fn SimpleTextPaintable__m_setText_1__pS(this: i64, p_text: i64): i64 {
+    jr_fenterP(0)
     mut l_text := i64(p_text)
     _ = l_text
         SimpleTextPaintable__uset_text(this, l_text)
         SimpleTextPaintable__uset_myFontProcessor(this, SimpleTextPaintable__uget_updateMyFontProcessor(this))
-    return 0
+    return jr_fretP(0)
 }
 fn SimpleTextPaintable__m_getText_0(this: i64): i64 {
-        return SimpleTextPaintable__uget_text(this)
+    jr_fenter(0)
+        return jr_fret(SimpleTextPaintable__uget_text(this))
 }
 

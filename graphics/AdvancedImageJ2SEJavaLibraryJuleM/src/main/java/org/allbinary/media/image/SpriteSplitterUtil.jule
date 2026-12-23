@@ -19,11 +19,11 @@ let mut SpriteSplitterUtil__sinit: i64 = i64(0)
 let mut SpriteSplitterUtil__sv_instance: i64 = i64(0)
 fn SpriteSplitterUtil__sget_instance(): i64 {
     SpriteSplitterUtil__clinit()
-    return SpriteSplitterUtil__sv_instance
+    return jr_rd(SpriteSplitterUtil__sv_instance)
 }
 fn SpriteSplitterUtil__sset_instance(v: i64): i64 {
     SpriteSplitterUtil__clinit()
-    SpriteSplitterUtil__sv_instance = v
+    SpriteSplitterUtil__sv_instance = jr_rcswap(v, SpriteSplitterUtil__sv_instance)
     return v
 }
 fn SpriteSplitterUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SpriteSplitterUtil__clinit(): i64 {
     }
     SpriteSplitterUtil__sinit = 1
     Object__clinit()
-    SpriteSplitterUtil__sv_instance = SpriteSplitterUtil__new_0()
+    SpriteSplitterUtil__sv_instance = jr_rcswap(SpriteSplitterUtil__new_0(), SpriteSplitterUtil__sv_instance)
     return 0
 }
 fn SpriteSplitterUtil__initFields(this: i64): i64 {
@@ -92,10 +92,12 @@ fn SpriteSplitterUtil__new_0(): i64 {
     return this
 }
 fn SpriteSplitterUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SpriteSplitterUtil__clinit()
-        return SpriteSplitterUtil__sget_instance()
+        return jr_fret(SpriteSplitterUtil__sget_instance())
 }
 fn SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int_int_int_int_String_ImageProcessedVisitor(this: i64, p_imageProcessorInput: i64, p_totalFrames: i64, p_totalAnimations: i64, p_widthReduction: i64, p_heightReduction: i64, p_increaseWidth: i64, p_increaseHeight: i64, p_spriteType: i64, p_visitor: i64): i64 {
+    jr_fenterP(4)
     mut l_imageProcessorInput := i64(p_imageProcessorInput)
     _ = l_imageProcessorInput
     mut l_totalFrames := i64(p_totalFrames)
@@ -121,18 +123,18 @@ fn SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int
         mut l_bufferedImageArray := i64(jm_getBufferedImageArray_0(l_imageProcessorInput))
         _ = l_bufferedImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70945 := true
-_ = jfirst_N70945
+            mut jfirst_N70946 := true
+_ = jfirst_N70946
             for {
-                if (!jfirst_N70945) {
+                if (!jfirst_N70946) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70945 = false
+                jfirst_N70946 = false
                 if (!jr_test(jb(l_index < jr_alen(l_bufferedImageArray)))) {
                     break
                 }
@@ -163,11 +165,11 @@ _ = jfirst_N70945
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(SpriteSplitterUtil__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Processing Individual Cells columns: "), jr_strOfLong(l_columns)), jr_str(" rows: ")), jr_strOfLong(l_rows)), this, jgetf_RUN(SpriteSplitterUtil__uget_commonStrings(this)))
+                jm_putF_3__hSOS(SpriteSplitterUtil__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_str("Processing Individual Cells columns: "), jr_strOfLong(l_columns), 0, 1), jr_str(" rows: "), 1, 0), jr_strOfLong(l_rows), 1, 1), this, jgetf_RUN(SpriteSplitterUtil__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(SpriteSplitterUtil__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Processing Individual Cells cellHeight: "), jr_strOfLong(l_cellHeight)), jr_str(" cellWidth: ")), jr_strOfLong(l_cellWidth)), this, jgetf_RUN(SpriteSplitterUtil__uget_commonStrings(this)))
+                jm_putF_3__hSOS(SpriteSplitterUtil__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_str("Processing Individual Cells cellHeight: "), jr_strOfLong(l_cellHeight), 0, 1), jr_str(" cellWidth: "), 1, 0), jr_strOfLong(l_cellWidth), 1, 1), this, jgetf_RUN(SpriteSplitterUtil__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -185,13 +187,13 @@ _ = jfirst_N70945
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N74102 := true
-_ = jfirst_N74102
+                    mut jfirst_N74111 := true
+_ = jfirst_N74111
                     for {
-                        if (!jfirst_N74102) {
+                        if (!jfirst_N74111) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N74102 = false
+                        jfirst_N74111 = false
                         if (!jr_test(jb(l_index2 < l_rows))) {
                             break
                         }
@@ -199,13 +201,13 @@ _ = jfirst_N74102
                     {
                         mut l_index3 := i64(0)
                     _ = l_index3
-                        mut jfirst_N74153 := true
-_ = jfirst_N74153
+                        mut jfirst_N74162 := true
+_ = jfirst_N74162
                         for {
-                            if (!jfirst_N74153) {
+                            if (!jfirst_N74162) {
                                 l_index3 = ji(l_index3 + 1)
                             }
-                            jfirst_N74153 = false
+                            jfirst_N74162 = false
                             if (!jr_test(jb(l_index3 < l_columns))) {
                                 break
                             }
@@ -220,7 +222,7 @@ _ = jfirst_N74153
     break
     }
                         }
-                        l_nameEnding = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(StringMaker__new_0(), l_index2), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), l_index3))
+                        l_nameEnding = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jr_hold(2, StringMaker__new_0()), l_index2), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), l_index3))
                         if (jexc != 0) {
     break
     }
@@ -267,13 +269,13 @@ _ = jfirst_N74153
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N75327 := true
-_ = jfirst_N75327
+                    mut jfirst_N75340 := true
+_ = jfirst_N75340
                     for {
-                        if (!jfirst_N75327) {
+                        if (!jfirst_N75340) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N75327 = false
+                        jfirst_N75340 = false
                         if (!jr_test(jb(l_index2 < l_rows))) {
                             break
                         }
@@ -286,13 +288,13 @@ _ = jfirst_N75327
                     {
                         mut l_index3 := i64(0)
                     _ = l_index3
-                        mut jfirst_N75446 := true
-_ = jfirst_N75446
+                        mut jfirst_N75459 := true
+_ = jfirst_N75459
                         for {
-                            if (!jfirst_N75446) {
+                            if (!jfirst_N75459) {
                                 l_index3 = ji(l_index3 + 1)
                             }
-                            jfirst_N75446 = false
+                            jfirst_N75459 = false
                             if (!jr_test(jb(l_index3 < l_columns))) {
                                 break
                             }
@@ -300,7 +302,7 @@ _ = jfirst_N75446
                         if (jexc != 0) {
     break
     }
-                        l_nameEnding = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(StringMaker__new_0(), l_index2), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), 1), SpriteSplitterUtil__uget__ROW(this)))
+                        l_nameEnding = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jr_hold(3, StringMaker__new_0()), l_index2), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), 1), SpriteSplitterUtil__uget__ROW(this)))
                         if (jexc != 0) {
     break
     }
@@ -358,13 +360,13 @@ _ = jfirst_N75446
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N71576 := true
-_ = jfirst_N71576
+                    mut jfirst_N71577 := true
+_ = jfirst_N71577
                     for {
-                        if (!jfirst_N71576) {
+                        if (!jfirst_N71577) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N71576 = false
+                        jfirst_N71577 = false
                         if (!jr_test(jb(l_index2 < l_rows))) {
                             break
                         }
@@ -372,13 +374,13 @@ _ = jfirst_N71576
                     {
                         mut l_index3 := i64(0)
                     _ = l_index3
-                        mut jfirst_N71627 := true
-_ = jfirst_N71627
+                        mut jfirst_N71628 := true
+_ = jfirst_N71628
                         for {
-                            if (!jfirst_N71627) {
+                            if (!jfirst_N71628) {
                                 l_index3 = ji(l_index3 + 1)
                             }
-                            jfirst_N71627 = false
+                            jfirst_N71628 = false
                             if (!jr_test(jb(l_index3 < l_columns))) {
                                 break
                             }
@@ -393,7 +395,7 @@ _ = jfirst_N71627
     break
     }
                         }
-                        l_nameEnding = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings(this)), l_index2)), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), l_index3))
+                        l_nameEnding = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings(this)), l_index2)), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), l_index3))
                         if (jexc != 0) {
     break
     }
@@ -440,13 +442,13 @@ _ = jfirst_N71627
                 {
                     mut l_index2 := i64(0)
                 _ = l_index2
-                    mut jfirst_N72882 := true
-_ = jfirst_N72882
+                    mut jfirst_N72887 := true
+_ = jfirst_N72887
                     for {
-                        if (!jfirst_N72882) {
+                        if (!jfirst_N72887) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N72882 = false
+                        jfirst_N72887 = false
                         if (!jr_test(jb(l_index2 < l_rows))) {
                             break
                         }
@@ -459,13 +461,13 @@ _ = jfirst_N72882
                     {
                         mut l_index3 := i64(0)
                     _ = l_index3
-                        mut jfirst_N73001 := true
-_ = jfirst_N73001
+                        mut jfirst_N73006 := true
+_ = jfirst_N73006
                         for {
-                            if (!jfirst_N73001) {
+                            if (!jfirst_N73006) {
                                 l_index3 = ji(l_index3 + 1)
                             }
-                            jfirst_N73001 = false
+                            jfirst_N73006 = false
                             if (!jr_test(jb(l_index3 < l_columns))) {
                                 break
                             }
@@ -473,7 +475,7 @@ _ = jfirst_N73001
                         if (jexc != 0) {
     break
     }
-                        l_nameEnding = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings(this)), l_index2)), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), 1), SpriteSplitterUtil__uget__ROW(this)))
+                        l_nameEnding = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings(this)), l_index2)), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps(this))), 1), SpriteSplitterUtil__uget__ROW(this)))
                         if (jexc != 0) {
     break
     }
@@ -503,8 +505,8 @@ _ = jfirst_N73001
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

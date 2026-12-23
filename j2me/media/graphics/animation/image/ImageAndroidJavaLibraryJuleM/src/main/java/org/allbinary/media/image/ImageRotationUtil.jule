@@ -15,15 +15,16 @@
 
 // jclass ImageRotationUtil extends Object
 // jfield ImageRotationUtil matrix anchor
+// jprim ImageRotationUtil anchor
 let mut ImageRotationUtil__sinit: i64 = i64(0)
 let mut ImageRotationUtil__sv_instance: i64 = i64(0)
 fn ImageRotationUtil__sget_instance(): i64 {
     ImageRotationUtil__clinit()
-    return ImageRotationUtil__sv_instance
+    return jr_rd(ImageRotationUtil__sv_instance)
 }
 fn ImageRotationUtil__sset_instance(v: i64): i64 {
     ImageRotationUtil__clinit()
-    ImageRotationUtil__sv_instance = v
+    ImageRotationUtil__sv_instance = jr_rcswap(v, ImageRotationUtil__sv_instance)
     return v
 }
 fn ImageRotationUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn ImageRotationUtil__clinit(): i64 {
     }
     ImageRotationUtil__sinit = 1
     Object__clinit()
-    ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+    ImageRotationUtil__sv_instance = jr_rcswap(ImageRotationUtil__new_0(), ImageRotationUtil__sv_instance)
     return 0
 }
 fn ImageRotationUtil__initFields(this: i64): i64 {
@@ -47,8 +48,9 @@ fn ImageRotationUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ImageRotationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageRotationUtil__clinit()
-        return ImageRotationUtil__sget_instance()
+        return jr_fret(ImageRotationUtil__sget_instance())
 }
 fn ImageRotationUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +71,7 @@ fn ImageRotationUtil__new_0(): i64 {
     return this
 }
 fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_originalImage: i64, p_rotationInDegrees: i64): i64 {
+    jr_fenter(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_rotationInDegrees := i64(p_rotationInDegrees)
@@ -76,51 +79,51 @@ fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_origi
         mut l_image := i64(jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage)))
         _ = l_image
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isMutable_0(l_image)) {
             mut l_bitmap := i64(jm_getBitmap_0((l_image)))
             _ = l_bitmap
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_width := i64(jm_getWidth_0(l_bitmap))
             _ = l_width
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_height := i64(jm_getHeight_0(l_bitmap))
             _ = l_height
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setRotate_3__hDDD(ImageRotationUtil__uget_matrix(this), jd2f(jl2d(l_rotationInDegrees)), jd2f(jl2d((jishr(l_width, 1)))), jd2f(jl2d((jishr(l_height, 1)))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_canvas := i64(jm_getCanvas_0((l_image)))
             _ = l_canvas
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_concat_1__hO(l_canvas, ImageRotationUtil__uget_matrix(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageRotationUtil__uget_anchor(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_image
+            return jr_fret(l_image)
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

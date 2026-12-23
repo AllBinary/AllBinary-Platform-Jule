@@ -19,11 +19,11 @@ let mut BooleanUtil__sinit: i64 = i64(0)
 let mut BooleanUtil__sv_instance: i64 = i64(0)
 fn BooleanUtil__sget_instance(): i64 {
     BooleanUtil__clinit()
-    return BooleanUtil__sv_instance
+    return jr_rd(BooleanUtil__sv_instance)
 }
 fn BooleanUtil__sset_instance(v: i64): i64 {
     BooleanUtil__clinit()
-    BooleanUtil__sv_instance = v
+    BooleanUtil__sv_instance = jr_rcswap(v, BooleanUtil__sv_instance)
     return v
 }
 fn BooleanUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BooleanUtil__clinit(): i64 {
     }
     BooleanUtil__sinit = 1
     Object__clinit()
-    BooleanUtil__sv_instance = BooleanUtil__new_0()
+    BooleanUtil__sv_instance = jr_rcswap(BooleanUtil__new_0(), BooleanUtil__sv_instance)
     return 0
 }
 fn BooleanUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn BooleanUtil__initFields(this: i64): i64 {
     return 0
 }
 fn BooleanUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BooleanUtil__clinit()
-        return BooleanUtil__sget_instance()
+        return jr_fret(BooleanUtil__sget_instance())
 }
 fn BooleanUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,85 +66,88 @@ fn BooleanUtil__new_0(): i64 {
     return this
 }
 fn BooleanUtil__m_getFromString_1__pS(this: i64, p_booleanString: i64): i64 {
+    jr_fenterP(0)
     mut l_booleanString := i64(p_booleanString)
     _ = l_booleanString
         mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
         _ = l_stringValidationUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_booleanFactory := i64(BooleanFactory__s_getInstance_0())
         _ = l_booleanFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isEmpty_1__hS(l_stringValidationUtil, l_booleanString)) {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_booleanStringLowerCase := i64(jm_toLowerCase_0(l_booleanString))
         _ = l_booleanStringLowerCase
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil(this), l_booleanStringLowerCase, jgetf_TRUE_STRING(l_booleanFactory)) == 0)) {
-            return 1
+            return jr_fretP(1)
         } else if jr_test(jb(jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil(this), l_booleanStringLowerCase, jgetf_FALSE_STRING(l_booleanFactory)) == 0)) {
-            return 0
+            return jr_fretP(0)
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Invalid booleanString - Must be true or false")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BooleanUtil__m_isStringBoolean_1__pS(this: i64, p_booleanString: i64): i64 {
+    jr_fenterP(0)
     mut l_booleanString := i64(p_booleanString)
     _ = l_booleanString
         mut l_booleanFactory := i64(BooleanFactory__s_getInstance_0())
         _ = l_booleanFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_booleanStringLowerCase := i64(jm_toLowerCase_0(l_booleanString))
         _ = l_booleanStringLowerCase
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jb(jm_compareTo_1__hS(l_booleanStringLowerCase, jgetf_TRUE_STRING(l_booleanFactory)) == 0)) || jt(jb(jm_compareTo_1__hS(l_booleanStringLowerCase, jgetf_FALSE_STRING(l_booleanFactory)) == 0)))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA(this: i64, p_booleanArray: i64): i64 {
+    jr_fenter(1)
     mut l_booleanArray := i64(p_booleanArray)
     _ = l_booleanArray
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_booleanArray))
         _ = l_size
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67562 := true
-_ = jfirst_N67562
+            mut jfirst_N67565 := true
+_ = jfirst_N67565
             for {
-                if (!jfirst_N67562) {
+                if (!jfirst_N67565) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67562 = false
+                jfirst_N67565 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -154,8 +158,8 @@ _ = jfirst_N67562
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringMaker)
+        return jr_fret(jm_toString_0(l_stringMaker))
 }
 

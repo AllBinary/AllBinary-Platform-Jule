@@ -19,11 +19,11 @@ let mut PointFactory__sinit: i64 = i64(0)
 let mut PointFactory__sv_instance: i64 = i64(0)
 fn PointFactory__sget_instance(): i64 {
     PointFactory__clinit()
-    return PointFactory__sv_instance
+    return jr_rd(PointFactory__sv_instance)
 }
 fn PointFactory__sset_instance(v: i64): i64 {
     PointFactory__clinit()
-    PointFactory__sv_instance = v
+    PointFactory__sv_instance = jr_rcswap(v, PointFactory__sv_instance)
     return v
 }
 fn PointFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PointFactory__clinit(): i64 {
     }
     PointFactory__sinit = 1
     Object__clinit()
-    PointFactory__sv_instance = PointFactory__new_0()
+    PointFactory__sv_instance = jr_rcswap(PointFactory__new_0(), PointFactory__sv_instance)
     return 0
 }
 fn PointFactory__initFields(this: i64): i64 {
@@ -43,11 +43,13 @@ fn PointFactory__initFields(this: i64): i64 {
     return 0
 }
 fn PointFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PointFactory__clinit()
-        return PointFactory__sget_instance()
+        return jr_fret(PointFactory__sget_instance())
 }
 fn PointFactory__m_init_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn PointFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -68,19 +70,21 @@ fn PointFactory__new_0(): i64 {
     return this
 }
 fn PointFactory__m_createXY_2__pII(this: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        return GPoint__new_3(l_x, l_y, 0)
+        return jr_fret(GPoint__new_3(l_x, l_y, 0))
 }
 fn PointFactory__m_createXYZ_3__pIII(this: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenter(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
     mut l_z := i64(p_z)
     _ = l_z
-        return GPoint__new_3(l_x, l_y, l_z)
+        return jr_fret(GPoint__new_3(l_x, l_y, l_z))
 }
 

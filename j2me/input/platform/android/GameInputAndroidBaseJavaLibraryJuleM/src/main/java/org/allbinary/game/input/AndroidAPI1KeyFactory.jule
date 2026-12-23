@@ -6,11 +6,11 @@ let mut AndroidAPI1KeyFactory__sinit: i64 = i64(0)
 let mut AndroidAPI1KeyFactory__sv_instance: i64 = i64(0)
 fn AndroidAPI1KeyFactory__sget_instance(): i64 {
     AndroidAPI1KeyFactory__clinit()
-    return AndroidAPI1KeyFactory__sv_instance
+    return jr_rd(AndroidAPI1KeyFactory__sv_instance)
 }
 fn AndroidAPI1KeyFactory__sset_instance(v: i64): i64 {
     AndroidAPI1KeyFactory__clinit()
-    AndroidAPI1KeyFactory__sv_instance = v
+    AndroidAPI1KeyFactory__sv_instance = jr_rcswap(v, AndroidAPI1KeyFactory__sv_instance)
     return v
 }
 fn AndroidAPI1KeyFactory__clinit(): i64 {
@@ -19,24 +19,25 @@ fn AndroidAPI1KeyFactory__clinit(): i64 {
     }
     AndroidAPI1KeyFactory__sinit = 1
     AndroidKeyFactory__clinit()
-    AndroidAPI1KeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    AndroidAPI1KeyFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), AndroidAPI1KeyFactory__sv_instance)
     return 0
 }
 fn AndroidAPI1KeyFactory__initFields(this: i64): i64 {
     return 0
 }
 fn AndroidAPI1KeyFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AndroidAPI1KeyFactory__clinit()
         if jr_test(jb(AndroidAPI1KeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             AndroidAPI1KeyFactory__sset_instance(AndroidAPI1KeyFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AndroidAPI1KeyFactory__sget_instance()
+        return jr_fret(AndroidAPI1KeyFactory__sget_instance())
 }
 fn AndroidAPI1KeyFactory__init_0(this: i64): i64 {
     AndroidKeyFactory__init_0(this)

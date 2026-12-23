@@ -18,11 +18,11 @@ let mut FormUtil__sinit: i64 = i64(0)
 let mut FormUtil__sv_instance: i64 = i64(0)
 fn FormUtil__sget_instance(): i64 {
     FormUtil__clinit()
-    return FormUtil__sv_instance
+    return jr_rd(FormUtil__sv_instance)
 }
 fn FormUtil__sset_instance(v: i64): i64 {
     FormUtil__clinit()
-    FormUtil__sv_instance = v
+    FormUtil__sv_instance = jr_rcswap(v, FormUtil__sv_instance)
     return v
 }
 fn FormUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn FormUtil__clinit(): i64 {
     }
     FormUtil__sinit = 1
     Object__clinit()
-    FormUtil__sv_instance = FormUtil__new_0()
+    FormUtil__sv_instance = jr_rcswap(FormUtil__new_0(), FormUtil__sv_instance)
     return 0
 }
 fn FormUtil__initFields(this: i64): i64 {
@@ -55,25 +55,27 @@ fn FormUtil__new_0(): i64 {
     return this
 }
 fn FormUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FormUtil__clinit()
-        return FormUtil__sget_instance()
+        return jr_fret(FormUtil__sget_instance())
 }
 fn FormUtil__m_createFormRectangle_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
         _ = l_displayInfo
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pointFactory := i64(PointFactory__s_getInstance_0())
         _ = l_pointFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_rectangle := i64(Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, 30, 10), ji(jm_getLastWidth_0(l_displayInfo) - 30), ji(jm_getLastHeight_0(l_displayInfo) - 35)))
         _ = l_rectangle
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_rectangle
+        return jr_fret(l_rectangle)
 }
 

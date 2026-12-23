@@ -19,11 +19,11 @@ let mut LicenseInitInfoUtil__sinit: i64 = i64(0)
 let mut LicenseInitInfoUtil__sv_instance: i64 = i64(0)
 fn LicenseInitInfoUtil__sget_instance(): i64 {
     LicenseInitInfoUtil__clinit()
-    return LicenseInitInfoUtil__sv_instance
+    return jr_rd(LicenseInitInfoUtil__sv_instance)
 }
 fn LicenseInitInfoUtil__sset_instance(v: i64): i64 {
     LicenseInitInfoUtil__clinit()
-    LicenseInitInfoUtil__sv_instance = v
+    LicenseInitInfoUtil__sv_instance = jr_rcswap(v, LicenseInitInfoUtil__sv_instance)
     return v
 }
 fn LicenseInitInfoUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LicenseInitInfoUtil__clinit(): i64 {
     }
     LicenseInitInfoUtil__sinit = 1
     Object__clinit()
-    LicenseInitInfoUtil__sv_instance = LicenseInitInfoUtil__new_0()
+    LicenseInitInfoUtil__sv_instance = jr_rcswap(LicenseInitInfoUtil__new_0(), LicenseInitInfoUtil__sv_instance)
     return 0
 }
 fn LicenseInitInfoUtil__initFields(this: i64): i64 {
@@ -80,26 +80,29 @@ fn LicenseInitInfoUtil__new_0(): i64 {
     return this
 }
 fn LicenseInitInfoUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LicenseInitInfoUtil__clinit()
-        return LicenseInitInfoUtil__sget_instance()
+        return jr_fret(LicenseInitInfoUtil__sget_instance())
 }
 fn LicenseInitInfoUtil__m_setFilePath_1__pS(this: i64, p_filePath: i64): i64 {
+    jr_fenterP(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
         LicenseInitInfoUtil__uset_filePath(this, l_filePath)
-    return 0
+    return jr_fretP(0)
 }
 fn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo(this: i64, p_initData: i64): i64 {
+    jr_fenterP(0)
     mut l_initData := i64(p_initData)
     _ = l_initData
         if jr_test(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) {
             LicenseInitInfoUtil__uset_filePath(this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             mut l_tsUtil := i64(TsUtil__s_getInstance_0())
@@ -166,26 +169,28 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(LicenseInitInfoUtil__uget_logUtil(this), jr_concat(jr_str("Command Failed: "), LicenseInitInfoUtil__uget_INITFILENAME(this)), this, jr_str("write"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_delete_2__hSS(FileStreamFactory__s_getInstance_0(), LicenseInitInfoUtil__uget_filePath(this), LicenseInitInfoUtil__uget_INITFILENAME(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LicenseInitInfoUtil__m_read_0(this: i64): i64 {
-        return jm_readAgain_1__hI(this, 0)
+    jr_fenter(0)
+        return jr_fret(jm_readAgain_1__hI(this, 0))
 }
 fn LicenseInitInfoUtil__m_readAgain_1__pI(this: i64, p_initializeCounter: i64): i64 {
+    jr_fenter(1)
     mut l_initializeCounter := i64(p_initializeCounter)
     _ = l_initializeCounter
         mut l_METHOD_NAME := i64(jr_str("readAgain"))
@@ -193,11 +198,11 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: i64, p_initializeCounter: i64): 
         if jr_test(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) {
             LicenseInitInfoUtil__uset_filePath(this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             jm_putF_3__hSOS(LicenseInitInfoUtil__uget_logUtil(this), jr_concat(jr_str("LicenseInitInfo File: "), LicenseInitInfoUtil__uget_INITFILENAME(this)), this, l_METHOD_NAME)
@@ -244,7 +249,7 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: i64, p_initializeCounter: i64): 
                 if (jexc != 0) {
     break
     }
-                mut l_NEXT_FILE := i64(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jr_str(" License Server From File: "))))
+                mut l_NEXT_FILE := i64(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NEXT(CommonLabels__s_getInstance_0())), jr_str(" License Server From File: "))))
                 _ = l_NEXT_FILE
                 if (jexc != 0) {
     break
@@ -254,13 +259,13 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: i64, p_initializeCounter: i64): 
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N73485 := true
-_ = jfirst_N73485
+                    mut jfirst_N73489 := true
+_ = jfirst_N73489
                     for {
-                        if (!jfirst_N73485) {
+                        if (!jfirst_N73489) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N73485 = false
+                        jfirst_N73489 = false
                         if (!jr_test(jb(l_index < l_numberOfLicenseServers))) {
                             break
                         }
@@ -285,7 +290,7 @@ _ = jfirst_N73485
                 if (jexc != 0) {
     break
     }
-                return l_initInfo
+                return jr_fret(l_initInfo)
             } else {
                 jthrow(Exception__new_1(jr_concat(jr_str("Could Not Load License InitInfo: "), LicenseInitInfoUtil__uget_INITFILENAME(this))))
                 if (jexc != 0) {
@@ -311,23 +316,24 @@ _ = l_e2
                 jexc = 0
                 jm_put_4__hSOSU(LicenseInitInfoUtil__uget_logUtil(this), jr_concat(jr_str("LicenseInitInfo Read Retry: "), LicenseInitInfoUtil__uget_INITFILENAME(this)), this, jr_str("readAgain()"), l_e2)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jr_concat(jr_str("LicenseInitInfo Read Error: "), LicenseInitInfoUtil__uget_INITFILENAME(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LicenseInitInfoUtil__m_getFilePath_0(this: i64): i64 {
-        return LicenseInitInfoUtil__uget_filePath(this)
+    jr_fenter(0)
+        return jr_fret(LicenseInitInfoUtil__uget_filePath(this))
 }
 

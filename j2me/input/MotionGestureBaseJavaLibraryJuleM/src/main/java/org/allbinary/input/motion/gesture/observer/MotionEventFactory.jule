@@ -15,6 +15,7 @@
 
 // jclass MotionEventFactory extends Object implements AllBinaryEventObjectFactoryInterface
 // jfield MotionEventFactory source id
+// jprim MotionEventFactory id
 let mut MotionEventFactory__sinit: i64 = i64(0)
 let mut MotionEventFactory__sv_index: i64 = i64(0)
 fn MotionEventFactory__sget_index(): i64 {
@@ -67,24 +68,25 @@ fn MotionEventFactory__new_2(p_source: i64, p_id: i64): i64 {
     return this
 }
 fn MotionEventFactory__m_getInstance_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_inputFactory := i64(InputFactory__s_getInstance_0())
         _ = l_inputFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_input := i64(jm_getInstanceById_1__hI(l_inputFactory, ji(MotionEventFactory__sset_index(ji(MotionEventFactory__sget_index() + 1)) - 1)))
         _ = l_input
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_input == jgetf_NO_INPUT(l_inputFactory))) {
-            return MotionGestureEvent__new_3(MotionEventFactory__uget_source(this), MotionEventFactory__uget_id(this), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()))
+            return jr_fret(MotionGestureEvent__new_3(MotionEventFactory__uget_source(this), MotionEventFactory__uget_id(this), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0())))
         } else if jexc == 0 {
-            return MotionGestureEvent__new_3(MotionEventFactory__uget_source(this), MotionEventFactory__uget_id(this), l_input)
+            return jr_fret(MotionGestureEvent__new_3(MotionEventFactory__uget_source(this), MotionEventFactory__uget_id(this), l_input))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

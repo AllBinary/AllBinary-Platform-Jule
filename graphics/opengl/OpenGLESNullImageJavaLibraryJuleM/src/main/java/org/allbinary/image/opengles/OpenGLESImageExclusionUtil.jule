@@ -19,11 +19,11 @@ let mut OpenGLESImageExclusionUtil__sinit: i64 = i64(0)
 let mut OpenGLESImageExclusionUtil__sv_instance: i64 = i64(0)
 fn OpenGLESImageExclusionUtil__sget_instance(): i64 {
     OpenGLESImageExclusionUtil__clinit()
-    return OpenGLESImageExclusionUtil__sv_instance
+    return jr_rd(OpenGLESImageExclusionUtil__sv_instance)
 }
 fn OpenGLESImageExclusionUtil__sset_instance(v: i64): i64 {
     OpenGLESImageExclusionUtil__clinit()
-    OpenGLESImageExclusionUtil__sv_instance = v
+    OpenGLESImageExclusionUtil__sv_instance = jr_rcswap(v, OpenGLESImageExclusionUtil__sv_instance)
     return v
 }
 fn OpenGLESImageExclusionUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn OpenGLESImageExclusionUtil__clinit(): i64 {
     }
     OpenGLESImageExclusionUtil__sinit = 1
     Object__clinit()
-    OpenGLESImageExclusionUtil__sv_instance = OpenGLESImageExclusionUtil__new_0()
+    OpenGLESImageExclusionUtil__sv_instance = jr_rcswap(OpenGLESImageExclusionUtil__new_0(), OpenGLESImageExclusionUtil__sv_instance)
     return 0
 }
 fn OpenGLESImageExclusionUtil__initFields(this: i64): i64 {
@@ -60,12 +60,14 @@ fn OpenGLESImageExclusionUtil__new_0(): i64 {
     return this
 }
 fn OpenGLESImageExclusionUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLESImageExclusionUtil__clinit()
-        return OpenGLESImageExclusionUtil__sget_instance()
+        return jr_fret(OpenGLESImageExclusionUtil__sget_instance())
 }
 fn OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage(this: i64, p_image: i64): i64 {
+    jr_fenterP(0)
     mut l_image := i64(p_image)
     _ = l_image
-        return 0
+        return jr_fretP(0)
 }
 

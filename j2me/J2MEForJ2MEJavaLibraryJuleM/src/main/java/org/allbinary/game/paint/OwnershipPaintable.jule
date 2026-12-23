@@ -15,6 +15,7 @@
 
 // jclass OwnershipPaintable extends Paintable implements UpdateMyFontInterface
 // jfield OwnershipPaintable logUtil displayInfo myFontProcessor COPYRIGHT basicColor color anchor COPYRIGHT_Y beginWidth
+// jprim OwnershipPaintable color anchor COPYRIGHT_Y beginWidth
 let mut OwnershipPaintable__sinit: i64 = i64(0)
 fn OwnershipPaintable__clinit(): i64 {
     if (OwnershipPaintable__sinit != 0) {
@@ -56,8 +57,9 @@ fn OwnershipPaintable__initFields(this: i64): i64 {
     return 0
 }
 fn OwnershipPaintable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OwnershipPaintable__clinit()
-        return OwnershipPaintable__new_0()
+        return jr_fret(OwnershipPaintable__new_0())
 }
 fn OwnershipPaintable__init_0(this: i64): i64 {
     Paintable__init_0(this)
@@ -78,65 +80,69 @@ fn OwnershipPaintable__new_0(): i64 {
     return this
 }
 fn OwnershipPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         OwnershipPaintable__uset_COPYRIGHT_Y(this, ji(2 * jm_getHeight_0(l_font)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         OwnershipPaintable__uset_beginWidth(this, (jishr(jm_stringWidth_1__hS(l_font, OwnershipPaintable__uget_COPYRIGHT(this)), 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         OwnershipPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OwnershipPaintable__m_setBasicColorP_1__pO__xBasicColor(this: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
         OwnershipPaintable__uset_basicColor(this, l_basicColor)
         OwnershipPaintable__uset_color(this, jm_intValue_0(l_basicColor))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OwnershipPaintable__m_getBasicColorP_0(this: i64): i64 {
-        return OwnershipPaintable__uget_basicColor(this)
+    jr_fenter(0)
+        return jr_fret(OwnershipPaintable__uget_basicColor(this))
 }
 fn OwnershipPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(OwnershipPaintable__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setColor_1__hI(l_graphics, OwnershipPaintable__uget_color(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_halfWidth := i64(jm_getLastHalfWidth_0(OwnershipPaintable__uget_displayInfo(this)))
         _ = l_halfWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_height := i64(jm_getLastHeight_0(OwnershipPaintable__uget_displayInfo(this)))
         _ = l_height
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, OwnershipPaintable__uget_COPYRIGHT(this), ji(l_halfWidth - OwnershipPaintable__uget_beginWidth(this)), ji(l_height - OwnershipPaintable__uget_COPYRIGHT_Y(this)), OwnershipPaintable__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

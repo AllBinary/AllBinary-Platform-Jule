@@ -15,6 +15,7 @@
 
 // jclass HitPointGameObject extends MeteredGameObject implements HitPointGameObjectInterface
 // jfield HitPointGameObject damaged closeDeath HP_LABEL IS_DAMAGED_LABEL IS_CLOSE_DEATH_LABEL
+// jprim HitPointGameObject damaged closeDeath
 let mut HitPointGameObject__sinit: i64 = i64(0)
 fn HitPointGameObject__clinit(): i64 {
     if (HitPointGameObject__sinit != 0) {
@@ -96,79 +97,85 @@ fn HitPointGameObject__new_4(p_bufferedImage: i64, p_minX: i64, p_maxX: i64, p_y
     return this
 }
 fn HitPointGameObject__m_isMoreThan_1__pD(this: i64, p_aFloat: i64): i64 {
+    jr_fenterP(0)
     mut l_aFloat := i64(p_aFloat)
     _ = l_aFloat
         if jr_test(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(jm_getRatios_0(this)) - 1)))) > jf(l_aFloat))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HitPointGameObject__m_isCloseDeath_0(this: i64): i64 {
-        return HitPointGameObject__uget_closeDeath(this)
+    jr_fenterP(0)
+        return jr_fretP(HitPointGameObject__uget_closeDeath(this))
 }
 fn HitPointGameObject__m_setCloseDeath_1__pZ(this: i64, p_closeDeath: i64): i64 {
+    jr_fenterP(0)
     mut l_closeDeath := i64(p_closeDeath)
     _ = l_closeDeath
         HitPointGameObject__uset_closeDeath(this, l_closeDeath)
-    return 0
+    return jr_fretP(0)
 }
 fn HitPointGameObject__m_isDamaged_0(this: i64): i64 {
-        return HitPointGameObject__uget_damaged(this)
+    jr_fenterP(0)
+        return jr_fretP(HitPointGameObject__uget_damaged(this))
 }
 fn HitPointGameObject__m_setDamaged_1__pZ(this: i64, p_damaged: i64): i64 {
+    jr_fenterP(0)
     mut l_damaged := i64(p_damaged)
     _ = l_damaged
         HitPointGameObject__uset_damaged(this, l_damaged)
-    return 0
+    return jr_fretP(0)
 }
 fn HitPointGameObject__m_toString_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_HP_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, MeteredGameObject__m_toString_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_IS_DAMAGED_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isDamaged_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_IS_CLOSE_DEATH_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isCloseDeath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -18,11 +18,11 @@ let mut ScreenCaptureFactory__sinit: i64 = i64(0)
 let mut ScreenCaptureFactory__sv_instance: i64 = i64(0)
 fn ScreenCaptureFactory__sget_instance(): i64 {
     ScreenCaptureFactory__clinit()
-    return ScreenCaptureFactory__sv_instance
+    return jr_rd(ScreenCaptureFactory__sv_instance)
 }
 fn ScreenCaptureFactory__sset_instance(v: i64): i64 {
     ScreenCaptureFactory__clinit()
-    ScreenCaptureFactory__sv_instance = v
+    ScreenCaptureFactory__sv_instance = jr_rcswap(v, ScreenCaptureFactory__sv_instance)
     return v
 }
 fn ScreenCaptureFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ScreenCaptureFactory__clinit(): i64 {
     }
     ScreenCaptureFactory__sinit = 1
     Object__clinit()
-    ScreenCaptureFactory__sv_instance = ScreenCaptureNoneFactory__s_getInstance_0()
+    ScreenCaptureFactory__sv_instance = jr_rcswap(ScreenCaptureNoneFactory__s_getInstance_0(), ScreenCaptureFactory__sv_instance)
     return 0
 }
 fn ScreenCaptureFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn ScreenCaptureFactory__new_0(): i64 {
     return this
 }
 fn ScreenCaptureFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ScreenCaptureFactory__clinit()
-        return ScreenCaptureFactory__sget_instance()
+        return jr_fret(ScreenCaptureFactory__sget_instance())
 }
 

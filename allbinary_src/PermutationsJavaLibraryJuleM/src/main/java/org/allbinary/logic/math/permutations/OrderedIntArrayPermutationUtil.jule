@@ -19,11 +19,11 @@ let mut OrderedIntArrayPermutationUtil__sinit: i64 = i64(0)
 let mut OrderedIntArrayPermutationUtil__sv_instance: i64 = i64(0)
 fn OrderedIntArrayPermutationUtil__sget_instance(): i64 {
     OrderedIntArrayPermutationUtil__clinit()
-    return OrderedIntArrayPermutationUtil__sv_instance
+    return jr_rd(OrderedIntArrayPermutationUtil__sv_instance)
 }
 fn OrderedIntArrayPermutationUtil__sset_instance(v: i64): i64 {
     OrderedIntArrayPermutationUtil__clinit()
-    OrderedIntArrayPermutationUtil__sv_instance = v
+    OrderedIntArrayPermutationUtil__sv_instance = jr_rcswap(v, OrderedIntArrayPermutationUtil__sv_instance)
     return v
 }
 fn OrderedIntArrayPermutationUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn OrderedIntArrayPermutationUtil__clinit(): i64 {
     }
     OrderedIntArrayPermutationUtil__sinit = 1
     Object__clinit()
-    OrderedIntArrayPermutationUtil__sv_instance = OrderedIntArrayPermutationUtil__new_0()
+    OrderedIntArrayPermutationUtil__sv_instance = jr_rcswap(OrderedIntArrayPermutationUtil__new_0(), OrderedIntArrayPermutationUtil__sv_instance)
     return 0
 }
 fn OrderedIntArrayPermutationUtil__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn OrderedIntArrayPermutationUtil__initFields(this: i64): i64 {
     return 0
 }
 fn OrderedIntArrayPermutationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OrderedIntArrayPermutationUtil__clinit()
-        return OrderedIntArrayPermutationUtil__sget_instance()
+        return jr_fret(OrderedIntArrayPermutationUtil__sget_instance())
 }
 fn OrderedIntArrayPermutationUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +70,7 @@ fn OrderedIntArrayPermutationUtil__new_0(): i64 {
     return this
 }
 fn OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA(this: i64, p_data: i64): i64 {
+    jr_fenterP(0)
     mut l_data := i64(p_data)
     _ = l_data
         mut l_length := i64(jr_alen(l_data))
@@ -79,7 +81,7 @@ fn OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA(this: i64, p_data: i64
             l_i = ji(l_i - 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_j := i64(l_length)
         _ = l_j
@@ -87,11 +89,11 @@ fn OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA(this: i64, p_data: i64
             l_j = ji(l_j - 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_swap_3__hAII__xintA_int_int(this, l_data, ji(l_i - 1), ji(l_j - 1))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         l_i = ji(l_i + 1)
         l_j = l_length
@@ -104,11 +106,12 @@ fn OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA(this: i64, p_data: i64
             l_j = ji(l_j - 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int(this: i64, p_data: i64, p_a: i64, p_b: i64): i64 {
+    jr_fenterP(0)
     mut l_data := i64(p_data)
     _ = l_data
     mut l_a := i64(p_a)
@@ -118,19 +121,20 @@ fn OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int(this: i64, p_da
         mut l_temp := i64(jr_aget(l_data, l_a))
         _ = l_temp
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_data, l_a, jr_aget(l_data, l_b))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_data, l_b, l_temp)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderedIntArrayPermutationUtil__m_factorial_1__pI(this: i64, p_dataLength: i64): i64 {
+    jr_fenterP(0)
     mut l_dataLength := i64(p_dataLength)
     _ = l_dataLength
         mut l_temp := i64(1)
@@ -153,9 +157,10 @@ _ = jfirst_N67902
                 }
             }
         }
-        return l_temp
+        return jr_fretP(l_temp)
 }
 fn OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor(this: i64, p_data: i64, p_visitor: i64): i64 {
+    jr_fenterP(0)
     mut l_data := i64(p_data)
     _ = l_data
     mut l_visitor := i64(p_visitor)
@@ -163,15 +168,15 @@ fn OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor(this: i64, p
         mut l_iterations := i64(jm_factorial_1__hI(this, jr_alen(l_data)))
         _ = l_iterations
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_print(OrderedIntArrayPermutationUtil__uget_TOTAL_ITERATIONS_TABLE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(jr_strOfLong(l_iterations))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_count := i64(0)
@@ -197,24 +202,25 @@ _ = jfirst_N68206
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(OrderedIntArrayPermutationUtil__uget_FINISHED(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderedIntArrayPermutationUtil__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(0)
     OrderedIntArrayPermutationUtil__clinit()
     mut l_args := i64(p_args)
     _ = l_args
         mut l_TOTAL := i64(3)
         _ = l_TOTAL
-        mut l_data := i64(jr_newArray(l_TOTAL))
+        mut l_data := i64(jr_newArrayP(l_TOTAL))
         _ = l_data
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_i := i64(0)
@@ -236,27 +242,27 @@ _ = jfirst_N68552
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_permutationVisitor := i64(IntPermutationVisitor__new_1(l_data))
         _ = l_permutationVisitor
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_ORIGINAL_DATA_LABEL := i64(jr_str("Original Data: "))
         _ = l_ORIGINAL_DATA_LABEL
         jr_print(l_ORIGINAL_DATA_LABEL)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_print_2__hAO__xintA_StringMaker(l_permutationVisitor, l_data, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_generate_2__hAO__xintA_IntPermutationVisitor(OrderedIntArrayPermutationUtil__s_getInstance_0(), l_data, l_permutationVisitor)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

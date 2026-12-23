@@ -15,6 +15,7 @@
 
 // jclass BufferedGameCanvasPaintHelper extends ProcessPaintable
 // jfield BufferedGameCanvasPaintHelper gameCanvas offScreenImage previousImage circularIndexUtil drawCircularIndexUtil anchor
+// jprim BufferedGameCanvasPaintHelper anchor
 let mut BufferedGameCanvasPaintHelper__sinit: i64 = i64(0)
 let mut BufferedGameCanvasPaintHelper__sv_MAX_IMAGES: i64 = i64(0)
 fn BufferedGameCanvasPaintHelper__sget_MAX_IMAGES(): i64 {
@@ -87,33 +88,35 @@ fn BufferedGameCanvasPaintHelper__new_1(p_gameCanvas: i64): i64 {
     return this
 }
 fn BufferedGameCanvasPaintHelper__m_process_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_myCanvas := i64((BufferedGameCanvasPaintHelper__uget_gameCanvas(this)))
         _ = l_myCanvas
         jm_draw_1__hU(l_myCanvas, jm_getGraphics_0(jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage(this), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_next_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_next_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BufferedGameCanvasPaintHelper__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         BufferedGameCanvasPaintHelper__uset_previousImage(this, jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage(this), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawImage_4__hOIII(l_graphics, BufferedGameCanvasPaintHelper__uget_previousImage(this), 0, 0, BufferedGameCanvasPaintHelper__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

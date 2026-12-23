@@ -18,11 +18,11 @@ let mut PointsUtil__sinit: i64 = i64(0)
 let mut PointsUtil__sv_instance: i64 = i64(0)
 fn PointsUtil__sget_instance(): i64 {
     PointsUtil__clinit()
-    return PointsUtil__sv_instance
+    return jr_rd(PointsUtil__sv_instance)
 }
 fn PointsUtil__sset_instance(v: i64): i64 {
     PointsUtil__clinit()
-    PointsUtil__sv_instance = v
+    PointsUtil__sv_instance = jr_rcswap(v, PointsUtil__sv_instance)
     return v
 }
 fn PointsUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PointsUtil__clinit(): i64 {
     }
     PointsUtil__sinit = 1
     Object__clinit()
-    PointsUtil__sv_instance = PointsUtil__new_0()
+    PointsUtil__sv_instance = jr_rcswap(PointsUtil__new_0(), PointsUtil__sv_instance)
     return 0
 }
 fn PointsUtil__initFields(this: i64): i64 {
@@ -55,16 +55,18 @@ fn PointsUtil__new_0(): i64 {
     return this
 }
 fn PointsUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PointsUtil__clinit()
-        return PointsUtil__sget_instance()
+        return jr_fret(PointsUtil__sget_instance())
 }
 fn PointsUtil__m_doTransforms_3__pOOO__xBasicArrayList_Double_GPoint(this: i64, p_pointVector: i64, p_angle: i64, p_fulcrumPoint: i64): i64 {
+    jr_fenter(0)
     mut l_pointVector := i64(p_pointVector)
     _ = l_pointVector
     mut l_angle := i64(p_angle)
     _ = l_angle
     mut l_fulcrumPoint := i64(p_fulcrumPoint)
     _ = l_fulcrumPoint
-        return jm_getListAtAngle_4__hIIOU(VectorRotationGenerator__s_getInstance_0(), jm_getX_0(l_fulcrumPoint), jm_getY_0(l_fulcrumPoint), l_pointVector, jm_getAt_1__hI(AngleFactory__s_getInstance_0(), jm_intValue_0(l_angle)))
+        return jr_fret(jm_getListAtAngle_4__hIIOU(VectorRotationGenerator__s_getInstance_0(), jm_getX_0(l_fulcrumPoint), jm_getY_0(l_fulcrumPoint), l_pointVector, jm_getAt_1__hI(AngleFactory__s_getInstance_0(), jm_intValue_0(l_angle))))
 }
 

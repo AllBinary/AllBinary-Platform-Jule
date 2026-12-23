@@ -73,22 +73,23 @@ fn PathFinder__new_0(): i64 {
     return this
 }
 fn PathFinder__m_init_1__pO__xBasicGeographicMap(this: i64, p_geographicMapInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
         PathFinder__uset_geographicMapInterface(this, l_geographicMapInterface)
         mut l_tiledLayer := i64(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))
         _ = l_tiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         PathFinder__uset_costArray(this, jr_newArray2(jm_getColumns_0(l_tiledLayer), jm_getRows_0(l_tiledLayer)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_basicGeographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface))
         _ = l_basicGeographicMapCellPositionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_node := i64(0)
         _ = l_node
@@ -97,7 +98,7 @@ fn PathFinder__m_init_1__pO__xBasicGeographicMap(this: i64, p_geographicMapInter
         mut l_sizeY := i64(jr_alen(jr_aget(PathFinder__uget_costArray(this), 0)))
         _ = l_sizeY
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_column := i64(0)
@@ -148,11 +149,12 @@ _ = jfirst_N72722
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int(this: i64, p_startPathFindingNodeList: i64, p_endPathFindingNodeList: i64, p_totalPaths: i64): i64 {
+    jr_fenter(0)
     mut l_startPathFindingNodeList := i64(p_startPathFindingNodeList)
     _ = l_startPathFindingNodeList
     mut l_endPathFindingNodeList := i64(p_endPathFindingNodeList)
@@ -165,7 +167,7 @@ _ = jret_N73296
 if (jexc != 0) {
     break
     }
-return jret_N73296
+return jr_fret(jret_N73296)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -174,20 +176,21 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(PathFinder__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("search"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil(this))
+            return jr_fret(jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil(this)))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState(this: i64, p_startPathFindingNodeList: i64, p_endPathFindingNodeList: i64, p_totalPaths: i64, p_multipassState: i64): i64 {
+    jr_fenter(0)
     mut l_startPathFindingNodeList := i64(p_startPathFindingNodeList)
     _ = l_startPathFindingNodeList
     mut l_endPathFindingNodeList := i64(p_endPathFindingNodeList)
@@ -201,17 +204,18 @@ fn PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_M
         } else if jr_test(jb(jgetf_step(l_multipassState) == 1)) {
             jm_searchStart_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState(this, jm_get_1__hI(l_startPathFindingNodeList, 0), jm_get_1__hI(l_endPathFindingNodeList, 0), l_multipassState)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jr_test(jb(jgetf_step(l_multipassState) == 2)) {
-            return jm_searchN_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState(this, jm_get_1__hI(l_startPathFindingNodeList, 0), jm_get_1__hI(l_endPathFindingNodeList, 0), l_multipassState)
+            return jr_fret(jm_searchN_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState(this, jm_get_1__hI(l_startPathFindingNodeList, 0), jm_get_1__hI(l_endPathFindingNodeList, 0), l_multipassState))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil(this))
+        return jr_fret(jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil(this)))
 }
 fn PathFinder__m_search_2__pOO__xPathFindingNode_PathFindingNode(this: i64, p_startPathFindingNode: i64, p_endPathFindingNode: i64): i64 {
+    jr_fenter(0)
     mut l_startPathFindingNode := i64(p_startPathFindingNode)
     _ = l_startPathFindingNode
     mut l_endPathFindingNode := i64(p_endPathFindingNode)
@@ -219,20 +223,21 @@ fn PathFinder__m_search_2__pOO__xPathFindingNode_PathFindingNode(this: i64, p_st
         mut l_list := i64(jm_findPath_2__hUU(this, jgetf_geographicMapCellPosition(l_startPathFindingNode), jgetf_geographicMapCellPosition(l_endPathFindingNode)))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pathList := i64(BasicArrayListD__new_0())
         _ = l_pathList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hO__xBasicArrayList(l_pathList, l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_pathList
+        return jr_fret(l_pathList)
 }
 fn PathFinder__m_searchStart_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState(this: i64, p_startPathFindingNode: i64, p_endPathFindingNode: i64, p_multipassState: i64): i64 {
+    jr_fenterP(0)
     mut l_startPathFindingNode := i64(p_startPathFindingNode)
     _ = l_startPathFindingNode
     mut l_endPathFindingNode := i64(p_endPathFindingNode)
@@ -241,11 +246,12 @@ fn PathFinder__m_searchStart_3__pOOO__xPathFindingNode_PathFindingNode_Multipass
     _ = l_multipassState
         jm_findPathStart_3__hUUO(this, jgetf_geographicMapCellPosition(l_startPathFindingNode), jgetf_geographicMapCellPosition(l_endPathFindingNode), l_multipassState)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState(this: i64, p_startPathFindingNode: i64, p_endPathFindingNode: i64, p_multipassState: i64): i64 {
+    jr_fenter(0)
     mut l_startPathFindingNode := i64(p_startPathFindingNode)
     _ = l_startPathFindingNode
     mut l_endPathFindingNode := i64(p_endPathFindingNode)
@@ -255,36 +261,37 @@ fn PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassStat
         mut l_list := i64(jm_findPathEnd_3__hUUO(this, jgetf_geographicMapCellPosition(l_startPathFindingNode), jgetf_geographicMapCellPosition(l_endPathFindingNode), l_multipassState))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_list == 0)) {
-            return jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil(this))
+            return jr_fret(jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil(this)))
         }
         mut l_pathList := i64(BasicArrayListD__new_0())
         _ = l_pathList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hO__xBasicArrayList(l_pathList, l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jsetf_iteration(l_multipassState, 0)
         jsetf_step(l_multipassState, 0)
-        return l_pathList
+        return jr_fret(l_pathList)
 }
 fn PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition(this: i64, p_start: i64, p_target: i64): i64 {
+    jr_fenter(0)
     mut l_start := i64(p_start)
     _ = l_start
     mut l_target := i64(p_target)
     _ = l_target
         jm_clear_0(PathFinder__uget_openPriorityQueue(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clear_0(PathFinder__uget_closedSet(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_discoveryCalculation := i64(0)
         _ = l_discoveryCalculation
@@ -293,19 +300,19 @@ fn PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMapCellPo
         mut l_targetColumn := i64(jm_getColumn_0(l_target))
         _ = l_targetColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_targetRow := i64(jm_getRow_0(l_target))
         _ = l_targetRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_sizeX := i64(jr_alen(PathFinder__uget_costArray(this)))
         _ = l_sizeX
         mut l_sizeY := i64(jr_alen(jr_aget(PathFinder__uget_costArray(this), 0)))
         _ = l_sizeY
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_column := i64(0)
@@ -351,33 +358,33 @@ _ = jfirst_N75331
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_startNode := i64(jr_aget(jr_aget(PathFinder__uget_costArray(this), jm_getColumn_0(l_start)), jm_getRow_0(l_start)))
         _ = l_startNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_startNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicMapInterface := i64(PathFinder__uget_geographicMapInterface(this))
         _ = l_geographicMapInterface
         mut l_basicGeographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface))
         _ = l_basicGeographicMapCellPositionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_allBinaryTiledLayer := i64(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))
         _ = l_allBinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_targetNode := i64(jr_aget(jr_aget(PathFinder__uget_costArray(this), jm_getColumn_0(l_target)), jm_getRow_0(l_target)))
         _ = l_targetNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_current := i64(0)
         _ = l_current
@@ -397,7 +404,7 @@ _ = jfirst_N76145
     break
     }
             if jr_test(jm_equals_1__hO__xPathFindingNodeCost(l_current, l_targetNode)) {
-                return jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost(this, l_start, l_current)
+                return jr_fret(jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost(this, l_start, l_current))
             }
             if (jexc != 0) {
     break
@@ -484,15 +491,16 @@ _ = jfirst_N76382
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState(this: i64, p_start: i64, p_target: i64, p_multipassState: i64): i64 {
+    jr_fenterP(0)
     mut l_start := i64(p_start)
     _ = l_start
     mut l_target := i64(p_target)
@@ -501,11 +509,11 @@ fn PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMap
     _ = l_multipassState
         jm_clear_0(PathFinder__uget_openPriorityQueue(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_clear_0(PathFinder__uget_closedSet(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_discoveryCalculation := i64(0)
         _ = l_discoveryCalculation
@@ -514,19 +522,19 @@ fn PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMap
         mut l_targetColumn := i64(jm_getColumn_0(l_target))
         _ = l_targetColumn
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_targetRow := i64(jm_getRow_0(l_target))
         _ = l_targetRow
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_sizeX := i64(jr_alen(PathFinder__uget_costArray(this)))
         _ = l_sizeX
         mut l_sizeY := i64(jr_alen(jr_aget(PathFinder__uget_costArray(this), 0)))
         _ = l_sizeY
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_column := i64(0)
@@ -572,21 +580,22 @@ _ = jfirst_N77815
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_startNode := i64(jr_aget(jr_aget(PathFinder__uget_costArray(this), jm_getColumn_0(l_start)), jm_getRow_0(l_start)))
         _ = l_startNode
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_startNode)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jsetf_step(l_multipassState, ji(jgetf_step(l_multipassState) + 1))
-    return 0
+    return jr_fretP(0)
 }
 fn PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState(this: i64, p_start: i64, p_target: i64, p_multipassState: i64): i64 {
+    jr_fenter(0)
     mut l_start := i64(p_start)
     _ = l_start
     mut l_target := i64(p_target)
@@ -598,17 +607,17 @@ fn PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_GeographicMapCe
         mut l_basicGeographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface))
         _ = l_basicGeographicMapCellPositionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_allBinaryTiledLayer := i64(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))
         _ = l_allBinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_targetNode := i64(jr_aget(jr_aget(PathFinder__uget_costArray(this), jm_getColumn_0(l_target)), jm_getRow_0(l_target)))
         _ = l_targetNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_current := i64(0)
         _ = l_current
@@ -630,7 +639,7 @@ _ = jfirst_N78802
     break
     }
             if jr_test(jm_equals_1__hO__xPathFindingNodeCost(l_current, l_targetNode)) {
-                return jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost(this, l_start, l_current)
+                return jr_fret(jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost(this, l_start, l_current))
             }
             if (jexc != 0) {
     break
@@ -717,19 +726,20 @@ _ = jfirst_N79039
     }
             l_total = ji(l_total + 1)
             if jr_test(jb(l_total > 10)) {
-                return jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil(this))
+                return jr_fret(jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil(this)))
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindingNodeCost(this: i64, p_start: i64, p_current: i64): i64 {
+    jr_fenter(0)
     mut l_start := i64(p_start)
     _ = l_start
     mut l_current := i64(p_current)
@@ -737,7 +747,7 @@ fn PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindingNodeC
         mut l_path := i64(BasicArrayListD__new_0())
         _ = l_path
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jr_test(jb(jgetf_parent(l_current) != jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             jm_add_1__hU(l_path, jgetf_geographicMapCellPosition(l_current))
@@ -747,16 +757,16 @@ fn PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindingNodeC
             l_current = jgetf_parent(l_current)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hO__xGeographicMapCellPosition(l_path, l_start)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_reverse_1__hO__xBasicArrayList(PathFinder__uget_basicArrayListUtil(this), l_path)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_path
+        return jr_fret(l_path)
 }
 

@@ -18,11 +18,11 @@ let mut NullCloseable__sinit: i64 = i64(0)
 let mut NullCloseable__sv_NULL_CLOSEABLE: i64 = i64(0)
 fn NullCloseable__sget_NULL_CLOSEABLE(): i64 {
     NullCloseable__clinit()
-    return NullCloseable__sv_NULL_CLOSEABLE
+    return jr_rd(NullCloseable__sv_NULL_CLOSEABLE)
 }
 fn NullCloseable__sset_NULL_CLOSEABLE(v: i64): i64 {
     NullCloseable__clinit()
-    NullCloseable__sv_NULL_CLOSEABLE = v
+    NullCloseable__sv_NULL_CLOSEABLE = jr_rcswap(v, NullCloseable__sv_NULL_CLOSEABLE)
     return v
 }
 fn NullCloseable__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullCloseable__clinit(): i64 {
     }
     NullCloseable__sinit = 1
     Object__clinit()
-    NullCloseable__sv_NULL_CLOSEABLE = NullCloseable__new_0()
+    NullCloseable__sv_NULL_CLOSEABLE = jr_rcswap(NullCloseable__new_0(), NullCloseable__sv_NULL_CLOSEABLE)
     return 0
 }
 fn NullCloseable__initFields(this: i64): i64 {
@@ -55,6 +55,7 @@ fn NullCloseable__new_0(): i64 {
     return this
 }
 fn NullCloseable__m_close_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

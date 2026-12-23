@@ -19,11 +19,11 @@ let mut ConstrainedMotionRectangles__sinit: i64 = i64(0)
 let mut ConstrainedMotionRectangles__sv_NAME: i64 = i64(0)
 fn ConstrainedMotionRectangles__sget_NAME(): i64 {
     ConstrainedMotionRectangles__clinit()
-    return ConstrainedMotionRectangles__sv_NAME
+    return jr_rd(ConstrainedMotionRectangles__sv_NAME)
 }
 fn ConstrainedMotionRectangles__sset_NAME(v: i64): i64 {
     ConstrainedMotionRectangles__clinit()
-    ConstrainedMotionRectangles__sv_NAME = v
+    ConstrainedMotionRectangles__sv_NAME = jr_rcswap(v, ConstrainedMotionRectangles__sv_NAME)
     return v
 }
 fn ConstrainedMotionRectangles__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ConstrainedMotionRectangles__clinit(): i64 {
     }
     ConstrainedMotionRectangles__sinit = 1
     MotionRectangles__clinit()
-    ConstrainedMotionRectangles__sv_NAME = jr_str("constrainedMotionRectangles_")
+    ConstrainedMotionRectangles__sv_NAME = jr_rcswap(jr_str("constrainedMotionRectangles_"), ConstrainedMotionRectangles__sv_NAME)
     return 0
 }
 fn ConstrainedMotionRectangles__initFields(this: i64): i64 {
@@ -69,36 +69,37 @@ fn ConstrainedMotionRectangles__new_2(p_motionRectangleConstraintsInterface: i64
     return this
 }
 fn ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles(this: i64, p_motionRectangles: i64): i64 {
+    jr_fenterP(0)
     mut l_motionRectangles := i64(p_motionRectangles)
     _ = l_motionRectangles
-        jm_putF_3__hSOS(ConstrainedMotionRectangles__uget_logUtil(this), jr_concat(jr_str("Start - Size Before: "), jr_strOfLong(jm_size_0(jm_getVector_0(l_motionRectangles)))), this, jr_str("applyMotionRectangleConstraints"))
+        jm_putF_3__hSOS(ConstrainedMotionRectangles__uget_logUtil(this), jr_concatF(jr_str("Start - Size Before: "), jr_strOfLong(jm_size_0(jm_getVector_0(l_motionRectangles))), 0, 1), this, jr_str("applyMotionRectangleConstraints"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_bufferedImageArray := i64(jm_getBufferedImages_0(jm_getImageComparisonResult_0(l_motionRectangles)))
         _ = l_bufferedImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_bufferedImage := i64(jr_aget(l_bufferedImageArray, 1))
         _ = l_bufferedImage
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_vector := i64(BasicArrayListD__new_0())
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_vector2 := i64(jm_getVector_0(l_motionRectangles))
         _ = l_vector2
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_vector2))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -164,21 +165,23 @@ _ = jfirst_N71564
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setVector_1__hO__xBasicArrayList(this, l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ConstrainedMotionRectangles__m_getMotionRectangleConstraintsInterface_0(this: i64): i64 {
-        return ConstrainedMotionRectangles__uget_motionRectangleConstraintsInterface(this)
+    jr_fenter(0)
+        return jr_fret(ConstrainedMotionRectangles__uget_motionRectangleConstraintsInterface(this))
 }
 fn ConstrainedMotionRectangles__m_setMotionRectangleConstraintsInterface_1__pO__xMotionRectangleConstraintsInterface(this: i64, p_motionRectangleConstraintsInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_motionRectangleConstraintsInterface := i64(p_motionRectangleConstraintsInterface)
     _ = l_motionRectangleConstraintsInterface
         ConstrainedMotionRectangles__uset_motionRectangleConstraintsInterface(this, l_motionRectangleConstraintsInterface)
-    return 0
+    return jr_fretP(0)
 }
 

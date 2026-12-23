@@ -6,11 +6,11 @@ let mut NullDisplayable__sinit: i64 = i64(0)
 let mut NullDisplayable__sv_SINGLETON: i64 = i64(0)
 fn NullDisplayable__sget_SINGLETON(): i64 {
     NullDisplayable__clinit()
-    return NullDisplayable__sv_SINGLETON
+    return jr_rd(NullDisplayable__sv_SINGLETON)
 }
 fn NullDisplayable__sset_SINGLETON(v: i64): i64 {
     NullDisplayable__clinit()
-    NullDisplayable__sv_SINGLETON = v
+    NullDisplayable__sv_SINGLETON = jr_rcswap(v, NullDisplayable__sv_SINGLETON)
     return v
 }
 fn NullDisplayable__clinit(): i64 {
@@ -19,15 +19,16 @@ fn NullDisplayable__clinit(): i64 {
     }
     NullDisplayable__sinit = 1
     Canvas__clinit()
-    NullDisplayable__sv_SINGLETON = NullDisplayable__new_0()
+    NullDisplayable__sv_SINGLETON = jr_rcswap(NullDisplayable__new_0(), NullDisplayable__sv_SINGLETON)
     return 0
 }
 fn NullDisplayable__initFields(this: i64): i64 {
     return 0
 }
 fn NullDisplayable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullDisplayable__clinit()
-        return NullDisplayable__sget_SINGLETON()
+        return jr_fret(NullDisplayable__sget_SINGLETON())
 }
 fn NullDisplayable__init_0(this: i64): i64 {
     Canvas__init_0(this)
@@ -48,8 +49,9 @@ fn NullDisplayable__new_0(): i64 {
     return this
 }
 fn NullDisplayable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 

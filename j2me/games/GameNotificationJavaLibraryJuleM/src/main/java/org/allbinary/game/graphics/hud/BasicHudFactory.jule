@@ -15,15 +15,16 @@
 
 // jclass BasicHudFactory extends Object
 // jfield BasicHudFactory DIRECTION_EXCEPTION VERTICAL HORIZONTAL BOTTOMLEFT BOTTOMRIGHT TOPLEFT TOPRIGHT BOTTOMCENTER TOPCENTER ABSOLUTE
+// jprim BasicHudFactory VERTICAL HORIZONTAL BOTTOMLEFT BOTTOMRIGHT TOPLEFT TOPRIGHT BOTTOMCENTER TOPCENTER ABSOLUTE
 let mut BasicHudFactory__sinit: i64 = i64(0)
 let mut BasicHudFactory__sv_instance: i64 = i64(0)
 fn BasicHudFactory__sget_instance(): i64 {
     BasicHudFactory__clinit()
-    return BasicHudFactory__sv_instance
+    return jr_rd(BasicHudFactory__sv_instance)
 }
 fn BasicHudFactory__sset_instance(v: i64): i64 {
     BasicHudFactory__clinit()
-    BasicHudFactory__sv_instance = v
+    BasicHudFactory__sv_instance = jr_rcswap(v, BasicHudFactory__sv_instance)
     return v
 }
 fn BasicHudFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn BasicHudFactory__clinit(): i64 {
     }
     BasicHudFactory__sinit = 1
     Object__clinit()
-    BasicHudFactory__sv_instance = BasicHudFactory__new_0()
+    BasicHudFactory__sv_instance = jr_rcswap(BasicHudFactory__new_0(), BasicHudFactory__sv_instance)
     return 0
 }
 fn BasicHudFactory__initFields(this: i64): i64 {
@@ -79,8 +80,9 @@ fn BasicHudFactory__initFields(this: i64): i64 {
     return 0
 }
 fn BasicHudFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicHudFactory__clinit()
-        return BasicHudFactory__sget_instance()
+        return jr_fret(BasicHudFactory__sget_instance())
 }
 fn BasicHudFactory__init_0(this: i64): i64 {
     Object__init_0(this)

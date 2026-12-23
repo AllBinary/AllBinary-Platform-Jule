@@ -19,11 +19,11 @@ let mut TimeData__sinit: i64 = i64(0)
 let mut TimeData__sv_instance: i64 = i64(0)
 fn TimeData__sget_instance(): i64 {
     TimeData__clinit()
-    return TimeData__sv_instance
+    return jr_rd(TimeData__sv_instance)
 }
 fn TimeData__sset_instance(v: i64): i64 {
     TimeData__clinit()
-    TimeData__sv_instance = v
+    TimeData__sv_instance = jr_rcswap(v, TimeData__sv_instance)
     return v
 }
 fn TimeData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TimeData__clinit(): i64 {
     }
     TimeData__sinit = 1
     Object__clinit()
-    TimeData__sv_instance = TimeData__new_0()
+    TimeData__sv_instance = jr_rcswap(TimeData__new_0(), TimeData__sv_instance)
     return 0
 }
 fn TimeData__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn TimeData__initFields(this: i64): i64 {
     return 0
 }
 fn TimeData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TimeData__clinit()
-        return TimeData__sget_instance()
+        return jr_fret(TimeData__sget_instance())
 }
 fn TimeData__init_0(this: i64): i64 {
     Object__init_0(this)

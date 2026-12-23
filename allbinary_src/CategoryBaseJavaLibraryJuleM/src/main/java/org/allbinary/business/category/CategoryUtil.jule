@@ -45,42 +45,44 @@ fn CategoryUtil__new_0(): i64 {
     return this
 }
 fn CategoryUtil__s_getPathLevel_1__pO(p_categoryPath: i64): i64 {
+    jr_fenterP(0)
     CategoryUtil__clinit()
     mut l_categoryPath := i64(p_categoryPath)
     _ = l_categoryPath
         mut l_count := i64(StringUtils__s_countMatches_2__hSS(jm_toString_0(l_categoryPath), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
         _ = l_count
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_count
+        return jr_fretP(l_count)
 }
 fn CategoryUtil__s_getNameFromNode_1__pO(p_node: i64): i64 {
+    jr_fenter(0)
     CategoryUtil__clinit()
     mut l_node := i64(p_node)
     _ = l_node
         mut l_attributes := i64(jm_getAttributes_0(l_node))
         _ = l_attributes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_attrNode := i64(jm_getNamedItem_1__hS(l_attributes, jgetf_LABEL(CategoryData__s_getInstance_0())))
         _ = l_attrNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_attrNode != 0)) {
-            return jm_getValue_0(l_attrNode)
+            return jr_fret(jm_getValue_0(l_attrNode))
         } else {
             mut l_labelNode := i64(DomSearchHelper__s_getNodeNoThrow_2__hSU(jgetf_LABEL(CategoryData__s_getInstance_0()), jm_getChildNodes_0(l_node)))
             _ = l_labelNode
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_labelNode != 0)) {
-                return DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_labelNode)
+                return jr_fret(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_labelNode))
             }
         }
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 

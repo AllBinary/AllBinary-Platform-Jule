@@ -19,11 +19,11 @@ let mut CurrentlyPressedTouchButtonSingletonDebug__sinit: i64 = i64(0)
 let mut CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC: i64 = i64(0)
 fn CurrentlyPressedTouchButtonSingletonDebug__sget_instanceC(): i64 {
     CurrentlyPressedTouchButtonSingletonDebug__clinit()
-    return CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC
+    return jr_rd(CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__sset_instanceC(v: i64): i64 {
     CurrentlyPressedTouchButtonSingletonDebug__clinit()
-    CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC = v
+    CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC = jr_rcswap(v, CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC)
     return v
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CurrentlyPressedTouchButtonSingletonDebug__clinit(): i64 {
     }
     CurrentlyPressedTouchButtonSingletonDebug__sinit = 1
     CurrentlyPressedTouchButtonSingleton__clinit()
-    CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC = CurrentlyPressedTouchButtonSingletonDebug__new_0()
+    CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC = jr_rcswap(CurrentlyPressedTouchButtonSingletonDebug__new_0(), CurrentlyPressedTouchButtonSingletonDebug__sv_instanceC)
     return 0
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__initFields(this: i64): i64 {
@@ -92,175 +92,189 @@ fn CurrentlyPressedTouchButtonSingletonDebug__new_0(): i64 {
     return this
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CurrentlyPressedTouchButtonSingletonDebug__clinit()
-        return CurrentlyPressedTouchButtonSingletonDebug__sget_instanceC()
+        return jr_fret(CurrentlyPressedTouchButtonSingletonDebug__sget_instanceC())
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_appendTouchButtonInput_2__pSO__xString_TouchButtonInput(this: i64, p_append: i64, p_touchButtonInput: i64): i64 {
+    jr_fenterP(2)
     mut l_append := i64(p_append)
     _ = l_append
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(l_touchButtonInput))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_append)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CurrentlyPressedTouchButtonSingletonDebug__uset_appendText(this, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
+        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_append_1__pS(this: i64, p_append: i64): i64 {
+    jr_fenterP(2)
     mut l_append := i64(p_append)
     _ = l_append
-        CurrentlyPressedTouchButtonSingletonDebug__uset_appendText(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this)), l_append)))
+        CurrentlyPressedTouchButtonSingletonDebug__uset_appendText(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this)), l_append)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
+        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_clearLog_2__pII(this: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(2)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        CurrentlyPressedTouchButtonSingletonDebug__uset_appendText(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), GPoint__s_toStringStatic_3__hIII(l_x, l_y, 0)), jgetf_SPACE(CommonSeps__s_getInstance_0()))))
+        CurrentlyPressedTouchButtonSingletonDebug__uset_appendText(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), GPoint__s_toStringStatic_3__hIII(l_x, l_y, 0)), jgetf_SPACE(CommonSeps__s_getInstance_0()))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
+        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_releaseAndNotFired_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_append_1__hS(this, CurrentlyPressedTouchButtonSingletonDebug__uget_RELEASED_AND_NOT_FIRED(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_releaseAndFired_1__pO__xTouchButtonInput(this: i64, p_touchButtonInput: i64): i64 {
+    jr_fenterP(0)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
         jm_appendTouchButtonInput_2__hSO__xString_TouchButtonInput(this, CurrentlyPressedTouchButtonSingletonDebug__uget_RELEASED_AND_FIRED(this), l_touchButtonInput)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_releaseAndFired2_1__pO__xTouchButtonInput(this: i64, p_touchButtonInput: i64): i64 {
+    jr_fenterP(0)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
         jm_appendTouchButtonInput_2__hSO__xString_TouchButtonInput(this, CurrentlyPressedTouchButtonSingletonDebug__uget_RELEASED_AND_FIRED_2(this), l_touchButtonInput)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_releaseAndFiredAssociated_1__pO__xTouchButtonInput(this: i64, p_touchButtonInput: i64): i64 {
+    jr_fenterP(0)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
         jm_appendTouchButtonInput_2__hSO__xString_TouchButtonInput(this, CurrentlyPressedTouchButtonSingletonDebug__uget_ASSOCIATED_RELEASED_AND_FIRED(this), l_touchButtonInput)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_pressedAndFired_1__pO__xTouchButtonInput(this: i64, p_touchButtonInput: i64): i64 {
+    jr_fenterP(0)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
         jm_appendTouchButtonInput_2__hSO__xString_TouchButtonInput(this, CurrentlyPressedTouchButtonSingletonDebug__uget_PRESSED_AND_FIRED(this), l_touchButtonInput)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_pressedAndNotFired_1__pO__xTouchButtonInput(this: i64, p_touchButtonInput: i64): i64 {
+    jr_fenterP(0)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
         jm_appendTouchButtonInput_2__hSO__xString_TouchButtonInput(this, CurrentlyPressedTouchButtonSingletonDebug__uget_PRESSED_AND_NOT_FIRED(this), l_touchButtonInput)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_removeAt_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(1)
     mut l_index := i64(p_index)
     _ = l_index
         mut l_touchButtonInput := i64(CurrentlyPressedTouchButtonSingleton__m_removeAt_1__hI(this, l_index))
         _ = l_touchButtonInput
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CurrentlyPressedTouchButtonSingletonDebug__uset_listString(this, jm_toString_0(CurrentlyPressedTouchButtonSingletonDebug__uget_list(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
+        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_touchButtonInput
+        return jr_fret(l_touchButtonInput)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_remove_1__pO__xTouchButtonInput(this: i64, p_touchButtonInput: i64): i64 {
+    jr_fenterP(1)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
         mut l_isRemoved := i64(CurrentlyPressedTouchButtonSingleton__m_remove_1__hO__xTouchButtonInput(this, l_touchButtonInput))
         _ = l_isRemoved
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CurrentlyPressedTouchButtonSingletonDebug__uset_listString(this, jm_toString_0(CurrentlyPressedTouchButtonSingletonDebug__uget_list(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
+        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_isRemoved
+        return jr_fretP(l_isRemoved)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_add_1__pO__xTouchButtonInput(this: i64, p_touchButtonInput: i64): i64 {
+    jr_fenterP(1)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
         CurrentlyPressedTouchButtonSingleton__m_add_1__hO__xTouchButtonInput(this, l_touchButtonInput)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CurrentlyPressedTouchButtonSingletonDebug__uset_listString(this, jm_toString_0(CurrentlyPressedTouchButtonSingletonDebug__uget_list(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
+        CurrentlyPressedTouchButtonSingletonDebug__uset_string(this, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), CurrentlyPressedTouchButtonSingletonDebug__uget_listString(this)), CurrentlyPressedTouchButtonSingletonDebug__uget_appendText(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CurrentlyPressedTouchButtonSingletonDebug__m_toString_0(this: i64): i64 {
-        return CurrentlyPressedTouchButtonSingletonDebug__uget_string(this)
+    jr_fenter(0)
+        return jr_fret(CurrentlyPressedTouchButtonSingletonDebug__uget_string(this))
 }
 

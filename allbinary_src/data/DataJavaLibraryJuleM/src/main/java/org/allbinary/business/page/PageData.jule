@@ -19,11 +19,11 @@ let mut PageData__sinit: i64 = i64(0)
 let mut PageData__sv_instance: i64 = i64(0)
 fn PageData__sget_instance(): i64 {
     PageData__clinit()
-    return PageData__sv_instance
+    return jr_rd(PageData__sv_instance)
 }
 fn PageData__sset_instance(v: i64): i64 {
     PageData__clinit()
-    PageData__sv_instance = v
+    PageData__sv_instance = jr_rcswap(v, PageData__sv_instance)
     return v
 }
 fn PageData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PageData__clinit(): i64 {
     }
     PageData__sinit = 1
     Object__clinit()
-    PageData__sv_instance = PageData__new_0()
+    PageData__sv_instance = jr_rcswap(PageData__new_0(), PageData__sv_instance)
     return 0
 }
 fn PageData__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn PageData__initFields(this: i64): i64 {
     return 0
 }
 fn PageData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PageData__clinit()
-        return PageData__sget_instance()
+        return jr_fret(PageData__sget_instance())
 }
 fn PageData__init_0(this: i64): i64 {
     Object__init_0(this)

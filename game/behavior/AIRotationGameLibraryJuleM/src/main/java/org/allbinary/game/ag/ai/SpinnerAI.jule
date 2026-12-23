@@ -15,6 +15,7 @@
 
 // jclass SpinnerAI extends BasicAI
 // jfield SpinnerAI isEven direction
+// jprim SpinnerAI isEven
 let mut SpinnerAI__sinit: i64 = i64(0)
 fn SpinnerAI__clinit(): i64 {
     if (SpinnerAI__sinit != 0) {
@@ -53,24 +54,25 @@ fn SpinnerAI__new_3(p_direction: i64, p_ownerLayerInterface: i64, p_gameInput: i
     return this
 }
 fn SpinnerAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         if jr_test(SpinnerAI__uget_isEven(this)) {
             BasicAI__m_processKeyAI_1__hI(this, jr_aget(SpinnerAI__uget_direction(this), 0))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             SpinnerAI__uset_isEven(this, 0)
         } else if jexc == 0 {
             BasicAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM1())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             SpinnerAI__uset_isEven(this, 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

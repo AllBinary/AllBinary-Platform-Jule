@@ -19,11 +19,11 @@ let mut LicenseTypeFactory__sinit: i64 = i64(0)
 let mut LicenseTypeFactory__sv_instance: i64 = i64(0)
 fn LicenseTypeFactory__sget_instance(): i64 {
     LicenseTypeFactory__clinit()
-    return LicenseTypeFactory__sv_instance
+    return jr_rd(LicenseTypeFactory__sv_instance)
 }
 fn LicenseTypeFactory__sset_instance(v: i64): i64 {
     LicenseTypeFactory__clinit()
-    LicenseTypeFactory__sv_instance = v
+    LicenseTypeFactory__sv_instance = jr_rcswap(v, LicenseTypeFactory__sv_instance)
     return v
 }
 fn LicenseTypeFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LicenseTypeFactory__clinit(): i64 {
     }
     LicenseTypeFactory__sinit = 1
     Object__clinit()
-    LicenseTypeFactory__sv_instance = LicenseTypeFactory__new_0()
+    LicenseTypeFactory__sv_instance = jr_rcswap(LicenseTypeFactory__new_0(), LicenseTypeFactory__sv_instance)
     return 0
 }
 fn LicenseTypeFactory__initFields(this: i64): i64 {
@@ -68,20 +68,22 @@ fn LicenseTypeFactory__new_0(): i64 {
     return this
 }
 fn LicenseTypeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LicenseTypeFactory__clinit()
-        return LicenseTypeFactory__sget_instance()
+        return jr_fret(LicenseTypeFactory__sget_instance())
 }
 fn LicenseTypeFactory__m_getInstance_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenter(0)
     mut l_name := i64(p_name)
     _ = l_name
         if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_DEMO(this)), l_name) == 0)) {
-            return LicenseTypeFactory__uget_DEMO(this)
+            return jr_fret(LicenseTypeFactory__uget_DEMO(this))
         } else if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_NORMAL(this)), l_name) == 0)) {
-            return LicenseTypeFactory__uget_NORMAL(this)
+            return jr_fret(LicenseTypeFactory__uget_NORMAL(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return LicenseTypeFactory__uget_UNKNOWN(this)
+        return jr_fret(LicenseTypeFactory__uget_UNKNOWN(this))
 }
 

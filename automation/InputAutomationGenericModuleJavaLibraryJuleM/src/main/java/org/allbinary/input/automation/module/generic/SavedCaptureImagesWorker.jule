@@ -15,6 +15,7 @@
 
 // jclass SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface
 // jfield SavedCaptureImagesWorker logUtil commonStrings running screenScavangerRobot savedCaptureGenericProfileDataWorkerType
+// jprim SavedCaptureImagesWorker running
 let mut SavedCaptureImagesWorker__sinit: i64 = i64(0)
 let mut SavedCaptureImagesWorker__sv_index: i64 = i64(0)
 fn SavedCaptureImagesWorker__sget_index(): i64 {
@@ -75,20 +76,24 @@ fn SavedCaptureImagesWorker__new_1(p_savedCaptureGenericProfileDataWorkerType: i
     return this
 }
 fn SavedCaptureImagesWorker__m_setThread_1__pO__xThread(this: i64, p_thread: i64): i64 {
+    jr_fenterP(0)
     mut l_thread := i64(p_thread)
     _ = l_thread
-    return 0
+    return jr_fretP(0)
 }
 fn SavedCaptureImagesWorker__m_isRunning_0(this: i64): i64 {
-        return SavedCaptureImagesWorker__uget_running(this)
+    jr_fenterP(0)
+        return jr_fretP(SavedCaptureImagesWorker__uget_running(this))
 }
 fn SavedCaptureImagesWorker__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
+    jr_fenterP(0)
     mut l_running := i64(p_running)
     _ = l_running
         SavedCaptureImagesWorker__uset_running(this, l_running)
-    return 0
+    return jr_fretP(0)
 }
 fn SavedCaptureImagesWorker__m_run_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this), jgetf_START(SavedCaptureImagesWorker__uget_commonStrings(this)), this, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -113,7 +118,7 @@ fn SavedCaptureImagesWorker__m_run_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                mut l_filePathStringBuffer := i64(StringMaker__new_0())
+                mut l_filePathStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_filePathStringBuffer
                 if (jexc != 0) {
     break
@@ -173,7 +178,7 @@ fn SavedCaptureImagesWorker__m_run_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)))
+                jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this), jr_concatF(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)), 0, 1), this, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -197,12 +202,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(SavedCaptureImagesWorker__uget_logUtil(this), jgetf_EXCEPTION(SavedCaptureImagesWorker__uget_commonStrings(this)), this, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

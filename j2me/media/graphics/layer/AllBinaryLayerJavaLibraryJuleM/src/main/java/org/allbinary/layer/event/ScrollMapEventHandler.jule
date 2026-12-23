@@ -18,11 +18,11 @@ let mut ScrollMapEventHandler__sinit: i64 = i64(0)
 let mut ScrollMapEventHandler__sv_SINGLETON: i64 = i64(0)
 fn ScrollMapEventHandler__sget_SINGLETON(): i64 {
     ScrollMapEventHandler__clinit()
-    return ScrollMapEventHandler__sv_SINGLETON
+    return jr_rd(ScrollMapEventHandler__sv_SINGLETON)
 }
 fn ScrollMapEventHandler__sset_SINGLETON(v: i64): i64 {
     ScrollMapEventHandler__clinit()
-    ScrollMapEventHandler__sv_SINGLETON = v
+    ScrollMapEventHandler__sv_SINGLETON = jr_rcswap(v, ScrollMapEventHandler__sv_SINGLETON)
     return v
 }
 fn ScrollMapEventHandler__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ScrollMapEventHandler__clinit(): i64 {
     }
     ScrollMapEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    ScrollMapEventHandler__sv_SINGLETON = ScrollMapEventHandler__new_0()
+    ScrollMapEventHandler__sv_SINGLETON = jr_rcswap(ScrollMapEventHandler__new_0(), ScrollMapEventHandler__sv_SINGLETON)
     return 0
 }
 fn ScrollMapEventHandler__initFields(this: i64): i64 {
@@ -56,10 +56,12 @@ fn ScrollMapEventHandler__new_0(): i64 {
     return this
 }
 fn ScrollMapEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ScrollMapEventHandler__clinit()
-        return ScrollMapEventHandler__sget_SINGLETON()
+        return jr_fret(ScrollMapEventHandler__sget_SINGLETON())
 }
 fn ScrollMapEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -68,8 +70,8 @@ fn ScrollMapEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerI
         _ = l_scrollMapEventListenerInterface
         jm_onMoveEvent_1__hO__xScrollMapEvent(l_scrollMapEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

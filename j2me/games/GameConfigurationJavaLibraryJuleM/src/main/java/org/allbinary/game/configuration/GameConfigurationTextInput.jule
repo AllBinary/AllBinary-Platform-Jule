@@ -19,31 +19,31 @@ let mut GameConfigurationTextInput__sinit: i64 = i64(0)
 let mut GameConfigurationTextInput__sv_hashtable: i64 = i64(0)
 fn GameConfigurationTextInput__sget_hashtable(): i64 {
     GameConfigurationTextInput__clinit()
-    return GameConfigurationTextInput__sv_hashtable
+    return jr_rd(GameConfigurationTextInput__sv_hashtable)
 }
 fn GameConfigurationTextInput__sset_hashtable(v: i64): i64 {
     GameConfigurationTextInput__clinit()
-    GameConfigurationTextInput__sv_hashtable = v
+    GameConfigurationTextInput__sv_hashtable = jr_rcswap(v, GameConfigurationTextInput__sv_hashtable)
     return v
 }
 let mut GameConfigurationTextInput__sv_SIMULATOR_IP: i64 = i64(0)
 fn GameConfigurationTextInput__sget_SIMULATOR_IP(): i64 {
     GameConfigurationTextInput__clinit()
-    return GameConfigurationTextInput__sv_SIMULATOR_IP
+    return jr_rd(GameConfigurationTextInput__sv_SIMULATOR_IP)
 }
 fn GameConfigurationTextInput__sset_SIMULATOR_IP(v: i64): i64 {
     GameConfigurationTextInput__clinit()
-    GameConfigurationTextInput__sv_SIMULATOR_IP = v
+    GameConfigurationTextInput__sv_SIMULATOR_IP = jr_rcswap(v, GameConfigurationTextInput__sv_SIMULATOR_IP)
     return v
 }
 let mut GameConfigurationTextInput__sv_SIMULATOR_PORT: i64 = i64(0)
 fn GameConfigurationTextInput__sget_SIMULATOR_PORT(): i64 {
     GameConfigurationTextInput__clinit()
-    return GameConfigurationTextInput__sv_SIMULATOR_PORT
+    return jr_rd(GameConfigurationTextInput__sv_SIMULATOR_PORT)
 }
 fn GameConfigurationTextInput__sset_SIMULATOR_PORT(v: i64): i64 {
     GameConfigurationTextInput__clinit()
-    GameConfigurationTextInput__sv_SIMULATOR_PORT = v
+    GameConfigurationTextInput__sv_SIMULATOR_PORT = jr_rcswap(v, GameConfigurationTextInput__sv_SIMULATOR_PORT)
     return v
 }
 fn GameConfigurationTextInput__clinit(): i64 {
@@ -52,9 +52,9 @@ fn GameConfigurationTextInput__clinit(): i64 {
     }
     GameConfigurationTextInput__sinit = 1
     Object__clinit()
-    GameConfigurationTextInput__sv_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0())
-    GameConfigurationTextInput__sv_SIMULATOR_IP = GameConfigurationTextInput__new_2(jr_str("IP: "), jr_str("192.168.1.3"))
-    GameConfigurationTextInput__sv_SIMULATOR_PORT = GameConfigurationTextInput__new_2(jr_str("Port: "), jr_str("8010"))
+    GameConfigurationTextInput__sv_hashtable = jr_rcswap(jm_createHashtable_0(StdUtil__s_getInstance_0()), GameConfigurationTextInput__sv_hashtable)
+    GameConfigurationTextInput__sv_SIMULATOR_IP = jr_rcswap(GameConfigurationTextInput__new_2(jr_str("IP: "), jr_str("192.168.1.3")), GameConfigurationTextInput__sv_SIMULATOR_IP)
+    GameConfigurationTextInput__sv_SIMULATOR_PORT = jr_rcswap(GameConfigurationTextInput__new_2(jr_str("Port: "), jr_str("8010")), GameConfigurationTextInput__sv_SIMULATOR_PORT)
     return 0
 }
 fn GameConfigurationTextInput__initFields(this: i64): i64 {
@@ -103,45 +103,51 @@ fn GameConfigurationTextInput__new_2(p_label: i64, p_text: i64): i64 {
     return this
 }
 fn GameConfigurationTextInput__s_update_1__pO(p_textField: i64): i64 {
+    jr_fenterP(0)
     GameConfigurationTextInput__clinit()
     mut l_textField := i64(p_textField)
     _ = l_textField
         mut l_anyType := i64(jm_getLabel_0(l_textField))
         _ = l_anyType
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameConfigurationTextInput := i64(jm_get_1__hO__xAny(GameConfigurationTextInput__sget_hashtable(), l_anyType))
         _ = l_gameConfigurationTextInput
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setText_1__hS(l_gameConfigurationTextInput, jm_getString_0(l_textField))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameConfigurationTextInput__m_setText_1__pS(this: i64, p_text: i64): i64 {
+    jr_fenterP(0)
     mut l_text := i64(p_text)
     _ = l_text
         GameConfigurationTextInput__uset_text(this, l_text)
-    return 0
+    return jr_fretP(0)
 }
 fn GameConfigurationTextInput__m_getText_0(this: i64): i64 {
-        return GameConfigurationTextInput__uget_text(this)
+    jr_fenter(0)
+        return jr_fret(GameConfigurationTextInput__uget_text(this))
 }
 fn GameConfigurationTextInput__m_setLabel_1__pS(this: i64, p_label: i64): i64 {
+    jr_fenterP(0)
     mut l_label := i64(p_label)
     _ = l_label
         GameConfigurationTextInput__uset_label(this, l_label)
-    return 0
+    return jr_fretP(0)
 }
 fn GameConfigurationTextInput__m_getLabel_0(this: i64): i64 {
-        return GameConfigurationTextInput__uget_label(this)
+    jr_fenter(0)
+        return jr_fret(GameConfigurationTextInput__uget_label(this))
 }
 fn GameConfigurationTextInput__s_getHashtable_0(): i64 {
+    jr_fenter(0)
     GameConfigurationTextInput__clinit()
-        return GameConfigurationTextInput__sget_hashtable()
+        return jr_fret(GameConfigurationTextInput__sget_hashtable())
 }
 

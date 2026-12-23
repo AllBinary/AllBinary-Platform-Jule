@@ -19,21 +19,21 @@ let mut TransformHttpRequestDocument__sinit: i64 = i64(0)
 let mut TransformHttpRequestDocument__sv_language: i64 = i64(0)
 fn TransformHttpRequestDocument__sget_language(): i64 {
     TransformHttpRequestDocument__clinit()
-    return TransformHttpRequestDocument__sv_language
+    return jr_rd(TransformHttpRequestDocument__sv_language)
 }
 fn TransformHttpRequestDocument__sset_language(v: i64): i64 {
     TransformHttpRequestDocument__clinit()
-    TransformHttpRequestDocument__sv_language = v
+    TransformHttpRequestDocument__sv_language = jr_rcswap(v, TransformHttpRequestDocument__sv_language)
     return v
 }
 let mut TransformHttpRequestDocument__sv_local: i64 = i64(0)
 fn TransformHttpRequestDocument__sget_local(): i64 {
     TransformHttpRequestDocument__clinit()
-    return TransformHttpRequestDocument__sv_local
+    return jr_rd(TransformHttpRequestDocument__sv_local)
 }
 fn TransformHttpRequestDocument__sset_local(v: i64): i64 {
     TransformHttpRequestDocument__clinit()
-    TransformHttpRequestDocument__sv_local = v
+    TransformHttpRequestDocument__sv_local = jr_rcswap(v, TransformHttpRequestDocument__sv_local)
     return v
 }
 fn TransformHttpRequestDocument__clinit(): i64 {
@@ -42,8 +42,8 @@ fn TransformHttpRequestDocument__clinit(): i64 {
     }
     TransformHttpRequestDocument__sinit = 1
     Object__clinit()
-    TransformHttpRequestDocument__sv_language = jr_str("en")
-    TransformHttpRequestDocument__sv_local = jr_str("US")
+    TransformHttpRequestDocument__sv_language = jr_rcswap(jr_str("en"), TransformHttpRequestDocument__sv_language)
+    TransformHttpRequestDocument__sv_local = jr_rcswap(jr_str("US"), TransformHttpRequestDocument__sv_local)
     return 0
 }
 fn TransformHttpRequestDocument__initFields(this: i64): i64 {
@@ -231,43 +231,46 @@ fn TransformHttpRequestDocument__new_1(p_searchRequest: i64): i64 {
     return this
 }
 fn TransformHttpRequestDocument__m_getBaseNode_0(this: i64): i64 {
-        return TransformHttpRequestDocument__uget_baseNode(this)
+    jr_fenter(0)
+        return jr_fret(TransformHttpRequestDocument__uget_baseNode(this))
 }
 fn TransformHttpRequestDocument__m_getDoc_0(this: i64): i64 {
-        return TransformHttpRequestDocument__uget_document(this)
+    jr_fenter(0)
+        return jr_fret(TransformHttpRequestDocument__uget_document(this))
 }
 fn TransformHttpRequestDocument__m_log_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(TransformHttpRequestDocument__uget_baseNode(this) != 0)) {
             jm_append_1__hS(l_stringBuffer, jr_str("BaseNode: "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hU(l_stringBuffer, jm_getNodeName_0(TransformHttpRequestDocument__uget_baseNode(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_append_1__hS(l_stringBuffer, jr_str("Log-Error: BaseNode is Null"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\x0aDocument: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, XmlDocumentHelper__s_toString_1__hO(TransformHttpRequestDocument__uget_document(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

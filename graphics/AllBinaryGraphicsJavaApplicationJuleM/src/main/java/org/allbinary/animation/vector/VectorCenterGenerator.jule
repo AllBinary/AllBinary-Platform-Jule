@@ -15,6 +15,7 @@
 
 // jclass VectorCenterGenerator extends Object
 // jfield VectorCenterGenerator logUtil commonStrings minX minY maxX maxY dx dy width height
+// jprim VectorCenterGenerator minX minY maxX maxY dx dy width height
 let mut VectorCenterGenerator__sinit: i64 = i64(0)
 fn VectorCenterGenerator__clinit(): i64 {
     if (VectorCenterGenerator__sinit != 0) {
@@ -78,25 +79,26 @@ fn VectorCenterGenerator__new_0(): i64 {
     return this
 }
 fn VectorCenterGenerator__m_calculate_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
+    jr_fenterP(1)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
         mut l_graphicItemArray := i64(jm_toArray_0(jm_keySet_0(l_hashMap)))
         _ = l_graphicItemArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_graphicItemArray))
         _ = l_size
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70702 := true
-_ = jfirst_N70702
+            mut jfirst_N70703 := true
+_ = jfirst_N70703
             for {
-                if (!jfirst_N70702) {
+                if (!jfirst_N70703) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70702 = false
+                jfirst_N70703 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -117,92 +119,93 @@ _ = jfirst_N70702
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("minX: "), jr_strOfLong(VectorCenterGenerator__uget_minX(this))), jr_str(" minY: ")), jr_strOfLong(VectorCenterGenerator__uget_minY(this))), jr_str(" maxX: ")), jr_strOfLong(VectorCenterGenerator__uget_maxX(this))), jr_str(" maxY: ")), jr_strOfLong(VectorCenterGenerator__uget_maxY(this))), this, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)))
+        jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_str("minX: "), jr_strOfLong(VectorCenterGenerator__uget_minX(this)), 0, 1), jr_str(" minY: "), 1, 0), jr_strOfLong(VectorCenterGenerator__uget_minY(this)), 1, 1), jr_str(" maxX: "), 1, 0), jr_strOfLong(VectorCenterGenerator__uget_maxX(this)), 1, 1), jr_str(" maxY: "), 1, 0), jr_strOfLong(VectorCenterGenerator__uget_maxY(this)), 1, 1), this, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setWidth_1__hI(this, ji(VectorCenterGenerator__uget_maxX(this) - VectorCenterGenerator__uget_minX(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setHeight_1__hI(this, ji(VectorCenterGenerator__uget_maxY(this) - VectorCenterGenerator__uget_minY(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_max := i64(jm_getWidth_0(this))
         _ = l_max
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(VectorCenterGenerator__u_getHeight_0(this) > l_max)) {
             l_max = jm_getHeight_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_middle := i64(jidiv(l_max, 2))
         _ = l_middle
         mut l_commonLabels := i64(CommonLabels__s_getInstance_0())
         _ = l_commonLabels
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_s := i64(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_WIDTH_LABEL(l_commonLabels)), VectorCenterGenerator__u_getWidth_0(this)), jgetf_HEIGHT_LABEL(l_commonLabels)), VectorCenterGenerator__u_getHeight_0(this)), jr_str(" max: ")), l_max), jr_str(" middle: ")), l_middle)))
+        mut l_s := i64(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_WIDTH_LABEL(l_commonLabels)), VectorCenterGenerator__u_getWidth_0(this)), jgetf_HEIGHT_LABEL(l_commonLabels)), VectorCenterGenerator__u_getHeight_0(this)), jr_str(" max: ")), l_max), jr_str(" middle: ")), l_middle)))
         _ = l_s
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil(this), l_s, this, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_currentMiddleX := i64(ji(VectorCenterGenerator__uget_minX(this) + jidiv(jm_getWidth_0(this), 2)))
         _ = l_currentMiddleX
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_currentMiddleY := i64(ji(VectorCenterGenerator__uget_minY(this) + jidiv(jm_getHeight_0(this), 2)))
         _ = l_currentMiddleY
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         VectorCenterGenerator__uset_dx(this, ji(l_middle - l_currentMiddleX))
         VectorCenterGenerator__uset_dy(this, ji(l_middle - l_currentMiddleY))
-    return 0
+    return jr_fretP(0)
 }
 fn VectorCenterGenerator__m_transform_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
+    jr_fenterP(1)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
         jm_calculate_1__hO__xHashMap(this, l_hashMap)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(" dx: ")), VectorCenterGenerator__uget_dx(this)), jr_str(" dy: ")), VectorCenterGenerator__uget_dy(this))), this, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)))
+        jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str(" dx: ")), VectorCenterGenerator__uget_dx(this)), jr_str(" dy: ")), VectorCenterGenerator__uget_dy(this))), this, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_graphicItemArray := i64(jm_toArray_0(jm_keySet_0(l_hashMap)))
         _ = l_graphicItemArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_graphicItemArray))
         _ = l_size
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72239 := true
-_ = jfirst_N72239
+            mut jfirst_N72247 := true
+_ = jfirst_N72247
             for {
-                if (!jfirst_N72239) {
+                if (!jfirst_N72247) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72239 = false
+                jfirst_N72247 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -232,11 +235,12 @@ _ = jfirst_N72239
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList(this: i64, p_pointVector: i64): i64 {
+    jr_fenterP(0)
     mut l_pointVector := i64(p_pointVector)
     _ = l_pointVector
         for {
@@ -248,13 +252,13 @@ fn VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList(this: i64, p_poin
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N72698 := true
-_ = jfirst_N72698
+                mut jfirst_N72706 := true
+_ = jfirst_N72706
                 for {
-                    if (!jfirst_N72698) {
+                    if (!jfirst_N72706) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72698 = false
+                    jfirst_N72706 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -312,19 +316,20 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(VectorCenterGenerator__uget_logUtil(this), jgetf_EXCEPTION(VectorCenterGenerator__uget_commonStrings(this)), this, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorCenterGenerator__s_translate_3__pOII(p_list: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(1)
     VectorCenterGenerator__clinit()
     mut l_list := i64(p_list)
     _ = l_list
@@ -332,37 +337,41 @@ fn VectorCenterGenerator__s_translate_3__pOII(p_list: i64, p_x: i64, p_y: i64): 
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        mut l_graphicsPipe := i64(BasicGraphicsPipeline__new_1(l_list))
+        mut l_graphicsPipe := i64(jr_hold(0, BasicGraphicsPipeline__new_1(l_list)))
         _ = l_graphicsPipe
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_createMatrix_0(l_graphicsPipe)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_translate_2__hII(l_graphicsPipe, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getMatrix_0(l_graphicsPipe)
+        return jr_fret(jm_getMatrix_0(l_graphicsPipe))
 }
 fn VectorCenterGenerator__m_getWidth_0(this: i64): i64 {
-        return VectorCenterGenerator__uget_width(this)
+    jr_fenterP(0)
+        return jr_fretP(VectorCenterGenerator__uget_width(this))
 }
 fn VectorCenterGenerator__m_setWidth_1__pI(this: i64, p_width: i64): i64 {
+    jr_fenterP(0)
     mut l_width := i64(p_width)
     _ = l_width
         VectorCenterGenerator__uset_width(this, l_width)
-    return 0
+    return jr_fretP(0)
 }
 fn VectorCenterGenerator__m_getHeight_0(this: i64): i64 {
-        return VectorCenterGenerator__uget_height(this)
+    jr_fenterP(0)
+        return jr_fretP(VectorCenterGenerator__uget_height(this))
 }
 fn VectorCenterGenerator__m_setHeight_1__pI(this: i64, p_height: i64): i64 {
+    jr_fenterP(0)
     mut l_height := i64(p_height)
     _ = l_height
         VectorCenterGenerator__uset_height(this, l_height)
-    return 0
+    return jr_fretP(0)
 }
 

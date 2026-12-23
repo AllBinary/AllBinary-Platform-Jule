@@ -19,11 +19,11 @@ let mut ABToGBUtil__sinit: i64 = i64(0)
 let mut ABToGBUtil__sv_instance: i64 = i64(0)
 fn ABToGBUtil__sget_instance(): i64 {
     ABToGBUtil__clinit()
-    return ABToGBUtil__sv_instance
+    return jr_rd(ABToGBUtil__sv_instance)
 }
 fn ABToGBUtil__sset_instance(v: i64): i64 {
     ABToGBUtil__clinit()
-    ABToGBUtil__sv_instance = v
+    ABToGBUtil__sv_instance = jr_rcswap(v, ABToGBUtil__sv_instance)
     return v
 }
 fn ABToGBUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ABToGBUtil__clinit(): i64 {
     }
     ABToGBUtil__sinit = 1
     Object__clinit()
-    ABToGBUtil__sv_instance = ABToGBUtil__new_0()
+    ABToGBUtil__sv_instance = jr_rcswap(ABToGBUtil__new_0(), ABToGBUtil__sv_instance)
     return 0
 }
 fn ABToGBUtil__initFields(this: i64): i64 {
@@ -64,7 +64,8 @@ fn ABToGBUtil__new_0(): i64 {
     return this
 }
 fn ABToGBUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ABToGBUtil__clinit()
-        return ABToGBUtil__sget_instance()
+        return jr_fret(ABToGBUtil__sget_instance())
 }
 

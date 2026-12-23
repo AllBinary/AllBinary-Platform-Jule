@@ -36,6 +36,7 @@ fn VectorAnimation__initFields(this: i64): i64 {
     return 0
 }
 fn VectorAnimation__s_createVectorAnimation_3__pAOO(p_currentPoints2: i64, p_basicColor: i64, p_animationBehavior: i64): i64 {
+    jr_fenter(0)
     VectorAnimation__clinit()
     mut l_currentPoints2 := i64(p_currentPoints2)
     _ = l_currentPoints2
@@ -43,10 +44,10 @@ fn VectorAnimation__s_createVectorAnimation_3__pAOO(p_currentPoints2: i64, p_bas
     _ = l_basicColor
     mut l_animationBehavior := i64(p_animationBehavior)
     _ = l_animationBehavior
-        mut l_currentPoints := i64(jr_newArray3(1, jr_alen(l_currentPoints2), 2))
+        mut l_currentPoints := i64(jr_newArray3P(1, jr_alen(l_currentPoints2), 2))
         _ = l_currentPoints
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_currentPoints2))
         _ = l_size
@@ -74,9 +75,9 @@ _ = jfirst_N69156
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return VectorAnimation__new_3(l_currentPoints, l_basicColor, l_animationBehavior)
+        return jr_fret(VectorAnimation__new_3(l_currentPoints, l_basicColor, l_animationBehavior))
 }
 fn VectorAnimation__init_3(this: i64, p_currentPoints: i64, p_basicColor: i64, p_animationBehavior: i64): i64 {
     mut l_currentPoints := i64(p_currentPoints)
@@ -111,6 +112,7 @@ fn VectorAnimation__new_3(p_currentPoints: i64, p_basicColor: i64, p_animationBe
     return this
 }
 fn VectorAnimation__m_setBasicColorP_1__pO__xBasicColor(this: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
         mut l_changed := i64(0)
@@ -119,21 +121,22 @@ fn VectorAnimation__m_setBasicColorP_1__pO__xBasicColor(this: i64, p_basicColor:
             l_changed = 1
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         IndexedAnimation__m_setBasicColorP_1__hO__xBasicColor(this, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(l_changed) {
             jm_updateModifiers_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_changeBasicColor_1__pO__xBasicColor(this: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
         mut l_changed := i64(0)
@@ -142,21 +145,22 @@ fn VectorAnimation__m_changeBasicColor_1__pO__xBasicColor(this: i64, p_basicColo
             l_changed = 1
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         IndexedAnimation__m_changeBasicColor_1__hO__xBasicColor(this, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(l_changed) {
             jm_updateModifiers_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_setAlpha_1__pI(this: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_alpha := i64(p_alpha)
     _ = l_alpha
         mut l_changed := i64(0)
@@ -165,66 +169,76 @@ fn VectorAnimation__m_setAlpha_1__pI(this: i64, p_alpha: i64): i64 {
             l_changed = 1
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         IndexedAnimation__m_setAlpha_1__hI(this, l_alpha)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(l_changed) {
             jm_updateModifiers_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_setScale_2__pDD(this: i64, p_scaleX: i64, p_scaleY: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleX := i64(p_scaleX)
     _ = l_scaleX
     mut l_scaleY := i64(p_scaleY)
     _ = l_scaleY
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_setMaxScale_2__pDD(this: i64, p_maxScaleX: i64, p_maxScaleY: i64): i64 {
+    jr_fenterP(0)
     mut l_maxScaleX := i64(p_maxScaleX)
     _ = l_maxScaleX
     mut l_maxScaleY := i64(p_maxScaleY)
     _ = l_maxScaleY
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_updateModifiers_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_getAnimationSize_0(this: i64): i64 {
-        return jm_getSize_0(this)
+    jr_fenterP(0)
+        return jr_fretP(jm_getSize_0(this))
 }
 fn VectorAnimation__m_getSize_0(this: i64): i64 {
-        return jr_alen(VectorAnimation__uget_currentPoints(this))
+    jr_fenterP(0)
+        return jr_fretP(jr_alen(VectorAnimation__uget_currentPoints(this)))
 }
 fn VectorAnimation__m_setSequence_1__pA__xintA(this: i64, p_sequence: i64): i64 {
+    jr_fenterP(0)
     mut l_sequence := i64(p_sequence)
     _ = l_sequence
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_getSequence_0(this: i64): i64 {
-        return PrimitiveIntUtil__s_getArrayInstance_0()
+    jr_fenter(0)
+        return jr_fret(PrimitiveIntUtil__s_getArrayInstance_0())
 }
 fn VectorAnimation__m_nextFrame_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_next_0(VectorAnimation__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_previousFrame_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_previous_0(VectorAnimation__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_paintVectors_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_x := i64(p_x)
@@ -286,15 +300,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(VectorAnimation__uget_logUtil(this), jgetf_EXCEPTION(VectorAnimation__uget_commonStrings(this)), this, jr_str("paintVectors"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_x := i64(p_x)
@@ -303,42 +318,47 @@ fn VectorAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: 
     _ = l_y
         jm_setBasicColorP_2__hOU(VectorAnimation__uget_basicSetColorUtil(this), l_graphics, VectorAnimation__uget_basicColor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paintVectors_3__hOII__xGraphics_int_int(this, l_graphics, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_getFrame_0(this: i64): i64 {
-        return jm_getIndex_0(VectorAnimation__uget_circularIndexUtil(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getIndex_0(VectorAnimation__uget_circularIndexUtil(this)))
 }
 fn VectorAnimation__m_setFrame_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenterP(0)
     mut l_index := i64(p_index)
     _ = l_index
         jm_setIndex_1__hI(VectorAnimation__uget_circularIndexUtil(this), l_index)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_getPoints_1__pI(this: i64, p_frame: i64): i64 {
+    jr_fenter(0)
     mut l_frame := i64(p_frame)
     _ = l_frame
-        return jr_aget(VectorAnimation__uget_currentPoints(this), l_frame)
+        return jr_fret(jr_aget(VectorAnimation__uget_currentPoints(this), l_frame))
 }
 fn VectorAnimation__m_setPoints_1__pA__xintAAA(this: i64, p_currentPoints: i64): i64 {
+    jr_fenterP(0)
     mut l_currentPoints := i64(p_currentPoints)
     _ = l_currentPoints
         VectorAnimation__uset_currentPoints(this, l_currentPoints)
         VectorAnimation__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(jr_alen(l_currentPoints)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn VectorAnimation__m_getBasicColorP_0(this: i64): i64 {
-        return IndexedAnimation__m_getBasicColorP_0(this)
+    jr_fenter(0)
+        return jr_fret(IndexedAnimation__m_getBasicColorP_0(this))
 }
 

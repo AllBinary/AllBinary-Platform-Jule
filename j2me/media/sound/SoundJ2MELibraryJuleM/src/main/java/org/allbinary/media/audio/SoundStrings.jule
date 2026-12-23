@@ -19,11 +19,11 @@ let mut SoundStrings__sinit: i64 = i64(0)
 let mut SoundStrings__sv_instance: i64 = i64(0)
 fn SoundStrings__sget_instance(): i64 {
     SoundStrings__clinit()
-    return SoundStrings__sv_instance
+    return jr_rd(SoundStrings__sv_instance)
 }
 fn SoundStrings__sset_instance(v: i64): i64 {
     SoundStrings__clinit()
-    SoundStrings__sv_instance = v
+    SoundStrings__sv_instance = jr_rcswap(v, SoundStrings__sv_instance)
     return v
 }
 fn SoundStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SoundStrings__clinit(): i64 {
     }
     SoundStrings__sinit = 1
     Object__clinit()
-    SoundStrings__sv_instance = SoundStrings__new_0()
+    SoundStrings__sv_instance = jr_rcswap(SoundStrings__new_0(), SoundStrings__sv_instance)
     return 0
 }
 fn SoundStrings__initFields(this: i64): i64 {
@@ -80,7 +80,8 @@ fn SoundStrings__new_0(): i64 {
     return this
 }
 fn SoundStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SoundStrings__clinit()
-        return SoundStrings__sget_instance()
+        return jr_fret(SoundStrings__sget_instance())
 }
 

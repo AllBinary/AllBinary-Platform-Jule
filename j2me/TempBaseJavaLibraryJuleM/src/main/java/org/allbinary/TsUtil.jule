@@ -18,11 +18,11 @@ let mut TsUtil__sinit: i64 = i64(0)
 let mut TsUtil__sv_instance: i64 = i64(0)
 fn TsUtil__sget_instance(): i64 {
     TsUtil__clinit()
-    return TsUtil__sv_instance
+    return jr_rd(TsUtil__sv_instance)
 }
 fn TsUtil__sset_instance(v: i64): i64 {
     TsUtil__clinit()
-    TsUtil__sv_instance = v
+    TsUtil__sv_instance = jr_rcswap(v, TsUtil__sv_instance)
     return v
 }
 fn TsUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn TsUtil__clinit(): i64 {
     }
     TsUtil__sinit = 1
     Object__clinit()
-    TsUtil__sv_instance = TsUtil__new_0()
+    TsUtil__sv_instance = jr_rcswap(TsUtil__new_0(), TsUtil__sv_instance)
     return 0
 }
 fn TsUtil__initFields(this: i64): i64 {
@@ -55,25 +55,30 @@ fn TsUtil__new_0(): i64 {
     return this
 }
 fn TsUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TsUtil__clinit()
-        return TsUtil__sget_instance()
+        return jr_fret(TsUtil__sget_instance())
 }
 fn TsUtil__m_longBitsToDouble_1__pL(this: i64, p_bits: i64): i64 {
+    jr_fenterP(0)
     mut l_bits := i64(p_bits)
     _ = l_bits
-        return Double__s_longBitsToDouble_1__hL(l_bits)
+        return jr_fretP(Double__s_longBitsToDouble_1__hL(l_bits))
 }
 fn TsUtil__m_intBitsToFloat_1__pI(this: i64, p_bits: i64): i64 {
+    jr_fenterP(0)
     mut l_bits := i64(p_bits)
     _ = l_bits
-        return Float__s_intBitsToFloat_1__hI(l_bits)
+        return jr_fretP(Float__s_intBitsToFloat_1__hI(l_bits))
 }
 fn TsUtil__m_hashCode_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenterP(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        return jm_hashCode_0(l_anyType)
+        return jr_fretP(jm_hashCode_0(l_anyType))
 }
 fn TsUtil__m_waitFor_2__pOL__xAny_long(this: i64, p_any: i64, p_timeoutMillis: i64): i64 {
+    jr_fenterP(0)
     mut l_any := i64(p_any)
     _ = l_any
     mut l_timeoutMillis := i64(p_timeoutMillis)
@@ -82,15 +87,16 @@ fn TsUtil__m_waitFor_2__pOL__xAny_long(this: i64, p_any: i64, p_timeoutMillis: i
         _ = l_anyType
         jm_wait_1__hL(l_anyType, l_timeoutMillis)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TsUtil__m_compareTo_2__pSS(this: i64, p_a: i64, p_b: i64): i64 {
+    jr_fenterP(0)
     mut l_a := i64(p_a)
     _ = l_a
     mut l_b := i64(p_b)
     _ = l_b
-        return jm_compareTo_1__hS(l_a, l_b)
+        return jr_fretP(jm_compareTo_1__hS(l_a, l_b))
 }
 

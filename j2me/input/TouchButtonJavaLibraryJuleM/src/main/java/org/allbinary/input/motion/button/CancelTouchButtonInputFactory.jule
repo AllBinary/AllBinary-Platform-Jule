@@ -19,11 +19,11 @@ let mut CancelTouchButtonInputFactory__sinit: i64 = i64(0)
 let mut CancelTouchButtonInputFactory__sv_instance: i64 = i64(0)
 fn CancelTouchButtonInputFactory__sget_instance(): i64 {
     CancelTouchButtonInputFactory__clinit()
-    return CancelTouchButtonInputFactory__sv_instance
+    return jr_rd(CancelTouchButtonInputFactory__sv_instance)
 }
 fn CancelTouchButtonInputFactory__sset_instance(v: i64): i64 {
     CancelTouchButtonInputFactory__clinit()
-    CancelTouchButtonInputFactory__sv_instance = v
+    CancelTouchButtonInputFactory__sv_instance = jr_rcswap(v, CancelTouchButtonInputFactory__sv_instance)
     return v
 }
 fn CancelTouchButtonInputFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CancelTouchButtonInputFactory__clinit(): i64 {
     }
     CancelTouchButtonInputFactory__sinit = 1
     Object__clinit()
-    CancelTouchButtonInputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    CancelTouchButtonInputFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), CancelTouchButtonInputFactory__sv_instance)
     return 0
 }
 fn CancelTouchButtonInputFactory__initFields(this: i64): i64 {
@@ -43,17 +43,18 @@ fn CancelTouchButtonInputFactory__initFields(this: i64): i64 {
     return 0
 }
 fn CancelTouchButtonInputFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CancelTouchButtonInputFactory__clinit()
         if jr_test(jb(CancelTouchButtonInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             CancelTouchButtonInputFactory__sset_instance(CancelTouchButtonInputFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return CancelTouchButtonInputFactory__sget_instance()
+        return jr_fret(CancelTouchButtonInputFactory__sget_instance())
 }
 fn CancelTouchButtonInputFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -117,8 +118,9 @@ fn CancelTouchButtonInputFactory__new_0(): i64 {
     return this
 }
 fn CancelTouchButtonInputFactory__m_getCancel_1__pO__xTouchButtonInput(this: i64, p_touchButtonInput: i64): i64 {
+    jr_fenter(0)
     mut l_touchButtonInput := i64(p_touchButtonInput)
     _ = l_touchButtonInput
-        return jr_aget(CancelTouchButtonInputFactory__uget_cancelInputArray(this), jm_getSourceId_0(l_touchButtonInput))
+        return jr_fret(jr_aget(CancelTouchButtonInputFactory__uget_cancelInputArray(this), jm_getSourceId_0(l_touchButtonInput)))
 }
 

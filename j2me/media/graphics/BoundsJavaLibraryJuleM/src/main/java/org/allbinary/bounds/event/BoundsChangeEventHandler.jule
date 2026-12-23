@@ -18,11 +18,11 @@ let mut BoundsChangeEventHandler__sinit: i64 = i64(0)
 let mut BoundsChangeEventHandler__sv_SINGLETON: i64 = i64(0)
 fn BoundsChangeEventHandler__sget_SINGLETON(): i64 {
     BoundsChangeEventHandler__clinit()
-    return BoundsChangeEventHandler__sv_SINGLETON
+    return jr_rd(BoundsChangeEventHandler__sv_SINGLETON)
 }
 fn BoundsChangeEventHandler__sset_SINGLETON(v: i64): i64 {
     BoundsChangeEventHandler__clinit()
-    BoundsChangeEventHandler__sv_SINGLETON = v
+    BoundsChangeEventHandler__sv_SINGLETON = jr_rcswap(v, BoundsChangeEventHandler__sv_SINGLETON)
     return v
 }
 fn BoundsChangeEventHandler__clinit(): i64 {
@@ -31,7 +31,7 @@ fn BoundsChangeEventHandler__clinit(): i64 {
     }
     BoundsChangeEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    BoundsChangeEventHandler__sv_SINGLETON = BoundsChangeEventHandler__new_0()
+    BoundsChangeEventHandler__sv_SINGLETON = jr_rcswap(BoundsChangeEventHandler__new_0(), BoundsChangeEventHandler__sv_SINGLETON)
     return 0
 }
 fn BoundsChangeEventHandler__initFields(this: i64): i64 {
@@ -56,10 +56,12 @@ fn BoundsChangeEventHandler__new_0(): i64 {
     return this
 }
 fn BoundsChangeEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BoundsChangeEventHandler__clinit()
-        return BoundsChangeEventHandler__sget_SINGLETON()
+        return jr_fret(BoundsChangeEventHandler__sget_SINGLETON())
 }
 fn BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -68,8 +70,8 @@ fn BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListen
         _ = l_boundsChangeEventListener
         jm_onBoundsChangeEvent_1__hO__xBoundsChangeEvent(l_boundsChangeEventListener, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

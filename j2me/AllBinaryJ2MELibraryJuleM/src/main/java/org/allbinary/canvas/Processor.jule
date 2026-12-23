@@ -18,11 +18,11 @@ let mut Processor__sinit: i64 = i64(0)
 let mut Processor__sv_SINGLETON: i64 = i64(0)
 fn Processor__sget_SINGLETON(): i64 {
     Processor__clinit()
-    return Processor__sv_SINGLETON
+    return jr_rd(Processor__sv_SINGLETON)
 }
 fn Processor__sset_SINGLETON(v: i64): i64 {
     Processor__clinit()
-    Processor__sv_SINGLETON = v
+    Processor__sv_SINGLETON = jr_rcswap(v, Processor__sv_SINGLETON)
     return v
 }
 fn Processor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn Processor__clinit(): i64 {
     }
     Processor__sinit = 1
     Object__clinit()
-    Processor__sv_SINGLETON = Processor__new_0()
+    Processor__sv_SINGLETON = jr_rcswap(Processor__new_0(), Processor__sv_SINGLETON)
     return 0
 }
 fn Processor__initFields(this: i64): i64 {
@@ -55,15 +55,18 @@ fn Processor__new_0(): i64 {
     return this
 }
 fn Processor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     Processor__clinit()
-        return Processor__sget_SINGLETON()
+        return jr_fret(Processor__sget_SINGLETON())
 }
 fn Processor__m_process_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn Processor__m_processt_1__pL(this: i64, p_timeDelta: i64): i64 {
+    jr_fenterP(0)
     mut l_timeDelta := i64(p_timeDelta)
     _ = l_timeDelta
-    return 0
+    return jr_fretP(0)
 }
 

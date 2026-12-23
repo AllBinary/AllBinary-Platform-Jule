@@ -19,11 +19,11 @@ let mut SaveGameForm__sinit: i64 = i64(0)
 let mut SaveGameForm__sv_FORM: i64 = i64(0)
 fn SaveGameForm__sget_FORM(): i64 {
     SaveGameForm__clinit()
-    return SaveGameForm__sv_FORM
+    return jr_rd(SaveGameForm__sv_FORM)
 }
 fn SaveGameForm__sset_FORM(v: i64): i64 {
     SaveGameForm__clinit()
-    SaveGameForm__sv_FORM = v
+    SaveGameForm__sv_FORM = jr_rcswap(v, SaveGameForm__sv_FORM)
     return v
 }
 fn SaveGameForm__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SaveGameForm__clinit(): i64 {
     }
     SaveGameForm__sinit = 1
     CommandForm__clinit()
-    SaveGameForm__sv_FORM = CommandForm__s_getNullCommandForm_0()
+    SaveGameForm__sv_FORM = jr_rcswap(CommandForm__s_getNullCommandForm_0(), SaveGameForm__sv_FORM)
     return 0
 }
 fn SaveGameForm__initFields(this: i64): i64 {
@@ -43,6 +43,7 @@ fn SaveGameForm__initFields(this: i64): i64 {
     return 0
 }
 fn SaveGameForm__s_createForm_4__pOSOO(p_commandListener: i64, p_title: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
+    jr_fenter(0)
     SaveGameForm__clinit()
     mut l_commandListener := i64(p_commandListener)
     _ = l_commandListener
@@ -54,13 +55,14 @@ fn SaveGameForm__s_createForm_4__pOSOO(p_commandListener: i64, p_title: i64, p_b
     _ = l_foregroundBasicColor
         SaveGameForm__sset_FORM(SaveGameForm__new_4(l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return SaveGameForm__sget_FORM()
+        return jr_fret(SaveGameForm__sget_FORM())
 }
 fn SaveGameForm__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SaveGameForm__clinit()
-        return SaveGameForm__sget_FORM()
+        return jr_fret(SaveGameForm__sget_FORM())
 }
 fn SaveGameForm__init_4(this: i64, p_commandListener: i64, p_title: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
     mut l_commandListener := i64(p_commandListener)
@@ -106,29 +108,30 @@ fn SaveGameForm__new_4(p_commandListener: i64, p_title: i64, p_backgrounBasicCol
     return this
 }
 fn SaveGameForm__m_initCommands_1__pO__xCommandListener(this: i64, p_cmdListener: i64): i64 {
+    jr_fenterP(0)
     mut l_cmdListener := i64(p_cmdListener)
     _ = l_cmdListener
         mut l_gameCommandsFactory := i64(GameCommandsFactory__s_getInstance_0())
         _ = l_gameCommandsFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeAllCommands_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addCommand_1__hU(this, jgetf_SAVE(l_gameCommandsFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,21 +18,21 @@ let mut AuthenticationRequestHelperFactory__sinit: i64 = i64(0)
 let mut AuthenticationRequestHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn AuthenticationRequestHelperFactory__sget_CLASSNAME(): i64 {
     AuthenticationRequestHelperFactory__clinit()
-    return AuthenticationRequestHelperFactory__sv_CLASSNAME
+    return jr_rd(AuthenticationRequestHelperFactory__sv_CLASSNAME)
 }
 fn AuthenticationRequestHelperFactory__sset_CLASSNAME(v: i64): i64 {
     AuthenticationRequestHelperFactory__clinit()
-    AuthenticationRequestHelperFactory__sv_CLASSNAME = v
+    AuthenticationRequestHelperFactory__sv_CLASSNAME = jr_rcswap(v, AuthenticationRequestHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut AuthenticationRequestHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn AuthenticationRequestHelperFactory__sget_FACTORYNAME(): i64 {
     AuthenticationRequestHelperFactory__clinit()
-    return AuthenticationRequestHelperFactory__sv_FACTORYNAME
+    return jr_rd(AuthenticationRequestHelperFactory__sv_FACTORYNAME)
 }
 fn AuthenticationRequestHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     AuthenticationRequestHelperFactory__clinit()
-    AuthenticationRequestHelperFactory__sv_FACTORYNAME = v
+    AuthenticationRequestHelperFactory__sv_FACTORYNAME = jr_rcswap(v, AuthenticationRequestHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn AuthenticationRequestHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn AuthenticationRequestHelperFactory__clinit(): i64 {
     }
     AuthenticationRequestHelperFactory__sinit = 1
     Object__clinit()
-    AuthenticationRequestHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.AuthenticationRequestHelper")
-    AuthenticationRequestHelperFactory__sv_FACTORYNAME = jr_str("AuthenticationRequestHelperFactory")
+    AuthenticationRequestHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.AuthenticationRequestHelper"), AuthenticationRequestHelperFactory__sv_CLASSNAME)
+    AuthenticationRequestHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("AuthenticationRequestHelperFactory"), AuthenticationRequestHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn AuthenticationRequestHelperFactory__initFields(this: i64): i64 {
@@ -67,17 +67,19 @@ fn AuthenticationRequestHelperFactory__new_0(): i64 {
     return this
 }
 fn AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(AuthenticationRequestHelperFactory__sget_FACTORYNAME(), AuthenticationRequestHelperFactory__sget_CLASSNAME(), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(AuthenticationRequestHelperFactory__sget_FACTORYNAME(), AuthenticationRequestHelperFactory__sget_CLASSNAME(), l_hashMap, l_pageContext))
 }
 fn AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest(this: i64, p_hashMap: i64, p_httpServletRequest: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_httpServletRequest := i64(p_httpServletRequest)
     _ = l_httpServletRequest
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_HttpServletRequest(AuthenticationRequestHelperFactory__sget_FACTORYNAME(), AuthenticationRequestHelperFactory__sget_CLASSNAME(), l_hashMap, l_httpServletRequest)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_HttpServletRequest(AuthenticationRequestHelperFactory__sget_FACTORYNAME(), AuthenticationRequestHelperFactory__sget_CLASSNAME(), l_hashMap, l_httpServletRequest))
 }
 

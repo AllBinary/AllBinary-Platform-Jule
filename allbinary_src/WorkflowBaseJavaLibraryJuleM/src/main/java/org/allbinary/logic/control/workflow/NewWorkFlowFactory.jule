@@ -19,11 +19,11 @@ let mut NewWorkFlowFactory__sinit: i64 = i64(0)
 let mut NewWorkFlowFactory__sv_instance: i64 = i64(0)
 fn NewWorkFlowFactory__sget_instance(): i64 {
     NewWorkFlowFactory__clinit()
-    return NewWorkFlowFactory__sv_instance
+    return jr_rd(NewWorkFlowFactory__sv_instance)
 }
 fn NewWorkFlowFactory__sset_instance(v: i64): i64 {
     NewWorkFlowFactory__clinit()
-    NewWorkFlowFactory__sv_instance = v
+    NewWorkFlowFactory__sv_instance = jr_rcswap(v, NewWorkFlowFactory__sv_instance)
     return v
 }
 fn NewWorkFlowFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn NewWorkFlowFactory__clinit(): i64 {
     }
     NewWorkFlowFactory__sinit = 1
     Object__clinit()
-    NewWorkFlowFactory__sv_instance = NewWorkFlowFactory__new_0()
+    NewWorkFlowFactory__sv_instance = jr_rcswap(NewWorkFlowFactory__new_0(), NewWorkFlowFactory__sv_instance)
     return 0
 }
 fn NewWorkFlowFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn NewWorkFlowFactory__initFields(this: i64): i64 {
     return 0
 }
 fn NewWorkFlowFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NewWorkFlowFactory__clinit()
-        return NewWorkFlowFactory__sget_instance()
+        return jr_fret(NewWorkFlowFactory__sget_instance())
 }
 fn NewWorkFlowFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn NewWorkFlowFactory__new_0(): i64 {
     return this
 }
 fn NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext(this: i64, p_abeClientInformation: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_hashMap := i64(p_hashMap)
@@ -113,7 +115,7 @@ _ = jret_N70977
 if (jexc != 0) {
     break
     }
-return jret_N70977
+return jr_fret(jret_N70977)
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
@@ -123,19 +125,19 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(NewWorkFlowFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getInstance(HashMap)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -145,27 +147,28 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(NewWorkFlowFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getInstance(HashMap)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String(this: i64, p_abeClientInformation: i64, p_className: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_className := i64(p_className)
@@ -187,7 +190,7 @@ _ = jret_N71821
 if (jexc != 0) {
     break
     }
-return jret_N71821
+return jr_fret(jret_N71821)
             } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_str("No WorkFlow ClassName")))
             if (jexc != 0) {
@@ -207,19 +210,19 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(NewWorkFlowFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -229,24 +232,24 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(NewWorkFlowFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -18,31 +18,31 @@ let mut InGameOptionsForm__sinit: i64 = i64(0)
 let mut InGameOptionsForm__sv_DISPLAY: i64 = i64(0)
 fn InGameOptionsForm__sget_DISPLAY(): i64 {
     InGameOptionsForm__clinit()
-    return InGameOptionsForm__sv_DISPLAY
+    return jr_rd(InGameOptionsForm__sv_DISPLAY)
 }
 fn InGameOptionsForm__sset_DISPLAY(v: i64): i64 {
     InGameOptionsForm__clinit()
-    InGameOptionsForm__sv_DISPLAY = v
+    InGameOptionsForm__sv_DISPLAY = jr_rcswap(v, InGameOptionsForm__sv_DISPLAY)
     return v
 }
 let mut InGameOptionsForm__sv_SAVE: i64 = i64(0)
 fn InGameOptionsForm__sget_SAVE(): i64 {
     InGameOptionsForm__clinit()
-    return InGameOptionsForm__sv_SAVE
+    return jr_rd(InGameOptionsForm__sv_SAVE)
 }
 fn InGameOptionsForm__sset_SAVE(v: i64): i64 {
     InGameOptionsForm__clinit()
-    InGameOptionsForm__sv_SAVE = v
+    InGameOptionsForm__sv_SAVE = jr_rcswap(v, InGameOptionsForm__sv_SAVE)
     return v
 }
 let mut InGameOptionsForm__sv_DEFAULT: i64 = i64(0)
 fn InGameOptionsForm__sget_DEFAULT(): i64 {
     InGameOptionsForm__clinit()
-    return InGameOptionsForm__sv_DEFAULT
+    return jr_rd(InGameOptionsForm__sv_DEFAULT)
 }
 fn InGameOptionsForm__sset_DEFAULT(v: i64): i64 {
     InGameOptionsForm__clinit()
-    InGameOptionsForm__sv_DEFAULT = v
+    InGameOptionsForm__sv_DEFAULT = jr_rcswap(v, InGameOptionsForm__sv_DEFAULT)
     return v
 }
 fn InGameOptionsForm__clinit(): i64 {
@@ -51,9 +51,9 @@ fn InGameOptionsForm__clinit(): i64 {
     }
     InGameOptionsForm__sinit = 1
     CommandForm__clinit()
-    InGameOptionsForm__sv_DISPLAY = Command__new_4(jr_str("Options In Game"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1)
-    InGameOptionsForm__sv_SAVE = Command__new_4(jr_str("Save"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1)
-    InGameOptionsForm__sv_DEFAULT = Command__new_4(jr_str("Default"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1)
+    InGameOptionsForm__sv_DISPLAY = jr_rcswap(Command__new_4(jr_str("Options In Game"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1), InGameOptionsForm__sv_DISPLAY)
+    InGameOptionsForm__sv_SAVE = jr_rcswap(Command__new_4(jr_str("Save"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1), InGameOptionsForm__sv_SAVE)
+    InGameOptionsForm__sv_DEFAULT = jr_rcswap(Command__new_4(jr_str("Default"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1), InGameOptionsForm__sv_DEFAULT)
     return 0
 }
 fn InGameOptionsForm__initFields(this: i64): i64 {
@@ -107,24 +107,25 @@ fn InGameOptionsForm__new_4(p_commandListener: i64, p_title: i64, p_backgrounBas
     return this
 }
 fn InGameOptionsForm__m_initCommands_1__pO__xCommandListener(this: i64, p_cmdListener: i64): i64 {
+    jr_fenterP(0)
     mut l_cmdListener := i64(p_cmdListener)
     _ = l_cmdListener
         jm_removeAllCommands_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addCommand_1__hO(this, InGameOptionsForm__sget_DEFAULT())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

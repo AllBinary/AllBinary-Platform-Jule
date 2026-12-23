@@ -19,11 +19,11 @@ let mut AboutPaintableFactory__sinit: i64 = i64(0)
 let mut AboutPaintableFactory__sv_instance: i64 = i64(0)
 fn AboutPaintableFactory__sget_instance(): i64 {
     AboutPaintableFactory__clinit()
-    return AboutPaintableFactory__sv_instance
+    return jr_rd(AboutPaintableFactory__sv_instance)
 }
 fn AboutPaintableFactory__sset_instance(v: i64): i64 {
     AboutPaintableFactory__clinit()
-    AboutPaintableFactory__sv_instance = v
+    AboutPaintableFactory__sv_instance = jr_rcswap(v, AboutPaintableFactory__sv_instance)
     return v
 }
 fn AboutPaintableFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AboutPaintableFactory__clinit(): i64 {
     }
     AboutPaintableFactory__sinit = 1
     Object__clinit()
-    AboutPaintableFactory__sv_instance = AboutPaintableFactory__new_0()
+    AboutPaintableFactory__sv_instance = jr_rcswap(AboutPaintableFactory__new_0(), AboutPaintableFactory__sv_instance)
     return 0
 }
 fn AboutPaintableFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn AboutPaintableFactory__initFields(this: i64): i64 {
     return 0
 }
 fn AboutPaintableFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AboutPaintableFactory__clinit()
-        return AboutPaintableFactory__sget_instance()
+        return jr_fret(AboutPaintableFactory__sget_instance())
 }
 fn AboutPaintableFactory__init_0(this: i64): i64 {
     Object__init_0(this)

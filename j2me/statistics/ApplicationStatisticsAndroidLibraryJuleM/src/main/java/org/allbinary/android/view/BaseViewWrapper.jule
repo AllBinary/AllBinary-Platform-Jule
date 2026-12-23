@@ -18,11 +18,11 @@ let mut BaseViewWrapper__sinit: i64 = i64(0)
 let mut BaseViewWrapper__sv_NULL_VIEW_WRAPPER: i64 = i64(0)
 fn BaseViewWrapper__sget_NULL_VIEW_WRAPPER(): i64 {
     BaseViewWrapper__clinit()
-    return BaseViewWrapper__sv_NULL_VIEW_WRAPPER
+    return jr_rd(BaseViewWrapper__sv_NULL_VIEW_WRAPPER)
 }
 fn BaseViewWrapper__sset_NULL_VIEW_WRAPPER(v: i64): i64 {
     BaseViewWrapper__clinit()
-    BaseViewWrapper__sv_NULL_VIEW_WRAPPER = v
+    BaseViewWrapper__sv_NULL_VIEW_WRAPPER = jr_rcswap(v, BaseViewWrapper__sv_NULL_VIEW_WRAPPER)
     return v
 }
 fn BaseViewWrapper__clinit(): i64 {
@@ -31,7 +31,7 @@ fn BaseViewWrapper__clinit(): i64 {
     }
     BaseViewWrapper__sinit = 1
     Object__clinit()
-    BaseViewWrapper__sv_NULL_VIEW_WRAPPER = BaseViewWrapper__new_0()
+    BaseViewWrapper__sv_NULL_VIEW_WRAPPER = jr_rcswap(BaseViewWrapper__new_0(), BaseViewWrapper__sv_NULL_VIEW_WRAPPER)
     return 0
 }
 fn BaseViewWrapper__initFields(this: i64): i64 {
@@ -55,9 +55,11 @@ fn BaseViewWrapper__new_0(): i64 {
     return this
 }
 fn BaseViewWrapper__m_invalidate_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn BaseViewWrapper__m_postInvalidate_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

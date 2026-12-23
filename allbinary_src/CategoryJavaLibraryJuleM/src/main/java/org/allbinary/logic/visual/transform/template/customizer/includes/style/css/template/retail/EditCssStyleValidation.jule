@@ -85,55 +85,60 @@ fn EditCssStyleValidation__new_b_1(p_hashMap: i64): i64 {
     return this
 }
 fn EditCssStyleValidation__m_isValid_0(this: i64): i64 {
-        return CssStyleValidation__m_isValid_0(this)
+    jr_fenter(0)
+        return jr_fret(CssStyleValidation__m_isValid_0(this))
 }
 fn EditCssStyleValidation__m_validationInfo_0(this: i64): i64 {
-        return CssStyleValidation__m_validationInfo_0(this)
+    jr_fenter(0)
+        return jr_fret(CssStyleValidation__m_validationInfo_0(this))
 }
 fn EditCssStyleValidation__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn EditCssStyleValidation__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn EditCssStyleValidation__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(1)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(jm_createElement_1__hS(l_document, jgetf_NAME(StylesData__s_getInstance_0())))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_styleNode := i64(jm_createElement_1__hS(l_document, jgetf_NAME(StyleData__s_getInstance_0())))
         _ = l_styleNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_node, l_styleNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_appendChild_1__hU(l_styleNode, jm_toXmlNode_1__hO__xDocument(ColorsView__new_0(), l_document))
+        jm_appendChild_1__hU(l_styleNode, jm_toXmlNode_1__hO__xDocument(jr_hold(0, ColorsView__new_0()), l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(EditCssStyleValidation__uget_cssStyleElementVector(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N70375 := true
-_ = jfirst_N70375
+            mut jfirst_N70379 := true
+_ = jfirst_N70379
             for {
-                if (!jfirst_N70375) {
+                if (!jfirst_N70379) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N70375 = false
+                jfirst_N70379 = false
                 if (!jr_test(jb(l_i < l_size))) {
                     break
                 }
@@ -149,8 +154,8 @@ _ = jfirst_N70375
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

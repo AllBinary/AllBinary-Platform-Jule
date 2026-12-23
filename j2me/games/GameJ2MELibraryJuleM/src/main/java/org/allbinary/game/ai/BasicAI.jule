@@ -15,25 +15,26 @@
 
 // jclass BasicAI extends ArtificialIntelligence implements GameKeyEventSourceInterface
 // jfield BasicAI logUtil commonStrings gameKeyEventFactory ownerLayerInterface gameInput lastKey
+// jprim BasicAI lastKey
 let mut BasicAI__sinit: i64 = i64(0)
 let mut BasicAI__sv_AI_VISITOR: i64 = i64(0)
 fn BasicAI__sget_AI_VISITOR(): i64 {
     BasicAI__clinit()
-    return BasicAI__sv_AI_VISITOR
+    return jr_rd(BasicAI__sv_AI_VISITOR)
 }
 fn BasicAI__sset_AI_VISITOR(v: i64): i64 {
     BasicAI__clinit()
-    BasicAI__sv_AI_VISITOR = v
+    BasicAI__sv_AI_VISITOR = jr_rcswap(v, BasicAI__sv_AI_VISITOR)
     return v
 }
 let mut BasicAI__sv_ID: i64 = i64(0)
 fn BasicAI__sget_ID(): i64 {
     BasicAI__clinit()
-    return BasicAI__sv_ID
+    return jr_rd(BasicAI__sv_ID)
 }
 fn BasicAI__sset_ID(v: i64): i64 {
     BasicAI__clinit()
-    BasicAI__sv_ID = v
+    BasicAI__sv_ID = jr_rcswap(v, BasicAI__sv_ID)
     return v
 }
 fn BasicAI__clinit(): i64 {
@@ -42,8 +43,8 @@ fn BasicAI__clinit(): i64 {
     }
     BasicAI__sinit = 1
     ArtificialIntelligence__clinit()
-    BasicAI__sv_AI_VISITOR = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2)
-    BasicAI__sv_ID = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1)
+    BasicAI__sv_AI_VISITOR = jr_rcswap(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2), BasicAI__sv_AI_VISITOR)
+    BasicAI__sv_ID = jr_rcswap(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1), BasicAI__sv_ID)
     return 0
 }
 fn BasicAI__initFields(this: i64): i64 {
@@ -90,68 +91,77 @@ fn BasicAI__new_2(p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
     return this
 }
 fn BasicAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(BasicAI__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicAI__m_processKeyAI_1__pI(this: i64, p_key: i64): i64 {
+    jr_fenterP(0)
     mut l_key := i64(p_key)
     _ = l_key
         if jr_test(jb(l_key != (-1))) {
             jm_add_1__hU(BasicAI__uget_gameInput(this), jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory(this), this, l_key))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicAI__m_setLastKey_1__pI(this: i64, p_lastKey: i64): i64 {
+    jr_fenterP(0)
     mut l_lastKey := i64(p_lastKey)
     _ = l_lastKey
         BasicAI__uset_lastKey(this, l_lastKey)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicAI__m_getLastKey_0(this: i64): i64 {
-        return BasicAI__uget_lastKey(this)
+    jr_fenterP(0)
+        return jr_fretP(BasicAI__uget_lastKey(this))
 }
 fn BasicAI__m_getOwnerLayerInterface_0(this: i64): i64 {
-        return BasicAI__uget_ownerLayerInterface(this)
+    jr_fenter(0)
+        return jr_fret(BasicAI__uget_ownerLayerInterface(this))
 }
 fn BasicAI__m_getGameInput_0(this: i64): i64 {
-        return BasicAI__uget_gameInput(this)
+    jr_fenter(0)
+        return jr_fret(BasicAI__uget_gameInput(this))
 }
 fn BasicAI__m_getName_0(this: i64): i64 {
-        return jr_classNameOf(this)
+    jr_fenter(0)
+        return jr_fret(jr_classNameOf(this))
 }
 fn BasicAI__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" LastKey: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, CanvasUtil__s_getKeyName_1__hI(jm_getLastKey_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn BasicAI__m_getSourceId_0(this: i64): i64 {
-        return 1
+    jr_fenterP(0)
+        return jr_fretP(1)
 }
 

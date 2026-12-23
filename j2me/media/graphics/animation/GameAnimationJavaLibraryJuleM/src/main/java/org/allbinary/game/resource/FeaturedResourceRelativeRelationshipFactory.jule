@@ -19,11 +19,11 @@ let mut FeaturedResourceRelativeRelationshipFactory__sinit: i64 = i64(0)
 let mut FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE: i64 = i64(0)
 fn FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE(): i64 {
     FeaturedResourceRelativeRelationshipFactory__clinit()
-    return FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE
+    return jr_rd(FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE)
 }
 fn FeaturedResourceRelativeRelationshipFactory__sset_INSTANCE(v: i64): i64 {
     FeaturedResourceRelativeRelationshipFactory__clinit()
-    FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE = v
+    FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE = jr_rcswap(v, FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE)
     return v
 }
 fn FeaturedResourceRelativeRelationshipFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn FeaturedResourceRelativeRelationshipFactory__clinit(): i64 {
     }
     FeaturedResourceRelativeRelationshipFactory__sinit = 1
     FeaturedResourceFactory__clinit()
-    FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE = FeaturedResourceRelativeRelationshipFactory__new_0()
+    FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE = jr_rcswap(FeaturedResourceRelativeRelationshipFactory__new_0(), FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE)
     return 0
 }
 fn FeaturedResourceRelativeRelationshipFactory__initFields(this: i64): i64 {
@@ -61,10 +61,12 @@ fn FeaturedResourceRelativeRelationshipFactory__new_0(): i64 {
     return this
 }
 fn FeaturedResourceRelativeRelationshipFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FeaturedResourceRelativeRelationshipFactory__clinit()
-        return FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE()
+        return jr_fret(FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE())
 }
 fn FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer(this: i64, p_resource: i64, p_layer: i64): i64 {
+    jr_fenter(1)
     mut l_resource := i64(p_resource)
     _ = l_resource
     mut l_layer := i64(p_layer)
@@ -72,23 +74,23 @@ fn FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2_
         mut l_featureReleaseList := i64(jm_getList_0(this))
         _ = l_featureReleaseList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(jm_getList_0(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69874 := true
-_ = jfirst_N69874
+            mut jfirst_N69875 := true
+_ = jfirst_N69875
             for {
-                if (!jfirst_N69874) {
+                if (!jfirst_N69875) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69874 = false
+                jfirst_N69875 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -104,7 +106,7 @@ _ = jfirst_N69874
     break
     }
                 if jr_test(jb(l_list != jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil(this)))) {
-                    return jm_duplicate_2__hOO__xBasicArrayList_AllBinaryLayer(this, l_list, l_layer)
+                    return jr_fret(jm_duplicate_2__hOO__xBasicArrayList_AllBinaryLayer(this, l_list, l_layer))
                 }
                 if (jexc != 0) {
     break
@@ -116,15 +118,16 @@ _ = jfirst_N69874
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Not available for current feature selection or Resource: ")), l_resource))))
+        jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Not available for current feature selection or Resource: ")), l_resource))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer(this: i64, p_list: i64, p_layer: i64): i64 {
+    jr_fenter(0)
     mut l_list := i64(p_list)
     _ = l_list
     mut l_layer := i64(p_layer)
@@ -132,28 +135,28 @@ fn FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayL
         mut l_pointFactory := i64(PointFactory__s_getInstance_0())
         _ = l_pointFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_newList := i64(BasicArrayListD__new_0())
         _ = l_newList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70479 := true
-_ = jfirst_N70479
+            mut jfirst_N70483 := true
+_ = jfirst_N70483
             for {
-                if (!jfirst_N70479) {
+                if (!jfirst_N70483) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70479 = false
+                jfirst_N70483 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -169,8 +172,8 @@ _ = jfirst_N70479
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newList
+        return jr_fret(l_newList)
 }
 

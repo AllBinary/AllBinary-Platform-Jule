@@ -44,6 +44,7 @@ fn RandomTranslation__new_0(): i64 {
     return this
 }
 fn RandomTranslation__s_getInstance_2__pOI(p_vector: i64, p_howMuch: i64): i64 {
+    jr_fenter(1)
     RandomTranslation__clinit()
     mut l_vector := i64(p_vector)
     _ = l_vector
@@ -52,31 +53,31 @@ fn RandomTranslation__s_getInstance_2__pOI(p_vector: i64, p_howMuch: i64): i64 {
         mut l_myRandomFactory := i64(MyRandomFactory__s_getInstance_0())
         _ = l_myRandomFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_x := i64(ji(0 - jm_getNextInt_1__hI(l_myRandomFactory, l_howMuch)))
         _ = l_x
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_y := i64(jm_getNextInt_1__hI(l_myRandomFactory, l_howMuch))
         _ = l_y
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_graphicsPipe := i64(BasicGraphicsPipeline__new_1(l_vector))
+        mut l_graphicsPipe := i64(jr_hold(0, BasicGraphicsPipeline__new_1(l_vector)))
         _ = l_graphicsPipe
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_createMatrix_0(l_graphicsPipe)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_translate_2__hII(l_graphicsPipe, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getMatrix_0(l_graphicsPipe)
+        return jr_fret(jm_getMatrix_0(l_graphicsPipe))
 }
 

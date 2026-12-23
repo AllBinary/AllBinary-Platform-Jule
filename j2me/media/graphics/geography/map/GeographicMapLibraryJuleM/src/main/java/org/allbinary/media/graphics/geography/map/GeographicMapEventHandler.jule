@@ -19,11 +19,11 @@ let mut GeographicMapEventHandler__sinit: i64 = i64(0)
 let mut GeographicMapEventHandler__sv_instance: i64 = i64(0)
 fn GeographicMapEventHandler__sget_instance(): i64 {
     GeographicMapEventHandler__clinit()
-    return GeographicMapEventHandler__sv_instance
+    return jr_rd(GeographicMapEventHandler__sv_instance)
 }
 fn GeographicMapEventHandler__sset_instance(v: i64): i64 {
     GeographicMapEventHandler__clinit()
-    GeographicMapEventHandler__sv_instance = v
+    GeographicMapEventHandler__sv_instance = jr_rcswap(v, GeographicMapEventHandler__sv_instance)
     return v
 }
 fn GeographicMapEventHandler__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GeographicMapEventHandler__clinit(): i64 {
     }
     GeographicMapEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    GeographicMapEventHandler__sv_instance = GeographicMapEventHandler__new_0()
+    GeographicMapEventHandler__sv_instance = jr_rcswap(GeographicMapEventHandler__new_0(), GeographicMapEventHandler__sv_instance)
     return 0
 }
 fn GeographicMapEventHandler__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn GeographicMapEventHandler__initFields(this: i64): i64 {
     return 0
 }
 fn GeographicMapEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GeographicMapEventHandler__clinit()
-        return GeographicMapEventHandler__sget_instance()
+        return jr_fret(GeographicMapEventHandler__sget_instance())
 }
 fn GeographicMapEventHandler__init_0(this: i64): i64 {
     BasicEventHandler__init_0(this)
@@ -65,44 +66,48 @@ fn GeographicMapEventHandler__new_0(): i64 {
     return this
 }
 fn GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer(this: i64, p_gameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_gameLayer := i64(p_gameLayer)
     _ = l_gameLayer
         if jr_test(jnot(jm_contains_1__hO__xAllBinaryGameLayer(GeographicMapEventHandler__uget_list(this), l_gameLayer))) {
             jm_add_1__hO__xAllBinaryGameLayer(GeographicMapEventHandler__uget_list(this), l_gameLayer)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapEventHandler__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(GeographicMapEventHandler__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(GeographicMapEventHandler__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GeographicMapEventHandler__m_fireEvent_0(this: i64): i64 {
+    jr_fenterP(0)
         {
             mut l_index := i64(jm_size_0(GeographicMapEventHandler__uget_list(this)))
         _ = l_index
@@ -140,8 +145,8 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

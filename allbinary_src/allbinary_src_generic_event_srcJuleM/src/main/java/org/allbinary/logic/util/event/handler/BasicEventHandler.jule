@@ -19,11 +19,11 @@ let mut BasicEventHandler__sinit: i64 = i64(0)
 let mut BasicEventHandler__sv_PERFORMANCE_MESSAGE: i64 = i64(0)
 fn BasicEventHandler__sget_PERFORMANCE_MESSAGE(): i64 {
     BasicEventHandler__clinit()
-    return BasicEventHandler__sv_PERFORMANCE_MESSAGE
+    return jr_rd(BasicEventHandler__sv_PERFORMANCE_MESSAGE)
 }
 fn BasicEventHandler__sset_PERFORMANCE_MESSAGE(v: i64): i64 {
     BasicEventHandler__clinit()
-    BasicEventHandler__sv_PERFORMANCE_MESSAGE = v
+    BasicEventHandler__sv_PERFORMANCE_MESSAGE = jr_rcswap(v, BasicEventHandler__sv_PERFORMANCE_MESSAGE)
     return v
 }
 fn BasicEventHandler__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicEventHandler__clinit(): i64 {
     }
     BasicEventHandler__sinit = 1
     Object__clinit()
-    BasicEventHandler__sv_PERFORMANCE_MESSAGE = jr_str("Use Custom onEvent Methods for needed optimization")
+    BasicEventHandler__sv_PERFORMANCE_MESSAGE = jr_rcswap(jr_str("Use Custom onEvent Methods for needed optimization"), BasicEventHandler__sv_PERFORMANCE_MESSAGE)
     return 0
 }
 fn BasicEventHandler__initFields(this: i64): i64 {
@@ -65,20 +65,21 @@ fn BasicEventHandler__new_0(): i64 {
     return this
 }
 fn BasicEventHandler__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_LISTENER := i64(jr_str(" Listener: "))
         _ = l_LISTENER
         jm_append_1__hS(l_stringBuffer, jr_str("Total Listeners: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_eventListenerInterface := i64(0)
         _ = l_eventListenerInterface
@@ -120,64 +121,70 @@ _ = l_e
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn BasicEventHandler__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         BasicEventHandler__uset_eventListenerInterfaceList(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicEventHandler__m_addListenerSingleThreaded_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         if jr_test(jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
             jm_add_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicEventHandler__m_addListenerInterface_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         if jr_test(jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
             jm_add_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         mut l_index := i64(0)
@@ -216,22 +223,24 @@ _ = l_e
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_onEvent_1__hO__xAllBinaryEventObject(l_eventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicEventHandler__m_getEventListenerInterfaceListP_0(this: i64): i64 {
-        return BasicEventHandler__uget_eventListenerInterfaceList(this)
+    jr_fenter(0)
+        return jr_fret(BasicEventHandler__uget_eventListenerInterfaceList(this))
 }
 

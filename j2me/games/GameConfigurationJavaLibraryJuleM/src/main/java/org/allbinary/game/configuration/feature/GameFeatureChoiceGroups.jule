@@ -19,21 +19,21 @@ let mut GameFeatureChoiceGroups__sinit: i64 = i64(0)
 let mut GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive: i64 = i64(0)
 fn GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive(): i64 {
     GameFeatureChoiceGroups__clinit()
-    return GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive
+    return jr_rd(GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive)
 }
 fn GameFeatureChoiceGroups__sset_gameFeatureChoiceGroupsExclusive(v: i64): i64 {
     GameFeatureChoiceGroups__clinit()
-    GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive = v
+    GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive = jr_rcswap(v, GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive)
     return v
 }
 let mut GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple: i64 = i64(0)
 fn GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple(): i64 {
     GameFeatureChoiceGroups__clinit()
-    return GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple
+    return jr_rd(GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple)
 }
 fn GameFeatureChoiceGroups__sset_gameFeatureChoiceGroupsMultiple(v: i64): i64 {
     GameFeatureChoiceGroups__clinit()
-    GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple = v
+    GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple = jr_rcswap(v, GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple)
     return v
 }
 fn GameFeatureChoiceGroups__clinit(): i64 {
@@ -42,8 +42,8 @@ fn GameFeatureChoiceGroups__clinit(): i64 {
     }
     GameFeatureChoiceGroups__sinit = 1
     Object__clinit()
-    GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive = GameFeatureChoiceGroups__new_0()
-    GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple = GameFeatureChoiceGroups__new_0()
+    GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive = jr_rcswap(GameFeatureChoiceGroups__new_0(), GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive)
+    GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple = jr_rcswap(GameFeatureChoiceGroups__new_0(), GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple)
     return 0
 }
 fn GameFeatureChoiceGroups__initFields(this: i64): i64 {
@@ -72,25 +72,29 @@ fn GameFeatureChoiceGroups__new_0(): i64 {
     return this
 }
 fn GameFeatureChoiceGroups__s_getExclusiveInstance_0(): i64 {
+    jr_fenter(0)
     GameFeatureChoiceGroups__clinit()
-        return GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive()
+        return jr_fret(GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive())
 }
 fn GameFeatureChoiceGroups__s_getMultipleInstance_0(): i64 {
+    jr_fenter(0)
     GameFeatureChoiceGroups__clinit()
-        return GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple()
+        return jr_fret(GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple())
 }
 fn GameFeatureChoiceGroups__m_get_0(this: i64): i64 {
-        return GameFeatureChoiceGroups__uget_hashtable(this)
+    jr_fenter(0)
+        return jr_fret(GameFeatureChoiceGroups__uget_hashtable(this))
 }
 fn GameFeatureChoiceGroups__m_add_2__pSO__xString_BasicArrayList(this: i64, p_name: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
     mut l_list := i64(p_list)
     _ = l_list
         jm_put_2__hSO__xString_BasicArrayList(GameFeatureChoiceGroups__uget_hashtable(this), l_name, l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

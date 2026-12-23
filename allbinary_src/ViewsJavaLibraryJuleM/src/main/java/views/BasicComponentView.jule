@@ -15,6 +15,7 @@
 
 // jclass BasicComponentView extends Object implements TransformInterface
 // jfield BasicComponentView logUtil commonStrings abeClientInformation transformDocumentInterface transformInfoInterface NO_TYPE
+// jprim BasicComponentView NO_TYPE
 let mut BasicComponentView__sinit: i64 = i64(0)
 fn BasicComponentView__clinit(): i64 {
     if (BasicComponentView__sinit != 0) {
@@ -81,49 +82,57 @@ fn BasicComponentView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn BasicComponentView__m_getTypeId_0(this: i64): i64 {
-        return BasicComponentView__uget_NO_TYPE(this)
+    jr_fenterP(0)
+        return jr_fretP(BasicComponentView__uget_NO_TYPE(this))
 }
 fn BasicComponentView__m_getTransformDocumentInterface_0(this: i64): i64 {
-        return BasicComponentView__uget_transformDocumentInterface(this)
+    jr_fenter(0)
+        return jr_fret(BasicComponentView__uget_transformDocumentInterface(this))
 }
 fn BasicComponentView__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface(this: i64, p_transformDocumentInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_transformDocumentInterface := i64(p_transformDocumentInterface)
     _ = l_transformDocumentInterface
         BasicComponentView__uset_transformDocumentInterface(this, l_transformDocumentInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicComponentView__m_getTransformInfoInterface_0(this: i64): i64 {
-        return BasicComponentView__uget_transformInfoInterface(this)
+    jr_fenter(0)
+        return jr_fret(BasicComponentView__uget_transformInfoInterface(this))
 }
 fn BasicComponentView__m_setTransformInfoInterface_1__pO__xTransformInfoInterface(this: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
         BasicComponentView__uset_transformInfoInterface(this, l_transformInfoInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn BasicComponentView__m_toXmlDoc_0(this: i64): i64 {
-        return jm_getDoc_0(BasicComponentView__uget_transformDocumentInterface(this))
+    jr_fenter(0)
+        return jr_fret(jm_getDoc_0(BasicComponentView__uget_transformDocumentInterface(this)))
 }
 fn BasicComponentView__m_getDoc_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_document := i64(jm_getDataDocument_0(jm_getTransformInfoInterface_0(this)))
         _ = l_document
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_dataNode := i64(jm_importNode_2__hUZ(jm_getDoc_0(jm_getTransformDocumentInterface_0(this)), jm_getFirstChild_0(l_document), 1))
         _ = l_dataNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_dataNode != 0)) {
             jm_appendChild_1__hO__xNode(jm_getBaseNode_0(jm_getTransformDocumentInterface_0(this)), l_dataNode)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jm_getDoc_0(jm_getTransformDocumentInterface_0(this))
+        return jr_fret(jm_getDoc_0(jm_getTransformDocumentInterface_0(this)))
 }
 fn BasicComponentView__m_view_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(XmlDocumentHelper__s_toString_1__hO(jm_getDoc_0(this)))
             _ = l_success
@@ -135,7 +144,7 @@ fn BasicComponentView__m_view_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -144,20 +153,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicComponentView__uget_logUtil(this), jgetf_EXCEPTION(BasicComponentView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

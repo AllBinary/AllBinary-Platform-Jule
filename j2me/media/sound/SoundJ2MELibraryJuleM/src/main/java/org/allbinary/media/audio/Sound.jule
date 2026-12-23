@@ -53,24 +53,30 @@ fn Sound__new_1(p_resource: i64): i64 {
     return this
 }
 fn Sound__m_getResource_0(this: i64): i64 {
-        return Sound__uget_resource(this)
+    jr_fenter(0)
+        return jr_fret(Sound__uget_resource(this))
 }
 fn Sound__m_getPlayerP_0(this: i64): i64 {
-        return Sound__uget_player(this)
+    jr_fenter(0)
+        return jr_fret(Sound__uget_player(this))
 }
 fn Sound__m_setPlayerP_1__pO__xPlayer(this: i64, p_player: i64): i64 {
+    jr_fenterP(0)
     mut l_player := i64(p_player)
     _ = l_player
         Sound__uset_player(this, l_player)
-    return 0
+    return jr_fretP(0)
 }
 fn Sound__m_init_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn Sound__m_getDuration_0(this: i64): i64 {
-        return (-1)
+    jr_fenterP(0)
+        return jr_fretP((-1))
 }
 fn Sound__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_start_0(Sound__uget_player(this))
             if (jexc != 0) {
@@ -85,16 +91,16 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

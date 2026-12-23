@@ -19,11 +19,11 @@ let mut InitializerData__sinit: i64 = i64(0)
 let mut InitializerData__sv_instance: i64 = i64(0)
 fn InitializerData__sget_instance(): i64 {
     InitializerData__clinit()
-    return InitializerData__sv_instance
+    return jr_rd(InitializerData__sv_instance)
 }
 fn InitializerData__sset_instance(v: i64): i64 {
     InitializerData__clinit()
-    InitializerData__sv_instance = v
+    InitializerData__sv_instance = jr_rcswap(v, InitializerData__sv_instance)
     return v
 }
 fn InitializerData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InitializerData__clinit(): i64 {
     }
     InitializerData__sinit = 1
     Object__clinit()
-    InitializerData__sv_instance = InitializerData__new_0()
+    InitializerData__sv_instance = jr_rcswap(InitializerData__new_0(), InitializerData__sv_instance)
     return 0
 }
 fn InitializerData__initFields(this: i64): i64 {
@@ -220,51 +220,53 @@ fn InitializerData__new_0(): i64 {
     return this
 }
 fn InitializerData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InitializerData__clinit()
-        return InitializerData__sget_instance()
+        return jr_fret(InitializerData__sget_instance())
 }
 fn InitializerData__m_getJdbcDriverSolutionInfo_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("1. A JDBC driver you specified is not in your classpath.<br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("2. The JDBC driver you specified does not exit.<br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Solution: Get a JDBC driver. <br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("3. The JDBC driver you specified is not valid.<br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Solution: Use a valid JDBC driver.<p/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -19,11 +19,11 @@ let mut StoreRoleFactory__sinit: i64 = i64(0)
 let mut StoreRoleFactory__sv_instance: i64 = i64(0)
 fn StoreRoleFactory__sget_instance(): i64 {
     StoreRoleFactory__clinit()
-    return StoreRoleFactory__sv_instance
+    return jr_rd(StoreRoleFactory__sv_instance)
 }
 fn StoreRoleFactory__sset_instance(v: i64): i64 {
     StoreRoleFactory__clinit()
-    StoreRoleFactory__sv_instance = v
+    StoreRoleFactory__sv_instance = jr_rcswap(v, StoreRoleFactory__sv_instance)
     return v
 }
 fn StoreRoleFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn StoreRoleFactory__clinit(): i64 {
     }
     StoreRoleFactory__sinit = 1
     Object__clinit()
-    StoreRoleFactory__sv_instance = StoreRoleFactory__new_0()
+    StoreRoleFactory__sv_instance = jr_rcswap(StoreRoleFactory__new_0(), StoreRoleFactory__sv_instance)
     return 0
 }
 fn StoreRoleFactory__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn StoreRoleFactory__initFields(this: i64): i64 {
     return 0
 }
 fn StoreRoleFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StoreRoleFactory__clinit()
-        return StoreRoleFactory__sget_instance()
+        return jr_fret(StoreRoleFactory__sget_instance())
 }
 fn StoreRoleFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -98,12 +99,15 @@ fn StoreRoleFactory__new_0(): i64 {
     return this
 }
 fn StoreRoleFactory__m_getRoles_0(this: i64): i64 {
-        return StoreRoleFactory__uget_roles(this)
+    jr_fenter(0)
+        return jr_fret(StoreRoleFactory__uget_roles(this))
 }
 fn StoreRoleFactory__m_getSubscriberRoles_0(this: i64): i64 {
-        return StoreRoleFactory__uget_subscriberRoles(this)
+    jr_fenter(0)
+        return jr_fret(StoreRoleFactory__uget_subscriberRoles(this))
 }
 fn StoreRoleFactory__m_getWholesaleRoles_0(this: i64): i64 {
-        return StoreRoleFactory__uget_wholesaleRoles(this)
+    jr_fenter(0)
+        return jr_fret(StoreRoleFactory__uget_wholesaleRoles(this))
 }
 

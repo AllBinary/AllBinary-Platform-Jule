@@ -18,11 +18,11 @@ let mut PostGameCommandFactory__sinit: i64 = i64(0)
 let mut PostGameCommandFactory__sv_instance: i64 = i64(0)
 fn PostGameCommandFactory__sget_instance(): i64 {
     PostGameCommandFactory__clinit()
-    return PostGameCommandFactory__sv_instance
+    return jr_rd(PostGameCommandFactory__sv_instance)
 }
 fn PostGameCommandFactory__sset_instance(v: i64): i64 {
     PostGameCommandFactory__clinit()
-    PostGameCommandFactory__sv_instance = v
+    PostGameCommandFactory__sv_instance = jr_rcswap(v, PostGameCommandFactory__sv_instance)
     return v
 }
 fn PostGameCommandFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PostGameCommandFactory__clinit(): i64 {
     }
     PostGameCommandFactory__sinit = 1
     Object__clinit()
-    PostGameCommandFactory__sv_instance = PostGameCommandFactory__new_0()
+    PostGameCommandFactory__sv_instance = jr_rcswap(PostGameCommandFactory__new_0(), PostGameCommandFactory__sv_instance)
     return 0
 }
 fn PostGameCommandFactory__initFields(this: i64): i64 {
@@ -55,16 +55,18 @@ fn PostGameCommandFactory__new_0(): i64 {
     return this
 }
 fn PostGameCommandFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PostGameCommandFactory__clinit()
-        return PostGameCommandFactory__sget_instance()
+        return jr_fret(PostGameCommandFactory__sget_instance())
 }
 fn PostGameCommandFactory__m_addCommands_1__pO__xCanvas(this: i64, p_canvas: i64): i64 {
+    jr_fenterP(0)
     mut l_canvas := i64(p_canvas)
     _ = l_canvas
         jm_addCommands_1__hO__xCanvas(MultiPlayerGameFeatureFactory__s_getInstance_0(), l_canvas)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

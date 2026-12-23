@@ -19,11 +19,11 @@ let mut LogConfigType__sinit: i64 = i64(0)
 let mut LogConfigType__sv_availableLogConfigTypes: i64 = i64(0)
 fn LogConfigType__sget_availableLogConfigTypes(): i64 {
     LogConfigType__clinit()
-    return LogConfigType__sv_availableLogConfigTypes
+    return jr_rd(LogConfigType__sv_availableLogConfigTypes)
 }
 fn LogConfigType__sset_availableLogConfigTypes(v: i64): i64 {
     LogConfigType__clinit()
-    LogConfigType__sv_availableLogConfigTypes = v
+    LogConfigType__sv_availableLogConfigTypes = jr_rcswap(v, LogConfigType__sv_availableLogConfigTypes)
     return v
 }
 fn LogConfigType__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LogConfigType__clinit(): i64 {
     }
     LogConfigType__sinit = 1
     Object__clinit()
-    LogConfigType__sv_availableLogConfigTypes = BasicArrayListD__new_0()
+    LogConfigType__sv_availableLogConfigTypes = jr_rcswap(BasicArrayListD__new_0(), LogConfigType__sv_availableLogConfigTypes)
     return 0
 }
 fn LogConfigType__initFields(this: i64): i64 {
@@ -71,21 +71,25 @@ fn LogConfigType__new_2(p_name: i64, p_description: i64): i64 {
     return this
 }
 fn LogConfigType__m_getName_0(this: i64): i64 {
-        return LogConfigType__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(LogConfigType__uget_name(this))
 }
 fn LogConfigType__m_getDescription_0(this: i64): i64 {
-        return LogConfigType__uget_description(this)
+    jr_fenter(0)
+        return jr_fret(LogConfigType__uget_description(this))
 }
 fn LogConfigType__m_setName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         LogConfigType__uset_name(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn LogConfigType__m_setDescription_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         LogConfigType__uset_description(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 

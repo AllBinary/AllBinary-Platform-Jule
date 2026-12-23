@@ -19,21 +19,21 @@ let mut UpKeyEventHandlerBase__sinit: i64 = i64(0)
 let mut UpKeyEventHandlerBase__sv_TOTAL_LISTENERS: i64 = i64(0)
 fn UpKeyEventHandlerBase__sget_TOTAL_LISTENERS(): i64 {
     UpKeyEventHandlerBase__clinit()
-    return UpKeyEventHandlerBase__sv_TOTAL_LISTENERS
+    return jr_rd(UpKeyEventHandlerBase__sv_TOTAL_LISTENERS)
 }
 fn UpKeyEventHandlerBase__sset_TOTAL_LISTENERS(v: i64): i64 {
     UpKeyEventHandlerBase__clinit()
-    UpKeyEventHandlerBase__sv_TOTAL_LISTENERS = v
+    UpKeyEventHandlerBase__sv_TOTAL_LISTENERS = jr_rcswap(v, UpKeyEventHandlerBase__sv_TOTAL_LISTENERS)
     return v
 }
 let mut UpKeyEventHandlerBase__sv_LISTENER_LABEL: i64 = i64(0)
 fn UpKeyEventHandlerBase__sget_LISTENER_LABEL(): i64 {
     UpKeyEventHandlerBase__clinit()
-    return UpKeyEventHandlerBase__sv_LISTENER_LABEL
+    return jr_rd(UpKeyEventHandlerBase__sv_LISTENER_LABEL)
 }
 fn UpKeyEventHandlerBase__sset_LISTENER_LABEL(v: i64): i64 {
     UpKeyEventHandlerBase__clinit()
-    UpKeyEventHandlerBase__sv_LISTENER_LABEL = v
+    UpKeyEventHandlerBase__sv_LISTENER_LABEL = jr_rcswap(v, UpKeyEventHandlerBase__sv_LISTENER_LABEL)
     return v
 }
 fn UpKeyEventHandlerBase__clinit(): i64 {
@@ -42,8 +42,8 @@ fn UpKeyEventHandlerBase__clinit(): i64 {
     }
     UpKeyEventHandlerBase__sinit = 1
     BasicEventHandler__clinit()
-    UpKeyEventHandlerBase__sv_TOTAL_LISTENERS = jr_str(" Total PlayerGameInput Listeners: ")
-    UpKeyEventHandlerBase__sv_LISTENER_LABEL = jr_str(" PlayerGameInput Listener: ")
+    UpKeyEventHandlerBase__sv_TOTAL_LISTENERS = jr_rcswap(jr_str(" Total PlayerGameInput Listeners: "), UpKeyEventHandlerBase__sv_TOTAL_LISTENERS)
+    UpKeyEventHandlerBase__sv_LISTENER_LABEL = jr_rcswap(jr_str(" PlayerGameInput Listener: "), UpKeyEventHandlerBase__sv_LISTENER_LABEL)
     return 0
 }
 fn UpKeyEventHandlerBase__initFields(this: i64): i64 {
@@ -72,57 +72,62 @@ fn UpKeyEventHandlerBase__new_0(): i64 {
     return this
 }
 fn UpKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput(this: i64, p_playerGameInput: i64): i64 {
+    jr_fenterP(0)
     mut l_playerGameInput := i64(p_playerGameInput)
     _ = l_playerGameInput
         if jr_test(jnot(jm_contains_1__hO__xPlayerGameInput(UpKeyEventHandlerBase__uget_list(this), l_playerGameInput))) {
             jm_add_1__hO__xPlayerGameInput(UpKeyEventHandlerBase__uget_list(this), l_playerGameInput)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UpKeyEventHandlerBase__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(UpKeyEventHandlerBase__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UpKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(UpKeyEventHandlerBase__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListenerSingleThreaded_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UpKeyEventHandlerBase__m_removeListener_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(UpKeyEventHandlerBase__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UpKeyEventHandlerBase__m_fireEventForInteger_1__pO__xInteger(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         {
@@ -162,7 +167,7 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_index := i64(0)
         _ = l_index
@@ -195,11 +200,12 @@ _ = l_e
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UpKeyEventHandlerBase__m_processForInteger_2__pOO__xInteger_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -208,38 +214,39 @@ fn UpKeyEventHandlerBase__m_processForInteger_2__pOO__xInteger_EventListenerInte
         _ = l_upKeyEventListenerInterface
         jm_onUpKeyEvent_1__hO__xInteger(l_upKeyEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UpKeyEventHandlerBase__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, BasicEventHandler__m_toString_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, UpKeyEventHandlerBase__sget_TOTAL_LISTENERS())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(UpKeyEventHandlerBase__uget_list(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69352 := true
-_ = jfirst_N69352
+            mut jfirst_N69355 := true
+_ = jfirst_N69355
             for {
-                if (!jfirst_N69352) {
+                if (!jfirst_N69355) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69352 = false
+                jfirst_N69355 = false
                 if (!jr_test(jb(l_index < jm_size_0(UpKeyEventHandlerBase__uget_list(this))))) {
                     break
                 }
@@ -274,8 +281,8 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

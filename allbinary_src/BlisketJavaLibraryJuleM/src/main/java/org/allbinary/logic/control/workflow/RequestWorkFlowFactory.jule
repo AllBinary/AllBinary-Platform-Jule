@@ -45,6 +45,7 @@ fn RequestWorkFlowFactory__new_0(): i64 {
     return this
 }
 fn RequestWorkFlowFactory__s_getInstance_4__pOOOO(p_request: i64, p_response: i64, p_servletConfig: i64, p_servletContext: i64): i64 {
+    jr_fenter(0)
     RequestWorkFlowFactory__clinit()
     mut l_request := i64(p_request)
     _ = l_request
@@ -59,26 +60,27 @@ fn RequestWorkFlowFactory__s_getInstance_4__pOOOO(p_request: i64, p_response: i6
         mut l_requestCommand := i64(jm_getPathInfo_0(l_httpRequest))
         _ = l_requestCommand
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_index := i64(jm_indexOf_1__hS(l_requestCommand, jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
         _ = l_index
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_storeName := i64(jm_substring_2__hII(l_requestCommand, 0, l_index))
         _ = l_storeName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_requestName := i64(jm_substring_2__hII(l_requestCommand, l_index, jm_length_0(l_requestCommand)))
         _ = l_requestName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), l_requestName, l_storeName)
+        return jr_fret(jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), l_requestName, l_storeName))
 }
 fn RequestWorkFlowFactory__s_getInstance_2__pOO(p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     RequestWorkFlowFactory__clinit()
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
@@ -87,18 +89,18 @@ fn RequestWorkFlowFactory__s_getInstance_2__pOO(p_hashMap: i64, p_pageContext: i
         mut l_workFlowName := i64(jm_getParameter_1__hS(jm_getRequest_0(l_pageContext), jgetf_NAME(WorkFlowData__s_getInstance_0())))
         _ = l_workFlowName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_weblisketSession := i64(WeblisketSession__new_2(l_hashMap, l_pageContext))
         _ = l_weblisketSession
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_storeName := i64(jm_getStoreName_0(l_weblisketSession))
         _ = l_storeName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), l_workFlowName, l_storeName)
+        return jr_fret(jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), l_workFlowName, l_storeName))
 }
 

@@ -18,11 +18,11 @@ let mut PlatformBitmapBaseFactory__sinit: i64 = i64(0)
 let mut PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY: i64 = i64(0)
 fn PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(): i64 {
     PlatformBitmapBaseFactory__clinit()
-    return PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY
+    return jr_rd(PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY)
 }
 fn PlatformBitmapBaseFactory__sset_NULL_PLATFORM_BITMAP_BASE_FACTORY(v: i64): i64 {
     PlatformBitmapBaseFactory__clinit()
-    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY = v
+    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY = jr_rcswap(v, PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY)
     return v
 }
 fn PlatformBitmapBaseFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PlatformBitmapBaseFactory__clinit(): i64 {
     }
     PlatformBitmapBaseFactory__sinit = 1
     Object__clinit()
-    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY = PlatformBitmapBaseFactory__new_0()
+    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY = jr_rcswap(PlatformBitmapBaseFactory__new_0(), PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY)
     return 0
 }
 fn PlatformBitmapBaseFactory__initFields(this: i64): i64 {
@@ -55,12 +55,13 @@ fn PlatformBitmapBaseFactory__new_0(): i64 {
     return this
 }
 fn PlatformBitmapBaseFactory__m_createBitmap_1__pO__xImage(this: i64, p_image: i64): i64 {
+    jr_fenter(0)
     mut l_image := i64(p_image)
     _ = l_image
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

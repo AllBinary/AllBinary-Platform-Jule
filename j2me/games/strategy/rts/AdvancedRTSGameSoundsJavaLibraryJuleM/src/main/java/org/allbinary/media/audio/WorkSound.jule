@@ -17,11 +17,11 @@ let mut WorkSound__sinit: i64 = i64(0)
 let mut WorkSound__sv_soundInterface: i64 = i64(0)
 fn WorkSound__sget_soundInterface(): i64 {
     WorkSound__clinit()
-    return WorkSound__sv_soundInterface
+    return jr_rd(WorkSound__sv_soundInterface)
 }
 fn WorkSound__sset_soundInterface(v: i64): i64 {
     WorkSound__clinit()
-    WorkSound__sv_soundInterface = v
+    WorkSound__sv_soundInterface = jr_rcswap(v, WorkSound__sv_soundInterface)
     return v
 }
 fn WorkSound__clinit(): i64 {
@@ -30,7 +30,7 @@ fn WorkSound__clinit(): i64 {
     }
     WorkSound__sinit = 1
     CompositeSound__clinit()
-    WorkSound__sv_soundInterface = WorkSound__new_0()
+    WorkSound__sv_soundInterface = jr_rcswap(WorkSound__new_0(), WorkSound__sv_soundInterface)
     return 0
 }
 fn WorkSound__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn WorkSound__new_0(): i64 {
     return this
 }
 fn WorkSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     WorkSound__clinit()
-        return WorkSound__sget_soundInterface()
+        return jr_fret(WorkSound__sget_soundInterface())
 }
 

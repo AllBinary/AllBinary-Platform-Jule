@@ -19,21 +19,21 @@ let mut NullIndexedAnimationFactory__sinit: i64 = i64(0)
 let mut NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY: i64 = i64(0)
 fn NullIndexedAnimationFactory__sget_NULL_INDEXED_ANIMATION_ARRAY(): i64 {
     NullIndexedAnimationFactory__clinit()
-    return NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY
+    return jr_rd(NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY)
 }
 fn NullIndexedAnimationFactory__sset_NULL_INDEXED_ANIMATION_ARRAY(v: i64): i64 {
     NullIndexedAnimationFactory__clinit()
-    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY = v
+    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY = jr_rcswap(v, NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY)
     return v
 }
 let mut NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY: i64 = i64(0)
 fn NullIndexedAnimationFactory__sget_NULL_INDEXED_ANIMATION_FACTORY(): i64 {
     NullIndexedAnimationFactory__clinit()
-    return NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY
+    return jr_rd(NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY)
 }
 fn NullIndexedAnimationFactory__sset_NULL_INDEXED_ANIMATION_FACTORY(v: i64): i64 {
     NullIndexedAnimationFactory__clinit()
-    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY = v
+    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY = jr_rcswap(v, NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY)
     return v
 }
 fn NullIndexedAnimationFactory__clinit(): i64 {
@@ -42,8 +42,8 @@ fn NullIndexedAnimationFactory__clinit(): i64 {
     }
     NullIndexedAnimationFactory__sinit = 1
     Object__clinit()
-    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY = jr_newArray(0)
-    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY = NullIndexedAnimationFactory__new_0()
+    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY = jr_rcswap(jr_newArray(0), NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY)
+    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY = jr_rcswap(NullIndexedAnimationFactory__new_0(), NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY)
     return 0
 }
 fn NullIndexedAnimationFactory__initFields(this: i64): i64 {
@@ -72,22 +72,26 @@ fn NullIndexedAnimationFactory__new_0(): i64 {
     return this
 }
 fn NullIndexedAnimationFactory__s_getFactoryInstance_0(): i64 {
+    jr_fenter(0)
     NullIndexedAnimationFactory__clinit()
-        return NullIndexedAnimationFactory__sget_NULL_INDEXED_ANIMATION_FACTORY()
+        return jr_fret(NullIndexedAnimationFactory__sget_NULL_INDEXED_ANIMATION_FACTORY())
 }
 fn NullIndexedAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
-        return NullIndexedAnimationFactory__uget_NULL_ANIMATION(this)
+        return jr_fret(NullIndexedAnimationFactory__uget_NULL_ANIMATION(this))
 }
 fn NullIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation(this: i64, p_animationInterface: i64): i64 {
+    jr_fenter(0)
     mut l_animationInterface := i64(p_animationInterface)
     _ = l_animationInterface
-        return NullIndexedAnimationFactory__uget_NULL_ANIMATION(this)
+        return jr_fret(NullIndexedAnimationFactory__uget_NULL_ANIMATION(this))
 }
 fn NullIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
-    return 0
+    return jr_fretP(0)
 }
 

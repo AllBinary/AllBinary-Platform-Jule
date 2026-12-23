@@ -15,15 +15,16 @@
 
 // jclass NoDecimalTrigTable extends Object
 // jfield NoDecimalTrigTable mathUtil noDecimalSin noDecimalCos noDecimalTan SCALE
+// jprim NoDecimalTrigTable SCALE
 let mut NoDecimalTrigTable__sinit: i64 = i64(0)
 let mut NoDecimalTrigTable__sv_instance: i64 = i64(0)
 fn NoDecimalTrigTable__sget_instance(): i64 {
     NoDecimalTrigTable__clinit()
-    return NoDecimalTrigTable__sv_instance
+    return jr_rd(NoDecimalTrigTable__sv_instance)
 }
 fn NoDecimalTrigTable__sset_instance(v: i64): i64 {
     NoDecimalTrigTable__clinit()
-    NoDecimalTrigTable__sv_instance = v
+    NoDecimalTrigTable__sv_instance = jr_rcswap(v, NoDecimalTrigTable__sv_instance)
     return v
 }
 fn NoDecimalTrigTable__clinit(): i64 {
@@ -32,7 +33,7 @@ fn NoDecimalTrigTable__clinit(): i64 {
     }
     NoDecimalTrigTable__sinit = 1
     Object__clinit()
-    NoDecimalTrigTable__sv_instance = NoDecimalTrigTable__new_0()
+    NoDecimalTrigTable__sv_instance = jr_rcswap(NoDecimalTrigTable__new_0(), NoDecimalTrigTable__sv_instance)
     return 0
 }
 fn NoDecimalTrigTable__initFields(this: i64): i64 {
@@ -47,8 +48,9 @@ fn NoDecimalTrigTable__initFields(this: i64): i64 {
     return 0
 }
 fn NoDecimalTrigTable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoDecimalTrigTable__clinit()
-        return NoDecimalTrigTable__sget_instance()
+        return jr_fret(NoDecimalTrigTable__sget_instance())
 }
 fn NoDecimalTrigTable__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -63,15 +65,15 @@ fn NoDecimalTrigTable__init_0(this: i64): i64 {
     }
         mut l_MAX_VALUE := i64((Integer__sget_MAX_VALUE()))
         _ = l_MAX_VALUE
-        NoDecimalTrigTable__uset_noDecimalSin(this, jr_newArray(l_TOTAL_ANGLE))
+        NoDecimalTrigTable__uset_noDecimalSin(this, jr_newArrayP(l_TOTAL_ANGLE))
         if (jexc != 0) {
     return 0
     }
-        NoDecimalTrigTable__uset_noDecimalCos(this, jr_newArray(l_TOTAL_ANGLE))
+        NoDecimalTrigTable__uset_noDecimalCos(this, jr_newArrayP(l_TOTAL_ANGLE))
         if (jexc != 0) {
     return 0
     }
-        NoDecimalTrigTable__uset_noDecimalTan(this, jr_newArray(ji(l_TOTAL_ANGLE + 1)))
+        NoDecimalTrigTable__uset_noDecimalTan(this, jr_newArrayP(ji(l_TOTAL_ANGLE + 1)))
         if (jexc != 0) {
     return 0
     }
@@ -4412,21 +4414,25 @@ fn NoDecimalTrigTable__new_0(): i64 {
     return this
 }
 fn NoDecimalTrigTable__m_sin_1__pI(this: i64, p_angle: i64): i64 {
+    jr_fenterP(0)
     mut l_angle := i64(p_angle)
     _ = l_angle
-        return jr_aget(NoDecimalTrigTable__uget_noDecimalSin(this), l_angle)
+        return jr_fretP(jr_aget(NoDecimalTrigTable__uget_noDecimalSin(this), l_angle))
 }
 fn NoDecimalTrigTable__m_cos_1__pI(this: i64, p_angle: i64): i64 {
+    jr_fenterP(0)
     mut l_angle := i64(p_angle)
     _ = l_angle
-        return jr_aget(NoDecimalTrigTable__uget_noDecimalCos(this), l_angle)
+        return jr_fretP(jr_aget(NoDecimalTrigTable__uget_noDecimalCos(this), l_angle))
 }
 fn NoDecimalTrigTable__m_tan_1__pI(this: i64, p_angle: i64): i64 {
+    jr_fenterP(0)
     mut l_angle := i64(p_angle)
     _ = l_angle
-        return jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), l_angle)
+        return jr_fretP(jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), l_angle))
 }
 fn NoDecimalTrigTable__m_antiTan_2__pII(this: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(1)
     mut l_dx := i64(p_dx)
     _ = l_dx
     mut l_dy := i64(p_dy)
@@ -4442,12 +4448,12 @@ fn NoDecimalTrigTable__m_antiTan_2__pII(this: i64, p_dx: i64, p_dy: i64): i64 {
             _ = l_dxl
             l_ratio = jldiv(jlmul(NoDecimalTrigTable__uget_SCALE(this), l_dxl), l_dy)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(jb(l_dx <= 0)) && jt(jb(l_dy < 0)))) {
                 l_ratio = jm_abslong_1__hL(NoDecimalTrigTable__uget_mathUtil(this), l_ratio)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
         }
@@ -4455,21 +4461,21 @@ fn NoDecimalTrigTable__m_antiTan_2__pII(this: i64, p_dx: i64, p_dy: i64): i64 {
             {
                 mut l_index := i64(180)
             _ = l_index
-                mut jfirst_N110572 := true
-_ = jfirst_N110572
+                mut jfirst_N110573 := true
+_ = jfirst_N110573
                 for {
-                    if (!jfirst_N110572) {
+                    if (!jfirst_N110573) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N110572 = false
+                    jfirst_N110573 = false
                     if (!jr_test(jb(l_index > 90))) {
                         break
                     }
                 if jr_test(jb(l_ratio <= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), l_index))) {
                     if jr_test(jb(l_ratio > jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), ji(l_index - 1)))) {
-                        return (jr_i16(l_index))
+                        return jr_fretP((jr_i16(l_index)))
                     } else if jr_test(jb(jt(jb(jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), ji(l_index - 1)) == l_MAX_VALUE)) && jt(jb(l_ratio > l_MIN_VALUE)))) {
-                        return (jr_i16(l_index))
+                        return jr_fretP((jr_i16(l_index)))
                     }
                     if (jexc != 0) {
     break
@@ -4481,24 +4487,24 @@ _ = jfirst_N110572
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test((jb(jt(jb(l_dx < 0)) && jt(jb(l_dy <= 0))))) {
             {
                 mut l_index := i64(270)
             _ = l_index
-                mut jfirst_N110350 := true
-_ = jfirst_N110350
+                mut jfirst_N110351 := true
+_ = jfirst_N110351
                 for {
-                    if (!jfirst_N110350) {
+                    if (!jfirst_N110351) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N110350 = false
+                    jfirst_N110351 = false
                     if (!jr_test(jb(l_index > 180))) {
                         break
                     }
                 if jr_test(jb(jt(jb(l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), l_index))) && jt(jb(l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), ji(l_index - 1)))))) {
-                    return (jr_i16(l_index))
+                    return jr_fretP((jr_i16(l_index)))
                 }
                 if (jexc != 0) {
     break
@@ -4506,27 +4512,27 @@ _ = jfirst_N110350
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test((jb(jt(jb(l_dx < 0)) && jt(jb(l_dy > 0))))) {
             {
                 mut l_index := i64((ji(jr_alen(NoDecimalTrigTable__uget_noDecimalTan(this)) - 1)))
             _ = l_index
-                mut jfirst_N109972 := true
-_ = jfirst_N109972
+                mut jfirst_N109973 := true
+_ = jfirst_N109973
                 for {
-                    if (!jfirst_N109972) {
+                    if (!jfirst_N109973) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N109972 = false
+                    jfirst_N109973 = false
                     if (!jr_test(jb(l_index > 270))) {
                         break
                     }
                 if jr_test(jb(l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), l_index))) {
                     if jr_test(jb(l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), ji(l_index - 1)))) {
-                        return (jr_i16(l_index))
+                        return jr_fretP((jr_i16(l_index)))
                     } else if jr_test(jb(jt(jb(jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), ji(l_index - 1)) == l_MAX_VALUE)) && jt(jb(l_ratio >= l_MIN_VALUE)))) {
-                        return (jr_i16(l_index))
+                        return jr_fretP((jr_i16(l_index)))
                     }
                     if (jexc != 0) {
     break
@@ -4538,24 +4544,24 @@ _ = jfirst_N109972
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test((jb(jt(jb(l_dx >= 0)) && jt(jb(l_dy >= 0))))) {
             {
                 mut l_index := i64(90)
             _ = l_index
-                mut jfirst_N109750 := true
-_ = jfirst_N109750
+                mut jfirst_N109751 := true
+_ = jfirst_N109751
                 for {
-                    if (!jfirst_N109750) {
+                    if (!jfirst_N109751) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N109750 = false
+                    jfirst_N109751 = false
                     if (!jr_test(jb(l_index > 0))) {
                         break
                     }
                 if jr_test(jb(jt(jb(l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), l_index))) && jt(jb(l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this), ji(l_index - 1)))))) {
-                    return (jr_i16(l_index))
+                    return jr_fretP((jr_i16(l_index)))
                 }
                 if (jexc != 0) {
     break
@@ -4563,56 +4569,57 @@ _ = jfirst_N109750
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Invalid Ratio: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendlong_1__hL(l_stringBuffer, l_ratio)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_DX_LABEL(PositionStrings__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_dx)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_DX_LABEL(PositionStrings__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_dy)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NoDecimalTrigTable__m_antiTanDebug_4__pIIII(this: i64, p_screenX: i64, p_screenY: i64, p_targetX: i64, p_targetY: i64): i64 {
+    jr_fenterP(3)
     mut l_screenX := i64(p_screenX)
     _ = l_screenX
     mut l_screenY := i64(p_screenY)
@@ -4625,14 +4632,14 @@ fn NoDecimalTrigTable__m_antiTanDebug_4__pIIII(this: i64, p_screenX: i64, p_scre
         _ = l_METHOD_NAME
         mut l_TARGET_ANGLE := i64(jr_str(" Targeting angle: "))
         _ = l_TARGET_ANGLE
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, jr_str("screenX: ")), l_screenX), jr_str(" screenY: ")), l_screenY), jr_str(" targetX: ")), l_targetX), jr_str(" targetY: ")), l_targetY)), this, l_METHOD_NAME)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_targetX2 := i64(ji(0 - l_targetX))
         _ = l_targetX2
@@ -4642,80 +4649,80 @@ fn NoDecimalTrigTable__m_antiTanDebug_4__pIIII(this: i64, p_screenX: i64, p_scre
         _ = l_screenX2
         mut l_screenY2 := i64(ji(0 - l_screenY))
         _ = l_screenY2
-        mut l_dx := i64(jr_newArray(4))
+        mut l_dx := i64(jr_hold(1, jr_newArrayP(4)))
         _ = l_dx
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_dx, 0, (ji(l_screenX - l_targetX)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_dx, 1, (ji(l_screenX - l_targetX2)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_dx, 2, (ji(l_screenX2 - l_targetX)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_dx, 3, (ji(l_screenX2 - l_targetX2)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_dy := i64(jr_newArray(4))
+        mut l_dy := i64(jr_hold(2, jr_newArrayP(4)))
         _ = l_dy
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_dy, 0, (ji(l_screenY - l_targetY)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_dy, 1, (ji(l_screenY - l_targetY2)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_dy, 2, (ji(l_screenY2 - l_targetY)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_dy, 3, (ji(l_screenY2 - l_targetY2)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_angleOfTarget := i64(0)
         _ = l_angleOfTarget
         mut l_angleFactory := i64(AngleFactory__s_getInstance_0())
         _ = l_angleFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_angle := i64(0)
         _ = l_angle
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N112545 := true
-_ = jfirst_N112545
+            mut jfirst_N112553 := true
+_ = jfirst_N112553
             for {
-                if (!jfirst_N112545) {
+                if (!jfirst_N112553) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N112545 = false
+                jfirst_N112553 = false
                 if (!jr_test(jb(l_index < jr_alen(l_dx)))) {
                     break
                 }
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N112553 := true
-_ = jfirst_N112553
+                mut jfirst_N112561 := true
+_ = jfirst_N112561
                 for {
-                    if (!jfirst_N112553) {
+                    if (!jfirst_N112561) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N112553 = false
+                    jfirst_N112561 = false
                     if (!jr_test(jb(l_index2 < jr_alen(l_dy)))) {
                         break
                     }
@@ -4743,12 +4750,12 @@ _ = jfirst_N112553
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         l_angleOfTarget = jm_antiTan_2__hII(this, jr_aget(l_dx, 0), jr_aget(l_dy, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_angleOfTarget
+        return jr_fretP(l_angleOfTarget)
 }
 

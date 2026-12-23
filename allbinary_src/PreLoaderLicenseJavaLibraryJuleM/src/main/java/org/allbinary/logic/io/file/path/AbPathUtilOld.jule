@@ -19,11 +19,11 @@ let mut AbPathUtilOld__sinit: i64 = i64(0)
 let mut AbPathUtilOld__sv_instance: i64 = i64(0)
 fn AbPathUtilOld__sget_instance(): i64 {
     AbPathUtilOld__clinit()
-    return AbPathUtilOld__sv_instance
+    return jr_rd(AbPathUtilOld__sv_instance)
 }
 fn AbPathUtilOld__sset_instance(v: i64): i64 {
     AbPathUtilOld__clinit()
-    AbPathUtilOld__sv_instance = v
+    AbPathUtilOld__sv_instance = jr_rcswap(v, AbPathUtilOld__sv_instance)
     return v
 }
 let mut AbPathUtilOld__sv_MIN: i64 = i64(0)
@@ -42,7 +42,7 @@ fn AbPathUtilOld__clinit(): i64 {
     }
     AbPathUtilOld__sinit = 1
     Object__clinit()
-    AbPathUtilOld__sv_instance = AbPathUtilOld__new_0()
+    AbPathUtilOld__sv_instance = jr_rcswap(AbPathUtilOld__new_0(), AbPathUtilOld__sv_instance)
     AbPathUtilOld__sv_MIN = 4
     return 0
 }
@@ -62,8 +62,9 @@ fn AbPathUtilOld__initFields(this: i64): i64 {
     return 0
 }
 fn AbPathUtilOld__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AbPathUtilOld__clinit()
-        return AbPathUtilOld__sget_instance()
+        return jr_fret(AbPathUtilOld__sget_instance())
 }
 fn AbPathUtilOld__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -84,248 +85,262 @@ fn AbPathUtilOld__new_0(): i64 {
     return this
 }
 fn AbPathUtilOld__m_getExtension_1__pO__xAbFilePath(this: i64, p_abFilePath: i64): i64 {
+    jr_fenter(0)
     mut l_abFilePath := i64(p_abFilePath)
     _ = l_abFilePath
-        return jm_getExtension_1__hS(this, jm_toString_0(l_abFilePath))
+        return jr_fret(jm_getExtension_1__hS(this, jm_toString_0(l_abFilePath)))
 }
 fn AbPathUtilOld__m_getExtension_1__pO__xAbPath(this: i64, p_abPath: i64): i64 {
+    jr_fenter(0)
     mut l_abPath := i64(p_abPath)
     _ = l_abPath
-        return jm_getExtension_1__hS(this, jm_toString_0(l_abPath))
+        return jr_fret(jm_getExtension_1__hS(this, jm_toString_0(l_abPath)))
 }
 fn AbPathUtilOld__m_getExtension_1__pS(this: i64, p_filePath: i64): i64 {
+    jr_fenter(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
         if jr_test(jb(jm_length_0(l_filePath) < AbPathUtilOld__sget_MIN())) {
             jthrow(Exception__new_1(jr_str("Could not be a file path since its less that 4 characters")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_beginIndex := i64(ji(jm_length_0(l_filePath) - AbPathUtilOld__sget_MIN()))
         _ = l_beginIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_extension := i64(jm_substring_1__hI(l_filePath, ji(l_beginIndex + 1)))
         _ = l_extension
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(AbPathUtilOld__uget_logUtil(this), jr_concat(jr_str("FileExtension: "), l_extension), this, jr_str("getExtension()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_extension
+        return jr_fret(l_extension)
 }
 fn AbPathUtilOld__m_getWithoutExtension_1__pO__xAbFilePath(this: i64, p_abFilePath: i64): i64 {
+    jr_fenter(0)
     mut l_abFilePath := i64(p_abFilePath)
     _ = l_abFilePath
-        return jm_getWithoutExtension_1__hS(this, jm_toString_0(l_abFilePath))
+        return jr_fret(jm_getWithoutExtension_1__hS(this, jm_toString_0(l_abFilePath)))
 }
 fn AbPathUtilOld__m_getWithoutExtension_1__pO__xAbPath(this: i64, p_abPath: i64): i64 {
+    jr_fenter(0)
     mut l_abPath := i64(p_abPath)
     _ = l_abPath
-        return jm_getWithoutExtension_1__hS(this, jm_toString_0(l_abPath))
+        return jr_fret(jm_getWithoutExtension_1__hS(this, jm_toString_0(l_abPath)))
 }
 fn AbPathUtilOld__m_getWithoutExtension_1__pS(this: i64, p_filePath: i64): i64 {
+    jr_fenter(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
         if jr_test(jb(jm_length_0(l_filePath) < AbPathUtilOld__sget_MIN())) {
             jthrow(Exception__new_1(jr_str("Could not be a file path since its less that 4 characters")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_endIndex := i64(ji(jm_length_0(l_filePath) - AbPathUtilOld__sget_MIN()))
         _ = l_endIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pathWithoutExtension := i64(jm_substring_2__hII(l_filePath, 0, l_endIndex))
         _ = l_pathWithoutExtension
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(AbPathUtilOld__uget_logUtil(this), jr_concat(jr_str("FileWithoutExtension: "), l_pathWithoutExtension), this, jr_str("getWithoutExtension()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_pathWithoutExtension
+        return jr_fret(l_pathWithoutExtension)
 }
 fn AbPathUtilOld__m_isValid_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         if jr_test(jm_isValidStart_1__hS(this, l_path)) {
             if jr_test(jm_isValidEnd_1__hS(this, l_path)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AbPathUtilOld__m_isValidStart_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         if jr_test(jb(jm_charAt_1__hI(l_path, 0) == jgetf_SEPARATORCHAR(AbPathUtilOld__uget_abPathData(this)))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbPathUtilOld__m_isValidEnd_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path)) {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jm_charAt_1__hI(l_path, ji(jm_length_0(l_path) - 1)) == jgetf_SEPARATORCHAR(AbPathUtilOld__uget_abPathData(this)))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbPathUtilOld__m_adjustStart_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenter(0)
     mut l_path := i64(p_path)
     _ = l_path
         if jr_test(jnot(jm_isValidStart_1__hS(this, l_path))) {
             l_path = jr_concat(jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this)), l_path)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_path
+        return jr_fret(l_path)
 }
 fn AbPathUtilOld__m_adjustEnd_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenter(0)
     mut l_path := i64(p_path)
     _ = l_path
         if jr_test(jnot(jm_isValidEnd_1__hS(this, l_path))) {
             l_path = jr_concat(l_path, jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this)))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_path
+        return jr_fret(l_path)
 }
 fn AbPathUtilOld__m_adjust_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenter(0)
     mut l_path := i64(p_path)
     _ = l_path
         if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path)) {
-            return jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this))
+            return jr_fret(jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this)))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_indexOf_1__hS(l_path, jr_str("\\")) >= 0)) {
             l_path = String__m_replaceChar_2(l_path, 92, jgetf_SEPARATORCHAR(AbPathUtilOld__uget_abPathData(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_path
+        return jr_fret(l_path)
 }
 fn AbPathUtilOld__m_getNameFromPath_1__pS(this: i64, p_categoryPath: i64): i64 {
+    jr_fenter(0)
     mut l_categoryPath := i64(p_categoryPath)
     _ = l_categoryPath
         mut l_endIndex := i64(jm_lastIndexOf_1__hS(l_categoryPath, jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this))))
         _ = l_endIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_endIndex < 0)) {
             l_endIndex = String__m_lastIndexOfChar_1(l_categoryPath, jgetf_SEPARATORCHAR(AbPathUtilOld__uget_filePathData(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jr_test(jb(l_endIndex < 0)) {
-            return l_categoryPath
+            return jr_fret(l_categoryPath)
         }
         if jr_test(jb(jm_length_0(l_categoryPath) == ji(l_endIndex + 1))) {
             mut l_categoryName := i64(jm_substring_2__hII(l_categoryPath, 0, l_endIndex))
             _ = l_categoryName
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_getNameFromPath_1__hS(this, l_categoryName)
+            return jr_fret(jm_getNameFromPath_1__hS(this, l_categoryName))
         } else if jexc == 0 {
             mut l_categoryName := i64(jm_substring_1__hI(l_categoryPath, ji(l_endIndex + 1)))
             _ = l_categoryName
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_categoryName
+            return jr_fret(l_categoryName)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbPathUtilOld__m_removeNameFromPath_1__pS(this: i64, p_categoryPath: i64): i64 {
+    jr_fenter(0)
     mut l_categoryPath := i64(p_categoryPath)
     _ = l_categoryPath
         mut l_endIndex := i64(jm_lastIndexOf_1__hS(l_categoryPath, jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this))))
         _ = l_endIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_endIndex < 0)) {
             l_endIndex = String__m_lastIndexOfChar_1(l_categoryPath, jgetf_SEPARATORCHAR(AbPathUtilOld__uget_filePathData(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jr_test(jb(l_endIndex < 0)) {
-            return AbPath__s_createAbPath_0()
+            return jr_fret(AbPath__s_createAbPath_0())
         }
         if jr_test(jb(jm_length_0(l_categoryPath) == ji(l_endIndex + 1))) {
-            return jm_removeNameFromPath_1__hS(this, jm_substring_2__hII(l_categoryPath, 0, ji(l_endIndex - 1)))
+            return jr_fret(jm_removeNameFromPath_1__hS(this, jm_substring_2__hII(l_categoryPath, 0, ji(l_endIndex - 1))))
         } else if jexc == 0 {
             mut l_categoryName := i64(jm_substring_2__hII(l_categoryPath, 0, l_endIndex))
             _ = l_categoryName
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return AbPath__new_2(l_categoryName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            return jr_fret(AbPath__new_2(l_categoryName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -44,6 +44,7 @@ fn RandomPatrolFlockingFiringAIFactory__new_0(): i64 {
     return this
 }
 fn RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput(this: i64, p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
@@ -53,16 +54,16 @@ fn RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO__xABHashtable_AllB
         mut l_artificialIntelligenceInterface := i64(jr_newArray(2))
         _ = l_artificialIntelligenceInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_artificialIntelligenceInterface, 0, RandomPatrolAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_artificialIntelligenceInterface, 1, TimedFireAI__new_3(1800, l_ownerLayerInterface, l_gameInput))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ArrayAI__new_3(l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput)
+        return jr_fret(ArrayAI__new_3(l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput))
 }
 

@@ -19,11 +19,11 @@ let mut BasicTerrainInfo__sinit: i64 = i64(0)
 let mut BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO: i64 = i64(0)
 fn BasicTerrainInfo__sget_NULL_BASIC_TERRAIN_INFO(): i64 {
     BasicTerrainInfo__clinit()
-    return BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO
+    return jr_rd(BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO)
 }
 fn BasicTerrainInfo__sset_NULL_BASIC_TERRAIN_INFO(v: i64): i64 {
     BasicTerrainInfo__clinit()
-    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = v
+    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = jr_rcswap(v, BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO)
     return v
 }
 fn BasicTerrainInfo__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicTerrainInfo__clinit(): i64 {
     }
     BasicTerrainInfo__sinit = 1
     Object__clinit()
-    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = BasicTerrainInfo__new_1(jgetf_NOT_ANGLE(AngleFactory__s_getInstance_0()))
+    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = jr_rcswap(BasicTerrainInfo__new_1(jgetf_NOT_ANGLE(AngleFactory__s_getInstance_0())), BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO)
     return 0
 }
 fn BasicTerrainInfo__initFields(this: i64): i64 {
@@ -60,12 +60,14 @@ fn BasicTerrainInfo__new_1(p_angle: i64): i64 {
     return this
 }
 fn BasicTerrainInfo__m_getAngle_0(this: i64): i64 {
-        return BasicTerrainInfo__uget_angle(this)
+    jr_fenter(0)
+        return jr_fret(BasicTerrainInfo__uget_angle(this))
 }
 fn BasicTerrainInfo__m_setAngle_1__pO__xAngle(this: i64, p_angle: i64): i64 {
+    jr_fenterP(0)
     mut l_angle := i64(p_angle)
     _ = l_angle
         BasicTerrainInfo__uset_angle(this, l_angle)
-    return 0
+    return jr_fretP(0)
 }
 

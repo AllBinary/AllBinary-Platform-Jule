@@ -19,11 +19,11 @@ let mut NullUtil__sinit: i64 = i64(0)
 let mut NullUtil__sv_instance: i64 = i64(0)
 fn NullUtil__sget_instance(): i64 {
     NullUtil__clinit()
-    return NullUtil__sv_instance
+    return jr_rd(NullUtil__sv_instance)
 }
 fn NullUtil__sset_instance(v: i64): i64 {
     NullUtil__clinit()
-    NullUtil__sv_instance = v
+    NullUtil__sv_instance = jr_rcswap(v, NullUtil__sv_instance)
     return v
 }
 fn NullUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn NullUtil__clinit(): i64 {
     }
     NullUtil__sinit = 1
     Object__clinit()
-    NullUtil__sv_instance = NullUtil__new_0()
+    NullUtil__sv_instance = jr_rcswap(NullUtil__new_0(), NullUtil__sv_instance)
     return 0
 }
 fn NullUtil__initFields(this: i64): i64 {
@@ -48,31 +48,31 @@ fn NullUtil__initFields(this: i64): i64 {
     if (jexc != 0) {
         return 0
     }
-    NullUtil__uset_NULL_CHAR_ARRAY(this, jr_newArray(0))
+    NullUtil__uset_NULL_CHAR_ARRAY(this, jr_newArrayP(0))
     if (jexc != 0) {
         return 0
     }
-    NullUtil__uset_NULL_BYTE_ARRAY(this, jr_newArray(0))
+    NullUtil__uset_NULL_BYTE_ARRAY(this, jr_newArrayP(0))
     if (jexc != 0) {
         return 0
     }
-    NullUtil__uset_NULL_SHORT_ARRAY_ARRAY(this, jr_newArray2(0, 0))
+    NullUtil__uset_NULL_SHORT_ARRAY_ARRAY(this, jr_newArray2P(0, 0))
     if (jexc != 0) {
         return 0
     }
-    NullUtil__uset_NULL_INT_ARRAY(this, jr_newArray(0))
+    NullUtil__uset_NULL_INT_ARRAY(this, jr_newArrayP(0))
     if (jexc != 0) {
         return 0
     }
-    NullUtil__uset_NULL_INT_ARRAY_ARRAY(this, jr_newArray2(0, 0))
+    NullUtil__uset_NULL_INT_ARRAY_ARRAY(this, jr_newArray2P(0, 0))
     if (jexc != 0) {
         return 0
     }
-    NullUtil__uset_NULL_INT_ARRAY_ARRAY_ARRAY(this, jr_newArray3(0, 0, 0))
+    NullUtil__uset_NULL_INT_ARRAY_ARRAY_ARRAY(this, jr_newArray3P(0, 0, 0))
     if (jexc != 0) {
         return 0
     }
-    NullUtil__uset_NULL_FLOAT_ARRAY(this, jr_newArray(0))
+    NullUtil__uset_NULL_FLOAT_ARRAY(this, jr_newArrayP(0))
     if (jexc != 0) {
         return 0
     }
@@ -96,7 +96,8 @@ fn NullUtil__new_0(): i64 {
     return this
 }
 fn NullUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullUtil__clinit()
-        return NullUtil__sget_instance()
+        return jr_fret(NullUtil__sget_instance())
 }
 

@@ -146,6 +146,7 @@ fn UniqueTokens__new_0(): i64 {
     return this
 }
 fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList(this: i64, p_stringVector: i64): i64 {
+    jr_fenter(2)
     mut l_stringVector := i64(p_stringVector)
     _ = l_stringVector
         for {
@@ -167,7 +168,7 @@ fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayLi
                 if (jexc != 0) {
     break
     }
-                mut l_tokenizer := i64(Tokenizer__new_1(jgetf_COMMA(l_commonSeps)))
+                mut l_tokenizer := i64(jr_hold(1, Tokenizer__new_1(jgetf_COMMA(l_commonSeps))))
                 _ = l_tokenizer
                 if (jexc != 0) {
     break
@@ -180,13 +181,13 @@ fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayLi
                 {
                     mut l_forIndex := i64(0)
                 _ = l_forIndex
-                    mut jfirst_N70666 := true
-_ = jfirst_N70666
+                    mut jfirst_N70669 := true
+_ = jfirst_N70669
                     for {
-                        if (!jfirst_N70666) {
+                        if (!jfirst_N70669) {
                             l_forIndex = ji(l_forIndex + 1)
                         }
-                        jfirst_N70666 = false
+                        jfirst_N70669 = false
                         if (!jr_test(jb(l_forIndex < jm_size_0(l_keywordVector)))) {
                             break
                         }
@@ -213,7 +214,7 @@ _ = jfirst_N70666
     break
     }
                     if jr_test(jb(String__m_indexOfChar_1(l_cleanString, 32) != (-1))) {
-                        mut l_spaceTokenizer := i64(Tokenizer__new_1(jgetf_SPACE(l_commonSeps)))
+                        mut l_spaceTokenizer := i64(jr_hold(0, Tokenizer__new_1(jgetf_SPACE(l_commonSeps))))
                         _ = l_spaceTokenizer
                         if (jexc != 0) {
     break
@@ -226,13 +227,13 @@ _ = jfirst_N70666
                         {
                             mut l_spaceIndex := i64(0)
                         _ = l_spaceIndex
-                            mut jfirst_N71108 := true
-_ = jfirst_N71108
+                            mut jfirst_N71113 := true
+_ = jfirst_N71113
                             for {
-                                if (!jfirst_N71108) {
+                                if (!jfirst_N71113) {
                                     l_spaceIndex = ji(l_spaceIndex + 1)
                                 }
-                                jfirst_N71108 = false
+                                jfirst_N71113 = false
                                 if (!jr_test(jb(l_spaceIndex < jm_size_0(l_subKeywordVector)))) {
                                     break
                                 }
@@ -269,7 +270,7 @@ _ = jfirst_N71108
             if (jexc != 0) {
     break
     }
-            return l_hashSet
+            return jr_fret(l_hashSet)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -277,15 +278,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UniqueTokens__m_numberOnly_1__pS(this: i64, p_subCleaningString: i64): i64 {
+    jr_fenterP(0)
     mut l_subCleaningString := i64(p_subCleaningString)
     _ = l_subCleaningString
         for {
@@ -293,37 +295,38 @@ fn UniqueTokens__m_numberOnly_1__pS(this: i64, p_subCleaningString: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_NumberFormatException))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UniqueTokens__m_isSpecialCharacter_1__pS(this: i64, p_subCleaningString: i64): i64 {
+    jr_fenterP(0)
     mut l_subCleaningString := i64(p_subCleaningString)
     _ = l_subCleaningString
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71766 := true
-_ = jfirst_N71766
+            mut jfirst_N71771 := true
+_ = jfirst_N71771
             for {
-                if (!jfirst_N71766) {
+                if (!jfirst_N71771) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71766 = false
+                jfirst_N71771 = false
                 if (!jr_test(jb(l_index < jm_size_0(UniqueTokens__uget_specialCharacters(this))))) {
                     break
                 }
             if jr_test(jb(jm_compareTo_1__hS(l_subCleaningString, jm_get_1__hI(UniqueTokens__uget_specialCharacters(this), l_index)) == 0)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -331,8 +334,8 @@ _ = jfirst_N71766
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 

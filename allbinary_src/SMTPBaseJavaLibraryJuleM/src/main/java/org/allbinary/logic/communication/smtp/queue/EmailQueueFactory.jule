@@ -18,11 +18,11 @@ let mut EmailQueueFactory__sinit: i64 = i64(0)
 let mut EmailQueueFactory__sv_emailQueueInterface: i64 = i64(0)
 fn EmailQueueFactory__sget_emailQueueInterface(): i64 {
     EmailQueueFactory__clinit()
-    return EmailQueueFactory__sv_emailQueueInterface
+    return jr_rd(EmailQueueFactory__sv_emailQueueInterface)
 }
 fn EmailQueueFactory__sset_emailQueueInterface(v: i64): i64 {
     EmailQueueFactory__clinit()
-    EmailQueueFactory__sv_emailQueueInterface = v
+    EmailQueueFactory__sv_emailQueueInterface = jr_rcswap(v, EmailQueueFactory__sv_emailQueueInterface)
     return v
 }
 fn EmailQueueFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn EmailQueueFactory__clinit(): i64 {
     }
     EmailQueueFactory__sinit = 1
     Object__clinit()
-    EmailQueueFactory__sv_emailQueueInterface = BasicEmailQueue__s_getInstance_0()
+    EmailQueueFactory__sv_emailQueueInterface = jr_rcswap(BasicEmailQueue__s_getInstance_0(), EmailQueueFactory__sv_emailQueueInterface)
     return 0
 }
 fn EmailQueueFactory__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn EmailQueueFactory__new_0(): i64 {
     return this
 }
 fn EmailQueueFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     EmailQueueFactory__clinit()
-        return EmailQueueFactory__sget_emailQueueInterface()
+        return jr_fret(EmailQueueFactory__sget_emailQueueInterface())
 }
 

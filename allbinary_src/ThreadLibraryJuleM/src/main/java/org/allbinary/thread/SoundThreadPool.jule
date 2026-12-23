@@ -18,11 +18,11 @@ let mut SoundThreadPool__sinit: i64 = i64(0)
 let mut SoundThreadPool__sv_instance: i64 = i64(0)
 fn SoundThreadPool__sget_instance(): i64 {
     SoundThreadPool__clinit()
-    return SoundThreadPool__sv_instance
+    return jr_rd(SoundThreadPool__sv_instance)
 }
 fn SoundThreadPool__sset_instance(v: i64): i64 {
     SoundThreadPool__clinit()
-    SoundThreadPool__sv_instance = v
+    SoundThreadPool__sv_instance = jr_rcswap(v, SoundThreadPool__sv_instance)
     return v
 }
 fn SoundThreadPool__clinit(): i64 {
@@ -31,7 +31,7 @@ fn SoundThreadPool__clinit(): i64 {
     }
     SoundThreadPool__sinit = 1
     Object__clinit()
-    SoundThreadPool__sv_instance = ThreadPool__new_3(jr_str("Sound"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    SoundThreadPool__sv_instance = jr_rcswap(ThreadPool__new_3(jr_str("Sound"), 1, ThreadPool__sget_NORMAL_PRIORITY()), SoundThreadPool__sv_instance)
     return 0
 }
 fn SoundThreadPool__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn SoundThreadPool__new_0(): i64 {
     return this
 }
 fn SoundThreadPool__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SoundThreadPool__clinit()
-        return SoundThreadPool__sget_instance()
+        return jr_fret(SoundThreadPool__sget_instance())
 }
 

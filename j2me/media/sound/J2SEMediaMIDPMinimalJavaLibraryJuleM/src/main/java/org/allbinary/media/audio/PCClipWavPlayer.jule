@@ -97,150 +97,165 @@ fn PCClipWavPlayer__new_1(p_inputStream: i64): i64 {
     return this
 }
 fn PCClipWavPlayer__m_close_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_runTask_1__hO__xARunnable(MusicThreadPool__s_getInstance_0(), PCClipWavPlayer_1__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PCClipWavPlayer__m_close2_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_drain_0(PCClipWavPlayer__uget_clip(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_flush_0(PCClipWavPlayer__uget_clip(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_close_0(PCClipWavPlayer__uget_clip(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PCClipWavPlayer__m_getContentType_0(this: i64): i64 {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn PCClipWavPlayer__m_start_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_runTask_1__hO__xARunnable(MusicThreadPool__s_getInstance_0(), PCClipWavPlayer_2__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PCClipWavPlayer__m_start2_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setFramePosition_1__hI(PCClipWavPlayer__uget_clip(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_loop_1__hI(PCClipWavPlayer__uget_clip(this), jm_getLoopCount_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_start_0(PCClipWavPlayer__uget_clip(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicPlayer__m_start_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PCClipWavPlayer__m_create_1__pO__xAudioInputStream(this: i64, p_audioInputStream: i64): i64 {
+    jr_fenter(0)
     mut l_audioInputStream := i64(p_audioInputStream)
     _ = l_audioInputStream
         mut l_clip := i64(AudioSystem__s_getClip_0())
         _ = l_clip
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addLineListener_1__hO(l_clip, this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_open_1__hO__xAudioInputStream(l_clip, l_audioInputStream)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_clip
+        return jr_fret(l_clip)
 }
 fn PCClipWavPlayer__m_stop_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_runTask_1__hO__xARunnable(MusicThreadPool__s_getInstance_0(), PCClipWavPlayer_3__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PCClipWavPlayer__m_stop2_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_stop_0(PCClipWavPlayer__uget_clip(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicPlayer__m_stop_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PCClipWavPlayer__m_getControl_1__pS(this: i64, p_controlType: i64): i64 {
+    jr_fenter(0)
     mut l_controlType := i64(p_controlType)
     _ = l_controlType
-        return NullControl__new_0()
+        return jr_fret(NullControl__new_0())
 }
 fn PCClipWavPlayer__m_getControls_0(this: i64): i64 {
-        return jr_newArray(0)
+    jr_fenter(0)
+        return jr_fret(jr_newArray(0))
 }
 fn PCClipWavPlayer__m_setVolume_2__pII(this: i64, p_leftVolume: i64, p_rightVolume: i64): i64 {
+    jr_fenterP(0)
     mut l_leftVolume := i64(p_leftVolume)
     _ = l_leftVolume
     mut l_rightVolume := i64(p_rightVolume)
     _ = l_rightVolume
         jm_setVolumeF_1__hD(this, jd2f(jd(jf((jd2f(jl2d(l_leftVolume)))) / jf(jd(100.0)))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PCClipWavPlayer__m_getVolume_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_masterGainFloatControl := i64(jm_getControl_1__hU(PCClipWavPlayer__uget_clip(this), jgetf_MASTER_GAIN(FloatControl__sget_Type())))
         _ = l_masterGainFloatControl
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jd2f(Math__s_pow_2(jd(10.0), jd2f(jd(jf(jm_getValue_0(l_masterGainFloatControl)) / jf(jd(20.0))))))
+        return jr_fretP(jd2f(Math__s_pow_2(jd(10.0), jd2f(jd(jf(jm_getValue_0(l_masterGainFloatControl)) / jf(jd(20.0)))))))
 }
 fn PCClipWavPlayer__m_setVolumeF_1__pD(this: i64, p_volume: i64): i64 {
+    jr_fenterP(0)
     mut l_volume := i64(p_volume)
     _ = l_volume
         if jr_test(jb(jt(jb(jf(l_volume) < jf(jd(0.0)))) || jt(jb(jf(l_volume) > jf(jd(1.0)))))) {
-            jthrow(IllegalArgumentException__new_1(jr_concat(jr_str("Volume: "), jr_strOfFloat(l_volume))))
+            jthrow(IllegalArgumentException__new_1(jr_concatF(jr_str("Volume: "), jr_strOfFloat(l_volume), 0, 1)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         mut l_masterGainFloatControl := i64(jm_getControl_1__hU(PCClipWavPlayer__uget_clip(this), jgetf_MASTER_GAIN(FloatControl__sget_Type())))
         _ = l_masterGainFloatControl
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setValue_1__hD(l_masterGainFloatControl, jd2f(jd(jf(jd(20.0)) * jf(jd2f(Math__s_log10_1(l_volume))))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PCClipWavPlayer__m_getDuration_0(this: i64): i64 {
-        return jldiv(jm_getMicrosecondLength_0(PCClipWavPlayer__uget_clip(this)), 1000)
+    jr_fenterP(0)
+        return jr_fretP(jldiv(jm_getMicrosecondLength_0(PCClipWavPlayer__uget_clip(this)), 1000))
 }
 fn PCClipWavPlayer__m_update_1__pO__xLineEvent(this: i64, p_event: i64): i64 {
+    jr_fenterP(0)
     mut l_event := i64(p_event)
     _ = l_event
         if jr_test(jm_equals_1__hU(jm_getType_0(l_event), jgetf_STOP(LineEvent__sget_Type()))) {
             mut l_size := i64(jm_size_0(PCClipWavPlayer__uget_listenersList(this)))
             _ = l_size
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             {
                 mut l_index := i64(0)
@@ -267,13 +282,13 @@ _ = jfirst_N86779
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass PCClipWavPlayer_1 extends ARunnable
@@ -300,6 +315,7 @@ fn PCClipWavPlayer_1__new_1(p_jouter: i64): i64 {
     return this
 }
 fn PCClipWavPlayer_1__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
                 for {
                     PCClipWavPlayer_1__u_close2_0(this)
                     if (jexc != 0) {
@@ -313,13 +329,13 @@ _ = l_e
                     jexc = 0
                     PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(PCClipWavPlayer_1__uget_commonStrings(this)), this, jgetf_PROCESS(PCClipWavPlayer_1__uget_commonStrings(this)), l_e)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass PCClipWavPlayer_2 extends ARunnable
@@ -346,6 +362,7 @@ fn PCClipWavPlayer_2__new_1(p_jouter: i64): i64 {
     return this
 }
 fn PCClipWavPlayer_2__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
                 for {
                     PCClipWavPlayer_2__u_start2_0(this)
                     if (jexc != 0) {
@@ -359,13 +376,13 @@ _ = l_e
                     jexc = 0
                     PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(PCClipWavPlayer_2__uget_commonStrings(this)), this, jgetf_PROCESS(PCClipWavPlayer_2__uget_commonStrings(this)), l_e)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass PCClipWavPlayer_3 extends ARunnable
@@ -392,6 +409,7 @@ fn PCClipWavPlayer_3__new_1(p_jouter: i64): i64 {
     return this
 }
 fn PCClipWavPlayer_3__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
                 for {
                     PCClipWavPlayer_3__u_stop2_0(this)
                     if (jexc != 0) {
@@ -405,12 +423,12 @@ _ = l_e
                     jexc = 0
                     PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(PCClipWavPlayer_3__uget_commonStrings(this)), this, jgetf_PROCESS(PCClipWavPlayer_3__uget_commonStrings(this)), l_e)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

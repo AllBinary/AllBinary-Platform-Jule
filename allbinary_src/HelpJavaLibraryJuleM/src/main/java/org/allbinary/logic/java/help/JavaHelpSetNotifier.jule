@@ -18,11 +18,11 @@ let mut JavaHelpSetNotifier__sinit: i64 = i64(0)
 let mut JavaHelpSetNotifier__sv_vector: i64 = i64(0)
 fn JavaHelpSetNotifier__sget_vector(): i64 {
     JavaHelpSetNotifier__clinit()
-    return JavaHelpSetNotifier__sv_vector
+    return jr_rd(JavaHelpSetNotifier__sv_vector)
 }
 fn JavaHelpSetNotifier__sset_vector(v: i64): i64 {
     JavaHelpSetNotifier__clinit()
-    JavaHelpSetNotifier__sv_vector = v
+    JavaHelpSetNotifier__sv_vector = jr_rcswap(v, JavaHelpSetNotifier__sv_vector)
     return v
 }
 fn JavaHelpSetNotifier__clinit(): i64 {
@@ -31,7 +31,7 @@ fn JavaHelpSetNotifier__clinit(): i64 {
     }
     JavaHelpSetNotifier__sinit = 1
     Object__clinit()
-    JavaHelpSetNotifier__sv_vector = BasicArrayListD__new_0()
+    JavaHelpSetNotifier__sv_vector = jr_rcswap(BasicArrayListD__new_0(), JavaHelpSetNotifier__sv_vector)
     return 0
 }
 fn JavaHelpSetNotifier__initFields(this: i64): i64 {
@@ -56,10 +56,12 @@ fn JavaHelpSetNotifier__new_0(): i64 {
     return this
 }
 fn JavaHelpSetNotifier__s_get_0(): i64 {
+    jr_fenter(0)
     JavaHelpSetNotifier__clinit()
-        return JavaHelpSetNotifier__sget_vector()
+        return jr_fret(JavaHelpSetNotifier__sget_vector())
 }
 fn JavaHelpSetNotifier__s_isNotified_1__pO(p_helpSet: i64): i64 {
+    jr_fenterP(0)
     JavaHelpSetNotifier__clinit()
     mut l_helpSet := i64(p_helpSet)
     _ = l_helpSet
@@ -68,17 +70,17 @@ fn JavaHelpSetNotifier__s_isNotified_1__pO(p_helpSet: i64): i64 {
         mut l_url := i64(jm_getHelpSetURL_0(l_helpSet))
         _ = l_url
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(JavaHelpSetNotifier__sget_vector()))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_urlArray := i64(jm_toArray_0(JavaHelpSetNotifier__sget_vector()))
         _ = l_urlArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_i := i64(0)
@@ -107,12 +109,12 @@ _ = jfirst_N67183
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO__xURL(JavaHelpSetNotifier__sget_vector(), l_url)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_isNotified
+        return jr_fretP(l_isNotified)
 }
 

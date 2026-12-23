@@ -18,11 +18,11 @@ let mut ScaleBaseProcessor__sinit: i64 = i64(0)
 let mut ScaleBaseProcessor__sv_instance: i64 = i64(0)
 fn ScaleBaseProcessor__sget_instance(): i64 {
     ScaleBaseProcessor__clinit()
-    return ScaleBaseProcessor__sv_instance
+    return jr_rd(ScaleBaseProcessor__sv_instance)
 }
 fn ScaleBaseProcessor__sset_instance(v: i64): i64 {
     ScaleBaseProcessor__clinit()
-    ScaleBaseProcessor__sv_instance = v
+    ScaleBaseProcessor__sv_instance = jr_rcswap(v, ScaleBaseProcessor__sv_instance)
     return v
 }
 fn ScaleBaseProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ScaleBaseProcessor__clinit(): i64 {
     }
     ScaleBaseProcessor__sinit = 1
     Object__clinit()
-    ScaleBaseProcessor__sv_instance = ScaleBaseProcessor__new_0()
+    ScaleBaseProcessor__sv_instance = jr_rcswap(ScaleBaseProcessor__new_0(), ScaleBaseProcessor__sv_instance)
     return 0
 }
 fn ScaleBaseProcessor__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ScaleBaseProcessor__new_0(): i64 {
     return this
 }
 fn ScaleBaseProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ScaleBaseProcessor__clinit()
-        return ScaleBaseProcessor__sget_instance()
+        return jr_fret(ScaleBaseProcessor__sget_instance())
 }
 fn ScaleBaseProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float(this: i64, p_originalImage: i64, p_originalImageArray: i64, p_imageToShowArray: i64, p_index: i64, p_scaleX: i64, p_scaleY: i64, p_maxScaleX: i64, p_maxScaleY: i64): i64 {
+    jr_fenterP(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_originalImageArray := i64(p_originalImageArray)
@@ -75,6 +77,6 @@ fn ScaleBaseProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_flo
     _ = l_maxScaleX
     mut l_maxScaleY := i64(p_maxScaleY)
     _ = l_maxScaleY
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,11 +18,11 @@ let mut EchoResponseTypeOneData__sinit: i64 = i64(0)
 let mut EchoResponseTypeOneData__sv_NAME: i64 = i64(0)
 fn EchoResponseTypeOneData__sget_NAME(): i64 {
     EchoResponseTypeOneData__clinit()
-    return EchoResponseTypeOneData__sv_NAME
+    return jr_rd(EchoResponseTypeOneData__sv_NAME)
 }
 fn EchoResponseTypeOneData__sset_NAME(v: i64): i64 {
     EchoResponseTypeOneData__clinit()
-    EchoResponseTypeOneData__sv_NAME = v
+    EchoResponseTypeOneData__sv_NAME = jr_rcswap(v, EchoResponseTypeOneData__sv_NAME)
     return v
 }
 fn EchoResponseTypeOneData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn EchoResponseTypeOneData__clinit(): i64 {
     }
     EchoResponseTypeOneData__sinit = 1
     Object__clinit()
-    EchoResponseTypeOneData__sv_NAME = jr_str("ECHOTYPE1")
+    EchoResponseTypeOneData__sv_NAME = jr_rcswap(jr_str("ECHOTYPE1"), EchoResponseTypeOneData__sv_NAME)
     return 0
 }
 fn EchoResponseTypeOneData__initFields(this: i64): i64 {

@@ -19,11 +19,11 @@ let mut TrackballGameInputMotionEventProcessor__sinit: i64 = i64(0)
 let mut TrackballGameInputMotionEventProcessor__sv_PROCESSOR: i64 = i64(0)
 fn TrackballGameInputMotionEventProcessor__sget_PROCESSOR(): i64 {
     TrackballGameInputMotionEventProcessor__clinit()
-    return TrackballGameInputMotionEventProcessor__sv_PROCESSOR
+    return jr_rd(TrackballGameInputMotionEventProcessor__sv_PROCESSOR)
 }
 fn TrackballGameInputMotionEventProcessor__sset_PROCESSOR(v: i64): i64 {
     TrackballGameInputMotionEventProcessor__clinit()
-    TrackballGameInputMotionEventProcessor__sv_PROCESSOR = v
+    TrackballGameInputMotionEventProcessor__sv_PROCESSOR = jr_rcswap(v, TrackballGameInputMotionEventProcessor__sv_PROCESSOR)
     return v
 }
 fn TrackballGameInputMotionEventProcessor__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TrackballGameInputMotionEventProcessor__clinit(): i64 {
     }
     TrackballGameInputMotionEventProcessor__sinit = 1
     MotionEventProcessor__clinit()
-    TrackballGameInputMotionEventProcessor__sv_PROCESSOR = TrackballGameInputMotionEventProcessor__new_0()
+    TrackballGameInputMotionEventProcessor__sv_PROCESSOR = jr_rcswap(TrackballGameInputMotionEventProcessor__new_0(), TrackballGameInputMotionEventProcessor__sv_PROCESSOR)
     return 0
 }
 fn TrackballGameInputMotionEventProcessor__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn TrackballGameInputMotionEventProcessor__initFields(this: i64): i64 {
     return 0
 }
 fn TrackballGameInputMotionEventProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TrackballGameInputMotionEventProcessor__clinit()
-        return TrackballGameInputMotionEventProcessor__sget_PROCESSOR()
+        return jr_fret(TrackballGameInputMotionEventProcessor__sget_PROCESSOR())
 }
 fn TrackballGameInputMotionEventProcessor__init_0(this: i64): i64 {
     MotionEventProcessor__init_0(this)
@@ -73,6 +74,7 @@ fn TrackballGameInputMotionEventProcessor__new_0(): i64 {
     return this
 }
 fn TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent(this: i64, p_motionEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_motionEvent := i64(p_motionEvent)
     _ = l_motionEvent
         for {
@@ -116,12 +118,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(TrackballGameInputMotionEventProcessor__uget_logUtil(this), jgetf_EXCEPTION(TrackballGameInputMotionEventProcessor__uget_commonStrings(this)), this, jgetf_PROCESS(TrackballGameInputMotionEventProcessor__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,11 +18,11 @@ let mut PostLoadPlatformImage__sinit: i64 = i64(0)
 let mut PostLoadPlatformImage__sv_instance: i64 = i64(0)
 fn PostLoadPlatformImage__sget_instance(): i64 {
     PostLoadPlatformImage__clinit()
-    return PostLoadPlatformImage__sv_instance
+    return jr_rd(PostLoadPlatformImage__sv_instance)
 }
 fn PostLoadPlatformImage__sset_instance(v: i64): i64 {
     PostLoadPlatformImage__clinit()
-    PostLoadPlatformImage__sv_instance = v
+    PostLoadPlatformImage__sv_instance = jr_rcswap(v, PostLoadPlatformImage__sv_instance)
     return v
 }
 fn PostLoadPlatformImage__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PostLoadPlatformImage__clinit(): i64 {
     }
     PostLoadPlatformImage__sinit = 1
     PlatformImage__clinit()
-    PostLoadPlatformImage__sv_instance = PostLoadPlatformImage__new_0()
+    PostLoadPlatformImage__sv_instance = jr_rcswap(PostLoadPlatformImage__new_0(), PostLoadPlatformImage__sv_instance)
     return 0
 }
 fn PostLoadPlatformImage__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn PostLoadPlatformImage__new_0(): i64 {
     return this
 }
 fn PostLoadPlatformImage__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PostLoadPlatformImage__clinit()
-        return PostLoadPlatformImage__sget_instance()
+        return jr_fret(PostLoadPlatformImage__sget_instance())
 }
 

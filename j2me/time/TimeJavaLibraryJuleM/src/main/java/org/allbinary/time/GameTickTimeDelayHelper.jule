@@ -15,6 +15,7 @@
 
 // jclass GameTickTimeDelayHelper extends Object
 // jfield GameTickTimeDelayHelper timeDelta startTime lastStartTime
+// jprim GameTickTimeDelayHelper timeDelta startTime lastStartTime
 let mut GameTickTimeDelayHelper__sinit: i64 = i64(0)
 fn GameTickTimeDelayHelper__clinit(): i64 {
     if (GameTickTimeDelayHelper__sinit != 0) {
@@ -50,27 +51,30 @@ fn GameTickTimeDelayHelper__new_1(p_startTime: i64): i64 {
     return this
 }
 fn GameTickTimeDelayHelper__m_setStartTime_0(this: i64): i64 {
+    jr_fenterP(0)
         GameTickTimeDelayHelper__uset_startTime(this, System__s_currentTimeMillis_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return GameTickTimeDelayHelper__uget_startTime(this)
+        return jr_fretP(GameTickTimeDelayHelper__uget_startTime(this))
 }
 fn GameTickTimeDelayHelper__m_loop_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(GameTickTimeDelayHelper__uget_lastStartTime(this) == Long__sget_MIN_VALUE())) {
             GameTickTimeDelayHelper__uset_timeDelta(this, 0)
         } else if jexc == 0 {
             GameTickTimeDelayHelper__uset_timeDelta(this, jlsub(System__s_currentTimeMillis_0(), GameTickTimeDelayHelper__uget_lastStartTime(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameTickTimeDelayHelper__m_getTimeFromStart_0(this: i64): i64 {
-        return jlsub(GameTickTimeDelayHelper__uget_startTime(this), GameTickTimeDelayHelper__uget_lastStartTime(this))
+    jr_fenterP(0)
+        return jr_fretP(jlsub(GameTickTimeDelayHelper__uget_startTime(this), GameTickTimeDelayHelper__uget_lastStartTime(this)))
 }
 

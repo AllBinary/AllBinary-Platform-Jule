@@ -58,11 +58,11 @@ fn ChangedPixelsUtil__sset_SCAN_SIZE(v: i64): i64 {
 let mut ChangedPixelsUtil__sv_CLEAR_INT_ARRAY: i64 = i64(0)
 fn ChangedPixelsUtil__sget_CLEAR_INT_ARRAY(): i64 {
     ChangedPixelsUtil__clinit()
-    return ChangedPixelsUtil__sv_CLEAR_INT_ARRAY
+    return jr_rd(ChangedPixelsUtil__sv_CLEAR_INT_ARRAY)
 }
 fn ChangedPixelsUtil__sset_CLEAR_INT_ARRAY(v: i64): i64 {
     ChangedPixelsUtil__clinit()
-    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = v
+    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = jr_rcswap(v, ChangedPixelsUtil__sv_CLEAR_INT_ARRAY)
     return v
 }
 fn ChangedPixelsUtil__clinit(): i64 {
@@ -75,7 +75,7 @@ fn ChangedPixelsUtil__clinit(): i64 {
     ChangedPixelsUtil__sv_START_Y = 0
     ChangedPixelsUtil__sv_OFFSET = 0
     ChangedPixelsUtil__sv_SCAN_SIZE = 0
-    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = jr_newArray(ji(1800 * 1600))
+    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = jr_rcswap(jr_newArrayP(ji(1800 * 1600)), ChangedPixelsUtil__sv_CLEAR_INT_ARRAY)
     return 0
 }
 fn ChangedPixelsUtil__initFields(this: i64): i64 {
@@ -100,6 +100,7 @@ fn ChangedPixelsUtil__new_0(): i64 {
     return this
 }
 fn ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageComparisonInfo: i64): i64 {
+    jr_fenter(0)
     ChangedPixelsUtil__clinit()
     mut l_imageComparisonInfo := i64(p_imageComparisonInfo)
     _ = l_imageComparisonInfo
@@ -108,21 +109,21 @@ fn ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageComparison
         mut l_originalBufferedImage := i64(jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 0))
         _ = l_originalBufferedImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_bufferedImageCacheables = jr_newArray(2)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_bufferedImageInfo := i64(BufferedImageInfoFactory__s_getInstance_3__hIII(jgetf_imageWidth(l_imageComparisonInfo), jgetf_imageHeight(l_imageComparisonInfo), jm_getType_0(l_originalBufferedImage)))
         _ = l_bufferedImageInfo
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_poolInterface := i64(BufferedImagePoolSingleton__s_getInstance_0())
         _ = l_poolInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -153,17 +154,17 @@ _ = jfirst_N69398
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_vector := i64(jm_getNonMatchingPixelVector_0(l_imageComparisonInfo))
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -207,8 +208,8 @@ _ = jfirst_N69856
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_bufferedImageCacheables
+        return jr_fret(l_bufferedImageCacheables)
 }
 

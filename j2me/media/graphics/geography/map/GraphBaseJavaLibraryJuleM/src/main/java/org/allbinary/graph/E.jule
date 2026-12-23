@@ -6,11 +6,11 @@ let mut E__sinit: i64 = i64(0)
 let mut E__sv_e: i64 = i64(0)
 fn E__sget_e(): i64 {
     E__clinit()
-    return E__sv_e
+    return jr_rd(E__sv_e)
 }
 fn E__sset_e(v: i64): i64 {
     E__clinit()
-    E__sv_e = v
+    E__sv_e = jr_rcswap(v, E__sv_e)
     return v
 }
 fn E__clinit(): i64 {
@@ -19,7 +19,7 @@ fn E__clinit(): i64 {
     }
     E__sinit = 1
     Object__clinit()
-    E__sv_e = E__new_0()
+    E__sv_e = jr_rcswap(E__new_0(), E__sv_e)
     return 0
 }
 fn E__initFields(this: i64): i64 {
@@ -43,6 +43,7 @@ fn E__new_0(): i64 {
     return this
 }
 fn E__m_newInstance_0(this: i64): i64 {
-        return E__sget_e()
+    jr_fenter(0)
+        return jr_fret(E__sget_e())
 }
 

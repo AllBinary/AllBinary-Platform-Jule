@@ -18,11 +18,11 @@ let mut SWTRunnableProcessor__sinit: i64 = i64(0)
 let mut SWTRunnableProcessor__sv_instanceR: i64 = i64(0)
 fn SWTRunnableProcessor__sget_instanceR(): i64 {
     SWTRunnableProcessor__clinit()
-    return SWTRunnableProcessor__sv_instanceR
+    return jr_rd(SWTRunnableProcessor__sv_instanceR)
 }
 fn SWTRunnableProcessor__sset_instanceR(v: i64): i64 {
     SWTRunnableProcessor__clinit()
-    SWTRunnableProcessor__sv_instanceR = v
+    SWTRunnableProcessor__sv_instanceR = jr_rcswap(v, SWTRunnableProcessor__sv_instanceR)
     return v
 }
 fn SWTRunnableProcessor__clinit(): i64 {
@@ -31,15 +31,16 @@ fn SWTRunnableProcessor__clinit(): i64 {
     }
     SWTRunnableProcessor__sinit = 1
     SWTProcessor__clinit()
-    SWTRunnableProcessor__sv_instanceR = SWTRunnableProcessor__new_0()
+    SWTRunnableProcessor__sv_instanceR = jr_rcswap(SWTRunnableProcessor__new_0(), SWTRunnableProcessor__sv_instanceR)
     return 0
 }
 fn SWTRunnableProcessor__initFields(this: i64): i64 {
     return 0
 }
 fn SWTRunnableProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SWTRunnableProcessor__clinit()
-        return SWTRunnableProcessor__sget_instanceR()
+        return jr_fret(SWTRunnableProcessor__sget_instanceR())
 }
 fn SWTRunnableProcessor__init_0(this: i64): i64 {
     SWTProcessor__init_0(this)
@@ -60,12 +61,13 @@ fn SWTRunnableProcessor__new_0(): i64 {
     return this
 }
 fn SWTRunnableProcessor__m_process_1__pO__xEclipseDisplay(this: i64, p_display: i64): i64 {
+    jr_fenterP(0)
     mut l_display := i64(p_display)
     _ = l_display
         jm_run_0(SWTRunnableProcessor__uget_runnable(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

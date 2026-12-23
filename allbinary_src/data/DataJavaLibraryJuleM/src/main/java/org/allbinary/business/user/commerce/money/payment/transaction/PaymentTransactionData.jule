@@ -18,11 +18,11 @@ let mut PaymentTransactionData__sinit: i64 = i64(0)
 let mut PaymentTransactionData__sv_NAME: i64 = i64(0)
 fn PaymentTransactionData__sget_NAME(): i64 {
     PaymentTransactionData__clinit()
-    return PaymentTransactionData__sv_NAME
+    return jr_rd(PaymentTransactionData__sv_NAME)
 }
 fn PaymentTransactionData__sset_NAME(v: i64): i64 {
     PaymentTransactionData__clinit()
-    PaymentTransactionData__sv_NAME = v
+    PaymentTransactionData__sv_NAME = jr_rcswap(v, PaymentTransactionData__sv_NAME)
     return v
 }
 fn PaymentTransactionData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PaymentTransactionData__clinit(): i64 {
     }
     PaymentTransactionData__sinit = 1
     Object__clinit()
-    PaymentTransactionData__sv_NAME = jr_str("PAYMENTTRANSACTION_NAME")
+    PaymentTransactionData__sv_NAME = jr_rcswap(jr_str("PAYMENTTRANSACTION_NAME"), PaymentTransactionData__sv_NAME)
     return 0
 }
 fn PaymentTransactionData__initFields(this: i64): i64 {

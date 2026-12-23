@@ -19,11 +19,11 @@ let mut ImageJ2SEUtil__sinit: i64 = i64(0)
 let mut ImageJ2SEUtil__sv_instance: i64 = i64(0)
 fn ImageJ2SEUtil__sget_instance(): i64 {
     ImageJ2SEUtil__clinit()
-    return ImageJ2SEUtil__sv_instance
+    return jr_rd(ImageJ2SEUtil__sv_instance)
 }
 fn ImageJ2SEUtil__sset_instance(v: i64): i64 {
     ImageJ2SEUtil__clinit()
-    ImageJ2SEUtil__sv_instance = v
+    ImageJ2SEUtil__sv_instance = jr_rcswap(v, ImageJ2SEUtil__sv_instance)
     return v
 }
 fn ImageJ2SEUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ImageJ2SEUtil__clinit(): i64 {
     }
     ImageJ2SEUtil__sinit = 1
     Object__clinit()
-    ImageJ2SEUtil__sv_instance = ImageJ2SEUtil__new_0()
+    ImageJ2SEUtil__sv_instance = jr_rcswap(ImageJ2SEUtil__new_0(), ImageJ2SEUtil__sv_instance)
     return 0
 }
 fn ImageJ2SEUtil__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn ImageJ2SEUtil__new_0(): i64 {
     return this
 }
 fn ImageJ2SEUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageJ2SEUtil__clinit()
-        return ImageJ2SEUtil__sget_instance()
+        return jr_fret(ImageJ2SEUtil__sget_instance())
 }
 

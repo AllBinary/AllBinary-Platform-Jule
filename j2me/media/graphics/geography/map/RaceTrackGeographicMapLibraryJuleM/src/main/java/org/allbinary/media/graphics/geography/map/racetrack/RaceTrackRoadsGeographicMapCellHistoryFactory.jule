@@ -18,11 +18,11 @@ let mut RaceTrackRoadsGeographicMapCellHistoryFactory__sinit: i64 = i64(0)
 let mut RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory: i64 = i64(0)
 fn RaceTrackRoadsGeographicMapCellHistoryFactory__sget_geographicMapCellHistory(): i64 {
     RaceTrackRoadsGeographicMapCellHistoryFactory__clinit()
-    return RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory
+    return jr_rd(RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory)
 }
 fn RaceTrackRoadsGeographicMapCellHistoryFactory__sset_geographicMapCellHistory(v: i64): i64 {
     RaceTrackRoadsGeographicMapCellHistoryFactory__clinit()
-    RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory = v
+    RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory = jr_rcswap(v, RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory)
     return v
 }
 fn RaceTrackRoadsGeographicMapCellHistoryFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn RaceTrackRoadsGeographicMapCellHistoryFactory__clinit(): i64 {
     }
     RaceTrackRoadsGeographicMapCellHistoryFactory__sinit = 1
     Object__clinit()
-    RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory = GeographicMapCellHistory__new_0()
+    RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory = jr_rcswap(GeographicMapCellHistory__new_0(), RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory)
     return 0
 }
 fn RaceTrackRoadsGeographicMapCellHistoryFactory__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn RaceTrackRoadsGeographicMapCellHistoryFactory__new_0(): i64 {
     return this
 }
 fn RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RaceTrackRoadsGeographicMapCellHistoryFactory__clinit()
-        return RaceTrackRoadsGeographicMapCellHistoryFactory__sget_geographicMapCellHistory()
+        return jr_fret(RaceTrackRoadsGeographicMapCellHistoryFactory__sget_geographicMapCellHistory())
 }
 

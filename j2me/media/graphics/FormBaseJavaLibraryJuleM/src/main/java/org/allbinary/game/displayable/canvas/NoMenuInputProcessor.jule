@@ -18,11 +18,11 @@ let mut NoMenuInputProcessor__sinit: i64 = i64(0)
 let mut NoMenuInputProcessor__sv_SINGLETON: i64 = i64(0)
 fn NoMenuInputProcessor__sget_SINGLETON(): i64 {
     NoMenuInputProcessor__clinit()
-    return NoMenuInputProcessor__sv_SINGLETON
+    return jr_rd(NoMenuInputProcessor__sv_SINGLETON)
 }
 fn NoMenuInputProcessor__sset_SINGLETON(v: i64): i64 {
     NoMenuInputProcessor__clinit()
-    NoMenuInputProcessor__sv_SINGLETON = v
+    NoMenuInputProcessor__sv_SINGLETON = jr_rcswap(v, NoMenuInputProcessor__sv_SINGLETON)
     return v
 }
 fn NoMenuInputProcessor__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NoMenuInputProcessor__clinit(): i64 {
     }
     NoMenuInputProcessor__sinit = 1
     BasicMenuInputProcessor__clinit()
-    NoMenuInputProcessor__sv_SINGLETON = NoMenuInputProcessor__new_0()
+    NoMenuInputProcessor__sv_SINGLETON = jr_rcswap(NoMenuInputProcessor__new_0(), NoMenuInputProcessor__sv_SINGLETON)
     return 0
 }
 fn NoMenuInputProcessor__initFields(this: i64): i64 {
     return 0
 }
 fn NoMenuInputProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoMenuInputProcessor__clinit()
-        return NoMenuInputProcessor__sget_SINGLETON()
+        return jr_fret(NoMenuInputProcessor__sget_SINGLETON())
 }
 fn NoMenuInputProcessor__init_0(this: i64): i64 {
         BasicMenuInputProcessor__init_3(this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()), (-1), NullCanvas__sget_NULL_CANVAS())
@@ -60,18 +61,21 @@ fn NoMenuInputProcessor__new_0(): i64 {
     return this
 }
 fn NoMenuInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent(this: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn NoMenuInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent(this: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn NoMenuInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent(this: i64, p_motionGestureEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_motionGestureEvent := i64(p_motionGestureEvent)
     _ = l_motionGestureEvent
-    return 0
+    return jr_fretP(0)
 }
 

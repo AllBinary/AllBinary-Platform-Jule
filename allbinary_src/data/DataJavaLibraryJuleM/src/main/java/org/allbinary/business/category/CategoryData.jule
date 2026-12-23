@@ -19,11 +19,11 @@ let mut CategoryData__sinit: i64 = i64(0)
 let mut CategoryData__sv_instance: i64 = i64(0)
 fn CategoryData__sget_instance(): i64 {
     CategoryData__clinit()
-    return CategoryData__sv_instance
+    return jr_rd(CategoryData__sv_instance)
 }
 fn CategoryData__sset_instance(v: i64): i64 {
     CategoryData__clinit()
-    CategoryData__sv_instance = v
+    CategoryData__sv_instance = jr_rcswap(v, CategoryData__sv_instance)
     return v
 }
 fn CategoryData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CategoryData__clinit(): i64 {
     }
     CategoryData__sinit = 1
     Object__clinit()
-    CategoryData__sv_instance = CategoryData__new_0()
+    CategoryData__sv_instance = jr_rcswap(CategoryData__new_0(), CategoryData__sv_instance)
     return 0
 }
 fn CategoryData__initFields(this: i64): i64 {
@@ -79,8 +79,9 @@ fn CategoryData__initFields(this: i64): i64 {
     return 0
 }
 fn CategoryData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CategoryData__clinit()
-        return CategoryData__sget_instance()
+        return jr_fret(CategoryData__sget_instance())
 }
 fn CategoryData__init_0(this: i64): i64 {
     Object__init_0(this)

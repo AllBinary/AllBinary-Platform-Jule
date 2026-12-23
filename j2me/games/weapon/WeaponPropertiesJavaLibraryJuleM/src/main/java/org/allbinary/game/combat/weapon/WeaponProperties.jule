@@ -15,15 +15,16 @@
 
 // jclass WeaponProperties extends SimpleWeaponProperties
 // jfield WeaponProperties reloadTime targetingTime speed MAX ZERO
+// jprim WeaponProperties reloadTime targetingTime MAX ZERO
 let mut WeaponProperties__sinit: i64 = i64(0)
 let mut WeaponProperties__sv_NULL_WEAPON_PROPERTIES: i64 = i64(0)
 fn WeaponProperties__sget_NULL_WEAPON_PROPERTIES(): i64 {
     WeaponProperties__clinit()
-    return WeaponProperties__sv_NULL_WEAPON_PROPERTIES
+    return jr_rd(WeaponProperties__sv_NULL_WEAPON_PROPERTIES)
 }
 fn WeaponProperties__sset_NULL_WEAPON_PROPERTIES(v: i64): i64 {
     WeaponProperties__clinit()
-    WeaponProperties__sv_NULL_WEAPON_PROPERTIES = v
+    WeaponProperties__sv_NULL_WEAPON_PROPERTIES = jr_rcswap(v, WeaponProperties__sv_NULL_WEAPON_PROPERTIES)
     return v
 }
 let mut WeaponProperties__sv_messageSent: i64 = i64(0)
@@ -39,31 +40,31 @@ fn WeaponProperties__sset_messageSent(v: i64): i64 {
 let mut WeaponProperties__sv_DAMAGE: i64 = i64(0)
 fn WeaponProperties__sget_DAMAGE(): i64 {
     WeaponProperties__clinit()
-    return WeaponProperties__sv_DAMAGE
+    return jr_rd(WeaponProperties__sv_DAMAGE)
 }
 fn WeaponProperties__sset_DAMAGE(v: i64): i64 {
     WeaponProperties__clinit()
-    WeaponProperties__sv_DAMAGE = v
+    WeaponProperties__sv_DAMAGE = jr_rcswap(v, WeaponProperties__sv_DAMAGE)
     return v
 }
 let mut WeaponProperties__sv_RANGE: i64 = i64(0)
 fn WeaponProperties__sget_RANGE(): i64 {
     WeaponProperties__clinit()
-    return WeaponProperties__sv_RANGE
+    return jr_rd(WeaponProperties__sv_RANGE)
 }
 fn WeaponProperties__sset_RANGE(v: i64): i64 {
     WeaponProperties__clinit()
-    WeaponProperties__sv_RANGE = v
+    WeaponProperties__sv_RANGE = jr_rcswap(v, WeaponProperties__sv_RANGE)
     return v
 }
 let mut WeaponProperties__sv_RELOAD: i64 = i64(0)
 fn WeaponProperties__sget_RELOAD(): i64 {
     WeaponProperties__clinit()
-    return WeaponProperties__sv_RELOAD
+    return jr_rd(WeaponProperties__sv_RELOAD)
 }
 fn WeaponProperties__sset_RELOAD(v: i64): i64 {
     WeaponProperties__clinit()
-    WeaponProperties__sv_RELOAD = v
+    WeaponProperties__sv_RELOAD = jr_rcswap(v, WeaponProperties__sv_RELOAD)
     return v
 }
 fn WeaponProperties__clinit(): i64 {
@@ -72,11 +73,11 @@ fn WeaponProperties__clinit(): i64 {
     }
     WeaponProperties__sinit = 1
     SimpleWeaponProperties__clinit()
-    WeaponProperties__sv_NULL_WEAPON_PROPERTIES = WeaponProperties__new_5(0, 0, 0, 0, jr_i16(0))
+    WeaponProperties__sv_NULL_WEAPON_PROPERTIES = jr_rcswap(WeaponProperties__new_5(0, 0, 0, 0, jr_i16(0)), WeaponProperties__sv_NULL_WEAPON_PROPERTIES)
     WeaponProperties__sv_messageSent = 0
-    WeaponProperties__sv_DAMAGE = jr_str("Damage: ")
-    WeaponProperties__sv_RANGE = jr_str("Range: ")
-    WeaponProperties__sv_RELOAD = jr_str("Reload: ")
+    WeaponProperties__sv_DAMAGE = jr_rcswap(jr_str("Damage: "), WeaponProperties__sv_DAMAGE)
+    WeaponProperties__sv_RANGE = jr_rcswap(jr_str("Range: "), WeaponProperties__sv_RANGE)
+    WeaponProperties__sv_RELOAD = jr_rcswap(jr_str("Reload: "), WeaponProperties__sv_RELOAD)
     return 0
 }
 fn WeaponProperties__initFields(this: i64): i64 {
@@ -184,98 +185,107 @@ fn WeaponProperties__new_5(p_reloadTime: i64, p_targetingTime: i64, p_speed: i64
     return this
 }
 fn WeaponProperties__m_setReloadTime_1__pL(this: i64, p_reloadTime: i64): i64 {
+    jr_fenterP(0)
     mut l_reloadTime := i64(p_reloadTime)
     _ = l_reloadTime
         WeaponProperties__uset_reloadTime(this, l_reloadTime)
-    return 0
+    return jr_fretP(0)
 }
 fn WeaponProperties__m_getReloadTime_0(this: i64): i64 {
-        return WeaponProperties__uget_reloadTime(this)
+    jr_fenterP(0)
+        return jr_fretP(WeaponProperties__uget_reloadTime(this))
 }
 fn WeaponProperties__m_setTargetingTime_1__pL(this: i64, p_targetingTime: i64): i64 {
+    jr_fenterP(0)
     mut l_targetingTime := i64(p_targetingTime)
     _ = l_targetingTime
         WeaponProperties__uset_targetingTime(this, l_targetingTime)
-    return 0
+    return jr_fretP(0)
 }
 fn WeaponProperties__m_getTargetingTime_0(this: i64): i64 {
-        return WeaponProperties__uget_targetingTime(this)
+    jr_fenterP(0)
+        return jr_fretP(WeaponProperties__uget_targetingTime(this))
 }
 fn WeaponProperties__m_getSpeed_0(this: i64): i64 {
-        return WeaponProperties__uget_speed(this)
+    jr_fenter(0)
+        return jr_fret(WeaponProperties__uget_speed(this))
 }
 fn WeaponProperties__m_setSpeed_1__pO__xBasicDecimal(this: i64, p_speed: i64): i64 {
+    jr_fenterP(0)
     mut l_speed := i64(p_speed)
     _ = l_speed
         WeaponProperties__uset_speed(this, l_speed)
-    return 0
+    return jr_fretP(0)
 }
 fn WeaponProperties__m_getDamageI_1__pI(this: i64, p_range: i64): i64 {
+    jr_fenterP(0)
     mut l_range := i64(p_range)
     _ = l_range
-        return ji(jm_getDamage_0(this) - (jidiv((ji(jm_getDissipation_0(this) * l_range)), jm_getScaled_0(WeaponProperties__uget_speed(this)))))
+        return jr_fretP(ji(jm_getDamage_0(this) - (jidiv((ji(jm_getDissipation_0(this) * l_range)), jm_getScaled_0(WeaponProperties__uget_speed(this))))))
 }
 fn WeaponProperties__m_toStringArray_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_index := i64(0)
         _ = l_index
         mut l_stringArray := i64(jr_newArray(3))
         _ = l_stringArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_stringArray, jr_postinc(&l_index), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_DAMAGE()), jm_getDamage_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_stringArray, jr_postinc(&l_index), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_RANGE()), jm_getRange_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_stringArray, jr_postinc(&l_index), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_RELOAD()), jm_getReloadTime_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_stringArray
+        return jr_fret(l_stringArray)
 }
 fn WeaponProperties__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_DAMAGE()), jm_getDamage_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_RANGE()), jm_getRange_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendlong_1__hL(jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_RELOAD()), jm_getReloadTime_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

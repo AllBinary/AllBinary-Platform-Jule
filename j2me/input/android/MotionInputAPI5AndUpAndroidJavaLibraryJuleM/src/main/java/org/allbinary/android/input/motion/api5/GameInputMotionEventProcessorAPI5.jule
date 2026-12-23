@@ -15,15 +15,16 @@
 
 // jclass GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcessor
 // jfield GameInputMotionEventProcessorAPI5 logUtil displayInfo motionRecognizerArray TOTAL_MINUS_ONE
+// jprim GameInputMotionEventProcessorAPI5 TOTAL_MINUS_ONE
 let mut GameInputMotionEventProcessorAPI5__sinit: i64 = i64(0)
 let mut GameInputMotionEventProcessorAPI5__sv_instance: i64 = i64(0)
 fn GameInputMotionEventProcessorAPI5__sget_instance(): i64 {
     GameInputMotionEventProcessorAPI5__clinit()
-    return GameInputMotionEventProcessorAPI5__sv_instance
+    return jr_rd(GameInputMotionEventProcessorAPI5__sv_instance)
 }
 fn GameInputMotionEventProcessorAPI5__sset_instance(v: i64): i64 {
     GameInputMotionEventProcessorAPI5__clinit()
-    GameInputMotionEventProcessorAPI5__sv_instance = v
+    GameInputMotionEventProcessorAPI5__sv_instance = jr_rcswap(v, GameInputMotionEventProcessorAPI5__sv_instance)
     return v
 }
 fn GameInputMotionEventProcessorAPI5__clinit(): i64 {
@@ -32,7 +33,7 @@ fn GameInputMotionEventProcessorAPI5__clinit(): i64 {
     }
     GameInputMotionEventProcessorAPI5__sinit = 1
     BaseGameInputMotionEventProcessor__clinit()
-    GameInputMotionEventProcessorAPI5__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameInputMotionEventProcessorAPI5__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), GameInputMotionEventProcessorAPI5__sv_instance)
     return 0
 }
 fn GameInputMotionEventProcessorAPI5__initFields(this: i64): i64 {
@@ -47,17 +48,18 @@ fn GameInputMotionEventProcessorAPI5__initFields(this: i64): i64 {
     return 0
 }
 fn GameInputMotionEventProcessorAPI5__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameInputMotionEventProcessorAPI5__clinit()
         if jr_test(jb(GameInputMotionEventProcessorAPI5__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             GameInputMotionEventProcessorAPI5__sset_instance(GameInputMotionEventProcessorAPI5__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return GameInputMotionEventProcessorAPI5__sget_instance()
+        return jr_fret(GameInputMotionEventProcessorAPI5__sget_instance())
 }
 fn GameInputMotionEventProcessorAPI5__init_0(this: i64): i64 {
     BaseGameInputMotionEventProcessor__init_0(this)
@@ -110,25 +112,27 @@ fn GameInputMotionEventProcessorAPI5__new_0(): i64 {
     return this
 }
 fn GameInputMotionEventProcessorAPI5__m_isValid_1__pI(this: i64, p_pointerId: i64): i64 {
+    jr_fenterP(0)
     mut l_pointerId := i64(p_pointerId)
     _ = l_pointerId
         if jr_test(jb(l_pointerId > GameInputMotionEventProcessorAPI5__uget_TOTAL_MINUS_ONE(this))) {
             mut l_message := i64(jr_str("Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: "))
             _ = l_message
-            ForcedLogUtil__s_log_2__hSO(jr_concat(l_message, jr_strOfLong(l_pointerId)), this)
+            ForcedLogUtil__s_log_2__hSO(jr_concatF(l_message, jr_strOfLong(l_pointerId), 0, 1), this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         } else if jexc == 0 {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent(this: i64, p_motionEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_motionEvent := i64(p_motionEvent)
     _ = l_motionEvent
         for {
@@ -313,12 +317,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(GameInputMotionEventProcessorAPI5__uget_logUtil(this), jgetf_EXCEPTION(GameInputMotionEventProcessorAPI5__uget_commonStrings(this)), this, jgetf_PROCESS(GameInputMotionEventProcessorAPI5__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

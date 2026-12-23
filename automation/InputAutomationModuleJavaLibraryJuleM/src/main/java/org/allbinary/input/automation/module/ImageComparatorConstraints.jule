@@ -15,6 +15,7 @@
 
 // jclass ImageComparatorConstraints extends Object implements ImageComparatorConstraintsInterface
 // jfield ImageComparatorConstraints logUtil avoidVector maxNonMatchingPixelDeltas doImageComparisonEveryNthFrame
+// jprim ImageComparatorConstraints maxNonMatchingPixelDeltas doImageComparisonEveryNthFrame
 let mut ImageComparatorConstraints__sinit: i64 = i64(0)
 fn ImageComparatorConstraints__clinit(): i64 {
     if (ImageComparatorConstraints__sinit != 0) {
@@ -57,9 +58,11 @@ fn ImageComparatorConstraints__new_1(p_doImageComparisonEveryNthFrame: i64): i64
     return this
 }
 fn ImageComparatorConstraints__m_getAvoidVector_0(this: i64): i64 {
-        return ImageComparatorConstraints__uget_avoidVector(this)
+    jr_fenter(0)
+        return jr_fret(ImageComparatorConstraints__uget_avoidVector(this))
 }
 fn ImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color(this: i64, p_frame: i64, p_point: i64, p_color: i64): i64 {
+    jr_fenterP(0)
     mut l_frame := i64(p_frame)
     _ = l_frame
     mut l_point := i64(p_point)
@@ -68,11 +71,12 @@ fn ImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color(this:
     _ = l_color
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangle(this: i64, p_rectangle: i64): i64 {
+    jr_fenterP(0)
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
         mut l_isCollsionWithAvoidRectangles := i64(0)
@@ -80,12 +84,12 @@ fn ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangl
         mut l_avoidVector := i64(jm_getAvoidVector_0(this))
         _ = l_avoidVector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_avoidVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -114,11 +118,12 @@ _ = jfirst_N70722
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_isCollsionWithAvoidRectangles
+        return jr_fretP(l_isCollsionWithAvoidRectangles)
 }
 fn ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint(this: i64, p_point: i64): i64 {
+    jr_fenterP(0)
     mut l_point := i64(p_point)
     _ = l_point
         mut l_isCollsionWithAvoidRectangles := i64(0)
@@ -126,12 +131,12 @@ fn ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint(t
         mut l_avoidVector := i64(jm_getAvoidVector_0(this))
         _ = l_avoidVector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_avoidVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -161,63 +166,69 @@ _ = jfirst_N71120
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_isCollsionWithAvoidRectangles
+        return jr_fretP(l_isCollsionWithAvoidRectangles)
 }
 fn ImageComparatorConstraints__m_setAvoidVector_1__pO__xBasicArrayList(this: i64, p_avoidVector: i64): i64 {
+    jr_fenterP(0)
     mut l_avoidVector := i64(p_avoidVector)
     _ = l_avoidVector
         ImageComparatorConstraints__uset_avoidVector(this, l_avoidVector)
-    return 0
+    return jr_fretP(0)
 }
 fn ImageComparatorConstraints__m_getMaxNonMatchingPixelDeltas_0(this: i64): i64 {
-        return ImageComparatorConstraints__uget_maxNonMatchingPixelDeltas(this)
+    jr_fenterP(0)
+        return jr_fretP(ImageComparatorConstraints__uget_maxNonMatchingPixelDeltas(this))
 }
 fn ImageComparatorConstraints__m_setMaxNonMatchingPixelDeltas_1__pI(this: i64, p_maxNonMatchingPixelDeltas: i64): i64 {
+    jr_fenterP(0)
     mut l_maxNonMatchingPixelDeltas := i64(p_maxNonMatchingPixelDeltas)
     _ = l_maxNonMatchingPixelDeltas
         ImageComparatorConstraints__uset_maxNonMatchingPixelDeltas(this, l_maxNonMatchingPixelDeltas)
-    return 0
+    return jr_fretP(0)
 }
 fn ImageComparatorConstraints__m_isFrameAllowed_1__pI(this: i64, p_frame: i64): i64 {
+    jr_fenterP(0)
     mut l_frame := i64(p_frame)
     _ = l_frame
         mut l_remainder := i64((jirem((ji(l_frame + 1)), ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this))))
         _ = l_remainder
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(ImageComparatorConstraints__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(" Frame: "), jr_strOfLong(l_frame)), jr_str(" remainder: ")), jr_strOfLong(l_remainder)), jr_str(" this.doImageComparisonEveryNthFrame: ")), jr_strOfLong(ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this))), this, jr_str("isCollisionWithAvoidRectangles"))
+        jm_putF_3__hSOS(ImageComparatorConstraints__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_str(" Frame: "), jr_strOfLong(l_frame), 0, 1), jr_str(" remainder: "), 1, 0), jr_strOfLong(l_remainder), 1, 1), jr_str(" this.doImageComparisonEveryNthFrame: "), 1, 0), jr_strOfLong(ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this)), 1, 1), this, jr_str("isCollisionWithAvoidRectangles"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_remainder == 0)) {
-            return 1
+            return jr_fretP(1)
         } else {
-            return 0
+            return jr_fretP(0)
         }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage(this: i64, p_bufferedImage: i64): i64 {
+    jr_fenterP(0)
     mut l_bufferedImage := i64(p_bufferedImage)
     _ = l_bufferedImage
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageComparatorConstraints__m_log_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_avoidVector := i64(jm_getAvoidVector_0(this))
         _ = l_avoidVector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_avoidVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -244,8 +255,8 @@ _ = jfirst_N72024
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

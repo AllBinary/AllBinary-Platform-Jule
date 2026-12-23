@@ -7,11 +7,11 @@ let mut OpenGLLogUtil__sinit: i64 = i64(0)
 let mut OpenGLLogUtil__sv_instance: i64 = i64(0)
 fn OpenGLLogUtil__sget_instance(): i64 {
     OpenGLLogUtil__clinit()
-    return OpenGLLogUtil__sv_instance
+    return jr_rd(OpenGLLogUtil__sv_instance)
 }
 fn OpenGLLogUtil__sset_instance(v: i64): i64 {
     OpenGLLogUtil__clinit()
-    OpenGLLogUtil__sv_instance = v
+    OpenGLLogUtil__sv_instance = jr_rcswap(v, OpenGLLogUtil__sv_instance)
     return v
 }
 fn OpenGLLogUtil__clinit(): i64 {
@@ -20,7 +20,7 @@ fn OpenGLLogUtil__clinit(): i64 {
     }
     OpenGLLogUtil__sinit = 1
     Object__clinit()
-    OpenGLLogUtil__sv_instance = OpenGLLogUtil__new_0()
+    OpenGLLogUtil__sv_instance = jr_rcswap(OpenGLLogUtil__new_0(), OpenGLLogUtil__sv_instance)
     return 0
 }
 fn OpenGLLogUtil__initFields(this: i64): i64 {
@@ -56,68 +56,71 @@ fn OpenGLLogUtil__new_0(): i64 {
     return this
 }
 fn OpenGLLogUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLLogUtil__clinit()
-        return OpenGLLogUtil__sget_instance()
+        return jr_fret(OpenGLLogUtil__sget_instance())
 }
 fn OpenGLLogUtil__m_logError_1__pO__xGL10(this: i64, p_gl: i64): i64 {
+    jr_fenterP(1)
     mut l_gl := i64(p_gl)
     _ = l_gl
         mut l_error := i64(jm_glGetError_0(l_gl))
         _ = l_error
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_error != GL10__sget_GL_NO_ERROR())) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_GL_ERROR_LABEL(OpenGLStrings__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_appendint_1__hI(l_stringBuffer, l_error)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(l_error == 1281)) {
                 jm_append_1__hS(l_stringBuffer, OpenGLLogUtil__uget_MAX_TEXTURE(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-                mut l_maxTextureSize := i64(jr_newArray(1))
+                mut l_maxTextureSize := i64(jr_newArrayP(1))
                 _ = l_maxTextureSize
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_glGetIntegerv_3__hIAI__xint_intA_int(l_gl, GL10__sget_GL_MAX_TEXTURE_SIZE(), l_maxTextureSize, 0)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_appendint_1__hI(l_stringBuffer, jr_aget(l_maxTextureSize, 0))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if jr_test(jb(l_error == 1280)) {
                 PreLogUtil__s_put_3__hSOS(jm_toString_0(l_stringBuffer), this, jgetf_SET(OpenGLStrings__s_getInstance_0()))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else {
                 ForcedLogUtil__s_log_2__hSO(jm_toString_0(l_stringBuffer), this)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLLogUtil__m_logError_2__pOO__xGL10_Image(this: i64, p_gl: i64, p_image: i64): i64 {
+    jr_fenterP(1)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_image := i64(p_image)
@@ -125,57 +128,57 @@ fn OpenGLLogUtil__m_logError_2__pOO__xGL10_Image(this: i64, p_gl: i64, p_image: 
         mut l_error := i64(jm_glGetError_0(l_gl))
         _ = l_error
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_error != GL10__sget_GL_NO_ERROR())) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_GL_ERROR_LABEL(OpenGLStrings__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_appendint_1__hI(l_stringBuffer, l_error)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(l_error == 1281)) {
                 jm_append_1__hS(l_stringBuffer, OpenGLLogUtil__uget_MAX_TEXTURE(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-                mut l_maxTextureSize := i64(jr_newArray(1))
+                mut l_maxTextureSize := i64(jr_newArrayP(1))
                 _ = l_maxTextureSize
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_glGetIntegerv_3__hIAI__xint_intA_int(l_gl, GL10__sget_GL_MAX_TEXTURE_SIZE(), l_maxTextureSize, 0)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_appendint_1__hI(l_stringBuffer, jr_aget(l_maxTextureSize, 0))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             jm_append_1__hS(l_stringBuffer, OpenGLLogUtil__uget_IMAGE(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(l_image))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             PreLogUtil__s_put_3__hSOS(jm_toString_0(l_stringBuffer), this, OpenGLLogUtil__uget_LOG_ERROR(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

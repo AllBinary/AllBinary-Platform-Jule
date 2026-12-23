@@ -18,11 +18,11 @@ let mut DestroyedLayerProcessor__sinit: i64 = i64(0)
 let mut DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR: i64 = i64(0)
 fn DestroyedLayerProcessor__sget_DESTROYED_LAYER_PROCESSOR(): i64 {
     DestroyedLayerProcessor__clinit()
-    return DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR
+    return jr_rd(DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR)
 }
 fn DestroyedLayerProcessor__sset_DESTROYED_LAYER_PROCESSOR(v: i64): i64 {
     DestroyedLayerProcessor__clinit()
-    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = v
+    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = jr_rcswap(v, DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR)
     return v
 }
 fn DestroyedLayerProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn DestroyedLayerProcessor__clinit(): i64 {
     }
     DestroyedLayerProcessor__sinit = 1
     BasicLayerProcessor__clinit()
-    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR()
+    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = jr_rcswap(BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR(), DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR)
     return 0
 }
 fn DestroyedLayerProcessor__initFields(this: i64): i64 {
@@ -56,39 +56,42 @@ fn DestroyedLayerProcessor__new_0(): i64 {
     return this
 }
 fn DestroyedLayerProcessor__s_init_0(): i64 {
+    jr_fenterP(0)
     DestroyedLayerProcessor__clinit()
         DestroyedLayerProcessor__sset_DESTROYED_LAYER_PROCESSOR(DestroyedLayerProcessor__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DestroyedLayerProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DestroyedLayerProcessor__clinit()
-        return DestroyedLayerProcessor__sget_DESTROYED_LAYER_PROCESSOR()
+        return jr_fret(DestroyedLayerProcessor__sget_DESTROYED_LAYER_PROCESSOR())
 }
 fn DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         mut l_list := i64(jm_getList_0(this))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_destroyedEventHandler := i64(DestroyedEventHandler__s_getInstance_0())
         _ = l_destroyedEventHandler
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_destroyEventCircularStaticPool := i64(DestroyEventCircularStaticPool__s_getInstance_0())
         _ = l_destroyEventCircularStaticPool
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_destroyedEvent := i64(0)
         _ = l_destroyedEvent
@@ -140,12 +143,12 @@ _ = jfirst_N74084
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_clear_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

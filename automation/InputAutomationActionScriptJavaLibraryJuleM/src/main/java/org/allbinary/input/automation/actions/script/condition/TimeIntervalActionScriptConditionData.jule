@@ -18,21 +18,21 @@ let mut TimeIntervalActionScriptConditionData__sinit: i64 = i64(0)
 let mut TimeIntervalActionScriptConditionData__sv_NAME: i64 = i64(0)
 fn TimeIntervalActionScriptConditionData__sget_NAME(): i64 {
     TimeIntervalActionScriptConditionData__clinit()
-    return TimeIntervalActionScriptConditionData__sv_NAME
+    return jr_rd(TimeIntervalActionScriptConditionData__sv_NAME)
 }
 fn TimeIntervalActionScriptConditionData__sset_NAME(v: i64): i64 {
     TimeIntervalActionScriptConditionData__clinit()
-    TimeIntervalActionScriptConditionData__sv_NAME = v
+    TimeIntervalActionScriptConditionData__sv_NAME = jr_rcswap(v, TimeIntervalActionScriptConditionData__sv_NAME)
     return v
 }
 let mut TimeIntervalActionScriptConditionData__sv_TIME: i64 = i64(0)
 fn TimeIntervalActionScriptConditionData__sget_TIME(): i64 {
     TimeIntervalActionScriptConditionData__clinit()
-    return TimeIntervalActionScriptConditionData__sv_TIME
+    return jr_rd(TimeIntervalActionScriptConditionData__sv_TIME)
 }
 fn TimeIntervalActionScriptConditionData__sset_TIME(v: i64): i64 {
     TimeIntervalActionScriptConditionData__clinit()
-    TimeIntervalActionScriptConditionData__sv_TIME = v
+    TimeIntervalActionScriptConditionData__sv_TIME = jr_rcswap(v, TimeIntervalActionScriptConditionData__sv_TIME)
     return v
 }
 fn TimeIntervalActionScriptConditionData__clinit(): i64 {
@@ -41,8 +41,8 @@ fn TimeIntervalActionScriptConditionData__clinit(): i64 {
     }
     TimeIntervalActionScriptConditionData__sinit = 1
     Object__clinit()
-    TimeIntervalActionScriptConditionData__sv_NAME = jr_str("TIME_INTERVAL_ACTION_CONDITION_NAME")
-    TimeIntervalActionScriptConditionData__sv_TIME = jr_str("TIME_INTERVAL_ACTION_CONDITION_TIME")
+    TimeIntervalActionScriptConditionData__sv_NAME = jr_rcswap(jr_str("TIME_INTERVAL_ACTION_CONDITION_NAME"), TimeIntervalActionScriptConditionData__sv_NAME)
+    TimeIntervalActionScriptConditionData__sv_TIME = jr_rcswap(jr_str("TIME_INTERVAL_ACTION_CONDITION_TIME"), TimeIntervalActionScriptConditionData__sv_TIME)
     return 0
 }
 fn TimeIntervalActionScriptConditionData__initFields(this: i64): i64 {

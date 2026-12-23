@@ -15,6 +15,7 @@
 
 // jclass CountedLayersHudPaintable extends Object implements PaintableInterface UpdateMyFontInterface
 // jfield CountedLayersHudPaintable displayInfoSingleton partInterfaceArray countedTotalStringColor countedPartsBorder startIndex dropSize myFontProcessor height
+// jprim CountedLayersHudPaintable countedTotalStringColor countedPartsBorder startIndex dropSize height
 let mut CountedLayersHudPaintable__sinit: i64 = i64(0)
 let mut CountedLayersHudPaintable__sv_XXStringWidth: i64 = i64(0)
 fn CountedLayersHudPaintable__sget_XXStringWidth(): i64 {
@@ -80,51 +81,53 @@ fn CountedLayersHudPaintable__new_5(p_partInterfaceArray: i64, p_dropSize: i64, 
     return this
 }
 fn CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CountedLayersHudPaintable__uset_height(this, jm_getHeight_0(l_font))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(CountedLayersHudPaintable__uget_dropSize(this) > jm_getHeight_0(l_font))) {
             CountedLayersHudPaintable__uset_height(this, CountedLayersHudPaintable__uget_dropSize(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(CountedLayersHudPaintable__sget_XXStringWidth() == 0)) {
             mut l_XXString := i64(jr_str("XX"))
             _ = l_XXString
             CountedLayersHudPaintable__sset_XXStringWidth(jm_stringWidth_1__hS(l_font, l_XXString))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CountedLayersHudPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayersHudPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(CountedLayersHudPaintable__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_lastWidth := i64(jm_getLastWidth_0(CountedLayersHudPaintable__uget_displayInfoSingleton(this)))
         _ = l_lastWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_widthEdge := i64(ji(l_lastWidth - CountedLayersHudPaintable__uget_dropSize(this)))
         _ = l_widthEdge
@@ -201,23 +204,24 @@ _ = jfirst_N73135
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_count > 0)) {
             jm_setColor_1__hI(l_graphics, CountedLayersHudPaintable__uget_countedPartsBorder(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_drawRect_4__hIIII(l_graphics, ji(l_lastWidth - (ji(CountedLayersHudPaintable__sget_XXStringWidth() + CountedLayersHudPaintable__uget_dropSize(this)))), 40, ji(CountedLayersHudPaintable__sget_XXStringWidth() + CountedLayersHudPaintable__uget_dropSize(this)), ji((ji(l_count * CountedLayersHudPaintable__uget_height(this))) + 3))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayersHudPaintable__m_paintThreed_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 

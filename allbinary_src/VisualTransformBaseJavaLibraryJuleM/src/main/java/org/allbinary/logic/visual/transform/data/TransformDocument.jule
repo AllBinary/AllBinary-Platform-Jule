@@ -101,43 +101,46 @@ fn TransformDocument__new_0(): i64 {
     return this
 }
 fn TransformDocument__m_getBaseNode_0(this: i64): i64 {
-        return TransformDocument__uget_baseNode(this)
+    jr_fenter(0)
+        return jr_fret(TransformDocument__uget_baseNode(this))
 }
 fn TransformDocument__m_getDoc_0(this: i64): i64 {
-        return TransformDocument__uget_document(this)
+    jr_fenter(0)
+        return jr_fret(TransformDocument__uget_document(this))
 }
 fn TransformDocument__m_log_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(TransformDocument__uget_baseNode(this) != 0)) {
             jm_append_1__hS(l_stringBuffer, jr_str("BaseNode: "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hU(l_stringBuffer, jm_getNodeName_0(TransformDocument__uget_baseNode(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_append_1__hS(l_stringBuffer, jr_str("Log-Error: BaseNode is Null"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\x0aDocument: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, XmlDocumentHelper__s_toString_1__hO(TransformDocument__uget_document(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -15,15 +15,16 @@
 
 // jclass CountedLayerInterfaceFactoryPart extends Object implements PartInterface UpdateMyFontInterface
 // jfield CountedLayerInterfaceFactoryPart updateMyFontProcessor myFontProcessor animationInterface total totalString xOffset countedPickedUpLayerInterfaceFactory primitiveLongUtil
+// jprim CountedLayerInterfaceFactoryPart total xOffset
 let mut CountedLayerInterfaceFactoryPart__sinit: i64 = i64(0)
 let mut CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY: i64 = i64(0)
 fn CountedLayerInterfaceFactoryPart__sget_NULL_COUNTED_LAYER_INTERFACE_FACTORY(): i64 {
     CountedLayerInterfaceFactoryPart__clinit()
-    return CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY
+    return jr_rd(CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY)
 }
 fn CountedLayerInterfaceFactoryPart__sset_NULL_COUNTED_LAYER_INTERFACE_FACTORY(v: i64): i64 {
     CountedLayerInterfaceFactoryPart__clinit()
-    CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY = v
+    CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY = jr_rcswap(v, CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY)
     return v
 }
 fn CountedLayerInterfaceFactoryPart__clinit(): i64 {
@@ -32,7 +33,7 @@ fn CountedLayerInterfaceFactoryPart__clinit(): i64 {
     }
     CountedLayerInterfaceFactoryPart__sinit = 1
     Object__clinit()
-    CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY = CountedLayerInterfaceFactoryPart__new_2(0, CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY())
+    CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY = jr_rcswap(CountedLayerInterfaceFactoryPart__new_2(0, CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY()), CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY)
     return 0
 }
 fn CountedLayerInterfaceFactoryPart__initFields(this: i64): i64 {
@@ -89,36 +90,39 @@ fn CountedLayerInterfaceFactoryPart__new_2(p_total: i64, p_countedPickedUpLayerI
     return this
 }
 fn CountedLayerInterfaceFactoryPart__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setXOffset_1__hI(this, ji(jm_charsWidth_3__hAII(l_font, CountedLayerInterfaceFactoryPart__uget_totalString(this), 0, jm_getCurrentTotalDigits_0(CountedLayerInterfaceFactoryPart__uget_primitiveLongUtil(this))) + (jishr(jm_getSize_0(l_font), 1))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CountedLayerInterfaceFactoryPart__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayerInterfaceFactoryPart__m_init_2__pIO__xint_CountedPickedUpLayerInterfaceFactory(this: i64, p_total: i64, p_countedPickedUpLayerInterfaceFactory: i64): i64 {
+    jr_fenterP(0)
     mut l_total := i64(p_total)
     _ = l_total
     mut l_countedPickedUpLayerInterfaceFactory := i64(p_countedPickedUpLayerInterfaceFactory)
     _ = l_countedPickedUpLayerInterfaceFactory
         jm_setCountedPickedUpLayerInterfaceFactory_1__hO__xCountedPickedUpLayerInterfaceFactory(this, l_countedPickedUpLayerInterfaceFactory)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CountedLayerInterfaceFactoryPart__uset_total(this, l_total)
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayerInterfaceFactoryPart__m_getInstance_4__pOIII__xABHashtable_int_int_int(this: i64, p_hashtable: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_x := i64(p_x)
@@ -130,76 +134,87 @@ fn CountedLayerInterfaceFactoryPart__m_getInstance_4__pOIII__xABHashtable_int_in
         if jr_test(jb(CountedLayerInterfaceFactoryPart__uget_total(this) > 0)) {
             jm_setTotal_1__hI(this, ji(CountedLayerInterfaceFactoryPart__uget_total(this) - 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_getNextInstance_4__hOIII__xABHashtable_int_int_int(jm_getCountedPickedUpLayerInterfaceFactory_0(this), l_hashtable, l_x, l_y, l_z)
+            return jr_fret(jm_getNextInstance_4__hOIII__xABHashtable_int_int_int(jm_getCountedPickedUpLayerInterfaceFactory_0(this), l_hashtable, l_x, l_y, l_z))
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("No more left. Could use a listener to automatically remove")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CountedLayerInterfaceFactoryPart__m_getTotal_0(this: i64): i64 {
-        return CountedLayerInterfaceFactoryPart__uget_total(this)
+    jr_fenterP(0)
+        return jr_fretP(CountedLayerInterfaceFactoryPart__uget_total(this))
 }
 fn CountedLayerInterfaceFactoryPart__m_setTotal_1__pI(this: i64, p_total: i64): i64 {
+    jr_fenterP(0)
     mut l_total := i64(p_total)
     _ = l_total
         CountedLayerInterfaceFactoryPart__uset_total(this, l_total)
         CountedLayerInterfaceFactoryPart__uset_totalString(this, jm_getCharArray_1__hI(CountedLayerInterfaceFactoryPart__uget_primitiveLongUtil(this), l_total))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CountedLayerInterfaceFactoryPart__uset_myFontProcessor(this, CountedLayerInterfaceFactoryPart__uget_updateMyFontProcessor(this))
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayerInterfaceFactoryPart__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(CountedLayerInterfaceFactoryPart__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayerInterfaceFactoryPart__m_paintThreed_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayerInterfaceFactoryPart__m_getAnimationInterface_0(this: i64): i64 {
-        return CountedLayerInterfaceFactoryPart__uget_animationInterface(this)
+    jr_fenter(0)
+        return jr_fret(CountedLayerInterfaceFactoryPart__uget_animationInterface(this))
 }
 fn CountedLayerInterfaceFactoryPart__m_setAnimationInterface_1__pO__xAnimation(this: i64, p_animationInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_animationInterface := i64(p_animationInterface)
     _ = l_animationInterface
         CountedLayerInterfaceFactoryPart__uset_animationInterface(this, l_animationInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayerInterfaceFactoryPart__m_getXOffset_0(this: i64): i64 {
-        return CountedLayerInterfaceFactoryPart__uget_xOffset(this)
+    jr_fenterP(0)
+        return jr_fretP(CountedLayerInterfaceFactoryPart__uget_xOffset(this))
 }
 fn CountedLayerInterfaceFactoryPart__m_setXOffset_1__pI(this: i64, p_totalStringWidth: i64): i64 {
+    jr_fenterP(0)
     mut l_totalStringWidth := i64(p_totalStringWidth)
     _ = l_totalStringWidth
         CountedLayerInterfaceFactoryPart__uset_xOffset(this, l_totalStringWidth)
-    return 0
+    return jr_fretP(0)
 }
 fn CountedLayerInterfaceFactoryPart__m_getTotalString_0(this: i64): i64 {
-        return CountedLayerInterfaceFactoryPart__uget_totalString(this)
+    jr_fenter(0)
+        return jr_fret(CountedLayerInterfaceFactoryPart__uget_totalString(this))
 }
 fn CountedLayerInterfaceFactoryPart__m_getCountedPickedUpLayerInterfaceFactory_0(this: i64): i64 {
-        return CountedLayerInterfaceFactoryPart__uget_countedPickedUpLayerInterfaceFactory(this)
+    jr_fenter(0)
+        return jr_fret(CountedLayerInterfaceFactoryPart__uget_countedPickedUpLayerInterfaceFactory(this))
 }
 fn CountedLayerInterfaceFactoryPart__m_setCountedPickedUpLayerInterfaceFactory_1__pO__xCountedPickedUpLayerInterfaceFactory(this: i64, p_countedPickedUpLayerInterfaceFactory: i64): i64 {
+    jr_fenterP(0)
     mut l_countedPickedUpLayerInterfaceFactory := i64(p_countedPickedUpLayerInterfaceFactory)
     _ = l_countedPickedUpLayerInterfaceFactory
         CountedLayerInterfaceFactoryPart__uset_countedPickedUpLayerInterfaceFactory(this, l_countedPickedUpLayerInterfaceFactory)
-    return 0
+    return jr_fretP(0)
 }
 

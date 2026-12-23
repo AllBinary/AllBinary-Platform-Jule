@@ -15,6 +15,7 @@
 
 // jclass MotionRectanglesWorker extends BasicEventHandler implements ImageComparisonResultsListener
 // jfield MotionRectanglesWorker logUtil commonStrings imageComparisonInfoVector motionRectangleConstraintsInterface index running
+// jprim MotionRectanglesWorker index running
 let mut MotionRectanglesWorker__sinit: i64 = i64(0)
 fn MotionRectanglesWorker__clinit(): i64 {
     if (MotionRectanglesWorker__sinit != 0) {
@@ -61,37 +62,42 @@ fn MotionRectanglesWorker__new_1(p_motionRectangleConstraintsInterface: i64): i6
     return this
 }
 fn MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent(this: i64, p_imageComparisonResultsEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_imageComparisonResultsEvent := i64(p_imageComparisonResultsEvent)
     _ = l_imageComparisonResultsEvent
         jm_add_1__hO__xImageComparisonResultsEvent(MotionRectanglesWorker__uget_imageComparisonInfoVector(this), l_imageComparisonResultsEvent)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_run_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MotionRectanglesWorker__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_allBinaryEventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryEventObject := i64(p_allBinaryEventObject)
     _ = l_allBinaryEventObject
         jm_onImageComparisonResultsEvent_1__hO__xImageComparisonResultsEvent(this, l_allBinaryEventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MotionRectanglesWorker__m_isRunning_0(this: i64): i64 {
-        return MotionRectanglesWorker__uget_running(this)
+    jr_fenterP(0)
+        return jr_fretP(MotionRectanglesWorker__uget_running(this))
 }
 fn MotionRectanglesWorker__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
+    jr_fenterP(0)
     mut l_running := i64(p_running)
     _ = l_running
         MotionRectanglesWorker__uset_running(this, l_running)
-    return 0
+    return jr_fretP(0)
 }
 fn MotionRectanglesWorker__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_putF_3__hSOS(MotionRectanglesWorker__uget_logUtil(this), jgetf_START(MotionRectanglesWorker__uget_commonStrings(this)), this, jgetf_RUN(MotionRectanglesWorker__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -164,7 +170,7 @@ fn MotionRectanglesWorker__m_run_0(this: i64): i64 {
     break
     }
             MotionRectanglesWorker__uset_index(this, jladd(MotionRectanglesWorker__uget_index(this), 1))
-            jm_putF_3__hSOS(MotionRectanglesWorker__uget_logUtil(this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this, jgetf_RUN(MotionRectanglesWorker__uget_commonStrings(this)))
+            jm_putF_3__hSOS(MotionRectanglesWorker__uget_logUtil(this), jr_concatF(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)), 0, 1), this, jgetf_RUN(MotionRectanglesWorker__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -184,12 +190,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(MotionRectanglesWorker__uget_logUtil(this), jgetf_EXCEPTION(MotionRectanglesWorker__uget_commonStrings(this)), this, jgetf_RUN(MotionRectanglesWorker__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -44,62 +44,63 @@ fn Memory__new_0(): i64 {
     return this
 }
 fn Memory__s_getInfo_0(): i64 {
+    jr_fenter(1)
     Memory__clinit()
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_maxUtilizedMemoryAvailable := i64(jm_maxMemory_0(Runtime__s_getRuntime_0()))
         _ = l_maxUtilizedMemoryAvailable
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_memoryUsed := i64(jm_totalMemory_0(Runtime__s_getRuntime_0()))
         _ = l_memoryUsed
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("APK Memory: Available: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendlong_1__hL(l_stringBuffer, l_maxUtilizedMemoryAvailable)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("/"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendlong_1__hL(l_stringBuffer, jm_maxMemory_0(Runtime__s_getRuntime_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Used: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendlong_1__hL(l_stringBuffer, l_memoryUsed)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Free: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendlong_1__hL(l_stringBuffer, jlsub(l_maxUtilizedMemoryAvailable, l_memoryUsed))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("/"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendlong_1__hL(l_stringBuffer, jlsub(jm_maxMemory_0(Runtime__s_getRuntime_0()), l_memoryUsed))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -19,11 +19,11 @@ let mut CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit: i64 = i64(0)
 let mut CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC: i64 = i64(0)
 fn CollidableAlwaysPickupNeverCollideBehaviorFactory__sget_instanceC(): i64 {
     CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit()
-    return CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC
+    return jr_rd(CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC)
 }
 fn CollidableAlwaysPickupNeverCollideBehaviorFactory__sset_instanceC(v: i64): i64 {
     CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit()
-    CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC = v
+    CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC = jr_rcswap(v, CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC)
     return v
 }
 fn CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit(): i64 {
     }
     CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit = 1
     CollidableBaseBehaviorFactory__clinit()
-    CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC = CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0()
+    CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC = jr_rcswap(CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0(), CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC)
     return 0
 }
 fn CollidableAlwaysPickupNeverCollideBehaviorFactory__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0(): i64 {
     return this
 }
 fn CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit()
-        return CollidableAlwaysPickupNeverCollideBehaviorFactory__sget_instanceC()
+        return jr_fret(CollidableAlwaysPickupNeverCollideBehaviorFactory__sget_instanceC())
 }
 fn CollidableAlwaysPickupNeverCollideBehaviorFactory__m_createBehavior_0(this: i64): i64 {
-        return CollidableAlwaysPickupNeverCollideBehaviorFactory__uget_instance(this)
+    jr_fenter(0)
+        return jr_fret(CollidableAlwaysPickupNeverCollideBehaviorFactory__uget_instance(this))
 }
 

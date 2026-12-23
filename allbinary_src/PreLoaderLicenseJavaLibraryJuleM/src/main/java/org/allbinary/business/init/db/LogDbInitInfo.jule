@@ -18,11 +18,11 @@ let mut LogDbInitInfo__sinit: i64 = i64(0)
 let mut LogDbInitInfo__sv_INITFILE: i64 = i64(0)
 fn LogDbInitInfo__sget_INITFILE(): i64 {
     LogDbInitInfo__clinit()
-    return LogDbInitInfo__sv_INITFILE
+    return jr_rd(LogDbInitInfo__sv_INITFILE)
 }
 fn LogDbInitInfo__sset_INITFILE(v: i64): i64 {
     LogDbInitInfo__clinit()
-    LogDbInitInfo__sv_INITFILE = v
+    LogDbInitInfo__sv_INITFILE = jr_rcswap(v, LogDbInitInfo__sv_INITFILE)
     return v
 }
 fn LogDbInitInfo__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LogDbInitInfo__clinit(): i64 {
     }
     LogDbInitInfo__sinit = 1
     DbInitInfo__clinit()
-    LogDbInitInfo__sv_INITFILE = jr_str("logdbinitdata.dat")
+    LogDbInitInfo__sv_INITFILE = jr_rcswap(jr_str("logdbinitdata.dat"), LogDbInitInfo__sv_INITFILE)
     return 0
 }
 fn LogDbInitInfo__initFields(this: i64): i64 {

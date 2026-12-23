@@ -19,11 +19,11 @@ let mut PressGameKeyEventHandler__sinit: i64 = i64(0)
 let mut PressGameKeyEventHandler__sv_instance: i64 = i64(0)
 fn PressGameKeyEventHandler__sget_instance(): i64 {
     PressGameKeyEventHandler__clinit()
-    return PressGameKeyEventHandler__sv_instance
+    return jr_rd(PressGameKeyEventHandler__sv_instance)
 }
 fn PressGameKeyEventHandler__sset_instance(v: i64): i64 {
     PressGameKeyEventHandler__clinit()
-    PressGameKeyEventHandler__sv_instance = v
+    PressGameKeyEventHandler__sv_instance = jr_rcswap(v, PressGameKeyEventHandler__sv_instance)
     return v
 }
 fn PressGameKeyEventHandler__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PressGameKeyEventHandler__clinit(): i64 {
     }
     PressGameKeyEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    PressGameKeyEventHandler__sv_instance = PressGameKeyEventHandler__new_0()
+    PressGameKeyEventHandler__sv_instance = jr_rcswap(PressGameKeyEventHandler__new_0(), PressGameKeyEventHandler__sv_instance)
     return 0
 }
 fn PressGameKeyEventHandler__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn PressGameKeyEventHandler__initFields(this: i64): i64 {
     return 0
 }
 fn PressGameKeyEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PressGameKeyEventHandler__clinit()
-        return PressGameKeyEventHandler__sget_instance()
+        return jr_fret(PressGameKeyEventHandler__sget_instance())
 }
 fn PressGameKeyEventHandler__init_0(this: i64): i64 {
     BasicEventHandler__init_0(this)
@@ -65,44 +66,48 @@ fn PressGameKeyEventHandler__new_0(): i64 {
     return this
 }
 fn PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput(this: i64, p_playerGameInput: i64): i64 {
+    jr_fenterP(0)
     mut l_playerGameInput := i64(p_playerGameInput)
     _ = l_playerGameInput
         if jr_test(jnot(jm_contains_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list(this), l_playerGameInput))) {
             jm_add_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list(this), l_playerGameInput)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PressGameKeyEventHandler__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(PressGameKeyEventHandler__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PressGameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(PressGameKeyEventHandler__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         {
@@ -142,15 +147,16 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PressGameKeyEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -159,8 +165,8 @@ fn PressGameKeyEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListen
         _ = l_pressGameKeyEventListenerInterface
         jm_onPressGameKeyEvent_1__hO__xGameKeyEvent(l_pressGameKeyEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

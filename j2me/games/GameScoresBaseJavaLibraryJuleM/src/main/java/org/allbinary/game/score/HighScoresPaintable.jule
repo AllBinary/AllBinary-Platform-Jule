@@ -15,6 +15,7 @@
 
 // jclass HighScoresPaintable extends Paintable implements ColorChangeListener UpdateMyFontInterface
 // jfield HighScoresPaintable displayInfoSingleton myFontProcessor basicColor highScores anchor charHeight
+// jprim HighScoresPaintable anchor charHeight
 let mut HighScoresPaintable__sinit: i64 = i64(0)
 fn HighScoresPaintable__clinit(): i64 {
     if (HighScoresPaintable__sinit != 0) {
@@ -66,88 +67,91 @@ fn HighScoresPaintable__new_0(): i64 {
     return this
 }
 fn HighScoresPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         HighScoresPaintable__uset_charHeight(this, jm_getHeight_0(l_font))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         HighScoresPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HighScoresPaintable__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         mut l_colorChangeEvent := i64(l_eventObject)
         _ = l_colorChangeEvent
         HighScoresPaintable__uset_basicColor(this, jm_getBasicColorP_0(l_colorChangeEvent))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HighScoresPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(HighScoresPaintable__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_width := i64(jm_getLastWidth_0(HighScoresPaintable__uget_displayInfoSingleton(this)))
         _ = l_width
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_height := i64(jm_getLastHeight_0(HighScoresPaintable__uget_displayInfoSingleton(this)))
         _ = l_height
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setColor_1__hI(l_graphics, jm_intValue_0(jm_getBasicColorP_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_heading := i64(jm_getHeading_0(HighScoresPaintable__uget_highScores(this)))
         _ = l_heading
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_topScoresWidth := i64((jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_heading), 1)))
         _ = l_topScoresWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_charHeight := i64(HighScoresPaintable__uget_charHeight(this))
         _ = l_charHeight
         jm_drawString_4__hSIII(l_graphics, l_heading, ji((jishr(l_width, 1)) - l_topScoresWidth), l_charHeight, HighScoresPaintable__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, jm_getColumnOneHeading_0(HighScoresPaintable__uget_highScores(this)), 10, ji(l_charHeight * 3), HighScoresPaintable__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_columnTwoHeading := i64(jm_getColumnTwoHeading_0(HighScoresPaintable__uget_highScores(this)))
         _ = l_columnTwoHeading
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_columnTwoHeadingWidth := i64(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_columnTwoHeading))
         _ = l_columnTwoHeadingWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, l_columnTwoHeading, ji(ji(l_width - 10) - l_columnTwoHeadingWidth), ji(l_charHeight * 3), HighScoresPaintable__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_index := i64(4)
         _ = l_index
@@ -156,12 +160,12 @@ fn HighScoresPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i6
         mut l_list := i64(jm_getList_0(HighScoresPaintable__uget_highScores(this)))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_vectorIndex := i64(0)
         _ = l_vectorIndex
@@ -183,7 +187,7 @@ fn HighScoresPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i6
             l_vectorIndex = ji(l_vectorIndex + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         l_vectorIndex = 0
         for jr_test(jb(jt(jb(l_vectorIndex < l_size)) && jt(jb(ji(l_charHeight * l_index) < ji(l_height - (ji(l_charHeight * 2))))))) {
@@ -203,23 +207,26 @@ fn HighScoresPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i6
             l_vectorIndex = ji(l_vectorIndex + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HighScoresPaintable__m_setBasicColorP_1__pO__xBasicColor(this: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
         HighScoresPaintable__uset_basicColor(this, l_basicColor)
-    return 0
+    return jr_fretP(0)
 }
 fn HighScoresPaintable__m_getBasicColorP_0(this: i64): i64 {
-        return HighScoresPaintable__uget_basicColor(this)
+    jr_fenter(0)
+        return jr_fret(HighScoresPaintable__uget_basicColor(this))
 }
 fn HighScoresPaintable__m_setHighScores_1__pO__xHighScores(this: i64, p_highScores: i64): i64 {
+    jr_fenterP(0)
     mut l_highScores := i64(p_highScores)
     _ = l_highScores
         HighScoresPaintable__uset_highScores(this, l_highScores)
-    return 0
+    return jr_fretP(0)
 }
 

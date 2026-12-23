@@ -19,21 +19,21 @@ let mut OpenGLESImage__sinit: i64 = i64(0)
 let mut OpenGLESImage__sv_NULL_OPENGL_IMAGE: i64 = i64(0)
 fn OpenGLESImage__sget_NULL_OPENGL_IMAGE(): i64 {
     OpenGLESImage__clinit()
-    return OpenGLESImage__sv_NULL_OPENGL_IMAGE
+    return jr_rd(OpenGLESImage__sv_NULL_OPENGL_IMAGE)
 }
 fn OpenGLESImage__sset_NULL_OPENGL_IMAGE(v: i64): i64 {
     OpenGLESImage__clinit()
-    OpenGLESImage__sv_NULL_OPENGL_IMAGE = v
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = jr_rcswap(v, OpenGLESImage__sv_NULL_OPENGL_IMAGE)
     return v
 }
 let mut OpenGLESImage__sv_texture2dList: i64 = i64(0)
 fn OpenGLESImage__sget_texture2dList(): i64 {
     OpenGLESImage__clinit()
-    return OpenGLESImage__sv_texture2dList
+    return jr_rd(OpenGLESImage__sv_texture2dList)
 }
 fn OpenGLESImage__sset_texture2dList(v: i64): i64 {
     OpenGLESImage__clinit()
-    OpenGLESImage__sv_texture2dList = v
+    OpenGLESImage__sv_texture2dList = jr_rcswap(v, OpenGLESImage__sv_texture2dList)
     return v
 }
 let mut OpenGLESImage__sv_TYPE: i64 = i64(0)
@@ -52,8 +52,8 @@ fn OpenGLESImage__clinit(): i64 {
     }
     OpenGLESImage__sinit = 1
     Image__clinit()
-    OpenGLESImage__sv_NULL_OPENGL_IMAGE = OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY())
-    OpenGLESImage__sv_texture2dList = BasicArrayListD__new_0()
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = jr_rcswap(OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY()), OpenGLESImage__sv_NULL_OPENGL_IMAGE)
+    OpenGLESImage__sv_texture2dList = jr_rcswap(BasicArrayListD__new_0(), OpenGLESImage__sv_texture2dList)
     OpenGLESImage__sv_TYPE = 4
     return 0
 }
@@ -106,20 +106,23 @@ fn OpenGLESImage__new_3(p_image: i64, p_bitmapFactory: i64, p_textureFactory: i6
     return this
 }
 fn OpenGLESImage__m_set_1__pO__xGL(this: i64, p_gl: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESImage__m_initTexture_1__pO__xGL10(this: i64, p_gl: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
-        return 0
+        return jr_fretP(0)
 }
 fn OpenGLESImage__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int(this: i64, p_gl: i64, p_viewHeight: i64, p_x_src: i64, p_y_src: i64, p_width: i64, p_height: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_viewHeight := i64(p_viewHeight)
@@ -138,9 +141,10 @@ fn OpenGLESImage__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_
     _ = l_y
     mut l_z := i64(p_z)
     _ = l_z
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESImage__m_draw_4__pOIII__xGL10_int_int_int(this: i64, p_gl: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_x := i64(p_x)
@@ -149,9 +153,10 @@ fn OpenGLESImage__m_draw_4__pOIII__xGL10_int_int_int(this: i64, p_gl: i64, p_x: 
     _ = l_y
     mut l_z := i64(p_z)
     _ = l_z
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESImage__m_getType_0(this: i64): i64 {
-        return OpenGLESImage__sget_TYPE()
+    jr_fenterP(0)
+        return jr_fretP(OpenGLESImage__sget_TYPE())
 }
 

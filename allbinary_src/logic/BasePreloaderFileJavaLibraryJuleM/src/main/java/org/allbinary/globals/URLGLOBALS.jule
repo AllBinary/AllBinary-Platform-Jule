@@ -18,11 +18,11 @@ let mut URLGLOBALS__sinit: i64 = i64(0)
 let mut URLGLOBALS__sv_urlGlobalsInterface: i64 = i64(0)
 fn URLGLOBALS__sget_urlGlobalsInterface(): i64 {
     URLGLOBALS__clinit()
-    return URLGLOBALS__sv_urlGlobalsInterface
+    return jr_rd(URLGLOBALS__sv_urlGlobalsInterface)
 }
 fn URLGLOBALS__sset_urlGlobalsInterface(v: i64): i64 {
     URLGLOBALS__clinit()
-    URLGLOBALS__sv_urlGlobalsInterface = v
+    URLGLOBALS__sv_urlGlobalsInterface = jr_rcswap(v, URLGLOBALS__sv_urlGlobalsInterface)
     return v
 }
 fn URLGLOBALS__clinit(): i64 {
@@ -31,7 +31,7 @@ fn URLGLOBALS__clinit(): i64 {
     }
     URLGLOBALS__sinit = 1
     Object__clinit()
-    URLGLOBALS__sv_urlGlobalsInterface = AppUrlGlobals__sget_NULL_APP_URL_GLOBALS()
+    URLGLOBALS__sv_urlGlobalsInterface = jr_rcswap(AppUrlGlobals__sget_NULL_APP_URL_GLOBALS(), URLGLOBALS__sv_urlGlobalsInterface)
     return 0
 }
 fn URLGLOBALS__initFields(this: i64): i64 {
@@ -55,26 +55,31 @@ fn URLGLOBALS__new_0(): i64 {
     return this
 }
 fn URLGLOBALS__s_init_1__pO(p_urlGlobalsInterface: i64): i64 {
+    jr_fenterP(0)
     URLGLOBALS__clinit()
     mut l_urlGlobalsInterface := i64(p_urlGlobalsInterface)
     _ = l_urlGlobalsInterface
         URLGLOBALS__sset_urlGlobalsInterface(l_urlGlobalsInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn URLGLOBALS__s_isTestingMode_0(): i64 {
+    jr_fenterP(0)
     URLGLOBALS__clinit()
-        return jm_isTestingMode_0(URLGLOBALS__sget_urlGlobalsInterface())
+        return jr_fretP(jm_isTestingMode_0(URLGLOBALS__sget_urlGlobalsInterface()))
 }
 fn URLGLOBALS__s_getWebappPath_0(): i64 {
+    jr_fenter(0)
     URLGLOBALS__clinit()
-        return jm_getWebappPath_0(URLGLOBALS__sget_urlGlobalsInterface())
+        return jr_fret(jm_getWebappPath_0(URLGLOBALS__sget_urlGlobalsInterface()))
 }
 fn URLGLOBALS__s_getTestHtmlPath_0(): i64 {
+    jr_fenter(0)
     URLGLOBALS__clinit()
-        return jm_getTestHtmlPath_0(URLGLOBALS__sget_urlGlobalsInterface())
+        return jr_fret(jm_getTestHtmlPath_0(URLGLOBALS__sget_urlGlobalsInterface()))
 }
 fn URLGLOBALS__s_getMainPath_0(): i64 {
+    jr_fenter(0)
     URLGLOBALS__clinit()
-        return jm_getMainPath_0(URLGLOBALS__sget_urlGlobalsInterface())
+        return jr_fret(jm_getMainPath_0(URLGLOBALS__sget_urlGlobalsInterface()))
 }
 

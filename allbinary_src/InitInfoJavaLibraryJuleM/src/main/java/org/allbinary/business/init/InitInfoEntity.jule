@@ -151,6 +151,7 @@ fn InitInfoEntity__new_0(): i64 {
     return this
 }
 fn InitInfoEntity__m_get_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             mut l_keyAndValue := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
             _ = l_keyAndValue
@@ -171,7 +172,7 @@ fn InitInfoEntity__m_get_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                return 1
+                return jr_fretP(1)
             } else {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
                     PreLogUtil__s_put_3__hSSS(InitInfoEntity__uget_NOT_IN_DB(this), InitInfoEntity__uget_NAME(this), InitInfoEntity__uget_METHOD_GET(this))
@@ -182,7 +183,7 @@ fn InitInfoEntity__m_get_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                return 0
+                return jr_fretP(0)
             }
             break
         }
@@ -193,20 +194,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitInfoEntity__uget_commonStrings(this)), InitInfoEntity__uget_NAME(this), InitInfoEntity__uget_METHOD_GET(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitInfoEntity__m_is_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             mut l_keyAndValue := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
             _ = l_keyAndValue
@@ -223,7 +225,7 @@ fn InitInfoEntity__m_is_0(this: i64): i64 {
     break
     }
             if jr_test(jb(l_hashMap != 0)) {
-                return 1
+                return jr_fretP(1)
             } else {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) {
                     PreLogUtil__s_put_3__hSSS(InitInfoEntity__uget_NOT_IN_DB(this), InitInfoEntity__uget_NAME(this), InitInfoEntity__uget_METHOD_IS(this))
@@ -234,7 +236,7 @@ fn InitInfoEntity__m_is_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                return 0
+                return jr_fretP(0)
             }
             break
         }
@@ -245,27 +247,29 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitInfoEntity__uget_commonStrings(this)), InitInfoEntity__uget_NAME(this), InitInfoEntity__uget_METHOD_IS(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitInfoEntity__m_update_0(this: i64): i64 {
+    jr_fenterP(0)
         InitInfoEntity__u_updateWhere_3__hSSU(this, InitInfoEntity__uget_NOTHING(this), InitInfoEntity__uget_NOTHING(this), jm_toHashMap_0(InitInfo__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitInfoEntity__m_add_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             mut l_values := i64(BasicArrayListD__new_0())
             _ = l_values
@@ -301,44 +305,45 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitInfoEntity__uget_commonStrings(this)), InitInfoEntity__uget_NAME(this), InitInfoEntity__uget_METHOD_ADD(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitInfoEntity__m_createTable_0(this: i64): i64 {
+    jr_fenter(1)
         if jr_test(InitSql__m_createTable_1__hS(this, InitInfoEntity__uget_tableData(this))) {
-            return jr_concat(InitInfoEntity__uget_tableName(this), InitInfoEntity__uget_CREATED_SUCCESS(this))
+            return jr_fret(jr_concat(InitInfoEntity__uget_tableName(this), InitInfoEntity__uget_CREATED_SUCCESS(this)))
         } else if jexc == 0 {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, InitInfoEntity__uget_FAILED_TO_CREATE(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, InitInfoEntity__uget_tableData(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_toString_0(l_stringBuffer)
+            return jr_fret(jm_toString_0(l_stringBuffer))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

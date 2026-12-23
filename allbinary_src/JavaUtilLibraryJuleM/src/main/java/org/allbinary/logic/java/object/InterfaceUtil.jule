@@ -45,43 +45,44 @@ fn InterfaceUtil__new_0(): i64 {
     return this
 }
 fn InterfaceUtil__s_viewAll_2__pOS(p_myClass: i64, p_lineBreak: i64): i64 {
+    jr_fenter(1)
     InterfaceUtil__clinit()
     mut l_myClass := i64(p_myClass)
     _ = l_myClass
     mut l_lineBreak := i64(p_lineBreak)
     _ = l_lineBreak
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_interfaces := i64(jm_getInterfaces_0(l_myClass))
         _ = l_interfaces
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Interfaces: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N66870 := true
-_ = jfirst_N66870
+            mut jfirst_N66873 := true
+_ = jfirst_N66873
             for {
-                if (!jfirst_N66870) {
+                if (!jfirst_N66873) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66870 = false
+                jfirst_N66873 = false
                 if (!jr_test(jb(l_index < jr_alen(l_interfaces)))) {
                     break
                 }
@@ -100,11 +101,12 @@ _ = jfirst_N66870
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn InterfaceUtil__s_getClass_2__pSA(p_interfaceName: i64, p_interfaces: i64): i64 {
+    jr_fenter(0)
     InterfaceUtil__clinit()
     mut l_interfaceName := i64(p_interfaceName)
     _ = l_interfaceName
@@ -114,18 +116,18 @@ fn InterfaceUtil__s_getClass_2__pSA(p_interfaceName: i64, p_interfaces: i64): i6
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N67261 := true
-_ = jfirst_N67261
+                mut jfirst_N67264 := true
+_ = jfirst_N67264
                 for {
-                    if (!jfirst_N67261) {
+                    if (!jfirst_N67264) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N67261 = false
+                    jfirst_N67264 = false
                     if (!jr_test(jb(l_index < jr_alen(l_interfaces)))) {
                         break
                     }
                 if jr_test(jb(jm_indexOf_1__hS(jm_getName_0(jr_aget(l_interfaces, l_index)), l_interfaceName) >= 0)) {
-                    return jr_aget(l_interfaces, l_index)
+                    return jr_fret(jr_aget(l_interfaces, l_index))
                 }
                 if (jexc != 0) {
     break
@@ -133,15 +135,16 @@ _ = jfirst_N67261
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn InterfaceUtil__s_isImplemented_2__pOO(p_clazz: i64, p_anyType: i64): i64 {
+    jr_fenterP(0)
     InterfaceUtil__clinit()
     mut l_clazz := i64(p_clazz)
     _ = l_clazz
@@ -150,23 +153,23 @@ fn InterfaceUtil__s_isImplemented_2__pOO(p_clazz: i64, p_anyType: i64): i64 {
         mut l_classes := i64(jm_getInterfaces_0(jr_classNameOf(l_anyType)))
         _ = l_classes
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67605 := true
-_ = jfirst_N67605
+            mut jfirst_N67608 := true
+_ = jfirst_N67608
             for {
-                if (!jfirst_N67605) {
+                if (!jfirst_N67608) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67605 = false
+                jfirst_N67608 = false
                 if (!jr_test(jb(l_index < jr_alen(l_classes)))) {
                     break
                 }
             if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_clazz), jm_getName_0(jr_aget(l_classes, l_index))) == 0)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -174,11 +177,12 @@ _ = jfirst_N67605
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn InterfaceUtil__s_isImplemented_2__pSO(p_className: i64, p_anyType: i64): i64 {
+    jr_fenterP(0)
     InterfaceUtil__clinit()
     mut l_className := i64(p_className)
     _ = l_className
@@ -187,23 +191,23 @@ fn InterfaceUtil__s_isImplemented_2__pSO(p_className: i64, p_anyType: i64): i64 
         mut l_classes := i64(jm_getInterfaces_0(jr_classNameOf(l_anyType)))
         _ = l_classes
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67907 := true
-_ = jfirst_N67907
+            mut jfirst_N67910 := true
+_ = jfirst_N67910
             for {
-                if (!jfirst_N67907) {
+                if (!jfirst_N67910) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67907 = false
+                jfirst_N67910 = false
                 if (!jr_test(jb(l_index < jr_alen(l_classes)))) {
                     break
                 }
             if jr_test(jb(jm_indexOf_1__hS(jm_getName_0(jr_aget(l_classes, l_index)), l_className) == 0)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -211,40 +215,41 @@ _ = jfirst_N67907
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn InterfaceUtil__s_isImplementedView_2__pOO(p_clazz: i64, p_anyType: i64): i64 {
+    jr_fenter(1)
     InterfaceUtil__clinit()
     mut l_clazz := i64(p_clazz)
     _ = l_clazz
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_classes := i64(jm_getInterfaces_0(jr_classNameOf(l_anyType)))
         _ = l_classes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("isImplementedView: \x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68274 := true
-_ = jfirst_N68274
+            mut jfirst_N68280 := true
+_ = jfirst_N68280
             for {
-                if (!jfirst_N68274) {
+                if (!jfirst_N68280) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68274 = false
+                jfirst_N68280 = false
                 if (!jr_test(jb(l_index < jr_alen(l_classes)))) {
                     break
                 }
@@ -271,8 +276,8 @@ _ = jfirst_N68274
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

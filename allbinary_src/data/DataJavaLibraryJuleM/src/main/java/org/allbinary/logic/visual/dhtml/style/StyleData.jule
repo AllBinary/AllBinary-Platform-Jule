@@ -15,15 +15,16 @@
 
 // jclass StyleData extends Object
 // jfield StyleData NAME NAMEMAXLEN
+// jprim StyleData NAMEMAXLEN
 let mut StyleData__sinit: i64 = i64(0)
 let mut StyleData__sv_instance: i64 = i64(0)
 fn StyleData__sget_instance(): i64 {
     StyleData__clinit()
-    return StyleData__sv_instance
+    return jr_rd(StyleData__sv_instance)
 }
 fn StyleData__sset_instance(v: i64): i64 {
     StyleData__clinit()
-    StyleData__sv_instance = v
+    StyleData__sv_instance = jr_rcswap(v, StyleData__sv_instance)
     return v
 }
 fn StyleData__clinit(): i64 {
@@ -32,7 +33,7 @@ fn StyleData__clinit(): i64 {
     }
     StyleData__sinit = 1
     Object__clinit()
-    StyleData__sv_instance = StyleData__new_0()
+    StyleData__sv_instance = jr_rcswap(StyleData__new_0(), StyleData__sv_instance)
     return 0
 }
 fn StyleData__initFields(this: i64): i64 {
@@ -47,8 +48,9 @@ fn StyleData__initFields(this: i64): i64 {
     return 0
 }
 fn StyleData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StyleData__clinit()
-        return StyleData__sget_instance()
+        return jr_fret(StyleData__sget_instance())
 }
 fn StyleData__init_0(this: i64): i64 {
     Object__init_0(this)

@@ -19,11 +19,11 @@ let mut LockedResources__sinit: i64 = i64(0)
 let mut LockedResources__sv_instance: i64 = i64(0)
 fn LockedResources__sget_instance(): i64 {
     LockedResources__clinit()
-    return LockedResources__sv_instance
+    return jr_rd(LockedResources__sv_instance)
 }
 fn LockedResources__sset_instance(v: i64): i64 {
     LockedResources__clinit()
-    LockedResources__sv_instance = v
+    LockedResources__sv_instance = jr_rcswap(v, LockedResources__sv_instance)
     return v
 }
 fn LockedResources__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LockedResources__clinit(): i64 {
     }
     LockedResources__sinit = 1
     Object__clinit()
-    LockedResources__sv_instance = LockedResources__new_0()
+    LockedResources__sv_instance = jr_rcswap(LockedResources__new_0(), LockedResources__sv_instance)
     return 0
 }
 fn LockedResources__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn LockedResources__new_0(): i64 {
     return this
 }
 fn LockedResources__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LockedResources__clinit()
-        return LockedResources__sget_instance()
+        return jr_fret(LockedResources__sget_instance())
 }
 

@@ -19,11 +19,11 @@ let mut CompleteMotionGestureInputEventHandler__sinit: i64 = i64(0)
 let mut CompleteMotionGestureInputEventHandler__sv_SINGLETON: i64 = i64(0)
 fn CompleteMotionGestureInputEventHandler__sget_SINGLETON(): i64 {
     CompleteMotionGestureInputEventHandler__clinit()
-    return CompleteMotionGestureInputEventHandler__sv_SINGLETON
+    return jr_rd(CompleteMotionGestureInputEventHandler__sv_SINGLETON)
 }
 fn CompleteMotionGestureInputEventHandler__sset_SINGLETON(v: i64): i64 {
     CompleteMotionGestureInputEventHandler__clinit()
-    CompleteMotionGestureInputEventHandler__sv_SINGLETON = v
+    CompleteMotionGestureInputEventHandler__sv_SINGLETON = jr_rcswap(v, CompleteMotionGestureInputEventHandler__sv_SINGLETON)
     return v
 }
 fn CompleteMotionGestureInputEventHandler__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CompleteMotionGestureInputEventHandler__clinit(): i64 {
     }
     CompleteMotionGestureInputEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    CompleteMotionGestureInputEventHandler__sv_SINGLETON = CompleteMotionGestureInputEventHandler__new_0()
+    CompleteMotionGestureInputEventHandler__sv_SINGLETON = jr_rcswap(CompleteMotionGestureInputEventHandler__new_0(), CompleteMotionGestureInputEventHandler__sv_SINGLETON)
     return 0
 }
 fn CompleteMotionGestureInputEventHandler__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn CompleteMotionGestureInputEventHandler__initFields(this: i64): i64 {
     return 0
 }
 fn CompleteMotionGestureInputEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CompleteMotionGestureInputEventHandler__clinit()
-        return CompleteMotionGestureInputEventHandler__sget_SINGLETON()
+        return jr_fret(CompleteMotionGestureInputEventHandler__sget_SINGLETON())
 }
 fn CompleteMotionGestureInputEventHandler__init_0(this: i64): i64 {
     BasicEventHandler__init_0(this)
@@ -65,44 +66,48 @@ fn CompleteMotionGestureInputEventHandler__new_0(): i64 {
     return this
 }
 fn CompleteMotionGestureInputEventHandler__m_addListener_1__pO__xCompleteMotionGestureInputEventListener(this: i64, p_completeMotionGestureInputEventListener: i64): i64 {
+    jr_fenterP(0)
     mut l_completeMotionGestureInputEventListener := i64(p_completeMotionGestureInputEventListener)
     _ = l_completeMotionGestureInputEventListener
         if jr_test(jnot(jm_contains_1__hO__xCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventHandler__uget_list(this), l_completeMotionGestureInputEventListener))) {
             jm_add_1__hO__xCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventHandler__uget_list(this), l_completeMotionGestureInputEventListener)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CompleteMotionGestureInputEventHandler__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(CompleteMotionGestureInputEventHandler__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CompleteMotionGestureInputEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(CompleteMotionGestureInputEventHandler__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         {
@@ -142,15 +147,16 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CompleteMotionGestureInputEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -159,8 +165,8 @@ fn CompleteMotionGestureInputEventHandler__m_process_2__pOO__xAllBinaryEventObje
         _ = l_completeMotionGestureInputEventListenerInterface
         jm_onCompleteMotionGestureInputEvent_1__hO__xCompleteMotionGestureInputEvent(l_completeMotionGestureInputEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

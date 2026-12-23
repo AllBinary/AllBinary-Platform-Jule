@@ -19,11 +19,11 @@ let mut PrimitiveLongSingleton__sinit: i64 = i64(0)
 let mut PrimitiveLongSingleton__sv_instance: i64 = i64(0)
 fn PrimitiveLongSingleton__sget_instance(): i64 {
     PrimitiveLongSingleton__clinit()
-    return PrimitiveLongSingleton__sv_instance
+    return jr_rd(PrimitiveLongSingleton__sv_instance)
 }
 fn PrimitiveLongSingleton__sset_instance(v: i64): i64 {
     PrimitiveLongSingleton__clinit()
-    PrimitiveLongSingleton__sv_instance = v
+    PrimitiveLongSingleton__sv_instance = jr_rcswap(v, PrimitiveLongSingleton__sv_instance)
     return v
 }
 fn PrimitiveLongSingleton__clinit(): i64 {
@@ -32,27 +32,27 @@ fn PrimitiveLongSingleton__clinit(): i64 {
     }
     PrimitiveLongSingleton__sinit = 1
     Object__clinit()
-    PrimitiveLongSingleton__sv_instance = PrimitiveLongSingleton__new_0()
+    PrimitiveLongSingleton__sv_instance = jr_rcswap(PrimitiveLongSingleton__new_0(), PrimitiveLongSingleton__sv_instance)
     return 0
 }
 fn PrimitiveLongSingleton__initFields(this: i64): i64 {
-    PrimitiveLongSingleton__uset_UNK(this, jr_arrayOf([i64(85), i64(110), i64(107)]))
+    PrimitiveLongSingleton__uset_UNK(this, jr_arrayOfP([i64(85), i64(110), i64(107)]))
     if (jexc != 0) {
         return 0
     }
-    PrimitiveLongSingleton__uset_NUMBER_ARRAY(this, jr_arrayOf([i64(0), i64(1), i64(2), i64(3), i64(4), i64(5), i64(6), i64(7), i64(8), i64(9)]))
+    PrimitiveLongSingleton__uset_NUMBER_ARRAY(this, jr_arrayOfP([i64(0), i64(1), i64(2), i64(3), i64(4), i64(5), i64(6), i64(7), i64(8), i64(9)]))
     if (jexc != 0) {
         return 0
     }
-    PrimitiveLongSingleton__uset_NUMBER_CHAR_ARRAY(this, jr_arrayOf([i64(48), i64(49), i64(50), i64(51), i64(52), i64(53), i64(54), i64(55), i64(56), i64(57)]))
+    PrimitiveLongSingleton__uset_NUMBER_CHAR_ARRAY(this, jr_arrayOfP([i64(48), i64(49), i64(50), i64(51), i64(52), i64(53), i64(54), i64(55), i64(56), i64(57)]))
     if (jexc != 0) {
         return 0
     }
-    PrimitiveLongSingleton__uset_NUMBER_CHAR_ARRAYS(this, jr_arrayOf([i64(jr_arrayOf([i64(48)])), i64(jr_arrayOf([i64(49)])), i64(jr_arrayOf([i64(50)])), i64(jr_arrayOf([i64(51)])), i64(jr_arrayOf([i64(52)])), i64(jr_arrayOf([i64(53)])), i64(jr_arrayOf([i64(54)])), i64(jr_arrayOf([i64(55)])), i64(jr_arrayOf([i64(56)])), i64(jr_arrayOf([i64(57)]))]))
+    PrimitiveLongSingleton__uset_NUMBER_CHAR_ARRAYS(this, jr_arrayOf([i64(jr_arrayOfP([i64(48)])), i64(jr_arrayOfP([i64(49)])), i64(jr_arrayOfP([i64(50)])), i64(jr_arrayOfP([i64(51)])), i64(jr_arrayOfP([i64(52)])), i64(jr_arrayOfP([i64(53)])), i64(jr_arrayOfP([i64(54)])), i64(jr_arrayOfP([i64(55)])), i64(jr_arrayOfP([i64(56)])), i64(jr_arrayOfP([i64(57)]))]))
     if (jexc != 0) {
         return 0
     }
-    PrimitiveLongSingleton__uset_ZERO(this, jr_arrayOf([i64(jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY(this), 0))]))
+    PrimitiveLongSingleton__uset_ZERO(this, jr_arrayOfP([i64(jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY(this), 0))]))
     if (jexc != 0) {
         return 0
     }
@@ -76,10 +76,12 @@ fn PrimitiveLongSingleton__new_0(): i64 {
     return this
 }
 fn PrimitiveLongSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PrimitiveLongSingleton__clinit()
-        return PrimitiveLongSingleton__sget_instance()
+        return jr_fret(PrimitiveLongSingleton__sget_instance())
 }
 fn PrimitiveLongSingleton__m_getNumberFromChar_1__pC(this: i64, p_numberAsChar: i64): i64 {
+    jr_fenterP(1)
     mut l_numberAsChar := i64(p_numberAsChar)
     _ = l_numberAsChar
         mut l_size := i64(jr_alen(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY(this)))
@@ -87,18 +89,18 @@ fn PrimitiveLongSingleton__m_getNumberFromChar_1__pC(this: i64, p_numberAsChar: 
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N66722 := true
-_ = jfirst_N66722
+            mut jfirst_N66723 := true
+_ = jfirst_N66723
             for {
-                if (!jfirst_N66722) {
+                if (!jfirst_N66723) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66722 = false
+                jfirst_N66723 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
             if jr_test(jb(jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY(this), l_index) == l_numberAsChar)) {
-                return jr_aget(PrimitiveLongSingleton__uget_NUMBER_ARRAY(this), l_index)
+                return jr_fretP(jr_aget(PrimitiveLongSingleton__uget_NUMBER_ARRAY(this), l_index))
             }
             if (jexc != 0) {
     break
@@ -106,12 +108,12 @@ _ = jfirst_N66722
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jthrow(Exception__new_1(jm_toString_0(jm_appendchar_1__hC(jm_append_1__hS(StringMaker__new_0(), jr_str("numberAsChar was not in array: ")), l_numberAsChar))))
+        jthrow(Exception__new_1(jm_toString_0(jm_appendchar_1__hC(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("numberAsChar was not in array: ")), l_numberAsChar))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

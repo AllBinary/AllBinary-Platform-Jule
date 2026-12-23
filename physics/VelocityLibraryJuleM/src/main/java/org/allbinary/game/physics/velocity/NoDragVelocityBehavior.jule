@@ -18,11 +18,11 @@ let mut NoDragVelocityBehavior__sinit: i64 = i64(0)
 let mut NoDragVelocityBehavior__sv_instance: i64 = i64(0)
 fn NoDragVelocityBehavior__sget_instance(): i64 {
     NoDragVelocityBehavior__clinit()
-    return NoDragVelocityBehavior__sv_instance
+    return jr_rd(NoDragVelocityBehavior__sv_instance)
 }
 fn NoDragVelocityBehavior__sset_instance(v: i64): i64 {
     NoDragVelocityBehavior__clinit()
-    NoDragVelocityBehavior__sv_instance = v
+    NoDragVelocityBehavior__sv_instance = jr_rcswap(v, NoDragVelocityBehavior__sv_instance)
     return v
 }
 fn NoDragVelocityBehavior__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NoDragVelocityBehavior__clinit(): i64 {
     }
     NoDragVelocityBehavior__sinit = 1
     VelocityBehaviorBase__clinit()
-    NoDragVelocityBehavior__sv_instance = NoDragVelocityBehavior__new_0()
+    NoDragVelocityBehavior__sv_instance = jr_rcswap(NoDragVelocityBehavior__new_0(), NoDragVelocityBehavior__sv_instance)
     return 0
 }
 fn NoDragVelocityBehavior__initFields(this: i64): i64 {

@@ -18,11 +18,11 @@ let mut PrintLicenseInitInfo__sinit: i64 = i64(0)
 let mut PrintLicenseInitInfo__sv_PATH: i64 = i64(0)
 fn PrintLicenseInitInfo__sget_PATH(): i64 {
     PrintLicenseInitInfo__clinit()
-    return PrintLicenseInitInfo__sv_PATH
+    return jr_rd(PrintLicenseInitInfo__sv_PATH)
 }
 fn PrintLicenseInitInfo__sset_PATH(v: i64): i64 {
     PrintLicenseInitInfo__clinit()
-    PrintLicenseInitInfo__sv_PATH = v
+    PrintLicenseInitInfo__sv_PATH = jr_rcswap(v, PrintLicenseInitInfo__sv_PATH)
     return v
 }
 fn PrintLicenseInitInfo__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PrintLicenseInitInfo__clinit(): i64 {
     }
     PrintLicenseInitInfo__sinit = 1
     Object__clinit()
-    PrintLicenseInitInfo__sv_PATH = jr_str("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\")
+    PrintLicenseInitInfo__sv_PATH = jr_rcswap(jr_str("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"), PrintLicenseInitInfo__sv_PATH)
     return 0
 }
 fn PrintLicenseInitInfo__initFields(this: i64): i64 {
@@ -62,33 +62,35 @@ fn PrintLicenseInitInfo__new_1(p_options: i64): i64 {
     return this
 }
 fn PrintLicenseInitInfo__m_getLicenseInitInfo_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_licenseInitInfoUtil := i64(LicenseInitInfoUtil__s_getInstance_0())
         _ = l_licenseInitInfoUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isFile_1__hS(FileFactory__s_getInstance_0(), jm_getFilePath_0(l_licenseInitInfoUtil))) {
-            return jm_read_0(l_licenseInitInfoUtil)
+            return jr_fret(jm_read_0(l_licenseInitInfoUtil))
         } else if jexc == 0 {
-            jr_println(jr_concat(jr_str("No Licence File at: "), jm_getFilePath_0(l_licenseInitInfoUtil)))
+            jr_println(jr_hold(0, jr_concat(jr_str("No Licence File at: "), jm_getFilePath_0(l_licenseInitInfoUtil))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return LicenseInitInfo__new_0()
+            return jr_fret(LicenseInitInfo__new_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PrintLicenseInitInfo__m_printInitInfo_0(this: i64): i64 {
+    jr_fenterP(3)
         for {
             mut l_licenseInitInfo := i64(jm_getLicenseInitInfo_0(this))
             _ = l_licenseInitInfo
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_str("License ID: "), jm_getLicenseId_0(l_licenseInitInfo)))
+            jr_println(jr_hold(0, jr_concat(jr_str("License ID: "), jm_getLicenseId_0(l_licenseInitInfo))))
             if (jexc != 0) {
     break
     }
@@ -105,17 +107,17 @@ fn PrintLicenseInitInfo__m_printInitInfo_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N68770 := true
-_ = jfirst_N68770
+                mut jfirst_N68774 := true
+_ = jfirst_N68774
                 for {
-                    if (!jfirst_N68770) {
+                    if (!jfirst_N68774) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68770 = false
+                    jfirst_N68774 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
-                jr_println(jr_concat(jr_str("Lic Serv: "), jr_strOf(jm_get_1__hI(l_list, l_index))))
+                jr_println(jr_hold(1, jr_concat(jr_str("Lic Serv: "), jr_strOf(jm_get_1__hI(l_list, l_index)))))
                 if (jexc != 0) {
     break
     }
@@ -130,33 +132,34 @@ _ = jfirst_N68770
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jr_print(jr_concat(jr_str("Error: "), jr_strOf(l_e)))
+            jr_print(jr_hold(2, jr_concat(jr_str("Error: "), jr_strOf(l_e))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PrintLicenseInitInfo__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(1)
     PrintLicenseInitInfo__clinit()
     mut l_args := i64(p_args)
     _ = l_args
-        mut l_initInfo := i64(PrintLicenseInitInfo__new_1(l_args))
+        mut l_initInfo := i64(jr_hold(0, PrintLicenseInitInfo__new_1(l_args)))
         _ = l_initInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_printInitInfo_0(l_initInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

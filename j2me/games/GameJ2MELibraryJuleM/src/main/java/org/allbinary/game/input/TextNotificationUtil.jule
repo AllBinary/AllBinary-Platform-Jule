@@ -19,11 +19,11 @@ let mut TextNotificationUtil__sinit: i64 = i64(0)
 let mut TextNotificationUtil__sv_instance: i64 = i64(0)
 fn TextNotificationUtil__sget_instance(): i64 {
     TextNotificationUtil__clinit()
-    return TextNotificationUtil__sv_instance
+    return jr_rd(TextNotificationUtil__sv_instance)
 }
 fn TextNotificationUtil__sset_instance(v: i64): i64 {
     TextNotificationUtil__clinit()
-    TextNotificationUtil__sv_instance = v
+    TextNotificationUtil__sv_instance = jr_rcswap(v, TextNotificationUtil__sv_instance)
     return v
 }
 fn TextNotificationUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TextNotificationUtil__clinit(): i64 {
     }
     TextNotificationUtil__sinit = 1
     Object__clinit()
-    TextNotificationUtil__sv_instance = TextNotificationUtil__new_0()
+    TextNotificationUtil__sv_instance = jr_rcswap(TextNotificationUtil__new_0(), TextNotificationUtil__sv_instance)
     return 0
 }
 fn TextNotificationUtil__initFields(this: i64): i64 {
@@ -68,60 +68,65 @@ fn TextNotificationUtil__new_0(): i64 {
     return this
 }
 fn TextNotificationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TextNotificationUtil__clinit()
-        return TextNotificationUtil__sget_instance()
+        return jr_fret(TextNotificationUtil__sget_instance())
 }
 fn TextNotificationUtil__m_fireError_1__pS(this: i64, p_message: i64): i64 {
+    jr_fenterP(0)
     mut l_message := i64(p_message)
     _ = l_message
         jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_fire_1__hS(this, l_message)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TextNotificationUtil__m_fireNew_1__pS(this: i64, p_message: i64): i64 {
+    jr_fenterP(0)
     mut l_message := i64(p_message)
     _ = l_message
         jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_fire_1__hS(this, l_message)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TextNotificationUtil__m_fireSuccess_1__pS(this: i64, p_message: i64): i64 {
+    jr_fenterP(0)
     mut l_message := i64(p_message)
     _ = l_message
         jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_fire_1__hS(this, l_message)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TextNotificationUtil__m_fire_1__pS(this: i64, p_message: i64): i64 {
+    jr_fenterP(0)
     mut l_message := i64(p_message)
     _ = l_message
         mut l_gameNotificationEvent := i64(GameNotificationEvent__new_5(this, l_message, TextNotificationUtil__uget_TWO(this), jgetf_RED(BasicColorFactory__s_getInstance_0()), TextNotificationUtil__uget_FALSE(this)))
         _ = l_gameNotificationEvent
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_fireEvent_1__hO__xGameNotificationEvent(TextNotificationUtil__uget_gameNotificationEventHandler(this), l_gameNotificationEvent)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

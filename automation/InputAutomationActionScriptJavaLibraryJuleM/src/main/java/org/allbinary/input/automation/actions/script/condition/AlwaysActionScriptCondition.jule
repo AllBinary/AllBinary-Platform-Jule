@@ -15,15 +15,16 @@
 
 // jclass AlwaysActionScriptCondition extends BasicProfileActionScriptCondition implements AlwaysActionScriptConditionInterface
 // jfield AlwaysActionScriptCondition logUtil alwaysActionScriptConditionJPanel isOn
+// jprim AlwaysActionScriptCondition isOn
 let mut AlwaysActionScriptCondition__sinit: i64 = i64(0)
 let mut AlwaysActionScriptCondition__sv_NAME: i64 = i64(0)
 fn AlwaysActionScriptCondition__sget_NAME(): i64 {
     AlwaysActionScriptCondition__clinit()
-    return AlwaysActionScriptCondition__sv_NAME
+    return jr_rd(AlwaysActionScriptCondition__sv_NAME)
 }
 fn AlwaysActionScriptCondition__sset_NAME(v: i64): i64 {
     AlwaysActionScriptCondition__clinit()
-    AlwaysActionScriptCondition__sv_NAME = v
+    AlwaysActionScriptCondition__sv_NAME = jr_rcswap(v, AlwaysActionScriptCondition__sv_NAME)
     return v
 }
 fn AlwaysActionScriptCondition__clinit(): i64 {
@@ -32,7 +33,7 @@ fn AlwaysActionScriptCondition__clinit(): i64 {
     }
     AlwaysActionScriptCondition__sinit = 1
     BasicProfileActionScriptCondition__clinit()
-    AlwaysActionScriptCondition__sv_NAME = jr_str("Always On/Off")
+    AlwaysActionScriptCondition__sv_NAME = jr_rcswap(jr_str("Always On/Off"), AlwaysActionScriptCondition__sv_NAME)
     return 0
 }
 fn AlwaysActionScriptCondition__initFields(this: i64): i64 {
@@ -148,74 +149,82 @@ fn AlwaysActionScriptCondition__new_0(): i64 {
     return this
 }
 fn AlwaysActionScriptCondition__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         AlwaysActionScriptCondition__uset_alwaysActionScriptConditionJPanel(this, AlwaysActionScriptConditionJPanel__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AlwaysActionScriptCondition__m_isIsOn_0(this: i64): i64 {
-        return AlwaysActionScriptCondition__uget_isOn(this)
+    jr_fenterP(0)
+        return jr_fretP(AlwaysActionScriptCondition__uget_isOn(this))
 }
 fn AlwaysActionScriptCondition__m_setIsOn_1__pZ(this: i64, p_isOn: i64): i64 {
+    jr_fenterP(0)
     mut l_isOn := i64(p_isOn)
     _ = l_isOn
         AlwaysActionScriptCondition__uset_isOn(this, l_isOn)
-    return 0
+    return jr_fretP(0)
 }
 fn AlwaysActionScriptCondition__m_showDialog_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setVisible_1__hZ(jm_getAlwaysActionJDialog_0(AlwaysActionScriptCondition__uget_alwaysActionScriptConditionJPanel(this)), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AlwaysActionScriptCondition__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, AlwaysActionScriptConditionData__sget_IS_ON(), jr_strOfBool(jm_isIsOn_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(AlwaysActionScriptCondition__uget_logUtil(this), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toHashMap()"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(BasicProfileActionScriptCondition__m_toXmlNode_1__hO__xDocument(this, l_document))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, AlwaysActionScriptConditionData__sget_NAME(), jm_toHashMap_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong(this: i64, p_frame: i64): i64 {
+    jr_fenterP(0)
     mut l_frame := i64(p_frame)
     _ = l_frame
         if jr_test(jm_isIsOn_0(this)) {
-            return BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong(this, l_frame)
+            return jr_fretP(BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong(this, l_frame))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AlwaysActionScriptCondition__m_log_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(AlwaysActionScriptCondition__uget_logUtil(this), jr_concat(jr_str("Is On: "), jr_strOfBool(jm_isIsOn_0(this))), this, jr_str("log"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

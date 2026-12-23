@@ -15,6 +15,7 @@
 
 // jclass CustomTextAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
 // jfield CustomTextAnimationFactory logUtil animationBehaviorFactory basicColor text initScaleHeight dx dy font scaleProperties
+// jprim CustomTextAnimationFactory initScaleHeight dx dy
 let mut CustomTextAnimationFactory__sinit: i64 = i64(0)
 fn CustomTextAnimationFactory__clinit(): i64 {
     if (CustomTextAnimationFactory__sinit != 0) {
@@ -44,6 +45,7 @@ fn CustomTextAnimationFactory__initFields(this: i64): i64 {
     return 0
 }
 fn CustomTextAnimationFactory__s_createDXY_5__pSIIIO(p_text: i64, p_fontSize: i64, p_dx: i64, p_dy: i64, p_animationBehaviorFactory: i64): i64 {
+    jr_fenter(0)
     CustomTextAnimationFactory__clinit()
     mut l_text := i64(p_text)
     _ = l_text
@@ -58,11 +60,11 @@ fn CustomTextAnimationFactory__s_createDXY_5__pSIIIO(p_text: i64, p_fontSize: i6
         mut l_customTextAnimationFactory := i64(CustomTextAnimationFactory__new_3(l_text, l_fontSize, l_animationBehaviorFactory))
         _ = l_customTextAnimationFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jsetf_dx(l_customTextAnimationFactory, l_dx)
         jsetf_dy(l_customTextAnimationFactory, l_dy)
-        return l_customTextAnimationFactory
+        return jr_fret(l_customTextAnimationFactory)
 }
 fn CustomTextAnimationFactory__init_3(this: i64, p_text: i64, p_fontSize: i64, p_animationBehaviorFactory: i64): i64 {
     mut l_text := i64(p_text)
@@ -101,6 +103,7 @@ fn CustomTextAnimationFactory__new_3(p_text: i64, p_fontSize: i64, p_animationBe
     return this
 }
 fn CustomTextAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         mut l_customTextAnimation := i64(0)
@@ -108,32 +111,35 @@ fn CustomTextAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64)
         if jr_test(jb(jt(jb(CustomTextAnimationFactory__uget_dx(this) != 0)) || jt(jb(CustomTextAnimationFactory__uget_dy(this) != 0)))) {
             l_customTextAnimation = AdjustCustomTextAnimation__new_5(CustomTextAnimationFactory__uget_text(this), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties(this)), CustomTextAnimationFactory__uget_dx(this), CustomTextAnimationFactory__uget_dy(this), jm_getOrCreateInstance_0(CustomTextAnimationFactory__uget_animationBehaviorFactory(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             l_customTextAnimation = CustomTextAnimation__new_3(CustomTextAnimationFactory__uget_text(this), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties(this)), jm_getOrCreateInstance_0(CustomTextAnimationFactory__uget_animationBehaviorFactory(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setBasicColorP_1__hO(l_customTextAnimation, CustomTextAnimationFactory__uget_basicColor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_customTextAnimation
+        return jr_fret(l_customTextAnimation)
 }
 fn CustomTextAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
-    return 0
+    return jr_fretP(0)
 }
 fn CustomTextAnimationFactory__m_getWidth_0(this: i64): i64 {
-        return jm_stringWidth_1__hS(CustomTextAnimationFactory__uget_font(this), CustomTextAnimationFactory__uget_text(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_stringWidth_1__hS(CustomTextAnimationFactory__uget_font(this), CustomTextAnimationFactory__uget_text(this)))
 }
 fn CustomTextAnimationFactory__m_getHeight_0(this: i64): i64 {
-        return jm_getHeight_0(CustomTextAnimationFactory__uget_font(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getHeight_0(CustomTextAnimationFactory__uget_font(this)))
 }
 

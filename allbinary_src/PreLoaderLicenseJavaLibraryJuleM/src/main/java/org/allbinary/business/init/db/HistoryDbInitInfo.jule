@@ -18,11 +18,11 @@ let mut HistoryDbInitInfo__sinit: i64 = i64(0)
 let mut HistoryDbInitInfo__sv_INITFILE: i64 = i64(0)
 fn HistoryDbInitInfo__sget_INITFILE(): i64 {
     HistoryDbInitInfo__clinit()
-    return HistoryDbInitInfo__sv_INITFILE
+    return jr_rd(HistoryDbInitInfo__sv_INITFILE)
 }
 fn HistoryDbInitInfo__sset_INITFILE(v: i64): i64 {
     HistoryDbInitInfo__clinit()
-    HistoryDbInitInfo__sv_INITFILE = v
+    HistoryDbInitInfo__sv_INITFILE = jr_rcswap(v, HistoryDbInitInfo__sv_INITFILE)
     return v
 }
 fn HistoryDbInitInfo__clinit(): i64 {
@@ -31,7 +31,7 @@ fn HistoryDbInitInfo__clinit(): i64 {
     }
     HistoryDbInitInfo__sinit = 1
     DbInitInfo__clinit()
-    HistoryDbInitInfo__sv_INITFILE = jr_str("historydbinitdata.dat")
+    HistoryDbInitInfo__sv_INITFILE = jr_rcswap(jr_str("historydbinitdata.dat"), HistoryDbInitInfo__sv_INITFILE)
     return 0
 }
 fn HistoryDbInitInfo__initFields(this: i64): i64 {

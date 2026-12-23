@@ -19,11 +19,11 @@ let mut OpenGLESGraphicsCompositeFactory__sinit: i64 = i64(0)
 let mut OpenGLESGraphicsCompositeFactory__sv_instance: i64 = i64(0)
 fn OpenGLESGraphicsCompositeFactory__sget_instance(): i64 {
     OpenGLESGraphicsCompositeFactory__clinit()
-    return OpenGLESGraphicsCompositeFactory__sv_instance
+    return jr_rd(OpenGLESGraphicsCompositeFactory__sv_instance)
 }
 fn OpenGLESGraphicsCompositeFactory__sset_instance(v: i64): i64 {
     OpenGLESGraphicsCompositeFactory__clinit()
-    OpenGLESGraphicsCompositeFactory__sv_instance = v
+    OpenGLESGraphicsCompositeFactory__sv_instance = jr_rcswap(v, OpenGLESGraphicsCompositeFactory__sv_instance)
     return v
 }
 fn OpenGLESGraphicsCompositeFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn OpenGLESGraphicsCompositeFactory__clinit(): i64 {
     }
     OpenGLESGraphicsCompositeFactory__sinit = 1
     Object__clinit()
-    OpenGLESGraphicsCompositeFactory__sv_instance = OpenGLESGraphicsCompositeFactory__new_0()
+    OpenGLESGraphicsCompositeFactory__sv_instance = jr_rcswap(OpenGLESGraphicsCompositeFactory__new_0(), OpenGLESGraphicsCompositeFactory__sv_instance)
     return 0
 }
 fn OpenGLESGraphicsCompositeFactory__initFields(this: i64): i64 {
@@ -60,16 +60,19 @@ fn OpenGLESGraphicsCompositeFactory__new_0(): i64 {
     return this
 }
 fn OpenGLESGraphicsCompositeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLESGraphicsCompositeFactory__clinit()
-        return OpenGLESGraphicsCompositeFactory__sget_instance()
+        return jr_fret(OpenGLESGraphicsCompositeFactory__sget_instance())
 }
 fn OpenGLESGraphicsCompositeFactory__m_set_1__pO__xOpenGLESGraphicsFactory(this: i64, p_openGLESGraphicsFactory: i64): i64 {
+    jr_fenterP(0)
     mut l_openGLESGraphicsFactory := i64(p_openGLESGraphicsFactory)
     _ = l_openGLESGraphicsFactory
         OpenGLESGraphicsCompositeFactory__uset_openGLESGraphicsFactory(this, l_openGLESGraphicsFactory)
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESGraphicsCompositeFactory__m_get_0(this: i64): i64 {
-        return OpenGLESGraphicsCompositeFactory__uget_openGLESGraphicsFactory(this)
+    jr_fenter(0)
+        return jr_fret(OpenGLESGraphicsCompositeFactory__uget_openGLESGraphicsFactory(this))
 }
 

@@ -19,11 +19,11 @@ let mut ScreenListenerHandler__sinit: i64 = i64(0)
 let mut ScreenListenerHandler__sv_instance: i64 = i64(0)
 fn ScreenListenerHandler__sget_instance(): i64 {
     ScreenListenerHandler__clinit()
-    return ScreenListenerHandler__sv_instance
+    return jr_rd(ScreenListenerHandler__sv_instance)
 }
 fn ScreenListenerHandler__sset_instance(v: i64): i64 {
     ScreenListenerHandler__clinit()
-    ScreenListenerHandler__sv_instance = v
+    ScreenListenerHandler__sv_instance = jr_rcswap(v, ScreenListenerHandler__sv_instance)
     return v
 }
 fn ScreenListenerHandler__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ScreenListenerHandler__clinit(): i64 {
     }
     ScreenListenerHandler__sinit = 1
     Object__clinit()
-    ScreenListenerHandler__sv_instance = ScreenListenerHandler__new_0()
+    ScreenListenerHandler__sv_instance = jr_rcswap(ScreenListenerHandler__new_0(), ScreenListenerHandler__sv_instance)
     return 0
 }
 fn ScreenListenerHandler__initFields(this: i64): i64 {
@@ -60,29 +60,33 @@ fn ScreenListenerHandler__new_0(): i64 {
     return this
 }
 fn ScreenListenerHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ScreenListenerHandler__clinit()
-        return ScreenListenerHandler__sget_instance()
+        return jr_fret(ScreenListenerHandler__sget_instance())
 }
 fn ScreenListenerHandler__m_setListener_1__pO__xScreenListenerInterface(this: i64, p_screenListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_screenListenerInterface := i64(p_screenListenerInterface)
     _ = l_screenListenerInterface
         ScreenListenerHandler__uset_screenListenerInterface(this, l_screenListenerInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn ScreenListenerHandler__m_fireWithState_1__pZ(this: i64, p_isFullScreen: i64): i64 {
+    jr_fenterP(0)
     mut l_isFullScreen := i64(p_isFullScreen)
     _ = l_isFullScreen
         jm_onFullScreen_1__hZ(ScreenListenerHandler__uget_screenListenerInterface(this), l_isFullScreen)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ScreenListenerHandler__m_fire_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_onFullScreenDisplay_0(ScreenListenerHandler__uget_screenListenerInterface(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

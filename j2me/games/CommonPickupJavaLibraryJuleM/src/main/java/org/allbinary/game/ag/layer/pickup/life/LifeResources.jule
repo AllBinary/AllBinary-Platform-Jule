@@ -19,11 +19,11 @@ let mut LifeResources__sinit: i64 = i64(0)
 let mut LifeResources__sv_SINGLETON: i64 = i64(0)
 fn LifeResources__sget_SINGLETON(): i64 {
     LifeResources__clinit()
-    return LifeResources__sv_SINGLETON
+    return jr_rd(LifeResources__sv_SINGLETON)
 }
 fn LifeResources__sset_SINGLETON(v: i64): i64 {
     LifeResources__clinit()
-    LifeResources__sv_SINGLETON = v
+    LifeResources__sv_SINGLETON = jr_rcswap(v, LifeResources__sv_SINGLETON)
     return v
 }
 fn LifeResources__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LifeResources__clinit(): i64 {
     }
     LifeResources__sinit = 1
     Object__clinit()
-    LifeResources__sv_SINGLETON = LifeResources__new_0()
+    LifeResources__sv_SINGLETON = jr_rcswap(LifeResources__new_0(), LifeResources__sv_SINGLETON)
     return 0
 }
 fn LifeResources__initFields(this: i64): i64 {
@@ -61,7 +61,8 @@ fn LifeResources__new_0(): i64 {
     return this
 }
 fn LifeResources__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LifeResources__clinit()
-        return LifeResources__sget_SINGLETON()
+        return jr_fret(LifeResources__sget_SINGLETON())
 }
 

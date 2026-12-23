@@ -44,20 +44,21 @@ fn MotionGestureReceiveInterfaceFactory__new_0(): i64 {
     return this
 }
 fn MotionGestureReceiveInterfaceFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MotionGestureReceiveInterfaceFactory__clinit()
         mut l_configuration := i64(MotionGestureConfigurationFactory__s_getInstance_0())
         _ = l_configuration
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isExecutingActionsAllowed_0(l_configuration))) {
-            return NullCompleteMotionGestureReceiver__new_0()
+            return jr_fret(NullCompleteMotionGestureReceiver__new_0())
         } else if jexc == 0 {
-            return ResolveCompleteMotionGestureListener__new_0()
+            return jr_fret(ResolveCompleteMotionGestureListener__new_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

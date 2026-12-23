@@ -15,15 +15,16 @@
 
 // jclass XmlDocumentHelper extends Object
 // jfield XmlDocumentHelper logUtil INDENT_NUMBER indent ignoreDeclaration
+// jprim XmlDocumentHelper indent ignoreDeclaration
 let mut XmlDocumentHelper__sinit: i64 = i64(0)
 let mut XmlDocumentHelper__sv_instance: i64 = i64(0)
 fn XmlDocumentHelper__sget_instance(): i64 {
     XmlDocumentHelper__clinit()
-    return XmlDocumentHelper__sv_instance
+    return jr_rd(XmlDocumentHelper__sv_instance)
 }
 fn XmlDocumentHelper__sset_instance(v: i64): i64 {
     XmlDocumentHelper__clinit()
-    XmlDocumentHelper__sv_instance = v
+    XmlDocumentHelper__sv_instance = jr_rcswap(v, XmlDocumentHelper__sv_instance)
     return v
 }
 fn XmlDocumentHelper__clinit(): i64 {
@@ -32,7 +33,7 @@ fn XmlDocumentHelper__clinit(): i64 {
     }
     XmlDocumentHelper__sinit = 1
     Object__clinit()
-    XmlDocumentHelper__sv_instance = XmlDocumentHelper__new_0()
+    XmlDocumentHelper__sv_instance = jr_rcswap(XmlDocumentHelper__new_0(), XmlDocumentHelper__sv_instance)
     return 0
 }
 fn XmlDocumentHelper__initFields(this: i64): i64 {
@@ -47,8 +48,9 @@ fn XmlDocumentHelper__initFields(this: i64): i64 {
     return 0
 }
 fn XmlDocumentHelper__s_getInstance_0(): i64 {
+    jr_fenter(0)
     XmlDocumentHelper__clinit()
-        return XmlDocumentHelper__sget_instance()
+        return jr_fret(XmlDocumentHelper__sget_instance())
 }
 fn XmlDocumentHelper__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -73,15 +75,17 @@ fn XmlDocumentHelper__new_0(): i64 {
     return this
 }
 fn XmlDocumentHelper__m_init_2__pIZ(this: i64, p_indent: i64, p_ignoreDeclaration: i64): i64 {
+    jr_fenterP(0)
     mut l_indent := i64(p_indent)
     _ = l_indent
     mut l_ignoreDeclaration := i64(p_ignoreDeclaration)
     _ = l_ignoreDeclaration
         XmlDocumentHelper__uset_indent(this, l_indent)
         XmlDocumentHelper__uset_ignoreDeclaration(this, l_ignoreDeclaration)
-    return 0
+    return jr_fretP(0)
 }
 fn XmlDocumentHelper__m_createTransformer_2__pIZ(this: i64, p_indent: i64, p_ignoreDeclaration: i64): i64 {
+    jr_fenter(0)
     mut l_indent := i64(p_indent)
     _ = l_indent
     mut l_ignoreDeclaration := i64(p_ignoreDeclaration)
@@ -89,12 +93,12 @@ fn XmlDocumentHelper__m_createTransformer_2__pIZ(this: i64, p_indent: i64, p_ign
         mut l_booleanFactory := i64(BooleanFactory__s_getInstance_0())
         _ = l_booleanFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformerFactory := i64(jm_newTransformerFactory_0(XslHelper__s_getInstance_0()))
         _ = l_transformerFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             jm_setAttribute_2__hSO__xString_String(l_transformerFactory, XmlDocumentHelper__uget_INDENT_NUMBER(this), Integer__s_valueOf_1__hI(l_indent))
@@ -109,28 +113,29 @@ _ = l_e
             jexc = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_transformer := i64(jm_newTransformer_0(l_transformerFactory))
         _ = l_transformer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setOutputProperty_2__hSS(l_transformer, OutputKeys__sget_ENCODING(), jgetf_UTF_8(CharacterSetData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setOutputProperty_2__hSS(l_transformer, OutputKeys__sget_OMIT_XML_DECLARATION(), fn(): i64 { if jr_test(l_ignoreDeclaration) { return i64(jgetf_YES(l_booleanFactory)) }; return i64(jgetf_NO(l_booleanFactory)) }())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setOutputProperty_2__hSS(l_transformer, OutputKeys__sget_INDENT(), jgetf_YES(l_booleanFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_transformer
+        return jr_fret(l_transformer)
 }
 fn XmlDocumentHelper__m_createTransformer_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_currentIndent := i64(0)
         _ = l_currentIndent
         mut l_currentIgnoreDeclaration := i64(0)
@@ -139,14 +144,16 @@ fn XmlDocumentHelper__m_createTransformer_0(this: i64): i64 {
             l_currentIndent = XmlDocumentHelper__uget_indent(this)
             l_currentIgnoreDeclaration = XmlDocumentHelper__uget_ignoreDeclaration(this)
         }
-        return jm_createTransformer_2__hIZ(this, l_currentIndent, l_currentIgnoreDeclaration)
+        return jr_fret(jm_createTransformer_2__hIZ(this, l_currentIndent, l_currentIgnoreDeclaration))
 }
 fn XmlDocumentHelper__m_format_1__pS(this: i64, p_xmlString: i64): i64 {
+    jr_fenter(0)
     mut l_xmlString := i64(p_xmlString)
     _ = l_xmlString
-        return jm_formatWithTransformer_2__hSO(this, l_xmlString, jm_createTransformer_0(this))
+        return jr_fret(jm_formatWithTransformer_2__hSO(this, l_xmlString, jm_createTransformer_0(this)))
 }
 fn XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer(this: i64, p_xmlString: i64, p_transformer: i64): i64 {
+    jr_fenter(0)
     mut l_xmlString := i64(p_xmlString)
     _ = l_xmlString
     mut l_transformer := i64(p_transformer)
@@ -154,25 +161,26 @@ fn XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer(this: 
         mut l_src := i64(InputSource__new_1(StringReader__new_1(l_xmlString)))
         _ = l_src
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_document := i64(jm_parse_1__hO__xInputSource(jm_newDocumentBuilder_0(DocumentBuilderFactory__s_newInstance_0()), l_src))
         _ = l_document
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_out := i64(StringWriter__new_0())
         _ = l_out
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_transform_2__hOO__xDOMSource_StreamResult(l_transformer, DOMSource__new_1(l_document), StreamResult__new_1(l_out))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_out)
+        return jr_fret(jm_toString_0(l_out))
 }
 fn XmlDocumentHelper__s_toString_1__pO(p_document: i64): i64 {
+    jr_fenter(0)
     XmlDocumentHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -211,7 +219,7 @@ _ = jret_N73400
 if (jexc != 0) {
     break
     }
-return jret_N73400
+return jr_fret(jret_N73400)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -219,12 +227,12 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

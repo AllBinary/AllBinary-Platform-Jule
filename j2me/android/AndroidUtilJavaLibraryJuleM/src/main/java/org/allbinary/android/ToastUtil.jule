@@ -7,11 +7,11 @@ let mut ToastUtil__sinit: i64 = i64(0)
 let mut ToastUtil__sv_instance: i64 = i64(0)
 fn ToastUtil__sget_instance(): i64 {
     ToastUtil__clinit()
-    return ToastUtil__sv_instance
+    return jr_rd(ToastUtil__sv_instance)
 }
 fn ToastUtil__sset_instance(v: i64): i64 {
     ToastUtil__clinit()
-    ToastUtil__sv_instance = v
+    ToastUtil__sv_instance = jr_rcswap(v, ToastUtil__sv_instance)
     return v
 }
 fn ToastUtil__clinit(): i64 {
@@ -20,7 +20,7 @@ fn ToastUtil__clinit(): i64 {
     }
     ToastUtil__sinit = 1
     Object__clinit()
-    ToastUtil__sv_instance = ToastUtil__new_0()
+    ToastUtil__sv_instance = jr_rcswap(ToastUtil__new_0(), ToastUtil__sv_instance)
     return 0
 }
 fn ToastUtil__initFields(this: i64): i64 {
@@ -48,10 +48,12 @@ fn ToastUtil__new_0(): i64 {
     return this
 }
 fn ToastUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ToastUtil__clinit()
-        return ToastUtil__sget_instance()
+        return jr_fret(ToastUtil__sget_instance())
 }
 fn ToastUtil__m_makeToast_4__pOOSI__xView_Context_String_int(this: i64, p_view: i64, p_context: i64, p_message: i64, p_time: i64): i64 {
+    jr_fenterP(0)
     mut l_view := i64(p_view)
     _ = l_view
     mut l_context := i64(p_context)
@@ -62,13 +64,14 @@ fn ToastUtil__m_makeToast_4__pOOSI__xView_Context_String_int(this: i64, p_view: 
     _ = l_time
         jm_post_1__hO__xMakeToast(l_view, MakeToast__new_3(l_context, l_message, l_time))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass MakeToast extends Object implements Runnable
 // jfield MakeToast context string time
+// jprim MakeToast time
 // jouter MakeToast ToastUtil
 let mut MakeToast__sinit: i64 = i64(0)
 fn MakeToast__clinit(): i64 {
@@ -110,10 +113,11 @@ fn MakeToast__new_3(p_context: i64, p_string: i64, p_time: i64): i64 {
     return this
 }
 fn MakeToast__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
             mut l_logUtil := i64(LogUtil__s_getInstance_0())
             _ = l_logUtil
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             for {
                 jm_show_0(Toast__s_makeText_3__hOSI(MakeToast__uget_context(this), MakeToast__uget_string(this), MakeToast__uget_time(this)))
@@ -129,16 +133,16 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -19,11 +19,11 @@ let mut CommandUriAction__sinit: i64 = i64(0)
 let mut CommandUriAction__sv_instance: i64 = i64(0)
 fn CommandUriAction__sget_instance(): i64 {
     CommandUriAction__clinit()
-    return CommandUriAction__sv_instance
+    return jr_rd(CommandUriAction__sv_instance)
 }
 fn CommandUriAction__sset_instance(v: i64): i64 {
     CommandUriAction__clinit()
-    CommandUriAction__sv_instance = v
+    CommandUriAction__sv_instance = jr_rcswap(v, CommandUriAction__sv_instance)
     return v
 }
 fn CommandUriAction__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CommandUriAction__clinit(): i64 {
     }
     CommandUriAction__sinit = 1
     Object__clinit()
-    CommandUriAction__sv_instance = CommandUriAction__new_0()
+    CommandUriAction__sv_instance = jr_rcswap(CommandUriAction__new_0(), CommandUriAction__sv_instance)
     return 0
 }
 fn CommandUriAction__initFields(this: i64): i64 {
@@ -60,19 +60,22 @@ fn CommandUriAction__new_0(): i64 {
     return this
 }
 fn CommandUriAction__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CommandUriAction__clinit()
-        return CommandUriAction__sget_instance()
+        return jr_fret(CommandUriAction__sget_instance())
 }
 fn CommandUriAction__m_add_2__pOS__xCommand_String(this: i64, p_command: i64, p_url: i64): i64 {
+    jr_fenterP(0)
     mut l_command := i64(p_command)
     _ = l_command
     mut l_url := i64(p_url)
     _ = l_url
-    return 0
+    return jr_fretP(0)
 }
 fn CommandUriAction__m_process_1__pO__xCommand(this: i64, p_command: i64): i64 {
+    jr_fenterP(0)
     mut l_command := i64(p_command)
     _ = l_command
-    return 0
+    return jr_fretP(0)
 }
 

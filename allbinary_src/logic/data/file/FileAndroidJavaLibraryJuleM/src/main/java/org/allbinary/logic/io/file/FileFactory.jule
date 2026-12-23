@@ -19,11 +19,11 @@ let mut FileFactory__sinit: i64 = i64(0)
 let mut FileFactory__sv_SINGLETON: i64 = i64(0)
 fn FileFactory__sget_SINGLETON(): i64 {
     FileFactory__clinit()
-    return FileFactory__sv_SINGLETON
+    return jr_rd(FileFactory__sv_SINGLETON)
 }
 fn FileFactory__sset_SINGLETON(v: i64): i64 {
     FileFactory__clinit()
-    FileFactory__sv_SINGLETON = v
+    FileFactory__sv_SINGLETON = jr_rcswap(v, FileFactory__sv_SINGLETON)
     return v
 }
 fn FileFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn FileFactory__clinit(): i64 {
     }
     FileFactory__sinit = 1
     Object__clinit()
-    FileFactory__sv_SINGLETON = FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+    FileFactory__sv_SINGLETON = jr_rcswap(FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())), FileFactory__sv_SINGLETON)
     return 0
 }
 fn FileFactory__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn FileFactory__new_1(p_context: i64): i64 {
     return this
 }
 fn FileFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FileFactory__clinit()
-        return FileFactory__sget_SINGLETON()
+        return jr_fret(FileFactory__sget_SINGLETON())
 }
 fn FileFactory__m_isFile_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         for {
@@ -71,32 +73,35 @@ fn FileFactory__m_isFile_1__pS(this: i64, p_path: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_FileNotFoundException))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileFactory__m_getContext_0(this: i64): i64 {
-        return FileFactory__uget_context(this)
+    jr_fenter(0)
+        return jr_fret(FileFactory__uget_context(this))
 }
 fn FileFactory__m_getFile_1__pS(this: i64, p_filePath: i64): i64 {
+    jr_fenter(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
-        return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath)
+        return jr_fret(AbFile__s_createAbFileFromRawPath_1__hS(l_filePath))
 }
 fn FileFactory__m_getInstance_2__pOS__xAbFile_String(this: i64, p_file: i64, p_childFilePath: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_childFilePath := i64(p_childFilePath)
     _ = l_childFilePath
-        return AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath)
+        return jr_fret(AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath))
 }
 

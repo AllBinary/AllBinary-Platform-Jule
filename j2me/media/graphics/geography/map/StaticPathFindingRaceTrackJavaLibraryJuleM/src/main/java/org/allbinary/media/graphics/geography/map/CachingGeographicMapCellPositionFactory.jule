@@ -47,6 +47,7 @@ fn CachingGeographicMapCellPositionFactory__new_1(p_geographicMapInterface: i64)
     return this
 }
 fn CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII(this: i64, p_i_column: i64, p_i_row: i64, p_width: i64, p_height: i64): i64 {
+    jr_fenter(0)
     mut l_i_column := i64(p_i_column)
     _ = l_i_column
     mut l_i_row := i64(p_i_row)
@@ -58,32 +59,32 @@ fn CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII(this: i64,
         mut l_hashtable := i64(GeographicMapCellPositionFactory__s_getHashtable_0())
         _ = l_hashtable
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_cellPositionKey := i64(CellPosition__s_toStringColRow_2__hII(l_i_column, l_i_row))
         _ = l_cellPositionKey
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_cellPositionCanBeNull := i64(jm_get_1__hS(l_hashtable, l_cellPositionKey))
         _ = l_cellPositionCanBeNull
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_cellPositionCanBeNull == 0)) {
             l_cellPositionCanBeNull = jm_getInstance_7__hUIIIIII(CachingGeographicMapCellPositionFactory__uget_geographicMapCellPositionFactoryInterface(this), CachingGeographicMapCellPositionFactory__uget_geographicMapInterface(this), l_i_column, l_i_row, jm_getColumns_0(this), jm_getRows_0(this), l_width, l_height)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(jr_aget(CachingGeographicMapCellPositionFactory__uget_geographicMapCellPositionArray(this), l_i_row), l_i_column, l_cellPositionCanBeNull)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_2__hSO__xString_Any(l_hashtable, l_cellPositionKey, l_cellPositionCanBeNull)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_cellPositionCanBeNull
+        return jr_fret(l_cellPositionCanBeNull)
 }
 

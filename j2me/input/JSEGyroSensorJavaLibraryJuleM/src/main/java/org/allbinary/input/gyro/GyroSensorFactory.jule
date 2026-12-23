@@ -18,11 +18,11 @@ let mut GyroSensorFactory__sinit: i64 = i64(0)
 let mut GyroSensorFactory__sv_allBinaryGyroSensor: i64 = i64(0)
 fn GyroSensorFactory__sget_allBinaryGyroSensor(): i64 {
     GyroSensorFactory__clinit()
-    return GyroSensorFactory__sv_allBinaryGyroSensor
+    return jr_rd(GyroSensorFactory__sv_allBinaryGyroSensor)
 }
 fn GyroSensorFactory__sset_allBinaryGyroSensor(v: i64): i64 {
     GyroSensorFactory__clinit()
-    GyroSensorFactory__sv_allBinaryGyroSensor = v
+    GyroSensorFactory__sv_allBinaryGyroSensor = jr_rcswap(v, GyroSensorFactory__sv_allBinaryGyroSensor)
     return v
 }
 fn GyroSensorFactory__clinit(): i64 {
@@ -54,15 +54,17 @@ fn GyroSensorFactory__new_0(): i64 {
     return this
 }
 fn GyroSensorFactory__s_init_0(): i64 {
+    jr_fenterP(0)
     GyroSensorFactory__clinit()
         GyroSensorFactory__sset_allBinaryGyroSensor(NoGyroSensor__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GyroSensorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GyroSensorFactory__clinit()
-        return GyroSensorFactory__sget_allBinaryGyroSensor()
+        return jr_fret(GyroSensorFactory__sget_allBinaryGyroSensor())
 }
 

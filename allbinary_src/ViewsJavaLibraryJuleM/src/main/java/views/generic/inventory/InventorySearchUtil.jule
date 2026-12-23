@@ -19,11 +19,11 @@ let mut InventorySearchUtil__sinit: i64 = i64(0)
 let mut InventorySearchUtil__sv_instance: i64 = i64(0)
 fn InventorySearchUtil__sget_instance(): i64 {
     InventorySearchUtil__clinit()
-    return InventorySearchUtil__sv_instance
+    return jr_rd(InventorySearchUtil__sv_instance)
 }
 fn InventorySearchUtil__sset_instance(v: i64): i64 {
     InventorySearchUtil__clinit()
-    InventorySearchUtil__sv_instance = v
+    InventorySearchUtil__sv_instance = jr_rcswap(v, InventorySearchUtil__sv_instance)
     return v
 }
 fn InventorySearchUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InventorySearchUtil__clinit(): i64 {
     }
     InventorySearchUtil__sinit = 1
     Object__clinit()
-    InventorySearchUtil__sv_instance = InventorySearchUtil__new_0()
+    InventorySearchUtil__sv_instance = jr_rcswap(InventorySearchUtil__new_0(), InventorySearchUtil__sv_instance)
     return 0
 }
 fn InventorySearchUtil__initFields(this: i64): i64 {
@@ -72,50 +72,52 @@ fn InventorySearchUtil__new_0(): i64 {
     return this
 }
 fn InventorySearchUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InventorySearchUtil__clinit()
-        return InventorySearchUtil__sget_instance()
+        return jr_fret(InventorySearchUtil__sget_instance())
 }
 fn InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest(this: i64, p_searchRequest: i64): i64 {
+    jr_fenter(0)
     mut l_searchRequest := i64(p_searchRequest)
     _ = l_searchRequest
         mut l_inventoryEntityInterface := i64(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
         _ = l_inventoryEntityInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_storeFrontInterface := i64(jm_getStoreFront_0(l_searchRequest))
         _ = l_storeFrontInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_inventorySearchUtil := i64(InventoryColumnUtil__s_getInstance_0())
         _ = l_inventorySearchUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_column := i64(jm_getColumnWhereLike_3__hOSS__xInventoryEntity_String_String(l_inventorySearchUtil, l_inventoryEntityInterface, jm_getCategoryPath_0(l_storeFrontInterface), jgetf_ID(InventorySearchUtil__uget_basicItemData(this))))
         _ = l_column
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-            jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil(this), jr_concat(jr_str("Number Of Items Found: "), jr_strOfLong(jm_size_0(l_column))), this, jr_str("search"))
+            jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil(this), jr_concatF(jr_str("Number Of Items Found: "), jr_strOfLong(jm_size_0(l_column)), 0, 1), this, jr_str("search"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_subStoreVector := i64(jm_getSubStores_0(l_storeFrontInterface))
         _ = l_subStoreVector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_subStoreVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -147,49 +149,51 @@ _ = jfirst_N79860
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-            jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil(this), jr_concat(jr_str("Number Of Items Found Including SubStores: "), jr_strOfLong(jm_size_0(l_column))), this, jr_str("search"))
+            jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil(this), jr_concatF(jr_str("Number Of Items Found Including SubStores: "), jr_strOfLong(jm_size_0(l_column)), 0, 1), this, jr_str("search"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_column
+        return jr_fret(l_column)
 }
 fn InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node(this: i64, p_viewDocumentInterface: i64, p_inventoryNode: i64): i64 {
+    jr_fenter(0)
     mut l_viewDocumentInterface := i64(p_viewDocumentInterface)
     _ = l_viewDocumentInterface
     mut l_inventoryNode := i64(p_inventoryNode)
     _ = l_inventoryNode
         jm_appendChild_1__hU(l_inventoryNode, ModDomHelper__s_createNameValueNodes_3__hUSS(jm_getDoc_0(l_viewDocumentInterface), SearchData__sget_TOTAL_NUMBER_PAGES(), jgetf_ZERO(InventorySearchUtil__uget_commonPhoneStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_inventoryNode, ModDomHelper__s_createNameValueNodes_3__hUSS(jm_getDoc_0(l_viewDocumentInterface), SearchData__sget_TOTAL_NUMBER_ITEMS(), jgetf_ZERO(InventorySearchUtil__uget_commonPhoneStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_success := i64(XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(l_viewDocumentInterface)))
         _ = l_success
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil(this), jr_concat(jr_str("No Results Xml: "), l_success), this, jr_str("search"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_success
+        return jr_fret(l_success)
 }
 fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(this: i64, p_abeClientInformation: i64, p_searchRequest: i64, p_column: i64): i64 {
+    jr_fenter(3)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_searchRequest := i64(p_searchRequest)
@@ -235,12 +239,12 @@ fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchR
     break
     }
             if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_keyword)) {
-                return 0
+                return jr_fret(0)
             }
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(2, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -256,12 +260,12 @@ fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchR
                 if (jexc != 0) {
     break
     }
-                mut l_documents := i64(jr_newArray(l_MAXPAGES))
+                mut l_documents := i64(jr_hold(0, jr_newArray(l_MAXPAGES)))
                 _ = l_documents
                 if (jexc != 0) {
     break
     }
-                mut l_inventoryNodes := i64(jr_newArray(l_MAXPAGES))
+                mut l_inventoryNodes := i64(jr_hold(1, jr_newArray(l_MAXPAGES)))
                 _ = l_inventoryNodes
                 if (jexc != 0) {
     break
@@ -313,13 +317,13 @@ fn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchR
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N82248 := true
-_ = jfirst_N82248
+                    mut jfirst_N82253 := true
+_ = jfirst_N82253
                     for {
-                        if (!jfirst_N82248) {
+                        if (!jfirst_N82253) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N82248 = false
+                        jfirst_N82253 = false
                         if (!jr_test(jb(l_index < l_size))) {
                             break
                         }
@@ -444,13 +448,13 @@ _ = jfirst_N82248
                 {
                     mut l_index := i64(l_startPage)
                 _ = l_index
-                    mut jfirst_N84325 := true
-_ = jfirst_N84325
+                    mut jfirst_N84330 := true
+_ = jfirst_N84330
                     for {
-                        if (!jfirst_N84325) {
+                        if (!jfirst_N84330) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N84325 = false
+                        jfirst_N84330 = false
                         if (!jr_test(jb(l_index <= l_endPage))) {
                             break
                         }
@@ -471,13 +475,13 @@ _ = jfirst_N84325
                         {
                             mut l_pageIndex := i64(0)
                         _ = l_pageIndex
-                            mut jfirst_N84656 := true
-_ = jfirst_N84656
+                            mut jfirst_N84661 := true
+_ = jfirst_N84661
                             for {
-                                if (!jfirst_N84656) {
+                                if (!jfirst_N84661) {
                                     l_pageIndex = ji(l_pageIndex + 1)
                                 }
-                                jfirst_N84656 = false
+                                jfirst_N84661 = false
                                 if (!jr_test(jb(l_pageIndex <= l_lastPage))) {
                                     break
                                 }
@@ -540,9 +544,9 @@ _ = jfirst_N84656
     break
     }
                 }
-                return l_productListingPages
+                return jr_fret(l_productListingPages)
             } else {
-                return 0
+                return jr_fret(0)
             }
             break
         }
@@ -553,17 +557,17 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventorySearchUtil__uget_logUtil(this), jgetf_FAILURE(InventorySearchUtil__uget_commonStrings(this)), this, jr_str("search"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

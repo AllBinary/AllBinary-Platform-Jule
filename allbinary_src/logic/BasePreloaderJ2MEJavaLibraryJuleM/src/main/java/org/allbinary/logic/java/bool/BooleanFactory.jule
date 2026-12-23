@@ -19,11 +19,11 @@ let mut BooleanFactory__sinit: i64 = i64(0)
 let mut BooleanFactory__sv_instance: i64 = i64(0)
 fn BooleanFactory__sget_instance(): i64 {
     BooleanFactory__clinit()
-    return BooleanFactory__sv_instance
+    return jr_rd(BooleanFactory__sv_instance)
 }
 fn BooleanFactory__sset_instance(v: i64): i64 {
     BooleanFactory__clinit()
-    BooleanFactory__sv_instance = v
+    BooleanFactory__sv_instance = jr_rcswap(v, BooleanFactory__sv_instance)
     return v
 }
 fn BooleanFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BooleanFactory__clinit(): i64 {
     }
     BooleanFactory__sinit = 1
     Object__clinit()
-    BooleanFactory__sv_instance = BooleanFactory__new_0()
+    BooleanFactory__sv_instance = jr_rcswap(BooleanFactory__new_0(), BooleanFactory__sv_instance)
     return 0
 }
 fn BooleanFactory__initFields(this: i64): i64 {
@@ -80,17 +80,19 @@ fn BooleanFactory__new_0(): i64 {
     return this
 }
 fn BooleanFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BooleanFactory__clinit()
-        return BooleanFactory__sget_instance()
+        return jr_fret(BooleanFactory__sget_instance())
 }
 fn BooleanFactory__m_toStringb_1__pZ(this: i64, p_bool: i64): i64 {
+    jr_fenter(0)
     mut l_bool := i64(p_bool)
     _ = l_bool
         if jr_test(l_bool) {
-            return BooleanFactory__uget_TRUE_STRING(this)
+            return jr_fret(BooleanFactory__uget_TRUE_STRING(this))
         } else {
-            return BooleanFactory__uget_FALSE_STRING(this)
+            return jr_fret(BooleanFactory__uget_FALSE_STRING(this))
         }
-    return 0
+    return jr_fret(0)
 }
 

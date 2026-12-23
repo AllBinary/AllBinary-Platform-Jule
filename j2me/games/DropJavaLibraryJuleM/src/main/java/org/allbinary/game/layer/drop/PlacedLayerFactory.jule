@@ -7,11 +7,11 @@ let mut PlacedLayerFactory__sinit: i64 = i64(0)
 let mut PlacedLayerFactory__sv_instance: i64 = i64(0)
 fn PlacedLayerFactory__sget_instance(): i64 {
     PlacedLayerFactory__clinit()
-    return PlacedLayerFactory__sv_instance
+    return jr_rd(PlacedLayerFactory__sv_instance)
 }
 fn PlacedLayerFactory__sset_instance(v: i64): i64 {
     PlacedLayerFactory__clinit()
-    PlacedLayerFactory__sv_instance = v
+    PlacedLayerFactory__sv_instance = jr_rcswap(v, PlacedLayerFactory__sv_instance)
     return v
 }
 fn PlacedLayerFactory__clinit(): i64 {
@@ -20,7 +20,7 @@ fn PlacedLayerFactory__clinit(): i64 {
     }
     PlacedLayerFactory__sinit = 1
     Object__clinit()
-    PlacedLayerFactory__sv_instance = PlacedLayerFactory__new_0()
+    PlacedLayerFactory__sv_instance = jr_rcswap(PlacedLayerFactory__new_0(), PlacedLayerFactory__sv_instance)
     return 0
 }
 fn PlacedLayerFactory__initFields(this: i64): i64 {
@@ -53,29 +53,34 @@ fn PlacedLayerFactory__new_0(): i64 {
     return this
 }
 fn PlacedLayerFactory__m_clear_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(PlacedLayerFactory__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PlacedLayerFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PlacedLayerFactory__clinit()
-        return PlacedLayerFactory__sget_instance()
+        return jr_fret(PlacedLayerFactory__sget_instance())
 }
 fn PlacedLayerFactory__m_getSize_0(this: i64): i64 {
-        return jm_size_0(PlacedLayerFactory__uget_list(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_size_0(PlacedLayerFactory__uget_list(this)))
 }
 fn PlacedLayerFactory__m_getRandomInstance_0(this: i64): i64 {
-        return jm_getRandom_1__hO(PlacedLayerFactory__uget_basicArrayListUtil(this), PlacedLayerFactory__uget_list(this))
+    jr_fenter(0)
+        return jr_fret(jm_getRandom_1__hO(PlacedLayerFactory__uget_basicArrayListUtil(this), PlacedLayerFactory__uget_list(this)))
 }
 fn PlacedLayerFactory__m_add_1__pO__xAllBinaryLayerFactoryInterface(this: i64, p_layerInterfaceFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterfaceFactoryInterface := i64(p_layerInterfaceFactoryInterface)
     _ = l_layerInterfaceFactoryInterface
         jm_add_1__hO__xAllBinaryLayerFactoryInterface(PlacedLayerFactory__uget_list(this), l_layerInterfaceFactoryInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

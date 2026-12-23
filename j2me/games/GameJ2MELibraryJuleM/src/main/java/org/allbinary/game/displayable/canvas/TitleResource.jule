@@ -18,11 +18,11 @@ let mut TitleResource__sinit: i64 = i64(0)
 let mut TitleResource__sv_RESOURCE_TITLE: i64 = i64(0)
 fn TitleResource__sget_RESOURCE_TITLE(): i64 {
     TitleResource__clinit()
-    return TitleResource__sv_RESOURCE_TITLE
+    return jr_rd(TitleResource__sv_RESOURCE_TITLE)
 }
 fn TitleResource__sset_RESOURCE_TITLE(v: i64): i64 {
     TitleResource__clinit()
-    TitleResource__sv_RESOURCE_TITLE = v
+    TitleResource__sv_RESOURCE_TITLE = jr_rcswap(v, TitleResource__sv_RESOURCE_TITLE)
     return v
 }
 fn TitleResource__clinit(): i64 {
@@ -31,7 +31,7 @@ fn TitleResource__clinit(): i64 {
     }
     TitleResource__sinit = 1
     Object__clinit()
-    TitleResource__sv_RESOURCE_TITLE = jr_str("/title_sprite_100_by_100.png")
+    TitleResource__sv_RESOURCE_TITLE = jr_rcswap(jr_str("/title_sprite_100_by_100.png"), TitleResource__sv_RESOURCE_TITLE)
     return 0
 }
 fn TitleResource__initFields(this: i64): i64 {

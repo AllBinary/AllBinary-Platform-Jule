@@ -49,40 +49,45 @@ fn IIOImageCacheable__new_1(p_key: i64): i64 {
     return this
 }
 fn IIOImageCacheable__m_getKey_0(this: i64): i64 {
-        return IIOImageCacheable__uget_key(this)
+    jr_fenter(0)
+        return jr_fret(IIOImageCacheable__uget_key(this))
 }
 fn IIOImageCacheable__m_setBufferedImage_1__pO__xBufferedImage(this: i64, p_bufferedImage: i64): i64 {
+    jr_fenterP(0)
     mut l_bufferedImage := i64(p_bufferedImage)
     _ = l_bufferedImage
         jm_setIioImage_1__hO__xIIOImage(this, IIOImage__new_3(l_bufferedImage, 0, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn IIOImageCacheable__m_getIioImage_0(this: i64): i64 {
-        return IIOImageCacheable__uget_iioImage(this)
+    jr_fenter(0)
+        return jr_fret(IIOImageCacheable__uget_iioImage(this))
 }
 fn IIOImageCacheable__m_setIioImage_1__pO__xIIOImage(this: i64, p_iioImage: i64): i64 {
+    jr_fenterP(0)
     mut l_iioImage := i64(p_iioImage)
     _ = l_iioImage
         IIOImageCacheable__uset_iioImage(this, l_iioImage)
-    return 0
+    return jr_fretP(0)
 }
 fn IIOImageCacheable__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_classNameOf(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Reusable IIOImage"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -15,15 +15,16 @@
 
 // jclass LogUtil extends Object
 // jfield LogUtil MESSAGE isFirstException timeDelayHelper abeClientInformation stringBuffer
+// jprim LogUtil isFirstException
 let mut LogUtil__sinit: i64 = i64(0)
 let mut LogUtil__sv_instance: i64 = i64(0)
 fn LogUtil__sget_instance(): i64 {
     LogUtil__clinit()
-    return LogUtil__sv_instance
+    return jr_rd(LogUtil__sv_instance)
 }
 fn LogUtil__sset_instance(v: i64): i64 {
     LogUtil__clinit()
-    LogUtil__sv_instance = v
+    LogUtil__sv_instance = jr_rcswap(v, LogUtil__sv_instance)
     return v
 }
 fn LogUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn LogUtil__clinit(): i64 {
     }
     LogUtil__sinit = 1
     Object__clinit()
-    LogUtil__sv_instance = LogUtil__new_0()
+    LogUtil__sv_instance = jr_rcswap(LogUtil__new_0(), LogUtil__sv_instance)
     return 0
 }
 fn LogUtil__initFields(this: i64): i64 {
@@ -55,8 +56,9 @@ fn LogUtil__initFields(this: i64): i64 {
     return 0
 }
 fn LogUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LogUtil__clinit()
-        return LogUtil__sget_instance()
+        return jr_fret(LogUtil__sget_instance())
 }
 fn LogUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -77,56 +79,60 @@ fn LogUtil__new_0(): i64 {
     return this
 }
 fn LogUtil__m_putL_1__pO__xLog(this: i64, p_log: i64): i64 {
+    jr_fenterP(0)
     mut l_log := i64(p_log)
     _ = l_log
         if jr_test(jb(l_log == 0)) {
-            return 0
+            return jr_fretP(0)
         }
         mut l_specialMessage := i64(jm_getSpecialMessage_0(l_log))
         _ = l_specialMessage
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_anyType := i64(jm_getObject_0(l_log))
         _ = l_anyType
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_functionName := i64(jm_getFunctionName_0(l_log))
         _ = l_functionName
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_exception := i64(jm_getThrowable_0(l_log))
         _ = l_exception
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_4__hSOSO__xString_Any_String_Any(this, l_specialMessage, l_anyType, l_functionName, l_exception)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LogUtil__m_putF_3__pSOS__xString_Any_String(this: i64, p_specialMessage: i64, p_anyType: i64, p_functionName: i64): i64 {
+    jr_fenterP(0)
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
     mut l_functionName := i64(p_functionName)
     _ = l_functionName
-    return 0
+    return jr_fretP(0)
 }
 fn LogUtil__m_putFS_3__pSSS(this: i64, p_specialMessage: i64, p_className: i64, p_functionName: i64): i64 {
+    jr_fenterP(0)
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
     mut l_className := i64(p_className)
     _ = l_className
     mut l_functionName := i64(p_functionName)
     _ = l_functionName
-    return 0
+    return jr_fretP(0)
 }
 fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: i64, p_specialMessage: i64, p_anyType: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenterP(0)
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
     mut l_anyType := i64(p_anyType)
@@ -137,37 +143,37 @@ fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: i64, p_specialMessage: 
     _ = l_exception
         if jr_test(jb(l_exception != 0)) {
             if jr_test(jb(jm_compareTo_1__hS(jr_classNameOf(l_exception), jm_getName_0(jr_str("XmlRpcException"))) == 0)) {
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jm_compareTo_1__hS(jr_classNameOf(l_exception), jm_getName_0(jr_str("IOException"))) == 0)) {
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(LogUtil__uget_isFirstException(this)) || jt(jm_isTimeTNT_0(LogUtil__uget_timeDelayHelper(this))))) {
                 mut l_className := i64(jgetf_EMPTY(CommonStrings__s_getInstance_0()))
                 _ = l_className
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 LogUtil__uset_isFirstException(this, 0)
                 if jr_test(jb(jt(jb(l_anyType != 0)) && jt(jb(jr_classNameOf(l_anyType) != 0)))) {
                     l_className = jr_newString1(jr_classNameOf(l_anyType))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 mut l_message := i64(jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception))
                 _ = l_message
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 for {
                     jr_println(jr_str("Eeeek"))
@@ -220,21 +226,21 @@ _ = l_e
                     jexc = 0
                     jr_println(jr_str("Exception"))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_printStackTrace_0(l_e)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 

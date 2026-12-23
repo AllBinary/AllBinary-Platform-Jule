@@ -18,21 +18,21 @@ let mut BasicTextEmailHelperFactory__sinit: i64 = i64(0)
 let mut BasicTextEmailHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn BasicTextEmailHelperFactory__sget_CLASSNAME(): i64 {
     BasicTextEmailHelperFactory__clinit()
-    return BasicTextEmailHelperFactory__sv_CLASSNAME
+    return jr_rd(BasicTextEmailHelperFactory__sv_CLASSNAME)
 }
 fn BasicTextEmailHelperFactory__sset_CLASSNAME(v: i64): i64 {
     BasicTextEmailHelperFactory__clinit()
-    BasicTextEmailHelperFactory__sv_CLASSNAME = v
+    BasicTextEmailHelperFactory__sv_CLASSNAME = jr_rcswap(v, BasicTextEmailHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut BasicTextEmailHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn BasicTextEmailHelperFactory__sget_FACTORYNAME(): i64 {
     BasicTextEmailHelperFactory__clinit()
-    return BasicTextEmailHelperFactory__sv_FACTORYNAME
+    return jr_rd(BasicTextEmailHelperFactory__sv_FACTORYNAME)
 }
 fn BasicTextEmailHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     BasicTextEmailHelperFactory__clinit()
-    BasicTextEmailHelperFactory__sv_FACTORYNAME = v
+    BasicTextEmailHelperFactory__sv_FACTORYNAME = jr_rcswap(v, BasicTextEmailHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn BasicTextEmailHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn BasicTextEmailHelperFactory__clinit(): i64 {
     }
     BasicTextEmailHelperFactory__sinit = 1
     Object__clinit()
-    BasicTextEmailHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.BasicTextEmailHelper")
-    BasicTextEmailHelperFactory__sv_FACTORYNAME = jr_str("BasicTextEmailHelperFactory")
+    BasicTextEmailHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.BasicTextEmailHelper"), BasicTextEmailHelperFactory__sv_CLASSNAME)
+    BasicTextEmailHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("BasicTextEmailHelperFactory"), BasicTextEmailHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn BasicTextEmailHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn BasicTextEmailHelperFactory__new_0(): i64 {
     return this
 }
 fn BasicTextEmailHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasicTextEmailHelperFactory__uget_FACTORYNAME(this), BasicTextEmailHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasicTextEmailHelperFactory__uget_FACTORYNAME(this), BasicTextEmailHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

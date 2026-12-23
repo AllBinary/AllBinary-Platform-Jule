@@ -15,15 +15,16 @@
 
 // jclass GPoint extends Object
 // jfield GPoint x y z
+// jprim GPoint x y z
 let mut GPoint__sinit: i64 = i64(0)
 let mut GPoint__sv_POINT_LABEL: i64 = i64(0)
 fn GPoint__sget_POINT_LABEL(): i64 {
     GPoint__clinit()
-    return GPoint__sv_POINT_LABEL
+    return jr_rd(GPoint__sv_POINT_LABEL)
 }
 fn GPoint__sset_POINT_LABEL(v: i64): i64 {
     GPoint__clinit()
-    GPoint__sv_POINT_LABEL = v
+    GPoint__sv_POINT_LABEL = jr_rcswap(v, GPoint__sv_POINT_LABEL)
     return v
 }
 fn GPoint__clinit(): i64 {
@@ -32,17 +33,18 @@ fn GPoint__clinit(): i64 {
     }
     GPoint__sinit = 1
     Object__clinit()
-    GPoint__sv_POINT_LABEL = jr_str("Point: ")
+    GPoint__sv_POINT_LABEL = jr_rcswap(jr_str("Point: "), GPoint__sv_POINT_LABEL)
     return 0
 }
 fn GPoint__initFields(this: i64): i64 {
     return 0
 }
 fn GPoint__s_getInstance_1__pO(p_point: i64): i64 {
+    jr_fenter(0)
     GPoint__clinit()
     mut l_point := i64(p_point)
     _ = l_point
-        return GPoint__new_3(jm_getX_0(l_point), jm_getY_0(l_point), jm_getZ_0(l_point))
+        return jr_fret(GPoint__new_3(jm_getX_0(l_point), jm_getY_0(l_point), jm_getZ_0(l_point)))
 }
 fn GPoint__init_3(this: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
     mut l_x := i64(p_x)
@@ -72,27 +74,35 @@ fn GPoint__new_3(p_x: i64, p_y: i64, p_z: i64): i64 {
     return this
 }
 fn GPoint__m_getX_0(this: i64): i64 {
-        return GPoint__uget_x(this)
+    jr_fenterP(0)
+        return jr_fretP(GPoint__uget_x(this))
 }
 fn GPoint__m_getY_0(this: i64): i64 {
-        return GPoint__uget_y(this)
+    jr_fenterP(0)
+        return jr_fretP(GPoint__uget_y(this))
 }
 fn GPoint__m_getZ_0(this: i64): i64 {
-        return GPoint__uget_z(this)
+    jr_fenterP(0)
+        return jr_fretP(GPoint__uget_z(this))
 }
 fn GPoint__m_getRawX_0(this: i64): i64 {
-        return GPoint__uget_x(this)
+    jr_fenterP(0)
+        return jr_fretP(GPoint__uget_x(this))
 }
 fn GPoint__m_getRawY_0(this: i64): i64 {
-        return GPoint__uget_y(this)
+    jr_fenterP(0)
+        return jr_fretP(GPoint__uget_y(this))
 }
 fn GPoint__m_getRawZ_0(this: i64): i64 {
-        return GPoint__uget_z(this)
+    jr_fenterP(0)
+        return jr_fretP(GPoint__uget_z(this))
 }
 fn GPoint__m_toString_0(this: i64): i64 {
-        return GPoint__s_toStringStatic_3__hIII(jm_getX_0(this), jm_getY_0(this), jm_getZ_0(this))
+    jr_fenter(0)
+        return jr_fret(GPoint__s_toStringStatic_3__hIII(jm_getX_0(this), jm_getY_0(this), jm_getZ_0(this)))
 }
 fn GPoint__s_toStringStatic_3__pIII(p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenter(1)
     GPoint__clinit()
     mut l_x := i64(p_x)
     _ = l_x
@@ -100,52 +110,52 @@ fn GPoint__s_toStringStatic_3__pIII(p_x: i64, p_y: i64, p_z: i64): i64 {
     _ = l_y
     mut l_z := i64(p_z)
     _ = l_z
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_positionStrings := i64(PositionStrings__s_getInstance_0())
         _ = l_positionStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, GPoint__sget_POINT_LABEL())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_X_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_x)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_Y_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_Z_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_z)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

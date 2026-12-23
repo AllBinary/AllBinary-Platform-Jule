@@ -18,11 +18,11 @@ let mut TextChangeListener__sinit: i64 = i64(0)
 let mut TextChangeListener__sv_instance: i64 = i64(0)
 fn TextChangeListener__sget_instance(): i64 {
     TextChangeListener__clinit()
-    return TextChangeListener__sv_instance
+    return jr_rd(TextChangeListener__sv_instance)
 }
 fn TextChangeListener__sset_instance(v: i64): i64 {
     TextChangeListener__clinit()
-    TextChangeListener__sv_instance = v
+    TextChangeListener__sv_instance = jr_rcswap(v, TextChangeListener__sv_instance)
     return v
 }
 fn TextChangeListener__clinit(): i64 {
@@ -31,7 +31,7 @@ fn TextChangeListener__clinit(): i64 {
     }
     TextChangeListener__sinit = 1
     Object__clinit()
-    TextChangeListener__sv_instance = TextChangeListener__new_0()
+    TextChangeListener__sv_instance = jr_rcswap(TextChangeListener__new_0(), TextChangeListener__sv_instance)
     return 0
 }
 fn TextChangeListener__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn TextChangeListener__new_0(): i64 {
     return this
 }
 fn TextChangeListener__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TextChangeListener__clinit()
-        return TextChangeListener__sget_instance()
+        return jr_fret(TextChangeListener__sget_instance())
 }
 fn TextChangeListener__m_onMeasure_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

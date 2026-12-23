@@ -19,11 +19,11 @@ let mut AcceptableResponseGenerator__sinit: i64 = i64(0)
 let mut AcceptableResponseGenerator__sv_instance: i64 = i64(0)
 fn AcceptableResponseGenerator__sget_instance(): i64 {
     AcceptableResponseGenerator__clinit()
-    return AcceptableResponseGenerator__sv_instance
+    return jr_rd(AcceptableResponseGenerator__sv_instance)
 }
 fn AcceptableResponseGenerator__sset_instance(v: i64): i64 {
     AcceptableResponseGenerator__clinit()
-    AcceptableResponseGenerator__sv_instance = v
+    AcceptableResponseGenerator__sv_instance = jr_rcswap(v, AcceptableResponseGenerator__sv_instance)
     return v
 }
 fn AcceptableResponseGenerator__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AcceptableResponseGenerator__clinit(): i64 {
     }
     AcceptableResponseGenerator__sinit = 1
     Object__clinit()
-    AcceptableResponseGenerator__sv_instance = AcceptableResponseGenerator__new_0()
+    AcceptableResponseGenerator__sv_instance = jr_rcswap(AcceptableResponseGenerator__new_0(), AcceptableResponseGenerator__sv_instance)
     return 0
 }
 fn AcceptableResponseGenerator__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn AcceptableResponseGenerator__initFields(this: i64): i64 {
     return 0
 }
 fn AcceptableResponseGenerator__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AcceptableResponseGenerator__clinit()
-        return AcceptableResponseGenerator__sget_instance()
+        return jr_fret(AcceptableResponseGenerator__sget_instance())
 }
 fn AcceptableResponseGenerator__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,12 +66,13 @@ fn AcceptableResponseGenerator__new_0(): i64 {
     return this
 }
 fn AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest(this: i64, p_httpServletRequest: i64): i64 {
+    jr_fenter(0)
     mut l_httpServletRequest := i64(p_httpServletRequest)
     _ = l_httpServletRequest
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             mut l_acceptableResponseUtil := i64(AcceptableResponseUtil__s_getInstance_0())
@@ -140,7 +142,7 @@ _ = jfirst_N68750
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -149,20 +151,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AcceptableResponseGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

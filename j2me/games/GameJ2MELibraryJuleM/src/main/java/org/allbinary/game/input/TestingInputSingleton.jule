@@ -19,11 +19,11 @@ let mut TestingInputSingleton__sinit: i64 = i64(0)
 let mut TestingInputSingleton__sv_instance: i64 = i64(0)
 fn TestingInputSingleton__sget_instance(): i64 {
     TestingInputSingleton__clinit()
-    return TestingInputSingleton__sv_instance
+    return jr_rd(TestingInputSingleton__sv_instance)
 }
 fn TestingInputSingleton__sset_instance(v: i64): i64 {
     TestingInputSingleton__clinit()
-    TestingInputSingleton__sv_instance = v
+    TestingInputSingleton__sv_instance = jr_rcswap(v, TestingInputSingleton__sv_instance)
     return v
 }
 fn TestingInputSingleton__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TestingInputSingleton__clinit(): i64 {
     }
     TestingInputSingleton__sinit = 1
     AllBinaryGameLayer__clinit()
-    TestingInputSingleton__sv_instance = TestingInputSingleton__new_0()
+    TestingInputSingleton__sv_instance = jr_rcswap(TestingInputSingleton__new_0(), TestingInputSingleton__sv_instance)
     return 0
 }
 fn TestingInputSingleton__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn TestingInputSingleton__initFields(this: i64): i64 {
     return 0
 }
 fn TestingInputSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TestingInputSingleton__clinit()
-        return TestingInputSingleton__sget_instance()
+        return jr_fret(TestingInputSingleton__sget_instance())
 }
 fn TestingInputSingleton__init_0(this: i64): i64 {
         AllBinaryGameLayer__init_3(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), RectangleFactory__sget_SINGLETON(), ViewPosition__s_getInstanceD_0())
@@ -73,9 +74,11 @@ fn TestingInputSingleton__new_0(): i64 {
     return this
 }
 fn TestingInputSingleton__m_initInputProcessors_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO__xTestInputInterface(this: i64, p_aTestInputInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_aTestInputInterface := i64(p_aTestInputInterface)
     _ = l_aTestInputInterface
         mut l_testInputInterface := i64(l_aTestInputInterface)
@@ -83,35 +86,36 @@ fn TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO__xTestInputInt
         TestingInputSingleton__uset_testInputPaintable(this, l_testInputInterface)
         jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_UP(), TestingInputSingleton_1__new_2(this, l_testInputInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_DOWN(), TestingInputSingleton_2__new_2(this, l_testInputInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_LEFT(), TestingInputSingleton_3__new_2(this, l_testInputInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_RIGHT(), TestingInputSingleton_4__new_2(this, l_testInputInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_KEY_NUM7(), TestingInputSingleton_5__new_2(this, l_testInputInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_KEY_NUM9(), TestingInputSingleton_6__new_2(this, l_testInputInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TestingInputSingleton__m_processInputList_2__pOO__xAllBinaryLayerManager_BasicArrayList(this: i64, p_allbinaryLayerManager: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_list := i64(p_list)
@@ -123,7 +127,7 @@ fn TestingInputSingleton__m_processInputList_2__pOO__xAllBinaryLayerManager_Basi
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -153,34 +157,37 @@ _ = jfirst_N79267
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TestingInputSingleton__m_processInput_1__pO__xAllBinaryLayerManager(this: i64, p_allbinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
         jm_processInputList_2__hOU(this, l_allbinaryLayerManager, jm_getGameKeyEventList_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_clear_0(jm_getGameKeyEventList_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TestingInputSingleton__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_paint_1__hO__xGraphics(TestingInputSingleton__uget_testInputPaintable(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TestingInputSingleton__m_implmentsGameInputInterface_0(this: i64): i64 {
-        return 1
+    jr_fenterP(0)
+        return jr_fretP(1)
 }
 
 // jclass TestingInputSingleton_1 extends GameInputProcessor
@@ -208,15 +215,16 @@ fn TestingInputSingleton_1__new_2(p_jouter: i64, p_c_testInputInterface: i64): i
     return this
 }
 fn TestingInputSingleton_1__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_allbinaryLayerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
                 jm_up_0(TestingInputSingleton_1__uget_c_testInputInterface(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass TestingInputSingleton_2 extends GameInputProcessor
@@ -244,15 +252,16 @@ fn TestingInputSingleton_2__new_2(p_jouter: i64, p_c_testInputInterface: i64): i
     return this
 }
 fn TestingInputSingleton_2__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_allbinaryLayerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
                 jm_down_0(TestingInputSingleton_2__uget_c_testInputInterface(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass TestingInputSingleton_3 extends GameInputProcessor
@@ -280,15 +289,16 @@ fn TestingInputSingleton_3__new_2(p_jouter: i64, p_c_testInputInterface: i64): i
     return this
 }
 fn TestingInputSingleton_3__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_allbinaryLayerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
                 jm_left_0(TestingInputSingleton_3__uget_c_testInputInterface(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass TestingInputSingleton_4 extends GameInputProcessor
@@ -316,15 +326,16 @@ fn TestingInputSingleton_4__new_2(p_jouter: i64, p_c_testInputInterface: i64): i
     return this
 }
 fn TestingInputSingleton_4__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_allbinaryLayerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
                 jm_right_0(TestingInputSingleton_4__uget_c_testInputInterface(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass TestingInputSingleton_5 extends GameInputProcessor
@@ -352,15 +363,16 @@ fn TestingInputSingleton_5__new_2(p_jouter: i64, p_c_testInputInterface: i64): i
     return this
 }
 fn TestingInputSingleton_5__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_allbinaryLayerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
                 jm_strafeLeft_0(TestingInputSingleton_5__uget_c_testInputInterface(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass TestingInputSingleton_6 extends GameInputProcessor
@@ -388,14 +400,15 @@ fn TestingInputSingleton_6__new_2(p_jouter: i64, p_c_testInputInterface: i64): i
     return this
 }
 fn TestingInputSingleton_6__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent(this: i64, p_allbinaryLayerManager: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayerManager := i64(p_allbinaryLayerManager)
     _ = l_allbinaryLayerManager
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
                 jm_strafeRight_0(TestingInputSingleton_6__uget_c_testInputInterface(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

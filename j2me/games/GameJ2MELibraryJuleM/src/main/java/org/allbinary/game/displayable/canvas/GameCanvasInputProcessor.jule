@@ -85,6 +85,7 @@ fn GameCanvasInputProcessor__new_1(p_allBinaryGameCanvas: i64): i64 {
     return this
 }
 fn GameCanvasInputProcessor__m_keyPressedByDevice_2__pII(this: i64, p_keyCode: i64, p_deviceId: i64): i64 {
+    jr_fenterP(1)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
@@ -110,7 +111,7 @@ fn GameCanvasInputProcessor__m_keyPressedByDevice_2__pII(this: i64, p_keyCode: i
     break
     }
             } else if jexc == 0 {
-                jm_putF_3__hSOS(GameCanvasInputProcessor__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_NO_KEY(GameCanvasInputProcessor__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_ADD_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)))
+                jm_putF_3__hSOS(GameCanvasInputProcessor__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NO_KEY(GameCanvasInputProcessor__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_ADD_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -139,15 +140,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(GameCanvasInputProcessor__uget_logUtil(this), jr_str("Key Event Error"), this, jgetf_ADD_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCanvasInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int(this: i64, p_canvas: i64, p_keyCode: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_canvas := i64(p_canvas)
     _ = l_canvas
     mut l_keyCode := i64(p_keyCode)
@@ -156,11 +158,12 @@ fn GameCanvasInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int(this
     _ = l_deviceId
         jm_removeGameKeyEvent_4__hOIIZ__xCanvas_int_int_boolean(this, l_canvas, l_keyCode, l_deviceId, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameCanvasInputProcessor__m_removeGameKeyEvent_4__pOIIZ__xCanvas_int_int_boolean(this: i64, p_canvas: i64, p_keyCode: i64, p_deviceId: i64, p_repeated: i64): i64 {
+    jr_fenterP(1)
     mut l_canvas := i64(p_canvas)
     _ = l_canvas
     mut l_keyCode := i64(p_keyCode)
@@ -192,7 +195,7 @@ fn GameCanvasInputProcessor__m_removeGameKeyEvent_4__pOIIZ__xCanvas_int_int_bool
     break
     }
             } else if jexc == 0 {
-                jm_putF_3__hSOS(GameCanvasInputProcessor__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_NO_KEY(GameCanvasInputProcessor__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_REMOVE_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)))
+                jm_putF_3__hSOS(GameCanvasInputProcessor__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NO_KEY(GameCanvasInputProcessor__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_REMOVE_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -208,12 +211,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(GameCanvasInputProcessor__uget_logUtil(this), jr_str("Key Event Error"), this, jgetf_REMOVE_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,11 +18,11 @@ let mut ModifierOpenGLESImageProcessor__sinit: i64 = i64(0)
 let mut ModifierOpenGLESImageProcessor__sv_instanceC: i64 = i64(0)
 fn ModifierOpenGLESImageProcessor__sget_instanceC(): i64 {
     ModifierOpenGLESImageProcessor__clinit()
-    return ModifierOpenGLESImageProcessor__sv_instanceC
+    return jr_rd(ModifierOpenGLESImageProcessor__sv_instanceC)
 }
 fn ModifierOpenGLESImageProcessor__sset_instanceC(v: i64): i64 {
     ModifierOpenGLESImageProcessor__clinit()
-    ModifierOpenGLESImageProcessor__sv_instanceC = v
+    ModifierOpenGLESImageProcessor__sv_instanceC = jr_rcswap(v, ModifierOpenGLESImageProcessor__sv_instanceC)
     return v
 }
 fn ModifierOpenGLESImageProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ModifierOpenGLESImageProcessor__clinit(): i64 {
     }
     ModifierOpenGLESImageProcessor__sinit = 1
     OpenGLESImageProcessor__clinit()
-    ModifierOpenGLESImageProcessor__sv_instanceC = ModifierOpenGLESImageProcessor__new_0()
+    ModifierOpenGLESImageProcessor__sv_instanceC = jr_rcswap(ModifierOpenGLESImageProcessor__new_0(), ModifierOpenGLESImageProcessor__sv_instanceC)
     return 0
 }
 fn ModifierOpenGLESImageProcessor__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn ModifierOpenGLESImageProcessor__new_0(): i64 {
     return this
 }
 fn ModifierOpenGLESImageProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ModifierOpenGLESImageProcessor__clinit()
-        return ModifierOpenGLESImageProcessor__sget_instanceC()
+        return jr_fret(ModifierOpenGLESImageProcessor__sget_instanceC())
 }
 

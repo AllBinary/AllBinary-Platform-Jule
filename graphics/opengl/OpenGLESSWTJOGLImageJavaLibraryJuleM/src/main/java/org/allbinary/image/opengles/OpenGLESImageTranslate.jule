@@ -18,11 +18,11 @@ let mut OpenGLESImageTranslate__sinit: i64 = i64(0)
 let mut OpenGLESImageTranslate__sv_instance: i64 = i64(0)
 fn OpenGLESImageTranslate__sget_instance(): i64 {
     OpenGLESImageTranslate__clinit()
-    return OpenGLESImageTranslate__sv_instance
+    return jr_rd(OpenGLESImageTranslate__sv_instance)
 }
 fn OpenGLESImageTranslate__sset_instance(v: i64): i64 {
     OpenGLESImageTranslate__clinit()
-    OpenGLESImageTranslate__sv_instance = v
+    OpenGLESImageTranslate__sv_instance = jr_rcswap(v, OpenGLESImageTranslate__sv_instance)
     return v
 }
 fn OpenGLESImageTranslate__clinit(): i64 {
@@ -31,7 +31,7 @@ fn OpenGLESImageTranslate__clinit(): i64 {
     }
     OpenGLESImageTranslate__sinit = 1
     Object__clinit()
-    OpenGLESImageTranslate__sv_instance = OpenGLESImageTranslate__new_0()
+    OpenGLESImageTranslate__sv_instance = jr_rcswap(OpenGLESImageTranslate__new_0(), OpenGLESImageTranslate__sv_instance)
     return 0
 }
 fn OpenGLESImageTranslate__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn OpenGLESImageTranslate__new_0(): i64 {
     return this
 }
 fn OpenGLESImageTranslate__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLESImageTranslate__clinit()
-        return OpenGLESImageTranslate__sget_instance()
+        return jr_fret(OpenGLESImageTranslate__sget_instance())
 }
 fn OpenGLESImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float(this: i64, p_gl: i64, p_openGLESImage: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_openGLESImage := i64(p_openGLESImage)
@@ -69,15 +71,16 @@ fn OpenGLESImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float
     _ = l_y
         jm_translate_3__hODD__xGL10_float_float(jgetf_imageProcessor(l_openGLESImage), l_gl, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESImageTranslate__m_translate2_2__pOO__xGL10_OpenGLESImage(this: i64, p_gl: i64, p_openGLESImage: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_openGLESImage := i64(p_openGLESImage)
     _ = l_openGLESImage
-    return 0
+    return jr_fretP(0)
 }
 

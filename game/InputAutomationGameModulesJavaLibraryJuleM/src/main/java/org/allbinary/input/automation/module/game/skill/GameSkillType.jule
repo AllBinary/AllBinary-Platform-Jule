@@ -19,51 +19,51 @@ let mut GameSkillType__sinit: i64 = i64(0)
 let mut GameSkillType__sv_MANA: i64 = i64(0)
 fn GameSkillType__sget_MANA(): i64 {
     GameSkillType__clinit()
-    return GameSkillType__sv_MANA
+    return jr_rd(GameSkillType__sv_MANA)
 }
 fn GameSkillType__sset_MANA(v: i64): i64 {
     GameSkillType__clinit()
-    GameSkillType__sv_MANA = v
+    GameSkillType__sv_MANA = jr_rcswap(v, GameSkillType__sv_MANA)
     return v
 }
 let mut GameSkillType__sv_REPLENISH: i64 = i64(0)
 fn GameSkillType__sget_REPLENISH(): i64 {
     GameSkillType__clinit()
-    return GameSkillType__sv_REPLENISH
+    return jr_rd(GameSkillType__sv_REPLENISH)
 }
 fn GameSkillType__sset_REPLENISH(v: i64): i64 {
     GameSkillType__clinit()
-    GameSkillType__sv_REPLENISH = v
+    GameSkillType__sv_REPLENISH = jr_rcswap(v, GameSkillType__sv_REPLENISH)
     return v
 }
 let mut GameSkillType__sv_TIMED: i64 = i64(0)
 fn GameSkillType__sget_TIMED(): i64 {
     GameSkillType__clinit()
-    return GameSkillType__sv_TIMED
+    return jr_rd(GameSkillType__sv_TIMED)
 }
 fn GameSkillType__sset_TIMED(v: i64): i64 {
     GameSkillType__clinit()
-    GameSkillType__sv_TIMED = v
+    GameSkillType__sv_TIMED = jr_rcswap(v, GameSkillType__sv_TIMED)
     return v
 }
 let mut GameSkillType__sv_ATTACK: i64 = i64(0)
 fn GameSkillType__sget_ATTACK(): i64 {
     GameSkillType__clinit()
-    return GameSkillType__sv_ATTACK
+    return jr_rd(GameSkillType__sv_ATTACK)
 }
 fn GameSkillType__sset_ATTACK(v: i64): i64 {
     GameSkillType__clinit()
-    GameSkillType__sv_ATTACK = v
+    GameSkillType__sv_ATTACK = jr_rcswap(v, GameSkillType__sv_ATTACK)
     return v
 }
 let mut GameSkillType__sv_TRANSPORT: i64 = i64(0)
 fn GameSkillType__sget_TRANSPORT(): i64 {
     GameSkillType__clinit()
-    return GameSkillType__sv_TRANSPORT
+    return jr_rd(GameSkillType__sv_TRANSPORT)
 }
 fn GameSkillType__sset_TRANSPORT(v: i64): i64 {
     GameSkillType__clinit()
-    GameSkillType__sv_TRANSPORT = v
+    GameSkillType__sv_TRANSPORT = jr_rcswap(v, GameSkillType__sv_TRANSPORT)
     return v
 }
 fn GameSkillType__clinit(): i64 {
@@ -72,11 +72,11 @@ fn GameSkillType__clinit(): i64 {
     }
     GameSkillType__sinit = 1
     Object__clinit()
-    GameSkillType__sv_MANA = GameSkillType__new_1(jr_str("Mana"))
-    GameSkillType__sv_REPLENISH = GameSkillType__new_1(jr_str("Replenish"))
-    GameSkillType__sv_TIMED = GameSkillType__new_1(jr_str("Timed"))
-    GameSkillType__sv_ATTACK = GameSkillType__new_1(jr_str("Attack"))
-    GameSkillType__sv_TRANSPORT = GameSkillType__new_1(jr_str("Transport"))
+    GameSkillType__sv_MANA = jr_rcswap(GameSkillType__new_1(jr_str("Mana")), GameSkillType__sv_MANA)
+    GameSkillType__sv_REPLENISH = jr_rcswap(GameSkillType__new_1(jr_str("Replenish")), GameSkillType__sv_REPLENISH)
+    GameSkillType__sv_TIMED = jr_rcswap(GameSkillType__new_1(jr_str("Timed")), GameSkillType__sv_TIMED)
+    GameSkillType__sv_ATTACK = jr_rcswap(GameSkillType__new_1(jr_str("Attack")), GameSkillType__sv_ATTACK)
+    GameSkillType__sv_TRANSPORT = jr_rcswap(GameSkillType__new_1(jr_str("Transport")), GameSkillType__sv_TRANSPORT)
     return 0
 }
 fn GameSkillType__initFields(this: i64): i64 {
@@ -111,15 +111,18 @@ fn GameSkillType__new_1(p_name: i64): i64 {
     return this
 }
 fn GameSkillType__m_getName_0(this: i64): i64 {
-        return GameSkillType__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(GameSkillType__uget_name(this))
 }
 fn GameSkillType__m_setName_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         GameSkillType__uset_name(this, l_name)
-    return 0
+    return jr_fretP(0)
 }
 fn GameSkillType__m_toString_0(this: i64): i64 {
-        return jr_concat(GameSkillType__uget_SPELL_GAME_SKILL_TYPE(this), jm_getName_0(this))
+    jr_fenter(0)
+        return jr_fret(jr_concat(GameSkillType__uget_SPELL_GAME_SKILL_TYPE(this), jm_getName_0(this)))
 }
 

@@ -19,11 +19,11 @@ let mut StoreFrontAdvertisementsStatisticsData__sinit: i64 = i64(0)
 let mut StoreFrontAdvertisementsStatisticsData__sv_instance: i64 = i64(0)
 fn StoreFrontAdvertisementsStatisticsData__sget_instance(): i64 {
     StoreFrontAdvertisementsStatisticsData__clinit()
-    return StoreFrontAdvertisementsStatisticsData__sv_instance
+    return jr_rd(StoreFrontAdvertisementsStatisticsData__sv_instance)
 }
 fn StoreFrontAdvertisementsStatisticsData__sset_instance(v: i64): i64 {
     StoreFrontAdvertisementsStatisticsData__clinit()
-    StoreFrontAdvertisementsStatisticsData__sv_instance = v
+    StoreFrontAdvertisementsStatisticsData__sv_instance = jr_rcswap(v, StoreFrontAdvertisementsStatisticsData__sv_instance)
     return v
 }
 fn StoreFrontAdvertisementsStatisticsData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn StoreFrontAdvertisementsStatisticsData__clinit(): i64 {
     }
     StoreFrontAdvertisementsStatisticsData__sinit = 1
     Object__clinit()
-    StoreFrontAdvertisementsStatisticsData__sv_instance = StoreFrontAdvertisementsStatisticsData__new_0()
+    StoreFrontAdvertisementsStatisticsData__sv_instance = jr_rcswap(StoreFrontAdvertisementsStatisticsData__new_0(), StoreFrontAdvertisementsStatisticsData__sv_instance)
     return 0
 }
 fn StoreFrontAdvertisementsStatisticsData__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn StoreFrontAdvertisementsStatisticsData__initFields(this: i64): i64 {
     return 0
 }
 fn StoreFrontAdvertisementsStatisticsData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StoreFrontAdvertisementsStatisticsData__clinit()
-        return StoreFrontAdvertisementsStatisticsData__sget_instance()
+        return jr_fret(StoreFrontAdvertisementsStatisticsData__sget_instance())
 }
 fn StoreFrontAdvertisementsStatisticsData__init_0(this: i64): i64 {
     Object__init_0(this)

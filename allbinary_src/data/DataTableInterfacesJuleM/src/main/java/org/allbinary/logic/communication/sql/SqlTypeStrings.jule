@@ -7,11 +7,11 @@ let mut SqlTypeStrings__sinit: i64 = i64(0)
 let mut SqlTypeStrings__sv_instance: i64 = i64(0)
 fn SqlTypeStrings__sget_instance(): i64 {
     SqlTypeStrings__clinit()
-    return SqlTypeStrings__sv_instance
+    return jr_rd(SqlTypeStrings__sv_instance)
 }
 fn SqlTypeStrings__sset_instance(v: i64): i64 {
     SqlTypeStrings__clinit()
-    SqlTypeStrings__sv_instance = v
+    SqlTypeStrings__sv_instance = jr_rcswap(v, SqlTypeStrings__sv_instance)
     return v
 }
 fn SqlTypeStrings__clinit(): i64 {
@@ -20,7 +20,7 @@ fn SqlTypeStrings__clinit(): i64 {
     }
     SqlTypeStrings__sinit = 1
     Object__clinit()
-    SqlTypeStrings__sv_instance = SqlTypeStrings__new_0()
+    SqlTypeStrings__sv_instance = jr_rcswap(SqlTypeStrings__new_0(), SqlTypeStrings__sv_instance)
     return 0
 }
 fn SqlTypeStrings__initFields(this: i64): i64 {
@@ -168,7 +168,8 @@ fn SqlTypeStrings__new_0(): i64 {
     return this
 }
 fn SqlTypeStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SqlTypeStrings__clinit()
-        return SqlTypeStrings__sget_instance()
+        return jr_fret(SqlTypeStrings__sget_instance())
 }
 

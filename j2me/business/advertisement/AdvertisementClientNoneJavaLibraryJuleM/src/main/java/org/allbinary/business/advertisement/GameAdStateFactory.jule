@@ -7,11 +7,11 @@ let mut GameAdStateFactory__sinit: i64 = i64(0)
 let mut GameAdStateFactory__sv_instance: i64 = i64(0)
 fn GameAdStateFactory__sget_instance(): i64 {
     GameAdStateFactory__clinit()
-    return GameAdStateFactory__sv_instance
+    return jr_rd(GameAdStateFactory__sv_instance)
 }
 fn GameAdStateFactory__sset_instance(v: i64): i64 {
     GameAdStateFactory__clinit()
-    GameAdStateFactory__sv_instance = v
+    GameAdStateFactory__sv_instance = jr_rcswap(v, GameAdStateFactory__sv_instance)
     return v
 }
 fn GameAdStateFactory__clinit(): i64 {
@@ -20,7 +20,7 @@ fn GameAdStateFactory__clinit(): i64 {
     }
     GameAdStateFactory__sinit = 1
     Object__clinit()
-    GameAdStateFactory__sv_instance = GameAdStateFactory__new_0()
+    GameAdStateFactory__sv_instance = jr_rcswap(GameAdStateFactory__new_0(), GameAdStateFactory__sv_instance)
     return 0
 }
 fn GameAdStateFactory__initFields(this: i64): i64 {
@@ -52,22 +52,26 @@ fn GameAdStateFactory__new_0(): i64 {
     return this
 }
 fn GameAdStateFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameAdStateFactory__clinit()
-        return GameAdStateFactory__sget_instance()
+        return jr_fret(GameAdStateFactory__sget_instance())
 }
 fn GameAdStateFactory__m_getCurrentInstance_0(this: i64): i64 {
-        return GameAdStateFactory__uget_gameAdState(this)
+    jr_fenter(0)
+        return jr_fret(GameAdStateFactory__uget_gameAdState(this))
 }
 fn GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation(this: i64, p_softwareInformation: i64): i64 {
+    jr_fenter(0)
     mut l_softwareInformation := i64(p_softwareInformation)
     _ = l_softwareInformation
         GameAdStateFactory__uset_gameAdState(this, jr_aget(GameAdStateFactory__uget_gameAdStateArray(this), 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(GameAdStateFactory__uget_gameAdStateArray(this), 0)
+        return jr_fret(jr_aget(GameAdStateFactory__uget_gameAdStateArray(this), 0))
 }
 fn GameAdStateFactory__m_isEnabled_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 

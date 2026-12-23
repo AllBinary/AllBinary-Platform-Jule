@@ -18,21 +18,21 @@ let mut MobileClientInformation__sinit: i64 = i64(0)
 let mut MobileClientInformation__sv_DESC: i64 = i64(0)
 fn MobileClientInformation__sget_DESC(): i64 {
     MobileClientInformation__clinit()
-    return MobileClientInformation__sv_DESC
+    return jr_rd(MobileClientInformation__sv_DESC)
 }
 fn MobileClientInformation__sset_DESC(v: i64): i64 {
     MobileClientInformation__clinit()
-    MobileClientInformation__sv_DESC = v
+    MobileClientInformation__sv_DESC = jr_rcswap(v, MobileClientInformation__sv_DESC)
     return v
 }
 let mut MobileClientInformation__sv_ANDROID_DESC: i64 = i64(0)
 fn MobileClientInformation__sget_ANDROID_DESC(): i64 {
     MobileClientInformation__clinit()
-    return MobileClientInformation__sv_ANDROID_DESC
+    return jr_rd(MobileClientInformation__sv_ANDROID_DESC)
 }
 fn MobileClientInformation__sset_ANDROID_DESC(v: i64): i64 {
     MobileClientInformation__clinit()
-    MobileClientInformation__sv_ANDROID_DESC = v
+    MobileClientInformation__sv_ANDROID_DESC = jr_rcswap(v, MobileClientInformation__sv_ANDROID_DESC)
     return v
 }
 fn MobileClientInformation__clinit(): i64 {
@@ -41,8 +41,8 @@ fn MobileClientInformation__clinit(): i64 {
     }
     MobileClientInformation__sinit = 1
     AbeClientInformation__clinit()
-    MobileClientInformation__sv_DESC = jr_str("Mobile")
-    MobileClientInformation__sv_ANDROID_DESC = jr_concat(jr_str("Android"), MobileClientInformation__sget_DESC())
+    MobileClientInformation__sv_DESC = jr_rcswap(jr_str("Mobile"), MobileClientInformation__sv_DESC)
+    MobileClientInformation__sv_ANDROID_DESC = jr_rcswap(jr_concat(jr_str("Android"), MobileClientInformation__sget_DESC()), MobileClientInformation__sv_ANDROID_DESC)
     return 0
 }
 fn MobileClientInformation__initFields(this: i64): i64 {
@@ -113,20 +113,21 @@ fn MobileClientInformation__new_4(p_name: i64, p_version: i64, p_specialName: i6
     return this
 }
 fn MobileClientInformation__m_toHashtable_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashtable := i64(AbeClientInformation__m_toHashtable_0(this))
         _ = l_hashtable
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_registrationConfiguration := i64(RegistrationConfiguration__s_getInstance_0())
         _ = l_registrationConfiguration
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashtable, jgetf_NAME(l_registrationConfiguration), jm_getRegistrationCode_0(l_registrationConfiguration))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashtable
+        return jr_fret(l_hashtable)
 }
 

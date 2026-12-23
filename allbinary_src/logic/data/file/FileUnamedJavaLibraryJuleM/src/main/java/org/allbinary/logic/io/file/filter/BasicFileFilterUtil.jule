@@ -45,23 +45,24 @@ fn BasicFileFilterUtil__new_0(): i64 {
     return this
 }
 fn BasicFileFilterUtil__s_getInstance_1__pS(p_extension: i64): i64 {
+    jr_fenter(0)
     BasicFileFilterUtil__clinit()
     mut l_extension := i64(p_extension)
     _ = l_extension
         mut l_vector := i64(BasicArrayListD__new_0())
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_vector, l_extension)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_includeFileExtensionsBooleanFileVisitor := i64(IncludeFileExtensionsBooleanFileVisitor__new_1(l_vector))
         _ = l_includeFileExtensionsBooleanFileVisitor
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return VisitorFileFilter__new_1(l_includeFileExtensionsBooleanFileVisitor)
+        return jr_fret(VisitorFileFilter__new_1(l_includeFileExtensionsBooleanFileVisitor))
 }
 

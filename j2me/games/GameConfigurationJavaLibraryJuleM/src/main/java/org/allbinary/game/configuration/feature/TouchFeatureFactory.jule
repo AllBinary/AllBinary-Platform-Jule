@@ -19,11 +19,11 @@ let mut TouchFeatureFactory__sinit: i64 = i64(0)
 let mut TouchFeatureFactory__sv_instance: i64 = i64(0)
 fn TouchFeatureFactory__sget_instance(): i64 {
     TouchFeatureFactory__clinit()
-    return TouchFeatureFactory__sv_instance
+    return jr_rd(TouchFeatureFactory__sv_instance)
 }
 fn TouchFeatureFactory__sset_instance(v: i64): i64 {
     TouchFeatureFactory__clinit()
-    TouchFeatureFactory__sv_instance = v
+    TouchFeatureFactory__sv_instance = jr_rcswap(v, TouchFeatureFactory__sv_instance)
     return v
 }
 fn TouchFeatureFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TouchFeatureFactory__clinit(): i64 {
     }
     TouchFeatureFactory__sinit = 1
     Object__clinit()
-    TouchFeatureFactory__sv_instance = TouchFeatureFactory__new_0()
+    TouchFeatureFactory__sv_instance = jr_rcswap(TouchFeatureFactory__new_0(), TouchFeatureFactory__sv_instance)
     return 0
 }
 fn TouchFeatureFactory__initFields(this: i64): i64 {
@@ -55,8 +55,9 @@ fn TouchFeatureFactory__initFields(this: i64): i64 {
     return 0
 }
 fn TouchFeatureFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TouchFeatureFactory__clinit()
-        return TouchFeatureFactory__sget_instance()
+        return jr_fret(TouchFeatureFactory__sget_instance())
 }
 fn TouchFeatureFactory__init_0(this: i64): i64 {
     Object__init_0(this)

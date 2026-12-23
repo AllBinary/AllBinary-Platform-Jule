@@ -18,11 +18,11 @@ let mut SelectSound__sinit: i64 = i64(0)
 let mut SelectSound__sv_soundInterface: i64 = i64(0)
 fn SelectSound__sget_soundInterface(): i64 {
     SelectSound__clinit()
-    return SelectSound__sv_soundInterface
+    return jr_rd(SelectSound__sv_soundInterface)
 }
 fn SelectSound__sset_soundInterface(v: i64): i64 {
     SelectSound__clinit()
-    SelectSound__sv_soundInterface = v
+    SelectSound__sv_soundInterface = jr_rcswap(v, SelectSound__sv_soundInterface)
     return v
 }
 fn SelectSound__clinit(): i64 {
@@ -31,7 +31,7 @@ fn SelectSound__clinit(): i64 {
     }
     SelectSound__sinit = 1
     CompositeSound__clinit()
-    SelectSound__sv_soundInterface = SelectSound__new_0()
+    SelectSound__sv_soundInterface = jr_rcswap(SelectSound__new_0(), SelectSound__sv_soundInterface)
     return 0
 }
 fn SelectSound__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn SelectSound__new_0(): i64 {
     return this
 }
 fn SelectSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SelectSound__clinit()
-        return SelectSound__sget_soundInterface()
+        return jr_fret(SelectSound__sget_soundInterface())
 }
 

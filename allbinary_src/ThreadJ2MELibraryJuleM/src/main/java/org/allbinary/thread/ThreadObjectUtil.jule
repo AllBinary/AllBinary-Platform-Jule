@@ -7,11 +7,11 @@ let mut ThreadObjectUtil__sinit: i64 = i64(0)
 let mut ThreadObjectUtil__sv_instance: i64 = i64(0)
 fn ThreadObjectUtil__sget_instance(): i64 {
     ThreadObjectUtil__clinit()
-    return ThreadObjectUtil__sv_instance
+    return jr_rd(ThreadObjectUtil__sv_instance)
 }
 fn ThreadObjectUtil__sset_instance(v: i64): i64 {
     ThreadObjectUtil__clinit()
-    ThreadObjectUtil__sv_instance = v
+    ThreadObjectUtil__sv_instance = jr_rcswap(v, ThreadObjectUtil__sv_instance)
     return v
 }
 fn ThreadObjectUtil__clinit(): i64 {
@@ -20,7 +20,7 @@ fn ThreadObjectUtil__clinit(): i64 {
     }
     ThreadObjectUtil__sinit = 1
     Object__clinit()
-    ThreadObjectUtil__sv_instance = ThreadObjectUtil__new_0()
+    ThreadObjectUtil__sv_instance = jr_rcswap(ThreadObjectUtil__new_0(), ThreadObjectUtil__sv_instance)
     return 0
 }
 fn ThreadObjectUtil__initFields(this: i64): i64 {
@@ -48,50 +48,55 @@ fn ThreadObjectUtil__new_0(): i64 {
     return this
 }
 fn ThreadObjectUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ThreadObjectUtil__clinit()
-        return ThreadObjectUtil__sget_instance()
+        return jr_fret(ThreadObjectUtil__sget_instance())
 }
 fn ThreadObjectUtil__m_notifyObject_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenterP(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         jm_notify_0(l_anyType)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadObjectUtil__m_waitObject_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenterP(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         jm_wait_0(l_anyType)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadObjectUtil__m_waitObjectFor_2__pOL__xAny_long(this: i64, p_anyType: i64, p_delay: i64): i64 {
+    jr_fenterP(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
     mut l_delay := i64(p_delay)
     _ = l_delay
         jm_waitFor_2__hOL__xAny_long(TsUtil__s_getInstance_0(), l_anyType, l_delay)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThreadObjectUtil__m_processThread_1__pO__xRunnable(this: i64, p_runnable: i64): i64 {
+    jr_fenterP(0)
     mut l_runnable := i64(p_runnable)
     _ = l_runnable
         mut l_thread := i64(Thread__new_1(l_runnable))
         _ = l_thread
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_start_0(l_thread)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

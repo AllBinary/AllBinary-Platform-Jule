@@ -18,11 +18,11 @@ let mut InventoryDbInitInfo__sinit: i64 = i64(0)
 let mut InventoryDbInitInfo__sv_INITFILE: i64 = i64(0)
 fn InventoryDbInitInfo__sget_INITFILE(): i64 {
     InventoryDbInitInfo__clinit()
-    return InventoryDbInitInfo__sv_INITFILE
+    return jr_rd(InventoryDbInitInfo__sv_INITFILE)
 }
 fn InventoryDbInitInfo__sset_INITFILE(v: i64): i64 {
     InventoryDbInitInfo__clinit()
-    InventoryDbInitInfo__sv_INITFILE = v
+    InventoryDbInitInfo__sv_INITFILE = jr_rcswap(v, InventoryDbInitInfo__sv_INITFILE)
     return v
 }
 fn InventoryDbInitInfo__clinit(): i64 {
@@ -31,7 +31,7 @@ fn InventoryDbInitInfo__clinit(): i64 {
     }
     InventoryDbInitInfo__sinit = 1
     DbInitInfo__clinit()
-    InventoryDbInitInfo__sv_INITFILE = jr_str("inventorydbinitdata.dat")
+    InventoryDbInitInfo__sv_INITFILE = jr_rcswap(jr_str("inventorydbinitdata.dat"), InventoryDbInitInfo__sv_INITFILE)
     return 0
 }
 fn InventoryDbInitInfo__initFields(this: i64): i64 {

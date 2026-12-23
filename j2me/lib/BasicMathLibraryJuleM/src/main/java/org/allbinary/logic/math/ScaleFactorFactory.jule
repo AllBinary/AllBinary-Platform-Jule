@@ -15,15 +15,16 @@
 
 // jclass ScaleFactorFactory extends Object
 // jfield ScaleFactorFactory DEFAULT_SCALE_FACTOR DEFAULT_SCALE_VALUE
+// jprim ScaleFactorFactory DEFAULT_SCALE_FACTOR DEFAULT_SCALE_VALUE
 let mut ScaleFactorFactory__sinit: i64 = i64(0)
 let mut ScaleFactorFactory__sv_instance: i64 = i64(0)
 fn ScaleFactorFactory__sget_instance(): i64 {
     ScaleFactorFactory__clinit()
-    return ScaleFactorFactory__sv_instance
+    return jr_rd(ScaleFactorFactory__sv_instance)
 }
 fn ScaleFactorFactory__sset_instance(v: i64): i64 {
     ScaleFactorFactory__clinit()
-    ScaleFactorFactory__sv_instance = v
+    ScaleFactorFactory__sv_instance = jr_rcswap(v, ScaleFactorFactory__sv_instance)
     return v
 }
 fn ScaleFactorFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn ScaleFactorFactory__clinit(): i64 {
     }
     ScaleFactorFactory__sinit = 1
     Object__clinit()
-    ScaleFactorFactory__sv_instance = ScaleFactorFactory__new_0()
+    ScaleFactorFactory__sv_instance = jr_rcswap(ScaleFactorFactory__new_0(), ScaleFactorFactory__sv_instance)
     return 0
 }
 fn ScaleFactorFactory__initFields(this: i64): i64 {
@@ -64,7 +65,8 @@ fn ScaleFactorFactory__new_0(): i64 {
     return this
 }
 fn ScaleFactorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ScaleFactorFactory__clinit()
-        return ScaleFactorFactory__sget_instance()
+        return jr_fret(ScaleFactorFactory__sget_instance())
 }
 

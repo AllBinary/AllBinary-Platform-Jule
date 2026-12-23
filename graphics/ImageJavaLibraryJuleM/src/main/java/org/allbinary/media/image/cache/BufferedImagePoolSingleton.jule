@@ -18,11 +18,11 @@ let mut BufferedImagePoolSingleton__sinit: i64 = i64(0)
 let mut BufferedImagePoolSingleton__sv_poolInterface: i64 = i64(0)
 fn BufferedImagePoolSingleton__sget_poolInterface(): i64 {
     BufferedImagePoolSingleton__clinit()
-    return BufferedImagePoolSingleton__sv_poolInterface
+    return jr_rd(BufferedImagePoolSingleton__sv_poolInterface)
 }
 fn BufferedImagePoolSingleton__sset_poolInterface(v: i64): i64 {
     BufferedImagePoolSingleton__clinit()
-    BufferedImagePoolSingleton__sv_poolInterface = v
+    BufferedImagePoolSingleton__sv_poolInterface = jr_rcswap(v, BufferedImagePoolSingleton__sv_poolInterface)
     return v
 }
 fn BufferedImagePoolSingleton__clinit(): i64 {
@@ -31,7 +31,7 @@ fn BufferedImagePoolSingleton__clinit(): i64 {
     }
     BufferedImagePoolSingleton__sinit = 1
     Object__clinit()
-    BufferedImagePoolSingleton__sv_poolInterface = 0
+    BufferedImagePoolSingleton__sv_poolInterface = jr_rcswap(0, BufferedImagePoolSingleton__sv_poolInterface)
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
@@ -97,7 +97,8 @@ fn BufferedImagePoolSingleton__new_0(): i64 {
     return this
 }
 fn BufferedImagePoolSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BufferedImagePoolSingleton__clinit()
-        return BufferedImagePoolSingleton__sget_poolInterface()
+        return jr_fret(BufferedImagePoolSingleton__sget_poolInterface())
 }
 

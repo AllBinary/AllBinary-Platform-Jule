@@ -3,6 +3,7 @@
 
 // jclass MusicManager extends Object
 // jfield MusicManager commonStrings commonSeps basicArrayListUtil gameTickTimeDelayHelper playerStateUtil timeDelayHelper playerListener PLAY SONG NEXT_SONG STOPPING ENDING WAITING_FOR_MEDIA_TO_END ALREADY_PLAYING ALREADY_ENDED songList currentSongSound nextSongSound reset noDuration stopped
+// jprim MusicManager reset noDuration stopped
 let mut MusicManager__sinit: i64 = i64(0)
 fn MusicManager__clinit(): i64 {
     if (MusicManager__sinit != 0) {
@@ -111,59 +112,63 @@ fn MusicManager__new_2(p_musicServiceClass: i64, p_songList: i64): i64 {
     return this
 }
 fn MusicManager__m_startNewSong_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(MusicManager__uget_nextSongSound(this) == NoSound__s_getInstance_0())) {
             mut l_randomSongSound := i64(jm_getRandom_1__hO(MusicManager__uget_basicArrayListUtil(this), MusicManager__uget_songList(this)))
             _ = l_randomSongSound
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_nextSong_3__hOII__xSound_int_int(this, l_randomSongSound, 0, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_process_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MusicManager__m_nextSong_3__pOII__xSound_int_int(this: i64, p_nextSongSound: i64, p_leftVolume: i64, p_rightVolume: i64): i64 {
+    jr_fenterP(1)
     mut l_nextSongSound := i64(p_nextSongSound)
     _ = l_nextSongSound
     mut l_leftVolume := i64(p_leftVolume)
     _ = l_leftVolume
     mut l_rightVolume := i64(p_rightVolume)
     _ = l_rightVolume
-        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), MusicManager__uget_NEXT_SONG(this)), jm_getResource_0(l_nextSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), MusicManager__uget_NEXT_SONG(this)), jm_getResource_0(l_nextSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MusicManager__uset_nextSongSound(this, l_nextSongSound)
         jm_reset_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MusicManager__uset_stopped(this, 0)
-    return 0
+    return jr_fretP(0)
 }
 fn MusicManager__m_reset_0(this: i64): i64 {
+    jr_fenterP(0)
         MusicManager__uset_reset(this, 1)
-    return 0
+    return jr_fretP(0)
 }
 fn MusicManager__m_process_0(this: i64): i64 {
+    jr_fenterP(6)
         for {
             if jr_test(MusicManager__uget_stopped(this)) {
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
     break
     }
             if jr_test(jb(jm_size_0(MusicManager__uget_songList(this)) == 0)) {
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
     break
@@ -201,7 +206,7 @@ fn MusicManager__m_process_0(this: i64): i64 {
                 if jr_test(jb(l_duration <= 0)) {
                     mut l_NO_DURATION_FOR := i64(jr_str("No Duration for: "))
                     _ = l_NO_DURATION_FOR
-                    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_NO_DURATION_FOR), jm_getResource_0(MusicManager__uget_currentSongSound(this)))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+                    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), l_NO_DURATION_FOR), jm_getResource_0(MusicManager__uget_currentSongSound(this)))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
@@ -213,11 +218,11 @@ fn MusicManager__m_process_0(this: i64): i64 {
                 }
                 if jr_test(jb(l_endingCurrentSongSound != NoSound__s_getInstance_0())) {
                     if jr_test(jb(jt(jb(l_endingCurrentSongSound == l_startingCurrentSongSound)) && jt(jb(jm_getState_0(jm_getPlayerP_0(l_endingCurrentSongSound)) == Player__sget_STARTED())))) {
-                        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), MusicManager__uget_ALREADY_PLAYING(this)), jm_getResource_0(l_endingCurrentSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+                        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(4, StringMaker__new_0()), MusicManager__uget_ALREADY_PLAYING(this)), jm_getResource_0(l_endingCurrentSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
                         if (jexc != 0) {
     break
     }
-                        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), MusicManager__uget_STOPPING(this)), jm_getResource_0(l_endingCurrentSongSound)), MusicManager__uget_SONG(this)), l_duration)), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+                        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(5, StringMaker__new_0()), MusicManager__uget_STOPPING(this)), jm_getResource_0(l_endingCurrentSongSound)), MusicManager__uget_SONG(this)), l_duration)), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
                         if (jexc != 0) {
     break
     }
@@ -231,7 +236,7 @@ fn MusicManager__m_process_0(this: i64): i64 {
     }
                     } else if jexc == 0 {
                         if jr_test(jb(jm_getState_0(jm_getPlayerP_0(l_endingCurrentSongSound)) == Player__sget_STARTED())) {
-                            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), MusicManager__uget_STOPPING(this)), jm_getResource_0(l_endingCurrentSongSound)), MusicManager__uget_SONG(this)), l_duration)), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+                            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(3, StringMaker__new_0()), MusicManager__uget_STOPPING(this)), jm_getResource_0(l_endingCurrentSongSound)), MusicManager__uget_SONG(this)), l_duration)), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
                             if (jexc != 0) {
     break
     }
@@ -244,7 +249,7 @@ fn MusicManager__m_process_0(this: i64): i64 {
     break
     }
                         } else if jexc == 0 {
-                            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), MusicManager__uget_ALREADY_ENDED(this)), MusicManager__uget_PLAY(this)), jm_getResource_0(l_startingCurrentSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+                            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(2, StringMaker__new_0()), MusicManager__uget_ALREADY_ENDED(this)), MusicManager__uget_PLAY(this)), jm_getResource_0(l_startingCurrentSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
                             if (jexc != 0) {
     break
     }
@@ -274,7 +279,7 @@ fn MusicManager__m_process_0(this: i64): i64 {
     break
     }
                 } else if jexc == 0 {
-                    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), MusicManager__uget_PLAY(this)), jm_getResource_0(MusicManager__uget_currentSongSound(this))), MusicManager__uget_SONG(this)), l_duration)), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+                    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), MusicManager__uget_PLAY(this)), jm_getResource_0(MusicManager__uget_currentSongSound(this))), MusicManager__uget_SONG(this)), l_duration)), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
@@ -299,28 +304,29 @@ _ = l_e
             mut l_resource := i64(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             _ = l_resource
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(MusicManager__uget_currentSongSound(this) != NoSound__s_getInstance_0())) {
                 l_resource = jm_getResource_0(MusicManager__uget_currentSongSound(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jr_concat(jgetf_EXCEPTION_LABEL(MusicManager__uget_commonStrings(this)), l_resource), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MusicManager__m_waitForStateChange_2__pOO__xSound_Sound(this: i64, p_endingCurrentSongSound: i64, p_startingCurrentSongSound: i64): i64 {
+    jr_fenterP(1)
     mut l_endingCurrentSongSound := i64(p_endingCurrentSongSound)
     _ = l_endingCurrentSongSound
     mut l_startingCurrentSongSound := i64(p_startingCurrentSongSound)
@@ -336,25 +342,26 @@ fn MusicManager__m_waitForStateChange_2__pOO__xSound_Sound(this: i64, p_endingCu
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_convert_1__hI(MusicManager__uget_playerStateUtil(this), jm_getState_0(jm_getPlayerP_0(l_endingCurrentSongSound)))), jgetf_SPACE(MusicManager__uget_commonSeps(this))), MusicManager__uget_PLAY(this)), jm_getResource_0(l_startingCurrentSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jm_convert_1__hI(MusicManager__uget_playerStateUtil(this), jm_getState_0(jm_getPlayerP_0(l_endingCurrentSongSound)))), jgetf_SPACE(MusicManager__uget_commonSeps(this))), MusicManager__uget_PLAY(this)), jm_getResource_0(l_startingCurrentSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_start_0(jm_getPlayerP_0(l_startingCurrentSongSound))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MusicManager__m_stop_0(this: i64): i64 {
+    jr_fenterP(2)
         for {
             mut l_currentSongSound := i64(MusicManager__uget_currentSongSound(this))
             _ = l_currentSongSound
             if jr_test(jb(l_currentSongSound != NoSound__s_getInstance_0())) {
                 MusicManager__uset_stopped(this, 1)
-                PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), MusicManager__uget_ENDING(this)), jm_getResource_0(l_currentSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
+                PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), MusicManager__uget_ENDING(this)), jm_getResource_0(l_currentSongSound))), this, jgetf_PROCESS(MusicManager__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -370,7 +377,7 @@ fn MusicManager__m_stop_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_END(MusicManager__uget_commonStrings(this))), jm_toString_1__hO__xSound(StringUtil__s_getInstance_0(), l_currentSongSound))), this, jgetf_END(MusicManager__uget_commonStrings(this)))
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), jgetf_END(MusicManager__uget_commonStrings(this))), jm_toString_1__hO__xSound(StringUtil__s_getInstance_0(), l_currentSongSound))), this, jgetf_END(MusicManager__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -383,26 +390,26 @@ _ = l_e
             mut l_resource := i64(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             _ = l_resource
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(MusicManager__uget_currentSongSound(this) != NoSound__s_getInstance_0())) {
                 l_resource = jm_getResource_0(MusicManager__uget_currentSongSound(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jr_concat(jgetf_EXCEPTION_LABEL(MusicManager__uget_commonStrings(this)), l_resource), this, jgetf_END(MusicManager__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass MusicManagerPlayerListener extends Object implements PlayerListener
@@ -443,6 +450,7 @@ fn MusicManagerPlayerListener__new_2(p_jouter: i64, p_musicManager: i64): i64 {
     return this
 }
 fn MusicManagerPlayerListener__m_playerUpdate_3__pOSO__xPlayer_String_Any(this: i64, p_player: i64, p_event: i64, p_eventData: i64): i64 {
+    jr_fenterP(0)
     mut l_player := i64(p_player)
     _ = l_player
     mut l_event := i64(p_event)
@@ -451,17 +459,17 @@ fn MusicManagerPlayerListener__m_playerUpdate_3__pOSO__xPlayer_String_Any(this: 
     _ = l_eventData
             PreLogUtil__s_put_3__hSOS(l_event, this, jgetf_PROCESS(jgetf_commonStrings(MusicManagerPlayerListener__uget_musicManager(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(jb(jt(jb(l_event == PlayerListener__sget_END_OF_MEDIA())) || jt(jb(l_event == PlayerListener__sget_STOPPED())))) || jt(jb(l_event == PlayerListener__sget_CLOSED())))) {
                 jm_reset_0(MusicManagerPlayerListener__uget_musicManager(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -19,11 +19,11 @@ let mut TrackballMotionGestureFactory__sinit: i64 = i64(0)
 let mut TrackballMotionGestureFactory__sv_instance: i64 = i64(0)
 fn TrackballMotionGestureFactory__sget_instance(): i64 {
     TrackballMotionGestureFactory__clinit()
-    return TrackballMotionGestureFactory__sv_instance
+    return jr_rd(TrackballMotionGestureFactory__sv_instance)
 }
 fn TrackballMotionGestureFactory__sset_instance(v: i64): i64 {
     TrackballMotionGestureFactory__clinit()
-    TrackballMotionGestureFactory__sv_instance = v
+    TrackballMotionGestureFactory__sv_instance = jr_rcswap(v, TrackballMotionGestureFactory__sv_instance)
     return v
 }
 fn TrackballMotionGestureFactory__clinit(): i64 {
@@ -32,24 +32,25 @@ fn TrackballMotionGestureFactory__clinit(): i64 {
     }
     TrackballMotionGestureFactory__sinit = 1
     Object__clinit()
-    TrackballMotionGestureFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    TrackballMotionGestureFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), TrackballMotionGestureFactory__sv_instance)
     return 0
 }
 fn TrackballMotionGestureFactory__initFields(this: i64): i64 {
     return 0
 }
 fn TrackballMotionGestureFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TrackballMotionGestureFactory__clinit()
         if jr_test(jb(TrackballMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             TrackballMotionGestureFactory__sset_instance(TrackballMotionGestureFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return TrackballMotionGestureFactory__sget_instance()
+        return jr_fret(TrackballMotionGestureFactory__sget_instance())
 }
 fn TrackballMotionGestureFactory__init_0(this: i64): i64 {
     Object__init_0(this)

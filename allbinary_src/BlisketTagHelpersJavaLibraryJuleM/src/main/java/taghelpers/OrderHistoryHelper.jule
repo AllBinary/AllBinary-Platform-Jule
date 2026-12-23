@@ -79,26 +79,28 @@ fn OrderHistoryHelper__new_2(p_propertiesHashMap: i64, p_pageContext: i64): i64 
     return this
 }
 fn OrderHistoryHelper__m_getFormData_0(this: i64): i64 {
+    jr_fenterP(0)
         OrderHistoryHelper__uset_id(this, jm_getParameter_1__hS(OrderHistoryHelper__uget_request(this), OrderData__sget_ID()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         OrderHistoryHelper__uset_groupId(this, jm_getParameter_1__hS(OrderHistoryHelper__uget_request(this), ShippingMethodData__sget_GROUP()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(OrderHistoryHelper__uget_newStatus(this) == 0)) {
             OrderHistoryHelper__uset_newStatus(this, jm_getParameter_1__hS(OrderHistoryHelper__uget_request(this), OrderHistoryData__sget_STATUS()))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderHistoryHelper__m_setOrderStatus_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jr_concat(jr_str("Status successfully set to: "), OrderHistoryHelper__uget_status(this)))
             _ = l_success
@@ -113,33 +115,33 @@ fn OrderHistoryHelper__m_setOrderStatus_0(this: i64): i64 {
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_CANCELLED()) == 0)) {
-                mut jret_N75978 := i64(jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Already Cancelled<br/>")))
+                mut jret_N75978 := i64(jr_concatF(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Already Cancelled<br/>"), 1, 0))
 _ = jret_N75978
 if (jexc != 0) {
     break
     }
-return jret_N75978
+return jr_fret(jret_N75978)
             } else if jr_test(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) == 0)) {
-                mut jret_N75934 := i64(jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Already Shipped. You can't cancel a shipped order.<br/>")))
+                mut jret_N75934 := i64(jr_concatF(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Already Shipped. You can't cancel a shipped order.<br/>"), 1, 0))
 _ = jret_N75934
 if (jexc != 0) {
     break
     }
-return jret_N75934
+return jr_fret(jret_N75934)
             } else if jr_test(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PREPROCESSING()) == 0)) {
-                mut jret_N75890 := i64(jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" has been cancelled.<br/>")))
+                mut jret_N75890 := i64(jr_concatF(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" has been cancelled.<br/>"), 1, 0))
 _ = jret_N75890
 if (jexc != 0) {
     break
     }
-return jret_N75890
+return jr_fret(jret_N75890)
             } else if jr_test(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PARTIALLYSHIPPED()) == 0)) {
-                mut jret_N75846 := i64(jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>")))
+                mut jret_N75846 := i64(jr_concatF(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"), 1, 0))
 _ = jret_N75846
 if (jexc != 0) {
     break
     }
-return jret_N75846
+return jr_fret(jret_N75846)
             } else if jr_test(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PROCESSING()) == 0)) {
                 mut l_orderHistoryEntityInterface := i64(OrderHistoryEntityFactory__s_getInstance_0())
                 _ = l_orderHistoryEntityInterface
@@ -150,12 +152,12 @@ return jret_N75846
                 if (jexc != 0) {
     break
     }
-                mut jret_N75802 := i64(jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" has been cancelled.<br/>")))
+                mut jret_N75802 := i64(jr_concatF(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" has been cancelled.<br/>"), 1, 0))
 _ = jret_N75802
 if (jexc != 0) {
     break
     }
-return jret_N75802
+return jr_fret(jret_N75802)
             }
             if (jexc != 0) {
     break
@@ -169,7 +171,7 @@ return jret_N75802
             if (jexc != 0) {
     break
     }
-            return jr_str("Error Setting Order Status")
+            return jr_fret(jr_str("Error Setting Order Status"))
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -180,17 +182,17 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil(this), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings(this)), this, jr_str("setOrderStatus()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br/>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br/>"), 1, 0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

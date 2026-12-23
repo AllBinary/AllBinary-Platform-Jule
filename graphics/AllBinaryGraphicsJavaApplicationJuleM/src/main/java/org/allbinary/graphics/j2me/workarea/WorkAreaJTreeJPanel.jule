@@ -76,40 +76,43 @@ fn WorkAreaJTreeJPanel__new_1(p_workAreaName: i64): i64 {
     return this
 }
 fn WorkAreaJTreeJPanel__m_add_1__pO__xMutableTreeNode(this: i64, p_treeNode: i64): i64 {
+    jr_fenterP(0)
     mut l_treeNode := i64(p_treeNode)
     _ = l_treeNode
         jm_add_1__hO__xMutableTreeNode(WorkAreaJTreeJPanel__uget_rootTreeNode(this), l_treeNode)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_updateTree_0(this: i64): i64 {
+    jr_fenterP(0)
         WorkAreaJTreeJPanel__uset_workAreaJTree(this, JTree__new_1(WorkAreaJTreeJPanel__uget_rootTreeNode(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_workAreaJTree(this), WorkAreaJTreeJPanel_1__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeAll_0(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this), WorkAreaJTreeJPanel__uget_workAreaJTree(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_getNode_1__pA__xTreePathA(this: i64, p_treePathArray: i64): i64 {
+    jr_fenter(0)
     mut l_treePathArray := i64(p_treePathArray)
     _ = l_treePathArray
         mut l_basicArrayList := i64(BasicArrayListD__new_0())
         _ = l_basicArrayList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_treePathArray != 0)) {
             {
@@ -132,40 +135,42 @@ _ = jfirst_N81857
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_basicArrayList
+        return jr_fret(l_basicArrayList)
 }
 fn WorkAreaJTreeJPanel__m_getNode_1__pO__xTreePath(this: i64, p_treePath: i64): i64 {
+    jr_fenter(0)
     mut l_treePath := i64(p_treePath)
     _ = l_treePath
         if jr_test(jb(l_treePath != 0)) {
             mut l_obj := i64(jm_getPath_0(l_treePath))
             _ = l_obj
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_obj != 0)) {
                 mut l_node := i64(jr_aget(l_obj, ji(jr_alen(l_obj) - 1)))
                 _ = l_node
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return l_node
+                return jr_fret(l_node)
             }
         }
-        return 0
+        return jr_fret(0)
 }
 fn WorkAreaJTreeJPanel__m_deselectAll_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_size := i64(jm_size_0(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(WorkAreaJTreeJPanel__uget_logUtil(this), jr_concat(jr_str("size: "), jr_strOfLong(l_size)), this, jr_str("deselectAll"))
+        jm_putF_3__hSOS(WorkAreaJTreeJPanel__uget_logUtil(this), jr_concatF(jr_str("size: "), jr_strOfLong(l_size), 0, 1), this, jr_str("deselectAll"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -192,131 +197,138 @@ _ = jfirst_N82425
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_clear_0(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO__xDefaultMutableTreeNode(this: i64, p_node: i64): i64 {
+    jr_fenterP(0)
     mut l_node := i64(p_node)
     _ = l_node
         jm_add_1__hO__xDefaultMutableTreeNode(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList(this), l_node)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_SELECT(), l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_removeGraphicItem_1__pO__xDefaultMutableTreeNode(this: i64, p_node: i64): i64 {
+    jr_fenterP(0)
     mut l_node := i64(p_node)
     _ = l_node
         MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DELETE(), l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_removeCanvas_1__pO__xDefaultMutableTreeNode(this: i64, p_node: i64): i64 {
+    jr_fenterP(0)
     mut l_node := i64(p_node)
     _ = l_node
         MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DELETE(), l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath(this: i64, p_treePath: i64): i64 {
+    jr_fenterP(0)
     mut l_treePath := i64(p_treePath)
     _ = l_treePath
         mut l_node := i64(jm_getNode_1__hO__xTreePath(this, l_treePath))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_node != 0)) {
             if jr_test(jb(jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel))) {
                 jm_removeCanvas_1__hO__xDefaultMutableTreeNode(this, l_node)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jexc == 0 {
                 jm_removeGraphicItem_1__hO__xDefaultMutableTreeNode(this, l_node)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         mut l_parent := i64(jm_getParent_0(l_node))
         _ = l_parent
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_remove_1__hO__xDefaultMutableTreeNode(l_parent, l_node)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_copy_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_treePath := i64(jm_getSelectionPath_0(WorkAreaJTreeJPanel__uget_workAreaJTree(this)))
         _ = l_treePath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_copy_1__hO__xTreePath(this, l_treePath)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_updateTree_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_expand_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_repaint_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath(this: i64, p_treePath: i64): i64 {
+    jr_fenterP(0)
     mut l_treePath := i64(p_treePath)
     _ = l_treePath
         mut l_node := i64(jm_getNode_1__hO__xTreePath(this, l_treePath))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_node != 0)) {
             if jr_test(jb(jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel))) {
                 MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DUPLICATE(), l_node)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jexc == 0 {
                 MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DUPLICATE(), l_node)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double(this: i64, p_treePath: i64, p_angle: i64): i64 {
+    jr_fenterP(0)
     mut l_treePath := i64(p_treePath)
     _ = l_treePath
     mut l_angle := i64(p_angle)
@@ -324,137 +336,142 @@ fn WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double(this: i64, p_treePath:
         mut l_node := i64(jm_getNode_1__hO__xTreePath(this, l_treePath))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_node != 0)) {
             if jr_test(jb(jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel))) {
                 MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_3(MyCanvasEventService__sget_ROTATE(), l_angle, l_node)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jexc == 0 {
                 MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_3(MyGraphicItemEventService__sget_ROTATE(), l_angle, l_node)))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_getRootTreeNode_0(this: i64): i64 {
-        return WorkAreaJTreeJPanel__uget_rootTreeNode(this)
+    jr_fenter(0)
+        return jr_fret(WorkAreaJTreeJPanel__uget_rootTreeNode(this))
 }
 fn WorkAreaJTreeJPanel__m_expand_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_expandRow_1__hI(WorkAreaJTreeJPanel__uget_workAreaJTree(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_expandRow_1__hI(WorkAreaJTreeJPanel__uget_workAreaJTree(this), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_expand_1__pO__xTreePath(this: i64, p_treePath: i64): i64 {
+    jr_fenterP(0)
     mut l_treePath := i64(p_treePath)
     _ = l_treePath
         jm_expandPath_1__hO__xTreePath(WorkAreaJTreeJPanel__uget_workAreaJTree(this), l_treePath)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_initComponents_0(this: i64): i64 {
+    jr_fenterP(0)
         WorkAreaJTreeJPanel__uset_itemJPopupMenu(this, JPopupMenu__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         WorkAreaJTreeJPanel__uset_deleteJMenuItem(this, JMenuItem__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         WorkAreaJTreeJPanel__uset_copyJMenuItem(this, JMenuItem__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         WorkAreaJTreeJPanel__uset_rotateJMenuItem(this, JMenuItem__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         WorkAreaJTreeJPanel__uset_itemJScrollPane1(this, JScrollPane__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         WorkAreaJTreeJPanel__uset_workAreaPropertiesJPanel(this, JPanel__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addPopupMenuListener_1__hO__xPopupMenuListener(WorkAreaJTreeJPanel__uget_itemJPopupMenu(this), WorkAreaJTreeJPanel_2__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setText_1__hS(WorkAreaJTreeJPanel__uget_deleteJMenuItem(this), jr_str("Delete"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_deleteJMenuItem(this), WorkAreaJTreeJPanel_3__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO(WorkAreaJTreeJPanel__uget_itemJPopupMenu(this), WorkAreaJTreeJPanel__uget_deleteJMenuItem(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setText_1__hS(WorkAreaJTreeJPanel__uget_copyJMenuItem(this), jr_str("Copy"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_copyJMenuItem(this), WorkAreaJTreeJPanel_4__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO(WorkAreaJTreeJPanel__uget_itemJPopupMenu(this), WorkAreaJTreeJPanel__uget_copyJMenuItem(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setText_1__hS(WorkAreaJTreeJPanel__uget_rotateJMenuItem(this), jr_str("Rotate 45*"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_rotateJMenuItem(this), WorkAreaJTreeJPanel_5__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO(WorkAreaJTreeJPanel__uget_itemJPopupMenu(this), WorkAreaJTreeJPanel__uget_rotateJMenuItem(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         WorkAreaJTreeJPanel__u_setLayout_1__hO__xGridLayout(this, GridLayout__new_2(1, 1))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this), WorkAreaJTreeJPanel_6__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setLayout_1__hO__xGridLayout(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this), GridLayout__new_2(1, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setViewportView_1__hO(WorkAreaJTreeJPanel__uget_itemJScrollPane1(this), WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         WorkAreaJTreeJPanel__u_add_1__hO(this, WorkAreaJTreeJPanel__uget_itemJScrollPane1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
         for {
@@ -487,15 +504,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(WorkAreaJTreeJPanel__uget_logUtil(this), jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings(this)), this, jr_str("rotateJMenuItemMousePressed"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
         for {
@@ -610,25 +628,28 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(WorkAreaJTreeJPanel__uget_logUtil(this), jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings(this)), this, jr_str("workAreaJTreeMousePressed"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeInvisible_1__pO__xPopupMenuEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeVisible_1__pO__xPopupMenuEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
         for {
@@ -644,15 +665,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(WorkAreaJTreeJPanel__uget_logUtil(this), jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings(this)), this, jr_str("copyJMenuItemMousePressed"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
         for {
@@ -708,18 +730,19 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(WorkAreaJTreeJPanel__uget_logUtil(this), jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings(this)), this, jr_str("deleteJMenuItemMousePressed"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel__m_workAreaPropertiesJPanelMousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass WorkAreaJTreeJPanel_1 extends MouseAdapter
@@ -746,13 +769,14 @@ fn WorkAreaJTreeJPanel_1__new_1(p_jouter: i64): i64 {
     return this
 }
 fn WorkAreaJTreeJPanel_1__m_mousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 WorkAreaJTreeJPanel_1__u_workAreaJTreeMousePressed_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass WorkAreaJTreeJPanel_2 extends PopupMenuListener
@@ -779,27 +803,30 @@ fn WorkAreaJTreeJPanel_2__new_1(p_jouter: i64): i64 {
     return this
 }
 fn WorkAreaJTreeJPanel_2__m_popupMenuCanceled_1__pO__xPopupMenuEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeInvisible_1__pO__xPopupMenuEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 WorkAreaJTreeJPanel_2__u_itemJPopupMenuPopupMenuWillBecomeInvisible_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeVisible_1__pO__xPopupMenuEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 WorkAreaJTreeJPanel_2__u_itemJPopupMenuPopupMenuWillBecomeVisible_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass WorkAreaJTreeJPanel_3 extends MouseAdapter
@@ -826,13 +853,14 @@ fn WorkAreaJTreeJPanel_3__new_1(p_jouter: i64): i64 {
     return this
 }
 fn WorkAreaJTreeJPanel_3__m_mousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 WorkAreaJTreeJPanel_3__u_deleteJMenuItemMousePressed_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass WorkAreaJTreeJPanel_4 extends MouseAdapter
@@ -859,13 +887,14 @@ fn WorkAreaJTreeJPanel_4__new_1(p_jouter: i64): i64 {
     return this
 }
 fn WorkAreaJTreeJPanel_4__m_mousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 WorkAreaJTreeJPanel_4__u_copyJMenuItemMousePressed_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass WorkAreaJTreeJPanel_5 extends MouseAdapter
@@ -892,13 +921,14 @@ fn WorkAreaJTreeJPanel_5__new_1(p_jouter: i64): i64 {
     return this
 }
 fn WorkAreaJTreeJPanel_5__m_mousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 WorkAreaJTreeJPanel_5__u_rotateJMenuItemMousePressed_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass WorkAreaJTreeJPanel_6 extends MouseAdapter
@@ -925,12 +955,13 @@ fn WorkAreaJTreeJPanel_6__new_1(p_jouter: i64): i64 {
     return this
 }
 fn WorkAreaJTreeJPanel_6__m_mousePressed_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 WorkAreaJTreeJPanel_6__u_workAreaPropertiesJPanelMousePressed_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

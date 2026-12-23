@@ -19,11 +19,11 @@ let mut TrueTypeFontUtil__sinit: i64 = i64(0)
 let mut TrueTypeFontUtil__sv_instance: i64 = i64(0)
 fn TrueTypeFontUtil__sget_instance(): i64 {
     TrueTypeFontUtil__clinit()
-    return TrueTypeFontUtil__sv_instance
+    return jr_rd(TrueTypeFontUtil__sv_instance)
 }
 fn TrueTypeFontUtil__sset_instance(v: i64): i64 {
     TrueTypeFontUtil__clinit()
-    TrueTypeFontUtil__sv_instance = v
+    TrueTypeFontUtil__sv_instance = jr_rcswap(v, TrueTypeFontUtil__sv_instance)
     return v
 }
 fn TrueTypeFontUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TrueTypeFontUtil__clinit(): i64 {
     }
     TrueTypeFontUtil__sinit = 1
     TrueTypeFontUtilBase__clinit()
-    TrueTypeFontUtil__sv_instance = TrueTypeFontUtil__new_0()
+    TrueTypeFontUtil__sv_instance = jr_rcswap(TrueTypeFontUtil__new_0(), TrueTypeFontUtil__sv_instance)
     return 0
 }
 fn TrueTypeFontUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn TrueTypeFontUtil__initFields(this: i64): i64 {
     return 0
 }
 fn TrueTypeFontUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TrueTypeFontUtil__clinit()
-        return TrueTypeFontUtil__sget_instance()
+        return jr_fret(TrueTypeFontUtil__sget_instance())
 }
 fn TrueTypeFontUtil__init_0(this: i64): i64 {
         TrueTypeFontUtilBase__init_1(this, 1)
@@ -65,24 +66,27 @@ fn TrueTypeFontUtil__new_0(): i64 {
     return this
 }
 fn TrueTypeFontUtil__m_getAsTextureSize_1__pI(this: i64, p_textureSize: i64): i64 {
+    jr_fenterP(0)
     mut l_textureSize := i64(p_textureSize)
     _ = l_textureSize
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TrueTypeFontUtil__m_getCellSize_1__pI(this: i64, p_cellSize: i64): i64 {
+    jr_fenterP(0)
     mut l_cellSize := i64(p_cellSize)
     _ = l_cellSize
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor(this: i64, p_filename: i64, p_fontSize: i64, p_cellSize: i64, p_basicColor: i64): i64 {
+    jr_fenter(0)
     mut l_filename := i64(p_filename)
     _ = l_filename
     mut l_fontSize := i64(p_fontSize)
@@ -93,14 +97,16 @@ fn TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor(this: 
     _ = l_basicColor
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TrueTypeFontUtil__m_saveFontAtlasAsFile_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor(this: i64, p_gl: i64, p_filename: i64, p_cellSize: i64, p_basicColor: i64): i64 {
+    jr_fenter(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_filename := i64(p_filename)
@@ -111,19 +117,20 @@ fn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor(thi
     _ = l_basicColor
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TrueTypeFontUtil__m_getFontWidths_2__pSI(this: i64, p_filename: i64, p_fontSize: i64): i64 {
+    jr_fenter(0)
     mut l_filename := i64(p_filename)
     _ = l_filename
     mut l_fontSize := i64(p_fontSize)
     _ = l_fontSize
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

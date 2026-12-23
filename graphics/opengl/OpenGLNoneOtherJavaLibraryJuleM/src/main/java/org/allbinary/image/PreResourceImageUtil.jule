@@ -18,11 +18,11 @@ let mut PreResourceImageUtil__sinit: i64 = i64(0)
 let mut PreResourceImageUtil__sv_instance: i64 = i64(0)
 fn PreResourceImageUtil__sget_instance(): i64 {
     PreResourceImageUtil__clinit()
-    return PreResourceImageUtil__sv_instance
+    return jr_rd(PreResourceImageUtil__sv_instance)
 }
 fn PreResourceImageUtil__sset_instance(v: i64): i64 {
     PreResourceImageUtil__clinit()
-    PreResourceImageUtil__sv_instance = v
+    PreResourceImageUtil__sv_instance = jr_rcswap(v, PreResourceImageUtil__sv_instance)
     return v
 }
 fn PreResourceImageUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PreResourceImageUtil__clinit(): i64 {
     }
     PreResourceImageUtil__sinit = 1
     Object__clinit()
-    PreResourceImageUtil__sv_instance = PreResourceImageUtil__new_0()
+    PreResourceImageUtil__sv_instance = jr_rcswap(PreResourceImageUtil__new_0(), PreResourceImageUtil__sv_instance)
     return 0
 }
 fn PreResourceImageUtil__initFields(this: i64): i64 {
@@ -55,26 +55,30 @@ fn PreResourceImageUtil__new_0(): i64 {
     return this
 }
 fn PreResourceImageUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PreResourceImageUtil__clinit()
-        return PreResourceImageUtil__sget_instance()
+        return jr_fret(PreResourceImageUtil__sget_instance())
 }
 fn PreResourceImageUtil__m_encapsulate_1__pO__xImage(this: i64, p_image: i64): i64 {
+    jr_fenter(0)
     mut l_image := i64(p_image)
     _ = l_image
-        return l_image
+        return jr_fret(l_image)
 }
 fn PreResourceImageUtil__m_updateGL_2__pOO__xGL_Image(this: i64, p_gl: i64, p_image: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_image := i64(p_image)
     _ = l_image
-    return 0
+    return jr_fretP(0)
 }
 fn PreResourceImageUtil__m_update_2__pOO__xGraphics_Image(this: i64, p_graphics: i64, p_image: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_image := i64(p_image)
     _ = l_image
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,11 +18,11 @@ let mut StatePaintableFactory__sinit: i64 = i64(0)
 let mut StatePaintableFactory__sv_instance: i64 = i64(0)
 fn StatePaintableFactory__sget_instance(): i64 {
     StatePaintableFactory__clinit()
-    return StatePaintableFactory__sv_instance
+    return jr_rd(StatePaintableFactory__sv_instance)
 }
 fn StatePaintableFactory__sset_instance(v: i64): i64 {
     StatePaintableFactory__clinit()
-    StatePaintableFactory__sv_instance = v
+    StatePaintableFactory__sv_instance = jr_rcswap(v, StatePaintableFactory__sv_instance)
     return v
 }
 fn StatePaintableFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn StatePaintableFactory__clinit(): i64 {
     }
     StatePaintableFactory__sinit = 1
     Object__clinit()
-    StatePaintableFactory__sv_instance = StatePaintable__new_0()
+    StatePaintableFactory__sv_instance = jr_rcswap(StatePaintable__new_0(), StatePaintableFactory__sv_instance)
     return 0
 }
 fn StatePaintableFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn StatePaintableFactory__new_0(): i64 {
     return this
 }
 fn StatePaintableFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StatePaintableFactory__clinit()
-        return StatePaintableFactory__sget_instance()
+        return jr_fret(StatePaintableFactory__sget_instance())
 }
 

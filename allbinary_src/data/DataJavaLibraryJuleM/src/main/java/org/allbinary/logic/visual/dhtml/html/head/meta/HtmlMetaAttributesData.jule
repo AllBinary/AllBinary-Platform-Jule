@@ -19,11 +19,11 @@ let mut HtmlMetaAttributesData__sinit: i64 = i64(0)
 let mut HtmlMetaAttributesData__sv_instance: i64 = i64(0)
 fn HtmlMetaAttributesData__sget_instance(): i64 {
     HtmlMetaAttributesData__clinit()
-    return HtmlMetaAttributesData__sv_instance
+    return jr_rd(HtmlMetaAttributesData__sv_instance)
 }
 fn HtmlMetaAttributesData__sset_instance(v: i64): i64 {
     HtmlMetaAttributesData__clinit()
-    HtmlMetaAttributesData__sv_instance = v
+    HtmlMetaAttributesData__sv_instance = jr_rcswap(v, HtmlMetaAttributesData__sv_instance)
     return v
 }
 fn HtmlMetaAttributesData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HtmlMetaAttributesData__clinit(): i64 {
     }
     HtmlMetaAttributesData__sinit = 1
     Object__clinit()
-    HtmlMetaAttributesData__sv_instance = HtmlMetaAttributesData__new_0()
+    HtmlMetaAttributesData__sv_instance = jr_rcswap(HtmlMetaAttributesData__new_0(), HtmlMetaAttributesData__sv_instance)
     return 0
 }
 fn HtmlMetaAttributesData__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn HtmlMetaAttributesData__initFields(this: i64): i64 {
     return 0
 }
 fn HtmlMetaAttributesData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HtmlMetaAttributesData__clinit()
-        return HtmlMetaAttributesData__sget_instance()
+        return jr_fret(HtmlMetaAttributesData__sget_instance())
 }
 fn HtmlMetaAttributesData__init_0(this: i64): i64 {
     Object__init_0(this)

@@ -44,17 +44,18 @@ fn GameInputMotionEventProcessorFactory__new_0(): i64 {
     return this
 }
 fn GameInputMotionEventProcessorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameInputMotionEventProcessorFactory__clinit()
         mut l_SDK_VERSION := i64(jm_getVersion_0(AndroidInfoFactory__s_getInstance_0()))
         _ = l_SDK_VERSION
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_SDK_VERSION <= 4)) {
-            return GameInputMotionEventProcessorAPI1__s_getInstance_0()
+            return jr_fret(GameInputMotionEventProcessorAPI1__s_getInstance_0())
         } else {
-            return GameInputMotionEventProcessorAPI5__s_getInstance_0()
+            return jr_fret(GameInputMotionEventProcessorAPI5__s_getInstance_0())
         }
-    return 0
+    return jr_fret(0)
 }
 

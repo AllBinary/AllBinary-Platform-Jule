@@ -19,31 +19,31 @@ let mut WorkAreaDom__sinit: i64 = i64(0)
 let mut WorkAreaDom__sv_WORKAREA: i64 = i64(0)
 fn WorkAreaDom__sget_WORKAREA(): i64 {
     WorkAreaDom__clinit()
-    return WorkAreaDom__sv_WORKAREA
+    return jr_rd(WorkAreaDom__sv_WORKAREA)
 }
 fn WorkAreaDom__sset_WORKAREA(v: i64): i64 {
     WorkAreaDom__clinit()
-    WorkAreaDom__sv_WORKAREA = v
+    WorkAreaDom__sv_WORKAREA = jr_rcswap(v, WorkAreaDom__sv_WORKAREA)
     return v
 }
 let mut WorkAreaDom__sv_NAME: i64 = i64(0)
 fn WorkAreaDom__sget_NAME(): i64 {
     WorkAreaDom__clinit()
-    return WorkAreaDom__sv_NAME
+    return jr_rd(WorkAreaDom__sv_NAME)
 }
 fn WorkAreaDom__sset_NAME(v: i64): i64 {
     WorkAreaDom__clinit()
-    WorkAreaDom__sv_NAME = v
+    WorkAreaDom__sv_NAME = jr_rcswap(v, WorkAreaDom__sv_NAME)
     return v
 }
 let mut WorkAreaDom__sv_FRAMES: i64 = i64(0)
 fn WorkAreaDom__sget_FRAMES(): i64 {
     WorkAreaDom__clinit()
-    return WorkAreaDom__sv_FRAMES
+    return jr_rd(WorkAreaDom__sv_FRAMES)
 }
 fn WorkAreaDom__sset_FRAMES(v: i64): i64 {
     WorkAreaDom__clinit()
-    WorkAreaDom__sv_FRAMES = v
+    WorkAreaDom__sv_FRAMES = jr_rcswap(v, WorkAreaDom__sv_FRAMES)
     return v
 }
 fn WorkAreaDom__clinit(): i64 {
@@ -52,9 +52,9 @@ fn WorkAreaDom__clinit(): i64 {
     }
     WorkAreaDom__sinit = 1
     Object__clinit()
-    WorkAreaDom__sv_WORKAREA = jr_str("workArea")
-    WorkAreaDom__sv_NAME = jr_str("name")
-    WorkAreaDom__sv_FRAMES = jr_str("frames")
+    WorkAreaDom__sv_WORKAREA = jr_rcswap(jr_str("workArea"), WorkAreaDom__sv_WORKAREA)
+    WorkAreaDom__sv_NAME = jr_rcswap(jr_str("name"), WorkAreaDom__sv_NAME)
+    WorkAreaDom__sv_FRAMES = jr_rcswap(jr_str("frames"), WorkAreaDom__sv_FRAMES)
     return 0
 }
 fn WorkAreaDom__initFields(this: i64): i64 {
@@ -100,7 +100,7 @@ fn WorkAreaDom__init_1(this: i64, p_document: i64): i64 {
     return 0
     }
             } else {
-                jthrow(Exception__new_1(jr_concat(jr_str("Wrong Number of WorkAreas: "), jr_strOfLong(l_numberOfworkAreas))))
+                jthrow(Exception__new_1(jr_concatF(jr_str("Wrong Number of WorkAreas: "), jr_strOfLong(l_numberOfworkAreas), 0, 1)))
                 if (jexc != 0) {
     return 0
     }
@@ -128,9 +128,11 @@ fn WorkAreaDom__new_1(p_document: i64): i64 {
     return this
 }
 fn WorkAreaDom__m_getName_0(this: i64): i64 {
-        return WorkAreaDom__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(WorkAreaDom__uget_name(this))
 }
 fn WorkAreaDom__m_getCanvasNodes_0(this: i64): i64 {
-        return WorkAreaDom__uget_canvasNodeList(this)
+    jr_fenter(0)
+        return jr_fret(WorkAreaDom__uget_canvasNodeList(this))
 }
 

@@ -18,21 +18,21 @@ let mut CustomLoaderHelperFactory__sinit: i64 = i64(0)
 let mut CustomLoaderHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn CustomLoaderHelperFactory__sget_CLASSNAME(): i64 {
     CustomLoaderHelperFactory__clinit()
-    return CustomLoaderHelperFactory__sv_CLASSNAME
+    return jr_rd(CustomLoaderHelperFactory__sv_CLASSNAME)
 }
 fn CustomLoaderHelperFactory__sset_CLASSNAME(v: i64): i64 {
     CustomLoaderHelperFactory__clinit()
-    CustomLoaderHelperFactory__sv_CLASSNAME = v
+    CustomLoaderHelperFactory__sv_CLASSNAME = jr_rcswap(v, CustomLoaderHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut CustomLoaderHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn CustomLoaderHelperFactory__sget_FACTORYNAME(): i64 {
     CustomLoaderHelperFactory__clinit()
-    return CustomLoaderHelperFactory__sv_FACTORYNAME
+    return jr_rd(CustomLoaderHelperFactory__sv_FACTORYNAME)
 }
 fn CustomLoaderHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     CustomLoaderHelperFactory__clinit()
-    CustomLoaderHelperFactory__sv_FACTORYNAME = v
+    CustomLoaderHelperFactory__sv_FACTORYNAME = jr_rcswap(v, CustomLoaderHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn CustomLoaderHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn CustomLoaderHelperFactory__clinit(): i64 {
     }
     CustomLoaderHelperFactory__sinit = 1
     Object__clinit()
-    CustomLoaderHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.CustomLoaderHelper")
-    CustomLoaderHelperFactory__sv_FACTORYNAME = jr_str("CustomLoaderHelperFactory")
+    CustomLoaderHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.CustomLoaderHelper"), CustomLoaderHelperFactory__sv_CLASSNAME)
+    CustomLoaderHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("CustomLoaderHelperFactory"), CustomLoaderHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn CustomLoaderHelperFactory__initFields(this: i64): i64 {
@@ -67,6 +67,7 @@ fn CustomLoaderHelperFactory__new_0(): i64 {
     return this
 }
 fn CustomLoaderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
@@ -74,13 +75,14 @@ fn CustomLoaderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i
         mut l_abeClientInformation := i64(ServiceClientInformationInterfaceFactory__s_getInstance_0())
         _ = l_abeClientInformation
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return HelperFactory__s_getInstance_5__hOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext(l_abeClientInformation, CustomLoaderHelperFactory__uget_FACTORYNAME(this), CustomLoaderHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_5__hOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext(l_abeClientInformation, CustomLoaderHelperFactory__uget_FACTORYNAME(this), CustomLoaderHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 fn CustomLoaderHelperFactory__m_getInstance_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
-        return HelperFactory__s_getInstance_3__hOSS__xAbeClientInformationInterface_String_String(l_abeClientInformation, CustomLoaderHelperFactory__uget_FACTORYNAME(this), CustomLoaderHelperFactory__sget_CLASSNAME())
+        return jr_fret(HelperFactory__s_getInstance_3__hOSS__xAbeClientInformationInterface_String_String(l_abeClientInformation, CustomLoaderHelperFactory__uget_FACTORYNAME(this), CustomLoaderHelperFactory__sget_CLASSNAME()))
 }
 

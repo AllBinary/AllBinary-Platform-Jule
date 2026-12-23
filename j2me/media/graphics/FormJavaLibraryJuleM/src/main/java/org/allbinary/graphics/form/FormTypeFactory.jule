@@ -19,11 +19,11 @@ let mut FormTypeFactory__sinit: i64 = i64(0)
 let mut FormTypeFactory__sv_instance: i64 = i64(0)
 fn FormTypeFactory__sget_instance(): i64 {
     FormTypeFactory__clinit()
-    return FormTypeFactory__sv_instance
+    return jr_rd(FormTypeFactory__sv_instance)
 }
 fn FormTypeFactory__sset_instance(v: i64): i64 {
     FormTypeFactory__clinit()
-    FormTypeFactory__sv_instance = v
+    FormTypeFactory__sv_instance = jr_rcswap(v, FormTypeFactory__sv_instance)
     return v
 }
 fn FormTypeFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn FormTypeFactory__clinit(): i64 {
     }
     FormTypeFactory__sinit = 1
     Object__clinit()
-    FormTypeFactory__sv_instance = FormTypeFactory__new_0()
+    FormTypeFactory__sv_instance = jr_rcswap(FormTypeFactory__new_0(), FormTypeFactory__sv_instance)
     return 0
 }
 fn FormTypeFactory__initFields(this: i64): i64 {
@@ -76,14 +76,16 @@ fn FormTypeFactory__new_0(): i64 {
     return this
 }
 fn FormTypeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FormTypeFactory__clinit()
-        return FormTypeFactory__sget_instance()
+        return jr_fret(FormTypeFactory__sget_instance())
 }
 fn FormTypeFactory__m_getFormType_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
         _ = l_displayInfo
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_formType := i64(0)
         _ = l_formType
@@ -93,8 +95,8 @@ fn FormTypeFactory__m_getFormType_0(this: i64): i64 {
             l_formType = FormTypeFactory__uget_HORIZONTAL_FORM(this)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_formType
+        return jr_fret(l_formType)
 }
 

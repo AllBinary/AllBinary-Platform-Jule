@@ -19,11 +19,11 @@ let mut SystemProperties__sinit: i64 = i64(0)
 let mut SystemProperties__sv_instance: i64 = i64(0)
 fn SystemProperties__sget_instance(): i64 {
     SystemProperties__clinit()
-    return SystemProperties__sv_instance
+    return jr_rd(SystemProperties__sv_instance)
 }
 fn SystemProperties__sset_instance(v: i64): i64 {
     SystemProperties__clinit()
-    SystemProperties__sv_instance = v
+    SystemProperties__sv_instance = jr_rcswap(v, SystemProperties__sv_instance)
     return v
 }
 fn SystemProperties__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SystemProperties__clinit(): i64 {
     }
     SystemProperties__sinit = 1
     Object__clinit()
-    SystemProperties__sv_instance = SystemProperties__new_0()
+    SystemProperties__sv_instance = jr_rcswap(SystemProperties__new_0(), SystemProperties__sv_instance)
     return 0
 }
 fn SystemProperties__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn SystemProperties__initFields(this: i64): i64 {
     return 0
 }
 fn SystemProperties__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SystemProperties__clinit()
-        return SystemProperties__sget_instance()
+        return jr_fret(SystemProperties__sget_instance())
 }
 fn SystemProperties__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -73,19 +74,23 @@ fn SystemProperties__new_0(): i64 {
     return this
 }
 fn SystemProperties__m_getName_0(this: i64): i64 {
-        return SystemProperties__uget_OS_NAME(this)
+    jr_fenter(0)
+        return jr_fret(SystemProperties__uget_OS_NAME(this))
 }
 fn SystemProperties__m_getArch_0(this: i64): i64 {
-        return SystemProperties__uget_OS_ARCH(this)
+    jr_fenter(0)
+        return jr_fret(SystemProperties__uget_OS_ARCH(this))
 }
 fn SystemProperties__m_getVersion_0(this: i64): i64 {
-        return SystemProperties__uget_OS_VERSION(this)
+    jr_fenter(0)
+        return jr_fret(SystemProperties__uget_OS_VERSION(this))
 }
 fn SystemProperties__m_getUserHomePath_0(this: i64): i64 {
+    jr_fenter(0)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

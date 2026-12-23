@@ -3,6 +3,7 @@
 
 // jclass StringMaker extends Object
 // jfield StringMaker charArray currentLength
+// jprim StringMaker currentLength
 let mut StringMaker__sinit: i64 = i64(0)
 fn StringMaker__clinit(): i64 {
     if (StringMaker__sinit != 0) {
@@ -21,7 +22,7 @@ fn StringMaker__init_0(this: i64): i64 {
         return 0
     }
     StringMaker__initFields(this)
-        StringMaker__uset_charArray(this, jr_newArray(20))
+        StringMaker__uset_charArray(this, jr_newArrayP(20))
         if (jexc != 0) {
     return 0
     }
@@ -38,38 +39,41 @@ fn StringMaker__new_0(): i64 {
     return this
 }
 fn StringMaker__m_append_1__pS(this: i64, p_string: i64): i64 {
+    jr_fenter(0)
     mut l_string := i64(p_string)
     _ = l_string
         mut l_stringLength := i64(jm_length_0(l_string))
         _ = l_stringLength
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + l_stringLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getChars_4__hIIAI(l_string, 0, l_stringLength, StringMaker__uget_charArray(this), StringMaker__uget_currentLength(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + l_stringLength))
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendchar_1__pC(this: i64, p_c: i64): i64 {
+    jr_fenter(0)
     mut l_c := i64(p_c)
     _ = l_c
         jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), l_c)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendCharArray_3__pAII__xcharA_int_int(this: i64, p_charArray: i64, p_start: i64, p_end: i64): i64 {
+    jr_fenter(0)
     mut l_charArray := i64(p_charArray)
     _ = l_charArray
     mut l_start := i64(p_start)
@@ -78,7 +82,7 @@ fn StringMaker__m_appendCharArray_3__pAII__xcharA_int_int(this: i64, p_charArray
     _ = l_end
         jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + (ji(l_end - l_start))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(l_start)
@@ -100,108 +104,115 @@ _ = jfirst_N67484
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendbyte_1__pI(this: i64, p_b: i64): i64 {
+    jr_fenter(0)
     mut l_b := i64(p_b)
     _ = l_b
         jm_append_1__hS(this, jr_strOfLong(l_b))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendshort_1__pI(this: i64, p_b: i64): i64 {
+    jr_fenter(0)
     mut l_b := i64(p_b)
     _ = l_b
         jm_append_1__hS(this, jr_strOfLong(l_b))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendint_1__pI(this: i64, p_i: i64): i64 {
+    jr_fenter(0)
     mut l_i := i64(p_i)
     _ = l_i
         jm_append_1__hS(this, jr_strOfLong(l_i))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendlong_1__pL(this: i64, p_l: i64): i64 {
+    jr_fenter(0)
     mut l_l := i64(p_l)
     _ = l_l
         jm_append_1__hS(this, jr_strOfLong(l_l))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendfloat_1__pD(this: i64, p_f: i64): i64 {
+    jr_fenter(0)
     mut l_f := i64(p_f)
     _ = l_f
         jm_append_1__hS(this, jr_strOfFloat(l_f))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendboolean_1__pZ(this: i64, p_bool: i64): i64 {
+    jr_fenter(0)
     mut l_bool := i64(p_bool)
     _ = l_bool
         if jr_test(l_bool) {
             jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + 4))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 116)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 114)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 117)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 101)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + 5))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 102)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 97)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 108)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 115)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 101)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_ensureCapacity_1__pI(this: i64, p_minSize: i64): i64 {
+    jr_fenterP(0)
     mut l_minSize := i64(p_minSize)
     _ = l_minSize
         mut l_oldCapacity := i64(jr_alen(StringMaker__uget_charArray(this)))
@@ -212,43 +223,47 @@ fn StringMaker__m_ensureCapacity_1__pI(this: i64, p_minSize: i64): i64 {
             if jr_test(jb(l_newCapacity < l_minSize)) {
                 l_newCapacity = l_minSize
             }
-            mut l_copy := i64(jr_newArray(l_newCapacity))
+            mut l_copy := i64(jr_newArrayP(l_newCapacity))
             _ = l_copy
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_min := i64(jm_min_2__hII(this, jr_alen(StringMaker__uget_charArray(this)), l_newCapacity))
             _ = l_min
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jr_arraycopy(StringMaker__uget_charArray(this), 0, l_copy, 0, l_min)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             StringMaker__uset_charArray(this, l_copy)
         }
-    return 0
+    return jr_fretP(0)
 }
 fn StringMaker__m_min_2__pII(this: i64, p_value: i64, p_value2: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
     mut l_value2 := i64(p_value2)
     _ = l_value2
-        return fn(): i64 { if jr_test((jb(l_value <= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
+        return jr_fretP(fn(): i64 { if jr_test((jb(l_value <= l_value2))) { return i64(l_value) }; return i64(l_value2) }())
 }
 fn StringMaker__m_delete_2__pII(this: i64, p_start: i64, p_end: i64): i64 {
+    jr_fenter(0)
     mut l_start := i64(p_start)
     _ = l_start
     mut l_end := i64(p_end)
     _ = l_end
         StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) - (ji(l_end - l_start))))
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_length_0(this: i64): i64 {
-        return StringMaker__uget_currentLength(this)
+    jr_fenterP(0)
+        return jr_fretP(StringMaker__uget_currentLength(this))
 }
 fn StringMaker__m_toString_0(this: i64): i64 {
-        return jr_newString3(StringMaker__uget_charArray(this), 0, StringMaker__uget_currentLength(this))
+    jr_fenter(0)
+        return jr_fret(jr_newString3(StringMaker__uget_charArray(this), 0, StringMaker__uget_currentLength(this)))
 }
 

@@ -19,11 +19,11 @@ let mut GeographicMapDirectionUtil__sinit: i64 = i64(0)
 let mut GeographicMapDirectionUtil__sv_instance: i64 = i64(0)
 fn GeographicMapDirectionUtil__sget_instance(): i64 {
     GeographicMapDirectionUtil__clinit()
-    return GeographicMapDirectionUtil__sv_instance
+    return jr_rd(GeographicMapDirectionUtil__sv_instance)
 }
 fn GeographicMapDirectionUtil__sset_instance(v: i64): i64 {
     GeographicMapDirectionUtil__clinit()
-    GeographicMapDirectionUtil__sv_instance = v
+    GeographicMapDirectionUtil__sv_instance = jr_rcswap(v, GeographicMapDirectionUtil__sv_instance)
     return v
 }
 fn GeographicMapDirectionUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GeographicMapDirectionUtil__clinit(): i64 {
     }
     GeographicMapDirectionUtil__sinit = 1
     Object__clinit()
-    GeographicMapDirectionUtil__sv_instance = GeographicMapDirectionUtil__new_0()
+    GeographicMapDirectionUtil__sv_instance = jr_rcswap(GeographicMapDirectionUtil__new_0(), GeographicMapDirectionUtil__sv_instance)
     return 0
 }
 fn GeographicMapDirectionUtil__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn GeographicMapDirectionUtil__initFields(this: i64): i64 {
     return 0
 }
 fn GeographicMapDirectionUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GeographicMapDirectionUtil__clinit()
-        return GeographicMapDirectionUtil__sget_instance()
+        return jr_fret(GeographicMapDirectionUtil__sget_instance())
 }
 fn GeographicMapDirectionUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -73,6 +74,7 @@ fn GeographicMapDirectionUtil__new_0(): i64 {
     return this
 }
 fn GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition(this: i64, p_fromGeographicMapCellPosition: i64, p_toGeographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_fromGeographicMapCellPosition := i64(p_fromGeographicMapCellPosition)
     _ = l_fromGeographicMapCellPosition
     mut l_toGeographicMapCellPosition := i64(p_toGeographicMapCellPosition)
@@ -80,47 +82,48 @@ fn GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosit
         mut l_fromColumn := i64(jm_getColumn_0(l_fromGeographicMapCellPosition))
         _ = l_fromColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_fromRow := i64(jm_getRow_0(l_fromGeographicMapCellPosition))
         _ = l_fromRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_goColumn := i64(jm_getColumn_0(l_toGeographicMapCellPosition))
         _ = l_goColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_goRow := i64(jm_getRow_0(l_toGeographicMapCellPosition))
         _ = l_goRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_directionFactory := i64(DirectionFactory__s_getInstance_0())
         _ = l_directionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(ji(l_fromColumn - 1) == l_goColumn)) {
-            return jgetf_LEFT(l_directionFactory)
+            return jr_fret(jgetf_LEFT(l_directionFactory))
         } else if jr_test(jb(ji(l_fromColumn + 1) == l_goColumn)) {
-            return jgetf_RIGHT(l_directionFactory)
+            return jr_fret(jgetf_RIGHT(l_directionFactory))
         } else if jr_test(jb(ji(l_fromRow - 1) == l_goRow)) {
-            return jgetf_UP(l_directionFactory)
+            return jr_fret(jgetf_UP(l_directionFactory))
         } else if jr_test(jb(ji(l_fromRow + 1) == l_goRow)) {
-            return jgetf_DOWN(l_directionFactory)
+            return jr_fret(jgetf_DOWN(l_directionFactory))
         } else if jr_test(jb(l_fromGeographicMapCellPosition == l_toGeographicMapCellPosition)) {
-            return jgetf_NO_DIRECTION(l_directionFactory)
+            return jr_fret(jgetf_NO_DIRECTION(l_directionFactory))
         } else if jr_test(jb(jt(jb(l_fromRow == l_goRow)) && jt(jb(l_fromColumn == l_goColumn)))) {
             jthrow(Exception__new_1(GeographicMapDirectionUtil__uget_MESSAGE(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jgetf_NOT_BORDERED_WITH(l_directionFactory)
+        return jr_fret(jgetf_NOT_BORDERED_WITH(l_directionFactory))
 }
 fn GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition(this: i64, p_fromGeographicMapCellPosition: i64, p_toGeographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_fromGeographicMapCellPosition := i64(p_fromGeographicMapCellPosition)
     _ = l_fromGeographicMapCellPosition
     mut l_toGeographicMapCellPosition := i64(p_toGeographicMapCellPosition)
@@ -128,63 +131,64 @@ fn GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCell
         mut l_fromColumn := i64(jm_getColumn_0(l_fromGeographicMapCellPosition))
         _ = l_fromColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_fromRow := i64(jm_getRow_0(l_fromGeographicMapCellPosition))
         _ = l_fromRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_goColumn := i64(jm_getColumn_0(l_toGeographicMapCellPosition))
         _ = l_goColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_goRow := i64(jm_getRow_0(l_toGeographicMapCellPosition))
         _ = l_goRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_directionFactory := i64(DirectionFactory__s_getInstance_0())
         _ = l_directionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_fromRow == l_goRow)) {
             if jr_test(jb(ji(l_fromColumn - 1) == l_goColumn)) {
-                return jgetf_LEFT(l_directionFactory)
+                return jr_fret(jgetf_LEFT(l_directionFactory))
             } else if jr_test(jb(ji(l_fromColumn + 1) == l_goColumn)) {
-                return jgetf_RIGHT(l_directionFactory)
+                return jr_fret(jgetf_RIGHT(l_directionFactory))
             }
         } else if jr_test(jb(ji(l_fromRow - 1) == l_goRow)) {
             if jr_test(jb(l_fromColumn == l_goColumn)) {
-                return jgetf_UP(l_directionFactory)
+                return jr_fret(jgetf_UP(l_directionFactory))
             }
             if jr_test(jb(ji(l_fromColumn - 1) == l_goColumn)) {
-                return jgetf_UP_LEFT(l_directionFactory)
+                return jr_fret(jgetf_UP_LEFT(l_directionFactory))
             } else if jr_test(jb(ji(l_fromColumn + 1) == l_goColumn)) {
-                return jgetf_UP_RIGHT(l_directionFactory)
+                return jr_fret(jgetf_UP_RIGHT(l_directionFactory))
             }
         } else if jr_test(jb(ji(l_fromRow + 1) == l_goRow)) {
             if jr_test(jb(l_fromColumn == l_goColumn)) {
-                return jgetf_DOWN(l_directionFactory)
+                return jr_fret(jgetf_DOWN(l_directionFactory))
             }
             if jr_test(jb(ji(l_fromColumn - 1) == l_goColumn)) {
-                return jgetf_DOWN_LEFT(l_directionFactory)
+                return jr_fret(jgetf_DOWN_LEFT(l_directionFactory))
             } else if jr_test(jb(ji(l_fromColumn + 1) == l_goColumn)) {
-                return jgetf_DOWN_RIGHT(l_directionFactory)
+                return jr_fret(jgetf_DOWN_RIGHT(l_directionFactory))
             }
         } else if jr_test(jb(l_fromGeographicMapCellPosition == l_toGeographicMapCellPosition)) {
-            return jgetf_NO_DIRECTION(l_directionFactory)
+            return jr_fret(jgetf_NO_DIRECTION(l_directionFactory))
         } else if jr_test(jb(jt(jb(l_fromRow == l_goRow)) && jt(jb(l_fromColumn == l_goColumn)))) {
             jthrow(Exception__new_1(GeographicMapDirectionUtil__uget_MESSAGE(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jgetf_NOT_BORDERED_WITH(l_directionFactory)
+        return jr_fret(jgetf_NOT_BORDERED_WITH(l_directionFactory))
 }
 fn GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition(this: i64, p_fromGeographicMapCellPosition: i64, p_toGeographicMapCellPosition: i64): i64 {
+    jr_fenter(1)
     mut l_fromGeographicMapCellPosition := i64(p_fromGeographicMapCellPosition)
     _ = l_fromGeographicMapCellPosition
     mut l_toGeographicMapCellPosition := i64(p_toGeographicMapCellPosition)
@@ -192,58 +196,59 @@ fn GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__p
         mut l_fromColumn := i64(jm_getColumn_0(l_fromGeographicMapCellPosition))
         _ = l_fromColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_fromRow := i64(jm_getRow_0(l_fromGeographicMapCellPosition))
         _ = l_fromRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_goColumn := i64(jm_getColumn_0(l_toGeographicMapCellPosition))
         _ = l_goColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_goRow := i64(jm_getRow_0(l_toGeographicMapCellPosition))
         _ = l_goRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_directionFactory := i64(DirectionFactory__s_getInstance_0())
         _ = l_directionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_fromColumn > l_goColumn)) {
-            return jgetf_LEFT(l_directionFactory)
+            return jr_fret(jgetf_LEFT(l_directionFactory))
         } else if jr_test(jb(l_fromColumn < l_goColumn)) {
-            return jgetf_RIGHT(l_directionFactory)
+            return jr_fret(jgetf_RIGHT(l_directionFactory))
         } else if jr_test(jb(l_fromRow > l_goRow)) {
-            return jgetf_UP(l_directionFactory)
+            return jr_fret(jgetf_UP(l_directionFactory))
         } else if jr_test(jb(l_fromRow < l_goRow)) {
-            return jgetf_DOWN(l_directionFactory)
+            return jr_fret(jgetf_DOWN(l_directionFactory))
         }
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_string := i64(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition(l_fromGeographicMapCellPosition)), jr_str(" == ")), CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition(l_toGeographicMapCellPosition))))
         _ = l_string
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str("Error: ")), l_string))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition(this: i64, p_fromGeographicMapCellPosition: i64, p_toGeographicMapCellPosition: i64): i64 {
+    jr_fenter(1)
     mut l_fromGeographicMapCellPosition := i64(p_fromGeographicMapCellPosition)
     _ = l_fromGeographicMapCellPosition
     mut l_toGeographicMapCellPosition := i64(p_toGeographicMapCellPosition)
@@ -251,78 +256,78 @@ fn GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition
         mut l_fromColumn := i64(jm_getColumn_0(l_fromGeographicMapCellPosition))
         _ = l_fromColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_fromRow := i64(jm_getRow_0(l_fromGeographicMapCellPosition))
         _ = l_fromRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_goColumn := i64(jm_getColumn_0(l_toGeographicMapCellPosition))
         _ = l_goColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_goRow := i64(jm_getRow_0(l_toGeographicMapCellPosition))
         _ = l_goRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_directionFactory := i64(DirectionFactory__s_getInstance_0())
         _ = l_directionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_fromGeographicMapCellPosition == l_toGeographicMapCellPosition)) {
-            return jgetf_NO_DIRECTION(l_directionFactory)
+            return jr_fret(jgetf_NO_DIRECTION(l_directionFactory))
         } else if jr_test(jb(l_fromRow == l_goRow)) {
             if jr_test(jb(l_fromColumn > l_goColumn)) {
-                return jgetf_LEFT(l_directionFactory)
+                return jr_fret(jgetf_LEFT(l_directionFactory))
             } else if jr_test(jb(l_fromColumn < l_goColumn)) {
-                return jgetf_RIGHT(l_directionFactory)
+                return jr_fret(jgetf_RIGHT(l_directionFactory))
             }
         } else if jr_test(jb(l_fromRow > l_goRow)) {
             if jr_test(jb(l_fromColumn > l_goColumn)) {
-                return jgetf_UP_LEFT(l_directionFactory)
+                return jr_fret(jgetf_UP_LEFT(l_directionFactory))
             } else if jr_test(jb(l_fromColumn < l_goColumn)) {
-                return jgetf_UP_RIGHT(l_directionFactory)
+                return jr_fret(jgetf_UP_RIGHT(l_directionFactory))
             } else if jr_test(jb(l_fromColumn == l_goColumn)) {
-                return jgetf_UP(l_directionFactory)
+                return jr_fret(jgetf_UP(l_directionFactory))
             }
         } else if jr_test(jb(l_fromRow < l_goRow)) {
             if jr_test(jb(l_fromColumn > l_goColumn)) {
-                return jgetf_DOWN_LEFT(l_directionFactory)
+                return jr_fret(jgetf_DOWN_LEFT(l_directionFactory))
             } else if jr_test(jb(l_fromColumn < l_goColumn)) {
-                return jgetf_DOWN_RIGHT(l_directionFactory)
+                return jr_fret(jgetf_DOWN_RIGHT(l_directionFactory))
             } else if jr_test(jb(l_fromColumn == l_goColumn)) {
-                return jgetf_DOWN(l_directionFactory)
+                return jr_fret(jgetf_DOWN(l_directionFactory))
             }
         }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, GeographicMapDirectionUtil__uget_ERROR(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition(l_fromGeographicMapCellPosition))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, GeographicMapDirectionUtil__uget_EQUAL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition(l_toGeographicMapCellPosition))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

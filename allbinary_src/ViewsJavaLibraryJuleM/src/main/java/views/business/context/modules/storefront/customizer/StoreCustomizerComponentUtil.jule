@@ -19,11 +19,11 @@ let mut StoreCustomizerComponentUtil__sinit: i64 = i64(0)
 let mut StoreCustomizerComponentUtil__sv_instance: i64 = i64(0)
 fn StoreCustomizerComponentUtil__sget_instance(): i64 {
     StoreCustomizerComponentUtil__clinit()
-    return StoreCustomizerComponentUtil__sv_instance
+    return jr_rd(StoreCustomizerComponentUtil__sv_instance)
 }
 fn StoreCustomizerComponentUtil__sset_instance(v: i64): i64 {
     StoreCustomizerComponentUtil__clinit()
-    StoreCustomizerComponentUtil__sv_instance = v
+    StoreCustomizerComponentUtil__sv_instance = jr_rcswap(v, StoreCustomizerComponentUtil__sv_instance)
     return v
 }
 fn StoreCustomizerComponentUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn StoreCustomizerComponentUtil__clinit(): i64 {
     }
     StoreCustomizerComponentUtil__sinit = 1
     Object__clinit()
-    StoreCustomizerComponentUtil__sv_instance = StoreCustomizerComponentUtil__new_0()
+    StoreCustomizerComponentUtil__sv_instance = jr_rcswap(StoreCustomizerComponentUtil__new_0(), StoreCustomizerComponentUtil__sv_instance)
     return 0
 }
 fn StoreCustomizerComponentUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn StoreCustomizerComponentUtil__initFields(this: i64): i64 {
     return 0
 }
 fn StoreCustomizerComponentUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StoreCustomizerComponentUtil__clinit()
-        return StoreCustomizerComponentUtil__sget_instance()
+        return jr_fret(StoreCustomizerComponentUtil__sget_instance())
 }
 fn StoreCustomizerComponentUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn StoreCustomizerComponentUtil__new_0(): i64 {
     return this
 }
 fn StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterface_TransformInfoInterface(this: i64, p_abeClientInformation: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
@@ -72,26 +74,26 @@ fn StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterfa
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil(this), jr_concat(jr_str("Generating Modified Views For: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("generateModifiedViews()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_customizerUtil := i64(CustomizerUtil__s_getInstance_0())
         _ = l_customizerUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_allCustomizedViews := i64(jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO__xTransformInfoInterface(l_customizerUtil, l_transformInfoInterface))
         _ = l_allCustomizedViews
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_allCustomizedViews))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -132,11 +134,12 @@ _ = jfirst_N70671
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn StoreCustomizerComponentUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_BasicArrayList(this: i64, p_abeClientInformation: i64, p_transformInfoInterface: i64, p_allViewsToBeModifiedVector: i64): i64 {
+    jr_fenterP(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
@@ -146,12 +149,12 @@ fn StoreCustomizerComponentUtil__m_generate_3__pOOO__xAbeClientInformationInterf
         mut l_customizerUtil := i64(CustomizerUtil__s_getInstance_0())
         _ = l_customizerUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_allViewsToBeModifiedVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -192,8 +195,8 @@ _ = jfirst_N71259
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

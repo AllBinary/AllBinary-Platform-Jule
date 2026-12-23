@@ -18,11 +18,11 @@ let mut HeadingData__sinit: i64 = i64(0)
 let mut HeadingData__sv_NAME: i64 = i64(0)
 fn HeadingData__sget_NAME(): i64 {
     HeadingData__clinit()
-    return HeadingData__sv_NAME
+    return jr_rd(HeadingData__sv_NAME)
 }
 fn HeadingData__sset_NAME(v: i64): i64 {
     HeadingData__clinit()
-    HeadingData__sv_NAME = v
+    HeadingData__sv_NAME = jr_rcswap(v, HeadingData__sv_NAME)
     return v
 }
 fn HeadingData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn HeadingData__clinit(): i64 {
     }
     HeadingData__sinit = 1
     Object__clinit()
-    HeadingData__sv_NAME = jr_str("HEADER_NAME")
+    HeadingData__sv_NAME = jr_rcswap(jr_str("HEADER_NAME"), HeadingData__sv_NAME)
     return 0
 }
 fn HeadingData__initFields(this: i64): i64 {

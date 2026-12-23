@@ -19,11 +19,11 @@ let mut ImageUnifierUtil__sinit: i64 = i64(0)
 let mut ImageUnifierUtil__sv_instance: i64 = i64(0)
 fn ImageUnifierUtil__sget_instance(): i64 {
     ImageUnifierUtil__clinit()
-    return ImageUnifierUtil__sv_instance
+    return jr_rd(ImageUnifierUtil__sv_instance)
 }
 fn ImageUnifierUtil__sset_instance(v: i64): i64 {
     ImageUnifierUtil__clinit()
-    ImageUnifierUtil__sv_instance = v
+    ImageUnifierUtil__sv_instance = jr_rcswap(v, ImageUnifierUtil__sv_instance)
     return v
 }
 fn ImageUnifierUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ImageUnifierUtil__clinit(): i64 {
     }
     ImageUnifierUtil__sinit = 1
     Object__clinit()
-    ImageUnifierUtil__sv_instance = ImageUnifierUtil__new_0()
+    ImageUnifierUtil__sv_instance = jr_rcswap(ImageUnifierUtil__new_0(), ImageUnifierUtil__sv_instance)
     return 0
 }
 fn ImageUnifierUtil__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn ImageUnifierUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ImageUnifierUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageUnifierUtil__clinit()
-        return ImageUnifierUtil__sget_instance()
+        return jr_fret(ImageUnifierUtil__sget_instance())
 }
 fn ImageUnifierUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,19 +70,21 @@ fn ImageUnifierUtil__new_0(): i64 {
     return this
 }
 fn ImageUnifierUtil__m_getDefaultConfiguration_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_ge := i64(GraphicsEnvironment__s_getLocalGraphicsEnvironment_0())
         _ = l_ge
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_gd := i64(jm_getDefaultScreenDevice_0(l_ge))
         _ = l_gd
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getDefaultConfiguration_0(l_gd)
+        return jr_fret(jm_getDefaultConfiguration_0(l_gd))
 }
 fn ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties(this: i64, p_bufferedImageArray: i64, p_imageUnifierProperties: i64): i64 {
+    jr_fenter(0)
     mut l_bufferedImageArray := i64(p_bufferedImageArray)
     _ = l_bufferedImageArray
     mut l_imageUnifierProperties := i64(p_imageUnifierProperties)
@@ -89,21 +92,21 @@ fn ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties(t
         mut l_newBufferedImage := i64(jm_create_2__hII(ImageUnifierUtil__uget_imageUtil(this), jm_getWidth_0(l_imageUnifierProperties), jm_getHeight_0(l_imageUnifierProperties)))
         _ = l_newBufferedImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_commonLabels := i64(CommonLabels__s_getInstance_0())
         _ = l_commonLabels
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(ImageUnifierUtil__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Setting Image - "), jgetf_WIDTH_LABEL(l_commonLabels)), jr_strOfLong(jm_getWidth_0(l_newBufferedImage))), jgetf_HEIGHT_LABEL(l_commonLabels)), jr_strOfLong(jm_getHeight_0(l_newBufferedImage))), this, jr_str("getImage"))
+        jm_putF_3__hSOS(ImageUnifierUtil__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_concat(jr_str("Setting Image - "), jgetf_WIDTH_LABEL(l_commonLabels)), jr_strOfLong(jm_getWidth_0(l_newBufferedImage)), 1, 1), jgetf_HEIGHT_LABEL(l_commonLabels), 1, 0), jr_strOfLong(jm_getHeight_0(l_newBufferedImage)), 1, 1), this, jr_str("getImage"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_g := i64(jm_createGraphics_0(l_newBufferedImage))
         _ = l_g
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_columnIndex := i64(0)
         _ = l_columnIndex
@@ -132,7 +135,7 @@ _ = jfirst_N70697
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(ImageUnifierUtil__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Adding Image: "), jr_strOfLong(l_index)), jr_str(" x: ")), jr_strOfLong(l_x)), jr_str(" y: ")), jr_strOfLong(l_y)), this, jr_str("getImage"))
+            jm_putF_3__hSOS(ImageUnifierUtil__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_str("Adding Image: "), jr_strOfLong(l_index), 0, 1), jr_str(" x: "), 1, 0), jr_strOfLong(l_x), 1, 1), jr_str(" y: "), 1, 0), jr_strOfLong(l_y), 1, 1), this, jr_str("getImage"))
             if (jexc != 0) {
     break
     }
@@ -152,12 +155,12 @@ _ = jfirst_N70697
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_dispose_0(l_g)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newBufferedImage
+        return jr_fret(l_newBufferedImage)
 }
 

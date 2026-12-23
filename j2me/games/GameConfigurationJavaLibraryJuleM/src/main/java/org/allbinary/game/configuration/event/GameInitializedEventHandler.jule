@@ -18,11 +18,11 @@ let mut GameInitializedEventHandler__sinit: i64 = i64(0)
 let mut GameInitializedEventHandler__sv_gameKeyEventHandler: i64 = i64(0)
 fn GameInitializedEventHandler__sget_gameKeyEventHandler(): i64 {
     GameInitializedEventHandler__clinit()
-    return GameInitializedEventHandler__sv_gameKeyEventHandler
+    return jr_rd(GameInitializedEventHandler__sv_gameKeyEventHandler)
 }
 fn GameInitializedEventHandler__sset_gameKeyEventHandler(v: i64): i64 {
     GameInitializedEventHandler__clinit()
-    GameInitializedEventHandler__sv_gameKeyEventHandler = v
+    GameInitializedEventHandler__sv_gameKeyEventHandler = jr_rcswap(v, GameInitializedEventHandler__sv_gameKeyEventHandler)
     return v
 }
 fn GameInitializedEventHandler__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GameInitializedEventHandler__clinit(): i64 {
     }
     GameInitializedEventHandler__sinit = 1
     BasicEventHandler__clinit()
-    GameInitializedEventHandler__sv_gameKeyEventHandler = GameInitializedEventHandler__new_0()
+    GameInitializedEventHandler__sv_gameKeyEventHandler = jr_rcswap(GameInitializedEventHandler__new_0(), GameInitializedEventHandler__sv_gameKeyEventHandler)
     return 0
 }
 fn GameInitializedEventHandler__initFields(this: i64): i64 {
@@ -56,10 +56,12 @@ fn GameInitializedEventHandler__new_0(): i64 {
     return this
 }
 fn GameInitializedEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameInitializedEventHandler__clinit()
-        return GameInitializedEventHandler__sget_gameKeyEventHandler()
+        return jr_fret(GameInitializedEventHandler__sget_gameKeyEventHandler())
 }
 fn GameInitializedEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -68,8 +70,8 @@ fn GameInitializedEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventLis
         _ = l_gameInitializedListenerInterface
         jm_onGameInitialized_1__hO__xGameInitializedEvent(l_gameInitializedListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

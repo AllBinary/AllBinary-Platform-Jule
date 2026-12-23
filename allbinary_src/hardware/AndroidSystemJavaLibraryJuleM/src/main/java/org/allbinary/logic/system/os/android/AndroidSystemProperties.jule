@@ -19,11 +19,11 @@ let mut AndroidSystemProperties__sinit: i64 = i64(0)
 let mut AndroidSystemProperties__sv_SINGLETON: i64 = i64(0)
 fn AndroidSystemProperties__sget_SINGLETON(): i64 {
     AndroidSystemProperties__clinit()
-    return AndroidSystemProperties__sv_SINGLETON
+    return jr_rd(AndroidSystemProperties__sv_SINGLETON)
 }
 fn AndroidSystemProperties__sset_SINGLETON(v: i64): i64 {
     AndroidSystemProperties__clinit()
-    AndroidSystemProperties__sv_SINGLETON = v
+    AndroidSystemProperties__sv_SINGLETON = jr_rcswap(v, AndroidSystemProperties__sv_SINGLETON)
     return v
 }
 fn AndroidSystemProperties__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AndroidSystemProperties__clinit(): i64 {
     }
     AndroidSystemProperties__sinit = 1
     Object__clinit()
-    AndroidSystemProperties__sv_SINGLETON = AndroidSystemProperties__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+    AndroidSystemProperties__sv_SINGLETON = jr_rcswap(AndroidSystemProperties__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())), AndroidSystemProperties__sv_SINGLETON)
     return 0
 }
 fn AndroidSystemProperties__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn AndroidSystemProperties__initFields(this: i64): i64 {
     return 0
 }
 fn AndroidSystemProperties__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AndroidSystemProperties__clinit()
-        return AndroidSystemProperties__sget_SINGLETON()
+        return jr_fret(AndroidSystemProperties__sget_SINGLETON())
 }
 fn AndroidSystemProperties__init_1(this: i64, p_context: i64): i64 {
     mut l_context := i64(p_context)
@@ -67,84 +68,111 @@ fn AndroidSystemProperties__new_1(p_context: i64): i64 {
     return this
 }
 fn AndroidSystemProperties__m_getDeviceId_0(this: i64): i64 {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn AndroidSystemProperties__m_getDeviceSoftwareVersion_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getLine1Number_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getNetworkCountryIso_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getNetworkOperator_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getNetworkOperatorName_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getSimCountryIso_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getSimOperator_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getSimOperatorName_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getSimSerialNumber_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getSubscriberId_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getVoiceMailAlphaTag_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getVoiceMailNumber_0(this: i64): i64 {
-        return jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_DISABLE(AndroidSystemProperties__uget_commonStrings(this)))
 }
 fn AndroidSystemProperties__m_getNetworkType_0(this: i64): i64 {
-        return (-1)
+    jr_fenterP(0)
+        return jr_fretP((-1))
 }
 fn AndroidSystemProperties__m_getPhoneType_0(this: i64): i64 {
-        return (-1)
+    jr_fenterP(0)
+        return jr_fretP((-1))
 }
 fn AndroidSystemProperties__m_getBoard_0(this: i64): i64 {
-        return Build__sget_BOARD()
+    jr_fenter(0)
+        return jr_fret(Build__sget_BOARD())
 }
 fn AndroidSystemProperties__m_getBrand_0(this: i64): i64 {
-        return Build__sget_BRAND()
+    jr_fenter(0)
+        return jr_fret(Build__sget_BRAND())
 }
 fn AndroidSystemProperties__m_getDevice_0(this: i64): i64 {
-        return Build__sget_DEVICE()
+    jr_fenter(0)
+        return jr_fret(Build__sget_DEVICE())
 }
 fn AndroidSystemProperties__m_getFingerprint_0(this: i64): i64 {
-        return Build__sget_FINGERPRINT()
+    jr_fenter(0)
+        return jr_fret(Build__sget_FINGERPRINT())
 }
 fn AndroidSystemProperties__m_getHost_0(this: i64): i64 {
-        return Build__sget_HOST()
+    jr_fenter(0)
+        return jr_fret(Build__sget_HOST())
 }
 fn AndroidSystemProperties__m_getId_0(this: i64): i64 {
-        return Build__sget_ID()
+    jr_fenter(0)
+        return jr_fret(Build__sget_ID())
 }
 fn AndroidSystemProperties__m_getModel_0(this: i64): i64 {
-        return Build__sget_MODEL()
+    jr_fenter(0)
+        return jr_fret(Build__sget_MODEL())
 }
 fn AndroidSystemProperties__m_getProduct_0(this: i64): i64 {
-        return Build__sget_PRODUCT()
+    jr_fenter(0)
+        return jr_fret(Build__sget_PRODUCT())
 }
 fn AndroidSystemProperties__m_getTags_0(this: i64): i64 {
-        return Build__sget_TAGS()
+    jr_fenter(0)
+        return jr_fret(Build__sget_TAGS())
 }
 fn AndroidSystemProperties__m_getTime_0(this: i64): i64 {
-        return Build__sget_TIME()
+    jr_fenterP(0)
+        return jr_fretP(Build__sget_TIME())
 }
 fn AndroidSystemProperties__m_getType_0(this: i64): i64 {
-        return Build__sget_TYPE()
+    jr_fenter(0)
+        return jr_fret(Build__sget_TYPE())
 }
 fn AndroidSystemProperties__m_getUser_0(this: i64): i64 {
-        return Build__sget_USER()
+    jr_fenter(0)
+        return jr_fret(Build__sget_USER())
 }
 

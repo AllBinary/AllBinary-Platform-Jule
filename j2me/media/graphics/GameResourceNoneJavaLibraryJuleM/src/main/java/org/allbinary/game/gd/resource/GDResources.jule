@@ -15,15 +15,16 @@
 
 // jclass GDResources extends Object
 // jfield GDResources resourceStringArray currentLayoutRequiredTotal
+// jprim GDResources currentLayoutRequiredTotal
 let mut GDResources__sinit: i64 = i64(0)
 let mut GDResources__sv_instance: i64 = i64(0)
 fn GDResources__sget_instance(): i64 {
     GDResources__clinit()
-    return GDResources__sv_instance
+    return jr_rd(GDResources__sv_instance)
 }
 fn GDResources__sset_instance(v: i64): i64 {
     GDResources__clinit()
-    GDResources__sv_instance = v
+    GDResources__sv_instance = jr_rcswap(v, GDResources__sv_instance)
     return v
 }
 fn GDResources__clinit(): i64 {
@@ -32,7 +33,7 @@ fn GDResources__clinit(): i64 {
     }
     GDResources__sinit = 1
     Object__clinit()
-    GDResources__sv_instance = GDResources__new_0()
+    GDResources__sv_instance = jr_rcswap(GDResources__new_0(), GDResources__sv_instance)
     return 0
 }
 fn GDResources__initFields(this: i64): i64 {
@@ -60,7 +61,8 @@ fn GDResources__new_0(): i64 {
     return this
 }
 fn GDResources__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GDResources__clinit()
-        return GDResources__sget_instance()
+        return jr_fret(GDResources__sget_instance())
 }
 

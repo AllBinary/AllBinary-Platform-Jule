@@ -56,12 +56,13 @@ fn LayerPlacer__new_2(p_layerInterfaceVisitor: i64, p_dimension: i64): i64 {
     return this
 }
 fn LayerPlacer__m_processList_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_list := i64(p_list)
     _ = l_list
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_layerPlacementInterface := i64(0)
         _ = l_layerPlacementInterface
@@ -89,32 +90,33 @@ _ = jfirst_N70119
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerPlacer__m_process_1__pO__xLayerPlacementInterface(this: i64, p_layerPlacementInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerPlacementInterface := i64(p_layerPlacementInterface)
     _ = l_layerPlacementInterface
         mut l_relativePoint := i64(jm_getPoint_1__hO__xLayerPlacementInterface(this, l_layerPlacementInterface))
         _ = l_relativePoint
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_layerInterfaceFactory := i64(LayerInterfaceFactory__s_getInstance_0())
         _ = l_layerInterfaceFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_hashtable := i64(jm_getInstance_0(l_layerPlacementInterface))
         _ = l_hashtable
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_enumeration := i64(jm_keys_0(l_hashtable))
         _ = l_enumeration
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_point := i64(0)
         _ = l_point
@@ -159,73 +161,74 @@ fn LayerPlacer__m_process_1__pO__xLayerPlacementInterface(this: i64, p_layerPlac
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface(this: i64, p_layerPlacementInterface: i64): i64 {
+    jr_fenter(0)
     mut l_layerPlacementInterface := i64(p_layerPlacementInterface)
     _ = l_layerPlacementInterface
         mut l_pointFactory := i64(PointFactory__s_getInstance_0())
         _ = l_pointFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_layerPlacementType := i64(jm_getLayerType_0(l_layerPlacementInterface))
         _ = l_layerPlacementType
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_layerPlacementType == jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0()))) {
             mut l_width := i64(jm_getWidth_0(l_layerPlacementInterface))
             _ = l_width
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_height := i64(jm_getHeight_0(l_layerPlacementInterface))
             _ = l_height
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_x := i64((jidiv((ji(jm_getX_0(LayerPlacer__uget_dimension(this)) - l_width)), 2)))
             _ = l_x
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_y := i64((jidiv((ji(jm_getY_0(LayerPlacer__uget_dimension(this)) - l_height)), 2)))
             _ = l_y
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_createXY_2__hII(l_pointFactory, l_x, l_y)
+            return jr_fret(jm_createXY_2__hII(l_pointFactory, l_x, l_y))
         } else if jr_test(jb(l_layerPlacementType == jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0()))) {
             mut l_width := i64(jm_getWidth_0(l_layerPlacementInterface))
             _ = l_width
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_height := i64(jm_getHeight_0(l_layerPlacementInterface))
             _ = l_height
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_x := i64((jidiv((ji(jm_getX_0(LayerPlacer__uget_dimension(this)) - l_width)), 2)))
             _ = l_x
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_y := i64(ji(0 - l_height))
             _ = l_y
-            return jm_createXY_2__hII(l_pointFactory, l_x, l_y)
+            return jr_fret(jm_createXY_2__hII(l_pointFactory, l_x, l_y))
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("PlacementType Not Recognized")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

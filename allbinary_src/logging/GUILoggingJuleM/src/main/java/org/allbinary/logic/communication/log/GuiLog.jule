@@ -19,11 +19,11 @@ let mut GuiLog__sinit: i64 = i64(0)
 let mut GuiLog__sv_instance: i64 = i64(0)
 fn GuiLog__sget_instance(): i64 {
     GuiLog__clinit()
-    return GuiLog__sv_instance
+    return jr_rd(GuiLog__sv_instance)
 }
 fn GuiLog__sset_instance(v: i64): i64 {
     GuiLog__clinit()
-    GuiLog__sv_instance = v
+    GuiLog__sv_instance = jr_rcswap(v, GuiLog__sv_instance)
     return v
 }
 fn GuiLog__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GuiLog__clinit(): i64 {
     }
     GuiLog__sinit = 1
     Object__clinit()
-    GuiLog__sv_instance = GuiLog__new_0()
+    GuiLog__sv_instance = jr_rcswap(GuiLog__new_0(), GuiLog__sv_instance)
     return 0
 }
 fn GuiLog__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn GuiLog__initFields(this: i64): i64 {
     return 0
 }
 fn GuiLog__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GuiLog__clinit()
-        return GuiLog__sget_instance()
+        return jr_fret(GuiLog__sget_instance())
 }
 fn GuiLog__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,17 +70,18 @@ fn GuiLog__new_0(): i64 {
     return this
 }
 fn GuiLog__m_showDialog_1__pS(this: i64, p_msg: i64): i64 {
+    jr_fenterP(0)
     mut l_msg := i64(p_msg)
     _ = l_msg
         mut l_error := i64(JDialog__new_0())
         _ = l_error
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(ji(jm_length_0(l_msg) * 9))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_x := i64(l_size)
         _ = l_x
@@ -88,47 +90,49 @@ fn GuiLog__m_showDialog_1__pS(this: i64, p_msg: i64): i64 {
         }
         jm_setLayout_1__hO__xGridLayout(jm_getContentPane_0(l_error), GridLayout__new_2(1, 1))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_size > 255)) {
             mut l_y := i64(550)
             _ = l_y
             jm_setSize_2__hII(l_error, l_x, l_y)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_add_1__hO__xJScrollPane(jm_getContentPane_0(l_error), JScrollPane__new_1(JTextArea__new_1(l_msg)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_size > 0)) {
             mut l_y := i64(50)
             _ = l_y
             jm_setSize_2__hII(l_error, l_x, l_y)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_add_1__hO__xJScrollPane(jm_getContentPane_0(l_error), JScrollPane__new_1(JLabel__new_1(l_msg)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         jm_show_0(l_error)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GuiLog__m_put_3__pSOS__xString_Any_String(this: i64, p_specialMessage: i64, p_anyType: i64, p_functionName: i64): i64 {
+    jr_fenter(0)
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
     mut l_functionName := i64(p_functionName)
     _ = l_functionName
-        return jm_put_4__hSOSN(this, l_specialMessage, l_anyType, l_functionName, 0)
+        return jr_fret(jm_put_4__hSOSN(this, l_specialMessage, l_anyType, l_functionName, 0))
 }
 fn GuiLog__m_put_4__pSOSO__xString_Any_String_Exception(this: i64, p_specialMessage: i64, p_anyType: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenter(0)
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
     mut l_anyType := i64(p_anyType)
@@ -151,7 +155,7 @@ fn GuiLog__m_put_4__pSOSO__xString_Any_String_Exception(this: i64, p_specialMess
             if (jexc != 0) {
     break
     }
-            return l_data
+            return jr_fret(l_data)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -159,25 +163,27 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(GuiLog__uget_commonStrings(this)), this, jr_str("put"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Logging Error")
+            return jr_fret(jr_str("Logging Error"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GuiLog__m_put_3__pSSS(this: i64, p_specialMessage: i64, p_className: i64, p_functionName: i64): i64 {
+    jr_fenter(0)
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
     mut l_className := i64(p_className)
     _ = l_className
     mut l_functionName := i64(p_functionName)
     _ = l_functionName
-        return jm_put_4__hSSSN(this, l_specialMessage, l_className, l_functionName, 0)
+        return jr_fret(jm_put_4__hSSSN(this, l_specialMessage, l_className, l_functionName, 0))
 }
 fn GuiLog__m_put_4__pSSSO__xString_String_String_Exception(this: i64, p_specialMessage: i64, p_className: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenter(0)
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
     mut l_className := i64(p_className)
@@ -200,7 +206,7 @@ fn GuiLog__m_put_4__pSSSO__xString_String_String_Exception(this: i64, p_specialM
             if (jexc != 0) {
     break
     }
-            return l_data
+            return jr_fret(l_data)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -208,13 +214,13 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(GuiLog__uget_commonStrings(this)), this, jr_str("put"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Logging Error")
+            return jr_fret(jr_str("Logging Error"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

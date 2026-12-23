@@ -19,11 +19,11 @@ let mut BasicArrayListUtil__sinit: i64 = i64(0)
 let mut BasicArrayListUtil__sv_instance: i64 = i64(0)
 fn BasicArrayListUtil__sget_instance(): i64 {
     BasicArrayListUtil__clinit()
-    return BasicArrayListUtil__sv_instance
+    return jr_rd(BasicArrayListUtil__sv_instance)
 }
 fn BasicArrayListUtil__sset_instance(v: i64): i64 {
     BasicArrayListUtil__clinit()
-    BasicArrayListUtil__sv_instance = v
+    BasicArrayListUtil__sv_instance = jr_rcswap(v, BasicArrayListUtil__sv_instance)
     return v
 }
 fn BasicArrayListUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicArrayListUtil__clinit(): i64 {
     }
     BasicArrayListUtil__sinit = 1
     Object__clinit()
-    BasicArrayListUtil__sv_instance = BasicArrayListUtil__new_0()
+    BasicArrayListUtil__sv_instance = jr_rcswap(BasicArrayListUtil__new_0(), BasicArrayListUtil__sv_instance)
     return 0
 }
 fn BasicArrayListUtil__initFields(this: i64): i64 {
@@ -68,31 +68,35 @@ fn BasicArrayListUtil__new_0(): i64 {
     return this
 }
 fn BasicArrayListUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicArrayListUtil__clinit()
-        return BasicArrayListUtil__sget_instance()
+        return jr_fret(BasicArrayListUtil__sget_instance())
 }
 fn BasicArrayListUtil__m_getRandom_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
+    jr_fenter(0)
     mut l_list := i64(p_list)
     _ = l_list
         mut l_i_random := i64(jm_getRandomIndex_1__hO__xBasicArrayList(this, l_list))
         _ = l_i_random
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(jgetf_objectArray(l_list), l_i_random)
+        return jr_fret(jr_aget(jgetf_objectArray(l_list), l_i_random))
 }
 fn BasicArrayListUtil__m_getRandomIndex_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_list := i64(p_list)
     _ = l_list
-        return jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory(this), jm_size_0(l_list))
+        return jr_fretP(jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory(this), jm_size_0(l_list)))
 }
 fn BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_list := i64(p_list)
     _ = l_list
         mut l_lastMinusOneIndex := i64(ji(jm_size_0(l_list) - 2))
         _ = l_lastMinusOneIndex
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_temp := i64(0)
         _ = l_temp
@@ -129,11 +133,12 @@ _ = jfirst_N68267
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicArrayListUtil__m_log_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
+    jr_fenter(1)
     mut l_list := i64(p_list)
     _ = l_list
         mut l_S_LABEL := i64(jr_str(" s: "))
@@ -141,31 +146,31 @@ fn BasicArrayListUtil__m_log_1__pO__xBasicArrayList(this: i64, p_list: i64): i64
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_size)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(ji(l_size - 1))
         _ = l_index
-            mut jfirst_N68811 := true
-_ = jfirst_N68811
+            mut jfirst_N68814 := true
+_ = jfirst_N68814
             for {
-                if (!jfirst_N68811) {
+                if (!jfirst_N68814) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68811 = false
+                jfirst_N68814 = false
                 if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
@@ -185,71 +190,73 @@ _ = jfirst_N68811
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn BasicArrayListUtil__m_getImmutableInstance_0(this: i64): i64 {
-        return BasicArrayListUtil__uget_immutableInstance(this)
+    jr_fenter(0)
+        return jr_fret(BasicArrayListUtil__uget_immutableInstance(this))
 }
 fn BasicArrayListUtil__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(0)
     BasicArrayListUtil__clinit()
     mut l_args := i64(p_args)
     _ = l_args
         mut l_commonPhoneStrings := i64(CommonPhoneStrings__s_getInstance_0())
         _ = l_commonPhoneStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_list := i64(BasicArrayListD__new_0())
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_ONE(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_TWO(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_THREE(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_FOUR(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_FIVE(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_SIX(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_SEVEN(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_EIGHT(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hS(l_list, jgetf_NINE(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_reverse_1__hO__xBasicArrayList(BasicArrayListUtil__s_getInstance_0(), l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(jm_toString_0(l_list))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

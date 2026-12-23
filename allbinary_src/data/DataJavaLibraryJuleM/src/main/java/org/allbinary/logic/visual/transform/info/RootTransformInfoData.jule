@@ -18,11 +18,11 @@ let mut RootTransformInfoData__sinit: i64 = i64(0)
 let mut RootTransformInfoData__sv_NAME: i64 = i64(0)
 fn RootTransformInfoData__sget_NAME(): i64 {
     RootTransformInfoData__clinit()
-    return RootTransformInfoData__sv_NAME
+    return jr_rd(RootTransformInfoData__sv_NAME)
 }
 fn RootTransformInfoData__sset_NAME(v: i64): i64 {
     RootTransformInfoData__clinit()
-    RootTransformInfoData__sv_NAME = v
+    RootTransformInfoData__sv_NAME = jr_rcswap(v, RootTransformInfoData__sv_NAME)
     return v
 }
 fn RootTransformInfoData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn RootTransformInfoData__clinit(): i64 {
     }
     RootTransformInfoData__sinit = 1
     Object__clinit()
-    RootTransformInfoData__sv_NAME = jr_str("ROOT_TRANSFORM_INFO_NAME")
+    RootTransformInfoData__sv_NAME = jr_rcswap(jr_str("ROOT_TRANSFORM_INFO_NAME"), RootTransformInfoData__sv_NAME)
     return 0
 }
 fn RootTransformInfoData__initFields(this: i64): i64 {

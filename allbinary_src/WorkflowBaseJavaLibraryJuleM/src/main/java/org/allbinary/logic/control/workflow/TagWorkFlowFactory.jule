@@ -19,11 +19,11 @@ let mut TagWorkFlowFactory__sinit: i64 = i64(0)
 let mut TagWorkFlowFactory__sv_instance: i64 = i64(0)
 fn TagWorkFlowFactory__sget_instance(): i64 {
     TagWorkFlowFactory__clinit()
-    return TagWorkFlowFactory__sv_instance
+    return jr_rd(TagWorkFlowFactory__sv_instance)
 }
 fn TagWorkFlowFactory__sset_instance(v: i64): i64 {
     TagWorkFlowFactory__clinit()
-    TagWorkFlowFactory__sv_instance = v
+    TagWorkFlowFactory__sv_instance = jr_rcswap(v, TagWorkFlowFactory__sv_instance)
     return v
 }
 fn TagWorkFlowFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TagWorkFlowFactory__clinit(): i64 {
     }
     TagWorkFlowFactory__sinit = 1
     Object__clinit()
-    TagWorkFlowFactory__sv_instance = TagWorkFlowFactory__new_0()
+    TagWorkFlowFactory__sv_instance = jr_rcswap(TagWorkFlowFactory__new_0(), TagWorkFlowFactory__sv_instance)
     return 0
 }
 fn TagWorkFlowFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn TagWorkFlowFactory__initFields(this: i64): i64 {
     return 0
 }
 fn TagWorkFlowFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TagWorkFlowFactory__clinit()
-        return TagWorkFlowFactory__sget_instance()
+        return jr_fret(TagWorkFlowFactory__sget_instance())
 }
 fn TagWorkFlowFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn TagWorkFlowFactory__new_0(): i64 {
     return this
 }
 fn TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext(this: i64, p_abeClientInformation: i64, p_propertiesHashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_propertiesHashMap := i64(p_propertiesHashMap)
@@ -103,12 +105,12 @@ fn TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_Has
             if (jexc != 0) {
     break
     }
-            mut jret_N70745 := i64(jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_workFlowClassName, l_classes, l_params))
-_ = jret_N70745
+            mut jret_N70746 := i64(jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_workFlowClassName, l_classes, l_params))
+_ = jret_N70746
 if (jexc != 0) {
     break
     }
-return jret_N70745
+return jr_fret(jret_N70746)
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
@@ -118,45 +120,45 @@ _ = l_e
                 mut l_workFlowClassName := i64(jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME()))
                 _ = l_workFlowClassName
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Failed To Get Instance: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, l_workFlowClassName)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("->"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_classNameOf(TagWorkFlowFactory__sget_instance()))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(TagWorkFlowFactory__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -166,50 +168,50 @@ _ = l_e
                 mut l_workFlowClassName := i64(jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME()))
                 _ = l_workFlowClassName
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Failed To Get Instance: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, l_workFlowClassName)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("->"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_classNameOf(TagWorkFlowFactory__sget_instance()))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(TagWorkFlowFactory__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

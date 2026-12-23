@@ -19,11 +19,11 @@ let mut AxisMathVectorUtil__sinit: i64 = i64(0)
 let mut AxisMathVectorUtil__sv_instance: i64 = i64(0)
 fn AxisMathVectorUtil__sget_instance(): i64 {
     AxisMathVectorUtil__clinit()
-    return AxisMathVectorUtil__sv_instance
+    return jr_rd(AxisMathVectorUtil__sv_instance)
 }
 fn AxisMathVectorUtil__sset_instance(v: i64): i64 {
     AxisMathVectorUtil__clinit()
-    AxisMathVectorUtil__sv_instance = v
+    AxisMathVectorUtil__sv_instance = jr_rcswap(v, AxisMathVectorUtil__sv_instance)
     return v
 }
 fn AxisMathVectorUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AxisMathVectorUtil__clinit(): i64 {
     }
     AxisMathVectorUtil__sinit = 1
     Object__clinit()
-    AxisMathVectorUtil__sv_instance = AxisMathVectorUtil__new_0()
+    AxisMathVectorUtil__sv_instance = jr_rcswap(AxisMathVectorUtil__new_0(), AxisMathVectorUtil__sv_instance)
     return 0
 }
 fn AxisMathVectorUtil__initFields(this: i64): i64 {
@@ -60,28 +60,32 @@ fn AxisMathVectorUtil__new_0(): i64 {
     return this
 }
 fn AxisMathVectorUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AxisMathVectorUtil__clinit()
-        return AxisMathVectorUtil__sget_instance()
+        return jr_fret(AxisMathVectorUtil__sget_instance())
 }
 fn AxisMathVectorUtil__m_calculateX_2__pLI(this: i64, p_magnitude: i64, p_angle: i64): i64 {
+    jr_fenterP(0)
     mut l_magnitude := i64(p_magnitude)
     _ = l_magnitude
     mut l_angle := i64(p_angle)
     _ = l_angle
-        return jldiv(jlmul(l_magnitude, jm_cos_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_angle)), 10)
+        return jr_fretP(jldiv(jlmul(l_magnitude, jm_cos_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_angle)), 10))
 }
 fn AxisMathVectorUtil__m_calculateY_2__pLI(this: i64, p_magnitude: i64, p_angle: i64): i64 {
+    jr_fenterP(0)
     mut l_magnitude := i64(p_magnitude)
     _ = l_magnitude
     mut l_angle := i64(p_angle)
     _ = l_angle
-        return jldiv(jlmul(l_magnitude, jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_angle)), 10)
+        return jr_fretP(jldiv(jlmul(l_magnitude, jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_angle)), 10))
 }
 fn AxisMathVectorUtil__m_calculateZ_2__pLI(this: i64, p_magnitude: i64, p_otherAngle: i64): i64 {
+    jr_fenterP(0)
     mut l_magnitude := i64(p_magnitude)
     _ = l_magnitude
     mut l_otherAngle := i64(p_otherAngle)
     _ = l_otherAngle
-        return jldiv(jlmul(l_magnitude, jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_otherAngle)), 10)
+        return jr_fretP(jldiv(jlmul(l_magnitude, jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_otherAngle)), 10))
 }
 

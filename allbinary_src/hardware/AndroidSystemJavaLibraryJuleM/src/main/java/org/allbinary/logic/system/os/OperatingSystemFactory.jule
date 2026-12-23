@@ -15,15 +15,16 @@
 
 // jclass OperatingSystemFactory extends Object
 // jfield OperatingSystemFactory logUtil genericOperatingSystem hasDetected
+// jprim OperatingSystemFactory hasDetected
 let mut OperatingSystemFactory__sinit: i64 = i64(0)
 let mut OperatingSystemFactory__sv_instance: i64 = i64(0)
 fn OperatingSystemFactory__sget_instance(): i64 {
     OperatingSystemFactory__clinit()
-    return OperatingSystemFactory__sv_instance
+    return jr_rd(OperatingSystemFactory__sv_instance)
 }
 fn OperatingSystemFactory__sset_instance(v: i64): i64 {
     OperatingSystemFactory__clinit()
-    OperatingSystemFactory__sv_instance = v
+    OperatingSystemFactory__sv_instance = jr_rcswap(v, OperatingSystemFactory__sv_instance)
     return v
 }
 fn OperatingSystemFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn OperatingSystemFactory__clinit(): i64 {
     }
     OperatingSystemFactory__sinit = 1
     Object__clinit()
-    OperatingSystemFactory__sv_instance = OperatingSystemFactory__new_0()
+    OperatingSystemFactory__sv_instance = jr_rcswap(OperatingSystemFactory__new_0(), OperatingSystemFactory__sv_instance)
     return 0
 }
 fn OperatingSystemFactory__initFields(this: i64): i64 {
@@ -51,8 +52,9 @@ fn OperatingSystemFactory__initFields(this: i64): i64 {
     return 0
 }
 fn OperatingSystemFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OperatingSystemFactory__clinit()
-        return OperatingSystemFactory__sget_instance()
+        return jr_fret(OperatingSystemFactory__sget_instance())
 }
 fn OperatingSystemFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -73,10 +75,11 @@ fn OperatingSystemFactory__new_0(): i64 {
     return this
 }
 fn OperatingSystemFactory__m_getOperatingSystemInstance_0(this: i64): i64 {
+    jr_fenter(3)
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             mut l_systemProperties := i64(SystemProperties__s_getInstance_0())
@@ -100,7 +103,7 @@ fn OperatingSystemFactory__m_getOperatingSystemInstance_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                    jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Operating System Info: ")), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this)))), this, jgetf_GET_INSTANCE(l_commonStrings))
+                    jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(2, StringMaker__new_0()), jr_str("Operating System Info: ")), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this)))), this, jgetf_GET_INSTANCE(l_commonStrings))
                     if (jexc != 0) {
     break
     }
@@ -113,12 +116,12 @@ fn OperatingSystemFactory__m_getOperatingSystemInstance_0(this: i64): i64 {
                     if (jexc != 0) {
     break
     }
-                    jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Operating System Info: ")), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this)))), this, jgetf_GET_INSTANCE(l_commonStrings))
+                    jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), jr_str("Operating System Info: ")), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this)))), this, jgetf_GET_INSTANCE(l_commonStrings))
                     if (jexc != 0) {
     break
     }
                 } else if jexc == 0 {
-                    jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("OS Not Supported: ")), l_osName))))
+                    jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("OS Not Supported: ")), l_osName))))
                     if (jexc != 0) {
     break
     }
@@ -139,12 +142,12 @@ _ = l_e
             OperatingSystemFactory__uset_genericOperatingSystem(this, NoOperatingSystem__sget_NO_OPERATING_SYSTEM())
             jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return OperatingSystemFactory__uget_genericOperatingSystem(this)
+        return jr_fret(OperatingSystemFactory__uget_genericOperatingSystem(this))
 }
 

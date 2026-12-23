@@ -18,21 +18,21 @@ let mut QuoteRequestHelperFactory__sinit: i64 = i64(0)
 let mut QuoteRequestHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn QuoteRequestHelperFactory__sget_CLASSNAME(): i64 {
     QuoteRequestHelperFactory__clinit()
-    return QuoteRequestHelperFactory__sv_CLASSNAME
+    return jr_rd(QuoteRequestHelperFactory__sv_CLASSNAME)
 }
 fn QuoteRequestHelperFactory__sset_CLASSNAME(v: i64): i64 {
     QuoteRequestHelperFactory__clinit()
-    QuoteRequestHelperFactory__sv_CLASSNAME = v
+    QuoteRequestHelperFactory__sv_CLASSNAME = jr_rcswap(v, QuoteRequestHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut QuoteRequestHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn QuoteRequestHelperFactory__sget_FACTORYNAME(): i64 {
     QuoteRequestHelperFactory__clinit()
-    return QuoteRequestHelperFactory__sv_FACTORYNAME
+    return jr_rd(QuoteRequestHelperFactory__sv_FACTORYNAME)
 }
 fn QuoteRequestHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     QuoteRequestHelperFactory__clinit()
-    QuoteRequestHelperFactory__sv_FACTORYNAME = v
+    QuoteRequestHelperFactory__sv_FACTORYNAME = jr_rcswap(v, QuoteRequestHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn QuoteRequestHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn QuoteRequestHelperFactory__clinit(): i64 {
     }
     QuoteRequestHelperFactory__sinit = 1
     Object__clinit()
-    QuoteRequestHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.QuoteRequestHelper")
-    QuoteRequestHelperFactory__sv_FACTORYNAME = jr_str("QuodeRequestHelperFactory")
+    QuoteRequestHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.QuoteRequestHelper"), QuoteRequestHelperFactory__sv_CLASSNAME)
+    QuoteRequestHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("QuodeRequestHelperFactory"), QuoteRequestHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn QuoteRequestHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn QuoteRequestHelperFactory__new_0(): i64 {
     return this
 }
 fn QuoteRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(QuoteRequestHelperFactory__uget_FACTORYNAME(this), QuoteRequestHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(QuoteRequestHelperFactory__uget_FACTORYNAME(this), QuoteRequestHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

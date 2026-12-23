@@ -18,11 +18,11 @@ let mut NullRTSFormInputFactory__sinit: i64 = i64(0)
 let mut NullRTSFormInputFactory__sv_SINGLETON: i64 = i64(0)
 fn NullRTSFormInputFactory__sget_SINGLETON(): i64 {
     NullRTSFormInputFactory__clinit()
-    return NullRTSFormInputFactory__sv_SINGLETON
+    return jr_rd(NullRTSFormInputFactory__sv_SINGLETON)
 }
 fn NullRTSFormInputFactory__sset_SINGLETON(v: i64): i64 {
     NullRTSFormInputFactory__clinit()
-    NullRTSFormInputFactory__sv_SINGLETON = v
+    NullRTSFormInputFactory__sv_SINGLETON = jr_rcswap(v, NullRTSFormInputFactory__sv_SINGLETON)
     return v
 }
 fn NullRTSFormInputFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullRTSFormInputFactory__clinit(): i64 {
     }
     NullRTSFormInputFactory__sinit = 1
     Object__clinit()
-    NullRTSFormInputFactory__sv_SINGLETON = RTSFormInput__new_1(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0()))
+    NullRTSFormInputFactory__sv_SINGLETON = jr_rcswap(RTSFormInput__new_1(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0())), NullRTSFormInputFactory__sv_SINGLETON)
     return 0
 }
 fn NullRTSFormInputFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn NullRTSFormInputFactory__new_0(): i64 {
     return this
 }
 fn NullRTSFormInputFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullRTSFormInputFactory__clinit()
-        return NullRTSFormInputFactory__sget_SINGLETON()
+        return jr_fret(NullRTSFormInputFactory__sget_SINGLETON())
 }
 

@@ -15,15 +15,16 @@
 
 // jclass ImageCopyUtil extends Object
 // jfield ImageCopyUtil logUtil imageUtil imageCreationUtil anchor
+// jprim ImageCopyUtil anchor
 let mut ImageCopyUtil__sinit: i64 = i64(0)
 let mut ImageCopyUtil__sv_instance: i64 = i64(0)
 fn ImageCopyUtil__sget_instance(): i64 {
     ImageCopyUtil__clinit()
-    return ImageCopyUtil__sv_instance
+    return jr_rd(ImageCopyUtil__sv_instance)
 }
 fn ImageCopyUtil__sset_instance(v: i64): i64 {
     ImageCopyUtil__clinit()
-    ImageCopyUtil__sv_instance = v
+    ImageCopyUtil__sv_instance = jr_rcswap(v, ImageCopyUtil__sv_instance)
     return v
 }
 fn ImageCopyUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn ImageCopyUtil__clinit(): i64 {
     }
     ImageCopyUtil__sinit = 1
     Object__clinit()
-    ImageCopyUtil__sv_instance = ImageCopyUtil__new_0()
+    ImageCopyUtil__sv_instance = jr_rcswap(ImageCopyUtil__new_0(), ImageCopyUtil__sv_instance)
     return 0
 }
 fn ImageCopyUtil__initFields(this: i64): i64 {
@@ -55,8 +56,9 @@ fn ImageCopyUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ImageCopyUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageCopyUtil__clinit()
-        return ImageCopyUtil__sget_instance()
+        return jr_fret(ImageCopyUtil__sget_instance())
 }
 fn ImageCopyUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -77,36 +79,39 @@ fn ImageCopyUtil__new_0(): i64 {
     return this
 }
 fn ImageCopyUtil__m_createImageForRotation_1__pO__xImage(this: i64, p_originalImage: i64): i64 {
+    jr_fenter(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
-        return jm_createImage_1__hO__xImage(this, l_originalImage)
+        return jr_fret(jm_createImage_1__hO__xImage(this, l_originalImage))
 }
 fn ImageCopyUtil__m_createImage_1__pO__xImage(this: i64, p_originalImage: i64): i64 {
+    jr_fenter(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
         mut l_image := i64(jm_createImageWH_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage)))
         _ = l_image
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isMutable_0(l_image)) {
             jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageCopyUtil__uget_anchor(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_image
+            return jr_fret(l_image)
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_originalImage: i64, p_canvasScale: i64, p_resize: i64): i64 {
+    jr_fenter(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_canvasScale := i64(p_canvasScale)
@@ -116,12 +121,12 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
         mut l_newWidth := i64(jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getWidth_0(l_originalImage)))) * jf(l_canvasScale))))))
         _ = l_newWidth
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_newHeight := i64(jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getHeight_0(l_originalImage)))) * jf(l_canvasScale))))))
         _ = l_newHeight
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(l_resize) {
             if jr_test(jb(l_newWidth < l_newHeight)) {
@@ -134,18 +139,18 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: i64, p_
         mut l_originalBufferedImage := i64(jm_getBufferedImage_1__hO__xImage(ImageCopyUtil__uget_imageUtil(this), l_originalImage))
         _ = l_originalBufferedImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_bufferedImage := i64(jm_createBufferedImageWithLargerCanvas_3__hOII__xBufferedImage_int_int(ImageCopyUtil__uget_imageUtil(this), l_originalBufferedImage, l_newWidth, l_newHeight))
         _ = l_bufferedImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_image := i64(J2SEImmutableImage__new_1(l_bufferedImage))
         _ = l_image
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_image
+        return jr_fret(l_image)
 }
 

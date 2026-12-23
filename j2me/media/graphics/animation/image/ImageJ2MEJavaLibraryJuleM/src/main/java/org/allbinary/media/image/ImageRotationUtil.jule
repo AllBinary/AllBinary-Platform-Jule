@@ -15,15 +15,16 @@
 
 // jclass ImageRotationUtil extends Object
 // jfield ImageRotationUtil anchor
+// jprim ImageRotationUtil anchor
 let mut ImageRotationUtil__sinit: i64 = i64(0)
 let mut ImageRotationUtil__sv_instance: i64 = i64(0)
 fn ImageRotationUtil__sget_instance(): i64 {
     ImageRotationUtil__clinit()
-    return ImageRotationUtil__sv_instance
+    return jr_rd(ImageRotationUtil__sv_instance)
 }
 fn ImageRotationUtil__sset_instance(v: i64): i64 {
     ImageRotationUtil__clinit()
-    ImageRotationUtil__sv_instance = v
+    ImageRotationUtil__sv_instance = jr_rcswap(v, ImageRotationUtil__sv_instance)
     return v
 }
 fn ImageRotationUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn ImageRotationUtil__clinit(): i64 {
     }
     ImageRotationUtil__sinit = 1
     Object__clinit()
-    ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+    ImageRotationUtil__sv_instance = jr_rcswap(ImageRotationUtil__new_0(), ImageRotationUtil__sv_instance)
     return 0
 }
 fn ImageRotationUtil__initFields(this: i64): i64 {
@@ -43,8 +44,9 @@ fn ImageRotationUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ImageRotationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageRotationUtil__clinit()
-        return ImageRotationUtil__sget_instance()
+        return jr_fret(ImageRotationUtil__sget_instance())
 }
 fn ImageRotationUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,10 +67,11 @@ fn ImageRotationUtil__new_0(): i64 {
     return this
 }
 fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_originalImage: i64, p_rotationInDegrees: i64): i64 {
+    jr_fenter(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_rotationInDegrees := i64(p_rotationInDegrees)
     _ = l_rotationInDegrees
-        return l_originalImage
+        return jr_fret(l_originalImage)
 }
 

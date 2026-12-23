@@ -49,13 +49,15 @@ fn CompoundIndexedAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFact
     return this
 }
 fn CompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI(this: i64, p_size: i64): i64 {
+    jr_fenter(0)
     mut l_size := i64(p_size)
     _ = l_size
-        return jr_newArray(l_size)
+        return jr_fret(jr_newArray(l_size))
 }
 fn CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA(this: i64, p_animationArray: i64): i64 {
+    jr_fenter(0)
     mut l_animationArray := i64(p_animationArray)
     _ = l_animationArray
-        return CompoundIndexedAnimation__new_2(l_animationArray, jm_getOrCreateInstance_0(CompoundIndexedAnimationInterfaceFactory__uget_animationBehaviorFactory(this)))
+        return jr_fret(CompoundIndexedAnimation__new_2(l_animationArray, jm_getOrCreateInstance_0(CompoundIndexedAnimationInterfaceFactory__uget_animationBehaviorFactory(this))))
 }
 

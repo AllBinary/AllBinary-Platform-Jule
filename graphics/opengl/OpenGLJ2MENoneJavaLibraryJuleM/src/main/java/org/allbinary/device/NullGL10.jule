@@ -18,11 +18,11 @@ let mut NullGL10__sinit: i64 = i64(0)
 let mut NullGL10__sv_NULL_GL10: i64 = i64(0)
 fn NullGL10__sget_NULL_GL10(): i64 {
     NullGL10__clinit()
-    return NullGL10__sv_NULL_GL10
+    return jr_rd(NullGL10__sv_NULL_GL10)
 }
 fn NullGL10__sset_NULL_GL10(v: i64): i64 {
     NullGL10__clinit()
-    NullGL10__sv_NULL_GL10 = v
+    NullGL10__sv_NULL_GL10 = jr_rcswap(v, NullGL10__sv_NULL_GL10)
     return v
 }
 fn NullGL10__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullGL10__clinit(): i64 {
     }
     NullGL10__sinit = 1
     Object__clinit()
-    NullGL10__sv_NULL_GL10 = NullGL10__new_0()
+    NullGL10__sv_NULL_GL10 = jr_rcswap(NullGL10__new_0(), NullGL10__sv_NULL_GL10)
     return 0
 }
 fn NullGL10__initFields(this: i64): i64 {

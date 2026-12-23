@@ -18,11 +18,11 @@ let mut OpenGLVUtil__sinit: i64 = i64(0)
 let mut OpenGLVUtil__sv_instance: i64 = i64(0)
 fn OpenGLVUtil__sget_instance(): i64 {
     OpenGLVUtil__clinit()
-    return OpenGLVUtil__sv_instance
+    return jr_rd(OpenGLVUtil__sv_instance)
 }
 fn OpenGLVUtil__sset_instance(v: i64): i64 {
     OpenGLVUtil__clinit()
-    OpenGLVUtil__sv_instance = v
+    OpenGLVUtil__sv_instance = jr_rcswap(v, OpenGLVUtil__sv_instance)
     return v
 }
 fn OpenGLVUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn OpenGLVUtil__clinit(): i64 {
     }
     OpenGLVUtil__sinit = 1
     OpenGLVUtilBase__clinit()
-    OpenGLVUtil__sv_instance = OpenGLVUtil__new_0()
+    OpenGLVUtil__sv_instance = jr_rcswap(OpenGLVUtil__new_0(), OpenGLVUtil__sv_instance)
     return 0
 }
 fn OpenGLVUtil__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn OpenGLVUtil__new_0(): i64 {
     return this
 }
 fn OpenGLVUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLVUtil__clinit()
-        return OpenGLVUtil__sget_instance()
+        return jr_fret(OpenGLVUtil__sget_instance())
 }
 

@@ -63,40 +63,48 @@ fn AbFileItem__new_3(p_name: i64, p_fieldName: i64, p_byteArray: i64): i64 {
     return this
 }
 fn AbFileItem__m_getInputStream_0(this: i64): i64 {
+    jr_fenter(0)
         jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_getContentType_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn AbFileItem__m_getName_0(this: i64): i64 {
-        return AbFileItem__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(AbFileItem__uget_name(this))
 }
 fn AbFileItem__m_isInMemory_0(this: i64): i64 {
-        return 1
+    jr_fenterP(0)
+        return jr_fretP(1)
 }
 fn AbFileItem__m_getSize_0(this: i64): i64 {
-        return jr_alen(AbFileItem__uget_byteArray(this))
+    jr_fenterP(0)
+        return jr_fretP(jr_alen(AbFileItem__uget_byteArray(this)))
 }
 fn AbFileItem__m_get_0(this: i64): i64 {
-        return AbFileItem__uget_byteArray(this)
+    jr_fenter(0)
+        return jr_fret(AbFileItem__uget_byteArray(this))
 }
 fn AbFileItem__m_getString_1__pS(this: i64, p_encoding: i64): i64 {
+    jr_fenter(0)
     mut l_encoding := i64(p_encoding)
     _ = l_encoding
-        return jr_newString1(AbFileItem__uget_byteArray(this))
+        return jr_fret(jr_newString1(AbFileItem__uget_byteArray(this)))
 }
 fn AbFileItem__m_getString_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N72549 := i64(jm_getString_1__hA(FileItemUtil__s_getInstance_0(), AbFileItem__uget_byteArray(this)))
 _ = jret_N72549
 if (jexc != 0) {
     break
     }
-return jret_N72549
+return jr_fret(jret_N72549)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -105,90 +113,100 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AbFileItem__uget_logUtil(this), jgetf_EXCEPTION(AbFileItem__uget_commonStrings(this)), this, jr_str("getString"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_write_1__pO__xFile(this: i64, p_file: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileItem__m_write_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileItem__m_delete_0(this: i64): i64 {
+    jr_fenterP(0)
         ForcedLogUtil__s_log_2__hSS(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this)), jr_str("delete()"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileItem__m_getFieldName_0(this: i64): i64 {
-        return AbFileItem__uget_fieldName(this)
+    jr_fenter(0)
+        return jr_fret(AbFileItem__uget_fieldName(this))
 }
 fn AbFileItem__m_setFieldName_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         AbFileItem__uset_fieldName(this, l_name)
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileItem__m_isFormField_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), AbFileItem__uget_fieldName(this))) {
-            return 0
+            return jr_fretP(0)
         } else if jexc == 0 {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileItem__m_setFormField_1__pZ(this: i64, p_state: i64): i64 {
+    jr_fenterP(0)
     mut l_state := i64(p_state)
     _ = l_state
-    return 0
+    return jr_fretP(0)
 }
 fn AbFileItem__m_getOutputStream_0(this: i64): i64 {
+    jr_fenter(0)
         jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_getHeaders_0(this: i64): i64 {
+    jr_fenter(0)
         jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_setHeaders_1__pO__xFileItemHeaders(this: i64, p_fih: i64): i64 {
+    jr_fenterP(0)
     mut l_fih := i64(p_fih)
     _ = l_fih
         jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

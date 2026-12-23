@@ -19,21 +19,21 @@ let mut DownKeyEventHandlerBase__sinit: i64 = i64(0)
 let mut DownKeyEventHandlerBase__sv_TOTAL_LISTENERS: i64 = i64(0)
 fn DownKeyEventHandlerBase__sget_TOTAL_LISTENERS(): i64 {
     DownKeyEventHandlerBase__clinit()
-    return DownKeyEventHandlerBase__sv_TOTAL_LISTENERS
+    return jr_rd(DownKeyEventHandlerBase__sv_TOTAL_LISTENERS)
 }
 fn DownKeyEventHandlerBase__sset_TOTAL_LISTENERS(v: i64): i64 {
     DownKeyEventHandlerBase__clinit()
-    DownKeyEventHandlerBase__sv_TOTAL_LISTENERS = v
+    DownKeyEventHandlerBase__sv_TOTAL_LISTENERS = jr_rcswap(v, DownKeyEventHandlerBase__sv_TOTAL_LISTENERS)
     return v
 }
 let mut DownKeyEventHandlerBase__sv_LISTENER_LABEL: i64 = i64(0)
 fn DownKeyEventHandlerBase__sget_LISTENER_LABEL(): i64 {
     DownKeyEventHandlerBase__clinit()
-    return DownKeyEventHandlerBase__sv_LISTENER_LABEL
+    return jr_rd(DownKeyEventHandlerBase__sv_LISTENER_LABEL)
 }
 fn DownKeyEventHandlerBase__sset_LISTENER_LABEL(v: i64): i64 {
     DownKeyEventHandlerBase__clinit()
-    DownKeyEventHandlerBase__sv_LISTENER_LABEL = v
+    DownKeyEventHandlerBase__sv_LISTENER_LABEL = jr_rcswap(v, DownKeyEventHandlerBase__sv_LISTENER_LABEL)
     return v
 }
 fn DownKeyEventHandlerBase__clinit(): i64 {
@@ -42,8 +42,8 @@ fn DownKeyEventHandlerBase__clinit(): i64 {
     }
     DownKeyEventHandlerBase__sinit = 1
     BasicEventHandler__clinit()
-    DownKeyEventHandlerBase__sv_TOTAL_LISTENERS = jr_str(" Total PlayerGameInput Listeners: ")
-    DownKeyEventHandlerBase__sv_LISTENER_LABEL = jr_str(" PlayerGameInput Listener: ")
+    DownKeyEventHandlerBase__sv_TOTAL_LISTENERS = jr_rcswap(jr_str(" Total PlayerGameInput Listeners: "), DownKeyEventHandlerBase__sv_TOTAL_LISTENERS)
+    DownKeyEventHandlerBase__sv_LISTENER_LABEL = jr_rcswap(jr_str(" PlayerGameInput Listener: "), DownKeyEventHandlerBase__sv_LISTENER_LABEL)
     return 0
 }
 fn DownKeyEventHandlerBase__initFields(this: i64): i64 {
@@ -72,57 +72,62 @@ fn DownKeyEventHandlerBase__new_0(): i64 {
     return this
 }
 fn DownKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput(this: i64, p_playerGameInput: i64): i64 {
+    jr_fenterP(0)
     mut l_playerGameInput := i64(p_playerGameInput)
     _ = l_playerGameInput
         if jr_test(jnot(jm_contains_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list(this), l_playerGameInput))) {
             jm_add_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list(this), l_playerGameInput)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownKeyEventHandlerBase__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(DownKeyEventHandlerBase__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(DownKeyEventHandlerBase__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListenerSingleThreaded_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownKeyEventHandlerBase__m_removeListener_1__pO__xEventListenerInterface(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xEventListenerInterface(DownKeyEventHandlerBase__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownKeyEventHandlerBase__m_fireEventI_1__pO__xInteger(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         {
@@ -162,7 +167,7 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_index := i64(0)
         _ = l_index
@@ -195,17 +200,18 @@ _ = l_e
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO__xGameKeyEvent(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         mut l_size := i64(jm_size_0(DownKeyEventHandlerBase__uget_list(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(l_size)
@@ -244,7 +250,7 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_index := i64(0)
         _ = l_index
@@ -277,11 +283,12 @@ _ = l_e
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownKeyEventHandlerBase__m_processI_2__pOO__xInteger_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -290,11 +297,12 @@ fn DownKeyEventHandlerBase__m_processI_2__pOO__xInteger_EventListenerInterface(t
         _ = l_downKeyEventListenerInterface
         jm_onDownKey_1__hO__xInteger(l_downKeyEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownKeyEventHandlerBase__m_processEvent_2__pOO__xGameKeyEvent_EventListenerInterface(this: i64, p_eventObject: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
@@ -303,40 +311,41 @@ fn DownKeyEventHandlerBase__m_processEvent_2__pOO__xGameKeyEvent_EventListenerIn
         _ = l_downKeyEventListenerInterface
         jm_onDownKeyEvent_1__hO__xGameKeyEvent(l_downKeyEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownKeyEventHandlerBase__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, BasicEventHandler__m_toString_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, DownKeyEventHandlerBase__sget_TOTAL_LISTENERS())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(DownKeyEventHandlerBase__uget_list(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_eventListenerInterface := i64(0)
         _ = l_eventListenerInterface
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70483 := true
-_ = jfirst_N70483
+            mut jfirst_N70486 := true
+_ = jfirst_N70486
             for {
-                if (!jfirst_N70483) {
+                if (!jfirst_N70486) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70483 = false
+                jfirst_N70486 = false
                 if (!jr_test(jb(l_index < jm_size_0(DownKeyEventHandlerBase__uget_list(this))))) {
                     break
                 }
@@ -370,8 +379,8 @@ _ = l_e
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

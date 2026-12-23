@@ -58,6 +58,7 @@ fn PaymentGatewayTag__new_0(): i64 {
     return this
 }
 fn PaymentGatewayTag__m_process_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_anyType := i64(jm_getInstance_2__hUU(PaymentGatewayHelperFactory__new_0(), jm_getPropertiesHashMap_0(this), PaymentGatewayTag__uget_pageContext(this)))
             _ = l_anyType
@@ -79,7 +80,7 @@ fn PaymentGatewayTag__m_process_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
@@ -87,11 +88,11 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(PaymentGatewayTag__uget_logUtil(this), jr_str("LicensingException"), this, jgetf_PROCESS(PaymentGatewayTag__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -100,23 +101,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayTag__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayTag__uget_commonStrings(this)), this, jgetf_PROCESS(PaymentGatewayTag__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayTag__m_doStartTag_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             if jr_test(jm_isEnabled_0(this)) {
                 if jr_test(jb(jt(jb(jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR()) == 0)) || jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEORDERANDEVALBODY()) == 0)))) || jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR()) == 0)))) {
@@ -137,14 +139,14 @@ _ = jret_N71642
 if (jexc != 0) {
     break
     }
-return jret_N71642
+return jr_fretP(jret_N71642)
                     } else if jexc == 0 {
                         mut jret_N71620 := i64(PaymentGatewayTag__uget_EVAL_BODY_INCLUDE(this))
 _ = jret_N71620
 if (jexc != 0) {
     break
     }
-return jret_N71620
+return jr_fretP(jret_N71620)
                     }
                     if (jexc != 0) {
     break
@@ -155,7 +157,7 @@ _ = jret_N71431
 if (jexc != 0) {
     break
     }
-return jret_N71431
+return jr_fretP(jret_N71431)
                 }
                 if (jexc != 0) {
     break
@@ -164,7 +166,7 @@ return jret_N71431
             if (jexc != 0) {
     break
     }
-            return PaymentGatewayTag__uget_SKIP_BODY(this)
+            return jr_fretP(PaymentGatewayTag__uget_SKIP_BODY(this))
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -172,13 +174,13 @@ _ = l_e
             jexc = 0
             AbResponseHandler__s_sendJspTagRedirect_2__hUU(PaymentGatewayTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return PaymentGatewayTag__uget_SKIP_BODY(this)
+            return jr_fretP(PaymentGatewayTag__uget_SKIP_BODY(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

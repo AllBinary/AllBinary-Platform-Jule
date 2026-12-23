@@ -18,11 +18,11 @@ let mut NullPaintable__sinit: i64 = i64(0)
 let mut NullPaintable__sv_SINGLETON: i64 = i64(0)
 fn NullPaintable__sget_SINGLETON(): i64 {
     NullPaintable__clinit()
-    return NullPaintable__sv_SINGLETON
+    return jr_rd(NullPaintable__sv_SINGLETON)
 }
 fn NullPaintable__sset_SINGLETON(v: i64): i64 {
     NullPaintable__clinit()
-    NullPaintable__sv_SINGLETON = v
+    NullPaintable__sv_SINGLETON = jr_rcswap(v, NullPaintable__sv_SINGLETON)
     return v
 }
 fn NullPaintable__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullPaintable__clinit(): i64 {
     }
     NullPaintable__sinit = 1
     Paintable__clinit()
-    NullPaintable__sv_SINGLETON = NullPaintable__new_0()
+    NullPaintable__sv_SINGLETON = jr_rcswap(NullPaintable__new_0(), NullPaintable__sv_SINGLETON)
     return 0
 }
 fn NullPaintable__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn NullPaintable__new_0(): i64 {
     return this
 }
 fn NullPaintable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullPaintable__clinit()
-        return NullPaintable__sget_SINGLETON()
+        return jr_fret(NullPaintable__sget_SINGLETON())
 }
 

@@ -15,15 +15,16 @@
 
 // jclass KeyboardActionScriptInput extends BasicProfileActionScriptInput implements KeyboardActionScriptInputInterface
 // jfield KeyboardActionScriptInput logUtil keyArray keyboardActionScriptInputJPanel press release delayBetweenKeys
+// jprim KeyboardActionScriptInput press release delayBetweenKeys
 let mut KeyboardActionScriptInput__sinit: i64 = i64(0)
 let mut KeyboardActionScriptInput__sv_NAME: i64 = i64(0)
 fn KeyboardActionScriptInput__sget_NAME(): i64 {
     KeyboardActionScriptInput__clinit()
-    return KeyboardActionScriptInput__sv_NAME
+    return jr_rd(KeyboardActionScriptInput__sv_NAME)
 }
 fn KeyboardActionScriptInput__sset_NAME(v: i64): i64 {
     KeyboardActionScriptInput__clinit()
-    KeyboardActionScriptInput__sv_NAME = v
+    KeyboardActionScriptInput__sv_NAME = jr_rcswap(v, KeyboardActionScriptInput__sv_NAME)
     return v
 }
 fn KeyboardActionScriptInput__clinit(): i64 {
@@ -32,7 +33,7 @@ fn KeyboardActionScriptInput__clinit(): i64 {
     }
     KeyboardActionScriptInput__sinit = 1
     BasicProfileActionScriptInput__clinit()
-    KeyboardActionScriptInput__sv_NAME = jr_str("Keyboard")
+    KeyboardActionScriptInput__sv_NAME = jr_rcswap(jr_str("Keyboard"), KeyboardActionScriptInput__sv_NAME)
     return 0
 }
 fn KeyboardActionScriptInput__initFields(this: i64): i64 {
@@ -228,99 +229,113 @@ fn KeyboardActionScriptInput__new_0(): i64 {
     return this
 }
 fn KeyboardActionScriptInput__m_getDelayBetweenKeys_0(this: i64): i64 {
-        return KeyboardActionScriptInput__uget_delayBetweenKeys(this)
+    jr_fenterP(0)
+        return jr_fretP(KeyboardActionScriptInput__uget_delayBetweenKeys(this))
 }
 fn KeyboardActionScriptInput__m_setDelayBetweenKeys_1__pI(this: i64, p_delayBetweenKeys: i64): i64 {
+    jr_fenterP(0)
     mut l_delayBetweenKeys := i64(p_delayBetweenKeys)
     _ = l_delayBetweenKeys
         KeyboardActionScriptInput__uset_delayBetweenKeys(this, l_delayBetweenKeys)
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__m_isPress_0(this: i64): i64 {
-        return KeyboardActionScriptInput__uget_press(this)
+    jr_fenterP(0)
+        return jr_fretP(KeyboardActionScriptInput__uget_press(this))
 }
 fn KeyboardActionScriptInput__m_setPress_1__pZ(this: i64, p_press: i64): i64 {
+    jr_fenterP(0)
     mut l_press := i64(p_press)
     _ = l_press
         KeyboardActionScriptInput__uset_press(this, l_press)
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__m_isRelease_0(this: i64): i64 {
-        return KeyboardActionScriptInput__uget_release(this)
+    jr_fenterP(0)
+        return jr_fretP(KeyboardActionScriptInput__uget_release(this))
 }
 fn KeyboardActionScriptInput__m_setRelease_1__pZ(this: i64, p_release: i64): i64 {
+    jr_fenterP(0)
     mut l_release := i64(p_release)
     _ = l_release
         KeyboardActionScriptInput__uset_release(this, l_release)
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__m_isNormal_0(this: i64): i64 {
-        return jb(jt(jm_isRelease_0(this)) && jt(jm_isPress_0(this)))
+    jr_fenterP(0)
+        return jr_fretP(jb(jt(jm_isRelease_0(this)) && jt(jm_isPress_0(this))))
 }
 fn KeyboardActionScriptInput__m_setNormal_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setPress_1__hZ(this, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setRelease_1__hZ(this, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__m_getKeyArray_0(this: i64): i64 {
-        return KeyboardActionScriptInput__uget_keyArray(this)
+    jr_fenter(0)
+        return jr_fret(KeyboardActionScriptInput__uget_keyArray(this))
 }
 fn KeyboardActionScriptInput__m_setKeyArray_1__pA__xIntegerA(this: i64, p_keyArray: i64): i64 {
+    jr_fenterP(0)
     mut l_keyArray := i64(p_keyArray)
     _ = l_keyArray
         if jr_test(jb(l_keyArray != 0)) {
-            jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(this), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), jr_strOfLong(jr_alen(l_keyArray))), this, jr_str("setKeyArray"))
+            jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(this), jr_concatF(jgetf_START(CommonLabels__s_getInstance_0()), jr_strOfLong(jr_alen(l_keyArray)), 0, 1), this, jr_str("setKeyArray"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         KeyboardActionScriptInput__uset_keyArray(this, l_keyArray)
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__m_showDialog_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setVisible_1__hZ(jm_getKeyActionJDialog_0(KeyboardActionScriptInput__uget_keyboardActionScriptInputJPanel(this)), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__m_getText_0(this: i64): i64 {
-        return jm_getText_1__hA(this, jm_getKeyArray_0(this))
+    jr_fenter(0)
+        return jr_fret(jm_getText_1__hA(this, jm_getKeyArray_0(this)))
 }
 fn KeyboardActionScriptInput__m_setText_1__pS(this: i64, p_text: i64): i64 {
+    jr_fenterP(0)
     mut l_text := i64(p_text)
     _ = l_text
         jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(this), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_text), this, jr_str("setText"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_integerArray := i64(jm_integerArrayValue_1__hS(this, l_text))
         _ = l_integerArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setKeyArray_1__hA__xIntegerA(this, l_integerArray)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__s_getText_1__pA(p_integerArray: i64): i64 {
+    jr_fenter(1)
     KeyboardActionScriptInput__clinit()
     mut l_integerArray := i64(p_integerArray)
     _ = l_integerArray
         mut l_index := i64(0)
         _ = l_index
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jr_test(jb(l_index < jr_alen(l_integerArray))) {
             mut l_nextInteger := i64(jr_aget(l_integerArray, l_index))
@@ -334,7 +349,7 @@ fn KeyboardActionScriptInput__s_getText_1__pA(p_integerArray: i64): i64 {
     break
     }
             } else if jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("&#"), jr_strOf(l_nextInteger)), jr_str(";")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concat(jr_str("&#"), jr_strOf(l_nextInteger)), jr_str(";"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -345,21 +360,22 @@ fn KeyboardActionScriptInput__s_getText_1__pA(p_integerArray: i64): i64 {
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn KeyboardActionScriptInput__m_integerArrayValue_1__pS(this: i64, p_text: i64): i64 {
+    jr_fenter(0)
     mut l_text := i64(p_text)
     _ = l_text
         jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(this), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_text), this, jr_str("integerArrayValue"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_vector := i64(BasicArrayListD__new_0())
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_index := i64(0)
         _ = l_index
@@ -382,7 +398,7 @@ fn KeyboardActionScriptInput__m_integerArrayValue_1__pS(this: i64, p_text: i64):
                         if (jexc != 0) {
     break
     }
-                        jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(this), jr_concat(jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0()), jr_str(" Char String: ")), l_nextCharString), this, jr_str("integerArrayValue"))
+                        jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(this), jr_concatF(jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0()), jr_str(" Char String: ")), l_nextCharString, 1, 0), this, jr_str("integerArrayValue"))
                         if (jexc != 0) {
     break
     }
@@ -408,133 +424,138 @@ fn KeyboardActionScriptInput__m_integerArrayValue_1__pS(this: i64, p_text: i64):
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_integerArray := i64(jm_toArrayType_1__hA__xIntegerA(l_vector, jr_newArray(jm_size_0(l_vector))))
         _ = l_integerArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_integerArray
+        return jr_fret(l_integerArray)
 }
 fn KeyboardActionScriptInput__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N81372 := true
-_ = jfirst_N81372
+            mut jfirst_N81375 := true
+_ = jfirst_N81375
             for {
-                if (!jfirst_N81372) {
+                if (!jfirst_N81375) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81372 = false
+                jfirst_N81375 = false
                 if (!jr_test(jb(l_index < jr_alen(jm_getKeyArray_0(this))))) {
                     break
                 }
-            jm_put_2__hSS(l_hashMap, jr_concat(KeyboardActionScriptInputData__sget_KEY(), jr_strOfLong(l_index)), jr_strOfLong(jm_intValue_0(jr_aget(jm_getKeyArray_0(this), l_index))))
+            jm_put_2__hSS(l_hashMap, jr_concatF(KeyboardActionScriptInputData__sget_KEY(), jr_strOfLong(l_index), 0, 1), jr_strOfLong(jm_intValue_0(jr_aget(jm_getKeyArray_0(this), l_index))))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, KeyboardActionScriptInputData__sget_DELAY_BETWEEN_KEYS(), jr_strOfLong(jm_getDelayBetweenKeys_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, KeyboardActionScriptInputData__sget_PRESS(), jr_strOfBool(jm_isPress_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, KeyboardActionScriptInputData__sget_RELEASE(), jr_strOfBool(jm_isRelease_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(this), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toHashMap()"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn KeyboardActionScriptInput__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(BasicProfileActionScriptInput__m_toXmlNode_1__hO__xDocument(this, l_document))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, KeyboardActionScriptInputData__sget_NAME(), jm_toHashMap_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn KeyboardActionScriptInput__m_process_1__pO__xLong(this: i64, p_frame: i64): i64 {
+    jr_fenterP(0)
     mut l_frame := i64(p_frame)
     _ = l_frame
         KeyboardInputAutomationProcessor__s_process_1__hO(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__m_log_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(KeyboardActionScriptInput__uget_logUtil(this), jm_toString_0(this), this, jr_str("log"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn KeyboardActionScriptInput__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, BasicProfileActionScriptInput__m_toString_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Text: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getText_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" isPress: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isPress_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" isRelease: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isRelease_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Between Key Delay: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getDelayBetweenKeys_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

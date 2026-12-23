@@ -18,11 +18,11 @@ let mut ImageModifierUtil__sinit: i64 = i64(0)
 let mut ImageModifierUtil__sv_instance: i64 = i64(0)
 fn ImageModifierUtil__sget_instance(): i64 {
     ImageModifierUtil__clinit()
-    return ImageModifierUtil__sv_instance
+    return jr_rd(ImageModifierUtil__sv_instance)
 }
 fn ImageModifierUtil__sset_instance(v: i64): i64 {
     ImageModifierUtil__clinit()
-    ImageModifierUtil__sv_instance = v
+    ImageModifierUtil__sv_instance = jr_rcswap(v, ImageModifierUtil__sv_instance)
     return v
 }
 fn ImageModifierUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ImageModifierUtil__clinit(): i64 {
     }
     ImageModifierUtil__sinit = 1
     Object__clinit()
-    ImageModifierUtil__sv_instance = ImageModifierUtil__new_0()
+    ImageModifierUtil__sv_instance = jr_rcswap(ImageModifierUtil__new_0(), ImageModifierUtil__sv_instance)
     return 0
 }
 fn ImageModifierUtil__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ImageModifierUtil__new_0(): i64 {
     return this
 }
 fn ImageModifierUtil__s_getInstanceOrCreate_0(): i64 {
+    jr_fenter(0)
     ImageModifierUtil__clinit()
-        return ImageModifierUtil__sget_instance()
+        return jr_fret(ImageModifierUtil__sget_instance())
 }
 fn ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor(this: i64, p_unusedOriginalImage: i64, p_image: i64, p_imageIndex: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_unusedOriginalImage := i64(p_unusedOriginalImage)
     _ = l_unusedOriginalImage
     mut l_image := i64(p_image)
@@ -67,9 +69,10 @@ fn ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor(this: i64
     _ = l_imageIndex
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor(this: i64, p_unusedOriginalImage: i64, p_image: i64, p_imageIndex: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_unusedOriginalImage := i64(p_unusedOriginalImage)
     _ = l_unusedOriginalImage
     mut l_image := i64(p_image)
@@ -78,9 +81,10 @@ fn ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor(this: 
     _ = l_imageIndex
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int(this: i64, p_originalImage: i64, p_image: i64, p_imageIndex: i64, p_alphaInt: i64): i64 {
+    jr_fenterP(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_image := i64(p_image)
@@ -89,23 +93,26 @@ fn ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int(this: i64, p_ori
     _ = l_imageIndex
     mut l_alphaInt := i64(p_alphaInt)
     _ = l_alphaInt
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_getImageArray_1__pA__xImageA(this: i64, p_originalImageArray: i64): i64 {
+    jr_fenter(0)
     mut l_originalImageArray := i64(p_originalImageArray)
     _ = l_originalImageArray
-        return l_originalImageArray
+        return jr_fret(l_originalImageArray)
 }
 fn ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image(this: i64, p_imageArray: i64, p_index: i64, p_image: i64): i64 {
+    jr_fenterP(0)
     mut l_imageArray := i64(p_imageArray)
     _ = l_imageArray
     mut l_index := i64(p_index)
     _ = l_index
     mut l_image := i64(p_image)
     _ = l_image
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_reset_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

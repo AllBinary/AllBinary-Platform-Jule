@@ -15,6 +15,7 @@
 
 // jclass PrimitiveLongUtil extends Object
 // jfield PrimitiveLongUtil logUtil powerOfTen maxValue maxDigits charArray currentTotalDigits primitiveLongSingleton
+// jprim PrimitiveLongUtil powerOfTen maxValue maxDigits currentTotalDigits
 let mut PrimitiveLongUtil__sinit: i64 = i64(0)
 fn PrimitiveLongUtil__clinit(): i64 {
     if (PrimitiveLongUtil__sinit != 0) {
@@ -36,34 +37,35 @@ fn PrimitiveLongUtil__initFields(this: i64): i64 {
     return 0
 }
 fn PrimitiveLongUtil__s_createPowerOfTen_1__pI(p_powerOfTen: i64): i64 {
+    jr_fenter(0)
     PrimitiveLongUtil__clinit()
     mut l_powerOfTen := i64(p_powerOfTen)
     _ = l_powerOfTen
         mut l_primitiveLongUtil := i64(PrimitiveLongUtil__new_2(l_powerOfTen, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())))
         _ = l_primitiveLongUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jirem(l_powerOfTen, 10) != 0)) {
             mut l_logUtil := i64(LogUtil__s_getInstance_0())
             _ = l_logUtil
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSO__xString_PrimitiveLongUtil_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_primitiveLongUtil, jgetf_CONSTRUCTOR(l_commonStrings), Exception__new_1(jr_str("Max must be power of 10")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_primitiveLongUtil
+        return jr_fret(l_primitiveLongUtil)
 }
 fn PrimitiveLongUtil__init_2(this: i64, p_powerOfTen: i64, p_unused: i64): i64 {
     mut l_powerOfTen := i64(p_powerOfTen)
@@ -81,7 +83,7 @@ fn PrimitiveLongUtil__init_2(this: i64, p_powerOfTen: i64, p_unused: i64): i64 {
     }
         PrimitiveLongUtil__uset_powerOfTen(this, l_powerOfTen)
         PrimitiveLongUtil__uset_maxValue(this, ji((ji(l_powerOfTen * 10)) - 1))
-        PrimitiveLongUtil__uset_charArray(this, jr_newArray(PrimitiveLongUtil__uget_maxDigits(this)))
+        PrimitiveLongUtil__uset_charArray(this, jr_newArrayP(PrimitiveLongUtil__uget_maxDigits(this)))
         if (jexc != 0) {
     return 0
     }
@@ -98,24 +100,25 @@ fn PrimitiveLongUtil__new_2(p_powerOfTen: i64, p_unused: i64): i64 {
     return this
 }
 fn PrimitiveLongUtil__m_getCharArray_1__pI(this: i64, p_value: i64): i64 {
+    jr_fenter(0)
     mut l_value := i64(p_value)
     _ = l_value
         if jr_test(jb(l_value < 10)) {
             jm_setCurrentTotalDigits_1__hI(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_value)
+            return jr_fret(jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_value))
         }
         if jr_test(jb(l_value > PrimitiveLongUtil__uget_maxValue(this))) {
             jm_setCurrentTotalDigits_1__hI(this, 3)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this))
+            return jr_fret(jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this)))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_index := i64(0)
         _ = l_index
@@ -142,24 +145,27 @@ fn PrimitiveLongUtil__m_getCharArray_1__pI(this: i64, p_value: i64): i64 {
             l_div = jidiv(l_div, 10)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCurrentTotalDigits_1__hI(this, l_index)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PrimitiveLongUtil__uget_charArray(this)
+        return jr_fret(PrimitiveLongUtil__uget_charArray(this))
 }
 fn PrimitiveLongUtil__m_setCurrentTotalDigits_1__pI(this: i64, p_currentTotalDigits: i64): i64 {
+    jr_fenterP(0)
     mut l_currentTotalDigits := i64(p_currentTotalDigits)
     _ = l_currentTotalDigits
         PrimitiveLongUtil__uset_currentTotalDigits(this, l_currentTotalDigits)
-    return 0
+    return jr_fretP(0)
 }
 fn PrimitiveLongUtil__m_getCurrentTotalDigits_0(this: i64): i64 {
-        return PrimitiveLongUtil__uget_currentTotalDigits(this)
+    jr_fenterP(0)
+        return jr_fretP(PrimitiveLongUtil__uget_currentTotalDigits(this))
 }
 fn PrimitiveLongUtil__m_getMaxDigits_0(this: i64): i64 {
-        return PrimitiveLongUtil__uget_maxDigits(this)
+    jr_fenterP(0)
+        return jr_fretP(PrimitiveLongUtil__uget_maxDigits(this))
 }
 

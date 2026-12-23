@@ -19,11 +19,11 @@ let mut HtmlNameMathData__sinit: i64 = i64(0)
 let mut HtmlNameMathData__sv_instance: i64 = i64(0)
 fn HtmlNameMathData__sget_instance(): i64 {
     HtmlNameMathData__clinit()
-    return HtmlNameMathData__sv_instance
+    return jr_rd(HtmlNameMathData__sv_instance)
 }
 fn HtmlNameMathData__sset_instance(v: i64): i64 {
     HtmlNameMathData__clinit()
-    HtmlNameMathData__sv_instance = v
+    HtmlNameMathData__sv_instance = jr_rcswap(v, HtmlNameMathData__sv_instance)
     return v
 }
 fn HtmlNameMathData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HtmlNameMathData__clinit(): i64 {
     }
     HtmlNameMathData__sinit = 1
     Object__clinit()
-    HtmlNameMathData__sv_instance = HtmlNameMathData__new_0()
+    HtmlNameMathData__sv_instance = jr_rcswap(HtmlNameMathData__new_0(), HtmlNameMathData__sv_instance)
     return 0
 }
 fn HtmlNameMathData__initFields(this: i64): i64 {
@@ -59,8 +59,9 @@ fn HtmlNameMathData__initFields(this: i64): i64 {
     return 0
 }
 fn HtmlNameMathData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HtmlNameMathData__clinit()
-        return HtmlNameMathData__sget_instance()
+        return jr_fret(HtmlNameMathData__sget_instance())
 }
 fn HtmlNameMathData__init_0(this: i64): i64 {
     Object__init_0(this)

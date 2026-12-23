@@ -18,11 +18,11 @@ let mut ImageScaleUtil__sinit: i64 = i64(0)
 let mut ImageScaleUtil__sv_instance: i64 = i64(0)
 fn ImageScaleUtil__sget_instance(): i64 {
     ImageScaleUtil__clinit()
-    return ImageScaleUtil__sv_instance
+    return jr_rd(ImageScaleUtil__sv_instance)
 }
 fn ImageScaleUtil__sset_instance(v: i64): i64 {
     ImageScaleUtil__clinit()
-    ImageScaleUtil__sv_instance = v
+    ImageScaleUtil__sv_instance = jr_rcswap(v, ImageScaleUtil__sv_instance)
     return v
 }
 fn ImageScaleUtil__clinit(): i64 {
@@ -31,15 +31,16 @@ fn ImageScaleUtil__clinit(): i64 {
     }
     ImageScaleUtil__sinit = 1
     Object__clinit()
-    ImageScaleUtil__sv_instance = ImageScaleUtil__new_0()
+    ImageScaleUtil__sv_instance = jr_rcswap(ImageScaleUtil__new_0(), ImageScaleUtil__sv_instance)
     return 0
 }
 fn ImageScaleUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ImageScaleUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageScaleUtil__clinit()
-        return ImageScaleUtil__sget_instance()
+        return jr_fret(ImageScaleUtil__sget_instance())
 }
 fn ImageScaleUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,6 +61,7 @@ fn ImageScaleUtil__new_0(): i64 {
     return this
 }
 fn ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean(this: i64, p_imageCache: i64, p_originalImage: i64, p_scaleNominatorX: i64, p_scaleDenominatorX: i64, p_scaleNominatorY: i64, p_scaleDenominatorY: i64, p_cached: i64): i64 {
+    jr_fenter(0)
     mut l_imageCache := i64(p_imageCache)
     _ = l_imageCache
     mut l_originalImage := i64(p_originalImage)
@@ -74,9 +76,10 @@ fn ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_flo
     _ = l_scaleDenominatorY
     mut l_cached := i64(p_cached)
     _ = l_cached
-        return jm_createImage3_8__hOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1)
+        return jr_fret(jm_createImage3_8__hOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1))
 }
 fn ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this: i64, p_imageCache: i64, p_originalImage: i64, p_scaleNominatorX: i64, p_scaleDenominatorX: i64, p_scaleNominatorY: i64, p_scaleDenominatorY: i64, p_cached: i64, p_mutable: i64): i64 {
+    jr_fenter(0)
     mut l_imageCache := i64(p_imageCache)
     _ = l_imageCache
     mut l_originalImage := i64(p_originalImage)
@@ -93,6 +96,6 @@ fn ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_fl
     _ = l_cached
     mut l_mutable := i64(p_mutable)
     _ = l_mutable
-        return l_originalImage
+        return jr_fret(l_originalImage)
 }
 

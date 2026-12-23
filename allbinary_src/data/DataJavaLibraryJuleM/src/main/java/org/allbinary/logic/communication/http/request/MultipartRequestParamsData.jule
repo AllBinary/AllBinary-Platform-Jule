@@ -18,11 +18,11 @@ let mut MultipartRequestParamsData__sinit: i64 = i64(0)
 let mut MultipartRequestParamsData__sv_HASHMAP: i64 = i64(0)
 fn MultipartRequestParamsData__sget_HASHMAP(): i64 {
     MultipartRequestParamsData__clinit()
-    return MultipartRequestParamsData__sv_HASHMAP
+    return jr_rd(MultipartRequestParamsData__sv_HASHMAP)
 }
 fn MultipartRequestParamsData__sset_HASHMAP(v: i64): i64 {
     MultipartRequestParamsData__clinit()
-    MultipartRequestParamsData__sv_HASHMAP = v
+    MultipartRequestParamsData__sv_HASHMAP = jr_rcswap(v, MultipartRequestParamsData__sv_HASHMAP)
     return v
 }
 fn MultipartRequestParamsData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn MultipartRequestParamsData__clinit(): i64 {
     }
     MultipartRequestParamsData__sinit = 1
     Object__clinit()
-    MultipartRequestParamsData__sv_HASHMAP = jr_str("MULTIPART_REQUEST_HASHMAP")
+    MultipartRequestParamsData__sv_HASHMAP = jr_rcswap(jr_str("MULTIPART_REQUEST_HASHMAP"), MultipartRequestParamsData__sv_HASHMAP)
     return 0
 }
 fn MultipartRequestParamsData__initFields(this: i64): i64 {

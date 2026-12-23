@@ -18,11 +18,11 @@ let mut ParentInventoryTagHelper__sinit: i64 = i64(0)
 let mut ParentInventoryTagHelper__sv_instance: i64 = i64(0)
 fn ParentInventoryTagHelper__sget_instance(): i64 {
     ParentInventoryTagHelper__clinit()
-    return ParentInventoryTagHelper__sv_instance
+    return jr_rd(ParentInventoryTagHelper__sv_instance)
 }
 fn ParentInventoryTagHelper__sset_instance(v: i64): i64 {
     ParentInventoryTagHelper__clinit()
-    ParentInventoryTagHelper__sv_instance = v
+    ParentInventoryTagHelper__sv_instance = jr_rcswap(v, ParentInventoryTagHelper__sv_instance)
     return v
 }
 fn ParentInventoryTagHelper__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ParentInventoryTagHelper__clinit(): i64 {
     }
     ParentInventoryTagHelper__sinit = 1
     Object__clinit()
-    ParentInventoryTagHelper__sv_instance = ParentInventoryTagHelper__new_0()
+    ParentInventoryTagHelper__sv_instance = jr_rcswap(ParentInventoryTagHelper__new_0(), ParentInventoryTagHelper__sv_instance)
     return 0
 }
 fn ParentInventoryTagHelper__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ParentInventoryTagHelper__new_0(): i64 {
     return this
 }
 fn ParentInventoryTagHelper__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ParentInventoryTagHelper__clinit()
-        return ParentInventoryTagHelper__sget_instance()
+        return jr_fret(ParentInventoryTagHelper__sget_instance())
 }
 fn ParentInventoryTagHelper__m_isValid_2__pOO__xAny_Tag(this: i64, p_tagClass: i64, p_parentTag: i64): i64 {
+    jr_fenterP(1)
     mut l_tagClass := i64(p_tagClass)
     _ = l_tagClass
     mut l_parentTag := i64(p_parentTag)
@@ -66,39 +68,39 @@ fn ParentInventoryTagHelper__m_isValid_2__pOO__xAny_Tag(this: i64, p_tagClass: i
         if jr_test(jb(l_parentTag == 0)) {
             jthrow(Exception__new_1(jr_str("Must have parent tag.")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jnot((jb(jisa(jclass(l_parentTag), jcid_HelperTag))))) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("Must have at least a "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("tags.HelperTag"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str(" as parent"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("and not: "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_parentTag))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 

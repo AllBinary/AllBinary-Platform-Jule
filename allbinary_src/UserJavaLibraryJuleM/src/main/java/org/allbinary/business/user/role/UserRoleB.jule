@@ -18,11 +18,11 @@ let mut UserRoleB__sinit: i64 = i64(0)
 let mut UserRoleB__sv_roleVector: i64 = i64(0)
 fn UserRoleB__sget_roleVector(): i64 {
     UserRoleB__clinit()
-    return UserRoleB__sv_roleVector
+    return jr_rd(UserRoleB__sv_roleVector)
 }
 fn UserRoleB__sset_roleVector(v: i64): i64 {
     UserRoleB__clinit()
-    UserRoleB__sv_roleVector = v
+    UserRoleB__sv_roleVector = jr_rcswap(v, UserRoleB__sv_roleVector)
     return v
 }
 fn UserRoleB__clinit(): i64 {
@@ -31,7 +31,7 @@ fn UserRoleB__clinit(): i64 {
     }
     UserRoleB__sinit = 1
     UserRole__clinit()
-    UserRoleB__sv_roleVector = BasicArrayListD__new_0()
+    UserRoleB__sv_roleVector = jr_rcswap(BasicArrayListD__new_0(), UserRoleB__sv_roleVector)
     return 0
 }
 fn UserRoleB__initFields(this: i64): i64 {
@@ -64,23 +64,24 @@ fn UserRoleB__new_2(p_aBasicUserRole: i64, p_aUserFactoryInterface: i64): i64 {
     return this
 }
 fn UserRoleB__s_getRole_1__pS(p_role: i64): i64 {
+    jr_fenter(0)
     UserRoleB__clinit()
     mut l_role := i64(p_role)
     _ = l_role
         UserRoleFactory__s_getInstance_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_role))) {
             mut l_roleVector := i64(UserRoleB__s_getAll_0())
             _ = l_roleVector
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_size := i64(jm_size_0(l_roleVector))
             _ = l_size
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 mut l_index := i64(0)
@@ -101,7 +102,7 @@ _ = jfirst_N69409
     break
     }
                 if jr_test(jb(jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0)) {
-                    return l_userRole
+                    return jr_fret(l_userRole)
                 }
                 if (jexc != 0) {
     break
@@ -109,24 +110,25 @@ _ = jfirst_N69409
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(jr_str("Unable to get role - Unknown Role = "), l_role)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserRoleB__s_getAll_0(): i64 {
+    jr_fenter(0)
     UserRoleB__clinit()
         UserRoleFactory__s_getInstance_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return UserRoleB__sget_roleVector()
+        return jr_fret(UserRoleB__sget_roleVector())
 }
 

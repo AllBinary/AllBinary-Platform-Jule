@@ -7,11 +7,11 @@ let mut FileItemUtil__sinit: i64 = i64(0)
 let mut FileItemUtil__sv_instance: i64 = i64(0)
 fn FileItemUtil__sget_instance(): i64 {
     FileItemUtil__clinit()
-    return FileItemUtil__sv_instance
+    return jr_rd(FileItemUtil__sv_instance)
 }
 fn FileItemUtil__sset_instance(v: i64): i64 {
     FileItemUtil__clinit()
-    FileItemUtil__sv_instance = v
+    FileItemUtil__sv_instance = jr_rcswap(v, FileItemUtil__sv_instance)
     return v
 }
 fn FileItemUtil__clinit(): i64 {
@@ -20,7 +20,7 @@ fn FileItemUtil__clinit(): i64 {
     }
     FileItemUtil__sinit = 1
     Object__clinit()
-    FileItemUtil__sv_instance = FileItemUtil__new_0()
+    FileItemUtil__sv_instance = jr_rcswap(FileItemUtil__new_0(), FileItemUtil__sv_instance)
     return 0
 }
 fn FileItemUtil__initFields(this: i64): i64 {
@@ -52,26 +52,30 @@ fn FileItemUtil__new_0(): i64 {
     return this
 }
 fn FileItemUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FileItemUtil__clinit()
-        return FileItemUtil__sget_instance()
+        return jr_fret(FileItemUtil__sget_instance())
 }
 fn FileItemUtil__m_getString_1__pA__xbyteA(this: i64, p_byteArray: i64): i64 {
+    jr_fenter(0)
     mut l_byteArray := i64(p_byteArray)
     _ = l_byteArray
-        return jr_newString1(l_byteArray)
+        return jr_fret(jr_newString1(l_byteArray))
 }
 fn FileItemUtil__m_getString_1__pO__xFileItemStream(this: i64, p_fileItem: i64): i64 {
+    jr_fenter(0)
     mut l_fileItem := i64(p_fileItem)
     _ = l_fileItem
-        return jr_newString1(jm_getBytes_1__hO__xFileItemStream(this, l_fileItem))
+        return jr_fret(jr_newString1(jm_getBytes_1__hO__xFileItemStream(this, l_fileItem)))
 }
 fn FileItemUtil__m_getBytes_1__pO__xFileItemStream(this: i64, p_fileItem: i64): i64 {
+    jr_fenter(1)
     mut l_fileItem := i64(p_fileItem)
     _ = l_fileItem
         mut l_streamUtil := i64(StreamUtil__s_getInstance_0())
         _ = l_streamUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_inputStream := i64(0)
         _ = l_inputStream
@@ -92,7 +96,7 @@ fn FileItemUtil__m_getBytes_1__pO__xFileItemStream(this: i64, p_fileItem: i64): 
     break
     }
             } else if jexc == 0 {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -121,57 +125,58 @@ fn FileItemUtil__m_getBytes_1__pO__xFileItemStream(this: i64, p_fileItem: i64): 
             if (jexc != 0) {
     break
     }
-            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384)))
+            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(l_streamUtil, l_inputStream, l_outputStream, jr_newArrayP(16384)))
             if (jexc != 0) {
     break
     }
-            mut jret_N70977 := i64(jm_toByteArray_0(l_outputStream))
-_ = jret_N70977
+            mut jret_N70980 := i64(jm_toByteArray_0(l_outputStream))
+_ = jret_N70980
 if (jexc != 0) {
     break
     }
     {
             jm_close_1__hO__xByteArrayOutputStream(l_streamUtil, l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_1__hO__xInputStream(l_streamUtil, l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
     }
-return jret_N70977
+return jr_fret(jret_N70980)
         }
         {
-            mut jsave_N70438 := i64(jexc)
-_ = jsave_N70438
+            mut jsave_N70439 := i64(jexc)
+_ = jsave_N70439
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(l_streamUtil, l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_1__hO__xInputStream(l_streamUtil, l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N70438
+    jexc = jsave_N70439
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileItemUtil__m_write_2__pOO__xFileItem_AbFile(this: i64, p_fileItem: i64, p_file: i64): i64 {
+    jr_fenterP(0)
     mut l_fileItem := i64(p_fileItem)
     _ = l_fileItem
     mut l_file := i64(p_file)
     _ = l_file
         jm_write_1__hU(l_fileItem, AbFileNativeUtil__s_get_1__hO__xAbFile(l_file))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

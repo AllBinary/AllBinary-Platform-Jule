@@ -72,6 +72,7 @@ fn InventoryRequestHelper__new_2(p_propertiesHashMap: i64, p_pageContext: i64): 
     return this
 }
 fn InventoryRequestHelper__m_insert_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_dataMappingInterface := i64(jm_getItemInterface_0(this))
             _ = l_dataMappingInterface
@@ -98,7 +99,7 @@ fn InventoryRequestHelper__m_insert_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -109,20 +110,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings(this)), this, jr_str("insert()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryRequestHelper__m_delete_0(this: i64): i64 {
+    jr_fenter(1)
         for {
             mut l_dataMappingInterface := i64(jm_getItemInterface_0(this))
             _ = l_dataMappingInterface
@@ -138,7 +140,7 @@ fn InventoryRequestHelper__m_delete_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -177,7 +179,7 @@ fn InventoryRequestHelper__m_delete_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -188,20 +190,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings(this)), this, jgetf_DO_START_TAG(InventoryRequestHelper__uget_tagStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryRequestHelper__m_update_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             jm_delete_0(this)
             if (jexc != 0) {
@@ -222,7 +225,7 @@ fn InventoryRequestHelper__m_update_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -233,20 +236,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryRequestHelper__m_getItemInterface_0(this: i64): i64 {
-        return InventoryRequestHelper__uget_itemInterface(this)
+    jr_fenter(0)
+        return jr_fret(InventoryRequestHelper__uget_itemInterface(this))
 }
 

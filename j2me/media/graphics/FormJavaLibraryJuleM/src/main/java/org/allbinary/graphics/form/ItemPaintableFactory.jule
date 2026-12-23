@@ -18,11 +18,11 @@ let mut ItemPaintableFactory__sinit: i64 = i64(0)
 let mut ItemPaintableFactory__sv_instance: i64 = i64(0)
 fn ItemPaintableFactory__sget_instance(): i64 {
     ItemPaintableFactory__clinit()
-    return ItemPaintableFactory__sv_instance
+    return jr_rd(ItemPaintableFactory__sv_instance)
 }
 fn ItemPaintableFactory__sset_instance(v: i64): i64 {
     ItemPaintableFactory__clinit()
-    ItemPaintableFactory__sv_instance = v
+    ItemPaintableFactory__sv_instance = jr_rcswap(v, ItemPaintableFactory__sv_instance)
     return v
 }
 fn ItemPaintableFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ItemPaintableFactory__clinit(): i64 {
     }
     ItemPaintableFactory__sinit = 1
     ItemPaintable__clinit()
-    ItemPaintableFactory__sv_instance = ItemPaintableFactory__new_0()
+    ItemPaintableFactory__sv_instance = jr_rcswap(ItemPaintableFactory__new_0(), ItemPaintableFactory__sv_instance)
     return 0
 }
 fn ItemPaintableFactory__initFields(this: i64): i64 {
@@ -55,12 +55,14 @@ fn ItemPaintableFactory__new_0(): i64 {
     return this
 }
 fn ItemPaintableFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ItemPaintableFactory__clinit()
-        return ItemPaintableFactory__sget_instance()
+        return jr_fret(ItemPaintableFactory__sget_instance())
 }
 fn ItemPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm(this: i64, p_paintableForm: i64): i64 {
+    jr_fenter(0)
     mut l_paintableForm := i64(p_paintableForm)
     _ = l_paintableForm
-        return ItemPaintableFactory__sget_instance()
+        return jr_fret(ItemPaintableFactory__sget_instance())
 }
 

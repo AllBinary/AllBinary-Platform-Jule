@@ -18,11 +18,11 @@ let mut ExplosionBasicSound__sinit: i64 = i64(0)
 let mut ExplosionBasicSound__sv_soundInterface: i64 = i64(0)
 fn ExplosionBasicSound__sget_soundInterface(): i64 {
     ExplosionBasicSound__clinit()
-    return ExplosionBasicSound__sv_soundInterface
+    return jr_rd(ExplosionBasicSound__sv_soundInterface)
 }
 fn ExplosionBasicSound__sset_soundInterface(v: i64): i64 {
     ExplosionBasicSound__clinit()
-    ExplosionBasicSound__sv_soundInterface = v
+    ExplosionBasicSound__sv_soundInterface = jr_rcswap(v, ExplosionBasicSound__sv_soundInterface)
     return v
 }
 fn ExplosionBasicSound__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ExplosionBasicSound__clinit(): i64 {
     }
     ExplosionBasicSound__sinit = 1
     CompositeSound__clinit()
-    ExplosionBasicSound__sv_soundInterface = ExplosionBasicSound__new_0()
+    ExplosionBasicSound__sv_soundInterface = jr_rcswap(ExplosionBasicSound__new_0(), ExplosionBasicSound__sv_soundInterface)
     return 0
 }
 fn ExplosionBasicSound__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn ExplosionBasicSound__new_0(): i64 {
     return this
 }
 fn ExplosionBasicSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ExplosionBasicSound__clinit()
-        return ExplosionBasicSound__sget_soundInterface()
+        return jr_fret(ExplosionBasicSound__sget_soundInterface())
 }
 

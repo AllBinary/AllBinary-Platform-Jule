@@ -19,11 +19,11 @@ let mut FileStreamFactory__sinit: i64 = i64(0)
 let mut FileStreamFactory__sv_SINGLETON: i64 = i64(0)
 fn FileStreamFactory__sget_SINGLETON(): i64 {
     FileStreamFactory__clinit()
-    return FileStreamFactory__sv_SINGLETON
+    return jr_rd(FileStreamFactory__sv_SINGLETON)
 }
 fn FileStreamFactory__sset_SINGLETON(v: i64): i64 {
     FileStreamFactory__clinit()
-    FileStreamFactory__sv_SINGLETON = v
+    FileStreamFactory__sv_SINGLETON = jr_rcswap(v, FileStreamFactory__sv_SINGLETON)
     return v
 }
 fn FileStreamFactory__clinit(): i64 {
@@ -32,24 +32,25 @@ fn FileStreamFactory__clinit(): i64 {
     }
     FileStreamFactory__sinit = 1
     Object__clinit()
-    FileStreamFactory__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    FileStreamFactory__sv_SINGLETON = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), FileStreamFactory__sv_SINGLETON)
     return 0
 }
 fn FileStreamFactory__initFields(this: i64): i64 {
     return 0
 }
 fn FileStreamFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FileStreamFactory__clinit()
         if jr_test(jb(FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return FileStreamFactory__sget_SINGLETON()
+        return jr_fret(FileStreamFactory__sget_SINGLETON())
 }
 fn FileStreamFactory__init_1(this: i64, p_context: i64): i64 {
     mut l_context := i64(p_context)
@@ -73,13 +74,15 @@ fn FileStreamFactory__new_1(p_context: i64): i64 {
     return this
 }
 fn FileStreamFactory__m_getFileInputStreamInstance_2__pSS(this: i64, p_path: i64, p_fileName: i64): i64 {
+    jr_fenter(0)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_fileName := i64(p_fileName)
     _ = l_fileName
-        return AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0(this), l_fileName))
+        return jr_fret(AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0(this), l_fileName)))
 }
 fn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: i64, p_path: i64, p_fileName: i64): i64 {
+    jr_fenter(0)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_fileName := i64(p_fileName)
@@ -87,26 +90,28 @@ fn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: i64, p_path: i6
         mut l_context := i64(jm_getContext_0(this))
         _ = l_context
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_deleteFile_1__hS(l_context, l_fileName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AbFileOutputStream__new_1(jm_openFileOutput_2__hSI(l_context, l_fileName, 0))
+        return jr_fret(AbFileOutputStream__new_1(jm_openFileOutput_2__hSI(l_context, l_fileName, 0)))
 }
 fn FileStreamFactory__m_delete_2__pSS(this: i64, p_path: i64, p_fileName: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_fileName := i64(p_fileName)
     _ = l_fileName
         jm_deleteFile_1__hS(jm_getContext_0(this), l_fileName)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileStreamFactory__m_getContext_0(this: i64): i64 {
-        return FileStreamFactory__uget_context(this)
+    jr_fenter(0)
+        return jr_fret(FileStreamFactory__uget_context(this))
 }
 

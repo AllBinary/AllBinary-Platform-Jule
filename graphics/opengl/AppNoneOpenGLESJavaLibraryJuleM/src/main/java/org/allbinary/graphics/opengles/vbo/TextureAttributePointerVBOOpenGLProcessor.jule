@@ -18,11 +18,11 @@ let mut TextureAttributePointerVBOOpenGLProcessor__sinit: i64 = i64(0)
 let mut TextureAttributePointerVBOOpenGLProcessor__sv_instance: i64 = i64(0)
 fn TextureAttributePointerVBOOpenGLProcessor__sget_instance(): i64 {
     TextureAttributePointerVBOOpenGLProcessor__clinit()
-    return TextureAttributePointerVBOOpenGLProcessor__sv_instance
+    return jr_rd(TextureAttributePointerVBOOpenGLProcessor__sv_instance)
 }
 fn TextureAttributePointerVBOOpenGLProcessor__sset_instance(v: i64): i64 {
     TextureAttributePointerVBOOpenGLProcessor__clinit()
-    TextureAttributePointerVBOOpenGLProcessor__sv_instance = v
+    TextureAttributePointerVBOOpenGLProcessor__sv_instance = jr_rcswap(v, TextureAttributePointerVBOOpenGLProcessor__sv_instance)
     return v
 }
 fn TextureAttributePointerVBOOpenGLProcessor__clinit(): i64 {
@@ -31,15 +31,16 @@ fn TextureAttributePointerVBOOpenGLProcessor__clinit(): i64 {
     }
     TextureAttributePointerVBOOpenGLProcessor__sinit = 1
     ObjectThreedOpenGLProcessor__clinit()
-    TextureAttributePointerVBOOpenGLProcessor__sv_instance = TextureAttributePointerVBOOpenGLProcessor__new_0()
+    TextureAttributePointerVBOOpenGLProcessor__sv_instance = jr_rcswap(TextureAttributePointerVBOOpenGLProcessor__new_0(), TextureAttributePointerVBOOpenGLProcessor__sv_instance)
     return 0
 }
 fn TextureAttributePointerVBOOpenGLProcessor__initFields(this: i64): i64 {
     return 0
 }
 fn TextureAttributePointerVBOOpenGLProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TextureAttributePointerVBOOpenGLProcessor__clinit()
-        return TextureAttributePointerVBOOpenGLProcessor__sget_instance()
+        return jr_fret(TextureAttributePointerVBOOpenGLProcessor__sget_instance())
 }
 fn TextureAttributePointerVBOOpenGLProcessor__init_0(this: i64): i64 {
     ObjectThreedOpenGLProcessor__init_0(this)
@@ -60,14 +61,15 @@ fn TextureAttributePointerVBOOpenGLProcessor__new_0(): i64 {
     return this
 }
 fn TextureAttributePointerVBOOpenGLProcessor__m_process_2__pOO__xGL10_Any(this: i64, p_gl: i64, p_anyType: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

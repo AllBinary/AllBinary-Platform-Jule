@@ -63,6 +63,7 @@ fn BasicTransformer__new_2(p_abeClientInformation: i64, p_transformInfoInterface
     return this
 }
 fn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenterP(1)
     mut l_file := i64(p_file)
     _ = l_file
         mut l_outputStream := i64(0)
@@ -78,7 +79,7 @@ fn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile(this
             if (jexc != 0) {
     break
     }
-            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)))
+            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArrayP(16384)))
             if (jexc != 0) {
     break
     }
@@ -117,7 +118,7 @@ _ = l_e
             jexc = 0
             for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -154,27 +155,28 @@ _ = l_e
             }
         }
         {
-            mut jsave_N73881 := i64(jexc)
-_ = jsave_N73881
+            mut jsave_N73882 := i64(jexc)
+_ = jsave_N73882
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil(this), l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_close_1__hO__xAbFileInputStream(BasicTransformer__uget_streamUtil(this), l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N73881
+    jexc = jsave_N73882
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicTransformer__m_setEncryptedTemplateAsInputStream_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_outputStream := i64(0)
         _ = l_outputStream
         mut l_inputStream := i64(0)
@@ -188,7 +190,7 @@ fn BasicTransformer__m_setEncryptedTemplateAsInputStream_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xByteArrayInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)))
+            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xByteArrayInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArrayP(16384)))
             if (jexc != 0) {
     break
     }
@@ -243,27 +245,28 @@ _ = l_e
             }
         }
         {
-            mut jsave_N75042 := i64(jexc)
-_ = jsave_N75042
+            mut jsave_N75045 := i64(jexc)
+_ = jsave_N75045
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil(this), l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_close_1__hO__xByteArrayInputStream(BasicTransformer__uget_streamUtil(this), l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N75042
+    jexc = jsave_N75045
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicTransformer__m_setTemplateAsInputStream_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_inputStream := i64(0)
         _ = l_inputStream
         mut l_outputStream := i64(0)
@@ -374,19 +377,19 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: i64): i64 {
                         if (jexc != 0) {
     break
     }
-                        mut jret_N78540 := i64(0)
-_ = jret_N78540
+                        mut jret_N78543 := i64(0)
+_ = jret_N78543
     {
             jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil(this), l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_close_1__hO__xAbFileInputStream(BasicTransformer__uget_streamUtil(this), l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
     }
-return jret_N78540
+return jr_fretP(jret_N78543)
                     } else if jexc == 0 {
                         mut l_file := i64(AbFile__s_createAbFileFromAbPath_1__hU(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this))))
                         _ = l_file
@@ -420,7 +423,7 @@ return jret_N78540
                             if (jexc != 0) {
     break
     }
-                            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)))
+                            l_outputStream = jr_keep(l_outputStream, jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArrayP(16384)))
                             if (jexc != 0) {
     break
     }
@@ -441,19 +444,19 @@ return jret_N78540
                             if (jexc != 0) {
     break
     }
-                            mut jret_N78501 := i64(0)
-_ = jret_N78501
+                            mut jret_N78504 := i64(0)
+_ = jret_N78504
     {
             jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil(this), l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_close_1__hO__xAbFileInputStream(BasicTransformer__uget_streamUtil(this), l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
     }
-return jret_N78501
+return jr_fretP(jret_N78504)
                         }
                         if (jexc != 0) {
     break
@@ -536,28 +539,28 @@ _ = l_e
             }
         }
         {
-            mut jsave_N76023 := i64(jexc)
-_ = jsave_N76023
+            mut jsave_N76026 := i64(jexc)
+_ = jsave_N76026
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil(this), l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_close_1__hO__xAbFileInputStream(BasicTransformer__uget_streamUtil(this), l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N76023
+    jexc = jsave_N76026
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jthrow(Exception__new_1(jr_str("Error setTemplateAsInputStream()")))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

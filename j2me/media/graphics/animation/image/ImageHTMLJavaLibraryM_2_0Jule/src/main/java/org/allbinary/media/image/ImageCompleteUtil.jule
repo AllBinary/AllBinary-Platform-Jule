@@ -19,11 +19,11 @@ let mut ImageCompleteUtil__sinit: i64 = i64(0)
 let mut ImageCompleteUtil__sv_instance: i64 = i64(0)
 fn ImageCompleteUtil__sget_instance(): i64 {
     ImageCompleteUtil__clinit()
-    return ImageCompleteUtil__sv_instance
+    return jr_rd(ImageCompleteUtil__sv_instance)
 }
 fn ImageCompleteUtil__sset_instance(v: i64): i64 {
     ImageCompleteUtil__clinit()
-    ImageCompleteUtil__sv_instance = v
+    ImageCompleteUtil__sv_instance = jr_rcswap(v, ImageCompleteUtil__sv_instance)
     return v
 }
 fn ImageCompleteUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ImageCompleteUtil__clinit(): i64 {
     }
     ImageCompleteUtil__sinit = 1
     Object__clinit()
-    ImageCompleteUtil__sv_instance = ImageCompleteUtil__new_0()
+    ImageCompleteUtil__sv_instance = jr_rcswap(ImageCompleteUtil__new_0(), ImageCompleteUtil__sv_instance)
     return 0
 }
 fn ImageCompleteUtil__initFields(this: i64): i64 {
@@ -64,17 +64,20 @@ fn ImageCompleteUtil__new_0(): i64 {
     return this
 }
 fn ImageCompleteUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageCompleteUtil__clinit()
-        return ImageCompleteUtil__sget_instance()
+        return jr_fret(ImageCompleteUtil__sget_instance())
 }
 fn ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String(this: i64, p_image: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_name := i64(p_name)
     _ = l_name
-    return 0
+    return jr_fretP(0)
 }
 fn ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper(this: i64, p_image: i64, p_name: i64, p_timeDelayHelper: i64): i64 {
+    jr_fenterP(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_name := i64(p_name)
@@ -86,53 +89,55 @@ fn ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper(this: i64
         mut l_playnCoreImage := i64(jm_getImage_0(l_playnImage))
         _ = l_playnCoreImage
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jnot(jm_isReady_0(l_playnCoreImage))) || jt(jb(jladd(jm_width_0(l_playnCoreImage), jm_height_0(l_playnCoreImage)) <= 0)))) {
             jm_handleTimeout_1__hS(this, l_name)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_isReady_0(l_image))) {
             jm_init_1__hU(l_image, jm_getImage_0(l_image))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jnot(jm_isReady_0(l_image))) {
                 PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Waiting for Not Ready Image: "), jm_getName_0(l_image)), this, ImageCompleteUtil__uget_ISREADY(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         PreLogUtil__s_put_3__hSOS(jr_concat(ImageCompleteUtil__uget_COMPLETE(this), jm_getName_0(l_image)), this, jgetf_SUCCESS(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 1
+        return jr_fretP(1)
 }
 fn ImageCompleteUtil__m_handleTimeout_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
-    return 0
+    return jr_fretP(0)
 }
 fn ImageCompleteUtil__m_waitForAll_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

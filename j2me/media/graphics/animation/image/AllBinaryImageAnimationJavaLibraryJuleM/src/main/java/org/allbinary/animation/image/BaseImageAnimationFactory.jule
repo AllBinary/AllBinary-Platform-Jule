@@ -36,6 +36,7 @@ fn BaseImageAnimationFactory__initFields(this: i64): i64 {
     return 0
 }
 fn BaseImageAnimationFactory__s_createFactoryBase_5__pOAIIO(p_image: i64, p_sequenceArray: i64, p_width: i64, p_height: i64, p_animationBehaviorFactory: i64): i64 {
+    jr_fenter(0)
     BaseImageAnimationFactory__clinit()
     mut l_image := i64(p_image)
     _ = l_image
@@ -47,7 +48,7 @@ fn BaseImageAnimationFactory__s_createFactoryBase_5__pOAIIO(p_image: i64, p_sequ
     _ = l_height
     mut l_animationBehaviorFactory := i64(p_animationBehaviorFactory)
     _ = l_animationBehaviorFactory
-        return BaseImageAnimationFactory__new_7(l_image, l_sequenceArray, l_width, l_height, 0, 0, l_animationBehaviorFactory)
+        return jr_fret(BaseImageAnimationFactory__new_7(l_image, l_sequenceArray, l_width, l_height, 0, 0, l_animationBehaviorFactory))
 }
 fn BaseImageAnimationFactory__init_7(this: i64, p_image: i64, p_sequenceArray: i64, p_width: i64, p_height: i64, p_dx: i64, p_dy: i64, p_animationBehaviorFactory: i64): i64 {
     mut l_image := i64(p_image)
@@ -93,17 +94,21 @@ fn BaseImageAnimationFactory__new_7(p_image: i64, p_sequenceArray: i64, p_width:
     return this
 }
 fn BaseImageAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
-        return jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), l_instanceId)
+        return jr_fret(jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), l_instanceId))
 }
 fn BaseImageAnimationFactory__m_getImage_0(this: i64): i64 {
-        return BaseImageAnimationFactory__uget_image(this)
+    jr_fenter(0)
+        return jr_fret(BaseImageAnimationFactory__uget_image(this))
 }
 fn BaseImageAnimationFactory__m_getSequenceArray_0(this: i64): i64 {
-        return BaseImageAnimationFactory__uget_sequenceArray(this)
+    jr_fenter(0)
+        return jr_fret(BaseImageAnimationFactory__uget_sequenceArray(this))
 }
 fn BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
         BaseImageAnimationFactory__uset_scaleProperties(this, l_scaleProperties)
@@ -113,52 +118,55 @@ fn BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i6
         } else if jexc == 0 {
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BaseImageAnimationFactory__m_getAnimationFactoryInitializationVisitorP_0(this: i64): i64 {
-        return BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)
+    jr_fenter(0)
+        return jr_fret(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor(this))
 }
 fn BaseImageAnimationFactory__m_getScalePropertiesP_0(this: i64): i64 {
-        return BaseImageAnimationFactory__uget_scaleProperties(this)
+    jr_fenter(0)
+        return jr_fret(BaseImageAnimationFactory__uget_scaleProperties(this))
 }
 fn BaseImageAnimationFactory__m_toString_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_commonLabels := i64(CommonLabels__s_getInstance_0())
         _ = l_commonLabels
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, Object__m_toString_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(l_commonLabels))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getHeight_0(BaseImageAnimationFactory__uget_image(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

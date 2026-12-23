@@ -18,21 +18,21 @@ let mut DownloadItemsHelperFactory__sinit: i64 = i64(0)
 let mut DownloadItemsHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn DownloadItemsHelperFactory__sget_CLASSNAME(): i64 {
     DownloadItemsHelperFactory__clinit()
-    return DownloadItemsHelperFactory__sv_CLASSNAME
+    return jr_rd(DownloadItemsHelperFactory__sv_CLASSNAME)
 }
 fn DownloadItemsHelperFactory__sset_CLASSNAME(v: i64): i64 {
     DownloadItemsHelperFactory__clinit()
-    DownloadItemsHelperFactory__sv_CLASSNAME = v
+    DownloadItemsHelperFactory__sv_CLASSNAME = jr_rcswap(v, DownloadItemsHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut DownloadItemsHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn DownloadItemsHelperFactory__sget_FACTORYNAME(): i64 {
     DownloadItemsHelperFactory__clinit()
-    return DownloadItemsHelperFactory__sv_FACTORYNAME
+    return jr_rd(DownloadItemsHelperFactory__sv_FACTORYNAME)
 }
 fn DownloadItemsHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     DownloadItemsHelperFactory__clinit()
-    DownloadItemsHelperFactory__sv_FACTORYNAME = v
+    DownloadItemsHelperFactory__sv_FACTORYNAME = jr_rcswap(v, DownloadItemsHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn DownloadItemsHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn DownloadItemsHelperFactory__clinit(): i64 {
     }
     DownloadItemsHelperFactory__sinit = 1
     Object__clinit()
-    DownloadItemsHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.DownloadItemsHelper")
-    DownloadItemsHelperFactory__sv_FACTORYNAME = jr_str("DownloadItemsHelperFactory")
+    DownloadItemsHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.DownloadItemsHelper"), DownloadItemsHelperFactory__sv_CLASSNAME)
+    DownloadItemsHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("DownloadItemsHelperFactory"), DownloadItemsHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn DownloadItemsHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn DownloadItemsHelperFactory__new_0(): i64 {
     return this
 }
 fn DownloadItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(DownloadItemsHelperFactory__uget_FACTORYNAME(this), DownloadItemsHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(DownloadItemsHelperFactory__uget_FACTORYNAME(this), DownloadItemsHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

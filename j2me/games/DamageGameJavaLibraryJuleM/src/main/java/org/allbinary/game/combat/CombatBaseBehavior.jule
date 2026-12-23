@@ -15,15 +15,16 @@
 
 // jclass CombatBaseBehavior extends Object
 // jfield CombatBaseBehavior damageableBaseBehavior destroyableBaseBehavior readyForExplosion
+// jprim CombatBaseBehavior readyForExplosion
 let mut CombatBaseBehavior__sinit: i64 = i64(0)
 let mut CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR: i64 = i64(0)
 fn CombatBaseBehavior__sget_NULL_COMBAT_BEHAVIOR(): i64 {
     CombatBaseBehavior__clinit()
-    return CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR
+    return jr_rd(CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR)
 }
 fn CombatBaseBehavior__sset_NULL_COMBAT_BEHAVIOR(v: i64): i64 {
     CombatBaseBehavior__clinit()
-    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = v
+    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = jr_rcswap(v, CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR)
     return v
 }
 fn CombatBaseBehavior__clinit(): i64 {
@@ -32,7 +33,7 @@ fn CombatBaseBehavior__clinit(): i64 {
     }
     CombatBaseBehavior__sinit = 1
     Object__clinit()
-    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = CombatBaseBehavior__new_2(DamageableBaseBehavior__s_getInstance_0(), DestroyableBaseBehavior__s_getInstance_0())
+    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = jr_rcswap(CombatBaseBehavior__new_2(DamageableBaseBehavior__s_getInstance_0(), DestroyableBaseBehavior__s_getInstance_0()), CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR)
     return 0
 }
 fn CombatBaseBehavior__initFields(this: i64): i64 {
@@ -63,18 +64,22 @@ fn CombatBaseBehavior__new_2(p_damageableBaseBehavior: i64, p_destroyableBaseBeh
     return this
 }
 fn CombatBaseBehavior__m_getDamageableBaseBehavior_0(this: i64): i64 {
-        return CombatBaseBehavior__uget_damageableBaseBehavior(this)
+    jr_fenter(0)
+        return jr_fret(CombatBaseBehavior__uget_damageableBaseBehavior(this))
 }
 fn CombatBaseBehavior__m_getDestroyableBaseBehavior_0(this: i64): i64 {
-        return CombatBaseBehavior__uget_destroyableBaseBehavior(this)
+    jr_fenter(0)
+        return jr_fret(CombatBaseBehavior__uget_destroyableBaseBehavior(this))
 }
 fn CombatBaseBehavior__m_isReadyForExplosion_0(this: i64): i64 {
-        return CombatBaseBehavior__uget_readyForExplosion(this)
+    jr_fenterP(0)
+        return jr_fretP(CombatBaseBehavior__uget_readyForExplosion(this))
 }
 fn CombatBaseBehavior__m_setReadyForExplosion_1__pZ(this: i64, p_readyForExplosion: i64): i64 {
+    jr_fenterP(0)
     mut l_readyForExplosion := i64(p_readyForExplosion)
     _ = l_readyForExplosion
         CombatBaseBehavior__uset_readyForExplosion(this, l_readyForExplosion)
-    return 0
+    return jr_fretP(0)
 }
 

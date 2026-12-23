@@ -27,10 +27,11 @@ fn ImageAnimationFactory__initFields(this: i64): i64 {
     return 0
 }
 fn ImageAnimationFactory__s_createFactory_1__pO(p_image: i64): i64 {
+    jr_fenter(0)
     ImageAnimationFactory__clinit()
     mut l_image := i64(p_image)
     _ = l_image
-        return ImageAnimationFactory__new_6(l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), 0, 0, AnimationBehaviorFactory__s_getInstance_0())
+        return jr_fret(ImageAnimationFactory__new_6(l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), 0, 0, AnimationBehaviorFactory__s_getInstance_0()))
 }
 fn ImageAnimationFactory__init_6(this: i64, p_image: i64, p_width: i64, p_height: i64, p_dx: i64, p_dy: i64, p_animationBehaviorFactory: i64): i64 {
     mut l_image := i64(p_image)
@@ -63,34 +64,35 @@ fn ImageAnimationFactory__new_6(p_image: i64, p_width: i64, p_height: i64, p_dx:
     return this
 }
 fn ImageAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         mut l_scaledImage := i64(jm_createImage_5__hUIIII(ImageAnimationFactory__uget_animationFactoryImageScaleUtil(this), jm_getImage_0(this), jgetf_width(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_height(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_scaleWidth(ImageAnimationFactory__uget_scaleProperties(this)), jgetf_scaleHeight(ImageAnimationFactory__uget_scaleProperties(this))))
         _ = l_scaledImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_openGLUtil := i64(OpenGLUtil__s_getInstance_0())
         _ = l_openGLUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_scaledImage = jm_addImage_1__hO__xImage(l_openGLUtil, l_scaledImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)) || jt(jb(jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0)))) {
             jm_processAdjust_1__hO(ImageAnimationFactory__uget_animationFactoryImageScaleUtil(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return AdjustedImageAnimation__new_4(l_scaledImage, jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory(this)))
+            return jr_fret(AdjustedImageAnimation__new_4(l_scaledImage, jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory(this))))
         } else if jexc == 0 {
-            return ImageAnimation__new_2(l_scaledImage, jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory(this)))
+            return jr_fret(ImageAnimation__new_2(l_scaledImage, jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory(this))))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

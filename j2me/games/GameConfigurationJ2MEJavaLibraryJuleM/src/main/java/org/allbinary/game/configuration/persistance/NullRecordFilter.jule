@@ -18,11 +18,11 @@ let mut NullRecordFilter__sinit: i64 = i64(0)
 let mut NullRecordFilter__sv_NULL_RECORD_FILTER: i64 = i64(0)
 fn NullRecordFilter__sget_NULL_RECORD_FILTER(): i64 {
     NullRecordFilter__clinit()
-    return NullRecordFilter__sv_NULL_RECORD_FILTER
+    return jr_rd(NullRecordFilter__sv_NULL_RECORD_FILTER)
 }
 fn NullRecordFilter__sset_NULL_RECORD_FILTER(v: i64): i64 {
     NullRecordFilter__clinit()
-    NullRecordFilter__sv_NULL_RECORD_FILTER = v
+    NullRecordFilter__sv_NULL_RECORD_FILTER = jr_rcswap(v, NullRecordFilter__sv_NULL_RECORD_FILTER)
     return v
 }
 fn NullRecordFilter__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullRecordFilter__clinit(): i64 {
     }
     NullRecordFilter__sinit = 1
     Object__clinit()
-    NullRecordFilter__sv_NULL_RECORD_FILTER = NullRecordFilter__new_0()
+    NullRecordFilter__sv_NULL_RECORD_FILTER = jr_rcswap(NullRecordFilter__new_0(), NullRecordFilter__sv_NULL_RECORD_FILTER)
     return 0
 }
 fn NullRecordFilter__initFields(this: i64): i64 {
@@ -55,8 +55,9 @@ fn NullRecordFilter__new_0(): i64 {
     return this
 }
 fn NullRecordFilter__m_matches_1__pA__xbyteA(this: i64, p_candidate: i64): i64 {
+    jr_fenterP(0)
     mut l_candidate := i64(p_candidate)
     _ = l_candidate
-        return 1
+        return jr_fretP(1)
 }
 

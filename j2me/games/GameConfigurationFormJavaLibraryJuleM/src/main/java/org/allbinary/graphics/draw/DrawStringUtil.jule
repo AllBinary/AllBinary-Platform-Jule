@@ -15,15 +15,16 @@
 
 // jclass DrawStringUtil extends Object
 // jfield DrawStringUtil EMPTY_STRING anchor
+// jprim DrawStringUtil anchor
 let mut DrawStringUtil__sinit: i64 = i64(0)
 let mut DrawStringUtil__sv_instance: i64 = i64(0)
 fn DrawStringUtil__sget_instance(): i64 {
     DrawStringUtil__clinit()
-    return DrawStringUtil__sv_instance
+    return jr_rd(DrawStringUtil__sv_instance)
 }
 fn DrawStringUtil__sset_instance(v: i64): i64 {
     DrawStringUtil__clinit()
-    DrawStringUtil__sv_instance = v
+    DrawStringUtil__sv_instance = jr_rcswap(v, DrawStringUtil__sv_instance)
     return v
 }
 fn DrawStringUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn DrawStringUtil__clinit(): i64 {
     }
     DrawStringUtil__sinit = 1
     Object__clinit()
-    DrawStringUtil__sv_instance = DrawStringUtil__new_0()
+    DrawStringUtil__sv_instance = jr_rcswap(DrawStringUtil__new_0(), DrawStringUtil__sv_instance)
     return 0
 }
 fn DrawStringUtil__initFields(this: i64): i64 {
@@ -64,10 +65,12 @@ fn DrawStringUtil__new_0(): i64 {
     return this
 }
 fn DrawStringUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DrawStringUtil__clinit()
-        return DrawStringUtil__sget_instance()
+        return jr_fret(DrawStringUtil__sget_instance())
 }
 fn DrawStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int(this: i64, p_graphics: i64, p_string: i64, p_offset: i64, p_length: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_string := i64(p_string)
@@ -83,7 +86,7 @@ fn DrawStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_i
         mut l_width := i64((jishr(jm_substringWidth_3__hSII(jm_getFont_0(l_graphics), l_string, l_offset, l_length), 1)))
         _ = l_width
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             jm_drawSubstring_6__hSIIIII(l_graphics, l_string, l_offset, l_length, ji(l_x - l_width), l_y, DrawStringUtil__uget_anchor(this))
@@ -98,15 +101,16 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Exception: stringLength: ")), jm_length_0(l_string)), jr_str(" offset: ")), l_offset), jr_str(" currentLength: ")), l_length)), this, jr_str("drawCenterString"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_int_int_int(this: i64, p_graphics: i64, p_stringArray: i64, p_maxWidth: i64, p_charHeight: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_stringArray := i64(p_stringArray)
@@ -200,8 +204,8 @@ _ = jfirst_N69151
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

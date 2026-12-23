@@ -15,15 +15,16 @@
 
 // jclass GameKeyEventFactory extends Object
 // jfield GameKeyEventFactory logUtil TOUCH_BUTTON_SOURCE_ID MOTION_GESTURE_SOURCE_ID MAX_SOURCES ARRAY
+// jprim GameKeyEventFactory TOUCH_BUTTON_SOURCE_ID MOTION_GESTURE_SOURCE_ID MAX_SOURCES
 let mut GameKeyEventFactory__sinit: i64 = i64(0)
 let mut GameKeyEventFactory__sv_instance: i64 = i64(0)
 fn GameKeyEventFactory__sget_instance(): i64 {
     GameKeyEventFactory__clinit()
-    return GameKeyEventFactory__sv_instance
+    return jr_rd(GameKeyEventFactory__sv_instance)
 }
 fn GameKeyEventFactory__sset_instance(v: i64): i64 {
     GameKeyEventFactory__clinit()
-    GameKeyEventFactory__sv_instance = v
+    GameKeyEventFactory__sv_instance = jr_rcswap(v, GameKeyEventFactory__sv_instance)
     return v
 }
 fn GameKeyEventFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn GameKeyEventFactory__clinit(): i64 {
     }
     GameKeyEventFactory__sinit = 1
     Object__clinit()
-    GameKeyEventFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameKeyEventFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), GameKeyEventFactory__sv_instance)
     return 0
 }
 fn GameKeyEventFactory__initFields(this: i64): i64 {
@@ -59,17 +60,18 @@ fn GameKeyEventFactory__initFields(this: i64): i64 {
     return 0
 }
 fn GameKeyEventFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameKeyEventFactory__clinit()
         if jr_test(jb(GameKeyEventFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return GameKeyEventFactory__sget_instance()
+        return jr_fret(GameKeyEventFactory__sget_instance())
 }
 fn GameKeyEventFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -90,15 +92,16 @@ fn GameKeyEventFactory__new_0(): i64 {
     return this
 }
 fn GameKeyEventFactory__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_nullUtil := i64(NullUtil__s_getInstance_0())
         _ = l_nullUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jgetf_MAX(InputFactory__s_getInstance_0()))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(GameKeyEventFactory__uget_MAX_SOURCES(this))
@@ -132,11 +135,12 @@ _ = jfirst_N68447
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int(this: i64, p_anyType: i64, p_key: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
     mut l_key := i64(p_key)
@@ -144,11 +148,12 @@ fn GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface
         mut l_gameKeyEvent := i64(jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY(this), jm_getSourceId_0(l_anyType)), l_key))
         _ = l_gameKeyEvent
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_gameKeyEvent
+        return jr_fret(l_gameKeyEvent)
 }
 fn GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input(this: i64, p_anyType: i64, p_input: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
     mut l_input := i64(p_input)
@@ -156,8 +161,8 @@ fn GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterfa
         mut l_gameKeyEvent := i64(jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY(this), jm_getSourceId_0(l_anyType)), jm_getId_0(l_input)))
         _ = l_gameKeyEvent
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_gameKeyEvent
+        return jr_fret(l_gameKeyEvent)
 }
 

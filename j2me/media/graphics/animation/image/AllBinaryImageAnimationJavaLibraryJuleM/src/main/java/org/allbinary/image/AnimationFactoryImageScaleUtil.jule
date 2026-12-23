@@ -19,11 +19,11 @@ let mut AnimationFactoryImageScaleUtil__sinit: i64 = i64(0)
 let mut AnimationFactoryImageScaleUtil__sv_instance: i64 = i64(0)
 fn AnimationFactoryImageScaleUtil__sget_instance(): i64 {
     AnimationFactoryImageScaleUtil__clinit()
-    return AnimationFactoryImageScaleUtil__sv_instance
+    return jr_rd(AnimationFactoryImageScaleUtil__sv_instance)
 }
 fn AnimationFactoryImageScaleUtil__sset_instance(v: i64): i64 {
     AnimationFactoryImageScaleUtil__clinit()
-    AnimationFactoryImageScaleUtil__sv_instance = v
+    AnimationFactoryImageScaleUtil__sv_instance = jr_rcswap(v, AnimationFactoryImageScaleUtil__sv_instance)
     return v
 }
 fn AnimationFactoryImageScaleUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AnimationFactoryImageScaleUtil__clinit(): i64 {
     }
     AnimationFactoryImageScaleUtil__sinit = 1
     Object__clinit()
-    AnimationFactoryImageScaleUtil__sv_instance = AnimationFactoryImageScaleUtil__new_0()
+    AnimationFactoryImageScaleUtil__sv_instance = jr_rcswap(AnimationFactoryImageScaleUtil__new_0(), AnimationFactoryImageScaleUtil__sv_instance)
     return 0
 }
 fn AnimationFactoryImageScaleUtil__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn AnimationFactoryImageScaleUtil__new_0(): i64 {
     return this
 }
 fn AnimationFactoryImageScaleUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AnimationFactoryImageScaleUtil__clinit()
-        return AnimationFactoryImageScaleUtil__sget_instance()
+        return jr_fret(AnimationFactoryImageScaleUtil__sget_instance())
 }
 fn AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int(this: i64, p_image: i64, p_width: i64, p_height: i64, p_scaleWidth: i64, p_scaleHeight: i64): i64 {
+    jr_fenter(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_width := i64(p_width)
@@ -80,12 +82,12 @@ fn AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_i
             mut l_scaleX := i64(jd2f(jd(jf((jd2f(jl2d(l_scaleWidth)))) / jf((jd2f(jl2d(l_width)))))))
             _ = l_scaleX
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_scaleY := i64(jd2f(jd(jf((jd2f(jl2d(l_scaleHeight)))) / jf((jd2f(jl2d(l_height)))))))
             _ = l_scaleY
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(jt((jb(jt(jb(jf(l_scaleX) == jf(jd(1.0)))) && jt(jb(jf(l_scaleY) == jf(jd(1.0))))))) || jt((jb(jt(jb(jf(l_scaleX) == jf(jd(0.0)))) || jt(jb(jf(l_scaleY) == jf(jd(0.0))))))))) {
                 l_scaledImage = l_image
@@ -96,37 +98,38 @@ fn AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_i
                 _ = l_scaledHeight
                 l_scaledImage = jm_scale_3__hOII__xImage_int_int(AnimationFactoryImageScaleUtil__uget_imageScaleUtil(this), l_image, l_scaledWidth, l_scaledHeight)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         } else {
             l_scaledImage = l_image
         }
-        return l_scaledImage
+        return jr_fret(l_scaledImage)
 }
 fn AnimationFactoryImageScaleUtil__m_processAdjust_1__pO__xBaseImageAnimationFactory(this: i64, p_baseImageAnimationFactory: i64): i64 {
+    jr_fenterP(0)
     mut l_baseImageAnimationFactory := i64(p_baseImageAnimationFactory)
     _ = l_baseImageAnimationFactory
         mut l_scaleProperties := i64(jm_getScalePropertiesP_0(l_baseImageAnimationFactory))
         _ = l_scaleProperties
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jb(jgetf_scaleWidth(l_scaleProperties) != 0)) && jt(jb(jgetf_scaleHeight(l_scaleProperties) != 0)))) {
             mut l_animationFactoryInitializationVisitor := i64(jm_getAnimationFactoryInitializationVisitorP_0(l_baseImageAnimationFactory))
             _ = l_animationFactoryInitializationVisitor
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_scaleX := i64(jd2f(jd(jf((jd2f(jl2d(jgetf_scaleWidth(l_scaleProperties))))) / jf((jd2f(jl2d(jgetf_width(l_animationFactoryInitializationVisitor))))))))
             _ = l_scaleX
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_scaleY := i64(jd2f(jd(jf((jd2f(jl2d(jgetf_scaleHeight(l_scaleProperties))))) / jf((jd2f(jl2d(jgetf_height(l_animationFactoryInitializationVisitor))))))))
             _ = l_scaleY
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt((jb(jt(jb(jf(l_scaleX) == jf(jd(1.0)))) && jt(jb(jf(l_scaleY) == jf(jd(1.0))))))) || jt((jb(jt(jb(jf(l_scaleX) == jf(jd(0.0)))) || jt(jb(jf(l_scaleY) == jf(jd(0.0))))))))) {
             } else {
@@ -136,8 +139,8 @@ fn AnimationFactoryImageScaleUtil__m_processAdjust_1__pO__xBaseImageAnimationFac
         } else if jexc == 0 {
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

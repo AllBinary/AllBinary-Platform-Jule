@@ -99,51 +99,57 @@ fn GenericProfileAction__new_1(p_name: i64): i64 {
     return this
 }
 fn GenericProfileAction__m_getName_0(this: i64): i64 {
-        return GenericProfileAction__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileAction__uget_name(this))
 }
 fn GenericProfileAction__m_setName_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         GenericProfileAction__uset_name(this, l_name)
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileAction__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, GenericProfileActionData__sget_NAME(), GenericProfileAction__uget_name(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(GenericProfileAction__uget_logUtil(this), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toHashMap()"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn GenericProfileAction__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, GenericProfileActionData__sget_NAME(), jm_toHashMap_0(this)))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(GenericProfileAction__u_getGenericProfileActionScript_0(this), l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn GenericProfileAction__m_getGenericProfileActionScript_0(this: i64): i64 {
-        return GenericProfileAction__uget_genericProfileActionScript(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileAction__uget_genericProfileActionScript(this))
 }
 fn GenericProfileAction__m_setGenericProfileActionScript_1__pO__xGenericProfileActionScript(this: i64, p_genericProfileActionScript: i64): i64 {
+    jr_fenterP(0)
     mut l_genericProfileActionScript := i64(p_genericProfileActionScript)
     _ = l_genericProfileActionScript
         GenericProfileAction__uset_genericProfileActionScript(this, l_genericProfileActionScript)
-    return 0
+    return jr_fretP(0)
 }
 

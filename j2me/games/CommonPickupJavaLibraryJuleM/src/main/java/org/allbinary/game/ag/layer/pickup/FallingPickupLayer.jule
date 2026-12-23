@@ -18,11 +18,11 @@ let mut FallingPickupLayer__sinit: i64 = i64(0)
 let mut FallingPickupLayer__sv_NAME: i64 = i64(0)
 fn FallingPickupLayer__sget_NAME(): i64 {
     FallingPickupLayer__clinit()
-    return FallingPickupLayer__sv_NAME
+    return jr_rd(FallingPickupLayer__sv_NAME)
 }
 fn FallingPickupLayer__sset_NAME(v: i64): i64 {
     FallingPickupLayer__clinit()
-    FallingPickupLayer__sv_NAME = v
+    FallingPickupLayer__sv_NAME = jr_rcswap(v, FallingPickupLayer__sv_NAME)
     return v
 }
 fn FallingPickupLayer__clinit(): i64 {
@@ -31,7 +31,7 @@ fn FallingPickupLayer__clinit(): i64 {
     }
     FallingPickupLayer__sinit = 1
     PickupLayer__clinit()
-    FallingPickupLayer__sv_NAME = jr_str("FallingPickupLayer")
+    FallingPickupLayer__sv_NAME = jr_rcswap(jr_str("FallingPickupLayer"), FallingPickupLayer__sv_NAME)
     return 0
 }
 fn FallingPickupLayer__initFields(this: i64): i64 {
@@ -58,15 +58,17 @@ fn FallingPickupLayer__new_1(p_remoteInfo: i64): i64 {
     return this
 }
 fn FallingPickupLayer__m_processTick_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         jm_setPosition_3__hIII(this, FallingPickupLayer__uget_x(this), ji(FallingPickupLayer__uget_y(this) + 1), FallingPickupLayer__uget_z(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FallingPickupLayer__m_implmentsTickableInterface_0(this: i64): i64 {
-        return 1
+    jr_fenterP(0)
+        return jr_fretP(1)
 }
 

@@ -18,11 +18,11 @@ let mut FileLog__sinit: i64 = i64(0)
 let mut FileLog__sv_stringUtil: i64 = i64(0)
 fn FileLog__sget_stringUtil(): i64 {
     FileLog__clinit()
-    return FileLog__sv_stringUtil
+    return jr_rd(FileLog__sv_stringUtil)
 }
 fn FileLog__sset_stringUtil(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_stringUtil = v
+    FileLog__sv_stringUtil = jr_rcswap(v, FileLog__sv_stringUtil)
     return v
 }
 let mut FileLog__sv_logLength: i64 = i64(0)
@@ -38,51 +38,51 @@ fn FileLog__sset_logLength(v: i64): i64 {
 let mut FileLog__sv_logPath: i64 = i64(0)
 fn FileLog__sget_logPath(): i64 {
     FileLog__clinit()
-    return FileLog__sv_logPath
+    return jr_rd(FileLog__sv_logPath)
 }
 fn FileLog__sset_logPath(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_logPath = v
+    FileLog__sv_logPath = jr_rcswap(v, FileLog__sv_logPath)
     return v
 }
 let mut FileLog__sv_extension: i64 = i64(0)
 fn FileLog__sget_extension(): i64 {
     FileLog__clinit()
-    return FileLog__sv_extension
+    return jr_rd(FileLog__sv_extension)
 }
 fn FileLog__sset_extension(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_extension = v
+    FileLog__sv_extension = jr_rcswap(v, FileLog__sv_extension)
     return v
 }
 let mut FileLog__sv_fileName: i64 = i64(0)
 fn FileLog__sget_fileName(): i64 {
     FileLog__clinit()
-    return FileLog__sv_fileName
+    return jr_rd(FileLog__sv_fileName)
 }
 fn FileLog__sset_fileName(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_fileName = v
+    FileLog__sv_fileName = jr_rcswap(v, FileLog__sv_fileName)
     return v
 }
 let mut FileLog__sv_backupFileName: i64 = i64(0)
 fn FileLog__sget_backupFileName(): i64 {
     FileLog__clinit()
-    return FileLog__sv_backupFileName
+    return jr_rd(FileLog__sv_backupFileName)
 }
 fn FileLog__sset_backupFileName(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_backupFileName = v
+    FileLog__sv_backupFileName = jr_rcswap(v, FileLog__sv_backupFileName)
     return v
 }
 let mut FileLog__sv_ORG_ALLBINARY: i64 = i64(0)
 fn FileLog__sget_ORG_ALLBINARY(): i64 {
     FileLog__clinit()
-    return FileLog__sv_ORG_ALLBINARY
+    return jr_rd(FileLog__sv_ORG_ALLBINARY)
 }
 fn FileLog__sset_ORG_ALLBINARY(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_ORG_ALLBINARY = v
+    FileLog__sv_ORG_ALLBINARY = jr_rcswap(v, FileLog__sv_ORG_ALLBINARY)
     return v
 }
 let mut FileLog__sv_firstTime: i64 = i64(0)
@@ -98,31 +98,31 @@ fn FileLog__sset_firstTime(v: i64): i64 {
 let mut FileLog__sv_logFile: i64 = i64(0)
 fn FileLog__sget_logFile(): i64 {
     FileLog__clinit()
-    return FileLog__sv_logFile
+    return jr_rd(FileLog__sv_logFile)
 }
 fn FileLog__sset_logFile(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_logFile = v
+    FileLog__sv_logFile = jr_rcswap(v, FileLog__sv_logFile)
     return v
 }
 let mut FileLog__sv_logFileBak: i64 = i64(0)
 fn FileLog__sget_logFileBak(): i64 {
     FileLog__clinit()
-    return FileLog__sv_logFileBak
+    return jr_rd(FileLog__sv_logFileBak)
 }
 fn FileLog__sset_logFileBak(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_logFileBak = v
+    FileLog__sv_logFileBak = jr_rcswap(v, FileLog__sv_logFileBak)
     return v
 }
 let mut FileLog__sv_fileOut: i64 = i64(0)
 fn FileLog__sget_fileOut(): i64 {
     FileLog__clinit()
-    return FileLog__sv_fileOut
+    return jr_rd(FileLog__sv_fileOut)
 }
 fn FileLog__sset_fileOut(v: i64): i64 {
     FileLog__clinit()
-    FileLog__sv_fileOut = v
+    FileLog__sv_fileOut = jr_rcswap(v, FileLog__sv_fileOut)
     return v
 }
 let mut FileLog__sv_backupIndex: i64 = i64(0)
@@ -141,15 +141,15 @@ fn FileLog__clinit(): i64 {
     }
     FileLog__sinit = 1
     Object__clinit()
-    FileLog__sv_stringUtil = StringUtil__s_getInstance_0()
+    FileLog__sv_stringUtil = jr_rcswap(StringUtil__s_getInstance_0(), FileLog__sv_stringUtil)
     FileLog__sv_logLength = 33000000
-    FileLog__sv_logPath = jr_str("g:\\log\\")
-    FileLog__sv_extension = jr_newString1(jr_str("dat"))
-    FileLog__sv_fileName = jr_newString1(jr_concat(jr_str("log."), FileLog__sget_extension()))
-    FileLog__sv_backupFileName = jm_concat_1__hS(FileLog__sget_fileName(), jr_str(".bak"))
-    FileLog__sv_ORG_ALLBINARY = jr_str("org.allbinary: ")
+    FileLog__sv_logPath = jr_rcswap(jr_str("g:\\log\\"), FileLog__sv_logPath)
+    FileLog__sv_extension = jr_rcswap(jr_newString1(jr_str("dat")), FileLog__sv_extension)
+    FileLog__sv_fileName = jr_rcswap(jr_newString1(jr_concat(jr_str("log."), FileLog__sget_extension())), FileLog__sv_fileName)
+    FileLog__sv_backupFileName = jr_rcswap(jm_concat_1__hS(FileLog__sget_fileName(), jr_str(".bak")), FileLog__sv_backupFileName)
+    FileLog__sv_ORG_ALLBINARY = jr_rcswap(jr_str("org.allbinary: "), FileLog__sv_ORG_ALLBINARY)
     FileLog__sv_firstTime = 1
-    FileLog__sv_logFile = File__new_2(FileLog__sget_logPath(), FileLog__sget_fileName())
+    FileLog__sv_logFile = jr_rcswap(File__new_2(FileLog__sget_logPath(), FileLog__sget_fileName()), FileLog__sv_logFile)
     return 0
 }
 fn FileLog__initFields(this: i64): i64 {
@@ -174,6 +174,7 @@ fn FileLog__new_0(): i64 {
     return this
 }
 fn FileLog__s_createLogFile_0(): i64 {
+    jr_fenterP(1)
     FileLog__clinit()
         for {
             FileLog__sset_logFile(File__new_2(FileLog__uget_logPath(0), FileLog__uget_fileName(0)))
@@ -209,27 +210,28 @@ fn FileLog__s_createLogFile_0(): i64 {
             if (jexc != 0) {
     break
     }
-            return l_canWrite
+            return jr_fretP(l_canWrite)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jr_println(jr_concat(jr_str("Error Creating Log: "), jr_strOf(l_e)))
+            jr_println(jr_hold(0, jr_concat(jr_str("Error Creating Log: "), jr_strOf(l_e))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileLog__s_createLogFileBackup_0(): i64 {
+    jr_fenterP(2)
     FileLog__clinit()
         for {
-            mut l_stringMaker := i64(StringMaker__new_0())
+            mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringMaker
             if (jexc != 0) {
     break
@@ -300,24 +302,25 @@ fn FileLog__s_createLogFileBackup_0(): i64 {
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            jr_println(jr_concat(jr_str("Error Creating Backup: "), jr_strOf(l_e)))
+            jr_println(jr_hold(1, jr_concat(jr_str("Error Creating Backup: "), jr_strOf(l_e))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileLog__s_put_3__pSOS(p_specialMessage: i64, p_anyType: i64, p_functionName: i64): i64 {
+    jr_fenter(0)
     FileLog__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -325,9 +328,10 @@ fn FileLog__s_put_3__pSOS(p_specialMessage: i64, p_anyType: i64, p_functionName:
     _ = l_anyType
     mut l_functionName := i64(p_functionName)
     _ = l_functionName
-        return FileLog__s_put_4__hSOSN(l_specialMessage, l_anyType, l_functionName, 0)
+        return jr_fret(FileLog__s_put_4__hSOSN(l_specialMessage, l_anyType, l_functionName, 0))
 }
 fn FileLog__s_put_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenter(0)
     FileLog__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -344,12 +348,12 @@ fn FileLog__s_put_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_functionName
     break
     }
                 if jr_test(jb(FileLog__s_createLogFile_0() == 0)) {
-                    mut jret_N71703 := i64(jr_newString1(jr_str("Log File Creation Error")))
-_ = jret_N71703
+                    mut jret_N71709 := i64(jr_newString1(jr_str("Log File Creation Error")))
+_ = jret_N71709
 if (jexc != 0) {
     break
     }
-return jret_N71703
+return jr_fret(jret_N71709)
                 }
                 if (jexc != 0) {
     break
@@ -365,12 +369,12 @@ return jret_N71703
     }
             if jr_test(jb(l_length > FileLog__sget_logLength())) {
                 if jr_test(jb(jt(jnot((FileLog__s_createLogFileBackup_0()))) || jt(jb(FileLog__s_createLogFile_0() == 0)))) {
-                    mut jret_N71874 := i64(jr_newString1(jr_str("Couldn't Create a Backup file")))
-_ = jret_N71874
+                    mut jret_N71880 := i64(jr_newString1(jr_str("Couldn't Create a Backup file")))
+_ = jret_N71880
 if (jexc != 0) {
     break
     }
-return jret_N71874
+return jr_fret(jret_N71880)
                 }
                 if (jexc != 0) {
     break
@@ -422,25 +426,26 @@ return jret_N71874
             if (jexc != 0) {
     break
     }
-            mut jret_N72441 := i64(jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY(), l_message)))
-_ = jret_N72441
+            mut jret_N72447 := i64(jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY(), l_message)))
+_ = jret_N72447
 if (jexc != 0) {
     break
     }
-return jret_N72441
+return jr_fret(jret_N72447)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            return jr_newString1(jr_concat(jr_str("Error: "), jr_strOf(l_e)))
+            return jr_fret(jr_newString1(jr_concat(jr_str("Error: "), jr_strOf(l_e))))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileLog__s_put_3__pSSS(p_specialMessage: i64, p_className: i64, p_functionName: i64): i64 {
+    jr_fenter(0)
     FileLog__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -448,9 +453,10 @@ fn FileLog__s_put_3__pSSS(p_specialMessage: i64, p_className: i64, p_functionNam
     _ = l_className
     mut l_functionName := i64(p_functionName)
     _ = l_functionName
-        return FileLog__s_put_4__hSSSN(l_specialMessage, l_className, l_functionName, 0)
+        return jr_fret(FileLog__s_put_4__hSSSN(l_specialMessage, l_className, l_functionName, 0))
 }
 fn FileLog__s_put_4__pSSSO(p_specialMessage: i64, p_className: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenter(0)
     FileLog__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -467,12 +473,12 @@ fn FileLog__s_put_4__pSSSO(p_specialMessage: i64, p_className: i64, p_functionNa
     break
     }
                 if jr_test(jb(FileLog__s_createLogFile_0() == 0)) {
-                    mut jret_N72932 := i64(jr_newString1(jr_str("Log File Creation Error")))
-_ = jret_N72932
+                    mut jret_N72938 := i64(jr_newString1(jr_str("Log File Creation Error")))
+_ = jret_N72938
 if (jexc != 0) {
     break
     }
-return jret_N72932
+return jr_fret(jret_N72938)
                 }
                 if (jexc != 0) {
     break
@@ -488,12 +494,12 @@ return jret_N72932
     }
             if jr_test(jb(l_length > FileLog__sget_logLength())) {
                 if jr_test(jb(jt(jnot((FileLog__s_createLogFileBackup_0()))) || jt(jb(FileLog__s_createLogFile_0() == 0)))) {
-                    mut jret_N73103 := i64(jr_newString1(jr_str("Couldn't Create a Backup file")))
-_ = jret_N73103
+                    mut jret_N73109 := i64(jr_newString1(jr_str("Couldn't Create a Backup file")))
+_ = jret_N73109
 if (jexc != 0) {
     break
     }
-return jret_N73103
+return jr_fret(jret_N73109)
                 }
                 if (jexc != 0) {
     break
@@ -531,26 +537,27 @@ return jret_N73103
             if (jexc != 0) {
     break
     }
-            mut jret_N73512 := i64(jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY(), l_message)))
-_ = jret_N73512
+            mut jret_N73518 := i64(jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY(), l_message)))
+_ = jret_N73518
 if (jexc != 0) {
     break
     }
-return jret_N73512
+return jr_fret(jret_N73518)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            return jr_newString1(jr_concat(jr_str("Error: "), jr_strOf(l_e)))
+            return jr_fret(jr_newString1(jr_concat(jr_str("Error: "), jr_strOf(l_e))))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileLog__s_getFilePath_0(): i64 {
+    jr_fenter(0)
     FileLog__clinit()
-        return jr_concat(FileLog__sget_logPath(), FileLog__sget_fileName())
+        return jr_fret(jr_concat(FileLog__sget_logPath(), FileLog__sget_fileName()))
 }
 

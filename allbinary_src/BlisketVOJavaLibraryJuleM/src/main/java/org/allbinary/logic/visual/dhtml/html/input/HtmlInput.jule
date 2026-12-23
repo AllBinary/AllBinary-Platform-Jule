@@ -78,17 +78,18 @@ fn HtmlInput__new_4(p_before: i64, p_type: i64, p_name: i64, p_after: i64): i64 
     return this
 }
 fn HtmlInput__m_toString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_result := i64(jgetf_EMPTY_STRING(l_stringUtil))
         _ = l_result
         mut l_attributeKeys := i64(jm_toArray_0(jm_keySet_0(HtmlInput__uget_otherAttributes(this))))
         _ = l_attributeKeys
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_attributeSize := i64(jr_alen(l_attributeKeys))
         _ = l_attributeSize
@@ -135,11 +136,11 @@ _ = jfirst_N67216
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_result = jr_concat(l_result, HtmlInput__uget_END(this))
         l_result = jr_concat(l_result, HtmlInput__uget_ENDINPUT(this))
         l_result = jr_concat(l_result, HtmlInput__uget_after(this))
-        return l_result
+        return jr_fret(l_result)
 }
 

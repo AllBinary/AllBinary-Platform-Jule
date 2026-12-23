@@ -19,11 +19,11 @@ let mut InputRobotFactory__sinit: i64 = i64(0)
 let mut InputRobotFactory__sv_inputRobotFactory: i64 = i64(0)
 fn InputRobotFactory__sget_inputRobotFactory(): i64 {
     InputRobotFactory__clinit()
-    return InputRobotFactory__sv_inputRobotFactory
+    return jr_rd(InputRobotFactory__sv_inputRobotFactory)
 }
 fn InputRobotFactory__sset_inputRobotFactory(v: i64): i64 {
     InputRobotFactory__clinit()
-    InputRobotFactory__sv_inputRobotFactory = v
+    InputRobotFactory__sv_inputRobotFactory = jr_rcswap(v, InputRobotFactory__sv_inputRobotFactory)
     return v
 }
 fn InputRobotFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InputRobotFactory__clinit(): i64 {
     }
     InputRobotFactory__sinit = 1
     Object__clinit()
-    InputRobotFactory__sv_inputRobotFactory = InputRobotFactory__new_0()
+    InputRobotFactory__sv_inputRobotFactory = jr_rcswap(InputRobotFactory__new_0(), InputRobotFactory__sv_inputRobotFactory)
     return 0
 }
 fn InputRobotFactory__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn InputRobotFactory__initFields(this: i64): i64 {
     return 0
 }
 fn InputRobotFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InputRobotFactory__clinit()
-        return InputRobotFactory__sget_inputRobotFactory()
+        return jr_fret(InputRobotFactory__sget_inputRobotFactory())
 }
 fn InputRobotFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -103,7 +104,7 @@ _ = jfirst_N71640
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Number Of Robots: "), jr_strOfLong(jm_size_0(InputRobotFactory__uget_hashtable(this)))), this, jr_str("getRobots"))
+            jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concatF(jr_str("Number Of Robots: "), jr_strOfLong(jm_size_0(InputRobotFactory__uget_hashtable(this))), 0, 1), this, jr_str("getRobots"))
             if (jexc != 0) {
     break
     }
@@ -134,26 +135,28 @@ fn InputRobotFactory__new_0(): i64 {
     return this
 }
 fn InputRobotFactory__m_addListener_1__pO__xHelpSetListener(this: i64, p_helpSetListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_helpSetListenerInterface := i64(p_helpSetListenerInterface)
     _ = l_helpSetListenerInterface
         InputRobotFactory__uset_helpSetListenerInterface(this, l_helpSetListenerInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn InputRobotFactory__m_add_1__pO__xInputRobotInterface(this: i64, p_inputRobotInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_inputRobotInterface := i64(p_inputRobotInterface)
     _ = l_inputRobotInterface
         jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Adding InputRobotInterface: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("add"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSO__xString_InputRobotInterface(jm_get_0(this), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_helpSet := i64(jm_getHelpSet_0(l_inputRobotInterface))
         _ = l_helpSet
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(InputRobotFactory__uget_helpSetListenerInterface(this) != 0)) {
             if jr_test(jb(l_helpSet != 0)) {
@@ -161,47 +164,48 @@ fn InputRobotFactory__m_add_1__pO__xInputRobotInterface(this: i64, p_inputRobotI
                     mut l_helpSetEvent := i64(HelpSetEvent__new_3(this, l_helpSet, HelpSetEvent__sget_HELPSET_ADDED()))
                     _ = l_helpSetEvent
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_helpSetAdded_1__hO__xHelpSetEvent(InputRobotFactory__uget_helpSetListenerInterface(this), l_helpSetEvent)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else {
                 jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Null HelpSet For: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("add"))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
         } else if jexc == 0 {
             jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_str("No HelpSet Listener"), this, jr_str("add"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputRobotFactory__m_loadLibraries_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_set := i64(jm_keySet_0(jm_get_0(this)))
         _ = l_set
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_str("Loading Libraries"), this, jr_str("loadLibraries"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_nameArray := i64(jm_toArray_0(l_set))
         _ = l_nameArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_nameArray))
         _ = l_size
@@ -230,27 +234,28 @@ _ = jfirst_N72916
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputRobotFactory__s_loadLibraries_1__pO(p_collection: i64): i64 {
+    jr_fenterP(0)
     InputRobotFactory__clinit()
     mut l_collection := i64(p_collection)
     _ = l_collection
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSSS(l_logUtil, jr_str("Loading Libraries"), jr_str("InputRobotFactory"), jr_str("loadLibraries"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_iterator := i64(jm_iterator_0(l_collection))
         _ = l_iterator
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for jr_test(jm_hasNext_0(l_iterator)) {
             InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface(jm_next_0(l_iterator))
@@ -259,52 +264,54 @@ fn InputRobotFactory__s_loadLibraries_1__pO(p_collection: i64): i64 {
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputRobotFactory__s_loadLibrary_1__pO(p_inputRobotInterface: i64): i64 {
+    jr_fenterP(0)
     InputRobotFactory__clinit()
     mut l_inputRobotInterface := i64(p_inputRobotInterface)
     _ = l_inputRobotInterface
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), l_inputRobotInterface)) {
             jm_putF_3__hSSS(l_logUtil, jr_concat(jr_str("Loading Library: "), jm_getName_0(l_inputRobotInterface)), jr_str("InputRobotFactory"), jr_str("loadLibraries"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_securedNativeLibraryInterface := i64(l_inputRobotInterface)
             _ = l_securedNativeLibraryInterface
             jm_load_0(l_securedNativeLibraryInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputRobotFactory__m_unloadLibraries_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_str("Unloading Libraries"), this, jr_str("unloadLibraries"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_set := i64(jm_keySet_0(jm_get_0(this)))
         _ = l_set
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_inputRobotInterface := i64(0)
         _ = l_inputRobotInterface
         mut l_inputRobotArray := i64(jm_toArray_0(l_set))
         _ = l_inputRobotArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_inputRobotArray))
         _ = l_size
@@ -343,20 +350,22 @@ _ = jfirst_N73946
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputRobotFactory__m_get_0(this: i64): i64 {
-        return InputRobotFactory__uget_hashtable(this)
+    jr_fenter(0)
+        return jr_fret(InputRobotFactory__uget_hashtable(this))
 }
 fn InputRobotFactory__m_get_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenter(0)
     mut l_name := i64(p_name)
     _ = l_name
         jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Getting Robot: "), l_name), this, jr_str("getRobots"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_1__hS(InputRobotFactory__uget_hashtable(this), l_name)
+        return jr_fret(jm_get_1__hS(InputRobotFactory__uget_hashtable(this), l_name))
 }
 

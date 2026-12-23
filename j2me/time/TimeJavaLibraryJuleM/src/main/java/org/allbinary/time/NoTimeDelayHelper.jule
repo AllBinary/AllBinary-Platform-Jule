@@ -18,11 +18,11 @@ let mut NoTimeDelayHelper__sinit: i64 = i64(0)
 let mut NoTimeDelayHelper__sv_SINGLETON: i64 = i64(0)
 fn NoTimeDelayHelper__sget_SINGLETON(): i64 {
     NoTimeDelayHelper__clinit()
-    return NoTimeDelayHelper__sv_SINGLETON
+    return jr_rd(NoTimeDelayHelper__sv_SINGLETON)
 }
 fn NoTimeDelayHelper__sset_SINGLETON(v: i64): i64 {
     NoTimeDelayHelper__clinit()
-    NoTimeDelayHelper__sv_SINGLETON = v
+    NoTimeDelayHelper__sv_SINGLETON = jr_rcswap(v, NoTimeDelayHelper__sv_SINGLETON)
     return v
 }
 fn NoTimeDelayHelper__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NoTimeDelayHelper__clinit(): i64 {
     }
     NoTimeDelayHelper__sinit = 1
     TimeDelayHelper__clinit()
-    NoTimeDelayHelper__sv_SINGLETON = NoTimeDelayHelper__new_0()
+    NoTimeDelayHelper__sv_SINGLETON = jr_rcswap(NoTimeDelayHelper__new_0(), NoTimeDelayHelper__sv_SINGLETON)
     return 0
 }
 fn NoTimeDelayHelper__initFields(this: i64): i64 {
@@ -56,23 +56,27 @@ fn NoTimeDelayHelper__new_0(): i64 {
     return this
 }
 fn NoTimeDelayHelper__m_isTimeTNT_0(this: i64): i64 {
-        return 1
+    jr_fenterP(0)
+        return jr_fretP(1)
 }
 fn NoTimeDelayHelper__m_isTimeSinceTNT_1__pI(this: i64, p_delay: i64): i64 {
+    jr_fenterP(0)
     mut l_delay := i64(p_delay)
     _ = l_delay
-        return 1
+        return jr_fretP(1)
 }
 fn NoTimeDelayHelper__m_isTime_1__pL(this: i64, p_currentTime: i64): i64 {
+    jr_fenterP(0)
     mut l_currentTime := i64(p_currentTime)
     _ = l_currentTime
-        return 1
+        return jr_fretP(1)
 }
 fn NoTimeDelayHelper__m_isTimeSince_2__pIL(this: i64, p_delay: i64, p_currentTime: i64): i64 {
+    jr_fenterP(0)
     mut l_delay := i64(p_delay)
     _ = l_delay
     mut l_currentTime := i64(p_currentTime)
     _ = l_currentTime
-        return 1
+        return jr_fretP(1)
 }
 

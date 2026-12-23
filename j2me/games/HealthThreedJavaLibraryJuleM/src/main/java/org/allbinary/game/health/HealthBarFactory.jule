@@ -44,6 +44,7 @@ fn HealthBarFactory__new_0(): i64 {
     return this
 }
 fn HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_int(this: i64, p_layerInterface: i64, p_healthInterface: i64, p_location: i64, p_direction: i64): i64 {
+    jr_fenter(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
     mut l_healthInterface := i64(p_healthInterface)
@@ -56,20 +57,20 @@ fn HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_int(this
             mut l_featuredAnimationInterfaceFactoryInterfaceFactory := i64(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0())
             _ = l_featuredAnimationInterfaceFactoryInterfaceFactory
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_healthBarAnimationInterfaceFactory := i64(jm_get_1__hS(l_featuredAnimationInterfaceFactoryInterfaceFactory, Health__sget_NAME()))
             _ = l_healthBarAnimationInterfaceFactory
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return HealthBar__new_4(l_layerInterface, l_healthInterface, jm_getInstanceByLocation_2__hOI__xAllBinaryLayer_int(l_healthBarAnimationInterfaceFactory, l_layerInterface, l_location), l_direction)
+            return jr_fret(HealthBar__new_4(l_layerInterface, l_healthInterface, jm_getInstanceByLocation_2__hOI__xAllBinaryLayer_int(l_healthBarAnimationInterfaceFactory, l_layerInterface, l_location), l_direction))
         } else if jexc == 0 {
-            return HealthBar__new_4(l_layerInterface, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction)
+            return jr_fret(HealthBar__new_4(l_layerInterface, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

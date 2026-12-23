@@ -19,11 +19,11 @@ let mut DisposalUtil__sinit: i64 = i64(0)
 let mut DisposalUtil__sv_instance: i64 = i64(0)
 fn DisposalUtil__sget_instance(): i64 {
     DisposalUtil__clinit()
-    return DisposalUtil__sv_instance
+    return jr_rd(DisposalUtil__sv_instance)
 }
 fn DisposalUtil__sset_instance(v: i64): i64 {
     DisposalUtil__clinit()
-    DisposalUtil__sv_instance = v
+    DisposalUtil__sv_instance = jr_rcswap(v, DisposalUtil__sv_instance)
     return v
 }
 fn DisposalUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn DisposalUtil__clinit(): i64 {
     }
     DisposalUtil__sinit = 1
     Object__clinit()
-    DisposalUtil__sv_instance = DisposalUtil__new_0()
+    DisposalUtil__sv_instance = jr_rcswap(DisposalUtil__new_0(), DisposalUtil__sv_instance)
     return 0
 }
 fn DisposalUtil__initFields(this: i64): i64 {
@@ -60,45 +60,48 @@ fn DisposalUtil__new_0(): i64 {
     return this
 }
 fn DisposalUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DisposalUtil__clinit()
-        return DisposalUtil__sget_instance()
+        return jr_fret(DisposalUtil__sget_instance())
 }
 fn DisposalUtil__m_disposeImage_1__pO__xImage(this: i64, p_image: i64): i64 {
+    jr_fenterP(0)
     mut l_image := i64(p_image)
     _ = l_image
         if jr_test(jb(l_image == 0)) {
-            return 0
+            return jr_fretP(0)
         }
         if jr_test(jm_isMutable_0(l_image)) {
             mut l_mutableImage := i64(l_image)
             _ = l_mutableImage
             jm_disposeResource_1__hO__xResource(this, jm_getImage_0(l_mutableImage))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DisposalUtil__m_disposeResource_1__pO__xResource(this: i64, p_resource: i64): i64 {
+    jr_fenterP(0)
     mut l_resource := i64(p_resource)
     _ = l_resource
         if jr_test(jnot(jm_isDisposed_0(l_resource))) {
             jr_println(jgetf_CLOSE(DisposalUtil__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_dispose_0(l_resource)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

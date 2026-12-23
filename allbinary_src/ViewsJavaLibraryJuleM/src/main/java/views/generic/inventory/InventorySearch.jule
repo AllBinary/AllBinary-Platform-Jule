@@ -61,6 +61,7 @@ fn InventorySearch__new_1(p_searchRequest: i64): i64 {
     return this
 }
 fn InventorySearch__m_searchSingleStaticPage_0(this: i64): i64 {
+    jr_fenter(1)
         for {
             mut l_storeFront := i64(jm_getStoreFront_0(InventorySearch__uget_searchRequest(this)))
             _ = l_storeFront
@@ -83,9 +84,9 @@ fn InventorySearch__m_searchSingleStaticPage_0(this: i64): i64 {
     break
     }
             if jr_test(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_file)) {
-                return 0
+                return jr_fret(0)
             } else if jexc == 0 {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -123,7 +124,7 @@ fn InventorySearch__m_searchSingleStaticPage_0(this: i64): i64 {
                 if (jexc != 0) {
     break
     }
-                return l_filePath
+                return jr_fret(l_filePath)
             }
             if (jexc != 0) {
     break
@@ -137,35 +138,36 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventorySearch__uget_logUtil(this), jgetf_FAILURE(InventorySearch__uget_commonStrings(this)), this, jr_str("searchSingleStaticPage"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jr_str("Failed retrieve Single Product Page Static")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventorySearch__m_searchSingleDynamicPage_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_str := i64(jm_search_0(this))
             _ = l_str
             if (jexc != 0) {
     break
     }
-            mut jret_N76678 := i64(jr_aget(l_str, jm_intValue_0(jm_getStartPageInt_0(jm_getParams_0(InventorySearch__uget_searchRequest(this))))))
-_ = jret_N76678
+            mut jret_N76681 := i64(jr_aget(l_str, jm_intValue_0(jm_getStartPageInt_0(jm_getParams_0(InventorySearch__uget_searchRequest(this))))))
+_ = jret_N76681
 if (jexc != 0) {
     break
     }
-return jret_N76678
+return jr_fret(jret_N76681)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -174,48 +176,50 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventorySearch__uget_logUtil(this), jgetf_FAILURE(InventorySearch__uget_commonStrings(this)), this, jr_str("searchSingleDynamicPage"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jr_str("Failed retrieve Single Product Page Dynamically")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventorySearch__m_search_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_abeClientInformation := i64(ServiceClientInformationInterfaceFactory__s_getInstance_0())
         _ = l_abeClientInformation
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_inventorySearchUtil := i64(InventorySearchUtil__s_getInstance_0())
         _ = l_inventorySearchUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_vector := i64(jm_getBasicItemIdColumn_1__hO(l_inventorySearchUtil, InventorySearch__uget_searchRequest(this)))
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(l_inventorySearchUtil, l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_vector)
+        return jr_fret(jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(l_inventorySearchUtil, l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_vector))
 }
 fn InventorySearch__m_getProduct_1__pS(this: i64, p_product: i64): i64 {
+    jr_fenter(0)
     mut l_product := i64(p_product)
     _ = l_product
         mut l_abeClientInformation := i64(ServiceClientInformationInterfaceFactory__s_getInstance_0())
         _ = l_abeClientInformation
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getProduct_3__hOOS(InventorySearchProductUtil__s_getInstance_0(), l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_product)
+        return jr_fret(jm_getProduct_3__hOOS(InventorySearchProductUtil__s_getInstance_0(), l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_product))
 }
 

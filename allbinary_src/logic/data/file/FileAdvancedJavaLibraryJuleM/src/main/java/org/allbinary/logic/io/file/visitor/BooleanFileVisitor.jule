@@ -60,22 +60,24 @@ fn BooleanFileVisitor__new_1(p_filterStringBasicArrayList: i64): i64 {
     return this
 }
 fn BooleanFileVisitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        return jm_visit_1__hO__xAbFile(this, l_anyType)
+        return jr_fret(jm_visit_1__hO__xAbFile(this, l_anyType))
 }
 fn BooleanFileVisitor__m_visit_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
         mut l_list := i64(jm_getFilterStringBasicArrayList_0(this))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nextFileFilterString := i64(0)
         _ = l_nextFileFilterString
@@ -97,7 +99,7 @@ _ = jfirst_N68420
     break
     }
             if jr_test(jm_booleanValue_0(jm_visit_2__hOS__xAbFile_String(this, l_file, l_nextFileFilterString))) {
-                return Boolean__s_valueOf_1__hZ(1)
+                return jr_fret(Boolean__s_valueOf_1__hZ(1))
             }
             if (jexc != 0) {
     break
@@ -105,24 +107,27 @@ _ = jfirst_N68420
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Boolean__s_valueOf_1__hZ(0)
+        return jr_fret(Boolean__s_valueOf_1__hZ(0))
 }
 fn BooleanFileVisitor__m_getFilterStringBasicArrayList_0(this: i64): i64 {
-        return BooleanFileVisitor__uget_filterStringBasicArrayList(this)
+    jr_fenter(0)
+        return jr_fret(BooleanFileVisitor__uget_filterStringBasicArrayList(this))
 }
 fn BooleanFileVisitor__m_setFilterStringBasicArrayList_1__pO__xBasicArrayList(this: i64, p_filterStringBasicArrayList: i64): i64 {
+    jr_fenterP(0)
     mut l_filterStringBasicArrayList := i64(p_filterStringBasicArrayList)
     _ = l_filterStringBasicArrayList
         BooleanFileVisitor__uset_filterStringBasicArrayList(this, l_filterStringBasicArrayList)
-    return 0
+    return jr_fretP(0)
 }
 fn BooleanFileVisitor__m_visit_2__pOS__xAbFile_String(this: i64, p_file: i64, p_fileNameString: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_fileNameString := i64(p_fileNameString)
     _ = l_fileNameString
-        return Boolean__s_valueOf_1__hZ(0)
+        return jr_fret(Boolean__s_valueOf_1__hZ(0))
 }
 

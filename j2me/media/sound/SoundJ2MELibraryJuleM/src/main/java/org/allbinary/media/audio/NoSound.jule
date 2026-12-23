@@ -18,11 +18,11 @@ let mut NoSound__sinit: i64 = i64(0)
 let mut NoSound__sv_instance: i64 = i64(0)
 fn NoSound__sget_instance(): i64 {
     NoSound__clinit()
-    return NoSound__sv_instance
+    return jr_rd(NoSound__sv_instance)
 }
 fn NoSound__sset_instance(v: i64): i64 {
     NoSound__clinit()
-    NoSound__sv_instance = v
+    NoSound__sv_instance = jr_rcswap(v, NoSound__sv_instance)
     return v
 }
 fn NoSound__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NoSound__clinit(): i64 {
     }
     NoSound__sinit = 1
     Sound__clinit()
-    NoSound__sv_instance = NoSound__new_0()
+    NoSound__sv_instance = jr_rcswap(NoSound__new_0(), NoSound__sv_instance)
     return 0
 }
 fn NoSound__initFields(this: i64): i64 {
     return 0
 }
 fn NoSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoSound__clinit()
-        return NoSound__sget_instance()
+        return jr_fret(NoSound__sget_instance())
 }
 fn NoSound__init_0(this: i64): i64 {
         Sound__init_1(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))

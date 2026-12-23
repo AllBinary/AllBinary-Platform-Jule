@@ -58,13 +58,15 @@ fn StaticPathGenerator__new_0(): i64 {
     return this
 }
 fn StaticPathGenerator__m_init_2__pOI__xAny_int(this: i64, p_geographicMapInterface: i64, p_totalPaths: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_totalPaths := i64(p_totalPaths)
     _ = l_totalPaths
-    return 0
+    return jr_fretP(0)
 }
 fn StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO__xBasicGeographicMapCellPositionFactory_BasicArrayList(this: i64, p_geographicMapCellPositionFactory: i64, p_pathList: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapCellPositionFactory := i64(p_geographicMapCellPositionFactory)
     _ = l_geographicMapCellPositionFactory
     mut l_pathList := i64(p_pathList)
@@ -72,12 +74,12 @@ fn StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMap
         mut l_list := i64(BasicArrayListD__new_0())
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_pathList))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_basicGeographicMapCellPosition := i64(0)
         _ = l_basicGeographicMapCellPosition
@@ -111,11 +113,12 @@ _ = jfirst_N71614
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMapCellHistory_PathFindingInfo_int(this: i64, p_geographicMapInterface: i64, p_geographicMapCellHistory: i64, p_pathFindingInfo: i64, p_totalPaths: i64): i64 {
+    jr_fenter(1)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_geographicMapCellHistory := i64(p_geographicMapCellHistory)
@@ -127,7 +130,7 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             mut l_pathCacheFactory := i64(PathCacheFactory__s_getInstance_0())
@@ -180,13 +183,13 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
                 {
                     mut l_index := i64(0)
                 _ = l_index
-                    mut jfirst_N72583 := true
-_ = jfirst_N72583
+                    mut jfirst_N72584 := true
+_ = jfirst_N72584
                     for {
-                        if (!jfirst_N72583) {
+                        if (!jfirst_N72584) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N72583 = false
+                        jfirst_N72584 = false
                         if (!jr_test(jb(l_index < l_size))) {
                             break
                         }
@@ -215,11 +218,11 @@ _ = jfirst_N72583
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(StaticPathGenerator__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Using Cached Path(s): ")), jm_toString_1__hO__xBasicArrayList(StringUtil__s_getInstance_0(), l_list))), this, jgetf_GET_INSTANCE(l_commonStrings))
+            jm_putF_3__hSOS(StaticPathGenerator__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Using Cached Path(s): ")), jm_toString_1__hO__xBasicArrayList(StringUtil__s_getInstance_0(), l_list))), this, jgetf_GET_INSTANCE(l_commonStrings))
             if (jexc != 0) {
     break
     }
-            return l_list
+            return jr_fret(l_list)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -227,13 +230,13 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(StaticPathGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return BasicArrayListD__new_0()
+            return jr_fret(BasicArrayListD__new_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -19,11 +19,11 @@ let mut RaceGameStateFactory__sinit: i64 = i64(0)
 let mut RaceGameStateFactory__sv_instance: i64 = i64(0)
 fn RaceGameStateFactory__sget_instance(): i64 {
     RaceGameStateFactory__clinit()
-    return RaceGameStateFactory__sv_instance
+    return jr_rd(RaceGameStateFactory__sv_instance)
 }
 fn RaceGameStateFactory__sset_instance(v: i64): i64 {
     RaceGameStateFactory__clinit()
-    RaceGameStateFactory__sv_instance = v
+    RaceGameStateFactory__sv_instance = jr_rcswap(v, RaceGameStateFactory__sv_instance)
     return v
 }
 fn RaceGameStateFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn RaceGameStateFactory__clinit(): i64 {
     }
     RaceGameStateFactory__sinit = 1
     Object__clinit()
-    RaceGameStateFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    RaceGameStateFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), RaceGameStateFactory__sv_instance)
     return 0
 }
 fn RaceGameStateFactory__initFields(this: i64): i64 {
@@ -68,16 +68,17 @@ fn RaceGameStateFactory__new_0(): i64 {
     return this
 }
 fn RaceGameStateFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RaceGameStateFactory__clinit()
         if jr_test(jb(RaceGameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             RaceGameStateFactory__sset_instance(RaceGameStateFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return RaceGameStateFactory__sget_instance()
+        return jr_fret(RaceGameStateFactory__sget_instance())
 }
 

@@ -18,11 +18,11 @@ let mut GeneratorTransformInfoData__sinit: i64 = i64(0)
 let mut GeneratorTransformInfoData__sv_NAME: i64 = i64(0)
 fn GeneratorTransformInfoData__sget_NAME(): i64 {
     GeneratorTransformInfoData__clinit()
-    return GeneratorTransformInfoData__sv_NAME
+    return jr_rd(GeneratorTransformInfoData__sv_NAME)
 }
 fn GeneratorTransformInfoData__sset_NAME(v: i64): i64 {
     GeneratorTransformInfoData__clinit()
-    GeneratorTransformInfoData__sv_NAME = v
+    GeneratorTransformInfoData__sv_NAME = jr_rcswap(v, GeneratorTransformInfoData__sv_NAME)
     return v
 }
 fn GeneratorTransformInfoData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GeneratorTransformInfoData__clinit(): i64 {
     }
     GeneratorTransformInfoData__sinit = 1
     Object__clinit()
-    GeneratorTransformInfoData__sv_NAME = jr_str("GENERATOR_TRANSFORM_INFO_NAME")
+    GeneratorTransformInfoData__sv_NAME = jr_rcswap(jr_str("GENERATOR_TRANSFORM_INFO_NAME"), GeneratorTransformInfoData__sv_NAME)
     return 0
 }
 fn GeneratorTransformInfoData__initFields(this: i64): i64 {

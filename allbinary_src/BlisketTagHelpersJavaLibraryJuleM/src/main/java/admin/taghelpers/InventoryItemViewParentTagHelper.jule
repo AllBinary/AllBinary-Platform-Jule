@@ -18,11 +18,11 @@ let mut InventoryItemViewParentTagHelper__sinit: i64 = i64(0)
 let mut InventoryItemViewParentTagHelper__sv_instance: i64 = i64(0)
 fn InventoryItemViewParentTagHelper__sget_instance(): i64 {
     InventoryItemViewParentTagHelper__clinit()
-    return InventoryItemViewParentTagHelper__sv_instance
+    return jr_rd(InventoryItemViewParentTagHelper__sv_instance)
 }
 fn InventoryItemViewParentTagHelper__sset_instance(v: i64): i64 {
     InventoryItemViewParentTagHelper__clinit()
-    InventoryItemViewParentTagHelper__sv_instance = v
+    InventoryItemViewParentTagHelper__sv_instance = jr_rcswap(v, InventoryItemViewParentTagHelper__sv_instance)
     return v
 }
 fn InventoryItemViewParentTagHelper__clinit(): i64 {
@@ -31,7 +31,7 @@ fn InventoryItemViewParentTagHelper__clinit(): i64 {
     }
     InventoryItemViewParentTagHelper__sinit = 1
     Object__clinit()
-    InventoryItemViewParentTagHelper__sv_instance = InventoryItemViewParentTagHelper__new_0()
+    InventoryItemViewParentTagHelper__sv_instance = jr_rcswap(InventoryItemViewParentTagHelper__new_0(), InventoryItemViewParentTagHelper__sv_instance)
     return 0
 }
 fn InventoryItemViewParentTagHelper__initFields(this: i64): i64 {
@@ -55,198 +55,203 @@ fn InventoryItemViewParentTagHelper__new_0(): i64 {
     return this
 }
 fn InventoryItemViewParentTagHelper__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InventoryItemViewParentTagHelper__clinit()
-        return InventoryItemViewParentTagHelper__sget_instance()
+        return jr_fret(InventoryItemViewParentTagHelper__sget_instance())
 }
 fn InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelperTag(this: i64, p_inventoryTag: i64): i64 {
+    jr_fenter(1)
     mut l_inventoryTag := i64(p_inventoryTag)
     _ = l_inventoryTag
         if jr_test(jb(l_inventoryTag != 0)) {
             jm_checkForValidationViewHelper_1__hU(this, jm_getHelper_0(l_inventoryTag))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_validationViewHelper := i64(jm_getHelper_0(l_inventoryTag))
             _ = l_validationViewHelper
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_viewObject := i64(jm_getViewObject_0(l_validationViewHelper))
             _ = l_viewObject
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(jm_getTypeId_0(l_viewObject) != InventoryItemView__sget_TYPE_ID())) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Must have "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("InventoryItemView and not: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_classNameOf(jm_getHelper_0(l_inventoryTag)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_viewObject
+            return jr_fret(l_viewObject)
         } else {
             jthrow(Exception__new_1(jr_str("Must have parent tag.")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO__xHelperTag(this: i64, p_inventoryTag: i64): i64 {
+    jr_fenter(1)
     mut l_inventoryTag := i64(p_inventoryTag)
     _ = l_inventoryTag
         if jr_test(jb(l_inventoryTag != 0)) {
             jm_checkForValidationViewHelper_1__hU(this, jm_getHelper_0(l_inventoryTag))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_validationViewHelper := i64(jm_getHelper_0(l_inventoryTag))
             _ = l_validationViewHelper
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_viewObject := i64(jm_getViewObject_0(l_validationViewHelper))
             _ = l_viewObject
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(jm_getTypeId_0(l_viewObject) != DownloadableInventoryItemView__sget_TYPE_ID())) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Must have "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("DownloadableInventoryItemView and not: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_classNameOf(jm_getHelper_0(l_inventoryTag)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_viewObject
+            return jr_fret(l_viewObject)
         } else {
             jthrow(Exception__new_1(jr_str("Must have parent tag.")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelperTag(this: i64, p_inventoryTag: i64): i64 {
+    jr_fenter(1)
     mut l_inventoryTag := i64(p_inventoryTag)
     _ = l_inventoryTag
         if jr_test(jb(l_inventoryTag != 0)) {
             jm_checkForValidationViewHelper_1__hU(this, jm_getHelper_0(l_inventoryTag))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_validationViewHelper := i64(jm_getHelper_0(l_inventoryTag))
             _ = l_validationViewHelper
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_viewObject := i64(jm_getViewObject_0(l_validationViewHelper))
             _ = l_viewObject
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(jt(jb(jm_getTypeId_0(l_viewObject) != InventoryItemView__sget_TYPE_ID())) && jt(jb(jm_getTypeId_0(l_viewObject) != DownloadableInventoryItemView__sget_TYPE_ID())))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Must have "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("specific TYPE_ID and not: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_classNameOf(jm_getHelper_0(l_inventoryTag)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_viewObject
+            return jr_fret(l_viewObject)
         } else {
             jthrow(Exception__new_1(jr_str("Must have parent tag.")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryItemViewParentTagHelper__m_checkForValidationViewHelper_1__pO__xAny(this: i64, p_helperObject: i64): i64 {
+    jr_fenterP(1)
     mut l_helperObject := i64(p_helperObject)
     _ = l_helperObject
         if jr_test(jnot((jb(jisa(jclass(l_helperObject), jcid_ValidationViewHelper))))) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("Must have "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("ValidationViewHelper"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("and not: "))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_helperObject))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 

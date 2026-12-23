@@ -18,11 +18,11 @@ let mut GameYouWinSound__sinit: i64 = i64(0)
 let mut GameYouWinSound__sv_soundInterface: i64 = i64(0)
 fn GameYouWinSound__sget_soundInterface(): i64 {
     GameYouWinSound__clinit()
-    return GameYouWinSound__sv_soundInterface
+    return jr_rd(GameYouWinSound__sv_soundInterface)
 }
 fn GameYouWinSound__sset_soundInterface(v: i64): i64 {
     GameYouWinSound__clinit()
-    GameYouWinSound__sv_soundInterface = v
+    GameYouWinSound__sv_soundInterface = jr_rcswap(v, GameYouWinSound__sv_soundInterface)
     return v
 }
 fn GameYouWinSound__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GameYouWinSound__clinit(): i64 {
     }
     GameYouWinSound__sinit = 1
     CompositeSound__clinit()
-    GameYouWinSound__sv_soundInterface = GameYouWinSound__new_0()
+    GameYouWinSound__sv_soundInterface = jr_rcswap(GameYouWinSound__new_0(), GameYouWinSound__sv_soundInterface)
     return 0
 }
 fn GameYouWinSound__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn GameYouWinSound__new_0(): i64 {
     return this
 }
 fn GameYouWinSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameYouWinSound__clinit()
-        return GameYouWinSound__sget_soundInterface()
+        return jr_fret(GameYouWinSound__sget_soundInterface())
 }
 

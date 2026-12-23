@@ -70,36 +70,40 @@ fn TransformInfoHttpSearch__new_1(p_searchRequest: i64): i64 {
     return this
 }
 fn TransformInfoHttpSearch__m_getPath_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getStoreName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn TransformInfoHttpSearch__m_getTemplateFilePath_0(this: i64): i64 {
-        return AbPath__new_2(jm_getPath_0(this), jm_getTemplateFile_0(this))
+    jr_fenter(0)
+        return jr_fret(AbPath__new_2(jm_getPath_0(this), jm_getTemplateFile_0(this)))
 }
 fn TransformInfoHttpSearch__m_getObjectConfigFilePath_0(this: i64): i64 {
-        return AbPath__new_2(jm_getPath_0(this), jm_getObjectConfigFile_0(this))
+    jr_fenter(0)
+        return jr_fret(AbPath__new_2(jm_getPath_0(this), jm_getObjectConfigFile_0(this)))
 }
 fn TransformInfoHttpSearch__m_getDataFilePath_0(this: i64): i64 {
-        return AbPath__new_2(jm_getPath_0(this), jm_getDataFile_0(this))
+    jr_fenter(0)
+        return jr_fret(AbPath__new_2(jm_getPath_0(this), jm_getDataFile_0(this)))
 }
 

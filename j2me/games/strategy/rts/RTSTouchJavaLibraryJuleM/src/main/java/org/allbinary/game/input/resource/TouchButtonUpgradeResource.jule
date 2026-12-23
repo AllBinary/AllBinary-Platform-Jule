@@ -18,11 +18,11 @@ let mut TouchButtonUpgradeResource__sinit: i64 = i64(0)
 let mut TouchButtonUpgradeResource__sv_instance: i64 = i64(0)
 fn TouchButtonUpgradeResource__sget_instance(): i64 {
     TouchButtonUpgradeResource__clinit()
-    return TouchButtonUpgradeResource__sv_instance
+    return jr_rd(TouchButtonUpgradeResource__sv_instance)
 }
 fn TouchButtonUpgradeResource__sset_instance(v: i64): i64 {
     TouchButtonUpgradeResource__clinit()
-    TouchButtonUpgradeResource__sv_instance = v
+    TouchButtonUpgradeResource__sv_instance = jr_rcswap(v, TouchButtonUpgradeResource__sv_instance)
     return v
 }
 fn TouchButtonUpgradeResource__clinit(): i64 {
@@ -31,15 +31,16 @@ fn TouchButtonUpgradeResource__clinit(): i64 {
     }
     TouchButtonUpgradeResource__sinit = 1
     TouchButtonResource__clinit()
-    TouchButtonUpgradeResource__sv_instance = TouchButtonUpgradeResource__new_0()
+    TouchButtonUpgradeResource__sv_instance = jr_rcswap(TouchButtonUpgradeResource__new_0(), TouchButtonUpgradeResource__sv_instance)
     return 0
 }
 fn TouchButtonUpgradeResource__initFields(this: i64): i64 {
     return 0
 }
 fn TouchButtonUpgradeResource__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TouchButtonUpgradeResource__clinit()
-        return TouchButtonUpgradeResource__sget_instance()
+        return jr_fret(TouchButtonUpgradeResource__sget_instance())
 }
 fn TouchButtonUpgradeResource__init_0(this: i64): i64 {
         TouchButtonResource__init_2(this, jr_str("/touch_button_upgrade_64_by_64.png"), jr_str("/touch_button_upgrade_hint_64_by_64.png"))

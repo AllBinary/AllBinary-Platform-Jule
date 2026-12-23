@@ -19,11 +19,11 @@ let mut ThemeData__sinit: i64 = i64(0)
 let mut ThemeData__sv_instance: i64 = i64(0)
 fn ThemeData__sget_instance(): i64 {
     ThemeData__clinit()
-    return ThemeData__sv_instance
+    return jr_rd(ThemeData__sv_instance)
 }
 fn ThemeData__sset_instance(v: i64): i64 {
     ThemeData__clinit()
-    ThemeData__sv_instance = v
+    ThemeData__sv_instance = jr_rcswap(v, ThemeData__sv_instance)
     return v
 }
 fn ThemeData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ThemeData__clinit(): i64 {
     }
     ThemeData__sinit = 1
     Object__clinit()
-    ThemeData__sv_instance = ThemeData__new_0()
+    ThemeData__sv_instance = jr_rcswap(ThemeData__new_0(), ThemeData__sv_instance)
     return 0
 }
 fn ThemeData__initFields(this: i64): i64 {
@@ -55,8 +55,9 @@ fn ThemeData__initFields(this: i64): i64 {
     return 0
 }
 fn ThemeData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ThemeData__clinit()
-        return ThemeData__sget_instance()
+        return jr_fret(ThemeData__sget_instance())
 }
 fn ThemeData__init_0(this: i64): i64 {
     Object__init_0(this)

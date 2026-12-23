@@ -19,11 +19,11 @@ let mut WaypointBase__sinit: i64 = i64(0)
 let mut WaypointBase__sv_NULL_WAYPOINT_BASE: i64 = i64(0)
 fn WaypointBase__sget_NULL_WAYPOINT_BASE(): i64 {
     WaypointBase__clinit()
-    return WaypointBase__sv_NULL_WAYPOINT_BASE
+    return jr_rd(WaypointBase__sv_NULL_WAYPOINT_BASE)
 }
 fn WaypointBase__sset_NULL_WAYPOINT_BASE(v: i64): i64 {
     WaypointBase__clinit()
-    WaypointBase__sv_NULL_WAYPOINT_BASE = v
+    WaypointBase__sv_NULL_WAYPOINT_BASE = jr_rcswap(v, WaypointBase__sv_NULL_WAYPOINT_BASE)
     return v
 }
 fn WaypointBase__clinit(): i64 {
@@ -32,7 +32,7 @@ fn WaypointBase__clinit(): i64 {
     }
     WaypointBase__sinit = 1
     Object__clinit()
-    WaypointBase__sv_NULL_WAYPOINT_BASE = WaypointBase__new_1(NoSound__s_getInstance_0())
+    WaypointBase__sv_NULL_WAYPOINT_BASE = jr_rcswap(WaypointBase__new_1(NoSound__s_getInstance_0()), WaypointBase__sv_NULL_WAYPOINT_BASE)
     return 0
 }
 fn WaypointBase__initFields(this: i64): i64 {
@@ -68,36 +68,42 @@ fn WaypointBase__new_1(p_sound: i64): i64 {
     return this
 }
 fn WaypointBase__m_getSound_0(this: i64): i64 {
-        return WaypointBase__uget_sound(this)
+    jr_fenter(0)
+        return jr_fret(WaypointBase__uget_sound(this))
 }
 fn WaypointBase__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager(this: i64, p_allBinaryGameLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryGameLayerManager := i64(p_allBinaryGameLayerManager)
     _ = l_allBinaryGameLayerManager
         WaypointBase__uset_allBinaryGameLayerManagerP(this, l_allBinaryGameLayerManager)
-    return 0
+    return jr_fretP(0)
 }
 fn WaypointBase__m_getConnectedWaypointList_0(this: i64): i64 {
-        return WaypointBase__uget_connectedWaypointList(this)
+    jr_fenter(0)
+        return jr_fret(WaypointBase__uget_connectedWaypointList(this))
 }
 fn WaypointBase__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn WaypointBase__m_getPathFindingInfo_1__pO__xGeographicMapCellPosition(this: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WaypointBase__m_getPathsList_3__pOOO__xGeographicMapCellPosition_PathFindingInfo_MultipassState(this: i64, p_geographicMapCellPosition: i64, p_pathFindingInfo: i64, p_multipassState: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
     mut l_pathFindingInfo := i64(p_pathFindingInfo)
@@ -106,37 +112,42 @@ fn WaypointBase__m_getPathsList_3__pOOO__xGeographicMapCellPosition_PathFindingI
     _ = l_multipassState
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WaypointBase__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition(this: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WaypointBase__m_getPathsListFromCacheOnly_1__pO__xGeographicMapCellPosition(this: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WaypointBase__m_visit_1__pO__xPathFindingLayerInterface(this: i64, p_unitLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_unitLayer := i64(p_unitLayer)
     _ = l_unitLayer
-    return 0
+    return jr_fretP(0)
 }
 fn WaypointBase__m_reset_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn WaypointBase__m_getType_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 

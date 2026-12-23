@@ -19,11 +19,11 @@ let mut ImageRotationUtil__sinit: i64 = i64(0)
 let mut ImageRotationUtil__sv_instance: i64 = i64(0)
 fn ImageRotationUtil__sget_instance(): i64 {
     ImageRotationUtil__clinit()
-    return ImageRotationUtil__sv_instance
+    return jr_rd(ImageRotationUtil__sv_instance)
 }
 fn ImageRotationUtil__sset_instance(v: i64): i64 {
     ImageRotationUtil__clinit()
-    ImageRotationUtil__sv_instance = v
+    ImageRotationUtil__sv_instance = jr_rcswap(v, ImageRotationUtil__sv_instance)
     return v
 }
 fn ImageRotationUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ImageRotationUtil__clinit(): i64 {
     }
     ImageRotationUtil__sinit = 1
     Object__clinit()
-    ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+    ImageRotationUtil__sv_instance = jr_rcswap(ImageRotationUtil__new_0(), ImageRotationUtil__sv_instance)
     return 0
 }
 fn ImageRotationUtil__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn ImageRotationUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ImageRotationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImageRotationUtil__clinit()
-        return ImageRotationUtil__sget_instance()
+        return jr_fret(ImageRotationUtil__sget_instance())
 }
 fn ImageRotationUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +70,7 @@ fn ImageRotationUtil__new_0(): i64 {
     return this
 }
 fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: i64, p_originalImage: i64, p_image: i64, p_totalAngle: i64): i64 {
+    jr_fenterP(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_image := i64(p_image)
@@ -82,27 +84,27 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: i64, p_origi
                 mut l_openGLESImage := i64(SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage(l_image))
                 _ = l_openGLESImage
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jsetf_angle(jgetf_openGLESImageProperties(l_openGLESImage), l_totalAngle)
-                return 0
+                return jr_fretP(0)
             } else if jexc == 0 {
-                PreLogUtil__s_put_3__hSOS(jr_concat(jr_concat(jr_concat(jr_str("OpenGL but image is: "), jr_strOf(l_image)), jr_str(" type: ")), jr_strOfLong(jm_getType_0(l_image))), this, jr_str("rotateImage"))
+                PreLogUtil__s_put_3__hSOS(jr_concatF(jr_concatF(jr_concat(jr_str("OpenGL but image is: "), jr_strOf(l_image)), jr_str(" type: "), 1, 0), jr_strOfLong(jm_getType_0(l_image)), 1, 1), this, jr_str("rotateImage"))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_originalSwtImage := i64((jm_getImage_0(l_originalImage2)))
         _ = l_originalSwtImage
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gc := i64(0)
         _ = l_gc
@@ -113,32 +115,33 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: i64, p_origi
             _ = l_swtImage
             l_copySwtImage = jm_getImage_0(l_swtImage)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             l_gc = jm_getGc_0(l_swtImage)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_rotateImage_4__hOOOI__xSwtGraphicsImage_SwtGraphicsImage_GC_int(ImageRotationUtil__uget_imageSwtRotationUtil(this), l_originalSwtImage, l_copySwtImage, l_gc, l_totalAngle)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("No rotation for: "), jm_toString_0(l_image)), this, jr_str("rotateImage"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: i64, p_originalImage: i64, p_rotationInDegrees: i64): i64 {
+    jr_fenter(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_rotationInDegrees := i64(p_rotationInDegrees)
     _ = l_rotationInDegrees
-        return l_originalImage
+        return jr_fret(l_originalImage)
 }
 

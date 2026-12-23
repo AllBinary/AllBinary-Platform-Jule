@@ -15,15 +15,16 @@
 
 // jclass Life extends Object implements LifeInterface
 // jfield Life lives startLives maxlives
+// jprim Life lives startLives maxlives
 let mut Life__sinit: i64 = i64(0)
 let mut Life__sv_NO_LIFE: i64 = i64(0)
 fn Life__sget_NO_LIFE(): i64 {
     Life__clinit()
-    return Life__sv_NO_LIFE
+    return jr_rd(Life__sv_NO_LIFE)
 }
 fn Life__sset_NO_LIFE(v: i64): i64 {
     Life__clinit()
-    Life__sv_NO_LIFE = v
+    Life__sv_NO_LIFE = jr_rcswap(v, Life__sv_NO_LIFE)
     return v
 }
 fn Life__clinit(): i64 {
@@ -32,13 +33,14 @@ fn Life__clinit(): i64 {
     }
     Life__sinit = 1
     Object__clinit()
-    Life__sv_NO_LIFE = Life__s_createLife_0()
+    Life__sv_NO_LIFE = jr_rcswap(Life__s_createLife_0(), Life__sv_NO_LIFE)
     return 0
 }
 fn Life__initFields(this: i64): i64 {
     return 0
 }
 fn Life__s_createLife_0(): i64 {
+    jr_fenter(0)
     Life__clinit()
         for {
             mut jret_N66089 := i64(Life__new_2(jr_i16(0), jr_i16(0)))
@@ -46,7 +48,7 @@ _ = jret_N66089
 if (jexc != 0) {
     break
     }
-return jret_N66089
+return jr_fret(jret_N66089)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -54,13 +56,13 @@ _ = l_e
             jexc = 0
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Life__init_2(this: i64, p_lives: i64, p_maxlives: i64): i64 {
     mut l_lives := i64(p_lives)
@@ -97,19 +99,23 @@ fn Life__new_2(p_lives: i64, p_maxlives: i64): i64 {
     return this
 }
 fn Life__m_get_0(this: i64): i64 {
-        return Life__uget_lives(this)
+    jr_fenterP(0)
+        return jr_fretP(Life__uget_lives(this))
 }
 fn Life__m_set_1__pI(this: i64, p_lives: i64): i64 {
+    jr_fenterP(0)
     mut l_lives := i64(p_lives)
     _ = l_lives
         Life__uset_lives(this, l_lives)
-    return 0
+    return jr_fretP(0)
 }
 fn Life__m_reset_0(this: i64): i64 {
+    jr_fenterP(0)
         Life__uset_lives(this, Life__uget_startLives(this))
-    return 0
+    return jr_fretP(0)
 }
 fn Life__m_add_1__pI(this: i64, p_lives: i64): i64 {
+    jr_fenterP(0)
     mut l_lives := i64(p_lives)
     _ = l_lives
         if jr_test(jnot(jm_reachedLimit_0(this))) {
@@ -118,44 +124,48 @@ fn Life__m_add_1__pI(this: i64, p_lives: i64): i64 {
             } else if jexc == 0 {
                 Life__uset_lives(this, jm_getMaxlives_0(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Life__m_isAlive_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(Life__uget_lives(this) <= 0)) {
-            return 0
+            return jr_fretP(0)
         } else if jexc == 0 {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Life__m_getMaxlives_0(this: i64): i64 {
-        return Life__uget_maxlives(this)
+    jr_fenterP(0)
+        return jr_fretP(Life__uget_maxlives(this))
 }
 fn Life__m_reachedLimit_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(jt(jb(Life__uget_lives(this) > Life__uget_maxlives(this))) || jt(jb(Life__uget_lives(this) < 0)))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Life__m_deaths_1__pI(this: i64, p_lives: i64): i64 {
+    jr_fenterP(0)
     mut l_lives := i64(p_lives)
     _ = l_lives
         if jr_test(jnot(jm_reachedLimit_0(this))) {
@@ -165,21 +175,23 @@ fn Life__m_deaths_1__pI(this: i64, p_lives: i64): i64 {
                 Life__uset_lives(this, 0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Life__m_getStartLives_0(this: i64): i64 {
-        return Life__uget_startLives(this)
+    jr_fenterP(0)
+        return jr_fretP(Life__uget_startLives(this))
 }
 fn Life__m_setStartLives_1__pI(this: i64, p_startLives: i64): i64 {
+    jr_fenterP(0)
     mut l_startLives := i64(p_startLives)
     _ = l_startLives
         Life__uset_startLives(this, l_startLives)
-    return 0
+    return jr_fretP(0)
 }
 

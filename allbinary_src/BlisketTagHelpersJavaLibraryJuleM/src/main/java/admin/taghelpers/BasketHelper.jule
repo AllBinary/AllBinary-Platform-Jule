@@ -15,6 +15,7 @@
 
 // jclass BasketHelper extends TagHelper
 // jfield BasketHelper logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext MAX
+// jprim BasketHelper MAX
 let mut BasketHelper__sinit: i64 = i64(0)
 fn BasketHelper__clinit(): i64 {
     if (BasketHelper__sinit != 0) {
@@ -75,6 +76,7 @@ fn BasketHelper__new_2(p_hashMap: i64, p_pageContext: i64): i64 {
     return this
 }
 fn BasketHelper__m_isBasketEmpty_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_basket := i64(jm_getBasket_0(jm_getOrder_0(BasketHelper__uget_weblisketSession(this))))
             _ = l_basket
@@ -87,14 +89,14 @@ _ = jret_N71874
 if (jexc != 0) {
     break
     }
-return jret_N71874
+return jr_fret(jret_N71874)
             } else if jexc == 0 {
                 mut jret_N71847 := i64(Boolean__s_valueOf_1__hZ(0))
 _ = jret_N71847
 if (jexc != 0) {
     break
     }
-return jret_N71847
+return jr_fret(jret_N71847)
             }
             if (jexc != 0) {
     break
@@ -108,17 +110,17 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasketHelper__uget_logUtil(this), jgetf_EXCEPTION(BasketHelper__uget_commonStrings(this)), this, jr_str("isBasketEmpty()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(1)
+            return jr_fret(Boolean__s_valueOf_1__hZ(1))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

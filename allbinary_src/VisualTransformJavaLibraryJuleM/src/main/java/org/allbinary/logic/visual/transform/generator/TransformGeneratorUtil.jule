@@ -19,11 +19,11 @@ let mut TransformGeneratorUtil__sinit: i64 = i64(0)
 let mut TransformGeneratorUtil__sv_instance: i64 = i64(0)
 fn TransformGeneratorUtil__sget_instance(): i64 {
     TransformGeneratorUtil__clinit()
-    return TransformGeneratorUtil__sv_instance
+    return jr_rd(TransformGeneratorUtil__sv_instance)
 }
 fn TransformGeneratorUtil__sset_instance(v: i64): i64 {
     TransformGeneratorUtil__clinit()
-    TransformGeneratorUtil__sv_instance = v
+    TransformGeneratorUtil__sv_instance = jr_rcswap(v, TransformGeneratorUtil__sv_instance)
     return v
 }
 fn TransformGeneratorUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TransformGeneratorUtil__clinit(): i64 {
     }
     TransformGeneratorUtil__sinit = 1
     Object__clinit()
-    TransformGeneratorUtil__sv_instance = TransformGeneratorUtil__new_0()
+    TransformGeneratorUtil__sv_instance = jr_rcswap(TransformGeneratorUtil__new_0(), TransformGeneratorUtil__sv_instance)
     return 0
 }
 fn TransformGeneratorUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn TransformGeneratorUtil__initFields(this: i64): i64 {
     return 0
 }
 fn TransformGeneratorUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TransformGeneratorUtil__clinit()
-        return TransformGeneratorUtil__sget_instance()
+        return jr_fret(TransformGeneratorUtil__sget_instance())
 }
 fn TransformGeneratorUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn TransformGeneratorUtil__new_0(): i64 {
     return this
 }
 fn TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface(this: i64, p_abeClientInformation: i64, p_transformInfoInterface: i64, p_ownerTransformInfoInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
@@ -128,23 +130,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(TransformGeneratorUtil__uget_logUtil(this), jr_str("Failed to generate a view"), this, jr_str("generate()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface(this: i64, p_abeClientInformation: i64, p_transformInfoDomNode: i64, p_ownerTransformInfoInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_transformInfoDomNode := i64(p_transformInfoDomNode)
@@ -153,8 +156,8 @@ fn TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_Tr
     _ = l_ownerTransformInfoInterface
         jm_generate_3__hOUO(this, l_abeClientInformation, jm_getTransformInfoInterface_0(l_transformInfoDomNode), l_ownerTransformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

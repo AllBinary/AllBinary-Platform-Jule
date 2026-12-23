@@ -19,41 +19,41 @@ let mut FlagGameResources__sinit: i64 = i64(0)
 let mut FlagGameResources__sv_ICON: i64 = i64(0)
 fn FlagGameResources__sget_ICON(): i64 {
     FlagGameResources__clinit()
-    return FlagGameResources__sv_ICON
+    return jr_rd(FlagGameResources__sv_ICON)
 }
 fn FlagGameResources__sset_ICON(v: i64): i64 {
     FlagGameResources__clinit()
-    FlagGameResources__sv_ICON = v
+    FlagGameResources__sv_ICON = jr_rcswap(v, FlagGameResources__sv_ICON)
     return v
 }
 let mut FlagGameResources__sv_BUILD: i64 = i64(0)
 fn FlagGameResources__sget_BUILD(): i64 {
     FlagGameResources__clinit()
-    return FlagGameResources__sv_BUILD
+    return jr_rd(FlagGameResources__sv_BUILD)
 }
 fn FlagGameResources__sset_BUILD(v: i64): i64 {
     FlagGameResources__clinit()
-    FlagGameResources__sv_BUILD = v
+    FlagGameResources__sv_BUILD = jr_rcswap(v, FlagGameResources__sv_BUILD)
     return v
 }
 let mut FlagGameResources__sv_DESTROY: i64 = i64(0)
 fn FlagGameResources__sget_DESTROY(): i64 {
     FlagGameResources__clinit()
-    return FlagGameResources__sv_DESTROY
+    return jr_rd(FlagGameResources__sv_DESTROY)
 }
 fn FlagGameResources__sset_DESTROY(v: i64): i64 {
     FlagGameResources__clinit()
-    FlagGameResources__sv_DESTROY = v
+    FlagGameResources__sv_DESTROY = jr_rcswap(v, FlagGameResources__sv_DESTROY)
     return v
 }
 let mut FlagGameResources__sv_ICON_BUILD: i64 = i64(0)
 fn FlagGameResources__sget_ICON_BUILD(): i64 {
     FlagGameResources__clinit()
-    return FlagGameResources__sv_ICON_BUILD
+    return jr_rd(FlagGameResources__sv_ICON_BUILD)
 }
 fn FlagGameResources__sset_ICON_BUILD(v: i64): i64 {
     FlagGameResources__clinit()
-    FlagGameResources__sv_ICON_BUILD = v
+    FlagGameResources__sv_ICON_BUILD = jr_rcswap(v, FlagGameResources__sv_ICON_BUILD)
     return v
 }
 fn FlagGameResources__clinit(): i64 {
@@ -62,10 +62,10 @@ fn FlagGameResources__clinit(): i64 {
     }
     FlagGameResources__sinit = 1
     BasicGameResources__clinit()
-    FlagGameResources__sv_ICON = jr_str("_icon")
-    FlagGameResources__sv_BUILD = jr_str("_build")
-    FlagGameResources__sv_DESTROY = jr_str("_destroy")
-    FlagGameResources__sv_ICON_BUILD = jr_concat(jr_str("_icon"), FlagGameResources__sget_BUILD())
+    FlagGameResources__sv_ICON = jr_rcswap(jr_str("_icon"), FlagGameResources__sv_ICON)
+    FlagGameResources__sv_BUILD = jr_rcswap(jr_str("_build"), FlagGameResources__sv_BUILD)
+    FlagGameResources__sv_DESTROY = jr_rcswap(jr_str("_destroy"), FlagGameResources__sv_DESTROY)
+    FlagGameResources__sv_ICON_BUILD = jr_rcswap(jr_concat(jr_str("_icon"), FlagGameResources__sget_BUILD()), FlagGameResources__sv_ICON_BUILD)
     return 0
 }
 fn FlagGameResources__initFields(this: i64): i64 {
@@ -110,107 +110,108 @@ fn FlagGameResources__new_0(): i64 {
     return this
 }
 fn FlagGameResources__m_append_2__pSS(this: i64, p_ROOT: i64, p_sizeString: i64): i64 {
+    jr_fenterP(0)
     mut l_ROOT := i64(p_ROOT)
     _ = l_ROOT
     mut l_sizeString := i64(p_sizeString)
     _ = l_sizeString
         BasicGameResources__m_append_2__hSS(this, l_ROOT, l_sizeString)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_string := i64(jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0()))
         _ = l_string
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__sget_DESTROY())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_sizeString)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FlagGameResources__uset_RESOURCE_DESTROY(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__sget_ICON())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FlagGameResources__uset_RESOURCE_ICON_ANIMATION(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__sget_ICON())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__uget_ICON_SIZE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FlagGameResources__uset_RESOURCE_ICON(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__sget_ICON_BUILD())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__uget_ICON_SIZE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FlagGameResources__uset_RESOURCE_ICON_BUILD(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

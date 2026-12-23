@@ -44,21 +44,22 @@ fn ActivityFractureInputUtilFactory__new_0(): i64 {
     return this
 }
 fn ActivityFractureInputUtilFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ActivityFractureInputUtilFactory__clinit()
         mut l_SDK_VERSION := i64(jm_getVersion_0(AndroidInfoFactory__s_getInstance_0()))
         _ = l_SDK_VERSION
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_SDK_VERSION <= 4)) {
-            return ActivityFractureUtilAPI1__s_getInstance_0()
+            return jr_fret(ActivityFractureUtilAPI1__s_getInstance_0())
         } else if jr_test(jb(l_SDK_VERSION <= 15)) {
-            return ActivityFractureUtilAPI5__s_getInstance_0()
+            return jr_fret(ActivityFractureUtilAPI5__s_getInstance_0())
         } else if jr_test(jb(l_SDK_VERSION <= 16)) {
-            return ActivityFractureUtilAPI16__s_getInstance_0()
+            return jr_fret(ActivityFractureUtilAPI16__s_getInstance_0())
         } else {
-            return ActivityFractureUtilAPI19__s_getInstance_0()
+            return jr_fret(ActivityFractureUtilAPI19__s_getInstance_0())
         }
-    return 0
+    return jr_fret(0)
 }
 

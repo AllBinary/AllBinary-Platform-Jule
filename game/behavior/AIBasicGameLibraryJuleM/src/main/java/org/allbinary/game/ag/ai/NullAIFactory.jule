@@ -18,11 +18,11 @@ let mut NullAIFactory__sinit: i64 = i64(0)
 let mut NullAIFactory__sv_NULL_AI: i64 = i64(0)
 fn NullAIFactory__sget_NULL_AI(): i64 {
     NullAIFactory__clinit()
-    return NullAIFactory__sv_NULL_AI
+    return jr_rd(NullAIFactory__sv_NULL_AI)
 }
 fn NullAIFactory__sset_NULL_AI(v: i64): i64 {
     NullAIFactory__clinit()
-    NullAIFactory__sv_NULL_AI = v
+    NullAIFactory__sv_NULL_AI = jr_rcswap(v, NullAIFactory__sv_NULL_AI)
     return v
 }
 fn NullAIFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullAIFactory__clinit(): i64 {
     }
     NullAIFactory__sinit = 1
     Object__clinit()
-    NullAIFactory__sv_NULL_AI = NullAI__new_0()
+    NullAIFactory__sv_NULL_AI = jr_rcswap(NullAI__new_0(), NullAIFactory__sv_NULL_AI)
     return 0
 }
 fn NullAIFactory__initFields(this: i64): i64 {
@@ -55,16 +55,18 @@ fn NullAIFactory__new_0(): i64 {
     return this
 }
 fn NullAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput(this: i64, p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
     _ = l_ownerLayerInterface
     mut l_gameInput := i64(p_gameInput)
     _ = l_gameInput
-        return NullAIFactory__sget_NULL_AI()
+        return jr_fret(NullAIFactory__sget_NULL_AI())
 }
 fn NullAIFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullAIFactory__clinit()
-        return NullAIFactory__sget_NULL_AI()
+        return jr_fret(NullAIFactory__sget_NULL_AI())
 }
 

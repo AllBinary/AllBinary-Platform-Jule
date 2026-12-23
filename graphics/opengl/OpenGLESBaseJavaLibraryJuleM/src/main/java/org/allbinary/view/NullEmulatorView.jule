@@ -18,11 +18,11 @@ let mut NullEmulatorView__sinit: i64 = i64(0)
 let mut NullEmulatorView__sv_NULL_EMULATOR_VIEW: i64 = i64(0)
 fn NullEmulatorView__sget_NULL_EMULATOR_VIEW(): i64 {
     NullEmulatorView__clinit()
-    return NullEmulatorView__sv_NULL_EMULATOR_VIEW
+    return jr_rd(NullEmulatorView__sv_NULL_EMULATOR_VIEW)
 }
 fn NullEmulatorView__sset_NULL_EMULATOR_VIEW(v: i64): i64 {
     NullEmulatorView__clinit()
-    NullEmulatorView__sv_NULL_EMULATOR_VIEW = v
+    NullEmulatorView__sv_NULL_EMULATOR_VIEW = jr_rcswap(v, NullEmulatorView__sv_NULL_EMULATOR_VIEW)
     return v
 }
 fn NullEmulatorView__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullEmulatorView__clinit(): i64 {
     }
     NullEmulatorView__sinit = 1
     Object__clinit()
-    NullEmulatorView__sv_NULL_EMULATOR_VIEW = NullEmulatorView__new_0()
+    NullEmulatorView__sv_NULL_EMULATOR_VIEW = jr_rcswap(NullEmulatorView__new_0(), NullEmulatorView__sv_NULL_EMULATOR_VIEW)
     return 0
 }
 fn NullEmulatorView__initFields(this: i64): i64 {
@@ -55,18 +55,21 @@ fn NullEmulatorView__new_0(): i64 {
     return this
 }
 fn NullEmulatorView__m_setMidlet_1__pO__xMIDlet(this: i64, p_midlet: i64): i64 {
+    jr_fenterP(0)
     mut l_midlet := i64(p_midlet)
     _ = l_midlet
-    return 0
+    return jr_fretP(0)
 }
 fn NullEmulatorView__m_onEmulatorInitComplete_1__pO__xAny(this: i64, p_midletActivity: i64): i64 {
+    jr_fenterP(0)
     mut l_midletActivity := i64(p_midletActivity)
     _ = l_midletActivity
-    return 0
+    return jr_fretP(0)
 }
 fn NullEmulatorView__m_onSetDisplayable_1__pO__xDisplayable(this: i64, p_displayable: i64): i64 {
+    jr_fenterP(0)
     mut l_displayable := i64(p_displayable)
     _ = l_displayable
-    return 0
+    return jr_fretP(0)
 }
 

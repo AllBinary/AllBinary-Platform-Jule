@@ -19,11 +19,11 @@ let mut FileListFetcher__sinit: i64 = i64(0)
 let mut FileListFetcher__sv_instance: i64 = i64(0)
 fn FileListFetcher__sget_instance(): i64 {
     FileListFetcher__clinit()
-    return FileListFetcher__sv_instance
+    return jr_rd(FileListFetcher__sv_instance)
 }
 fn FileListFetcher__sset_instance(v: i64): i64 {
     FileListFetcher__clinit()
-    FileListFetcher__sv_instance = v
+    FileListFetcher__sv_instance = jr_rcswap(v, FileListFetcher__sv_instance)
     return v
 }
 fn FileListFetcher__clinit(): i64 {
@@ -32,7 +32,7 @@ fn FileListFetcher__clinit(): i64 {
     }
     FileListFetcher__sinit = 1
     Object__clinit()
-    FileListFetcher__sv_instance = FileListFetcher__new_0()
+    FileListFetcher__sv_instance = jr_rcswap(FileListFetcher__new_0(), FileListFetcher__sv_instance)
     return 0
 }
 fn FileListFetcher__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn FileListFetcher__new_0(): i64 {
     return this
 }
 fn FileListFetcher__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FileListFetcher__clinit()
-        return FileListFetcher__sget_instance()
+        return jr_fret(FileListFetcher__sget_instance())
 }
 fn FileListFetcher__m_getFiles_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenter(1)
     mut l_path := i64(p_path)
     _ = l_path
         for {
@@ -72,7 +74,7 @@ fn FileListFetcher__m_getFiles_1__pS(this: i64, p_path: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_files
+            return jr_fret(l_files)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -80,19 +82,20 @@ _ = l_e
             jexc = 0
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getFiles_2__pSA__xString_StringA(this: i64, p_path: i64, p_includeExtensions: i64): i64 {
+    jr_fenter(1)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_includeExtensions := i64(p_includeExtensions)
@@ -108,13 +111,13 @@ fn FileListFetcher__m_getFiles_2__pSA__xString_StringA(this: i64, p_path: i64, p
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69496 := true
-_ = jfirst_N69496
+                mut jfirst_N69499 := true
+_ = jfirst_N69499
                 for {
-                    if (!jfirst_N69496) {
+                    if (!jfirst_N69499) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69496 = false
+                    jfirst_N69499 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -137,7 +140,7 @@ _ = jfirst_N69496
             if (jexc != 0) {
     break
     }
-            return l_files
+            return jr_fret(l_files)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -145,19 +148,20 @@ _ = l_e
             jexc = 0
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getFiles_2__pSS(this: i64, p_path: i64, p_includeExtension: i64): i64 {
+    jr_fenter(1)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_includeExtension := i64(p_includeExtension)
@@ -182,7 +186,7 @@ fn FileListFetcher__m_getFiles_2__pSS(this: i64, p_path: i64, p_includeExtension
             if (jexc != 0) {
     break
     }
-            return l_files
+            return jr_fret(l_files)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -190,19 +194,20 @@ _ = l_e
             jexc = 0
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getFiles_3__pSSS(this: i64, p_path: i64, p_pathIncludes: i64, p_includeExtension: i64): i64 {
+    jr_fenter(1)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_pathIncludes := i64(p_pathIncludes)
@@ -229,7 +234,7 @@ fn FileListFetcher__m_getFiles_3__pSSS(this: i64, p_path: i64, p_pathIncludes: i
             if (jexc != 0) {
     break
     }
-            return l_files
+            return jr_fret(l_files)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -237,19 +242,20 @@ _ = l_e
             jexc = 0
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA(this: i64, p_path: i64, p_includeExtensions: i64): i64 {
+    jr_fenter(1)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_includeExtensions := i64(p_includeExtensions)
@@ -265,13 +271,13 @@ fn FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA(this: i64, p_path:
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N71136 := true
-_ = jfirst_N71136
+                mut jfirst_N71145 := true
+_ = jfirst_N71145
                 for {
-                    if (!jfirst_N71136) {
+                    if (!jfirst_N71145) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71136 = false
+                    jfirst_N71145 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -294,7 +300,7 @@ _ = jfirst_N71136
             if (jexc != 0) {
     break
     }
-            return l_files
+            return jr_fret(l_files)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -302,19 +308,20 @@ _ = l_e
             jexc = 0
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getTrackedFiles_2__pSS(this: i64, p_path: i64, p_includeExtension: i64): i64 {
+    jr_fenter(1)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_includeExtension := i64(p_includeExtension)
@@ -339,7 +346,7 @@ fn FileListFetcher__m_getTrackedFiles_2__pSS(this: i64, p_path: i64, p_includeEx
             if (jexc != 0) {
     break
     }
-            return l_files
+            return jr_fret(l_files)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -347,19 +354,20 @@ _ = l_e
             jexc = 0
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getDirectories_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenter(1)
     mut l_path := i64(p_path)
     _ = l_path
         for {
@@ -373,7 +381,7 @@ fn FileListFetcher__m_getDirectories_1__pS(this: i64, p_path: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_files
+            return jr_fret(l_files)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -381,16 +389,16 @@ _ = l_e
             jexc = 0
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 

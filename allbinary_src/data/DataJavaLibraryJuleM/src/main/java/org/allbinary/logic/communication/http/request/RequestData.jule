@@ -18,41 +18,41 @@ let mut RequestData__sinit: i64 = i64(0)
 let mut RequestData__sv_REQUEST: i64 = i64(0)
 fn RequestData__sget_REQUEST(): i64 {
     RequestData__clinit()
-    return RequestData__sv_REQUEST
+    return jr_rd(RequestData__sv_REQUEST)
 }
 fn RequestData__sset_REQUEST(v: i64): i64 {
     RequestData__clinit()
-    RequestData__sv_REQUEST = v
+    RequestData__sv_REQUEST = jr_rcswap(v, RequestData__sv_REQUEST)
     return v
 }
 let mut RequestData__sv_PARAMETER: i64 = i64(0)
 fn RequestData__sget_PARAMETER(): i64 {
     RequestData__clinit()
-    return RequestData__sv_PARAMETER
+    return jr_rd(RequestData__sv_PARAMETER)
 }
 fn RequestData__sset_PARAMETER(v: i64): i64 {
     RequestData__clinit()
-    RequestData__sv_PARAMETER = v
+    RequestData__sv_PARAMETER = jr_rcswap(v, RequestData__sv_PARAMETER)
     return v
 }
 let mut RequestData__sv_VIEWS: i64 = i64(0)
 fn RequestData__sget_VIEWS(): i64 {
     RequestData__clinit()
-    return RequestData__sv_VIEWS
+    return jr_rd(RequestData__sv_VIEWS)
 }
 fn RequestData__sset_VIEWS(v: i64): i64 {
     RequestData__clinit()
-    RequestData__sv_VIEWS = v
+    RequestData__sv_VIEWS = jr_rcswap(v, RequestData__sv_VIEWS)
     return v
 }
 let mut RequestData__sv_VISITORS: i64 = i64(0)
 fn RequestData__sget_VISITORS(): i64 {
     RequestData__clinit()
-    return RequestData__sv_VISITORS
+    return jr_rd(RequestData__sv_VISITORS)
 }
 fn RequestData__sset_VISITORS(v: i64): i64 {
     RequestData__clinit()
-    RequestData__sv_VISITORS = v
+    RequestData__sv_VISITORS = jr_rcswap(v, RequestData__sv_VISITORS)
     return v
 }
 fn RequestData__clinit(): i64 {
@@ -61,10 +61,10 @@ fn RequestData__clinit(): i64 {
     }
     RequestData__sinit = 1
     Object__clinit()
-    RequestData__sv_REQUEST = jr_str("REQUESTDATA_REQUEST")
-    RequestData__sv_PARAMETER = jr_str("REQUESTDATA_PARAMETER")
-    RequestData__sv_VIEWS = jr_str("REQUESTDATA_VIEWS")
-    RequestData__sv_VISITORS = jr_str("REQUESTDATA_VISITORS")
+    RequestData__sv_REQUEST = jr_rcswap(jr_str("REQUESTDATA_REQUEST"), RequestData__sv_REQUEST)
+    RequestData__sv_PARAMETER = jr_rcswap(jr_str("REQUESTDATA_PARAMETER"), RequestData__sv_PARAMETER)
+    RequestData__sv_VIEWS = jr_rcswap(jr_str("REQUESTDATA_VIEWS"), RequestData__sv_VIEWS)
+    RequestData__sv_VISITORS = jr_rcswap(jr_str("REQUESTDATA_VISITORS"), RequestData__sv_VISITORS)
     return 0
 }
 fn RequestData__initFields(this: i64): i64 {

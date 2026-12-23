@@ -19,11 +19,11 @@ let mut InputTypeData__sinit: i64 = i64(0)
 let mut InputTypeData__sv_instance: i64 = i64(0)
 fn InputTypeData__sget_instance(): i64 {
     InputTypeData__clinit()
-    return InputTypeData__sv_instance
+    return jr_rd(InputTypeData__sv_instance)
 }
 fn InputTypeData__sset_instance(v: i64): i64 {
     InputTypeData__clinit()
-    InputTypeData__sv_instance = v
+    InputTypeData__sv_instance = jr_rcswap(v, InputTypeData__sv_instance)
     return v
 }
 fn InputTypeData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InputTypeData__clinit(): i64 {
     }
     InputTypeData__sinit = 1
     Object__clinit()
-    InputTypeData__sv_instance = InputTypeData__new_0()
+    InputTypeData__sv_instance = jr_rcswap(InputTypeData__new_0(), InputTypeData__sv_instance)
     return 0
 }
 fn InputTypeData__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn InputTypeData__initFields(this: i64): i64 {
     return 0
 }
 fn InputTypeData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InputTypeData__clinit()
-        return InputTypeData__sget_instance()
+        return jr_fret(InputTypeData__sget_instance())
 }
 fn InputTypeData__init_0(this: i64): i64 {
     Object__init_0(this)

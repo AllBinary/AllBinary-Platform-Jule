@@ -18,11 +18,11 @@ let mut OpenGLESImageProcessor__sinit: i64 = i64(0)
 let mut OpenGLESImageProcessor__sv_instance: i64 = i64(0)
 fn OpenGLESImageProcessor__sget_instance(): i64 {
     OpenGLESImageProcessor__clinit()
-    return OpenGLESImageProcessor__sv_instance
+    return jr_rd(OpenGLESImageProcessor__sv_instance)
 }
 fn OpenGLESImageProcessor__sset_instance(v: i64): i64 {
     OpenGLESImageProcessor__clinit()
-    OpenGLESImageProcessor__sv_instance = v
+    OpenGLESImageProcessor__sv_instance = jr_rcswap(v, OpenGLESImageProcessor__sv_instance)
     return v
 }
 fn OpenGLESImageProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn OpenGLESImageProcessor__clinit(): i64 {
     }
     OpenGLESImageProcessor__sinit = 1
     Object__clinit()
-    OpenGLESImageProcessor__sv_instance = OpenGLESImageProcessor__new_0()
+    OpenGLESImageProcessor__sv_instance = jr_rcswap(OpenGLESImageProcessor__new_0(), OpenGLESImageProcessor__sv_instance)
     return 0
 }
 fn OpenGLESImageProcessor__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn OpenGLESImageProcessor__new_0(): i64 {
     return this
 }
 fn OpenGLESImageProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLESImageProcessor__clinit()
-        return OpenGLESImageProcessor__sget_instance()
+        return jr_fret(OpenGLESImageProcessor__sget_instance())
 }
 fn OpenGLESImageProcessor__m_translate_3__pODD__xGL10_float_float(this: i64, p_gl: i64, p_translateX: i64, p_translateY: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_translateX := i64(p_translateX)
@@ -67,22 +69,24 @@ fn OpenGLESImageProcessor__m_translate_3__pODD__xGL10_float_float(this: i64, p_g
     _ = l_translateY
         jm_glTranslatef_3__hDDD(l_gl, l_translateX, l_translateY, jd2f(jl2d(0)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESImageProcessor__m_rotate_2__pOD__xGL10_float(this: i64, p_gl: i64, p_angle: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_angle := i64(p_angle)
     _ = l_angle
         jm_glRotatef_4__hDDDD(l_gl, jd(0.0 - jf(l_angle)), jd2f(jl2d(0)), jd2f(jl2d(0)), jd2f(jl2d(1)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESImageProcessor__m_scale_3__pODD__xGL10_float_float(this: i64, p_gl: i64, p_scaleX: i64, p_scaleY: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_scaleX := i64(p_scaleX)
@@ -91,11 +95,12 @@ fn OpenGLESImageProcessor__m_scale_3__pODD__xGL10_float_float(this: i64, p_gl: i
     _ = l_scaleY
         jm_glScalef_3__hDDD(l_gl, l_scaleX, l_scaleY, jd2f(jl2d(1)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float(this: i64, p_gl: i64, p_red: i64, p_green: i64, p_blue: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_red := i64(p_red)
@@ -106,6 +111,6 @@ fn OpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float(
     _ = l_blue
     mut l_alpha := i64(p_alpha)
     _ = l_alpha
-    return 0
+    return jr_fretP(0)
 }
 

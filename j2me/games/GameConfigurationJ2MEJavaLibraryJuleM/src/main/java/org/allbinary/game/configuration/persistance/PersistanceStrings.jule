@@ -19,11 +19,11 @@ let mut PersistanceStrings__sinit: i64 = i64(0)
 let mut PersistanceStrings__sv_instance: i64 = i64(0)
 fn PersistanceStrings__sget_instance(): i64 {
     PersistanceStrings__clinit()
-    return PersistanceStrings__sv_instance
+    return jr_rd(PersistanceStrings__sv_instance)
 }
 fn PersistanceStrings__sset_instance(v: i64): i64 {
     PersistanceStrings__clinit()
-    PersistanceStrings__sv_instance = v
+    PersistanceStrings__sv_instance = jr_rcswap(v, PersistanceStrings__sv_instance)
     return v
 }
 fn PersistanceStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PersistanceStrings__clinit(): i64 {
     }
     PersistanceStrings__sinit = 1
     Object__clinit()
-    PersistanceStrings__sv_instance = PersistanceStrings__new_0()
+    PersistanceStrings__sv_instance = jr_rcswap(PersistanceStrings__new_0(), PersistanceStrings__sv_instance)
     return 0
 }
 fn PersistanceStrings__initFields(this: i64): i64 {
@@ -100,7 +100,8 @@ fn PersistanceStrings__new_0(): i64 {
     return this
 }
 fn PersistanceStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PersistanceStrings__clinit()
-        return PersistanceStrings__sget_instance()
+        return jr_fret(PersistanceStrings__sget_instance())
 }
 

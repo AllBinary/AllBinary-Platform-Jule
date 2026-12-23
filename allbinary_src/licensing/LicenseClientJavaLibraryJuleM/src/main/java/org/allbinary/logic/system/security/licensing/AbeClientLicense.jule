@@ -128,116 +128,123 @@ fn AbeClientLicense__new_1(p_hashtable: i64): i64 {
     return this
 }
 fn AbeClientLicense__s_hasRequiredKeys_1__pO(p_resultHashtable: i64): i64 {
+    jr_fenterP(0)
     AbeClientLicense__clinit()
     mut l_resultHashtable := i64(p_resultHashtable)
     _ = l_resultHashtable
         mut l_abeClientInformationData := i64(AbeClientInformationData__s_getInstance_0())
         _ = l_abeClientInformationData
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jb(jt(jb(jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSEID(l_abeClientInformationData))) && jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSESERVERS(l_abeClientInformationData))))) && jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_KEY(l_abeClientInformationData))))) && jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSE_TYPE(l_abeClientInformationData))))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbeClientLicense__m_hasKey_0(this: i64): i64 {
-        return jm_isValid_0(this)
+    jr_fenterP(0)
+        return jr_fretP(jm_isValid_0(this))
 }
 fn AbeClientLicense__m_getKey_1__pS(this: i64, p_keyName: i64): i64 {
+    jr_fenter(0)
     mut l_keyName := i64(p_keyName)
     _ = l_keyName
-        return jm_get_1__hS(AbeClientLicense__uget_hashtable(this), l_keyName)
+        return jr_fret(jm_get_1__hS(AbeClientLicense__uget_hashtable(this), l_keyName))
 }
 fn AbeClientLicense__m_getLicenseId_0(this: i64): i64 {
-        return AbeClientLicense__uget_id(this)
+    jr_fenter(0)
+        return jr_fret(AbeClientLicense__uget_id(this))
 }
 fn AbeClientLicense__m_getServers_0(this: i64): i64 {
-        return AbeClientLicense__uget_servers(this)
+    jr_fenter(0)
+        return jr_fret(AbeClientLicense__uget_servers(this))
 }
 fn AbeClientLicense__m_isValid_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
         _ = l_stringValidationUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getKey_1__hS(this, jgetf_KEY(AbeClientInformationData__s_getInstance_0()))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AbeClientLicense__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_BREAK := i64(jr_str("<br/>"))
         _ = l_BREAK
         jm_append_1__hS(l_stringBuffer, jr_str("License Id: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getLicenseId_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_BREAK)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Is Valid: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isValid_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_BREAK)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Keys: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(AbeClientLicense__uget_hashtable(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_BREAK)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_serverVector := i64(jm_getServers_0(this))
         _ = l_serverVector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_serverVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71533 := true
-_ = jfirst_N71533
+            mut jfirst_N71536 := true
+_ = jfirst_N71536
             for {
-                if (!jfirst_N71533) {
+                if (!jfirst_N71536) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71533 = false
+                jfirst_N71536 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -261,20 +268,23 @@ _ = jfirst_N71533
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn AbeClientLicense__m_setSpecial_1__pS(this: i64, p_special: i64): i64 {
+    jr_fenterP(0)
     mut l_special := i64(p_special)
     _ = l_special
         AbeClientLicense__uset_special(this, l_special)
-    return 0
+    return jr_fretP(0)
 }
 fn AbeClientLicense__m_getSpecial_0(this: i64): i64 {
-        return AbeClientLicense__uget_special(this)
+    jr_fenter(0)
+        return jr_fret(AbeClientLicense__uget_special(this))
 }
 fn AbeClientLicense__m_getLicenseType_0(this: i64): i64 {
-        return AbeClientLicense__uget_licenseType(this)
+    jr_fenter(0)
+        return jr_fret(AbeClientLicense__uget_licenseType(this))
 }
 

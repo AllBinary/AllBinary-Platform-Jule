@@ -18,21 +18,21 @@ let mut AlwaysActionScriptConditionData__sinit: i64 = i64(0)
 let mut AlwaysActionScriptConditionData__sv_NAME: i64 = i64(0)
 fn AlwaysActionScriptConditionData__sget_NAME(): i64 {
     AlwaysActionScriptConditionData__clinit()
-    return AlwaysActionScriptConditionData__sv_NAME
+    return jr_rd(AlwaysActionScriptConditionData__sv_NAME)
 }
 fn AlwaysActionScriptConditionData__sset_NAME(v: i64): i64 {
     AlwaysActionScriptConditionData__clinit()
-    AlwaysActionScriptConditionData__sv_NAME = v
+    AlwaysActionScriptConditionData__sv_NAME = jr_rcswap(v, AlwaysActionScriptConditionData__sv_NAME)
     return v
 }
 let mut AlwaysActionScriptConditionData__sv_IS_ON: i64 = i64(0)
 fn AlwaysActionScriptConditionData__sget_IS_ON(): i64 {
     AlwaysActionScriptConditionData__clinit()
-    return AlwaysActionScriptConditionData__sv_IS_ON
+    return jr_rd(AlwaysActionScriptConditionData__sv_IS_ON)
 }
 fn AlwaysActionScriptConditionData__sset_IS_ON(v: i64): i64 {
     AlwaysActionScriptConditionData__clinit()
-    AlwaysActionScriptConditionData__sv_IS_ON = v
+    AlwaysActionScriptConditionData__sv_IS_ON = jr_rcswap(v, AlwaysActionScriptConditionData__sv_IS_ON)
     return v
 }
 fn AlwaysActionScriptConditionData__clinit(): i64 {
@@ -41,8 +41,8 @@ fn AlwaysActionScriptConditionData__clinit(): i64 {
     }
     AlwaysActionScriptConditionData__sinit = 1
     Object__clinit()
-    AlwaysActionScriptConditionData__sv_NAME = jr_str("ALWAYS_ACTION_CONDITION_NAME")
-    AlwaysActionScriptConditionData__sv_IS_ON = jr_str("ALWAYS_ACTION_CONDITION_IS_ON")
+    AlwaysActionScriptConditionData__sv_NAME = jr_rcswap(jr_str("ALWAYS_ACTION_CONDITION_NAME"), AlwaysActionScriptConditionData__sv_NAME)
+    AlwaysActionScriptConditionData__sv_IS_ON = jr_rcswap(jr_str("ALWAYS_ACTION_CONDITION_IS_ON"), AlwaysActionScriptConditionData__sv_IS_ON)
     return 0
 }
 fn AlwaysActionScriptConditionData__initFields(this: i64): i64 {

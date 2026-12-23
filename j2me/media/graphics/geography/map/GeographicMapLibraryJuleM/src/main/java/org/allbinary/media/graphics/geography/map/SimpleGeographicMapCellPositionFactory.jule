@@ -18,11 +18,11 @@ let mut SimpleGeographicMapCellPositionFactory__sinit: i64 = i64(0)
 let mut SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION: i64 = i64(0)
 fn SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION(): i64 {
     SimpleGeographicMapCellPositionFactory__clinit()
-    return SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    return jr_rd(SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION)
 }
 fn SimpleGeographicMapCellPositionFactory__sset_NULL_GEOGRAPHIC_MAP_CELL_POSITION(v: i64): i64 {
     SimpleGeographicMapCellPositionFactory__clinit()
-    SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = v
+    SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = jr_rcswap(v, SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION)
     return v
 }
 fn SimpleGeographicMapCellPositionFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn SimpleGeographicMapCellPositionFactory__clinit(): i64 {
     }
     SimpleGeographicMapCellPositionFactory__sinit = 1
     Object__clinit()
-    SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = GeographicMapCellPosition__new_6((-1), (-1), (-1), (-1), (-1), (-1))
+    SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = jr_rcswap(GeographicMapCellPosition__new_6((-1), (-1), (-1), (-1), (-1), (-1)), SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION)
     return 0
 }
 fn SimpleGeographicMapCellPositionFactory__initFields(this: i64): i64 {
@@ -55,6 +55,7 @@ fn SimpleGeographicMapCellPositionFactory__new_0(): i64 {
     return this
 }
 fn SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int(this: i64, p_geographicMapInterface: i64, p_i_column: i64, p_i_row: i64, p_columns: i64, p_rows: i64, p_width: i64, p_height: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_i_column := i64(p_i_column)
@@ -69,6 +70,6 @@ fn SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeog
     _ = l_width
     mut l_height := i64(p_height)
     _ = l_height
-        return GeographicMapCellPosition__new_6(l_i_column, l_i_row, l_columns, l_rows, l_width, l_height)
+        return jr_fret(GeographicMapCellPosition__new_6(l_i_column, l_i_row, l_columns, l_rows, l_width, l_height))
 }
 

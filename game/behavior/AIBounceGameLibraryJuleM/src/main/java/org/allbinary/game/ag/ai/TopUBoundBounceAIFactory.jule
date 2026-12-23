@@ -44,6 +44,7 @@ fn TopUBoundBounceAIFactory__new_0(): i64 {
     return this
 }
 fn TopUBoundBounceAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput(this: i64, p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
@@ -55,38 +56,38 @@ fn TopUBoundBounceAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_
         mut l_velocityInterface := i64(jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface))
         _ = l_velocityInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_maxDistancePerTick := i64((jishr(jm_getMaxForwardVelocity_0(l_velocityInterface), jm_getScaledFactor_0(jm_getVelocityXBasicDecimalP_0(l_velocityInterface)))))
         _ = l_maxDistancePerTick
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_halfWidth := i64(ji(ji(ji(jm_getWidth_0(l_ownerLayerInterface) * 2) + l_maxDistancePerTick) + 1))
         _ = l_halfWidth
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_halfHeight := i64(ji(ji(ji(jm_getHeight_0(l_ownerLayerInterface) * 2) + l_maxDistancePerTick) + 1))
         _ = l_halfHeight
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_point := i64(jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_halfWidth, ji(l_halfHeight + 60)))
         _ = l_point
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
         _ = l_displayInfo
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_rectangle := i64(Rectangle__new_3(l_point, (ji(ji(jm_getLastWidth_0(l_displayInfo) - l_halfWidth) - jm_getX_0(l_point))), (ji(ji(jm_getLastHeight_0(l_displayInfo) - l_halfHeight) - jm_getY_0(l_point)))))
         _ = l_rectangle
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return BoundBounceAI__new_4(l_ownerLayerInterface, l_gameInput, TopULayerBounds__new_1(l_rectangle), ReverseVelocityBoundsVisitor__new_1(l_ownerLayerInterface))
+        return jr_fret(BoundBounceAI__new_4(l_ownerLayerInterface, l_gameInput, TopULayerBounds__new_1(l_rectangle), ReverseVelocityBoundsVisitor__new_1(l_ownerLayerInterface)))
 }
 

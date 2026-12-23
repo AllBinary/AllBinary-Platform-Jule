@@ -18,11 +18,11 @@ let mut NoPlayerGameInput__sinit: i64 = i64(0)
 let mut NoPlayerGameInput__sv_SINGLETON: i64 = i64(0)
 fn NoPlayerGameInput__sget_SINGLETON(): i64 {
     NoPlayerGameInput__clinit()
-    return NoPlayerGameInput__sv_SINGLETON
+    return jr_rd(NoPlayerGameInput__sv_SINGLETON)
 }
 fn NoPlayerGameInput__sset_SINGLETON(v: i64): i64 {
     NoPlayerGameInput__clinit()
-    NoPlayerGameInput__sv_SINGLETON = v
+    NoPlayerGameInput__sv_SINGLETON = jr_rcswap(v, NoPlayerGameInput__sv_SINGLETON)
     return v
 }
 fn NoPlayerGameInput__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NoPlayerGameInput__clinit(): i64 {
     }
     NoPlayerGameInput__sinit = 1
     PlayerGameInput__clinit()
-    NoPlayerGameInput__sv_SINGLETON = NoPlayerGameInput__new_0()
+    NoPlayerGameInput__sv_SINGLETON = jr_rcswap(NoPlayerGameInput__new_0(), NoPlayerGameInput__sv_SINGLETON)
     return 0
 }
 fn NoPlayerGameInput__initFields(this: i64): i64 {
     return 0
 }
 fn NoPlayerGameInput__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoPlayerGameInput__clinit()
-        return NoPlayerGameInput__sget_SINGLETON()
+        return jr_fret(NoPlayerGameInput__sget_SINGLETON())
 }
 fn NoPlayerGameInput__init_0(this: i64): i64 {
         PlayerGameInput__init_3(this, BasicArrayListD__new_0(), BasicArrayListD__new_0(), (-1))
@@ -60,13 +61,15 @@ fn NoPlayerGameInput__new_0(): i64 {
     return this
 }
 fn NoPlayerGameInput__m_onDownGameKeyEvent_1__pO__xGameKeyEvent(this: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 fn NoPlayerGameInput__m_onUpGameKeyEvent_1__pO__xGameKeyEvent(this: i64, p_gameKeyEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_gameKeyEvent := i64(p_gameKeyEvent)
     _ = l_gameKeyEvent
-    return 0
+    return jr_fretP(0)
 }
 

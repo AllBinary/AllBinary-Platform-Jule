@@ -19,11 +19,11 @@ let mut AbPathUtil__sinit: i64 = i64(0)
 let mut AbPathUtil__sv_instance: i64 = i64(0)
 fn AbPathUtil__sget_instance(): i64 {
     AbPathUtil__clinit()
-    return AbPathUtil__sv_instance
+    return jr_rd(AbPathUtil__sv_instance)
 }
 fn AbPathUtil__sset_instance(v: i64): i64 {
     AbPathUtil__clinit()
-    AbPathUtil__sv_instance = v
+    AbPathUtil__sv_instance = jr_rcswap(v, AbPathUtil__sv_instance)
     return v
 }
 fn AbPathUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AbPathUtil__clinit(): i64 {
     }
     AbPathUtil__sinit = 1
     Object__clinit()
-    AbPathUtil__sv_instance = AbPathUtil__new_0()
+    AbPathUtil__sv_instance = jr_rcswap(AbPathUtil__new_0(), AbPathUtil__sv_instance)
     return 0
 }
 fn AbPathUtil__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn AbPathUtil__new_0(): i64 {
     return this
 }
 fn AbPathUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AbPathUtil__clinit()
-        return AbPathUtil__sget_instance()
+        return jr_fret(AbPathUtil__sget_instance())
 }
 

@@ -61,53 +61,54 @@ fn Sounds__new_1(p_soundsFactoryInterface: i64): i64 {
     return this
 }
 fn Sounds__m_init_0(this: i64): i64 {
+    jr_fenterP(2)
         jm_putF_3__hSOS(Sounds__uget_logUtil(this), jgetf_START(Sounds__uget_commonStrings(this)), this, jgetf_INIT(Sounds__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonLabels := i64(CommonLabels__s_getInstance_0())
         _ = l_commonLabels
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_progressCanvas := i64(ProgressCanvasFactory__s_getInstance_0())
         _ = l_progressCanvas
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_init_0(Sounds__uget_soundsFactoryInterface(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_soundInterfaceArray := i64(jm_getSoundInterfaceArray_0(Sounds__uget_soundsFactoryInterface(this)))
         _ = l_soundInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_smallIntegerSingletonFactory := i64(SmallIntegerSingletonFactory__s_getInstance_0())
         _ = l_smallIntegerSingletonFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_indexInteger := i64(0)
         _ = l_indexInteger
         mut l_indexString := i64(0)
         _ = l_indexString
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_i := i64(0)
         _ = l_i
-            mut jfirst_N82637 := true
-_ = jfirst_N82637
+            mut jfirst_N82640 := true
+_ = jfirst_N82640
             for {
-                if (!jfirst_N82637) {
+                if (!jfirst_N82640) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N82637 = false
+                jfirst_N82640 = false
                 if (!jr_test(jb(l_i < jr_alen(l_soundInterfaceArray)))) {
                     break
                 }
@@ -153,7 +154,7 @@ _ = jfirst_N82637
                 if (jexc != 0) {
     break
     }
-                jm_addNormalPortion_2__hIS(l_progressCanvas, 100, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_INIT_SOUND(Sounds__uget_soundStrings(this))), l_indexString)))
+                jm_addNormalPortion_2__hIS(l_progressCanvas, 100, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), jgetf_INIT_SOUND(Sounds__uget_soundStrings(this))), l_indexString)))
                 if (jexc != 0) {
     break
     }
@@ -161,45 +162,46 @@ _ = jfirst_N82637
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setInitialized_1__hZ(Sounds__uget_soundsFactoryInterface(this), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(Sounds__uget_logUtil(this), jgetf_END(Sounds__uget_commonStrings(this)), this, jgetf_INIT(Sounds__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Sounds__m_stopAll_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(Sounds__uget_logUtil(this), jgetf_START(Sounds__uget_commonStrings(this)), this, jgetf_STOP_ALL(Sounds__uget_soundStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_soundInterfaceArray := i64(jm_getSoundInterfaceArray_0(Sounds__uget_soundsFactoryInterface(this)))
         _ = l_soundInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_progressCanvas := i64(ProgressCanvasFactory__s_getInstance_0())
         _ = l_progressCanvas
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_player := i64(0)
         _ = l_player
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N83615 := true
-_ = jfirst_N83615
+            mut jfirst_N83622 := true
+_ = jfirst_N83622
             for {
-                if (!jfirst_N83615) {
+                if (!jfirst_N83622) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N83615 = false
+                jfirst_N83622 = false
                 if (!jr_test(jb(l_index < jr_alen(l_soundInterfaceArray)))) {
                     break
                 }
@@ -225,37 +227,38 @@ _ = jfirst_N83615
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Sounds__m_closeAll_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(Sounds__uget_logUtil(this), jgetf_START(Sounds__uget_commonStrings(this)), this, jgetf_CLOSE_ALL(Sounds__uget_soundStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_soundInterfaceArray := i64(jm_getSoundInterfaceArray_0(Sounds__uget_soundsFactoryInterface(this)))
         _ = l_soundInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_progressCanvas := i64(ProgressCanvasFactory__s_getInstance_0())
         _ = l_progressCanvas
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_player := i64(0)
         _ = l_player
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N84137 := true
-_ = jfirst_N84137
+            mut jfirst_N84144 := true
+_ = jfirst_N84144
             for {
-                if (!jfirst_N84137) {
+                if (!jfirst_N84144) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N84137 = false
+                jfirst_N84144 = false
                 if (!jr_test(jb(l_index < jr_alen(l_soundInterfaceArray)))) {
                     break
                 }
@@ -281,8 +284,8 @@ _ = jfirst_N84137
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

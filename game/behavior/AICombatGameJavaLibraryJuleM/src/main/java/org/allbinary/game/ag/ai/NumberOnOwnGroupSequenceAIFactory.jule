@@ -49,6 +49,7 @@ fn NumberOnOwnGroupSequenceAIFactory__new_0(): i64 {
     return this
 }
 fn NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput(this: i64, p_hashtable: i64, p_artificialIntelligenceInterface: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+    jr_fenter(2)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_artificialIntelligenceInterface := i64(p_artificialIntelligenceInterface)
@@ -57,26 +58,26 @@ fn NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable_Artif
     _ = l_ownerLayerInterface
     mut l_gameInput := i64(p_gameInput)
     _ = l_gameInput
-        mut l_integerArray := i64(jgetf_NUMBER_ON_SAME_TEAM_SEQUENCE(NumberInSameGroupSequence__s_getInstance_0()))
+        mut l_integerArray := i64(jgetf_NUMBER_ON_SAME_TEAM_SEQUENCE(jr_hold(1, NumberInSameGroupSequence__s_getInstance_0())))
         _ = l_integerArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_list := i64(BasicArrayListD__new_0())
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71322 := true
-_ = jfirst_N71322
+            mut jfirst_N71326 := true
+_ = jfirst_N71326
             for {
-                if (!jfirst_N71322) {
+                if (!jfirst_N71326) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71322 = false
+                jfirst_N71326 = false
                 if (!jr_test(jb(l_index < jr_alen(l_integerArray)))) {
                     break
                 }
@@ -95,75 +96,75 @@ _ = jfirst_N71322
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Total AI Properties: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_list))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" == Total AI: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jr_alen(l_artificialIntelligenceInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" + 1"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(NumberOnOwnGroupSequenceAIFactory__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_GET_INSTANCE(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(ji(jr_alen(l_artificialIntelligenceInterface) - 1) > jm_size_0(l_list))) {
             jthrow(Exception__new_1(jr_str("Not enough AI properties.")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(ji(jr_alen(l_artificialIntelligenceInterface) - 1) < jm_size_0(l_list))) {
             jthrow(Exception__new_1(jr_str("Too Many AI properties.")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_numberOnSameTeam := i64(jr_newArray(jm_size_0(l_list)))
         _ = l_numberOnSameTeam
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72113 := true
-_ = jfirst_N72113
+            mut jfirst_N72119 := true
+_ = jfirst_N72119
             for {
-                if (!jfirst_N72113) {
+                if (!jfirst_N72119) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72113 = false
+                jfirst_N72119 = false
                 if (!jr_test(jb(l_index < jr_alen(l_numberOnSameTeam)))) {
                     break
                 }
@@ -174,8 +175,8 @@ _ = jfirst_N72113
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return NumberOnOwnGroupSequenceAI__new_4(l_numberOnSameTeam, l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput)
+        return jr_fret(NumberOnOwnGroupSequenceAI__new_4(l_numberOnSameTeam, l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput))
 }
 

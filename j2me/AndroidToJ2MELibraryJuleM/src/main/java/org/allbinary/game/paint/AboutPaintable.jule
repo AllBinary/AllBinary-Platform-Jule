@@ -15,6 +15,7 @@
 
 // jclass AboutPaintable extends Paintable implements UpdateMyFontInterface
 // jfield AboutPaintable displayInfoSingleton ABOUT info developers paintableArray myFontProcessor charHeight aboutBeginWidth infoBeginWidth developersBeginWidth anchor
+// jprim AboutPaintable charHeight aboutBeginWidth anchor
 let mut AboutPaintable__sinit: i64 = i64(0)
 fn AboutPaintable__clinit(): i64 {
     if (AboutPaintable__sinit != 0) {
@@ -48,12 +49,13 @@ fn AboutPaintable__initFields(this: i64): i64 {
     return 0
 }
 fn AboutPaintable__s_getInstance_2__pAA(p_info: i64, p_developers: i64): i64 {
+    jr_fenter(0)
     AboutPaintable__clinit()
     mut l_info := i64(p_info)
     _ = l_info
     mut l_developers := i64(p_developers)
     _ = l_developers
-        return AboutPaintable__new_2(l_info, l_developers)
+        return jr_fret(AboutPaintable__new_2(l_info, l_developers))
 }
 fn AboutPaintable__init_2(this: i64, p_info: i64, p_developers: i64): i64 {
     mut l_info := i64(p_info)
@@ -66,12 +68,12 @@ fn AboutPaintable__init_2(this: i64, p_info: i64, p_developers: i64): i64 {
     }
     AboutPaintable__initFields(this)
         AboutPaintable__uset_info(this, l_info)
-        AboutPaintable__uset_infoBeginWidth(this, jr_newArray(jr_alen(AboutPaintable__uget_info(this))))
+        AboutPaintable__uset_infoBeginWidth(this, jr_newArrayP(jr_alen(AboutPaintable__uget_info(this))))
         if (jexc != 0) {
     return 0
     }
         AboutPaintable__uset_developers(this, l_developers)
-        AboutPaintable__uset_developersBeginWidth(this, jr_newArray(jr_alen(AboutPaintable__uget_developers(this))))
+        AboutPaintable__uset_developersBeginWidth(this, jr_newArrayP(jr_alen(AboutPaintable__uget_developers(this))))
         if (jexc != 0) {
     return 0
     }
@@ -88,20 +90,21 @@ fn AboutPaintable__new_2(p_info: i64, p_developers: i64): i64 {
     return this
 }
 fn AboutPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         AboutPaintable__uset_charHeight(this, jm_getHeight_0(l_font))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         AboutPaintable__uset_aboutBeginWidth(this, (jishr(jm_stringWidth_1__hS(l_font, AboutPaintable__uget_ABOUT(this)), 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_infoSize := i64(jr_alen(AboutPaintable__uget_info(this)))
         _ = l_infoSize
@@ -125,7 +128,7 @@ _ = jfirst_N70422
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(AboutPaintable__uget_developers(this)))
         _ = l_size
@@ -149,32 +152,34 @@ _ = jfirst_N70649
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         AboutPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AboutPaintable__m_getPaintableArrayInstance_0(this: i64): i64 {
-        return AboutPaintable__uget_paintableArray(this)
+    jr_fenter(0)
+        return jr_fret(AboutPaintable__uget_paintableArray(this))
 }
 fn AboutPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(AboutPaintable__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_halfWidth := i64(jm_getLastHalfWidth_0(AboutPaintable__uget_displayInfoSingleton(this)))
         _ = l_halfWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, AboutPaintable__uget_ABOUT(this), ji(l_halfWidth - AboutPaintable__uget_aboutBeginWidth(this)), ji(2 * AboutPaintable__uget_charHeight(this)), AboutPaintable__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_infoSize := i64(jr_alen(AboutPaintable__uget_info(this)))
         _ = l_infoSize
@@ -198,7 +203,7 @@ _ = jfirst_N71206
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(AboutPaintable__uget_developers(this)))
         _ = l_size
@@ -222,8 +227,8 @@ _ = jfirst_N71480
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

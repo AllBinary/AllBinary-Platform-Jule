@@ -19,11 +19,11 @@ let mut RandomRotationFactory__sinit: i64 = i64(0)
 let mut RandomRotationFactory__sv_instance: i64 = i64(0)
 fn RandomRotationFactory__sget_instance(): i64 {
     RandomRotationFactory__clinit()
-    return RandomRotationFactory__sv_instance
+    return jr_rd(RandomRotationFactory__sv_instance)
 }
 fn RandomRotationFactory__sset_instance(v: i64): i64 {
     RandomRotationFactory__clinit()
-    RandomRotationFactory__sv_instance = v
+    RandomRotationFactory__sv_instance = jr_rcswap(v, RandomRotationFactory__sv_instance)
     return v
 }
 fn RandomRotationFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn RandomRotationFactory__clinit(): i64 {
     }
     RandomRotationFactory__sinit = 1
     Object__clinit()
-    RandomRotationFactory__sv_instance = RandomRotationFactory__new_0()
+    RandomRotationFactory__sv_instance = jr_rcswap(RandomRotationFactory__new_0(), RandomRotationFactory__sv_instance)
     return 0
 }
 fn RandomRotationFactory__initFields(this: i64): i64 {
@@ -64,32 +64,35 @@ fn RandomRotationFactory__new_0(): i64 {
     return this
 }
 fn RandomRotationFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RandomRotationFactory__clinit()
-        return RandomRotationFactory__sget_instance()
+        return jr_fret(RandomRotationFactory__sget_instance())
 }
 fn RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int(this: i64, p_vector: i64, p_howMuch: i64): i64 {
+    jr_fenter(1)
     mut l_vector := i64(p_vector)
     _ = l_vector
     mut l_howMuch := i64(p_howMuch)
     _ = l_howMuch
-        mut l_graphicsPipe := i64(BasicGraphicsPipeline__new_1(l_vector))
+        mut l_graphicsPipe := i64(jr_hold(0, BasicGraphicsPipeline__new_1(l_vector)))
         _ = l_graphicsPipe
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_createMatrix_0(l_graphicsPipe)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_rotateToAngle_1__hU(l_graphicsPipe, jm_getAt_1__hI(RandomRotationFactory__uget_angleFactory(this), jm_getNextRandomAngle_1__hI(this, l_howMuch)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getMatrix_0(l_graphicsPipe)
+        return jr_fret(jm_getMatrix_0(l_graphicsPipe))
 }
 fn RandomRotationFactory__m_getNextRandomAngle_1__pI(this: i64, p_howMuch: i64): i64 {
+    jr_fenterP(0)
     mut l_howMuch := i64(p_howMuch)
     _ = l_howMuch
-        return jm_getNextInt_1__hI(RandomRotationFactory__uget_myRandomFactory(this), ji(l_howMuch * 10))
+        return jr_fretP(jm_getNextInt_1__hI(RandomRotationFactory__uget_myRandomFactory(this), ji(l_howMuch * 10)))
 }
 

@@ -18,11 +18,11 @@ let mut SecondaryThreadPool__sinit: i64 = i64(0)
 let mut SecondaryThreadPool__sv_instance: i64 = i64(0)
 fn SecondaryThreadPool__sget_instance(): i64 {
     SecondaryThreadPool__clinit()
-    return SecondaryThreadPool__sv_instance
+    return jr_rd(SecondaryThreadPool__sv_instance)
 }
 fn SecondaryThreadPool__sset_instance(v: i64): i64 {
     SecondaryThreadPool__clinit()
-    SecondaryThreadPool__sv_instance = v
+    SecondaryThreadPool__sv_instance = jr_rcswap(v, SecondaryThreadPool__sv_instance)
     return v
 }
 fn SecondaryThreadPool__clinit(): i64 {
@@ -31,15 +31,16 @@ fn SecondaryThreadPool__clinit(): i64 {
     }
     SecondaryThreadPool__sinit = 1
     ThreadPool__clinit()
-    SecondaryThreadPool__sv_instance = SecondaryThreadPool__new_3(jr_str("Secondary"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    SecondaryThreadPool__sv_instance = jr_rcswap(SecondaryThreadPool__new_3(jr_str("Secondary"), 1, ThreadPool__sget_NORMAL_PRIORITY()), SecondaryThreadPool__sv_instance)
     return 0
 }
 fn SecondaryThreadPool__initFields(this: i64): i64 {
     return 0
 }
 fn SecondaryThreadPool__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SecondaryThreadPool__clinit()
-        return SecondaryThreadPool__sget_instance()
+        return jr_fret(SecondaryThreadPool__sget_instance())
 }
 fn SecondaryThreadPool__init_3(this: i64, p_poolName: i64, p_numThreads: i64, p_priority: i64): i64 {
     mut l_poolName := i64(p_poolName)
@@ -66,34 +67,37 @@ fn SecondaryThreadPool__new_3(p_poolName: i64, p_numThreads: i64, p_priority: i6
     return this
 }
 fn SecondaryThreadPool__m_runTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(1)
     mut l_task := i64(p_task)
     _ = l_task
-        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)))
+        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ThreadPool__m_runTask_1__hO__xRunnable(this, l_task)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SecondaryThreadPool__m_startTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(1)
     mut l_task := i64(p_task)
     _ = l_task
-        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings(this))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
+        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings(this))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SecondaryThreadPool__m_completedTask_1__pO__xRunnable(this: i64, p_task: i64): i64 {
+    jr_fenterP(1)
     mut l_task := i64(p_task)
     _ = l_task
-        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings(this))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
+        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings(this))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

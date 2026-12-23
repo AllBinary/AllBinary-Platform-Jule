@@ -18,11 +18,11 @@ let mut DamageFloaters__sinit: i64 = i64(0)
 let mut DamageFloaters__sv_SINGLETON: i64 = i64(0)
 fn DamageFloaters__sget_SINGLETON(): i64 {
     DamageFloaters__clinit()
-    return DamageFloaters__sv_SINGLETON
+    return jr_rd(DamageFloaters__sv_SINGLETON)
 }
 fn DamageFloaters__sset_SINGLETON(v: i64): i64 {
     DamageFloaters__clinit()
-    DamageFloaters__sv_SINGLETON = v
+    DamageFloaters__sv_SINGLETON = jr_rcswap(v, DamageFloaters__sv_SINGLETON)
     return v
 }
 fn DamageFloaters__clinit(): i64 {
@@ -31,7 +31,7 @@ fn DamageFloaters__clinit(): i64 {
     }
     DamageFloaters__sinit = 1
     Paintable__clinit()
-    DamageFloaters__sv_SINGLETON = DamageFloaters__new_0()
+    DamageFloaters__sv_SINGLETON = jr_rcswap(DamageFloaters__new_0(), DamageFloaters__sv_SINGLETON)
     return 0
 }
 fn DamageFloaters__initFields(this: i64): i64 {
@@ -55,12 +55,14 @@ fn DamageFloaters__new_0(): i64 {
     return this
 }
 fn DamageFloaters__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DamageFloaters__clinit()
-        return DamageFloaters__sget_SINGLETON()
+        return jr_fret(DamageFloaters__sget_SINGLETON())
 }
 fn DamageFloaters__m_add_1__pI(this: i64, p_damage: i64): i64 {
+    jr_fenterP(0)
     mut l_damage := i64(p_damage)
     _ = l_damage
-    return 0
+    return jr_fretP(0)
 }
 

@@ -7,11 +7,11 @@ let mut ArrayUtil__sinit: i64 = i64(0)
 let mut ArrayUtil__sv_instance: i64 = i64(0)
 fn ArrayUtil__sget_instance(): i64 {
     ArrayUtil__clinit()
-    return ArrayUtil__sv_instance
+    return jr_rd(ArrayUtil__sv_instance)
 }
 fn ArrayUtil__sset_instance(v: i64): i64 {
     ArrayUtil__clinit()
-    ArrayUtil__sv_instance = v
+    ArrayUtil__sv_instance = jr_rcswap(v, ArrayUtil__sv_instance)
     return v
 }
 fn ArrayUtil__clinit(): i64 {
@@ -20,7 +20,7 @@ fn ArrayUtil__clinit(): i64 {
     }
     ArrayUtil__sinit = 1
     Object__clinit()
-    ArrayUtil__sv_instance = ArrayUtil__new_0()
+    ArrayUtil__sv_instance = jr_rcswap(ArrayUtil__new_0(), ArrayUtil__sv_instance)
     return 0
 }
 fn ArrayUtil__initFields(this: i64): i64 {
@@ -48,17 +48,20 @@ fn ArrayUtil__new_0(): i64 {
     return this
 }
 fn ArrayUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ArrayUtil__clinit()
-        return ArrayUtil__sget_instance()
+        return jr_fret(ArrayUtil__sget_instance())
 }
 fn ArrayUtil__m_copyOf_2__pAI__xAnyA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        return jm_copyOfType_3__hAIU(this, l_original, l_newLength, jr_classNameOf(l_original))
+        return jr_fret(jm_copyOfType_3__hAIU(this, l_original, l_newLength, jr_classNameOf(l_original)))
 }
 fn ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class(this: i64, p_original: i64, p_newLength: i64, p_newType: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
@@ -68,143 +71,152 @@ fn ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class(this: i64, p_original: i64, 
         mut l_copy := i64(jr_newArray(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        mut l_copy := i64(jr_newArray(l_newLength))
+        mut l_copy := i64(jr_newArrayP(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfshort_2__pAI__xshortA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        mut l_copy := i64(jr_newArray(l_newLength))
+        mut l_copy := i64(jr_newArrayP(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfint_2__pAI__xintA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        mut l_copy := i64(jr_newArray(l_newLength))
+        mut l_copy := i64(jr_newArrayP(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOflong_2__pAI__xlongA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        mut l_copy := i64(jr_newArray(l_newLength))
+        mut l_copy := i64(jr_newArrayP(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfchar_2__pAI__xcharA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        mut l_copy := i64(jr_newArray(l_newLength))
+        mut l_copy := i64(jr_newArrayP(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        mut l_copy := i64(jr_newArray(l_newLength))
+        mut l_copy := i64(jr_newArrayP(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        mut l_copy := i64(jr_newArray(l_newLength))
+        mut l_copy := i64(jr_newArrayP(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int(this: i64, p_original: i64, p_newLength: i64): i64 {
+    jr_fenter(0)
     mut l_original := i64(p_original)
     _ = l_original
     mut l_newLength := i64(p_newLength)
     _ = l_newLength
-        mut l_copy := i64(jr_newArray(l_newLength))
+        mut l_copy := i64(jr_newArrayP(l_newLength))
         _ = l_copy
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_reverse_1__pA__xintA(this: i64, p_intArray: i64): i64 {
+    jr_fenterP(0)
     mut l_intArray := i64(p_intArray)
     _ = l_intArray
         mut l_length := i64(ji(jr_alen(l_intArray) - 1))
@@ -241,11 +253,12 @@ _ = jfirst_N70254
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ArrayUtil__m_flip_3__pAII__xintA_int_int(this: i64, p_intArray: i64, p_width: i64, p_height: i64): i64 {
+    jr_fenterP(0)
     mut l_intArray := i64(p_intArray)
     _ = l_intArray
     mut l_width := i64(p_width)
@@ -308,40 +321,41 @@ _ = jfirst_N70693
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA(this: i64, p_twoDimensionalIntArray: i64): i64 {
+    jr_fenter(1)
     mut l_twoDimensionalIntArray := i64(p_twoDimensionalIntArray)
     _ = l_twoDimensionalIntArray
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_endIndex := i64(jr_alen(l_twoDimensionalIntArray))
         _ = l_endIndex
         mut l_endIndex2 := i64(jr_alen(jr_aget(l_twoDimensionalIntArray, 0)))
         _ = l_endIndex2
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N71459 := true
-_ = jfirst_N71459
+            mut jfirst_N71462 := true
+_ = jfirst_N71462
             for {
-                if (!jfirst_N71459) {
+                if (!jfirst_N71462) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71459 = false
+                jfirst_N71462 = false
                 if (!jr_test(jb(l_index < l_endIndex))) {
                     break
                 }
@@ -352,13 +366,13 @@ _ = jfirst_N71459
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N71507 := true
-_ = jfirst_N71507
+                mut jfirst_N71510 := true
+_ = jfirst_N71510
                 for {
-                    if (!jfirst_N71507) {
+                    if (!jfirst_N71510) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N71507 = false
+                    jfirst_N71510 = false
                     if (!jr_test(jb(l_index2 < l_endIndex2))) {
                         break
                     }
@@ -386,33 +400,34 @@ _ = jfirst_N71507
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA(this: i64, p_objectArray: i64): i64 {
+    jr_fenter(1)
     mut l_objectArray := i64(p_objectArray)
     _ = l_objectArray
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72028 := true
-_ = jfirst_N72028
+            mut jfirst_N72034 := true
+_ = jfirst_N72034
             for {
-                if (!jfirst_N72028) {
+                if (!jfirst_N72034) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72028 = false
+                jfirst_N72034 = false
                 if (!jr_test(jb(l_index < jr_alen(l_objectArray)))) {
                     break
                 }
@@ -427,33 +442,34 @@ _ = jfirst_N72028
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA(this: i64, p_byteArray: i64): i64 {
+    jr_fenter(1)
     mut l_byteArray := i64(p_byteArray)
     _ = l_byteArray
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72419 := true
-_ = jfirst_N72419
+            mut jfirst_N72428 := true
+_ = jfirst_N72428
             for {
-                if (!jfirst_N72419) {
+                if (!jfirst_N72428) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72419 = false
+                jfirst_N72428 = false
                 if (!jr_test(jb(l_index < jr_alen(l_byteArray)))) {
                     break
                 }
@@ -468,8 +484,8 @@ _ = jfirst_N72419
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -18,11 +18,11 @@ let mut NullRTSGameLayerPositionFinder__sinit: i64 = i64(0)
 let mut NullRTSGameLayerPositionFinder__sv_instance: i64 = i64(0)
 fn NullRTSGameLayerPositionFinder__sget_instance(): i64 {
     NullRTSGameLayerPositionFinder__clinit()
-    return NullRTSGameLayerPositionFinder__sv_instance
+    return jr_rd(NullRTSGameLayerPositionFinder__sv_instance)
 }
 fn NullRTSGameLayerPositionFinder__sset_instance(v: i64): i64 {
     NullRTSGameLayerPositionFinder__clinit()
-    NullRTSGameLayerPositionFinder__sv_instance = v
+    NullRTSGameLayerPositionFinder__sv_instance = jr_rcswap(v, NullRTSGameLayerPositionFinder__sv_instance)
     return v
 }
 fn NullRTSGameLayerPositionFinder__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NullRTSGameLayerPositionFinder__clinit(): i64 {
     }
     NullRTSGameLayerPositionFinder__sinit = 1
     Object__clinit()
-    NullRTSGameLayerPositionFinder__sv_instance = NullRTSGameLayerPositionFinder__new_0()
+    NullRTSGameLayerPositionFinder__sv_instance = jr_rcswap(NullRTSGameLayerPositionFinder__new_0(), NullRTSGameLayerPositionFinder__sv_instance)
     return 0
 }
 fn NullRTSGameLayerPositionFinder__initFields(this: i64): i64 {
     return 0
 }
 fn NullRTSGameLayerPositionFinder__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullRTSGameLayerPositionFinder__clinit()
-        return NullRTSGameLayerPositionFinder__sget_instance()
+        return jr_fret(NullRTSGameLayerPositionFinder__sget_instance())
 }
 fn NullRTSGameLayerPositionFinder__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,13 +61,14 @@ fn NullRTSGameLayerPositionFinder__new_0(): i64 {
     return this
 }
 fn NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO__xGeographicMapCellPosition(this: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
         mut l_layerInterface := i64(jm_getLayerInterface_1__hO__xGeographicMapCellPosition(DropCellPositionHistory__s_getInstance_0(), l_geographicMapCellPosition))
         _ = l_layerInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_layerInterface
+        return jr_fret(l_layerInterface)
 }
 

@@ -28,24 +28,25 @@ fn BasicPlatormGeographicMapCellType__initFields(this: i64): i64 {
     return 0
 }
 fn BasicPlatormGeographicMapCellType__s_createType_1__pI(p_type: i64): i64 {
+    jr_fenter(0)
     BasicPlatormGeographicMapCellType__clinit()
     mut l_type := i64(p_type)
     _ = l_type
         mut l_types := i64(BasicArrayListS__new_1(1))
         _ = l_types
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hU(l_types, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), l_type))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_basicPlatormGeographicMapCellType := i64(BasicPlatormGeographicMapCellType__new_1(l_types))
         _ = l_basicPlatormGeographicMapCellType
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_basicPlatormGeographicMapCellType
+        return jr_fret(l_basicPlatormGeographicMapCellType)
 }
 fn BasicPlatormGeographicMapCellType__init_1(this: i64, p_types: i64): i64 {
     mut l_types := i64(p_types)
@@ -60,7 +61,7 @@ fn BasicPlatormGeographicMapCellType__init_1(this: i64, p_types: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        mut l_typeArray := i64(jr_newArray(l_size))
+        mut l_typeArray := i64(jr_newArrayP(l_size))
         _ = l_typeArray
         if (jexc != 0) {
     return 0
@@ -117,11 +118,13 @@ fn BasicPlatormGeographicMapCellType__new_1(p_types: i64): i64 {
     return this
 }
 fn BasicPlatormGeographicMapCellType__m_isType_1__pO__xGeographicMapCellType(this: i64, p_type: i64): i64 {
+    jr_fenterP(0)
     mut l_type := i64(p_type)
     _ = l_type
-        return jm_hasType_1__hI(this, jm_getType_0(l_type))
+        return jr_fretP(jm_hasType_1__hI(this, jm_getType_0(l_type)))
 }
 fn BasicPlatormGeographicMapCellType__m_hasType_1__pI(this: i64, p_type: i64): i64 {
+    jr_fenterP(0)
     mut l_type := i64(p_type)
     _ = l_type
         mut l_size := i64(jr_alen(BasicPlatormGeographicMapCellType__uget_types(this)))
@@ -140,7 +143,7 @@ _ = jfirst_N67684
                     break
                 }
             if jr_test(jb(jr_aget(BasicPlatormGeographicMapCellType__uget_types(this), l_index) == l_type)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -148,8 +151,8 @@ _ = jfirst_N67684
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 

@@ -19,11 +19,11 @@ let mut ToolFactory__sinit: i64 = i64(0)
 let mut ToolFactory__sv_instance: i64 = i64(0)
 fn ToolFactory__sget_instance(): i64 {
     ToolFactory__clinit()
-    return ToolFactory__sv_instance
+    return jr_rd(ToolFactory__sv_instance)
 }
 fn ToolFactory__sset_instance(v: i64): i64 {
     ToolFactory__clinit()
-    ToolFactory__sv_instance = v
+    ToolFactory__sv_instance = jr_rcswap(v, ToolFactory__sv_instance)
     return v
 }
 fn ToolFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ToolFactory__clinit(): i64 {
     }
     ToolFactory__sinit = 1
     Object__clinit()
-    ToolFactory__sv_instance = ToolFactory__new_0()
+    ToolFactory__sv_instance = jr_rcswap(ToolFactory__new_0(), ToolFactory__sv_instance)
     return 0
 }
 fn ToolFactory__initFields(this: i64): i64 {
@@ -76,10 +76,12 @@ fn ToolFactory__new_0(): i64 {
     return this
 }
 fn ToolFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ToolFactory__clinit()
-        return ToolFactory__sget_instance()
+        return jr_fret(ToolFactory__sget_instance())
 }
 fn ToolFactory__m_setSelectedTool_1__pS(this: i64, p_tool: i64): i64 {
+    jr_fenterP(0)
     mut l_tool := i64(p_tool)
     _ = l_tool
         for {
@@ -96,35 +98,36 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(ToolFactory__uget_logUtil(this), jgetf_EXCEPTION(ToolFactory__uget_commonStrings(this)), this, jr_str("setSelectionTool"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ToolFactory__m_getSelectedToolFactory_0(this: i64): i64 {
+    jr_fenter(0)
         jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_concat(jr_str("Tool In Use: "), ToolFactory__uget_tool(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(ToolFactory__uget_tool(this) != 0)) {
             ToolFactory__uset_selectedTool(this, jm_getInstance_1__hS(GraphicItemFactory__s_getInstance_0(), ToolFactory__uget_tool(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_putF_3__hSOS(ToolFactory__uget_logUtil(this), jr_concat(jr_str("New Tool: "), jr_strOf(ToolFactory__uget_selectedTool(this))), this, jr_str("getSelectedToolFactory"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return ToolFactory__uget_selectedTool(this)
+            return jr_fret(ToolFactory__uget_selectedTool(this))
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

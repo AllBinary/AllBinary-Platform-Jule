@@ -19,11 +19,11 @@ let mut CellPositionsUtil__sinit: i64 = i64(0)
 let mut CellPositionsUtil__sv_instance: i64 = i64(0)
 fn CellPositionsUtil__sget_instance(): i64 {
     CellPositionsUtil__clinit()
-    return CellPositionsUtil__sv_instance
+    return jr_rd(CellPositionsUtil__sv_instance)
 }
 fn CellPositionsUtil__sset_instance(v: i64): i64 {
     CellPositionsUtil__clinit()
-    CellPositionsUtil__sv_instance = v
+    CellPositionsUtil__sv_instance = jr_rcswap(v, CellPositionsUtil__sv_instance)
     return v
 }
 fn CellPositionsUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CellPositionsUtil__clinit(): i64 {
     }
     CellPositionsUtil__sinit = 1
     Object__clinit()
-    CellPositionsUtil__sv_instance = CellPositionsUtil__new_0()
+    CellPositionsUtil__sv_instance = jr_rcswap(CellPositionsUtil__new_0(), CellPositionsUtil__sv_instance)
     return 0
 }
 fn CellPositionsUtil__initFields(this: i64): i64 {
@@ -40,7 +40,7 @@ fn CellPositionsUtil__initFields(this: i64): i64 {
     if (jexc != 0) {
         return 0
     }
-    CellPositionsUtil__uset_surroundArray(this, jr_arrayOf([i64(jr_arrayOf([i64((-1)), i64((-1))])), i64(jr_arrayOf([i64(0), i64((-1))])), i64(jr_arrayOf([i64(1), i64((-1))])), i64(jr_arrayOf([i64((-1)), i64(1)])), i64(jr_arrayOf([i64(0), i64(1)])), i64(jr_arrayOf([i64(1), i64(1)])), i64(jr_arrayOf([i64(1), i64(0)])), i64(jr_arrayOf([i64((-1)), i64(0)]))]))
+    CellPositionsUtil__uset_surroundArray(this, jr_arrayOf([i64(jr_arrayOfP([i64((-1)), i64((-1))])), i64(jr_arrayOfP([i64(0), i64((-1))])), i64(jr_arrayOfP([i64(1), i64((-1))])), i64(jr_arrayOfP([i64((-1)), i64(1)])), i64(jr_arrayOfP([i64(0), i64(1)])), i64(jr_arrayOfP([i64(1), i64(1)])), i64(jr_arrayOfP([i64(1), i64(0)])), i64(jr_arrayOfP([i64((-1)), i64(0)]))]))
     if (jexc != 0) {
         return 0
     }
@@ -64,10 +64,12 @@ fn CellPositionsUtil__new_0(): i64 {
     return this
 }
 fn CellPositionsUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CellPositionsUtil__clinit()
-        return CellPositionsUtil__sget_instance()
+        return jr_fret(CellPositionsUtil__sget_instance())
 }
 fn CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList(this: i64, p_geographicMapInterface: i64, p_topRightGeographicMapCellPosition: i64, p_columns: i64, p_rows: i64, p_reusableList: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_topRightGeographicMapCellPosition := i64(p_topRightGeographicMapCellPosition)
@@ -80,28 +82,28 @@ fn CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellP
     _ = l_reusableList
         jm_clear_0(l_reusableList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface))
         _ = l_geographicMapCellPositionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_lastColumn := i64(ji(jm_getColumn_0(l_topRightGeographicMapCellPosition) + l_columns))
         _ = l_lastColumn
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_lastRow := i64(ji(jm_getRow_0(l_topRightGeographicMapCellPosition) + l_rows))
         _ = l_lastRow
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt((jb(jt(jb(l_columns > 1)) && jt(jb(l_lastColumn > jm_getColumns_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))))) || jt((jb(jt(jb(l_rows > 1)) && jt(jb(l_lastRow > jm_getRows_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))))))) {
-            return l_reusableList
+            return jr_fret(l_reusableList)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_rowIndex := i64(0)
@@ -146,11 +148,12 @@ _ = jfirst_N69446
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_reusableList
+        return jr_fret(l_reusableList)
 }
 fn CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArrayList_BasicArrayList(this: i64, p_geographicMapInterface: i64, p_occupyList: i64, p_reusableList: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_occupyList := i64(p_occupyList)
@@ -159,7 +162,7 @@ fn CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArra
     _ = l_reusableList
         jm_clear_0(l_reusableList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(ji(jm_size_0(l_occupyList) - 1))
@@ -219,11 +222,12 @@ _ = jfirst_N70152
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_reusableList
+        return jr_fret(l_reusableList)
 }
 fn CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList(this: i64, p_geographicMapInterface: i64, p_layerGeographicMapCellPosition: i64, p_reusableSurroundingList: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_layerGeographicMapCellPosition := i64(p_layerGeographicMapCellPosition)
@@ -232,17 +236,17 @@ fn CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_Geograp
     _ = l_reusableSurroundingList
         jm_clear_0(l_reusableSurroundingList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_geographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface))
         _ = l_geographicMapCellPositionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_tiledLayer := i64(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))
         _ = l_tiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_row := i64(0)
         _ = l_row
@@ -286,8 +290,8 @@ _ = jfirst_N71031
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_reusableSurroundingList
+        return jr_fret(l_reusableSurroundingList)
 }
 

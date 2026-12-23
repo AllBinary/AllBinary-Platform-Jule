@@ -18,11 +18,11 @@ let mut MyFontProcessor__sinit: i64 = i64(0)
 let mut MyFontProcessor__sv_instance: i64 = i64(0)
 fn MyFontProcessor__sget_instance(): i64 {
     MyFontProcessor__clinit()
-    return MyFontProcessor__sv_instance
+    return jr_rd(MyFontProcessor__sv_instance)
 }
 fn MyFontProcessor__sset_instance(v: i64): i64 {
     MyFontProcessor__clinit()
-    MyFontProcessor__sv_instance = v
+    MyFontProcessor__sv_instance = jr_rcswap(v, MyFontProcessor__sv_instance)
     return v
 }
 fn MyFontProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn MyFontProcessor__clinit(): i64 {
     }
     MyFontProcessor__sinit = 1
     Object__clinit()
-    MyFontProcessor__sv_instance = MyFontProcessor__new_0()
+    MyFontProcessor__sv_instance = jr_rcswap(MyFontProcessor__new_0(), MyFontProcessor__sv_instance)
     return 0
 }
 fn MyFontProcessor__initFields(this: i64): i64 {
@@ -55,26 +55,30 @@ fn MyFontProcessor__new_0(): i64 {
     return this
 }
 fn MyFontProcessor__s_defaultCharWidth_1__pO(p_font: i64): i64 {
+    jr_fenterP(0)
     MyFontProcessor__clinit()
     mut l_font := i64(p_font)
     _ = l_font
-        return jm_charWidth_1__hC(l_font, 67)
+        return jr_fretP(jm_charWidth_1__hC(l_font, 67))
 }
 fn MyFontProcessor__s_defaultStringWidth_2__pOI(p_font: i64, p_size: i64): i64 {
+    jr_fenterP(0)
     MyFontProcessor__clinit()
     mut l_font := i64(p_font)
     _ = l_font
     mut l_size := i64(p_size)
     _ = l_size
-        return ji(MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font) * l_size)
+        return jr_fretP(ji(MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font) * l_size))
 }
 fn MyFontProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MyFontProcessor__clinit()
-        return MyFontProcessor__sget_instance()
+        return jr_fret(MyFontProcessor__sget_instance())
 }
 fn MyFontProcessor__m_process_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 

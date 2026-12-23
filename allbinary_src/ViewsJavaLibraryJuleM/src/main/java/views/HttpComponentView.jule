@@ -15,6 +15,7 @@
 
 // jclass HttpComponentView extends TransformInfoHttpComposite implements TransformInterface
 // jfield HttpComponentView logUtil abeClientInformation domNodeInterfaceVector transformDocumentInterface NO_TYPE
+// jprim HttpComponentView NO_TYPE
 let mut HttpComponentView__sinit: i64 = i64(0)
 fn HttpComponentView__clinit(): i64 {
     if (HttpComponentView__sinit != 0) {
@@ -77,27 +78,32 @@ fn HttpComponentView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn HttpComponentView__m_getTypeId_0(this: i64): i64 {
-        return HttpComponentView__uget_NO_TYPE(this)
+    jr_fenterP(0)
+        return jr_fretP(HttpComponentView__uget_NO_TYPE(this))
 }
 fn HttpComponentView__m_getTransformDocumentInterface_0(this: i64): i64 {
-        return HttpComponentView__uget_transformDocumentInterface(this)
+    jr_fenter(0)
+        return jr_fret(HttpComponentView__uget_transformDocumentInterface(this))
 }
 fn HttpComponentView__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface(this: i64, p_transformDocumentInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_transformDocumentInterface := i64(p_transformDocumentInterface)
     _ = l_transformDocumentInterface
         HttpComponentView__uset_transformDocumentInterface(this, l_transformDocumentInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn HttpComponentView__m_addDomNodeInterface_1__pO__xDomNodeInterface(this: i64, p_domNodeInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_domNodeInterface := i64(p_domNodeInterface)
     _ = l_domNodeInterface
         jm_add_1__hO__xDomNodeInterface(HttpComponentView__uget_domNodeInterfaceVector(this), l_domNodeInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HttpComponentView__m_toXmlDoc_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_size := i64(jm_size_0(HttpComponentView__uget_domNodeInterfaceVector(this)))
             _ = l_size
@@ -136,7 +142,7 @@ _ = jret_N73805
 if (jexc != 0) {
     break
     }
-return jret_N73805
+return jr_fret(jret_N73805)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -145,49 +151,51 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(HttpComponentView__uget_logUtil(this), jgetf_EXCEPTION(HttpComponentView__uget_commonStrings(this)), this, jr_str("toXmlDoc()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HttpComponentView__m_getDoc_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_document := i64(jm_getDataDocument_0(jm_getTransformInfoInterface_0(this)))
         _ = l_document
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_node := i64(DomNodeHelper__s_getFirstChildElement_1__hO__xDocument(l_document))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_node != 0)) {
             mut l_dataNode := i64(jm_importNode_2__hOZ__xNode_boolean(jm_getDoc_0(jm_getTransformDocumentInterface_0(this)), l_node, 1))
             _ = l_dataNode
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_dataNode != 0)) {
                 jm_appendChild_1__hO__xNode(jm_getBaseNode_0(jm_getTransformDocumentInterface_0(this)), l_dataNode)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-        return jm_getDoc_0(jm_getTransformDocumentInterface_0(this))
+        return jr_fret(jm_getDoc_0(jm_getTransformDocumentInterface_0(this)))
 }
 fn HttpComponentView__m_view_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             jm_toXmlDoc_0(this)
             if (jexc != 0) {
@@ -203,7 +211,7 @@ fn HttpComponentView__m_view_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -212,23 +220,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(HttpComponentView__uget_logUtil(this), jgetf_EXCEPTION(HttpComponentView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HttpComponentView__m_getTransformInfoInterface_0(this: i64): i64 {
-        return TransformInfoHttpComposite__m_getTransformInfoInterface_0(this)
+    jr_fenter(0)
+        return jr_fret(TransformInfoHttpComposite__m_getTransformInfoInterface_0(this))
 }
 

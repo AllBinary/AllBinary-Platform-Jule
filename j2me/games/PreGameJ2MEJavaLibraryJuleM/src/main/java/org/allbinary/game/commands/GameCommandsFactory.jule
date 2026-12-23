@@ -19,11 +19,11 @@ let mut GameCommandsFactory__sinit: i64 = i64(0)
 let mut GameCommandsFactory__sv_instance: i64 = i64(0)
 fn GameCommandsFactory__sget_instance(): i64 {
     GameCommandsFactory__clinit()
-    return GameCommandsFactory__sv_instance
+    return jr_rd(GameCommandsFactory__sv_instance)
 }
 fn GameCommandsFactory__sset_instance(v: i64): i64 {
     GameCommandsFactory__clinit()
-    GameCommandsFactory__sv_instance = v
+    GameCommandsFactory__sv_instance = jr_rcswap(v, GameCommandsFactory__sv_instance)
     return v
 }
 fn GameCommandsFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GameCommandsFactory__clinit(): i64 {
     }
     GameCommandsFactory__sinit = 1
     Object__clinit()
-    GameCommandsFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameCommandsFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), GameCommandsFactory__sv_instance)
     return 0
 }
 fn GameCommandsFactory__initFields(this: i64): i64 {
@@ -147,17 +147,18 @@ fn GameCommandsFactory__initFields(this: i64): i64 {
     return 0
 }
 fn GameCommandsFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameCommandsFactory__clinit()
         if jr_test(jb(GameCommandsFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             GameCommandsFactory__sset_instance(GameCommandsFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return GameCommandsFactory__sget_instance()
+        return jr_fret(GameCommandsFactory__sget_instance())
 }
 fn GameCommandsFactory__init_0(this: i64): i64 {
     Object__init_0(this)

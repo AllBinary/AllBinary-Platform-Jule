@@ -18,11 +18,11 @@ let mut ActivityFractureUtilAPI16__sinit: i64 = i64(0)
 let mut ActivityFractureUtilAPI16__sv_instance16: i64 = i64(0)
 fn ActivityFractureUtilAPI16__sget_instance16(): i64 {
     ActivityFractureUtilAPI16__clinit()
-    return ActivityFractureUtilAPI16__sv_instance16
+    return jr_rd(ActivityFractureUtilAPI16__sv_instance16)
 }
 fn ActivityFractureUtilAPI16__sset_instance16(v: i64): i64 {
     ActivityFractureUtilAPI16__clinit()
-    ActivityFractureUtilAPI16__sv_instance16 = v
+    ActivityFractureUtilAPI16__sv_instance16 = jr_rcswap(v, ActivityFractureUtilAPI16__sv_instance16)
     return v
 }
 fn ActivityFractureUtilAPI16__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ActivityFractureUtilAPI16__clinit(): i64 {
     }
     ActivityFractureUtilAPI16__sinit = 1
     ActivityFractureUtilAPI5__clinit()
-    ActivityFractureUtilAPI16__sv_instance16 = ActivityFractureUtilAPI16__new_0()
+    ActivityFractureUtilAPI16__sv_instance16 = jr_rcswap(ActivityFractureUtilAPI16__new_0(), ActivityFractureUtilAPI16__sv_instance16)
     return 0
 }
 fn ActivityFractureUtilAPI16__initFields(this: i64): i64 {
@@ -55,23 +55,25 @@ fn ActivityFractureUtilAPI16__new_0(): i64 {
     return this
 }
 fn ActivityFractureUtilAPI16__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ActivityFractureUtilAPI16__clinit()
-        return ActivityFractureUtilAPI16__sget_instance16()
+        return jr_fret(ActivityFractureUtilAPI16__sget_instance16())
 }
 fn ActivityFractureUtilAPI16__m_setFullScreen_1__pO__xActivity(this: i64, p_activity: i64): i64 {
+    jr_fenterP(0)
     mut l_activity := i64(p_activity)
     _ = l_activity
         mut l_decorView := i64(jm_getDecorView_0(jm_getWindow_0(l_activity)))
         _ = l_decorView
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_visibility := i64((View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION() | View__sget_SYSTEM_UI_FLAG_FULLSCREEN()))
         _ = l_visibility
         jm_setSystemUiVisibility_1__hI(l_decorView, l_visibility)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

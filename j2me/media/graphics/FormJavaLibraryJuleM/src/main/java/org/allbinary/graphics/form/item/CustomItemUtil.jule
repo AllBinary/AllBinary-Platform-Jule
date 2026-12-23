@@ -19,11 +19,11 @@ let mut CustomItemUtil__sinit: i64 = i64(0)
 let mut CustomItemUtil__sv_instance: i64 = i64(0)
 fn CustomItemUtil__sget_instance(): i64 {
     CustomItemUtil__clinit()
-    return CustomItemUtil__sv_instance
+    return jr_rd(CustomItemUtil__sv_instance)
 }
 fn CustomItemUtil__sset_instance(v: i64): i64 {
     CustomItemUtil__clinit()
-    CustomItemUtil__sv_instance = v
+    CustomItemUtil__sv_instance = jr_rcswap(v, CustomItemUtil__sv_instance)
     return v
 }
 fn CustomItemUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CustomItemUtil__clinit(): i64 {
     }
     CustomItemUtil__sinit = 1
     Object__clinit()
-    CustomItemUtil__sv_instance = CustomItemUtil__new_0()
+    CustomItemUtil__sv_instance = jr_rcswap(CustomItemUtil__new_0(), CustomItemUtil__sv_instance)
     return 0
 }
 fn CustomItemUtil__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn CustomItemUtil__new_0(): i64 {
     return this
 }
 fn CustomItemUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CustomItemUtil__clinit()
-        return CustomItemUtil__sget_instance()
+        return jr_fret(CustomItemUtil__sget_instance())
 }
 

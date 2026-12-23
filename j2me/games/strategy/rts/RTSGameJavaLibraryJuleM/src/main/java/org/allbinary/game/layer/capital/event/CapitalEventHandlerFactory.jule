@@ -18,11 +18,11 @@ let mut CapitalEventHandlerFactory__sinit: i64 = i64(0)
 let mut CapitalEventHandlerFactory__sv_capitalEventHandlerArray: i64 = i64(0)
 fn CapitalEventHandlerFactory__sget_capitalEventHandlerArray(): i64 {
     CapitalEventHandlerFactory__clinit()
-    return CapitalEventHandlerFactory__sv_capitalEventHandlerArray
+    return jr_rd(CapitalEventHandlerFactory__sv_capitalEventHandlerArray)
 }
 fn CapitalEventHandlerFactory__sset_capitalEventHandlerArray(v: i64): i64 {
     CapitalEventHandlerFactory__clinit()
-    CapitalEventHandlerFactory__sv_capitalEventHandlerArray = v
+    CapitalEventHandlerFactory__sv_capitalEventHandlerArray = jr_rcswap(v, CapitalEventHandlerFactory__sv_capitalEventHandlerArray)
     return v
 }
 fn CapitalEventHandlerFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn CapitalEventHandlerFactory__clinit(): i64 {
     }
     CapitalEventHandlerFactory__sinit = 1
     Object__clinit()
-    CapitalEventHandlerFactory__sv_capitalEventHandlerArray = jr_newArray(10)
+    CapitalEventHandlerFactory__sv_capitalEventHandlerArray = jr_rcswap(jr_newArray(10), CapitalEventHandlerFactory__sv_capitalEventHandlerArray)
         {
             mut l_index := i64(ji(jr_alen(CapitalEventHandlerFactory__sget_capitalEventHandlerArray()) - 1))
         _ = l_index
@@ -77,17 +77,19 @@ fn CapitalEventHandlerFactory__new_0(): i64 {
     return this
 }
 fn CapitalEventHandlerFactory__s_getInstance_1__pO(p_groupInterface: i64): i64 {
+    jr_fenter(0)
     CapitalEventHandlerFactory__clinit()
     mut l_groupInterface := i64(p_groupInterface)
     _ = l_groupInterface
         mut l_groupId := i64(jm_getGroupId_0(l_groupInterface))
         _ = l_groupId
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray(), l_groupId)
+        return jr_fret(jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray(), l_groupId))
 }
 fn CapitalEventHandlerFactory__s_removeAll_0(): i64 {
+    jr_fenterP(0)
     CapitalEventHandlerFactory__clinit()
         {
             mut l_index := i64(ji(jr_alen(CapitalEventHandlerFactory__sget_capitalEventHandlerArray()) - 1))
@@ -109,8 +111,8 @@ _ = jfirst_N69176
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

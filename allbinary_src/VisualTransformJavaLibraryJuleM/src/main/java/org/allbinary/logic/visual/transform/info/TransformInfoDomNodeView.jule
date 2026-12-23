@@ -111,54 +111,55 @@ fn TransformInfoDomNodeView__new_b_1(p_name: i64): i64 {
     return this
 }
 fn TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_transformInfoData := i64(TransformInfoData__s_getInstance_0())
         _ = l_transformInfoData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_subViewNode := i64(jm_createElement_1__hS(l_document, jgetf_NAME(l_transformInfoData)))
         _ = l_subViewNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_viewNameAttr := i64(jm_createAttribute_1__hS(l_document, jgetf_NAME(l_transformInfoData)))
         _ = l_viewNameAttr
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setValue_1__hS(l_viewNameAttr, jm_getName_0(jm_getTransformInfoInterface_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_componentNodeAttributes := i64(jm_getAttributes_0(l_subViewNode))
         _ = l_componentNodeAttributes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setNamedItem_1__hO__xAttr(l_componentNodeAttributes, l_viewNameAttr)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_getMappedName_0(this) != 0)) {
             mut l_mappedNameAttr := i64(jm_createAttribute_1__hS(l_document, jgetf_MAPPED(l_transformInfoData)))
             _ = l_mappedNameAttr
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setValue_1__hS(l_mappedNameAttr, jm_getMappedName_0(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setNamedItem_1__hO__xAttr(l_componentNodeAttributes, l_mappedNameAttr)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_subViewNode
+        return jr_fret(l_subViewNode)
 }
 

@@ -19,11 +19,11 @@ let mut PlatformRecordIdUtil__sinit: i64 = i64(0)
 let mut PlatformRecordIdUtil__sv_instance: i64 = i64(0)
 fn PlatformRecordIdUtil__sget_instance(): i64 {
     PlatformRecordIdUtil__clinit()
-    return PlatformRecordIdUtil__sv_instance
+    return jr_rd(PlatformRecordIdUtil__sv_instance)
 }
 fn PlatformRecordIdUtil__sset_instance(v: i64): i64 {
     PlatformRecordIdUtil__clinit()
-    PlatformRecordIdUtil__sv_instance = v
+    PlatformRecordIdUtil__sv_instance = jr_rcswap(v, PlatformRecordIdUtil__sv_instance)
     return v
 }
 fn PlatformRecordIdUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PlatformRecordIdUtil__clinit(): i64 {
     }
     PlatformRecordIdUtil__sinit = 1
     Object__clinit()
-    PlatformRecordIdUtil__sv_instance = PlatformRecordIdUtil__new_0()
+    PlatformRecordIdUtil__sv_instance = jr_rcswap(PlatformRecordIdUtil__new_0(), PlatformRecordIdUtil__sv_instance)
     return 0
 }
 fn PlatformRecordIdUtil__initFields(this: i64): i64 {
@@ -60,14 +60,16 @@ fn PlatformRecordIdUtil__new_0(): i64 {
     return this
 }
 fn PlatformRecordIdUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PlatformRecordIdUtil__clinit()
-        return PlatformRecordIdUtil__sget_instance()
+        return jr_fret(PlatformRecordIdUtil__sget_instance())
 }
 fn PlatformRecordIdUtil__m_getRecordId_2__pOS__xAbeClientInformationInterface_String(this: i64, p_abeClientInformation: i64, p_baseRecordId: i64): i64 {
+    jr_fenter(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_baseRecordId := i64(p_baseRecordId)
     _ = l_baseRecordId
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_toShortString_0(l_abeClientInformation)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), PlatformRecordIdUtil__uget_PLATFORM_SHORT_NAME(this)), l_baseRecordId))
+        return jr_fret(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jm_toShortString_0(l_abeClientInformation)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), PlatformRecordIdUtil__uget_PLATFORM_SHORT_NAME(this)), l_baseRecordId)))
 }
 

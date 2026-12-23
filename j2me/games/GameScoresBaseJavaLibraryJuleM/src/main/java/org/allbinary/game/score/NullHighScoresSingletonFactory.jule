@@ -18,11 +18,11 @@ let mut NullHighScoresSingletonFactory__sinit: i64 = i64(0)
 let mut NullHighScoresSingletonFactory__sv_SINGLETON: i64 = i64(0)
 fn NullHighScoresSingletonFactory__sget_SINGLETON(): i64 {
     NullHighScoresSingletonFactory__clinit()
-    return NullHighScoresSingletonFactory__sv_SINGLETON
+    return jr_rd(NullHighScoresSingletonFactory__sv_SINGLETON)
 }
 fn NullHighScoresSingletonFactory__sset_SINGLETON(v: i64): i64 {
     NullHighScoresSingletonFactory__clinit()
-    NullHighScoresSingletonFactory__sv_SINGLETON = v
+    NullHighScoresSingletonFactory__sv_SINGLETON = jr_rcswap(v, NullHighScoresSingletonFactory__sv_SINGLETON)
     return v
 }
 fn NullHighScoresSingletonFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullHighScoresSingletonFactory__clinit(): i64 {
     }
     NullHighScoresSingletonFactory__sinit = 1
     Object__clinit()
-    NullHighScoresSingletonFactory__sv_SINGLETON = HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str("High Scores Not Loaded"), jgetf_PERIODS(CommonStrings__s_getInstance_0()))
+    NullHighScoresSingletonFactory__sv_SINGLETON = jr_rcswap(HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str("High Scores Not Loaded"), jgetf_PERIODS(CommonStrings__s_getInstance_0())), NullHighScoresSingletonFactory__sv_SINGLETON)
     return 0
 }
 fn NullHighScoresSingletonFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn NullHighScoresSingletonFactory__new_0(): i64 {
     return this
 }
 fn NullHighScoresSingletonFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullHighScoresSingletonFactory__clinit()
-        return NullHighScoresSingletonFactory__sget_SINGLETON()
+        return jr_fret(NullHighScoresSingletonFactory__sget_SINGLETON())
 }
 

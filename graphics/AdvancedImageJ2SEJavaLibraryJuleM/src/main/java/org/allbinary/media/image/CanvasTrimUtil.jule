@@ -19,11 +19,11 @@ let mut CanvasTrimUtil__sinit: i64 = i64(0)
 let mut CanvasTrimUtil__sv_instance: i64 = i64(0)
 fn CanvasTrimUtil__sget_instance(): i64 {
     CanvasTrimUtil__clinit()
-    return CanvasTrimUtil__sv_instance
+    return jr_rd(CanvasTrimUtil__sv_instance)
 }
 fn CanvasTrimUtil__sset_instance(v: i64): i64 {
     CanvasTrimUtil__clinit()
-    CanvasTrimUtil__sv_instance = v
+    CanvasTrimUtil__sv_instance = jr_rcswap(v, CanvasTrimUtil__sv_instance)
     return v
 }
 fn CanvasTrimUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CanvasTrimUtil__clinit(): i64 {
     }
     CanvasTrimUtil__sinit = 1
     Object__clinit()
-    CanvasTrimUtil__sv_instance = CanvasTrimUtil__new_0()
+    CanvasTrimUtil__sv_instance = jr_rcswap(CanvasTrimUtil__new_0(), CanvasTrimUtil__sv_instance)
     return 0
 }
 fn CanvasTrimUtil__initFields(this: i64): i64 {
@@ -64,10 +64,12 @@ fn CanvasTrimUtil__new_0(): i64 {
     return this
 }
 fn CanvasTrimUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CanvasTrimUtil__clinit()
-        return CanvasTrimUtil__sget_instance()
+        return jr_fret(CanvasTrimUtil__sget_instance())
 }
 fn CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor(this: i64, p_imageProcessorInput: i64, p_cutCanvasFromLeftReduction: i64, p_cutCanvasFromTopReduction: i64, p_cutCanvasFromRightReduction: i64, p_cutCanvasFromBottomReduction: i64, p_visitor: i64): i64 {
+    jr_fenterP(1)
     mut l_imageProcessorInput := i64(p_imageProcessorInput)
     _ = l_imageProcessorInput
     mut l_cutCanvasFromLeftReduction := i64(p_cutCanvasFromLeftReduction)
@@ -83,12 +85,12 @@ fn CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_Im
         mut l_bufferedImageArray := i64(jm_getBufferedImageArray_0(l_imageProcessorInput))
         _ = l_bufferedImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_subBufferedImageArray := i64(jr_newArray(jr_alen(l_bufferedImageArray)))
+        mut l_subBufferedImageArray := i64(jr_hold(0, jr_newArray(jr_alen(l_bufferedImageArray))))
         _ = l_subBufferedImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_bufferedImageArray))
         _ = l_size
@@ -97,13 +99,13 @@ fn CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_Im
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N68589 := true
-_ = jfirst_N68589
+            mut jfirst_N68591 := true
+_ = jfirst_N68591
             for {
-                if (!jfirst_N68589) {
+                if (!jfirst_N68591) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68589 = false
+                jfirst_N68591 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -122,8 +124,8 @@ _ = jfirst_N68589
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

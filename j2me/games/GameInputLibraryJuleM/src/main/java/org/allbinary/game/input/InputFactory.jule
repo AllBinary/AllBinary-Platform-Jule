@@ -15,15 +15,16 @@
 
 // jclass InputFactory extends Object
 // jfield InputFactory logUtil commonStrings KEY_CODE_LABEL DEVICE_ID_LABEL MAX inputIntegerArray NO_INPUT
+// jprim InputFactory MAX
 let mut InputFactory__sinit: i64 = i64(0)
 let mut InputFactory__sv_instance: i64 = i64(0)
 fn InputFactory__sget_instance(): i64 {
     InputFactory__clinit()
-    return InputFactory__sv_instance
+    return jr_rd(InputFactory__sv_instance)
 }
 fn InputFactory__sset_instance(v: i64): i64 {
     InputFactory__clinit()
-    InputFactory__sv_instance = v
+    InputFactory__sv_instance = jr_rcswap(v, InputFactory__sv_instance)
     return v
 }
 fn InputFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn InputFactory__clinit(): i64 {
     }
     InputFactory__sinit = 1
     Object__clinit()
-    InputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    InputFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), InputFactory__sv_instance)
     return 0
 }
 fn InputFactory__initFields(this: i64): i64 {
@@ -67,17 +68,18 @@ fn InputFactory__initFields(this: i64): i64 {
     return 0
 }
 fn InputFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InputFactory__clinit()
         if jr_test(jb(InputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             InputFactory__sset_instance(InputFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return InputFactory__sget_instance()
+        return jr_fret(InputFactory__sget_instance())
 }
 fn InputFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -122,32 +124,34 @@ fn InputFactory__new_0(): i64 {
     return this
 }
 fn InputFactory__m_add_2__pIO__xint_Input(this: i64, p_id: i64, p_input: i64): i64 {
+    jr_fenterP(0)
     mut l_id := i64(p_id)
     _ = l_id
     mut l_input := i64(p_input)
     _ = l_input
         jr_aset(InputFactory__uget_inputIntegerArray(this), l_id, l_input)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputFactory__m_getInstanceById_1__pI(this: i64, p_id: i64): i64 {
+    jr_fenter(1)
     mut l_id := i64(p_id)
     _ = l_id
         if jr_test(jb(l_id < 0)) {
             l_id = ji(0 - l_id)
         }
         if jr_test(jb(l_id > jr_alen(InputFactory__uget_inputIntegerArray(this)))) {
-            jm_putF_3__hSOS(InputFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Warning id: ")), l_id)), this, jgetf_GET_INSTANCE(InputFactory__uget_commonStrings(this)))
+            jm_putF_3__hSOS(InputFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Warning id: ")), l_id)), this, jgetf_GET_INSTANCE(InputFactory__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return InputFactory__uget_NO_INPUT(this)
+            return jr_fret(InputFactory__uget_NO_INPUT(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(InputFactory__uget_inputIntegerArray(this), l_id)
+        return jr_fret(jr_aget(InputFactory__uget_inputIntegerArray(this), l_id))
 }
 

@@ -19,11 +19,11 @@ let mut ConsolidateMotionRectangles__sinit: i64 = i64(0)
 let mut ConsolidateMotionRectangles__sv_NAME: i64 = i64(0)
 fn ConsolidateMotionRectangles__sget_NAME(): i64 {
     ConsolidateMotionRectangles__clinit()
-    return ConsolidateMotionRectangles__sv_NAME
+    return jr_rd(ConsolidateMotionRectangles__sv_NAME)
 }
 fn ConsolidateMotionRectangles__sset_NAME(v: i64): i64 {
     ConsolidateMotionRectangles__clinit()
-    ConsolidateMotionRectangles__sv_NAME = v
+    ConsolidateMotionRectangles__sv_NAME = jr_rcswap(v, ConsolidateMotionRectangles__sv_NAME)
     return v
 }
 fn ConsolidateMotionRectangles__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ConsolidateMotionRectangles__clinit(): i64 {
     }
     ConsolidateMotionRectangles__sinit = 1
     MotionRectangles__clinit()
-    ConsolidateMotionRectangles__sv_NAME = jr_str("consolidatedMotionRectangles_")
+    ConsolidateMotionRectangles__sv_NAME = jr_rcswap(jr_str("consolidatedMotionRectangles_"), ConsolidateMotionRectangles__sv_NAME)
     return 0
 }
 fn ConsolidateMotionRectangles__initFields(this: i64): i64 {
@@ -104,24 +104,25 @@ fn ConsolidateMotionRectangles__new_1(p_motionRectangles: i64): i64 {
     return this
 }
 fn ConsolidateMotionRectangles__m_consolidateMotionRectangles_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_vector := i64(jm_getVector_0(this))
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(ConsolidateMotionRectangles__uget_logUtil(this), jr_concat(jr_str("Start - Size Before: "), jr_strOfLong(jm_size_0(l_vector))), this, jr_str("consolidateMotionRectangleConstraints"))
+        jm_putF_3__hSOS(ConsolidateMotionRectangles__uget_logUtil(this), jr_concatF(jr_str("Start - Size Before: "), jr_strOfLong(jm_size_0(l_vector)), 0, 1), this, jr_str("consolidateMotionRectangleConstraints"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_removeVector := i64(BasicArrayListD__new_0())
         _ = l_removeVector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -194,26 +195,27 @@ _ = jfirst_N70816
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_remove_1__hO__xBasicArrayList(this, l_removeVector)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList(this: i64, p_removeVector: i64): i64 {
+    jr_fenterP(0)
     mut l_removeVector := i64(p_removeVector)
     _ = l_removeVector
         mut l_vector := i64(jm_getVector_0(this))
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_removeVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -235,8 +237,8 @@ _ = jfirst_N71738
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

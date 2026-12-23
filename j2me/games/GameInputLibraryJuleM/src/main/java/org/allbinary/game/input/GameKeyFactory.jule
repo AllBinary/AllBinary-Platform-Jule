@@ -19,11 +19,11 @@ let mut GameKeyFactory__sinit: i64 = i64(0)
 let mut GameKeyFactory__sv_instance: i64 = i64(0)
 fn GameKeyFactory__sget_instance(): i64 {
     GameKeyFactory__clinit()
-    return GameKeyFactory__sv_instance
+    return jr_rd(GameKeyFactory__sv_instance)
 }
 fn GameKeyFactory__sset_instance(v: i64): i64 {
     GameKeyFactory__clinit()
-    GameKeyFactory__sv_instance = v
+    GameKeyFactory__sv_instance = jr_rcswap(v, GameKeyFactory__sv_instance)
     return v
 }
 fn GameKeyFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GameKeyFactory__clinit(): i64 {
     }
     GameKeyFactory__sinit = 1
     Object__clinit()
-    GameKeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameKeyFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), GameKeyFactory__sv_instance)
     return 0
 }
 fn GameKeyFactory__initFields(this: i64): i64 {
@@ -152,16 +152,17 @@ fn GameKeyFactory__new_0(): i64 {
     return this
 }
 fn GameKeyFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameKeyFactory__clinit()
         if jr_test(jb(GameKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             GameKeyFactory__sset_instance(GameKeyFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return GameKeyFactory__sget_instance()
+        return jr_fret(GameKeyFactory__sget_instance())
 }
 

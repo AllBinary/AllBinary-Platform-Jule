@@ -19,11 +19,11 @@ let mut HtmlTableData__sinit: i64 = i64(0)
 let mut HtmlTableData__sv_instance: i64 = i64(0)
 fn HtmlTableData__sget_instance(): i64 {
     HtmlTableData__clinit()
-    return HtmlTableData__sv_instance
+    return jr_rd(HtmlTableData__sv_instance)
 }
 fn HtmlTableData__sset_instance(v: i64): i64 {
     HtmlTableData__clinit()
-    HtmlTableData__sv_instance = v
+    HtmlTableData__sv_instance = jr_rcswap(v, HtmlTableData__sv_instance)
     return v
 }
 fn HtmlTableData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HtmlTableData__clinit(): i64 {
     }
     HtmlTableData__sinit = 1
     Object__clinit()
-    HtmlTableData__sv_instance = HtmlTableData__new_0()
+    HtmlTableData__sv_instance = jr_rcswap(HtmlTableData__new_0(), HtmlTableData__sv_instance)
     return 0
 }
 fn HtmlTableData__initFields(this: i64): i64 {
@@ -104,7 +104,8 @@ fn HtmlTableData__new_0(): i64 {
     return this
 }
 fn HtmlTableData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HtmlTableData__clinit()
-        return HtmlTableData__sget_instance()
+        return jr_fret(HtmlTableData__sget_instance())
 }
 

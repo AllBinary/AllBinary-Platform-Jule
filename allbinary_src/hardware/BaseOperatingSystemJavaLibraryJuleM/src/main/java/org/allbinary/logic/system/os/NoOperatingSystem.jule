@@ -18,11 +18,11 @@ let mut NoOperatingSystem__sinit: i64 = i64(0)
 let mut NoOperatingSystem__sv_NO_OPERATING_SYSTEM: i64 = i64(0)
 fn NoOperatingSystem__sget_NO_OPERATING_SYSTEM(): i64 {
     NoOperatingSystem__clinit()
-    return NoOperatingSystem__sv_NO_OPERATING_SYSTEM
+    return jr_rd(NoOperatingSystem__sv_NO_OPERATING_SYSTEM)
 }
 fn NoOperatingSystem__sset_NO_OPERATING_SYSTEM(v: i64): i64 {
     NoOperatingSystem__clinit()
-    NoOperatingSystem__sv_NO_OPERATING_SYSTEM = v
+    NoOperatingSystem__sv_NO_OPERATING_SYSTEM = jr_rcswap(v, NoOperatingSystem__sv_NO_OPERATING_SYSTEM)
     return v
 }
 fn NoOperatingSystem__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NoOperatingSystem__clinit(): i64 {
     }
     NoOperatingSystem__sinit = 1
     GenericOperatingSystem__clinit()
-    NoOperatingSystem__sv_NO_OPERATING_SYSTEM = GenericOperatingSystem__new_0()
+    NoOperatingSystem__sv_NO_OPERATING_SYSTEM = jr_rcswap(GenericOperatingSystem__new_0(), NoOperatingSystem__sv_NO_OPERATING_SYSTEM)
     return 0
 }
 fn NoOperatingSystem__initFields(this: i64): i64 {

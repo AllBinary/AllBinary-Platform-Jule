@@ -58,43 +58,46 @@ fn InputAutomationModuleBundleActivator__new_0(): i64 {
     return this
 }
 fn InputAutomationModuleBundleActivator__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenter(0)
     mut l_context := i64(p_context)
     _ = l_context
         mut l_serviceReference := i64(jm_getServiceReference_1__hS(l_context, jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener"))))
         _ = l_serviceReference
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_serviceReference != 0)) {
             mut l_inputAutomationConfigurationModuleChangeListener := i64(jm_getService_1__hO__xServiceReference(l_context, l_serviceReference))
             _ = l_inputAutomationConfigurationModuleChangeListener
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(l_inputAutomationConfigurationModuleChangeListener == 0)) {
                 jthrow(Exception__new_1(jr_str("No Service For ServiceReference")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
-            return l_inputAutomationConfigurationModuleChangeListener
+            return jr_fret(l_inputAutomationConfigurationModuleChangeListener)
         } else {
             jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil(this), jr_concat(jr_str("No ServiceReference: "), jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener"))), this, jr_str("addModules"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
-    return 0
+    return jr_fret(0)
 }
 fn InputAutomationModuleBundleActivator__m_addModules_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         for {
@@ -144,24 +147,26 @@ _ = l_e
             jexc = 0
             jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil(this), jgetf_EXCEPTION(InputAutomationModuleBundleActivator__uget_commonStrings(this)), this, jr_str("addModules"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleBundleActivator__m_registerAsService_1__pO__xBundleContext(this: i64, p_bundleContext: i64): i64 {
+    jr_fenterP(0)
     mut l_bundleContext := i64(p_bundleContext)
     _ = l_bundleContext
         OSGIActivatorUtil__s_registerAsService_3__hOOS(l_bundleContext, InputAutomationModuleBundleActivator__u_getServiceFactory_0(this), jm_getName_0(jr_str("InputAutomationModuleServiceInterface")))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleBundleActivator__m_removeModules_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         for {
@@ -211,60 +216,66 @@ _ = l_e
             jexc = 0
             jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil(this), jgetf_EXCEPTION(InputAutomationModuleBundleActivator__uget_commonStrings(this)), this, jr_str("removeModules"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleBundleActivator__m_start_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil(this), jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings(this)), this, jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addModules_1__hO__xBundleContext(this, l_context)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_registerAsService_1__hO__xBundleContext(this, l_context)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleBundleActivator__m_stop_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil(this), jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings(this)), this, jr_str("stop"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeModules_1__hO__xBundleContext(this, l_context)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleBundleActivator__m_getInputAutomationModuleInterface_0(this: i64): i64 {
-        return InputAutomationModuleBundleActivator__uget_inputAutomationModuleInterface(this)
+    jr_fenter(0)
+        return jr_fret(InputAutomationModuleBundleActivator__uget_inputAutomationModuleInterface(this))
 }
 fn InputAutomationModuleBundleActivator__m_setInputAutomationModuleInterface_1__pA__xInputAutomationModuleFactoryInterfaceA(this: i64, p_inputAutomationModuleInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_inputAutomationModuleInterface := i64(p_inputAutomationModuleInterface)
     _ = l_inputAutomationModuleInterface
         InputAutomationModuleBundleActivator__uset_inputAutomationModuleInterface(this, l_inputAutomationModuleInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleBundleActivator__m_getServiceFactory_0(this: i64): i64 {
-        return InputAutomationModuleBundleActivator__uget_serviceFactory(this)
+    jr_fenter(0)
+        return jr_fret(InputAutomationModuleBundleActivator__uget_serviceFactory(this))
 }
 fn InputAutomationModuleBundleActivator__m_setServiceFactory_1__pO__xServiceFactory(this: i64, p_serviceObject: i64): i64 {
+    jr_fenterP(0)
     mut l_serviceObject := i64(p_serviceObject)
     _ = l_serviceObject
         InputAutomationModuleBundleActivator__uset_serviceFactory(this, l_serviceObject)
-    return 0
+    return jr_fretP(0)
 }
 

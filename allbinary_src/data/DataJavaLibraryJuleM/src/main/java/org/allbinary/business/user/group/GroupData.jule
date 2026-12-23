@@ -18,11 +18,11 @@ let mut GroupData__sinit: i64 = i64(0)
 let mut GroupData__sv_NAME: i64 = i64(0)
 fn GroupData__sget_NAME(): i64 {
     GroupData__clinit()
-    return GroupData__sv_NAME
+    return jr_rd(GroupData__sv_NAME)
 }
 fn GroupData__sset_NAME(v: i64): i64 {
     GroupData__clinit()
-    GroupData__sv_NAME = v
+    GroupData__sv_NAME = jr_rcswap(v, GroupData__sv_NAME)
     return v
 }
 fn GroupData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GroupData__clinit(): i64 {
     }
     GroupData__sinit = 1
     Object__clinit()
-    GroupData__sv_NAME = jr_str("GROUP_NAME")
+    GroupData__sv_NAME = jr_rcswap(jr_str("GROUP_NAME"), GroupData__sv_NAME)
     return 0
 }
 fn GroupData__initFields(this: i64): i64 {

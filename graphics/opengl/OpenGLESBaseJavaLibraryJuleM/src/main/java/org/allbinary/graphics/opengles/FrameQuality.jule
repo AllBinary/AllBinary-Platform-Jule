@@ -3,6 +3,7 @@
 
 // jclass FrameQuality extends Object
 // jfield FrameQuality scene previous readyAt elapsed count late slowWindows averageMs latePercent
+// jprim FrameQuality scene previous readyAt elapsed count late slowWindows averageMs latePercent
 let mut FrameQuality__sinit: i64 = i64(0)
 let mut FrameQuality__sv_LEGACY: i64 = i64(0)
 fn FrameQuality__sget_LEGACY(): i64 {
@@ -87,11 +88,11 @@ fn FrameQuality__sset_GAME_START(v: i64): i64 {
 let mut FrameQuality__sv_NAMES: i64 = i64(0)
 fn FrameQuality__sget_NAMES(): i64 {
     FrameQuality__clinit()
-    return FrameQuality__sv_NAMES
+    return jr_rd(FrameQuality__sv_NAMES)
 }
 fn FrameQuality__sset_NAMES(v: i64): i64 {
     FrameQuality__clinit()
-    FrameQuality__sv_NAMES = v
+    FrameQuality__sv_NAMES = jr_rcswap(v, FrameQuality__sv_NAMES)
     return v
 }
 let mut FrameQuality__sv_WINDOW_MS: i64 = i64(0)
@@ -138,7 +139,7 @@ fn FrameQuality__clinit(): i64 {
     FrameQuality__sv_NONE = 0
     FrameQuality__sv_DEMO = 1
     FrameQuality__sv_GAME_START = 2
-    FrameQuality__sv_NAMES = jr_arrayOf([i64(jr_str("Legacy")), i64(jr_str("Low")), i64(jr_str("Medium")), i64(jr_str("High")), i64(jr_str("Ultra"))])
+    FrameQuality__sv_NAMES = jr_rcswap(jr_arrayOf([i64(jr_str("Legacy")), i64(jr_str("Low")), i64(jr_str("Medium")), i64(jr_str("High")), i64(jr_str("Ultra"))]), FrameQuality__sv_NAMES)
     FrameQuality__sv_WINDOW_MS = 3000
     FrameQuality__sv_CLOCK_TOLERANCE_MS = 1
     FrameQuality__sv_LATE_LIMIT_PERCENT = 20
@@ -165,23 +166,28 @@ fn FrameQuality__new_0(): i64 {
     return this
 }
 fn FrameQuality__m_averageMs_0(this: i64): i64 {
-        return FrameQuality__uget_averageMs(this)
+    jr_fenterP(0)
+        return jr_fretP(FrameQuality__uget_averageMs(this))
 }
 fn FrameQuality__m_latePercent_0(this: i64): i64 {
-        return FrameQuality__uget_latePercent(this)
+    jr_fenterP(0)
+        return jr_fretP(FrameQuality__uget_latePercent(this))
 }
 fn FrameQuality__s_name_1__pI(p_level: i64): i64 {
+    jr_fenter(0)
     FrameQuality__clinit()
     mut l_level := i64(p_level)
     _ = l_level
-        return jr_aget(FrameQuality__sget_NAMES(), l_level)
+        return jr_fret(jr_aget(FrameQuality__sget_NAMES(), l_level))
 }
 fn FrameQuality__m_reset_0(this: i64): i64 {
+    jr_fenterP(0)
         FrameQuality__uset_scene(this, FrameQuality__sget_NONE())
         FrameQuality__uset_slowWindows(this, 0)
-    return 0
+    return jr_fretP(0)
 }
 fn FrameQuality__m_sample_4__pLIII(this: i64, p_now: i64, p_currentScene: i64, p_targetMs: i64, p_level: i64): i64 {
+    jr_fenterP(0)
     mut l_now := i64(p_now)
     _ = l_now
     mut l_currentScene := i64(p_currentScene)
@@ -200,16 +206,16 @@ fn FrameQuality__m_sample_4__pLIII(this: i64, p_now: i64, p_currentScene: i64, p
             FrameQuality__uset_count(this, 0)
             FrameQuality__uset_late(this, 0)
             FrameQuality__uset_slowWindows(this, 0)
-            return (-1)
+            return jr_fretP((-1))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_now < FrameQuality__uget_readyAt(this))) {
-            return (-1)
+            return jr_fretP((-1))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FrameQuality__uset_elapsed(this, jladd(FrameQuality__uget_elapsed(this), l_delta))
         FrameQuality__uset_count(this, ji(FrameQuality__uget_count(this) + 1))
@@ -217,21 +223,21 @@ fn FrameQuality__m_sample_4__pLIII(this: i64, p_now: i64, p_currentScene: i64, p
             FrameQuality__uset_late(this, ji(FrameQuality__uget_late(this) + 1))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(FrameQuality__uget_elapsed(this) < FrameQuality__sget_WINDOW_MS())) {
-            return (-1)
+            return jr_fretP((-1))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FrameQuality__uset_averageMs(this, ji((jldiv((jladd(FrameQuality__uget_elapsed(this), jidiv(FrameQuality__uget_count(this), 2))), FrameQuality__uget_count(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FrameQuality__uset_latePercent(this, jidiv(ji(FrameQuality__uget_late(this) * 100), FrameQuality__uget_count(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_slow := i64(jb(jt(jb(FrameQuality__uget_latePercent(this) >= FrameQuality__sget_LATE_LIMIT_PERCENT())) || jt((jb(jt(jb(FrameQuality__uget_latePercent(this) >= 10)) && jt(jb(FrameQuality__uget_averageMs(this) > ji(l_targetMs + FrameQuality__sget_CLOCK_TOLERANCE_MS()))))))))
         _ = l_slow
@@ -240,17 +246,17 @@ fn FrameQuality__m_sample_4__pLIII(this: i64, p_now: i64, p_currentScene: i64, p
         FrameQuality__uset_late(this, 0)
         if jr_test(jnot(l_slow)) {
             FrameQuality__uset_slowWindows(this, 0)
-            return l_level
+            return jr_fretP(l_level)
         }
         FrameQuality__uset_slowWindows(this, ji(FrameQuality__uget_slowWindows(this) + 1))
         if jr_test(jb(jt(jb(FrameQuality__uget_slowWindows(this) < 2)) && jt(jb(FrameQuality__uget_averageMs(this) < jidiv(ji(l_targetMs * 3), 2))))) {
-            return (-1)
+            return jr_fretP((-1))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FrameQuality__uset_slowWindows(this, 0)
         FrameQuality__uset_readyAt(this, jladd(l_now, 750))
-        return jr_lmax(FrameQuality__sget_LEGACY(), ji(l_level - 1))
+        return jr_fretP(jr_lmax(FrameQuality__sget_LEGACY(), ji(l_level - 1)))
 }
 

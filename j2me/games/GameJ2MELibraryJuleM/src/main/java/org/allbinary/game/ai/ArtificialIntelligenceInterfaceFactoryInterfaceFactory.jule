@@ -19,11 +19,11 @@ let mut ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sinit: i64 = i64
 let mut ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON: i64 = i64(0)
 fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sget_SINGLETON(): i64 {
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit()
-    return ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON
+    return jr_rd(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON)
 }
 fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sset_SINGLETON(v: i64): i64 {
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit()
-    ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON = v
+    ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON = jr_rcswap(v, ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON)
     return v
 }
 fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit(): i64 {
     }
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sinit = 1
     Object__clinit()
-    ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON = ArtificialIntelligenceInterfaceFactoryInterfaceFactory__new_0()
+    ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON = jr_rcswap(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__new_0(), ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON)
     return 0
 }
 fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__initFields(this: i64): i64 {
@@ -60,43 +60,47 @@ fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__new_0(): i64 {
     return this
 }
 fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_clear_0(this: i64): i64 {
+    jr_fenterP(0)
         ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uset_list(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit()
-        return ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sget_SINGLETON()
+        return jr_fret(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sget_SINGLETON())
 }
 fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO__xABHashtable(this: i64, p_hashtable: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
         mut l_typeInteger := i64(jm_get_1__hO__xAny(l_hashtable, BasicAI__sget_ID()))
         _ = l_typeInteger
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_type := i64(jm_intValue_0(l_typeInteger))
         _ = l_type
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_artificialIntelligenceInterfaceFactoryInterface := i64(jr_aget(jgetf_objectArray(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uget_list(this)), ji(l_type - 1)))
         _ = l_artificialIntelligenceInterfaceFactoryInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_artificialIntelligenceInterfaceFactoryInterface
+        return jr_fret(l_artificialIntelligenceInterfaceFactoryInterface)
 }
 fn ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_add_1__pO__xArtificialIntelligenceInterfaceFactoryInterface(this: i64, p_artificialIntelligenceInterfaceFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_artificialIntelligenceInterfaceFactoryInterface := i64(p_artificialIntelligenceInterfaceFactoryInterface)
     _ = l_artificialIntelligenceInterfaceFactoryInterface
         jm_add_1__hO__xArtificialIntelligenceInterfaceFactoryInterface(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uget_list(this), l_artificialIntelligenceInterfaceFactoryInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

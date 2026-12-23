@@ -18,11 +18,11 @@ let mut GenericTrackingLayerCircularStaticPool__sinit: i64 = i64(0)
 let mut GenericTrackingLayerCircularStaticPool__sv_SINGLETON: i64 = i64(0)
 fn GenericTrackingLayerCircularStaticPool__sget_SINGLETON(): i64 {
     GenericTrackingLayerCircularStaticPool__clinit()
-    return GenericTrackingLayerCircularStaticPool__sv_SINGLETON
+    return jr_rd(GenericTrackingLayerCircularStaticPool__sv_SINGLETON)
 }
 fn GenericTrackingLayerCircularStaticPool__sset_SINGLETON(v: i64): i64 {
     GenericTrackingLayerCircularStaticPool__clinit()
-    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = v
+    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = jr_rcswap(v, GenericTrackingLayerCircularStaticPool__sv_SINGLETON)
     return v
 }
 fn GenericTrackingLayerCircularStaticPool__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GenericTrackingLayerCircularStaticPool__clinit(): i64 {
     }
     GenericTrackingLayerCircularStaticPool__sinit = 1
     AllBinaryLayerCircularPool__clinit()
-    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = GenericTrackingLayerCircularStaticPool__new_0()
+    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = jr_rcswap(GenericTrackingLayerCircularStaticPool__new_0(), GenericTrackingLayerCircularStaticPool__sv_SINGLETON)
     return 0
 }
 fn GenericTrackingLayerCircularStaticPool__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn GenericTrackingLayerCircularStaticPool__new_0(): i64 {
     return this
 }
 fn GenericTrackingLayerCircularStaticPool__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GenericTrackingLayerCircularStaticPool__clinit()
-        return GenericTrackingLayerCircularStaticPool__sget_SINGLETON()
+        return jr_fret(GenericTrackingLayerCircularStaticPool__sget_SINGLETON())
 }
 

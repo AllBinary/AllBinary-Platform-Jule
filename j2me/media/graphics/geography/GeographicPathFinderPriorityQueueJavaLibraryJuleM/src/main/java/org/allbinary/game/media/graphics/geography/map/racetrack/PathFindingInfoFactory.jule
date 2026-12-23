@@ -19,11 +19,11 @@ let mut PathFindingInfoFactory__sinit: i64 = i64(0)
 let mut PathFindingInfoFactory__sv_instance: i64 = i64(0)
 fn PathFindingInfoFactory__sget_instance(): i64 {
     PathFindingInfoFactory__clinit()
-    return PathFindingInfoFactory__sv_instance
+    return jr_rd(PathFindingInfoFactory__sv_instance)
 }
 fn PathFindingInfoFactory__sset_instance(v: i64): i64 {
     PathFindingInfoFactory__clinit()
-    PathFindingInfoFactory__sv_instance = v
+    PathFindingInfoFactory__sv_instance = jr_rcswap(v, PathFindingInfoFactory__sv_instance)
     return v
 }
 let mut PathFindingInfoFactory__sv_MAX: i64 = i64(0)
@@ -42,7 +42,7 @@ fn PathFindingInfoFactory__clinit(): i64 {
     }
     PathFindingInfoFactory__sinit = 1
     BasePathFindingInfoFactory__clinit()
-    PathFindingInfoFactory__sv_instance = PathFindingInfoFactory__new_0()
+    PathFindingInfoFactory__sv_instance = jr_rcswap(PathFindingInfoFactory__new_0(), PathFindingInfoFactory__sv_instance)
     PathFindingInfoFactory__sv_MAX = 32768
     return 0
 }
@@ -50,15 +50,17 @@ fn PathFindingInfoFactory__initFields(this: i64): i64 {
     return 0
 }
 fn PathFindingInfoFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PathFindingInfoFactory__clinit()
-        return PathFindingInfoFactory__sget_instance()
+        return jr_fret(PathFindingInfoFactory__sget_instance())
 }
 fn PathFindingInfoFactory__s_initMax_1__pI(p_max: i64): i64 {
+    jr_fenterP(0)
     PathFindingInfoFactory__clinit()
     mut l_max := i64(p_max)
     _ = l_max
         PathFindingInfoFactory__sset_MAX(l_max)
-    return 0
+    return jr_fretP(0)
 }
 fn PathFindingInfoFactory__init_0(this: i64): i64 {
     BasePathFindingInfoFactory__init_0(this)
@@ -87,6 +89,7 @@ fn PathFindingInfoFactory__new_0(): i64 {
     return this
 }
 fn PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA(this: i64, p_geographicMapInterface: i64, p_mapArray: i64): i64 {
+    jr_fenter(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_mapArray := i64(p_mapArray)
@@ -94,27 +97,28 @@ fn PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographic
         mut l_pathFindingInfo := i64(PathFindingInfo__new_3(jm_getPathFindingNodeCostInfoFactoryInterface_0(PathFindingInfoFactory__uget_pathFindingInfo(this)), BasicArrayListS__new_1(1), BasicArrayListS__new_1(1)))
         _ = l_pathFindingInfo
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_init_0(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_init_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA(this, l_geographicMapInterface, l_pathFindingInfo, l_mapArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_init_1__hO__xBasicGeographicMap(PathFindingInfoFactory__uget_pathFinder(this), l_geographicMapInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setPathFinder_1__hO(l_pathFindingInfo, PathFindingInfoFactory__uget_pathFinder(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_pathFindingInfo
+        return jr_fret(l_pathFindingInfo)
 }
 fn PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA(this: i64, p_geographicMapInterface: i64, p_pathFindingInfo: i64, p_mapArray: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_pathFindingInfo := i64(p_pathFindingInfo)
@@ -123,15 +127,16 @@ fn PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_i
     _ = l_mapArray
         BasePathFindingInfoFactory__m_init_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA(this, l_geographicMapInterface, l_pathFindingInfo, l_mapArray)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_buildPathFindingNodes_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA(this, l_geographicMapInterface, l_pathFindingInfo, l_mapArray)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO__xBasicGeographicMap_PathFindingInfo_intAA_GeographicMapCellPosition(this: i64, p_geographicMapInterface: i64, p_pathFindingInfo: i64, p_mapArray: i64, p_cellPosition: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_pathFindingInfo := i64(p_pathFindingInfo)
@@ -140,9 +145,10 @@ fn PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO__xBas
     _ = l_mapArray
     mut l_cellPosition := i64(p_cellPosition)
     _ = l_cellPosition
-    return 0
+    return jr_fretP(0)
 }
 fn PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA(this: i64, p_geographicMapInterface: i64, p_pathFindingInfo: i64, p_mapArray: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapInterface := i64(p_geographicMapInterface)
     _ = l_geographicMapInterface
     mut l_pathFindingInfo := i64(p_pathFindingInfo)
@@ -152,22 +158,22 @@ fn PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_
         mut l_geographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface))
         _ = l_geographicMapCellPositionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_allBinaryTiledLayer := i64(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))
         _ = l_allBinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_totalColumns := i64(jm_getColumns_0(l_allBinaryTiledLayer))
         _ = l_totalColumns
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_totalRows := i64(jm_getRows_0(l_allBinaryTiledLayer))
         _ = l_totalRows
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_column := i64(0)
@@ -207,8 +213,8 @@ _ = jfirst_N72829
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

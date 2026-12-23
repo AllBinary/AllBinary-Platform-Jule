@@ -53,6 +53,7 @@ fn CommandTextItemArrayFactory__new_1(p_visitorInterface: i64): i64 {
     return this
 }
 fn CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_BasicColor(this: i64, p_vector: i64, p_backgroundBasicColor: i64, p_foregroundBasicColor: i64): i64 {
+    jr_fenter(0)
     mut l_vector := i64(p_vector)
     _ = l_vector
     mut l_backgroundBasicColor := i64(p_backgroundBasicColor)
@@ -62,16 +63,16 @@ fn CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_BasicColo
         mut l_vectorUtil := i64(VectorUtil__s_getInstance_0())
         _ = l_vectorUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_getSize_1__hO__xAny(l_vectorUtil, l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clear_0(CommandTextItemArrayFactory__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_textItem := i64(0)
         _ = l_textItem
@@ -80,12 +81,12 @@ fn CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_BasicColo
         mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
         _ = l_displayInfo
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_isLargeEnoughDisplayForBigMenu := i64(jb(jt((jb(jt(jm_isPortrait_0(l_displayInfo)) && jt(jb(jm_getLastHeight_0(l_displayInfo) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0())))))) || jt((jb(jt(jnot(jm_isPortrait_0(l_displayInfo))) && jt(jb(jm_getLastWidth_0(l_displayInfo) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0()))))))))
         _ = l_isLargeEnoughDisplayForBigMenu
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jnot(l_isLargeEnoughDisplayForBigMenu)) && jt(jb(l_size > 3)))) {
             l_priorityLimit = 3
@@ -135,12 +136,12 @@ _ = jfirst_N73936
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_textItemArray := i64(jr_newArray(jm_size_0(CommandTextItemArrayFactory__uget_list(this))))
         _ = l_textItemArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size2 := i64(jr_alen(l_textItemArray))
         _ = l_size2
@@ -164,8 +165,8 @@ _ = jfirst_N74488
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_textItemArray
+        return jr_fret(l_textItemArray)
 }
 

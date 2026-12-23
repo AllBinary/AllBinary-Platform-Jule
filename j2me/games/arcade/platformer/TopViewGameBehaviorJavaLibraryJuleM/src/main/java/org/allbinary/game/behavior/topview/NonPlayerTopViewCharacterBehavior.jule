@@ -53,6 +53,7 @@ fn NonPlayerTopViewCharacterBehavior__new_0(): i64 {
     return this
 }
 fn NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO__xAllBinaryLayer_Direction_int_int_BasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(this: i64, p_layer: i64, p_direction: i64, p_x: i64, p_y: i64, p_geographicMapInterfaceArray: i64, p_geographicMapCellTypeArray: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenterP(0)
     mut l_layer := i64(p_layer)
     _ = l_layer
     mut l_direction := i64(p_direction)
@@ -70,7 +71,7 @@ fn NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO__xAllBinaryLaye
         mut l_maxColumns := i64(jm_getColumns_0(jm_getAllBinaryTiledLayer_0(jr_aget(l_geographicMapInterfaceArray, 0))))
         _ = l_maxColumns
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jt(jb(jm_getColumn_0(l_geographicMapCellPosition) > 0)) && jt(jb(jm_getColumn_0(l_geographicMapCellPosition) < l_maxColumns)))) {
             mut l_nextTerrainGeographicMapCellPosition := i64(SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
@@ -78,49 +79,50 @@ fn NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO__xAllBinaryLaye
             mut l_geographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0)))
             _ = l_geographicMapCellPositionFactory
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(l_direction == jgetf_LEFT(DirectionFactory__s_getInstance_0()))) {
                 l_nextTerrainGeographicMapCellPosition = jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_geographicMapCellPosition) - 1), jm_getRow_0(l_geographicMapCellPosition))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jr_test(jb(l_direction == jgetf_RIGHT(DirectionFactory__s_getInstance_0()))) {
                 l_nextTerrainGeographicMapCellPosition = jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_geographicMapCellPosition) + 1), jm_getRow_0(l_geographicMapCellPosition))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(NonPlayerTopViewCharacterBehavior__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_nextTerrainGeographicMapCellPosition)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_hasSolidBlock := i64(jm_hasSolidBlock_2__hAA__xBasicGeographicMapA_GeographicMapCellTypeA(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray))
             _ = l_hasSolidBlock
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jnot(l_hasSolidBlock)) {
                 mut l_terrainEvent := i64(jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0(), NonPlayerTopViewCharacterBehavior__uget_CLIFF(this)))
                 _ = l_terrainEvent
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_fireEvent_1__hO__xTerrainEvent(TerrainEventHandler__s_getInstance_1__hO__xAllBinaryLayer(l_layer), l_terrainEvent)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII__xAllBinaryLayer_BasicGeographicMapA_int_int(this: i64, p_layer: i64, p_geographicMapInterfaceArray: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_layer := i64(p_layer)
     _ = l_layer
     mut l_geographicMapInterfaceArray := i64(p_geographicMapInterfaceArray)
@@ -131,8 +133,8 @@ fn NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII__xAllBinaryLayer_Ba
     _ = l_y
         jm_moveDXY_2__hII(l_layer, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

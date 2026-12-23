@@ -19,11 +19,11 @@ let mut AssignWaypointsUtil__sinit: i64 = i64(0)
 let mut AssignWaypointsUtil__sv_instance: i64 = i64(0)
 fn AssignWaypointsUtil__sget_instance(): i64 {
     AssignWaypointsUtil__clinit()
-    return AssignWaypointsUtil__sv_instance
+    return jr_rd(AssignWaypointsUtil__sv_instance)
 }
 fn AssignWaypointsUtil__sset_instance(v: i64): i64 {
     AssignWaypointsUtil__clinit()
-    AssignWaypointsUtil__sv_instance = v
+    AssignWaypointsUtil__sv_instance = jr_rcswap(v, AssignWaypointsUtil__sv_instance)
     return v
 }
 fn AssignWaypointsUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AssignWaypointsUtil__clinit(): i64 {
     }
     AssignWaypointsUtil__sinit = 1
     Object__clinit()
-    AssignWaypointsUtil__sv_instance = AssignWaypointsUtil__new_0()
+    AssignWaypointsUtil__sv_instance = jr_rcswap(AssignWaypointsUtil__new_0(), AssignWaypointsUtil__sv_instance)
     return 0
 }
 fn AssignWaypointsUtil__initFields(this: i64): i64 {
@@ -64,10 +64,12 @@ fn AssignWaypointsUtil__new_0(): i64 {
     return this
 }
 fn AssignWaypointsUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AssignWaypointsUtil__clinit()
-        return AssignWaypointsUtil__sget_instance()
+        return jr_fret(AssignWaypointsUtil__sget_instance())
 }
 fn AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer(this: i64, p_unitLayer: i64, p_ownerAdvancedRTSGameLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_unitLayer := i64(p_unitLayer)
     _ = l_unitLayer
     mut l_ownerAdvancedRTSGameLayer := i64(p_ownerAdvancedRTSGameLayer)
@@ -141,16 +143,16 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(AssignWaypointsUtil__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("set"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

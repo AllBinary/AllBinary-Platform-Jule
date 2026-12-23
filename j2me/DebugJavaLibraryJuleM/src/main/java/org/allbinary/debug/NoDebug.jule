@@ -18,11 +18,11 @@ let mut NoDebug__sinit: i64 = i64(0)
 let mut NoDebug__sv_SINGLETON: i64 = i64(0)
 fn NoDebug__sget_SINGLETON(): i64 {
     NoDebug__clinit()
-    return NoDebug__sv_SINGLETON
+    return jr_rd(NoDebug__sv_SINGLETON)
 }
 fn NoDebug__sset_SINGLETON(v: i64): i64 {
     NoDebug__clinit()
-    NoDebug__sv_SINGLETON = v
+    NoDebug__sv_SINGLETON = jr_rcswap(v, NoDebug__sv_SINGLETON)
     return v
 }
 fn NoDebug__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NoDebug__clinit(): i64 {
     }
     NoDebug__sinit = 1
     Object__clinit()
-    NoDebug__sv_SINGLETON = NoDebug__new_0()
+    NoDebug__sv_SINGLETON = jr_rcswap(NoDebug__new_0(), NoDebug__sv_SINGLETON)
     return 0
 }
 fn NoDebug__initFields(this: i64): i64 {
@@ -55,22 +55,28 @@ fn NoDebug__new_0(): i64 {
     return this
 }
 fn NoDebug__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoDebug__clinit()
-        return NoDebug__sget_SINGLETON()
+        return jr_fret(NoDebug__sget_SINGLETON())
 }
 fn NoDebug__m_start_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NoDebug__m_stop_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NoDebug__m_getMaxTime_0(this: i64): i64 {
-        return 10000
+    jr_fenterP(0)
+        return jr_fretP(10000)
 }
 fn NoDebug__m_getStartTime_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NoDebug__m_isRunning_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 

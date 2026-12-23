@@ -47,22 +47,23 @@ fn StoreThemeCategoryPathView__new_1(p_categoryInterface: i64): i64 {
     return this
 }
 fn StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(CategoryView__m_toXmlNode_1__hO__xDocument(this, l_document))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_storeThemeCategoryInterface := i64(jm_getCategoryInterface_0(this))
         _ = l_storeThemeCategoryInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_themeArray := i64(jm_toArray_0(jm_getThemes_0(l_storeThemeCategoryInterface)))
         _ = l_themeArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_themeArray))
         _ = l_size
@@ -96,8 +97,8 @@ _ = jfirst_N69912
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

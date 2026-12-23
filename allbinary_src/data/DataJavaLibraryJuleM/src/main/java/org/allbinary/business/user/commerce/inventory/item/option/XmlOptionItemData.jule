@@ -18,21 +18,21 @@ let mut XmlOptionItemData__sinit: i64 = i64(0)
 let mut XmlOptionItemData__sv_XML_FILE_STATUS: i64 = i64(0)
 fn XmlOptionItemData__sget_XML_FILE_STATUS(): i64 {
     XmlOptionItemData__clinit()
-    return XmlOptionItemData__sv_XML_FILE_STATUS
+    return jr_rd(XmlOptionItemData__sv_XML_FILE_STATUS)
 }
 fn XmlOptionItemData__sset_XML_FILE_STATUS(v: i64): i64 {
     XmlOptionItemData__clinit()
-    XmlOptionItemData__sv_XML_FILE_STATUS = v
+    XmlOptionItemData__sv_XML_FILE_STATUS = jr_rcswap(v, XmlOptionItemData__sv_XML_FILE_STATUS)
     return v
 }
 let mut XmlOptionItemData__sv_OPTION_XML_FILE: i64 = i64(0)
 fn XmlOptionItemData__sget_OPTION_XML_FILE(): i64 {
     XmlOptionItemData__clinit()
-    return XmlOptionItemData__sv_OPTION_XML_FILE
+    return jr_rd(XmlOptionItemData__sv_OPTION_XML_FILE)
 }
 fn XmlOptionItemData__sset_OPTION_XML_FILE(v: i64): i64 {
     XmlOptionItemData__clinit()
-    XmlOptionItemData__sv_OPTION_XML_FILE = v
+    XmlOptionItemData__sv_OPTION_XML_FILE = jr_rcswap(v, XmlOptionItemData__sv_OPTION_XML_FILE)
     return v
 }
 fn XmlOptionItemData__clinit(): i64 {
@@ -41,8 +41,8 @@ fn XmlOptionItemData__clinit(): i64 {
     }
     XmlOptionItemData__sinit = 1
     Object__clinit()
-    XmlOptionItemData__sv_XML_FILE_STATUS = jr_str("XMLOPTIONITEM_XML_FILE_STATUS")
-    XmlOptionItemData__sv_OPTION_XML_FILE = jr_str("XMLOPTIONITEM_OPTION_XML_FILE")
+    XmlOptionItemData__sv_XML_FILE_STATUS = jr_rcswap(jr_str("XMLOPTIONITEM_XML_FILE_STATUS"), XmlOptionItemData__sv_XML_FILE_STATUS)
+    XmlOptionItemData__sv_OPTION_XML_FILE = jr_rcswap(jr_str("XMLOPTIONITEM_OPTION_XML_FILE"), XmlOptionItemData__sv_OPTION_XML_FILE)
     return 0
 }
 fn XmlOptionItemData__initFields(this: i64): i64 {

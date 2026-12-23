@@ -15,6 +15,7 @@
 
 // jclass AndroidGameStatistics extends BaseGameStatistics
 // jfield AndroidGameStatistics view totalOnDraws ANDROID_STRING_ARRAY TOTAL_ONDRAWS ONDRAWS_RATE
+// jprim AndroidGameStatistics totalOnDraws
 let mut AndroidGameStatistics__sinit: i64 = i64(0)
 fn AndroidGameStatistics__clinit(): i64 {
     if (AndroidGameStatistics__sinit != 0) {
@@ -89,35 +90,39 @@ fn AndroidGameStatistics__new_0(): i64 {
     return this
 }
 fn AndroidGameStatistics__m_initView_1__pO__xView(this: i64, p_view: i64): i64 {
+    jr_fenterP(0)
     mut l_view := i64(p_view)
     _ = l_view
         BaseGameStatistics__m_init_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         AndroidGameStatistics__uset_view(this, ViewWrapper__new_1(l_view))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         AndroidGameStatistics__uset_totalOnDraws(this, 0)
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidGameStatistics__m_process_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_postInvalidate_0(AndroidGameStatistics__uget_view(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidGameStatistics__m_nextOnDraw_0(this: i64): i64 {
+    jr_fenterP(0)
         AndroidGameStatistics__uset_totalOnDraws(this, jladd(AndroidGameStatistics__uget_totalOnDraws(this), 1))
-    return 0
+    return jr_fretP(0)
 }
 fn AndroidGameStatistics__m_toStringArray_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringArray := i64(BaseGameStatistics__m_toStringArray_0(this))
         _ = l_stringArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -139,79 +144,80 @@ _ = jfirst_N67484
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_totalTime := i64(jm_getElapsed_1__hL(jm_getTimeDelayHelper_0(this), jgetf_startTime(AndroidGameStatistics__uget_gameTickTimeDelayHelper(this))))
         _ = l_totalTime
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_totalTime = (jldiv(l_totalTime, 10000))
         jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this), 10, AndroidGameStatistics__uget_TOTAL_ONDRAWS(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this), 11, jr_strOfLong(AndroidGameStatistics__uget_totalOnDraws(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this), 12, AndroidGameStatistics__uget_ONDRAWS_RATE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this), 13, jr_strOfLong(jldiv(AndroidGameStatistics__uget_totalOnDraws(this), l_totalTime)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this)
+        return jr_fret(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this))
 }
 fn AndroidGameStatistics__m_toString_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_totalTime := i64(jm_getElapsed_1__hL(jm_getTimeDelayHelper_0(this), jgetf_startTime(AndroidGameStatistics__uget_gameTickTimeDelayHelper(this))))
         _ = l_totalTime
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_totalTime = (jldiv(l_totalTime, 1000))
         if jr_test(jb(l_totalTime > 0)) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, BaseGameStatistics__m_toStringAt_1__hL(this, l_totalTime))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(AndroidGameStatistics__uget_totalOnDraws(this) > 0)) {
                 jm_append_1__hS(l_stringBuffer, AndroidGameStatistics__uget_TOTAL_ONDRAWS(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_strOfLong(AndroidGameStatistics__uget_totalOnDraws(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, AndroidGameStatistics__uget_ONDRAWS_RATE(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 mut l_drawsOverTime := i64(jr_strOfLong(jldiv(AndroidGameStatistics__uget_totalOnDraws(this), l_totalTime)))
                 _ = l_drawsOverTime
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, l_drawsOverTime)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_toString_0(l_stringBuffer)
+            return jr_fret(jm_toString_0(l_stringBuffer))
         } else {
-            return AndroidGameStatistics__uget_NOT(this)
+            return jr_fret(AndroidGameStatistics__uget_NOT(this))
         }
-    return 0
+    return jr_fret(0)
 }
 

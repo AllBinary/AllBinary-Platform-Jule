@@ -52,29 +52,30 @@ fn InputPersistance__new_1(p_name: i64): i64 {
     return this
 }
 fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: i64, p_abeClientInformation: i64): i64 {
+    jr_fenterP(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
         mut l_recordStore := i64(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
         _ = l_recordStore
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_recordEnum := i64(jm_enumerateRecords_3__hUUZ(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), 1))
         _ = l_recordEnum
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_hashtable := i64(0)
         _ = l_hashtable
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_smallIntegerSingletonFactory := i64(SmallIntegerSingletonFactory__s_getInstance_0())
         _ = l_smallIntegerSingletonFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_id := i64(0)
         _ = l_id
@@ -105,27 +106,28 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: i64, 
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_closeRecordStore_0(l_recordStore)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(this: i64, p_abeClientInformation: i64, p_hashtable: i64): i64 {
+    jr_fenterP(1)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
-        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings(this))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_SAVE(InputPersistance__uget_commonStrings(this)))
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings(this))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_SAVE(InputPersistance__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_recordStore := i64(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
         _ = l_recordStore
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameActionInput := i64(0)
         _ = l_gameActionInput
@@ -136,20 +138,20 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
         mut l_inputObjectArray := i64(jm_getKeysAsArray_1__hO__xABHashtable(InputPersistance__uget_hashtableUtil(this), l_hashtable))
         _ = l_inputObjectArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_inputObjectArray))
         _ = l_size
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N72058 := true
-_ = jfirst_N72058
+            mut jfirst_N72065 := true
+_ = jfirst_N72065
             for {
-                if (!jfirst_N72058) {
+                if (!jfirst_N72065) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72058 = false
+                jfirst_N72065 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -164,13 +166,13 @@ _ = jfirst_N72058
             {
                 mut l_index2 := i64(0)
             _ = l_index2
-                mut jfirst_N72187 := true
-_ = jfirst_N72187
+                mut jfirst_N72194 := true
+_ = jfirst_N72194
                 for {
-                    if (!jfirst_N72187) {
+                    if (!jfirst_N72194) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N72187 = false
+                    jfirst_N72194 = false
                     if (!jr_test(jb(l_index2 < jm_size_0(l_list)))) {
                         break
                     }
@@ -186,12 +188,12 @@ _ = jfirst_N72187
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_closeRecordStore_0(l_recordStore)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

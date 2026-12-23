@@ -88,13 +88,14 @@ fn TransformTag__new_1(p_tagHelperFactoryInterface: i64): i64 {
     return this
 }
 fn TransformTag__m_view_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_result := i64(jm_invoke_2__hUN(jm_getMethod_2__hSN(jr_classNameOf(jm_getHelper_0(this)), jr_str("view"), 0), jm_getHelper_0(this), 0))
             _ = l_result
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -103,23 +104,24 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(TransformTag__uget_logUtil(this), jgetf_EXCEPTION(TransformTag__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TransformTag__m_doStartTag_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(TransformTag__uget_logUtil(this), jr_concat(jr_str("Creating with: \x0a"), jm_toString_0(jm_getPropertiesHashMap_0(this))), this, jgetf_DO_START_TAG(TransformTag__uget_tagStrings(this)))
@@ -131,7 +133,7 @@ fn TransformTag__m_doStartTag_0(this: i64): i64 {
     break
     }
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -177,7 +179,7 @@ fn TransformTag__m_doStartTag_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return TransformTag__uget_SKIP_BODY(this)
+            return jr_fretP(TransformTag__uget_SKIP_BODY(this))
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
@@ -185,22 +187,22 @@ _ = l_e
             jexc = 0
             AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(TransformTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return TransformTag__uget_SKIP_BODY(this)
+            return jr_fretP(TransformTag__uget_SKIP_BODY(this))
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
             AbResponseHandler__s_sendJspTagRedirect_2__hUU(TransformTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return TransformTag__uget_SKIP_BODY(this)
+            return jr_fretP(TransformTag__uget_SKIP_BODY(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,21 +18,21 @@ let mut TaxData__sinit: i64 = i64(0)
 let mut TaxData__sv_NAME: i64 = i64(0)
 fn TaxData__sget_NAME(): i64 {
     TaxData__clinit()
-    return TaxData__sv_NAME
+    return jr_rd(TaxData__sv_NAME)
 }
 fn TaxData__sset_NAME(v: i64): i64 {
     TaxData__clinit()
-    TaxData__sv_NAME = v
+    TaxData__sv_NAME = jr_rcswap(v, TaxData__sv_NAME)
     return v
 }
 let mut TaxData__sv_RATE: i64 = i64(0)
 fn TaxData__sget_RATE(): i64 {
     TaxData__clinit()
-    return TaxData__sv_RATE
+    return jr_rd(TaxData__sv_RATE)
 }
 fn TaxData__sset_RATE(v: i64): i64 {
     TaxData__clinit()
-    TaxData__sv_RATE = v
+    TaxData__sv_RATE = jr_rcswap(v, TaxData__sv_RATE)
     return v
 }
 fn TaxData__clinit(): i64 {
@@ -41,8 +41,8 @@ fn TaxData__clinit(): i64 {
     }
     TaxData__sinit = 1
     Object__clinit()
-    TaxData__sv_NAME = jr_str("TAX_NAME")
-    TaxData__sv_RATE = jr_str("TAX_RATE")
+    TaxData__sv_NAME = jr_rcswap(jr_str("TAX_NAME"), TaxData__sv_NAME)
+    TaxData__sv_RATE = jr_rcswap(jr_str("TAX_RATE"), TaxData__sv_RATE)
     return 0
 }
 fn TaxData__initFields(this: i64): i64 {

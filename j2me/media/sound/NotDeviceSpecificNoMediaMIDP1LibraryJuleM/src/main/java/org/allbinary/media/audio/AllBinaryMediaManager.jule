@@ -18,11 +18,11 @@ let mut AllBinaryMediaManager__sinit: i64 = i64(0)
 let mut AllBinaryMediaManager__sv_THIS: i64 = i64(0)
 fn AllBinaryMediaManager__sget_THIS(): i64 {
     AllBinaryMediaManager__clinit()
-    return AllBinaryMediaManager__sv_THIS
+    return jr_rd(AllBinaryMediaManager__sv_THIS)
 }
 fn AllBinaryMediaManager__sset_THIS(v: i64): i64 {
     AllBinaryMediaManager__clinit()
-    AllBinaryMediaManager__sv_THIS = v
+    AllBinaryMediaManager__sv_THIS = jr_rcswap(v, AllBinaryMediaManager__sv_THIS)
     return v
 }
 fn AllBinaryMediaManager__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AllBinaryMediaManager__clinit(): i64 {
     }
     AllBinaryMediaManager__sinit = 1
     Object__clinit()
-    AllBinaryMediaManager__sv_THIS = jr_str("AllBinaryMediaManagerNoMediaMIDP1")
+    AllBinaryMediaManager__sv_THIS = jr_rcswap(jr_str("AllBinaryMediaManagerNoMediaMIDP1"), AllBinaryMediaManager__sv_THIS)
     return 0
 }
 fn AllBinaryMediaManager__initFields(this: i64): i64 {
@@ -56,66 +56,72 @@ fn AllBinaryMediaManager__new_0(): i64 {
     return this
 }
 fn AllBinaryMediaManager__s_isMuted_0(): i64 {
+    jr_fenterP(0)
     AllBinaryMediaManager__clinit()
-        return 0
+        return jr_fretP(0)
 }
 fn AllBinaryMediaManager__s_setMuted_1__pZ(p_aMuted: i64): i64 {
+    jr_fenterP(0)
     AllBinaryMediaManager__clinit()
     mut l_aMuted := i64(p_aMuted)
     _ = l_aMuted
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryMediaManager__s_update_0(): i64 {
+    jr_fenterP(0)
     AllBinaryMediaManager__clinit()
-        return 1
+        return jr_fretP(1)
 }
 fn AllBinaryMediaManager__s_init_1__pO(p_soundsFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     AllBinaryMediaManager__clinit()
     mut l_soundsFactoryInterface := i64(p_soundsFactoryInterface)
     _ = l_soundsFactoryInterface
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonString := i64(CommonStrings__s_getInstance_0())
         _ = l_commonString
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50, jr_str("Media Manager"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_init_0(Sounds__new_1(l_soundsFactoryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     AllBinaryMediaManager__clinit()
     mut l_soundsFactoryInterface := i64(p_soundsFactoryInterface)
     _ = l_soundsFactoryInterface
         jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_gc_0(TsUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS(p_stream: i64, p_type: i64): i64 {
+    jr_fenter(0)
     AllBinaryMediaManager__clinit()
     mut l_stream := i64(p_stream)
     _ = l_stream
@@ -124,40 +130,42 @@ fn AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS(p_stream: i64, p_
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_commonString := i64(CommonStrings__s_getInstance_0())
         _ = l_commonString
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str("creatPlayer(InputStream)"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return NoPlayer__sget_NO_PLAYER()
+        return jr_fret(NoPlayer__sget_NO_PLAYER())
 }
 fn AllBinaryMediaManager__s_createPlayer_1__pS(p_locator: i64): i64 {
+    jr_fenter(0)
     AllBinaryMediaManager__clinit()
     mut l_locator := i64(p_locator)
     _ = l_locator
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_commonString := i64(CommonStrings__s_getInstance_0())
         _ = l_commonString
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str("creatPlayer(locator)"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return NoPlayer__sget_NO_PLAYER()
+        return jr_fret(NoPlayer__sget_NO_PLAYER())
 }
 fn AllBinaryMediaManager__s_playTone_3__pIII(p_frequency: i64, p_time: i64, p_volume: i64): i64 {
+    jr_fenterP(0)
     AllBinaryMediaManager__clinit()
     mut l_frequency := i64(p_frequency)
     _ = l_frequency
@@ -165,18 +173,20 @@ fn AllBinaryMediaManager__s_playTone_3__pIII(p_frequency: i64, p_time: i64, p_vo
     _ = l_time
     mut l_volume := i64(p_volume)
     _ = l_volume
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryMediaManager__s_getSupportedContentTypes_1__pS(p_protocol: i64): i64 {
+    jr_fenter(0)
     AllBinaryMediaManager__clinit()
     mut l_protocol := i64(p_protocol)
     _ = l_protocol
-        return jm_getArrayInstance_0(StringUtil__s_getInstance_0())
+        return jr_fret(jm_getArrayInstance_0(StringUtil__s_getInstance_0()))
 }
 fn AllBinaryMediaManager__s_getSupportedProtocols_1__pS(p_content_type: i64): i64 {
+    jr_fenter(0)
     AllBinaryMediaManager__clinit()
     mut l_content_type := i64(p_content_type)
     _ = l_content_type
-        return jm_getArrayInstance_0(StringUtil__s_getInstance_0())
+        return jr_fret(jm_getArrayInstance_0(StringUtil__s_getInstance_0()))
 }
 

@@ -56,35 +56,36 @@ fn BasicTextEmailHelper__new_2(p_hashMap: i64, p_pageContext: i64): i64 {
     return this
 }
 fn BasicTextEmailHelper__m_send_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_adminEmailSubject := i64(jm_get_1__hS(BasicTextEmailHelper__uget_hashMap(this), jr_str("Subject")))
         _ = l_adminEmailSubject
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminEmailTextBody := i64(jm_get_1__hS(BasicTextEmailHelper__uget_hashMap(this), jr_str("Body")))
         _ = l_adminEmailTextBody
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminBasicEmailInfo := i64(AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody))
         _ = l_adminBasicEmailInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminEmailInfo := i64(EmailInfo__new_1(l_adminBasicEmailInfo))
         _ = l_adminEmailInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_adminUserEmailEventHandler := i64(jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), BasicTextEmailHelper__uget_abeClientInformation(this), UserEmailEventNameData__sget_INSTALLER()))
         _ = l_adminUserEmailEventHandler
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_INSTALLER(), l_adminEmailInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

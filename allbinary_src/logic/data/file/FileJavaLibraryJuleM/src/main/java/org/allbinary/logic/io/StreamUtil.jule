@@ -19,11 +19,11 @@ let mut StreamUtil__sinit: i64 = i64(0)
 let mut StreamUtil__sv_instance: i64 = i64(0)
 fn StreamUtil__sget_instance(): i64 {
     StreamUtil__clinit()
-    return StreamUtil__sv_instance
+    return jr_rd(StreamUtil__sv_instance)
 }
 fn StreamUtil__sset_instance(v: i64): i64 {
     StreamUtil__clinit()
-    StreamUtil__sv_instance = v
+    StreamUtil__sv_instance = jr_rcswap(v, StreamUtil__sv_instance)
     return v
 }
 fn StreamUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn StreamUtil__clinit(): i64 {
     }
     StreamUtil__sinit = 1
     Object__clinit()
-    StreamUtil__sv_instance = StreamUtil__new_0()
+    StreamUtil__sv_instance = jr_rcswap(StreamUtil__new_0(), StreamUtil__sv_instance)
     return 0
 }
 fn StreamUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn StreamUtil__initFields(this: i64): i64 {
     return 0
 }
 fn StreamUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     StreamUtil__clinit()
-        return StreamUtil__sget_instance()
+        return jr_fret(StreamUtil__sget_instance())
 }
 fn StreamUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn StreamUtil__new_0(): i64 {
     return this
 }
 fn StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA(this: i64, p_inputStream: i64, p_outputStream: i64, p_buffer: i64): i64 {
+    jr_fenter(0)
     mut l_inputStream := i64(p_inputStream)
     _ = l_inputStream
     mut l_outputStream := i64(p_outputStream)
@@ -88,11 +90,12 @@ fn StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA(this: i64, p_input
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_outputStream
+        return jr_fret(l_outputStream)
 }
 fn StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA(this: i64, p_inputStream: i64, p_outputStream2: i64, p_byteArray: i64): i64 {
+    jr_fenter(0)
     mut l_inputStream := i64(p_inputStream)
     _ = l_inputStream
     mut l_outputStream2 := i64(p_outputStream2)
@@ -114,10 +117,10 @@ if (jexc != 0) {
     {
             jm_close_1__hO__xByteArrayOutputStream(this, l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
     }
-return jret_N69414
+return jr_fret(jret_N69414)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -137,18 +140,19 @@ _ = jsave_N69329
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(this, l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
     jexc = jsave_N69329
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StreamUtil__m_close_1__pO__xCloseable(this: i64, p_closeable: i64): i64 {
+    jr_fenterP(0)
     mut l_closeable := i64(p_closeable)
     _ = l_closeable
         for {
@@ -158,7 +162,7 @@ fn StreamUtil__m_close_1__pO__xCloseable(this: i64, p_closeable: i64): i64 {
     break
     }
             }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -167,17 +171,17 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(StreamUtil__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_CLOSE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

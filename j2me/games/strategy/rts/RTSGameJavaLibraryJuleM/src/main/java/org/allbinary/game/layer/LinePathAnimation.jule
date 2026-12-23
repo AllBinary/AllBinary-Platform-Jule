@@ -18,11 +18,11 @@ let mut LinePathAnimation__sinit: i64 = i64(0)
 let mut LinePathAnimation__sv_instance: i64 = i64(0)
 fn LinePathAnimation__sget_instance(): i64 {
     LinePathAnimation__clinit()
-    return LinePathAnimation__sv_instance
+    return jr_rd(LinePathAnimation__sv_instance)
 }
 fn LinePathAnimation__sset_instance(v: i64): i64 {
     LinePathAnimation__clinit()
-    LinePathAnimation__sv_instance = v
+    LinePathAnimation__sv_instance = jr_rcswap(v, LinePathAnimation__sv_instance)
     return v
 }
 fn LinePathAnimation__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LinePathAnimation__clinit(): i64 {
     }
     LinePathAnimation__sinit = 1
     Object__clinit()
-    LinePathAnimation__sv_instance = LinePathAnimation__new_0()
+    LinePathAnimation__sv_instance = jr_rcswap(LinePathAnimation__new_0(), LinePathAnimation__sv_instance)
     return 0
 }
 fn LinePathAnimation__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn LinePathAnimation__new_0(): i64 {
     return this
 }
 fn LinePathAnimation__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LinePathAnimation__clinit()
-        return LinePathAnimation__sget_instance()
+        return jr_fret(LinePathAnimation__sget_instance())
 }
 fn LinePathAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer(this: i64, p_graphics: i64, p_point: i64, p_nextPoint: i64, p_tiledLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_point := i64(p_point)
@@ -69,8 +71,8 @@ fn LinePathAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer(this: i64,
     _ = l_tiledLayer
         jm_drawLine_4__hIIII(l_graphics, jm_getX_0(l_nextPoint), jm_getY_0(l_nextPoint), jm_getX_0(l_point), jm_getY_0(l_point))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

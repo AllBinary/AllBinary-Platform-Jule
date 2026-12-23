@@ -19,11 +19,11 @@ let mut BasicTopViewGeographicMapStrings__sinit: i64 = i64(0)
 let mut BasicTopViewGeographicMapStrings__sv_instance: i64 = i64(0)
 fn BasicTopViewGeographicMapStrings__sget_instance(): i64 {
     BasicTopViewGeographicMapStrings__clinit()
-    return BasicTopViewGeographicMapStrings__sv_instance
+    return jr_rd(BasicTopViewGeographicMapStrings__sv_instance)
 }
 fn BasicTopViewGeographicMapStrings__sset_instance(v: i64): i64 {
     BasicTopViewGeographicMapStrings__clinit()
-    BasicTopViewGeographicMapStrings__sv_instance = v
+    BasicTopViewGeographicMapStrings__sv_instance = jr_rcswap(v, BasicTopViewGeographicMapStrings__sv_instance)
     return v
 }
 fn BasicTopViewGeographicMapStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicTopViewGeographicMapStrings__clinit(): i64 {
     }
     BasicTopViewGeographicMapStrings__sinit = 1
     Object__clinit()
-    BasicTopViewGeographicMapStrings__sv_instance = BasicTopViewGeographicMapStrings__new_0()
+    BasicTopViewGeographicMapStrings__sv_instance = jr_rcswap(BasicTopViewGeographicMapStrings__new_0(), BasicTopViewGeographicMapStrings__sv_instance)
     return 0
 }
 fn BasicTopViewGeographicMapStrings__initFields(this: i64): i64 {
@@ -88,7 +88,8 @@ fn BasicTopViewGeographicMapStrings__new_0(): i64 {
     return this
 }
 fn BasicTopViewGeographicMapStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicTopViewGeographicMapStrings__clinit()
-        return BasicTopViewGeographicMapStrings__sget_instance()
+        return jr_fret(BasicTopViewGeographicMapStrings__sget_instance())
 }
 

@@ -15,6 +15,7 @@
 
 // jclass AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation
 // jfield AllBinaryHTMLImageRotationAnimation imageRotationUtil imageModifierUtil originalImage twoImages canvasSurfaceArray imageToShow bufferedImageIndex alphaProcessor
+// jprim AllBinaryHTMLImageRotationAnimation bufferedImageIndex
 let mut AllBinaryHTMLImageRotationAnimation__sinit: i64 = i64(0)
 fn AllBinaryHTMLImageRotationAnimation__clinit(): i64 {
     if (AllBinaryHTMLImageRotationAnimation__sinit != 0) {
@@ -94,6 +95,7 @@ fn AllBinaryHTMLImageRotationAnimation__new_5(p_originalImage: i64, p_image: i64
     return this
 }
 fn AllBinaryHTMLImageRotationAnimation__m_getCanvasSurface_1__pO__xImage(this: i64, p_image: i64): i64 {
+    jr_fenter(0)
     mut l_image := i64(p_image)
     _ = l_image
         mut l_htmlImage := i64(l_image)
@@ -101,20 +103,21 @@ fn AllBinaryHTMLImageRotationAnimation__m_getCanvasSurface_1__pO__xImage(this: i
         mut l_canvasImage := i64(jm_getImage_0(l_htmlImage))
         _ = l_canvasImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_canvasSurface := i64(jm_getCanvasSurface_1__hO__xCanvasImage(l_htmlImage, l_canvasImage))
         _ = l_canvasSurface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_translate_2__hII(l_canvasSurface, jidiv(jm_getWidth_0(AllBinaryHTMLImageRotationAnimation__uget_originalImage(this)), 2), jidiv(jm_getHeight_0(AllBinaryHTMLImageRotationAnimation__uget_originalImage(this)), 2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_canvasSurface
+        return jr_fret(l_canvasSurface)
 }
 fn AllBinaryHTMLImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor(this: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
         mut l_changed := i64(0)
@@ -123,21 +126,22 @@ fn AllBinaryHTMLImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor(this
             l_changed = 1
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ImageBaseRotationAnimation__m_setBasicColorP_1__hO__xBasicColor(this, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(l_changed) {
             jm_updateImage_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryHTMLImageRotationAnimation__m_setAlpha_1__pI(this: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_alpha := i64(p_alpha)
     _ = l_alpha
         mut l_changed := i64(0)
@@ -146,95 +150,100 @@ fn AllBinaryHTMLImageRotationAnimation__m_setAlpha_1__pI(this: i64, p_alpha: i64
             l_changed = 1
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ImageBaseRotationAnimation__m_setAlpha_1__hI(this, l_alpha)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(l_changed) {
             AllBinaryHTMLImageRotationAnimation__uset_alphaProcessor(this, AlphaProcessor__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_updateImage_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryHTMLImageRotationAnimation__m_nextRotation_0(this: i64): i64 {
+    jr_fenterP(0)
         ImageBaseRotationAnimation__m_nextRotation_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_updateImage_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryHTMLImageRotationAnimation__m_previousRotation_0(this: i64): i64 {
+    jr_fenterP(0)
         ImageBaseRotationAnimation__m_previousRotation_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_updateImage_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryHTMLImageRotationAnimation__m_updateImage_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_canvasSurface := i64(jr_aget(AllBinaryHTMLImageRotationAnimation__uget_canvasSurfaceArray(this), AllBinaryHTMLImageRotationAnimation__uget_bufferedImageIndex(this)))
         _ = l_canvasSurface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_save_0(l_canvasSurface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_rotateImageCanvasSurfaceClear_4__hOOOI(AllBinaryHTMLImageRotationAnimation__uget_imageRotationUtil(this), AllBinaryHTMLImageRotationAnimation__uget_originalImage(this), jr_aget(AllBinaryHTMLImageRotationAnimation__uget_twoImages(this), AllBinaryHTMLImageRotationAnimation__uget_bufferedImageIndex(this)), l_canvasSurface, ji(jm_getAngle_0(AllBinaryHTMLImageRotationAnimation__uget_angleInfo(this)) + 90))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setAlpha_4__hOOOI(AllBinaryHTMLImageRotationAnimation__uget_alphaProcessor(this), AllBinaryHTMLImageRotationAnimation__uget_imageModifierUtil(this), AllBinaryHTMLImageRotationAnimation__uget_originalImage(this), jr_aget(AllBinaryHTMLImageRotationAnimation__uget_twoImages(this), AllBinaryHTMLImageRotationAnimation__uget_bufferedImageIndex(this)), AllBinaryHTMLImageRotationAnimation__uget_alphaP(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawImage_3__hOOO(AllBinaryHTMLImageRotationAnimation__uget_imageRotationUtil(this), AllBinaryHTMLImageRotationAnimation__uget_originalImage(this), AllBinaryHTMLImageRotationAnimation__uget_imageToShow(this), l_canvasSurface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_restore_0(l_canvasSurface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_swap_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryHTMLImageRotationAnimation__m_setFrame_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenterP(0)
     mut l_index := i64(p_index)
     _ = l_index
         ImageBaseRotationAnimation__m_setFrame_1__hI(this, l_index)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_updateImage_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryHTMLImageRotationAnimation__m_swap_0(this: i64): i64 {
+    jr_fenterP(0)
         AllBinaryHTMLImageRotationAnimation__uset_imageToShow(this, jr_aget(AllBinaryHTMLImageRotationAnimation__uget_twoImages(this), AllBinaryHTMLImageRotationAnimation__uget_bufferedImageIndex(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(AllBinaryHTMLImageRotationAnimation__uget_bufferedImageIndex(this) == 0)) {
             AllBinaryHTMLImageRotationAnimation__uset_bufferedImageIndex(this, 1)
@@ -242,11 +251,12 @@ fn AllBinaryHTMLImageRotationAnimation__m_swap_0(this: i64): i64 {
             AllBinaryHTMLImageRotationAnimation__uset_bufferedImageIndex(this, 0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AllBinaryHTMLImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_x := i64(p_x)
@@ -255,8 +265,8 @@ fn AllBinaryHTMLImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int(thi
     _ = l_y
         jm_drawImage_4__hOIII(l_graphics, AllBinaryHTMLImageRotationAnimation__uget_imageToShow(this), l_x, l_y, AllBinaryHTMLImageRotationAnimation__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

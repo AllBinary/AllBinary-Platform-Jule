@@ -19,11 +19,11 @@ let mut LevelLayersFinder__sinit: i64 = i64(0)
 let mut LevelLayersFinder__sv_instance: i64 = i64(0)
 fn LevelLayersFinder__sget_instance(): i64 {
     LevelLayersFinder__clinit()
-    return LevelLayersFinder__sv_instance
+    return jr_rd(LevelLayersFinder__sv_instance)
 }
 fn LevelLayersFinder__sset_instance(v: i64): i64 {
     LevelLayersFinder__clinit()
-    LevelLayersFinder__sv_instance = v
+    LevelLayersFinder__sv_instance = jr_rcswap(v, LevelLayersFinder__sv_instance)
     return v
 }
 fn LevelLayersFinder__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LevelLayersFinder__clinit(): i64 {
     }
     LevelLayersFinder__sinit = 1
     Object__clinit()
-    LevelLayersFinder__sv_instance = LevelLayersFinder__new_0()
+    LevelLayersFinder__sv_instance = jr_rcswap(LevelLayersFinder__new_0(), LevelLayersFinder__sv_instance)
     return 0
 }
 fn LevelLayersFinder__initFields(this: i64): i64 {
@@ -60,26 +60,28 @@ fn LevelLayersFinder__new_0(): i64 {
     return this
 }
 fn LevelLayersFinder__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LevelLayersFinder__clinit()
-        return LevelLayersFinder__sget_instance()
+        return jr_fret(LevelLayersFinder__sget_instance())
 }
 fn LevelLayersFinder__m_get_1__pO__xABHashtable(this: i64, p_hashtable: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
         mut l_smallIntegerSingletonFactory := i64(SmallIntegerSingletonFactory__s_getInstance_0())
         _ = l_smallIntegerSingletonFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_list := i64(BasicArrayListD__new_0())
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_enumeration := i64(jm_keys_0(l_hashtable))
         _ = l_enumeration
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_layerHashtableCanBeNull := i64(0)
         _ = l_layerHashtableCanBeNull
@@ -111,8 +113,8 @@ fn LevelLayersFinder__m_get_1__pO__xABHashtable(this: i64, p_hashtable: i64): i6
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 

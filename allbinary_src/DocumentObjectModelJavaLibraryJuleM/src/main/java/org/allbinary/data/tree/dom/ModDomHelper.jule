@@ -45,6 +45,7 @@ fn ModDomHelper__new_0(): i64 {
     return this
 }
 fn ModDomHelper__s_createTextNode_3__pOSS(p_document: i64, p_name: i64, p_text: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -55,44 +56,48 @@ fn ModDomHelper__s_createTextNode_3__pOSS(p_document: i64, p_name: i64, p_text: 
         mut l_newValueNode := i64(jm_createElement_1__hS(l_document, l_name))
         _ = l_newValueNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_newValueTextNode := i64(jm_createTextNode_1__hS(l_document, l_text))
         _ = l_newValueTextNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_newValueNode, l_newValueTextNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newValueNode
+        return jr_fret(l_newValueNode)
 }
 fn ModDomHelper__s_createValueNode_2__pOS(p_document: i64, p_text: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
     mut l_text := i64(p_text)
     _ = l_text
-        return ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_VALUE(), l_text)
+        return jr_fret(ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_VALUE(), l_text))
 }
 fn ModDomHelper__s_createNameNode_2__pOS(p_document: i64, p_text: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
     mut l_text := i64(p_text)
     _ = l_text
-        return ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_NAME(), l_text)
+        return jr_fret(ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_NAME(), l_text))
 }
 fn ModDomHelper__s_createIndexNode_2__pOI(p_document: i64, p_index: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
     mut l_index := i64(p_index)
     _ = l_index
-        return ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_INDEX(), jm_toString_0(Integer__new_1(l_index)))
+        return jr_fret(ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_INDEX(), jm_toString_0(Integer__new_1(l_index))))
 }
 fn ModDomHelper__s_createNameValueNodes_4__pOSSS(p_document: i64, p_elementName: i64, p_nameText: i64, p_valueText: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -105,19 +110,20 @@ fn ModDomHelper__s_createNameValueNodes_4__pOSSS(p_document: i64, p_elementName:
         mut l_newNode := i64(jm_createElement_1__hS(l_document, l_elementName))
         _ = l_newNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_newNode, ModDomHelper__s_createNameNode_2__hOS__xDocument_String(l_document, l_nameText))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_newNode, ModDomHelper__s_createValueNode_2__hOS__xDocument_String(l_document, l_valueText))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newNode
+        return jr_fret(l_newNode)
 }
 fn ModDomHelper__s_createNameValueNodes_3__pOSS(p_document: i64, p_elementNameAndNameText: i64, p_valueText: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -128,11 +134,12 @@ fn ModDomHelper__s_createNameValueNodes_3__pOSS(p_document: i64, p_elementNameAn
         mut l_newNode := i64(ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String(l_document, l_elementNameAndNameText, l_elementNameAndNameText, l_valueText))
         _ = l_newNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newNode
+        return jr_fret(l_newNode)
 }
 fn ModDomHelper__s_createNameValueIndexNodes_4__pOSIS(p_document: i64, p_elementNameAndNameText: i64, p_index: i64, p_valueText: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -145,15 +152,16 @@ fn ModDomHelper__s_createNameValueIndexNodes_4__pOSIS(p_document: i64, p_element
         mut l_newNode := i64(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, l_elementNameAndNameText, l_valueText))
         _ = l_newNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_newNode, ModDomHelper__s_createIndexNode_2__hOI__xDocument_int(l_document, l_index))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newNode
+        return jr_fret(l_newNode)
 }
 fn ModDomHelper__s_createNameValueNodes_3__pOSO(p_document: i64, p_rootNode: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -164,11 +172,12 @@ fn ModDomHelper__s_createNameValueNodes_3__pOSO(p_document: i64, p_rootNode: i64
         mut l_node := i64(jm_createElement_1__hS(l_document, l_rootNode))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ModDomHelper__s_createNameValueNodes_3__hOOO__xDocument_Node_HashMap(l_document, l_node, l_hashMap)
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOOO__xDocument_Node_HashMap(l_document, l_node, l_hashMap))
 }
 fn ModDomHelper__s_createNameValueNodes_3__pOOO(p_document: i64, p_node: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -179,17 +188,17 @@ fn ModDomHelper__s_createNameValueNodes_3__pOOO(p_document: i64, p_node: i64, p_
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_keySet := i64(jm_keySet_0(l_hashMap))
         _ = l_keySet
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_keyArray := i64(jm_toArray_0(l_keySet))
         _ = l_keyArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_keyArray))
         _ = l_size
@@ -249,11 +258,12 @@ _ = jfirst_N71785
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn ModDomHelper__s_createNameValueNodes_4__pOSSO(p_document: i64, p_rootNodeName: i64, p_duplicateNodeName: i64, p_valueVector: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -266,17 +276,17 @@ fn ModDomHelper__s_createNameValueNodes_4__pOSSO(p_document: i64, p_rootNodeName
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_node := i64(jm_createElement_1__hS(l_document, l_rootNodeName))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_valueVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_i := i64(0)
@@ -303,11 +313,12 @@ _ = jfirst_N72788
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn ModDomHelper__s_createNameValueIndexNodes_4__pOSSO(p_document: i64, p_rootNodeName: i64, p_duplicateNodeName: i64, p_valueVector: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -320,17 +331,17 @@ fn ModDomHelper__s_createNameValueIndexNodes_4__pOSSO(p_document: i64, p_rootNod
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_node := i64(jm_createElement_1__hS(l_document, l_rootNodeName))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_valueVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -357,11 +368,12 @@ _ = jfirst_N73293
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn ModDomHelper__s_createNodeWithValueNodes_3__pOSO(p_document: i64, p_rootNode: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -372,11 +384,12 @@ fn ModDomHelper__s_createNodeWithValueNodes_3__pOSO(p_document: i64, p_rootNode:
         mut l_node := i64(jm_createElement_1__hS(l_document, l_rootNode))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ModDomHelper__s_createNodeWithValueNodes_3__hOOO__xDocument_Node_HashMap(l_document, l_node, l_hashMap)
+        return jr_fret(ModDomHelper__s_createNodeWithValueNodes_3__hOOO__xDocument_Node_HashMap(l_document, l_node, l_hashMap))
 }
 fn ModDomHelper__s_createNodeWithValueNodes_3__pOOO(p_document: i64, p_node: i64, p_hashMap: i64): i64 {
+    jr_fenter(0)
     ModDomHelper__clinit()
     mut l_document := i64(p_document)
     _ = l_document
@@ -387,17 +400,17 @@ fn ModDomHelper__s_createNodeWithValueNodes_3__pOOO(p_document: i64, p_node: i64
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_keySet := i64(jm_keySet_0(l_hashMap))
         _ = l_keySet
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_keyArray := i64(jm_toArray_0(l_keySet))
         _ = l_keyArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_keyArray))
         _ = l_size
@@ -436,8 +449,8 @@ _ = jfirst_N74046
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

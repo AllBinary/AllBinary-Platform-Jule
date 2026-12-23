@@ -53,28 +53,30 @@ fn BaseCircularPool__new_0(): i64 {
     return this
 }
 fn BaseCircularPool__m_getNextInstance_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_anyType := i64(jr_aget(BaseCircularPool__uget_OBJECT_ARRAY(this), jm_getIndex_0(BaseCircularPool__uget_circularIndexUtil(this))))
         _ = l_anyType
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_next_0(BaseCircularPool__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_anyType
+        return jr_fret(l_anyType)
 }
 fn BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface(this: i64, p_allBinaryObjectFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryObjectFactoryInterface := i64(p_allBinaryObjectFactoryInterface)
     _ = l_allBinaryObjectFactoryInterface
         jm_setIndex_1__hI(BaseCircularPool__uget_circularIndexUtil(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_getSize_0(BaseCircularPool__uget_circularIndexUtil(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -96,13 +98,14 @@ _ = jfirst_N66715
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BaseCircularPool__m_getInstance_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
-        return jr_aget(BaseCircularPool__uget_OBJECT_ARRAY(this), l_index)
+        return jr_fret(jr_aget(BaseCircularPool__uget_OBJECT_ARRAY(this), l_index))
 }
 

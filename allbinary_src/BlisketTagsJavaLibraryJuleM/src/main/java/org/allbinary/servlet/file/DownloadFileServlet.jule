@@ -15,6 +15,7 @@
 
 // jclass DownloadFileServlet extends HttpServlet
 // jfield DownloadFileServlet logUtil commonStrings DOWNLOAD DEFAULT_BUFFER_SIZE
+// jprim DownloadFileServlet DEFAULT_BUFFER_SIZE
 let mut DownloadFileServlet__sinit: i64 = i64(0)
 fn DownloadFileServlet__clinit(): i64 {
     if (DownloadFileServlet__sinit != 0) {
@@ -61,6 +62,7 @@ fn DownloadFileServlet__new_0(): i64 {
     return this
 }
 fn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse(this: i64, p_request: i64, p_response: i64): i64 {
+    jr_fenterP(1)
     mut l_request := i64(p_request)
     _ = l_request
     mut l_response := i64(p_response)
@@ -82,20 +84,20 @@ fn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServlet
                 if (jexc != 0) {
     break
     }
-                mut jret_N73990 := i64(0)
-_ = jret_N73990
+                mut jret_N73991 := i64(0)
+_ = jret_N73991
     {
             jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
     }
-return jret_N73990
+return jr_fretP(jret_N73991)
             }
             mut l_beginIndex := i64(jm_indexOf_1__hS(l_requestPath, DownloadFileServlet__uget_DOWNLOAD(this)))
             _ = l_beginIndex
@@ -128,20 +130,20 @@ return jret_N73990
                 if (jexc != 0) {
     break
     }
-                mut jret_N74404 := i64(0)
-_ = jret_N74404
+                mut jret_N74405 := i64(0)
+_ = jret_N74405
     {
             jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
     }
-return jret_N74404
+return jr_fretP(jret_N74405)
             }
             if (jexc != 0) {
     break
@@ -186,7 +188,7 @@ return jret_N74404
                     if (jexc != 0) {
     break
     }
-                    mut l_stringBuffer := i64(StringMaker__new_0())
+                    mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                     _ = l_stringBuffer
                     if (jexc != 0) {
     break
@@ -207,7 +209,7 @@ return jret_N74404
                     if (jexc != 0) {
     break
     }
-                    jm_get_3__hOUA(StreamUtil__s_getInstance_0(), l_inputStream, jm_getOutputStream_0(l_response), jr_newArray(16348))
+                    jm_get_3__hOUA(StreamUtil__s_getInstance_0(), l_inputStream, jm_getOutputStream_0(l_response), jr_newArrayP(16348))
                     if (jexc != 0) {
     break
     }
@@ -253,50 +255,53 @@ _ = l_e
             }
         }
         {
-            mut jsave_N73727 := i64(jexc)
-_ = jsave_N73727
+            mut jsave_N73728 := i64(jexc)
+_ = jsave_N73728
             jexc = 0
             jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) {
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N73727
+    jexc = jsave_N73728
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownloadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse(this: i64, p_request: i64, p_response: i64): i64 {
+    jr_fenterP(0)
     mut l_request := i64(p_request)
     _ = l_request
     mut l_response := i64(p_response)
     _ = l_response
         jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this, l_request, l_response)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownloadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse(this: i64, p_request: i64, p_response: i64): i64 {
+    jr_fenterP(0)
     mut l_request := i64(p_request)
     _ = l_request
     mut l_response := i64(p_response)
     _ = l_response
         jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this, l_request, l_response)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn DownloadFileServlet__m_getServletInfo_0(this: i64): i64 {
-        return jr_str("Serves Up Cloud Files")
+    jr_fenter(0)
+        return jr_fret(jr_str("Serves Up Cloud Files"))
 }
 

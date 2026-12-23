@@ -19,21 +19,21 @@ let mut ShippingMethodsFactory__sinit: i64 = i64(0)
 let mut ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING: i64 = i64(0)
 fn ShippingMethodsFactory__sget_SHIPPINGMETHODSFILEPATHSTRING(): i64 {
     ShippingMethodsFactory__clinit()
-    return ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING
+    return jr_rd(ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING)
 }
 fn ShippingMethodsFactory__sset_SHIPPINGMETHODSFILEPATHSTRING(v: i64): i64 {
     ShippingMethodsFactory__clinit()
-    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING = v
+    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING = jr_rcswap(v, ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING)
     return v
 }
 let mut ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME: i64 = i64(0)
 fn ShippingMethodsFactory__sget_SHIPPINGMETHODSFILENAME(): i64 {
     ShippingMethodsFactory__clinit()
-    return ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME
+    return jr_rd(ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME)
 }
 fn ShippingMethodsFactory__sset_SHIPPINGMETHODSFILENAME(v: i64): i64 {
     ShippingMethodsFactory__clinit()
-    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME = v
+    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME = jr_rcswap(v, ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME)
     return v
 }
 fn ShippingMethodsFactory__clinit(): i64 {
@@ -76,7 +76,7 @@ fn ShippingMethodsFactory__clinit(): i64 {
         if (jexc != 0) {
     return 0
     }
-    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME = jr_str("shippingMethods.xml")
+    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME = jr_rcswap(jr_str("shippingMethods.xml"), ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME)
     return 0
 }
 fn ShippingMethodsFactory__initFields(this: i64): i64 {
@@ -243,9 +243,11 @@ fn ShippingMethodsFactory__new_2(p_abeClientInformation: i64, p_storeFrontInterf
     return this
 }
 fn ShippingMethodsFactory__m_getInstance_0(this: i64): i64 {
-        return ShippingMethodsFactory__uget_shippingVector(this)
+    jr_fenter(0)
+        return jr_fret(ShippingMethodsFactory__uget_shippingVector(this))
 }
 fn ShippingMethodsFactory__m_getDefaultInstance_0(this: i64): i64 {
-        return ShippingMethodsFactory__uget_defaultShippingMethodInterface(this)
+    jr_fenter(0)
+        return jr_fret(ShippingMethodsFactory__uget_defaultShippingMethodInterface(this))
 }
 

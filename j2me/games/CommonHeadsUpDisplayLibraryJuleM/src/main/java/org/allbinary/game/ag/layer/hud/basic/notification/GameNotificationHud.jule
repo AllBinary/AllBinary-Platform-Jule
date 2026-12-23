@@ -19,11 +19,11 @@ let mut GameNotificationHud__sinit: i64 = i64(0)
 let mut GameNotificationHud__sv_NULL_GAME_NOTIFICATION: i64 = i64(0)
 fn GameNotificationHud__sget_NULL_GAME_NOTIFICATION(): i64 {
     GameNotificationHud__clinit()
-    return GameNotificationHud__sv_NULL_GAME_NOTIFICATION
+    return jr_rd(GameNotificationHud__sv_NULL_GAME_NOTIFICATION)
 }
 fn GameNotificationHud__sset_NULL_GAME_NOTIFICATION(v: i64): i64 {
     GameNotificationHud__clinit()
-    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = v
+    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = jr_rcswap(v, GameNotificationHud__sv_NULL_GAME_NOTIFICATION)
     return v
 }
 fn GameNotificationHud__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GameNotificationHud__clinit(): i64 {
     }
     GameNotificationHud__sinit = 1
     BasicHud__clinit()
-    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = GameNotificationHud__new_4(jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0()), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0()), 0, jgetf_RED(BasicColorFactory__s_getInstance_0()))
+    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = jr_rcswap(GameNotificationHud__new_4(jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0()), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0()), 0, jgetf_RED(BasicColorFactory__s_getInstance_0())), GameNotificationHud__sv_NULL_GAME_NOTIFICATION)
     return 0
 }
 fn GameNotificationHud__initFields(this: i64): i64 {
@@ -73,34 +73,37 @@ fn GameNotificationHud__new_4(p_location: i64, p_direction: i64, p_bufferZone: i
     return this
 }
 fn GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent(this: i64, p_gameNotificationEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_gameNotificationEvent := i64(p_gameNotificationEvent)
     _ = l_gameNotificationEvent
         if jr_test(jb(GameNotificationHud__uget_lastGameNotificationEvent(this) != l_gameNotificationEvent)) {
             GameNotificationHud__uset_lastGameNotificationEvent(this, l_gameNotificationEvent)
             jm_putF_3__hSOS(GameNotificationHud__uget_logUtil(this), jm_getString_0(l_gameNotificationEvent), this, GameNotificationHud__uget_METHOD_NAME(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_4__hSUUU(this, jm_getString_0(l_gameNotificationEvent), jm_getSeconds_0(l_gameNotificationEvent), jm_getBasicColorP_0(l_gameNotificationEvent), jm_getPermanent_0(l_gameNotificationEvent))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean(this: i64, p_string: i64, p_seconds: i64, p_basicColor: i64, p_permanent: i64): i64 {
+    jr_fenterP(0)
     mut l_string := i64(p_string)
     _ = l_string
     mut l_seconds := i64(p_seconds)
@@ -109,17 +112,20 @@ fn GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean(this:
     _ = l_basicColor
     mut l_permanent := i64(p_permanent)
     _ = l_permanent
-    return 0
+    return jr_fretP(0)
 }
 fn GameNotificationHud__m_processTick_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn GameNotificationHud__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
-    return 0
+    return jr_fretP(0)
 }
 fn GameNotificationHud__m_clear_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

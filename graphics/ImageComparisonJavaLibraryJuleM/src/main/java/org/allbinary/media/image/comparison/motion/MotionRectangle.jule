@@ -56,33 +56,38 @@ fn MotionRectangle__new_1(p_rectangle: i64): i64 {
     return this
 }
 fn MotionRectangle__m_getRectangle_0(this: i64): i64 {
-        return MotionRectangle__uget_rectangle(this)
+    jr_fenter(0)
+        return jr_fret(MotionRectangle__uget_rectangle(this))
 }
 fn MotionRectangle__m_setRectangle_1__pO__xRectangle(this: i64, p_rectangle: i64): i64 {
+    jr_fenterP(0)
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
         MotionRectangle__uset_rectangle(this, l_rectangle)
-    return 0
+    return jr_fretP(0)
 }
 fn MotionRectangle__m_getPixelDeltaVector_0(this: i64): i64 {
-        return MotionRectangle__uget_pixelDeltaVector(this)
+    jr_fenter(0)
+        return jr_fret(MotionRectangle__uget_pixelDeltaVector(this))
 }
 fn MotionRectangle__m_setPixelDeltaVector_1__pO__xBasicArrayList(this: i64, p_pixelDeltaVector: i64): i64 {
+    jr_fenterP(0)
     mut l_pixelDeltaVector := i64(p_pixelDeltaVector)
     _ = l_pixelDeltaVector
         MotionRectangle__uset_pixelDeltaVector(this, l_pixelDeltaVector)
-    return 0
+    return jr_fretP(0)
 }
 fn MotionRectangle__m_clone_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_motionRectangle := i64(MotionRectangle__new_1(jm_clone_0(jm_getRectangle_0(this))))
         _ = l_motionRectangle
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setPixelDeltaVector_1__hO__xBasicArrayList(l_motionRectangle, jm_clone_0(jm_getPixelDeltaVector_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_motionRectangle
+        return jr_fret(l_motionRectangle)
 }
 

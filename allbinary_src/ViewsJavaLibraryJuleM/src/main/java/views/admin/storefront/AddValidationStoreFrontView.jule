@@ -65,6 +65,7 @@ fn AddValidationStoreFrontView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn AddValidationStoreFrontView__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_valid := i64(Boolean__s_valueOf_1__hZ(1))
             _ = l_valid
@@ -98,7 +99,7 @@ fn AddValidationStoreFrontView__m_isValid_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_valid
+            return jr_fret(l_valid)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -107,42 +108,44 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AddValidationStoreFrontView__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(AddValidationStoreFrontView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddValidationStoreFrontView__m_getStoreViewsPath_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn AddValidationStoreFrontView__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -174,12 +177,12 @@ fn AddValidationStoreFrontView__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut jret_N75632 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N75632
+            mut jret_N75638 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N75638
 if (jexc != 0) {
     break
     }
-return jret_N75632
+return jr_fret(jret_N75638)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -188,31 +191,35 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(AddValidationStoreFrontView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddValidationStoreFrontView__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn AddValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn AddValidationStoreFrontView__m_view_0(this: i64): i64 {
-        return jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0(), this)
+    jr_fenter(0)
+        return jr_fret(jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0(), this))
 }
 fn AddValidationStoreFrontView__m_getTransformInfoInterface_0(this: i64): i64 {
-        return HttpContextView__m_getTransformInfoInterface_0(this)
+    jr_fenter(0)
+        return jr_fret(HttpContextView__m_getTransformInfoInterface_0(this))
 }
 

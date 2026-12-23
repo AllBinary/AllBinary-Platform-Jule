@@ -147,87 +147,93 @@ fn BasicWorkFlow__new_1(p_hashMap: i64): i64 {
     return this
 }
 fn BasicWorkFlow__m_getName_0(this: i64): i64 {
-        return BasicWorkFlow__uget_workFlowName(this)
+    jr_fenter(0)
+        return jr_fret(BasicWorkFlow__uget_workFlowName(this))
 }
 fn BasicWorkFlow__m_getStoreName_0(this: i64): i64 {
-        return BasicWorkFlow__uget_storeName(this)
+    jr_fenter(0)
+        return jr_fret(BasicWorkFlow__uget_storeName(this))
 }
 fn BasicWorkFlow__m_getKey_0(this: i64): i64 {
-        return jm_getName_0(this)
+    jr_fenter(0)
+        return jr_fret(jm_getName_0(this))
 }
 fn BasicWorkFlow__m_toVector_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_values := i64(BasicArrayListD__new_0())
         _ = l_values
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, BasicWorkFlow__uget_workFlowName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, BasicWorkFlow__uget_storeName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, XmlDocumentHelper__s_toString_1__hO(BasicWorkFlow__uget_workFlowDoc(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_calendar := i64(Calendar__s_getInstance_0())
         _ = l_calendar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_time := i64(jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))))
         _ = l_time
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_values
+        return jr_fret(l_values)
 }
 fn BasicWorkFlow__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_NAME(WorkFlowData__s_getInstance_0()), BasicWorkFlow__uget_workFlowName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), BasicWorkFlow__uget_storeName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()), XmlDocumentHelper__s_toString_1__hO(BasicWorkFlow__uget_workFlowDoc(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_calendar := i64(Calendar__s_getInstance_0())
         _ = l_calendar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_time := i64(jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))))
         _ = l_time
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn BasicWorkFlow__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         for {
@@ -285,7 +291,7 @@ _ = jfirst_N77546
             if (jexc != 0) {
     break
     }
-            return l_node
+            return jr_fret(l_node)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -294,27 +300,28 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings(this)), this, jr_str("toXmlNode()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicWorkFlow__m_toXmlDoc_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N78075 := i64(BasicWorkFlow__uget_workFlowDoc(this))
 _ = jret_N78075
 if (jexc != 0) {
     break
     }
-return jret_N78075
+return jr_fret(jret_N78075)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -323,20 +330,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings(this)), this, jr_str("toXmlDoc()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicWorkFlow__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_returnBoolean := i64(Boolean__s_valueOf_1__hZ(1))
             _ = l_returnBoolean
@@ -352,7 +360,7 @@ fn BasicWorkFlow__m_isValid_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_returnBoolean
+            return jr_fret(l_returnBoolean)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -361,22 +369,23 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(BasicWorkFlow__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicWorkFlow__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -390,12 +399,12 @@ fn BasicWorkFlow__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut jret_N78724 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N78724
+            mut jret_N78727 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N78727
 if (jexc != 0) {
     break
     }
-return jret_N78724
+return jr_fret(jret_N78727)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -404,25 +413,27 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Getting Validation Info")
+            return jr_fret(jr_str("Error Getting Validation Info"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicWorkFlow__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn BasicWorkFlow__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 

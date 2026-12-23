@@ -19,11 +19,11 @@ let mut NullServiceReferenceFactory__sinit: i64 = i64(0)
 let mut NullServiceReferenceFactory__sv_instance: i64 = i64(0)
 fn NullServiceReferenceFactory__sget_instance(): i64 {
     NullServiceReferenceFactory__clinit()
-    return NullServiceReferenceFactory__sv_instance
+    return jr_rd(NullServiceReferenceFactory__sv_instance)
 }
 fn NullServiceReferenceFactory__sset_instance(v: i64): i64 {
     NullServiceReferenceFactory__clinit()
-    NullServiceReferenceFactory__sv_instance = v
+    NullServiceReferenceFactory__sv_instance = jr_rcswap(v, NullServiceReferenceFactory__sv_instance)
     return v
 }
 fn NullServiceReferenceFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn NullServiceReferenceFactory__clinit(): i64 {
     }
     NullServiceReferenceFactory__sinit = 1
     Object__clinit()
-    NullServiceReferenceFactory__sv_instance = NullServiceReferenceFactory__new_0()
+    NullServiceReferenceFactory__sv_instance = jr_rcswap(NullServiceReferenceFactory__new_0(), NullServiceReferenceFactory__sv_instance)
     return 0
 }
 fn NullServiceReferenceFactory__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn NullServiceReferenceFactory__new_0(): i64 {
     return this
 }
 fn NullServiceReferenceFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullServiceReferenceFactory__clinit()
-        return NullServiceReferenceFactory__sget_instance()
+        return jr_fret(NullServiceReferenceFactory__sget_instance())
 }
 

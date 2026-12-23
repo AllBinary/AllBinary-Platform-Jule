@@ -19,11 +19,11 @@ let mut LayerCaptionResources__sinit: i64 = i64(0)
 let mut LayerCaptionResources__sv_instance: i64 = i64(0)
 fn LayerCaptionResources__sget_instance(): i64 {
     LayerCaptionResources__clinit()
-    return LayerCaptionResources__sv_instance
+    return jr_rd(LayerCaptionResources__sv_instance)
 }
 fn LayerCaptionResources__sset_instance(v: i64): i64 {
     LayerCaptionResources__clinit()
-    LayerCaptionResources__sv_instance = v
+    LayerCaptionResources__sv_instance = jr_rcswap(v, LayerCaptionResources__sv_instance)
     return v
 }
 fn LayerCaptionResources__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LayerCaptionResources__clinit(): i64 {
     }
     LayerCaptionResources__sinit = 1
     Object__clinit()
-    LayerCaptionResources__sv_instance = LayerCaptionResources__new_0()
+    LayerCaptionResources__sv_instance = jr_rcswap(LayerCaptionResources__new_0(), LayerCaptionResources__sv_instance)
     return 0
 }
 fn LayerCaptionResources__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn LayerCaptionResources__initFields(this: i64): i64 {
     return 0
 }
 fn LayerCaptionResources__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LayerCaptionResources__clinit()
-        return LayerCaptionResources__sget_instance()
+        return jr_fret(LayerCaptionResources__sget_instance())
 }
 fn LayerCaptionResources__init_0(this: i64): i64 {
     Object__init_0(this)

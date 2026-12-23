@@ -19,11 +19,11 @@ let mut CommonSeps__sinit: i64 = i64(0)
 let mut CommonSeps__sv_instance: i64 = i64(0)
 fn CommonSeps__sget_instance(): i64 {
     CommonSeps__clinit()
-    return CommonSeps__sv_instance
+    return jr_rd(CommonSeps__sv_instance)
 }
 fn CommonSeps__sset_instance(v: i64): i64 {
     CommonSeps__clinit()
-    CommonSeps__sv_instance = v
+    CommonSeps__sv_instance = jr_rcswap(v, CommonSeps__sv_instance)
     return v
 }
 fn CommonSeps__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CommonSeps__clinit(): i64 {
     }
     CommonSeps__sinit = 1
     Object__clinit()
-    CommonSeps__sv_instance = CommonSeps__new_0()
+    CommonSeps__sv_instance = jr_rcswap(CommonSeps__new_0(), CommonSeps__sv_instance)
     return 0
 }
 fn CommonSeps__initFields(this: i64): i64 {
@@ -160,7 +160,8 @@ fn CommonSeps__new_0(): i64 {
     return this
 }
 fn CommonSeps__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CommonSeps__clinit()
-        return CommonSeps__sget_instance()
+        return jr_fret(CommonSeps__sget_instance())
 }
 

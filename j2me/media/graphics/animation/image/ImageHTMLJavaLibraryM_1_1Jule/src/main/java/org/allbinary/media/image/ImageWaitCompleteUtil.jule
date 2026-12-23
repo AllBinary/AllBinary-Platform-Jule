@@ -58,35 +58,38 @@ fn ImageWaitCompleteUtil__new_0(): i64 {
     return this
 }
 fn ImageWaitCompleteUtil__m_waitForImage_2__pOS__xImage_String(this: i64, p_image: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_name := i64(p_name)
     _ = l_name
         jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_waitForATime_3__hOSO(this, l_image, l_name, ImageWaitCompleteUtil__uget_timeDelayHelper(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageWaitCompleteUtil__m_handleTimeout_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         if jr_test(jm_isTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper(this))) {
             jthrow(Exception__new_1(jr_concat(jr_str("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), l_name)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageWaitCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper(this: i64, p_image: i64, p_name: i64, p_timeDelayHelper: i64): i64 {
+    jr_fenterP(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_name := i64(p_name)
@@ -98,7 +101,7 @@ fn ImageWaitCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper(
         mut l_playnCoreImage := i64(jm_getImage_0(l_playnImage))
         _ = l_playnCoreImage
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for jr_test(jb(jt(jnot(jm_isReady_0(l_playnCoreImage))) || jt(jb(jladd(jm_width_0(l_playnCoreImage), jm_height_0(l_playnCoreImage)) <= 0)))) {
             if jr_test(jm_isTimeTNT_0(l_timeDelayHelper)) {
@@ -112,39 +115,40 @@ fn ImageWaitCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper(
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_isReady_0(l_image))) {
             jm_init_1__hU(l_image, jm_getImage_0(l_image))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageWaitCompleteUtil__m_waitForAll_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_allTimeDelayHelper(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_hashtable := i64(jm_getHashtableP_0(GameFeatureImageCacheFactory__s_getInstance_0()))
         _ = l_hashtable
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_objectArray := i64(jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable))
         _ = l_objectArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_objectArray))
         _ = l_size
-        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Image Total: "), jr_strOfLong(l_size)), this, jr_str("waitForAll"))
+        PreLogUtil__s_put_3__hSOS(jr_concatF(jr_str("Image Total: "), jr_strOfLong(l_size), 0, 1), this, jr_str("waitForAll"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -166,8 +170,8 @@ _ = jfirst_N74071
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

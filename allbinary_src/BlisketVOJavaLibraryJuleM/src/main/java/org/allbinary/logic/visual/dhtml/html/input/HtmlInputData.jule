@@ -19,11 +19,11 @@ let mut HtmlInputData__sinit: i64 = i64(0)
 let mut HtmlInputData__sv_instance: i64 = i64(0)
 fn HtmlInputData__sget_instance(): i64 {
     HtmlInputData__clinit()
-    return HtmlInputData__sv_instance
+    return jr_rd(HtmlInputData__sv_instance)
 }
 fn HtmlInputData__sset_instance(v: i64): i64 {
     HtmlInputData__clinit()
-    HtmlInputData__sv_instance = v
+    HtmlInputData__sv_instance = jr_rcswap(v, HtmlInputData__sv_instance)
     return v
 }
 fn HtmlInputData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HtmlInputData__clinit(): i64 {
     }
     HtmlInputData__sinit = 1
     Object__clinit()
-    HtmlInputData__sv_instance = HtmlInputData__new_0()
+    HtmlInputData__sv_instance = jr_rcswap(HtmlInputData__new_0(), HtmlInputData__sv_instance)
     return 0
 }
 fn HtmlInputData__initFields(this: i64): i64 {
@@ -92,7 +92,8 @@ fn HtmlInputData__new_0(): i64 {
     return this
 }
 fn HtmlInputData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HtmlInputData__clinit()
-        return HtmlInputData__sget_instance()
+        return jr_fret(HtmlInputData__sget_instance())
 }
 

@@ -19,11 +19,11 @@ let mut InventorySearchProductUtil__sinit: i64 = i64(0)
 let mut InventorySearchProductUtil__sv_instance: i64 = i64(0)
 fn InventorySearchProductUtil__sget_instance(): i64 {
     InventorySearchProductUtil__clinit()
-    return InventorySearchProductUtil__sv_instance
+    return jr_rd(InventorySearchProductUtil__sv_instance)
 }
 fn InventorySearchProductUtil__sset_instance(v: i64): i64 {
     InventorySearchProductUtil__clinit()
-    InventorySearchProductUtil__sv_instance = v
+    InventorySearchProductUtil__sv_instance = jr_rcswap(v, InventorySearchProductUtil__sv_instance)
     return v
 }
 fn InventorySearchProductUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InventorySearchProductUtil__clinit(): i64 {
     }
     InventorySearchProductUtil__sinit = 1
     Object__clinit()
-    InventorySearchProductUtil__sv_instance = InventorySearchProductUtil__new_0()
+    InventorySearchProductUtil__sv_instance = jr_rcswap(InventorySearchProductUtil__new_0(), InventorySearchProductUtil__sv_instance)
     return 0
 }
 fn InventorySearchProductUtil__initFields(this: i64): i64 {
@@ -68,10 +68,12 @@ fn InventorySearchProductUtil__new_0(): i64 {
     return this
 }
 fn InventorySearchProductUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InventorySearchProductUtil__clinit()
-        return InventorySearchProductUtil__sget_instance()
+        return jr_fret(InventorySearchProductUtil__sget_instance())
 }
 fn InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterface_SearchRequest_String(this: i64, p_abeClientInformation: i64, p_searchRequest: i64, p_product: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_searchRequest := i64(p_searchRequest)
@@ -109,14 +111,14 @@ fn InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterf
                 if (jexc != 0) {
     break
     }
-                return l_outputStr
+                return jr_fret(l_outputStr)
             } else {
                 mut jret_N75985 := i64(InventorySearchProductUtil__uget_ITEM_NOT_FOUND(this))
 _ = jret_N75985
 if (jexc != 0) {
     break
     }
-return jret_N75985
+return jr_fret(jret_N75985)
             }
             break
         }
@@ -127,20 +129,20 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(InventorySearchProductUtil__uget_logUtil(this), jgetf_FAILURE(InventorySearchProductUtil__uget_commonStrings(this)), this, jr_str("getProduct"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jr_str("Failed to getProduct")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

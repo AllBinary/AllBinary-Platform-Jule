@@ -19,11 +19,11 @@ let mut KeyValueFactory__sinit: i64 = i64(0)
 let mut KeyValueFactory__sv_instance: i64 = i64(0)
 fn KeyValueFactory__sget_instance(): i64 {
     KeyValueFactory__clinit()
-    return KeyValueFactory__sv_instance
+    return jr_rd(KeyValueFactory__sv_instance)
 }
 fn KeyValueFactory__sset_instance(v: i64): i64 {
     KeyValueFactory__clinit()
-    KeyValueFactory__sv_instance = v
+    KeyValueFactory__sv_instance = jr_rcswap(v, KeyValueFactory__sv_instance)
     return v
 }
 fn KeyValueFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn KeyValueFactory__clinit(): i64 {
     }
     KeyValueFactory__sinit = 1
     Object__clinit()
-    KeyValueFactory__sv_instance = KeyValueFactory__new_0()
+    KeyValueFactory__sv_instance = jr_rcswap(KeyValueFactory__new_0(), KeyValueFactory__sv_instance)
     return 0
 }
 fn KeyValueFactory__initFields(this: i64): i64 {
@@ -60,18 +60,20 @@ fn KeyValueFactory__new_0(): i64 {
     return this
 }
 fn KeyValueFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     KeyValueFactory__clinit()
-        return KeyValueFactory__sget_instance()
+        return jr_fret(KeyValueFactory__sget_instance())
 }
 fn KeyValueFactory__m_get_1__pS(this: i64, p_key: i64): i64 {
+    jr_fenter(0)
     mut l_key := i64(p_key)
     _ = l_key
         if jr_test(jnot(jm_containsKey_1__hO__xAny(KeyValueFactory__uget_MAP(this), l_key))) {
-            return l_key
+            return jr_fret(l_key)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_1__hO__xAny(KeyValueFactory__uget_MAP(this), l_key)
+        return jr_fret(jm_get_1__hO__xAny(KeyValueFactory__uget_MAP(this), l_key))
 }
 

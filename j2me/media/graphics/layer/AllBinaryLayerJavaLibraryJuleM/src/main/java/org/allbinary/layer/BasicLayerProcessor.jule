@@ -19,11 +19,11 @@ let mut BasicLayerProcessor__sinit: i64 = i64(0)
 let mut BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR: i64 = i64(0)
 fn BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR(): i64 {
     BasicLayerProcessor__clinit()
-    return BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR
+    return jr_rd(BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR)
 }
 fn BasicLayerProcessor__sset_NULL_LAYER_PROCESSOR(v: i64): i64 {
     BasicLayerProcessor__clinit()
-    BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = v
+    BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = jr_rcswap(v, BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR)
     return v
 }
 fn BasicLayerProcessor__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicLayerProcessor__clinit(): i64 {
     }
     BasicLayerProcessor__sinit = 1
     Object__clinit()
-    BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = BasicLayerProcessor__new_0()
+    BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = jr_rcswap(BasicLayerProcessor__new_0(), BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR)
     return 0
 }
 fn BasicLayerProcessor__initFields(this: i64): i64 {
@@ -65,29 +65,32 @@ fn BasicLayerProcessor__new_0(): i64 {
     return this
 }
 fn BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer(this: i64, p_layerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterface := i64(p_layerInterface)
     _ = l_layerInterface
         if jr_test(jnot(jm_contains_1__hO__xAllBinaryLayer(BasicLayerProcessor__uget_list(this), l_layerInterface))) {
             jm_add_1__hO__xAllBinaryLayer(BasicLayerProcessor__uget_list(this), l_layerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicLayerProcessor__m_getList_0(this: i64): i64 {
-        return BasicLayerProcessor__uget_list(this)
+    jr_fenter(0)
+        return jr_fret(BasicLayerProcessor__uget_list(this))
 }
 

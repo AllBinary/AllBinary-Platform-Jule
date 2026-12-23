@@ -19,21 +19,21 @@ let mut NullInputRobot__sinit: i64 = i64(0)
 let mut NullInputRobot__sv_LIBRARY_NAME: i64 = i64(0)
 fn NullInputRobot__sget_LIBRARY_NAME(): i64 {
     NullInputRobot__clinit()
-    return NullInputRobot__sv_LIBRARY_NAME
+    return jr_rd(NullInputRobot__sv_LIBRARY_NAME)
 }
 fn NullInputRobot__sset_LIBRARY_NAME(v: i64): i64 {
     NullInputRobot__clinit()
-    NullInputRobot__sv_LIBRARY_NAME = v
+    NullInputRobot__sv_LIBRARY_NAME = jr_rcswap(v, NullInputRobot__sv_LIBRARY_NAME)
     return v
 }
 let mut NullInputRobot__sv_NAME: i64 = i64(0)
 fn NullInputRobot__sget_NAME(): i64 {
     NullInputRobot__clinit()
-    return NullInputRobot__sv_NAME
+    return jr_rd(NullInputRobot__sv_NAME)
 }
 fn NullInputRobot__sset_NAME(v: i64): i64 {
     NullInputRobot__clinit()
-    NullInputRobot__sv_NAME = v
+    NullInputRobot__sv_NAME = jr_rcswap(v, NullInputRobot__sv_NAME)
     return v
 }
 fn NullInputRobot__clinit(): i64 {
@@ -42,8 +42,8 @@ fn NullInputRobot__clinit(): i64 {
     }
     NullInputRobot__sinit = 1
     AbstractInputRobot__clinit()
-    NullInputRobot__sv_LIBRARY_NAME = jr_str("null")
-    NullInputRobot__sv_NAME = jr_str("NULL")
+    NullInputRobot__sv_LIBRARY_NAME = jr_rcswap(jr_str("null"), NullInputRobot__sv_LIBRARY_NAME)
+    NullInputRobot__sv_NAME = jr_rcswap(jr_str("NULL"), NullInputRobot__sv_NAME)
     return 0
 }
 fn NullInputRobot__initFields(this: i64): i64 {
@@ -72,124 +72,145 @@ fn NullInputRobot__new_0(): i64 {
     return this
 }
 fn NullInputRobot__m_getName_0(this: i64): i64 {
-        return NullInputRobot__sget_NAME()
+    jr_fenter(0)
+        return jr_fret(NullInputRobot__sget_NAME())
 }
 fn NullInputRobot__m_getHelpSet_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn NullInputRobot__m_getMousePoint_0(this: i64): i64 {
-        return PointFactory__s_getInstance_2__hII(0, 0)
+    jr_fenter(0)
+        return jr_fret(PointFactory__s_getInstance_2__hII(0, 0))
 }
 fn NullInputRobot__m_keyPress_1__pO__xInteger(this: i64, p_keycode: i64): i64 {
+    jr_fenterP(0)
     mut l_keycode := i64(p_keycode)
     _ = l_keycode
         jm_putF_3__hSOS(NullInputRobot__uget_logUtil(this), jr_concat(jr_str("KeyCode: "), jr_strOf(l_keycode)), this, jr_str("keyPress"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_keyRelease_1__pO__xInteger(this: i64, p_keycode: i64): i64 {
+    jr_fenterP(0)
     mut l_keycode := i64(p_keycode)
     _ = l_keycode
         jm_putF_3__hSOS(NullInputRobot__uget_logUtil(this), jr_concat(jr_str("KeyCode: "), jr_strOf(l_keycode)), this, jr_str("keyRelease"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_mouseMove_2__pOO__xInteger_Integer(this: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        jm_putF_3__hSOS(NullInputRobot__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("X: "), jr_strOf(l_x)), jr_str(" Y: ")), jr_strOf(l_y)), this, jr_str("mouseMove"))
+        jm_putF_3__hSOS(NullInputRobot__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("X: "), jr_strOf(l_x)), jr_str(" Y: "), 1, 0), jr_strOf(l_y), 1, 0), this, jr_str("mouseMove"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_mousePress_1__pO__xInteger(this: i64, p_buttons: i64): i64 {
+    jr_fenterP(0)
     mut l_buttons := i64(p_buttons)
     _ = l_buttons
         jm_putF_3__hSOS(NullInputRobot__uget_logUtil(this), jr_concat(jr_str("Buttons: "), jr_strOf(l_buttons)), this, jr_str("mousePress"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_mouseRelease_1__pO__xInteger(this: i64, p_buttons: i64): i64 {
+    jr_fenterP(0)
     mut l_buttons := i64(p_buttons)
     _ = l_buttons
         jm_putF_3__hSOS(NullInputRobot__uget_logUtil(this), jr_concat(jr_str("Buttons: "), jr_strOf(l_buttons)), this, jr_str("mouseRelease"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_createScreenCapture_1__pO__xRectangle(this: i64, p_screenRect: i64): i64 {
+    jr_fenter(0)
     mut l_screenRect := i64(p_screenRect)
     _ = l_screenRect
-        return 0
+        return jr_fret(0)
 }
 fn NullInputRobot__m_delay_1__pO__xInteger(this: i64, p_ms: i64): i64 {
+    jr_fenterP(0)
     mut l_ms := i64(p_ms)
     _ = l_ms
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_getAutoDelay_0(this: i64): i64 {
-        return Integer__s_valueOf_1__hI((-1))
+    jr_fenter(0)
+        return jr_fret(Integer__s_valueOf_1__hI((-1)))
 }
 fn NullInputRobot__m_getPixelColor_2__pOO__xInteger_Integer(this: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-        return 0
+        return jr_fret(0)
 }
 fn NullInputRobot__m_isAutoWaitForIdle_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn NullInputRobot__m_mouseWheel_1__pO__xInteger(this: i64, p_wheelAmt: i64): i64 {
+    jr_fenterP(0)
     mut l_wheelAmt := i64(p_wheelAmt)
     _ = l_wheelAmt
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_setAutoDelay_1__pO__xInteger(this: i64, p_ms: i64): i64 {
+    jr_fenterP(0)
     mut l_ms := i64(p_ms)
     _ = l_ms
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_setAutoWaitForIdle_1__pZ(this: i64, p_isOn: i64): i64 {
+    jr_fenterP(0)
     mut l_isOn := i64(p_isOn)
     _ = l_isOn
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_toString_0(this: i64): i64 {
-        return jr_str("DirectXWindowsInputRobot")
+    jr_fenter(0)
+        return jr_fret(jr_str("DirectXWindowsInputRobot"))
 }
 fn NullInputRobot__m_waitForIdle_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_mouseMove_1__pO__xPoint(this: i64, p_point: i64): i64 {
+    jr_fenterP(0)
     mut l_point := i64(p_point)
     _ = l_point
         AbstractInputRobot__m_mouseMove_1__hO__xPoint(this, l_point)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_mouseMoveToTarget_1__pO__xRectangle(this: i64, p_rectangle: i64): i64 {
+    jr_fenterP(0)
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
         AbstractInputRobot__m_mouseMoveToTarget_1__hO__xRectangle(this, l_rectangle)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NullInputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer(this: i64, p_rectangle: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
     mut l_x := i64(p_x)
@@ -198,8 +219,8 @@ fn NullInputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer(this:
     _ = l_y
         AbstractInputRobot__m_mouseMoveToTarget_3__hOOO__xRectangle_Integer_Integer(this, l_rectangle, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -19,11 +19,11 @@ let mut WorkFlowData__sinit: i64 = i64(0)
 let mut WorkFlowData__sv_instance: i64 = i64(0)
 fn WorkFlowData__sget_instance(): i64 {
     WorkFlowData__clinit()
-    return WorkFlowData__sv_instance
+    return jr_rd(WorkFlowData__sv_instance)
 }
 fn WorkFlowData__sset_instance(v: i64): i64 {
     WorkFlowData__clinit()
-    WorkFlowData__sv_instance = v
+    WorkFlowData__sv_instance = jr_rcswap(v, WorkFlowData__sv_instance)
     return v
 }
 fn WorkFlowData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn WorkFlowData__clinit(): i64 {
     }
     WorkFlowData__sinit = 1
     Object__clinit()
-    WorkFlowData__sv_instance = WorkFlowData__new_0()
+    WorkFlowData__sv_instance = jr_rcswap(WorkFlowData__new_0(), WorkFlowData__sv_instance)
     return 0
 }
 fn WorkFlowData__initFields(this: i64): i64 {
@@ -55,8 +55,9 @@ fn WorkFlowData__initFields(this: i64): i64 {
     return 0
 }
 fn WorkFlowData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     WorkFlowData__clinit()
-        return WorkFlowData__sget_instance()
+        return jr_fret(WorkFlowData__sget_instance())
 }
 fn WorkFlowData__init_0(this: i64): i64 {
     Object__init_0(this)

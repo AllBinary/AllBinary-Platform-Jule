@@ -19,11 +19,11 @@ let mut CollidableNeverCollideBehaviorFactory__sinit: i64 = i64(0)
 let mut CollidableNeverCollideBehaviorFactory__sv_instanceC: i64 = i64(0)
 fn CollidableNeverCollideBehaviorFactory__sget_instanceC(): i64 {
     CollidableNeverCollideBehaviorFactory__clinit()
-    return CollidableNeverCollideBehaviorFactory__sv_instanceC
+    return jr_rd(CollidableNeverCollideBehaviorFactory__sv_instanceC)
 }
 fn CollidableNeverCollideBehaviorFactory__sset_instanceC(v: i64): i64 {
     CollidableNeverCollideBehaviorFactory__clinit()
-    CollidableNeverCollideBehaviorFactory__sv_instanceC = v
+    CollidableNeverCollideBehaviorFactory__sv_instanceC = jr_rcswap(v, CollidableNeverCollideBehaviorFactory__sv_instanceC)
     return v
 }
 fn CollidableNeverCollideBehaviorFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CollidableNeverCollideBehaviorFactory__clinit(): i64 {
     }
     CollidableNeverCollideBehaviorFactory__sinit = 1
     CollidableBaseBehaviorFactory__clinit()
-    CollidableNeverCollideBehaviorFactory__sv_instanceC = CollidableNeverCollideBehaviorFactory__new_0()
+    CollidableNeverCollideBehaviorFactory__sv_instanceC = jr_rcswap(CollidableNeverCollideBehaviorFactory__new_0(), CollidableNeverCollideBehaviorFactory__sv_instanceC)
     return 0
 }
 fn CollidableNeverCollideBehaviorFactory__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn CollidableNeverCollideBehaviorFactory__new_0(): i64 {
     return this
 }
 fn CollidableNeverCollideBehaviorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CollidableNeverCollideBehaviorFactory__clinit()
-        return CollidableNeverCollideBehaviorFactory__sget_instanceC()
+        return jr_fret(CollidableNeverCollideBehaviorFactory__sget_instanceC())
 }
 fn CollidableNeverCollideBehaviorFactory__m_createBehavior_0(this: i64): i64 {
-        return CollidableNeverCollideBehaviorFactory__uget_instance(this)
+    jr_fenter(0)
+        return jr_fret(CollidableNeverCollideBehaviorFactory__uget_instance(this))
 }
 

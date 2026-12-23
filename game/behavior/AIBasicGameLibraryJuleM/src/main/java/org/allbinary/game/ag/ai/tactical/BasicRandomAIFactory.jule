@@ -44,6 +44,7 @@ fn BasicRandomAIFactory__new_0(): i64 {
     return this
 }
 fn BasicRandomAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput(this: i64, p_hashtable: i64, p_ownerLayerInterface: i64, p_gameInput: i64): i64 {
+    jr_fenter(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
@@ -53,19 +54,19 @@ fn BasicRandomAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_Game
         mut l_visitor := i64(jm_get_1__hO__xAny(l_hashtable, BasicAI__sget_AI_VISITOR()))
         _ = l_visitor
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_visitor == 0)) {
             jthrow(Exception__new_1(jr_str("No Visitor Provided")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         mut l_inputProbability := i64(jm_get_1__hO__xAny(l_hashtable, InputProbability__sget_INPUT_PROBABILITY()))
         _ = l_inputProbability
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return BasicRandomAI__new_4(l_ownerLayerInterface, l_gameInput, l_inputProbability, l_visitor)
+        return jr_fret(BasicRandomAI__new_4(l_ownerLayerInterface, l_gameInput, l_inputProbability, l_visitor))
 }
 

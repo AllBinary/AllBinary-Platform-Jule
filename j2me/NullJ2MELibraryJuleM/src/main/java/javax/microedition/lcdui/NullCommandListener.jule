@@ -6,11 +6,11 @@ let mut NullCommandListener__sinit: i64 = i64(0)
 let mut NullCommandListener__sv_NULL_COMMAND_LISTENER: i64 = i64(0)
 fn NullCommandListener__sget_NULL_COMMAND_LISTENER(): i64 {
     NullCommandListener__clinit()
-    return NullCommandListener__sv_NULL_COMMAND_LISTENER
+    return jr_rd(NullCommandListener__sv_NULL_COMMAND_LISTENER)
 }
 fn NullCommandListener__sset_NULL_COMMAND_LISTENER(v: i64): i64 {
     NullCommandListener__clinit()
-    NullCommandListener__sv_NULL_COMMAND_LISTENER = v
+    NullCommandListener__sv_NULL_COMMAND_LISTENER = jr_rcswap(v, NullCommandListener__sv_NULL_COMMAND_LISTENER)
     return v
 }
 fn NullCommandListener__clinit(): i64 {
@@ -19,7 +19,7 @@ fn NullCommandListener__clinit(): i64 {
     }
     NullCommandListener__sinit = 1
     Object__clinit()
-    NullCommandListener__sv_NULL_COMMAND_LISTENER = NullCommandListener__new_0()
+    NullCommandListener__sv_NULL_COMMAND_LISTENER = jr_rcswap(NullCommandListener__new_0(), NullCommandListener__sv_NULL_COMMAND_LISTENER)
     return 0
 }
 fn NullCommandListener__initFields(this: i64): i64 {
@@ -43,10 +43,11 @@ fn NullCommandListener__new_0(): i64 {
     return this
 }
 fn NullCommandListener__m_commandAction_2__pOO__xCommand_Displayable(this: i64, p_c: i64, p_d: i64): i64 {
+    jr_fenterP(0)
     mut l_c := i64(p_c)
     _ = l_c
     mut l_d := i64(p_d)
     _ = l_d
-    return 0
+    return jr_fretP(0)
 }
 

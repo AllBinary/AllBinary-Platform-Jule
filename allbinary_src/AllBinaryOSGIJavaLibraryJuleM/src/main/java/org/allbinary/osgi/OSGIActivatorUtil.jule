@@ -45,6 +45,7 @@ fn OSGIActivatorUtil__new_0(): i64 {
     return this
 }
 fn OSGIActivatorUtil__s_registerAsService_3__pOOS(p_bundleContext: i64, p_anyType: i64, p_serviceName: i64): i64 {
+    jr_fenterP(0)
     OSGIActivatorUtil__clinit()
     mut l_bundleContext := i64(p_bundleContext)
     _ = l_bundleContext
@@ -54,11 +55,12 @@ fn OSGIActivatorUtil__s_registerAsService_3__pOOS(p_bundleContext: i64, p_anyTyp
     _ = l_serviceName
         OSGIActivatorUtil__s_registerAsService_4__hOOSU(l_bundleContext, l_anyType, l_serviceName, jm_createHashtable_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OSGIActivatorUtil__s_registerAsService_4__pOOSO(p_bundleContext: i64, p_anyType: i64, p_serviceName: i64, p_properties: i64): i64 {
+    jr_fenterP(0)
     OSGIActivatorUtil__clinit()
     mut l_bundleContext := i64(p_bundleContext)
     _ = l_bundleContext
@@ -71,26 +73,26 @@ fn OSGIActivatorUtil__s_registerAsService_4__pOOSO(p_bundleContext: i64, p_anyTy
         mut l_serviceRegistration := i64(jm_registerService_3__hSOO__xString_Any_ABHashtable(l_bundleContext, l_serviceName, l_anyType, l_properties))
         _ = l_serviceRegistration
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_serviceReference := i64(jm_getReference_0(l_serviceRegistration))
         _ = l_serviceReference
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         l_serviceReference = jm_getServiceReference_1__hS(l_bundleContext, l_serviceName)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_serviceReference == jgetf_NULL_SERVICE_REFERENCE(NullServiceReferenceFactory__s_getInstance_0()))) {
             jthrow(Exception__new_1(jr_str("No Such Service Reference")))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

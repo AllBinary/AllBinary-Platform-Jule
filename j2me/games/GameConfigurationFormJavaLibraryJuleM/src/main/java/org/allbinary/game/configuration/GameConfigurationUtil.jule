@@ -15,15 +15,16 @@
 
 // jclass GameConfigurationUtil extends Object
 // jfield GameConfigurationUtil logUtil commonStrings GAUGE_UPDATE FROM TO COMPETITION_VALUE
+// jprim GameConfigurationUtil COMPETITION_VALUE
 let mut GameConfigurationUtil__sinit: i64 = i64(0)
 let mut GameConfigurationUtil__sv_instance: i64 = i64(0)
 fn GameConfigurationUtil__sget_instance(): i64 {
     GameConfigurationUtil__clinit()
-    return GameConfigurationUtil__sv_instance
+    return jr_rd(GameConfigurationUtil__sv_instance)
 }
 fn GameConfigurationUtil__sset_instance(v: i64): i64 {
     GameConfigurationUtil__clinit()
-    GameConfigurationUtil__sv_instance = v
+    GameConfigurationUtil__sv_instance = jr_rcswap(v, GameConfigurationUtil__sv_instance)
     return v
 }
 fn GameConfigurationUtil__clinit(): i64 {
@@ -32,7 +33,7 @@ fn GameConfigurationUtil__clinit(): i64 {
     }
     GameConfigurationUtil__sinit = 1
     Object__clinit()
-    GameConfigurationUtil__sv_instance = GameConfigurationUtil__new_0()
+    GameConfigurationUtil__sv_instance = jr_rcswap(GameConfigurationUtil__new_0(), GameConfigurationUtil__sv_instance)
     return 0
 }
 fn GameConfigurationUtil__initFields(this: i64): i64 {
@@ -80,145 +81,150 @@ fn GameConfigurationUtil__new_0(): i64 {
     return this
 }
 fn GameConfigurationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameConfigurationUtil__clinit()
-        return GameConfigurationUtil__sget_instance()
+        return jr_fret(GameConfigurationUtil__sget_instance())
 }
 fn GameConfigurationUtil__m_change_2__pOO__xGameOptionsForm_GameConfigurationGauge(this: i64, p_gameOptionsForm: i64, p_gauge: i64): i64 {
+    jr_fenterP(0)
     mut l_gameOptionsForm := i64(p_gameOptionsForm)
     _ = l_gameOptionsForm
     mut l_gauge := i64(p_gauge)
     _ = l_gauge
         jm_update_1__hO__xGameConfigurationGauge(this, l_gauge)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameConfigurationSingleton := i64(GameConfigurationSingleton__s_getInstance_0())
         _ = l_gameConfigurationSingleton
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameConfiguration := i64(jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge)))
         _ = l_gameConfiguration
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_updateChallange_2__hOO__xGameOptionsForm_GameConfiguration(this, l_gameOptionsForm, l_gameConfiguration)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge(this: i64, p_gauge: i64): i64 {
+    jr_fenterP(1)
     mut l_gauge := i64(p_gauge)
     _ = l_gauge
         mut l_gameConfigurationSingleton := i64(GameConfigurationSingleton__s_getInstance_0())
         _ = l_gameConfigurationSingleton
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameConfiguration := i64(jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge)))
         _ = l_gameConfiguration
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_smallIntegerSingletonFactory := i64(SmallIntegerSingletonFactory__s_getInstance_0())
         _ = l_smallIntegerSingletonFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_value := i64(jm_getAt_1__hI(l_smallIntegerSingletonFactory, ji(jm_getValue_0(l_gauge) + jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
         _ = l_value
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_GAUGE_UPDATE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(l_gameConfiguration))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_FROM(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(l_gameConfiguration)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_TO(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(l_value))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_UPDATE(GameConfigurationUtil__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setValue_1__hO__xInteger(l_gameConfiguration, l_value)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge(this: i64, p_gauge: i64): i64 {
+    jr_fenterP(1)
     mut l_gauge := i64(p_gauge)
     _ = l_gauge
         mut l_gameConfigurationSingleton := i64(GameConfigurationSingleton__s_getInstance_0())
         _ = l_gameConfigurationSingleton
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameConfiguration := i64(jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge)))
         _ = l_gameConfiguration
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Gauge Default: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(l_gameConfiguration))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_TO(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("setDefault"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setValue_1__hI(l_gauge, ji(jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setValue_1__hU(l_gameConfiguration, jm_getDefaultValue_0(l_gameConfiguration))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration(this: i64, p_gameOptionsForm: i64, p_gameConfiguration: i64): i64 {
+    jr_fenterP(0)
     mut l_gameOptionsForm := i64(p_gameOptionsForm)
     _ = l_gameOptionsForm
     mut l_gameConfiguration := i64(p_gameConfiguration)
@@ -226,49 +232,49 @@ fn GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfigu
         mut l_gameConfigurationSingleton := i64(GameConfigurationSingleton__s_getInstance_0())
         _ = l_gameConfigurationSingleton
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameConfigurationCentral := i64(GameConfigurationCentral__s_getInstance_0())
         _ = l_gameConfigurationCentral
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_gameConfiguration == jgetf_CHALLENGE_LEVEL(l_gameConfigurationCentral))) {
             jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this), jgetf_START(GameConfigurationUtil__uget_commonStrings(this)), this, jr_str("updateChallange"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setValue_1__hU(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setValue_1__hU(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setValue_1__hU(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setValue_1__hU(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_size := i64(jm_size_0(l_gameOptionsForm))
             _ = l_size
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N81124 := true
-_ = jfirst_N81124
+                mut jfirst_N81130 := true
+_ = jfirst_N81130
                 for {
-                    if (!jfirst_N81124) {
+                    if (!jfirst_N81130) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N81124 = false
+                    jfirst_N81130 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -321,32 +327,34 @@ _ = jfirst_N81124
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameConfigurationUtil__m_updateCompetitionValue_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this), jgetf_START(GameConfigurationUtil__uget_commonStrings(this)), this, jr_str("updateCompetitionValue"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameConfigurationCentral := i64(GameConfigurationCentral__s_getInstance_0())
         _ = l_gameConfigurationCentral
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameConfigurationUtil__uset_COMPETITION_VALUE(this, ji(ji(ji(jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) + jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral)))) + jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral)))) + jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral)))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameConfigurationUtil__uset_COMPETITION_VALUE(this, (jishr(GameConfigurationUtil__uget_COMPETITION_VALUE(this), 2)))
-    return 0
+    return jr_fretP(0)
 }
 fn GameConfigurationUtil__m_getCompetitionValue_0(this: i64): i64 {
-        return GameConfigurationUtil__uget_COMPETITION_VALUE(this)
+    jr_fenterP(0)
+        return jr_fretP(GameConfigurationUtil__uget_COMPETITION_VALUE(this))
 }
 

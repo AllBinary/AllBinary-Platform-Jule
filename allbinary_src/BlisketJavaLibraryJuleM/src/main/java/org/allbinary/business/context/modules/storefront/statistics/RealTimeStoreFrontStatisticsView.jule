@@ -52,74 +52,75 @@ fn RealTimeStoreFrontStatisticsView__new_2(p_storeFrontStatisticsInterface: i64,
     return this
 }
 fn RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(4)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(jm_createElement_1__hS(l_document, jgetf_NAME(StoreFrontStatisticsData__s_getInstance_0())))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_storeFrontAdvertisementsStatisticsInterface := i64(jm_getAdvertisements_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface(this)))
         _ = l_storeFrontAdvertisementsStatisticsInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_storeFrontAdvertisementsStatisticsDomNodeInterface := i64(StoreFrontAdvertisementsStatisticsView__new_1(l_storeFrontAdvertisementsStatisticsInterface))
+        mut l_storeFrontAdvertisementsStatisticsDomNodeInterface := i64(jr_hold(2, StoreFrontAdvertisementsStatisticsView__new_1(l_storeFrontAdvertisementsStatisticsInterface)))
         _ = l_storeFrontAdvertisementsStatisticsDomNodeInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(l_storeFrontAdvertisementsStatisticsDomNodeInterface, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_storeFrontInventoryStatisticsInterface := i64(jm_getInventory_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface(this)))
         _ = l_storeFrontInventoryStatisticsInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_storeFrontInventoryStatisticsDomNodeInterface := i64(StoreFrontInventoryStatisticsView__new_1(l_storeFrontInventoryStatisticsInterface))
+        mut l_storeFrontInventoryStatisticsDomNodeInterface := i64(jr_hold(0, StoreFrontInventoryStatisticsView__new_1(l_storeFrontInventoryStatisticsInterface)))
         _ = l_storeFrontInventoryStatisticsDomNodeInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(l_storeFrontInventoryStatisticsDomNodeInterface, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_storeFrontOrdersHistoryStatisticsInterface := i64(jm_getOrders_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface(this)))
         _ = l_storeFrontOrdersHistoryStatisticsInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_storeFrontOrdersHistoryStatisticsDomNodeInterface := i64(StoreFrontOrdersHistoryStatisticsView__new_1(l_storeFrontOrdersHistoryStatisticsInterface))
+        mut l_storeFrontOrdersHistoryStatisticsDomNodeInterface := i64(jr_hold(3, StoreFrontOrdersHistoryStatisticsView__new_1(l_storeFrontOrdersHistoryStatisticsInterface)))
         _ = l_storeFrontOrdersHistoryStatisticsDomNodeInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(l_storeFrontOrdersHistoryStatisticsDomNodeInterface, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(RealTimeStoreFrontStatisticsView__uget_userRole(this) == jgetf_ADMINISTRATOR(UserRoleFactory__s_getInstance_0()))) {
             mut l_storeFrontUsersStatisticsInterface := i64(jm_getUsers_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface(this)))
             _ = l_storeFrontUsersStatisticsInterface
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            mut l_storeFrontUsersStatisticsDomNodeInterface := i64(StoreFrontUsersStatisticsView__new_1(l_storeFrontUsersStatisticsInterface))
+            mut l_storeFrontUsersStatisticsDomNodeInterface := i64(jr_hold(1, StoreFrontUsersStatisticsView__new_1(l_storeFrontUsersStatisticsInterface)))
             _ = l_storeFrontUsersStatisticsDomNodeInterface
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(l_storeFrontUsersStatisticsDomNodeInterface, l_document))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

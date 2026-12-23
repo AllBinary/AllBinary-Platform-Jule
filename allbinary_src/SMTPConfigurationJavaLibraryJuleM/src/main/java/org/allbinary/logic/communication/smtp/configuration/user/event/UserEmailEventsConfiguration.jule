@@ -82,43 +82,47 @@ fn UserEmailEventsConfiguration__new_1(p_hashMap: i64): i64 {
     return this
 }
 fn UserEmailEventsConfiguration__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         UserEmailEventsConfiguration__uset_emailEventHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(UserEmailEventsConfiguration__uget_logUtil(this), jgetf_CONSTRUCTOR(UserEmailEventsConfiguration__uget_commonStrings(this)), this, jr_str(" Constructor"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UserEmailEventsConfiguration__m_getEventConfigurationHashMap_0(this: i64): i64 {
-        return UserEmailEventsConfiguration__uget_emailEventHashMap(this)
+    jr_fenter(0)
+        return jr_fret(UserEmailEventsConfiguration__uget_emailEventHashMap(this))
 }
 fn UserEmailEventsConfiguration__m_addUserEmailEventConfiguration_1__pO__xUserEmailEventConfigurationInterface(this: i64, p_userEmailEventConfigurationInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_userEmailEventConfigurationInterface := i64(p_userEmailEventConfigurationInterface)
     _ = l_userEmailEventConfigurationInterface
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(UserEmailEventsConfiguration__uget_logUtil(this), jr_concat(jr_str("Adding: "), jm_log_0(l_userEmailEventConfigurationInterface)), this, jr_str("addUserEmailEventConfiguration"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSO__xString_UserEmailEventConfigurationInterface(UserEmailEventsConfiguration__uget_emailEventHashMap(this), jm_getName_0(l_userEmailEventConfigurationInterface), l_userEmailEventConfigurationInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UserEmailEventsConfiguration__m_getEventListener_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface(this: i64, p_abeClientInformation: i64, p_userEmailEventNameData: i64, p_userInterface: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_userEmailEventNameData := i64(p_userEmailEventNameData)
@@ -128,8 +132,8 @@ fn UserEmailEventsConfiguration__m_getEventListener_3__pOOO__xAbeClientInformati
         mut l_userEmailEventConfigurationInterface := i64(jm_get_1__hS(UserEmailEventsConfiguration__uget_emailEventHashMap(this), jm_toString_0(l_userEmailEventNameData)))
         _ = l_userEmailEventConfigurationInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return UserEmailEventListenerFactory__s_getInstance_3__hOOO__xAbeClientInformationInterface_UserEmailEventConfigurationInterface_UserInterface(l_abeClientInformation, l_userEmailEventConfigurationInterface, l_userInterface)
+        return jr_fret(UserEmailEventListenerFactory__s_getInstance_3__hOOO__xAbeClientInformationInterface_UserEmailEventConfigurationInterface_UserInterface(l_abeClientInformation, l_userEmailEventConfigurationInterface, l_userInterface))
 }
 

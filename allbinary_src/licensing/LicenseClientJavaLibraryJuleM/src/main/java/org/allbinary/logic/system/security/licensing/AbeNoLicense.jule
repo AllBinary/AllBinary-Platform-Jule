@@ -19,11 +19,11 @@ let mut AbeNoLicense__sinit: i64 = i64(0)
 let mut AbeNoLicense__sv_abeNoLicense: i64 = i64(0)
 fn AbeNoLicense__sget_abeNoLicense(): i64 {
     AbeNoLicense__clinit()
-    return AbeNoLicense__sv_abeNoLicense
+    return jr_rd(AbeNoLicense__sv_abeNoLicense)
 }
 fn AbeNoLicense__sset_abeNoLicense(v: i64): i64 {
     AbeNoLicense__clinit()
-    AbeNoLicense__sv_abeNoLicense = v
+    AbeNoLicense__sv_abeNoLicense = jr_rcswap(v, AbeNoLicense__sv_abeNoLicense)
     return v
 }
 fn AbeNoLicense__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AbeNoLicense__clinit(): i64 {
     }
     AbeNoLicense__sinit = 1
     Object__clinit()
-    AbeNoLicense__sv_abeNoLicense = AbeNoLicense__new_0()
+    AbeNoLicense__sv_abeNoLicense = jr_rcswap(AbeNoLicense__new_0(), AbeNoLicense__sv_abeNoLicense)
     return 0
 }
 fn AbeNoLicense__initFields(this: i64): i64 {
@@ -61,30 +61,38 @@ fn AbeNoLicense__new_0(): i64 {
     return this
 }
 fn AbeNoLicense__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AbeNoLicense__clinit()
-        return AbeNoLicense__sget_abeNoLicense()
+        return jr_fret(AbeNoLicense__sget_abeNoLicense())
 }
 fn AbeNoLicense__m_hasKey_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn AbeNoLicense__m_getKey_1__pS(this: i64, p_keyName: i64): i64 {
+    jr_fenter(0)
     mut l_keyName := i64(p_keyName)
     _ = l_keyName
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn AbeNoLicense__m_getLicenseId_0(this: i64): i64 {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn AbeNoLicense__m_getSpecial_0(this: i64): i64 {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn AbeNoLicense__m_getServers_0(this: i64): i64 {
-        return AbeNoLicense__uget_serverVector(this)
+    jr_fenter(0)
+        return jr_fret(AbeNoLicense__uget_serverVector(this))
 }
 fn AbeNoLicense__m_isValid_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn AbeNoLicense__m_getLicenseType_0(this: i64): i64 {
-        return jgetf_UNKNOWN(LicenseTypeFactory__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_UNKNOWN(LicenseTypeFactory__s_getInstance_0()))
 }
 

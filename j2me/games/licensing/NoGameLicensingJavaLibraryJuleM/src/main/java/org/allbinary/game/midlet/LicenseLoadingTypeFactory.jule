@@ -19,11 +19,11 @@ let mut LicenseLoadingTypeFactory__sinit: i64 = i64(0)
 let mut LicenseLoadingTypeFactory__sv_instance: i64 = i64(0)
 fn LicenseLoadingTypeFactory__sget_instance(): i64 {
     LicenseLoadingTypeFactory__clinit()
-    return LicenseLoadingTypeFactory__sv_instance
+    return jr_rd(LicenseLoadingTypeFactory__sv_instance)
 }
 fn LicenseLoadingTypeFactory__sset_instance(v: i64): i64 {
     LicenseLoadingTypeFactory__clinit()
-    LicenseLoadingTypeFactory__sv_instance = v
+    LicenseLoadingTypeFactory__sv_instance = jr_rcswap(v, LicenseLoadingTypeFactory__sv_instance)
     return v
 }
 fn LicenseLoadingTypeFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LicenseLoadingTypeFactory__clinit(): i64 {
     }
     LicenseLoadingTypeFactory__sinit = 1
     Object__clinit()
-    LicenseLoadingTypeFactory__sv_instance = LicenseLoadingTypeFactory__new_0()
+    LicenseLoadingTypeFactory__sv_instance = jr_rcswap(LicenseLoadingTypeFactory__new_0(), LicenseLoadingTypeFactory__sv_instance)
     return 0
 }
 fn LicenseLoadingTypeFactory__initFields(this: i64): i64 {
@@ -72,7 +72,8 @@ fn LicenseLoadingTypeFactory__new_0(): i64 {
     return this
 }
 fn LicenseLoadingTypeFactory__s_getIntance_0(): i64 {
+    jr_fenter(0)
     LicenseLoadingTypeFactory__clinit()
-        return LicenseLoadingTypeFactory__sget_instance()
+        return jr_fret(LicenseLoadingTypeFactory__sget_instance())
 }
 

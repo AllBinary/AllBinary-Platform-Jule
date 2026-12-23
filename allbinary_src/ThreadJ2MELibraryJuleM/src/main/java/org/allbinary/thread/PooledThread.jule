@@ -69,9 +69,10 @@ fn PooledThread__new_1(p_threadPool: i64): i64 {
     return this
 }
 fn PooledThread__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_threadStarted_0(PooledThread__uget_threadPool(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for jr_test(1) {
             mut l_task2 := i64(jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this)))
@@ -143,12 +144,12 @@ _ = l_e
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_threadStopped_0(PooledThread__uget_threadPool(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

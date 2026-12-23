@@ -18,11 +18,11 @@ let mut NullXmlRpcHandler__sinit: i64 = i64(0)
 let mut NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER: i64 = i64(0)
 fn NullXmlRpcHandler__sget_NULL_XML_RPC_HANDLER(): i64 {
     NullXmlRpcHandler__clinit()
-    return NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER
+    return jr_rd(NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER)
 }
 fn NullXmlRpcHandler__sset_NULL_XML_RPC_HANDLER(v: i64): i64 {
     NullXmlRpcHandler__clinit()
-    NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER = v
+    NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER = jr_rcswap(v, NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER)
     return v
 }
 fn NullXmlRpcHandler__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullXmlRpcHandler__clinit(): i64 {
     }
     NullXmlRpcHandler__sinit = 1
     Object__clinit()
-    NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER = NullXmlRpcHandler__new_0()
+    NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER = jr_rcswap(NullXmlRpcHandler__new_0(), NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER)
     return 0
 }
 fn NullXmlRpcHandler__initFields(this: i64): i64 {
@@ -55,10 +55,11 @@ fn NullXmlRpcHandler__new_0(): i64 {
     return this
 }
 fn NullXmlRpcHandler__m_execute_2__pSO__xString_BasicArrayList(this: i64, p_method: i64, p_params: i64): i64 {
+    jr_fenter(0)
     mut l_method := i64(p_method)
     _ = l_method
     mut l_params := i64(p_params)
     _ = l_params
-        return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+        return jr_fret(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
 }
 

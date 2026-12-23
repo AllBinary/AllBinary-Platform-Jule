@@ -19,11 +19,11 @@ let mut TransformInfoObjectConfigGeneratorFactory__sinit: i64 = i64(0)
 let mut TransformInfoObjectConfigGeneratorFactory__sv_instance: i64 = i64(0)
 fn TransformInfoObjectConfigGeneratorFactory__sget_instance(): i64 {
     TransformInfoObjectConfigGeneratorFactory__clinit()
-    return TransformInfoObjectConfigGeneratorFactory__sv_instance
+    return jr_rd(TransformInfoObjectConfigGeneratorFactory__sv_instance)
 }
 fn TransformInfoObjectConfigGeneratorFactory__sset_instance(v: i64): i64 {
     TransformInfoObjectConfigGeneratorFactory__clinit()
-    TransformInfoObjectConfigGeneratorFactory__sv_instance = v
+    TransformInfoObjectConfigGeneratorFactory__sv_instance = jr_rcswap(v, TransformInfoObjectConfigGeneratorFactory__sv_instance)
     return v
 }
 fn TransformInfoObjectConfigGeneratorFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TransformInfoObjectConfigGeneratorFactory__clinit(): i64 {
     }
     TransformInfoObjectConfigGeneratorFactory__sinit = 1
     Object__clinit()
-    TransformInfoObjectConfigGeneratorFactory__sv_instance = TransformInfoObjectConfigGeneratorFactory__new_0()
+    TransformInfoObjectConfigGeneratorFactory__sv_instance = jr_rcswap(TransformInfoObjectConfigGeneratorFactory__new_0(), TransformInfoObjectConfigGeneratorFactory__sv_instance)
     return 0
 }
 fn TransformInfoObjectConfigGeneratorFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn TransformInfoObjectConfigGeneratorFactory__initFields(this: i64): i64 {
     return 0
 }
 fn TransformInfoObjectConfigGeneratorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TransformInfoObjectConfigGeneratorFactory__clinit()
-        return TransformInfoObjectConfigGeneratorFactory__sget_instance()
+        return jr_fret(TransformInfoObjectConfigGeneratorFactory__sget_instance())
 }
 fn TransformInfoObjectConfigGeneratorFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,40 +66,41 @@ fn TransformInfoObjectConfigGeneratorFactory__new_0(): i64 {
     return this
 }
 fn TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface(this: i64, p_transformInfoInterface: i64): i64 {
+    jr_fenter(0)
     mut l_transformInfoInterface := i64(p_transformInfoInterface)
     _ = l_transformInfoInterface
         mut l_type := i64(jm_getOutputTypeName_0(jm_getObjectConfigInterface_0(l_transformInfoInterface)))
         _ = l_type
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_putF_3__hSOS(TransformInfoObjectConfigGeneratorFactory__uget_logUtil(this), jr_concat(jr_str("Generating Instance for type: "), l_type), this, jgetf_GET_INSTANCE(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jt(jb(jt(jb(l_type == 0)) || jt(jb(jm_compareTo_1__hS(l_type, jgetf_RESPONSE(InputOutputTypeData__s_getInstance_0())) == 0)))) || jt(jm_isChild_0(l_transformInfoInterface)))) {
-            return BasicGenerator__new_0()
+            return jr_fret(BasicGenerator__new_0())
         } else if jr_test(jb(jm_compareTo_1__hS(l_type, jgetf_FILE(InputOutputTypeData__s_getInstance_0())) == 0)) {
-            return StoreFileGenerator__new_1(l_transformInfoInterface)
+            return jr_fret(StoreFileGenerator__new_1(l_transformInfoInterface))
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("No Such TransformInfoObjectConfigGenerator Type")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

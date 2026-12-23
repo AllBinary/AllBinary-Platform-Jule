@@ -18,11 +18,11 @@ let mut AllBinaryMediaManagerShutdown__sinit: i64 = i64(0)
 let mut AllBinaryMediaManagerShutdown__sv_instance: i64 = i64(0)
 fn AllBinaryMediaManagerShutdown__sget_instance(): i64 {
     AllBinaryMediaManagerShutdown__clinit()
-    return AllBinaryMediaManagerShutdown__sv_instance
+    return jr_rd(AllBinaryMediaManagerShutdown__sv_instance)
 }
 fn AllBinaryMediaManagerShutdown__sset_instance(v: i64): i64 {
     AllBinaryMediaManagerShutdown__clinit()
-    AllBinaryMediaManagerShutdown__sv_instance = v
+    AllBinaryMediaManagerShutdown__sv_instance = jr_rcswap(v, AllBinaryMediaManagerShutdown__sv_instance)
     return v
 }
 fn AllBinaryMediaManagerShutdown__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AllBinaryMediaManagerShutdown__clinit(): i64 {
     }
     AllBinaryMediaManagerShutdown__sinit = 1
     Object__clinit()
-    AllBinaryMediaManagerShutdown__sv_instance = AllBinaryMediaManagerShutdown__new_0()
+    AllBinaryMediaManagerShutdown__sv_instance = jr_rcswap(AllBinaryMediaManagerShutdown__new_0(), AllBinaryMediaManagerShutdown__sv_instance)
     return 0
 }
 fn AllBinaryMediaManagerShutdown__initFields(this: i64): i64 {
@@ -55,27 +55,28 @@ fn AllBinaryMediaManagerShutdown__new_0(): i64 {
     return this
 }
 fn AllBinaryMediaManagerShutdown__s_shutdown_1__pO(p_soundsFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     AllBinaryMediaManagerShutdown__clinit()
     mut l_soundsFactoryInterface := i64(p_soundsFactoryInterface)
     _ = l_soundsFactoryInterface
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS__xString_AllBinaryMediaManagerShutdown_String(l_logUtil, jgetf_START(l_commonStrings), AllBinaryMediaManagerShutdown__uget_instance(0), jr_str("shutdown"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         AllBinaryMediaManager__s_shutdown_1__hO__xSoundsFactoryInterface(l_soundsFactoryInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

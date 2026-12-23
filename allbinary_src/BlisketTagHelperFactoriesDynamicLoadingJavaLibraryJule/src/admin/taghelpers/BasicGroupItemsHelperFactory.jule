@@ -18,21 +18,21 @@ let mut BasicGroupItemsHelperFactory__sinit: i64 = i64(0)
 let mut BasicGroupItemsHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn BasicGroupItemsHelperFactory__sget_CLASSNAME(): i64 {
     BasicGroupItemsHelperFactory__clinit()
-    return BasicGroupItemsHelperFactory__sv_CLASSNAME
+    return jr_rd(BasicGroupItemsHelperFactory__sv_CLASSNAME)
 }
 fn BasicGroupItemsHelperFactory__sset_CLASSNAME(v: i64): i64 {
     BasicGroupItemsHelperFactory__clinit()
-    BasicGroupItemsHelperFactory__sv_CLASSNAME = v
+    BasicGroupItemsHelperFactory__sv_CLASSNAME = jr_rcswap(v, BasicGroupItemsHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut BasicGroupItemsHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn BasicGroupItemsHelperFactory__sget_FACTORYNAME(): i64 {
     BasicGroupItemsHelperFactory__clinit()
-    return BasicGroupItemsHelperFactory__sv_FACTORYNAME
+    return jr_rd(BasicGroupItemsHelperFactory__sv_FACTORYNAME)
 }
 fn BasicGroupItemsHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     BasicGroupItemsHelperFactory__clinit()
-    BasicGroupItemsHelperFactory__sv_FACTORYNAME = v
+    BasicGroupItemsHelperFactory__sv_FACTORYNAME = jr_rcswap(v, BasicGroupItemsHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn BasicGroupItemsHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn BasicGroupItemsHelperFactory__clinit(): i64 {
     }
     BasicGroupItemsHelperFactory__sinit = 1
     Object__clinit()
-    BasicGroupItemsHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.BasicGroupItemsHelper")
-    BasicGroupItemsHelperFactory__sv_FACTORYNAME = jr_str("BasicGroupItemsHelperFactory")
+    BasicGroupItemsHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.BasicGroupItemsHelper"), BasicGroupItemsHelperFactory__sv_CLASSNAME)
+    BasicGroupItemsHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("BasicGroupItemsHelperFactory"), BasicGroupItemsHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn BasicGroupItemsHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn BasicGroupItemsHelperFactory__new_0(): i64 {
     return this
 }
 fn BasicGroupItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasicGroupItemsHelperFactory__uget_FACTORYNAME(this), BasicGroupItemsHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasicGroupItemsHelperFactory__uget_FACTORYNAME(this), BasicGroupItemsHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

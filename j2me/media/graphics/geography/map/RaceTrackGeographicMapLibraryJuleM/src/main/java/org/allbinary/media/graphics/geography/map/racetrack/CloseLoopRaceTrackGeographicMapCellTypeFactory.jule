@@ -18,11 +18,11 @@ let mut CloseLoopRaceTrackGeographicMapCellTypeFactory__sinit: i64 = i64(0)
 let mut CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC: i64 = i64(0)
 fn CloseLoopRaceTrackGeographicMapCellTypeFactory__sget_instanceC(): i64 {
     CloseLoopRaceTrackGeographicMapCellTypeFactory__clinit()
-    return CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC
+    return jr_rd(CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC)
 }
 fn CloseLoopRaceTrackGeographicMapCellTypeFactory__sset_instanceC(v: i64): i64 {
     CloseLoopRaceTrackGeographicMapCellTypeFactory__clinit()
-    CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC = v
+    CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC = jr_rcswap(v, CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC)
     return v
 }
 fn CloseLoopRaceTrackGeographicMapCellTypeFactory__clinit(): i64 {
@@ -31,15 +31,16 @@ fn CloseLoopRaceTrackGeographicMapCellTypeFactory__clinit(): i64 {
     }
     CloseLoopRaceTrackGeographicMapCellTypeFactory__sinit = 1
     RaceTrackGeographicMapCellTypeFactory__clinit()
-    CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC = CloseLoopRaceTrackGeographicMapCellTypeFactory__new_0()
+    CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC = jr_rcswap(CloseLoopRaceTrackGeographicMapCellTypeFactory__new_0(), CloseLoopRaceTrackGeographicMapCellTypeFactory__sv_instanceC)
     return 0
 }
 fn CloseLoopRaceTrackGeographicMapCellTypeFactory__initFields(this: i64): i64 {
     return 0
 }
 fn CloseLoopRaceTrackGeographicMapCellTypeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CloseLoopRaceTrackGeographicMapCellTypeFactory__clinit()
-        return CloseLoopRaceTrackGeographicMapCellTypeFactory__sget_instanceC()
+        return jr_fret(CloseLoopRaceTrackGeographicMapCellTypeFactory__sget_instanceC())
 }
 fn CloseLoopRaceTrackGeographicMapCellTypeFactory__init_0(this: i64): i64 {
     RaceTrackGeographicMapCellTypeFactory__init_0(this)

@@ -15,6 +15,7 @@
 
 // jclass MultiSelectPaintable extends SelectionHudPaintable
 // jfield MultiSelectPaintable rootNameList totalCharArray rootNamesString TOTAL backgroundColor totalWidth textLine2Y
+// jprim MultiSelectPaintable backgroundColor totalWidth textLine2Y
 let mut MultiSelectPaintable__sinit: i64 = i64(0)
 fn MultiSelectPaintable__clinit(): i64 {
     if (MultiSelectPaintable__sinit != 0) {
@@ -66,53 +67,55 @@ fn MultiSelectPaintable__new_0(): i64 {
     return this
 }
 fn MultiSelectPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         SelectionHudPaintable__m_updateMeasurement_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MultiSelectPaintable__uset_totalWidth(this, jm_stringWidth_1__hS(l_font, MultiSelectPaintable__uget_TOTAL(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MultiSelectPaintable__uset_textLine2Y(this, (ji(MultiSelectPaintable__uget_y(this) + jm_getHeight_0(l_font))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultiSelectPaintable__m_update_1__pO__xBasicArrayList(this: i64, p_list: i64): i64 {
+    jr_fenterP(1)
     mut l_list := i64(p_list)
     _ = l_list
         jm_clear_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MultiSelectPaintable__uset_totalCharArray(this, jm_getCharArray_1__hI(jm_getPrimitiveLongUtil_0(this), l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(ji(jm_size_0(l_list) - 1))
         _ = l_index
-            mut jfirst_N77851 := true
-_ = jfirst_N77851
+            mut jfirst_N77852 := true
+_ = jfirst_N77852
             for {
-                if (!jfirst_N77851) {
+                if (!jfirst_N77852) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N77851 = false
+                jfirst_N77852 = false
                 if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
@@ -133,28 +136,28 @@ _ = jfirst_N77851
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_COMMA_SEP := i64(jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()))
         _ = l_COMMA_SEP
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(ji(jm_size_0(MultiSelectPaintable__uget_rootNameList(this)) - 1))
         _ = l_index
-            mut jfirst_N78221 := true
-_ = jfirst_N78221
+            mut jfirst_N78224 := true
+_ = jfirst_N78224
             for {
-                if (!jfirst_N78221) {
+                if (!jfirst_N78224) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N78221 = false
+                jfirst_N78224 = false
                 if (!jr_test(jb(l_index >= 0))) {
                     break
                 }
@@ -176,48 +179,50 @@ _ = jfirst_N78221
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MultiSelectPaintable__uset_rootNamesString(this, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultiSelectPaintable__m_clear_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_clear_0(MultiSelectPaintable__uget_rootNameList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultiSelectPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_setColor_1__hI(l_graphics, MultiSelectPaintable__uget_backgroundColor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawRect_4__hIIII(l_graphics, jm_getX_0(this), MultiSelectPaintable__uget_y(this), jm_getWidth_0(this), jm_getHeight_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setColor_1__hI(l_graphics, jm_getColor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, MultiSelectPaintable__uget_TOTAL(this), MultiSelectPaintable__uget_textX(this), MultiSelectPaintable__uget_y(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawChars_6__hAIIIII(l_graphics, MultiSelectPaintable__uget_totalCharArray(this), 0, jm_getCurrentTotalDigits_0(jm_getPrimitiveLongUtil_0(this)), ji(MultiSelectPaintable__uget_textX(this) + MultiSelectPaintable__uget_totalWidth(this)), MultiSelectPaintable__uget_y(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, MultiSelectPaintable__uget_rootNamesString(this), MultiSelectPaintable__uget_textX(this), MultiSelectPaintable__uget_textLine2Y(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

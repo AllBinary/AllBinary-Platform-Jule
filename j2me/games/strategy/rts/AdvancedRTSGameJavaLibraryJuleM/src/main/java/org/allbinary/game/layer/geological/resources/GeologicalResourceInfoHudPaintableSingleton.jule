@@ -18,11 +18,11 @@ let mut GeologicalResourceInfoHudPaintableSingleton__sinit: i64 = i64(0)
 let mut GeologicalResourceInfoHudPaintableSingleton__sv_instance: i64 = i64(0)
 fn GeologicalResourceInfoHudPaintableSingleton__sget_instance(): i64 {
     GeologicalResourceInfoHudPaintableSingleton__clinit()
-    return GeologicalResourceInfoHudPaintableSingleton__sv_instance
+    return jr_rd(GeologicalResourceInfoHudPaintableSingleton__sv_instance)
 }
 fn GeologicalResourceInfoHudPaintableSingleton__sset_instance(v: i64): i64 {
     GeologicalResourceInfoHudPaintableSingleton__clinit()
-    GeologicalResourceInfoHudPaintableSingleton__sv_instance = v
+    GeologicalResourceInfoHudPaintableSingleton__sv_instance = jr_rcswap(v, GeologicalResourceInfoHudPaintableSingleton__sv_instance)
     return v
 }
 fn GeologicalResourceInfoHudPaintableSingleton__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GeologicalResourceInfoHudPaintableSingleton__clinit(): i64 {
     }
     GeologicalResourceInfoHudPaintableSingleton__sinit = 1
     Object__clinit()
-    GeologicalResourceInfoHudPaintableSingleton__sv_instance = GeologicalResourceInfoHudPaintable__new_0()
+    GeologicalResourceInfoHudPaintableSingleton__sv_instance = jr_rcswap(GeologicalResourceInfoHudPaintable__new_0(), GeologicalResourceInfoHudPaintableSingleton__sv_instance)
     return 0
 }
 fn GeologicalResourceInfoHudPaintableSingleton__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn GeologicalResourceInfoHudPaintableSingleton__new_0(): i64 {
     return this
 }
 fn GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GeologicalResourceInfoHudPaintableSingleton__clinit()
-        return GeologicalResourceInfoHudPaintableSingleton__sget_instance()
+        return jr_fret(GeologicalResourceInfoHudPaintableSingleton__sget_instance())
 }
 

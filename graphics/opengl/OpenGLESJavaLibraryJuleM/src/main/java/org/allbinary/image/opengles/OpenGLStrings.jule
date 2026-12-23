@@ -7,11 +7,11 @@ let mut OpenGLStrings__sinit: i64 = i64(0)
 let mut OpenGLStrings__sv_instance: i64 = i64(0)
 fn OpenGLStrings__sget_instance(): i64 {
     OpenGLStrings__clinit()
-    return OpenGLStrings__sv_instance
+    return jr_rd(OpenGLStrings__sv_instance)
 }
 fn OpenGLStrings__sset_instance(v: i64): i64 {
     OpenGLStrings__clinit()
-    OpenGLStrings__sv_instance = v
+    OpenGLStrings__sv_instance = jr_rcswap(v, OpenGLStrings__sv_instance)
     return v
 }
 fn OpenGLStrings__clinit(): i64 {
@@ -20,7 +20,7 @@ fn OpenGLStrings__clinit(): i64 {
     }
     OpenGLStrings__sinit = 1
     Object__clinit()
-    OpenGLStrings__sv_instance = OpenGLStrings__new_0()
+    OpenGLStrings__sv_instance = jr_rcswap(OpenGLStrings__new_0(), OpenGLStrings__sv_instance)
     return 0
 }
 fn OpenGLStrings__initFields(this: i64): i64 {
@@ -52,7 +52,8 @@ fn OpenGLStrings__new_0(): i64 {
     return this
 }
 fn OpenGLStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLStrings__clinit()
-        return OpenGLStrings__sget_instance()
+        return jr_fret(OpenGLStrings__sget_instance())
 }
 

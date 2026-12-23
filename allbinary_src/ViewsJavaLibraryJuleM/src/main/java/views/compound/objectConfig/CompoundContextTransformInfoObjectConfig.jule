@@ -112,65 +112,66 @@ fn CompoundContextTransformInfoObjectConfig__new_4(p_abeClientInformation: i64, 
     return this
 }
 fn CompoundContextTransformInfoObjectConfig__m_get_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_storeName := i64(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)))
         _ = l_storeName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_httpTransformInfoInterface := i64(jm_getTransformInfoInterface_0(this))
         _ = l_httpTransformInfoInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_templateNameOverride := i64(jm_getNonNull_1__hS(StringUtil__s_getInstance_0(), jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_PARTIAL(TransformInfoData__s_getInstance_0()))))
         _ = l_templateNameOverride
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_storeName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_templateNameOverride)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, RootTransformInfoData__sget_NAME())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_rootComponentInterface := i64(jm_getInstance_3__hUSU(TransformFactory__s_getInstance_0(), CompoundContextTransformInfoObjectConfig__uget_abeClientInformation(this), jm_toString_0(l_stringBuffer), jm_getTransformInfoInterface_0(this)))
         _ = l_rootComponentInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_viewVector := i64(jm_getTransformDomNodes_0(this))
         _ = l_viewVector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
-            jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("Root View Called with: "), jr_strOfLong(jm_size_0(l_viewVector))), this, jr_str("get(transformInfoInterface)"))
+            jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this), jr_concatF(jr_str("Root View Called with: "), jr_strOfLong(jm_size_0(l_viewVector)), 0, 1), this, jr_str("get(transformInfoInterface)"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_rootView := i64(jm_view_0(l_rootComponentInterface))
         _ = l_rootView
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_startXMLHeader := i64(jr_str("<xsl:text disable-output-escaping=\"yes\" ><![CDATA["))
         _ = l_startXMLHeader
@@ -179,18 +180,18 @@ fn CompoundContextTransformInfoObjectConfig__m_get_0(this: i64): i64 {
         mut l_size := i64(jm_size_0(l_viewVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75202 := true
-_ = jfirst_N75202
+            mut jfirst_N75205 := true
+_ = jfirst_N75205
             for {
-                if (!jfirst_N75202) {
+                if (!jfirst_N75205) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75202 = false
+                jfirst_N75205 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -280,39 +281,40 @@ _ = jfirst_N75202
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("End: Result of a compound view: "), l_rootView), this, jr_str("get()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_rootView
+        return jr_fret(l_rootView)
 }
 fn CompoundContextTransformInfoObjectConfig__m_createInputStream_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_completeTemplateViewBytes := i64(jm_getBytes_0(jm_get_0(this)))
         _ = l_completeTemplateViewBytes
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_bais := i64(ByteArrayInputStream__new_1(l_completeTemplateViewBytes))
         _ = l_bais
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this), jr_concat(jr_str("Template: "), jm_toString_0(jr_newString1(l_completeTemplateViewBytes))), this, jr_str("createInputStream()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_bais
+        return jr_fret(l_bais)
 }
 

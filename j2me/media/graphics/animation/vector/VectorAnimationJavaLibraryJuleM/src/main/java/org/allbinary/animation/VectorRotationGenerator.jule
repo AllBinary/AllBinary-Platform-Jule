@@ -19,11 +19,11 @@ let mut VectorRotationGenerator__sinit: i64 = i64(0)
 let mut VectorRotationGenerator__sv_instance: i64 = i64(0)
 fn VectorRotationGenerator__sget_instance(): i64 {
     VectorRotationGenerator__clinit()
-    return VectorRotationGenerator__sv_instance
+    return jr_rd(VectorRotationGenerator__sv_instance)
 }
 fn VectorRotationGenerator__sset_instance(v: i64): i64 {
     VectorRotationGenerator__clinit()
-    VectorRotationGenerator__sv_instance = v
+    VectorRotationGenerator__sv_instance = jr_rcswap(v, VectorRotationGenerator__sv_instance)
     return v
 }
 fn VectorRotationGenerator__clinit(): i64 {
@@ -32,7 +32,7 @@ fn VectorRotationGenerator__clinit(): i64 {
     }
     VectorRotationGenerator__sinit = 1
     Object__clinit()
-    VectorRotationGenerator__sv_instance = VectorRotationGenerator__new_0()
+    VectorRotationGenerator__sv_instance = jr_rcswap(VectorRotationGenerator__new_0(), VectorRotationGenerator__sv_instance)
     return 0
 }
 fn VectorRotationGenerator__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn VectorRotationGenerator__initFields(this: i64): i64 {
     return 0
 }
 fn VectorRotationGenerator__s_getInstance_0(): i64 {
+    jr_fenter(0)
     VectorRotationGenerator__clinit()
-        return VectorRotationGenerator__sget_instance()
+        return jr_fret(VectorRotationGenerator__sget_instance())
 }
 fn VectorRotationGenerator__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -73,11 +74,13 @@ fn VectorRotationGenerator__new_0(): i64 {
     return this
 }
 fn VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo(this: i64, p_vectorRotationInfo: i64): i64 {
+    jr_fenter(0)
     mut l_vectorRotationInfo := i64(p_vectorRotationInfo)
     _ = l_vectorRotationInfo
-        return jm_getInstanceFrames_4__hIIUI(this, jm_getWidth_0(l_vectorRotationInfo), jm_getHeight_0(l_vectorRotationInfo), jm_getPoints_0(l_vectorRotationInfo), jm_getTotalFrames_0(l_vectorRotationInfo))
+        return jr_fret(jm_getInstanceFrames_4__hIIUI(this, jm_getWidth_0(l_vectorRotationInfo), jm_getHeight_0(l_vectorRotationInfo), jm_getPoints_0(l_vectorRotationInfo), jm_getTotalFrames_0(l_vectorRotationInfo)))
 }
 fn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(this: i64, p_width: i64, p_height: i64, p_points: i64, p_frames: i64): i64 {
+    jr_fenter(0)
     mut l_width := i64(p_width)
     _ = l_width
     mut l_height := i64(p_height)
@@ -150,7 +153,7 @@ _ = jfirst_N69327
             if (jexc != 0) {
     break
     }
-            return l_newPoints
+            return jr_fret(l_newPoints)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -159,20 +162,21 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(VectorRotationGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle(this: i64, p_width: i64, p_height: i64, p_pointBasicArrayList: i64, p_angle: i64): i64 {
+    jr_fenter(1)
     mut l_width := i64(p_width)
     _ = l_width
     mut l_height := i64(p_height)
@@ -181,27 +185,27 @@ fn VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_A
     _ = l_pointBasicArrayList
     mut l_angle := i64(p_angle)
     _ = l_angle
-        mut l_graphicsPipe := i64(BasicGraphicsPipeline__new_1(l_pointBasicArrayList))
+        mut l_graphicsPipe := i64(jr_hold(0, BasicGraphicsPipeline__new_1(l_pointBasicArrayList)))
         _ = l_graphicsPipe
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_createMatrix_0(l_graphicsPipe)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_translate_2__hII(l_graphicsPipe, ji(0 - (jishr(l_width, 1))), ji(0 - (jishr(l_height, 1))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_rotateToAngle_1__hO__xAngle(l_graphicsPipe, l_angle)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_translate_2__hII(l_graphicsPipe, (jishr(l_width, 1)), (jishr(l_height, 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getMatrix_0(l_graphicsPipe)
+        return jr_fret(jm_getMatrix_0(l_graphicsPipe))
 }
 

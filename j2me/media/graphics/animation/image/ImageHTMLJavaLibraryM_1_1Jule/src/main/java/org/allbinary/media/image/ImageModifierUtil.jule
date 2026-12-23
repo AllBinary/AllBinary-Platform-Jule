@@ -57,10 +57,12 @@ fn ImageModifierUtil__new_0(): i64 {
     return this
 }
 fn ImageModifierUtil__s_getInstanceOrCreate_0(): i64 {
+    jr_fenter(0)
     ImageModifierUtil__clinit()
-        return ImageModifierUtil__new_0()
+        return jr_fret(ImageModifierUtil__new_0())
 }
 fn ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor(this: i64, p_unusedOriginalImage: i64, p_image: i64, p_imageIndex: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_unusedOriginalImage := i64(p_unusedOriginalImage)
     _ = l_unusedOriginalImage
     mut l_image := i64(p_image)
@@ -69,9 +71,10 @@ fn ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor(this: i64
     _ = l_imageIndex
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor(this: i64, p_unusedOriginalImage: i64, p_image: i64, p_imageIndex: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_unusedOriginalImage := i64(p_unusedOriginalImage)
     _ = l_unusedOriginalImage
     mut l_image := i64(p_image)
@@ -80,9 +83,10 @@ fn ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor(this: 
     _ = l_imageIndex
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int(this: i64, p_originalImage: i64, p_image: i64, p_imageIndex: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_image := i64(p_image)
@@ -97,11 +101,12 @@ fn ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int(this: i64, p_ori
         _ = l_alphaFloat
         jm_setAlphaF_4__hOOID__xImage_Image_int_float(this, l_originalImage, l_image, l_imageIndex, l_alphaFloat)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float(this: i64, p_originalImage: i64, p_image: i64, p_imageIndex: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_image := i64(p_image)
@@ -113,19 +118,20 @@ fn ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float(this: i64, p_
         if jr_test(jr_aget(ImageModifierUtil__uget_alphaArray(this), l_imageIndex)) {
             jr_aset(ImageModifierUtil__uget_alphaArray(this), l_imageIndex, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setAlpha2_4__hOOID__xImage_Image_int_float(this, l_originalImage, l_image, l_imageIndex, l_alpha)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float(this: i64, p_originalImage: i64, p_image: i64, p_imageIndex: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_image := i64(p_image)
@@ -139,33 +145,34 @@ fn ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float(this: i64, p_
         mut l_canvasImage := i64(jm_getImage_0(l_htmlImage))
         _ = l_canvasImage
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_originalPlaynImage := i64(jm_getImage_0((l_originalImage)))
         _ = l_originalPlaynImage
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_canvas := i64(jm_canvas_0(l_canvasImage))
         _ = l_canvas
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_clear_0(l_canvas)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setAlpha_1__hD(l_canvas, l_alpha)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawImage_3__hOII__xCoreImage_int_int(l_canvas, l_originalPlaynImage, 0, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_setAlpha3_2__pOD__xImage_float(this: i64, p_image: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_image := i64(p_image)
     _ = l_image
     mut l_alpha := i64(p_alpha)
@@ -179,32 +186,33 @@ fn ImageModifierUtil__m_setAlpha3_2__pOD__xImage_float(this: i64, p_image: i64, 
         mut l_canvasImage := i64(jm_getImage_0(l_htmlImage))
         _ = l_canvasImage
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_canvas := i64(jm_canvas_0(l_canvasImage))
         _ = l_canvas
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setAlpha_1__hD(l_canvas, l_alphaFloat)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_getImageArray_1__pA__xImageA(this: i64, p_originalImageArray: i64): i64 {
+    jr_fenter(0)
     mut l_originalImageArray := i64(p_originalImageArray)
     _ = l_originalImageArray
         mut l_size := i64(jr_alen(l_originalImageArray))
         _ = l_size
-        ImageModifierUtil__uset_alphaArray(this, jr_newArray(l_size))
+        ImageModifierUtil__uset_alphaArray(this, jr_newArrayP(l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_imageArray := i64(jr_newArray(l_size))
         _ = l_imageArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -230,11 +238,12 @@ _ = jfirst_N74824
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_imageArray
+        return jr_fret(l_imageArray)
 }
 fn ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image(this: i64, p_imageArray: i64, p_index: i64, p_image: i64): i64 {
+    jr_fenterP(0)
     mut l_imageArray := i64(p_imageArray)
     _ = l_imageArray
     mut l_index := i64(p_index)
@@ -244,37 +253,38 @@ fn ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image(this: i64, p_imag
         mut l_image3 := i64(jm_getImage_0((l_image)))
         _ = l_image3
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_image3 != 0)) {
             if jr_test(jb(jt(jb(jt(jm_isReady_0(l_image3)) || jt(jb(jladd(jm_width_0(l_image3), jm_height_0(l_image3)) <= 0)))) || jt(jb(jm_getName_0(l_image) == jgetf_FROM_DATA(ImageModifierUtil__uget_resourceCallbackStrings(this)))))) {
                 jm_copy_4__hAIOO__xImageA_int_Image_CoreImage(this, l_imageArray, l_index, l_image, l_image3)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jexc == 0 {
                 mut l_callback := i64(ImageModifierUtil_1__new_5(this, l_image, l_imageArray, l_index, l_image3))
                 _ = l_callback
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_addCallback_1__hO__xCallback(l_image3, l_callback)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else {
             jm_putF_3__hSOS(ImageModifierUtil__uget_logUtil(this), jr_concat(jgetf_NULL(ImageModifierUtil__uget_resourceCallbackStrings(this)), jr_strOfBool(jm_isMutable_0(l_image))), this, jgetf_HANDLE_IMAGE(ImageModifierUtil__uget_resourceCallbackStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_copy_4__pAIOO__xImageA_int_Image_CoreImage(this: i64, p_imageArray: i64, p_index: i64, p_image: i64, p_image3: i64): i64 {
+    jr_fenterP(0)
     mut l_imageArray := i64(p_imageArray)
     _ = l_imageArray
     mut l_index := i64(p_index)
@@ -310,15 +320,16 @@ _ = l_e
             jexc = 0
             jm_putF_3__hSOS(ImageModifierUtil__uget_logUtil(this), jr_concat(jgetf_EXCEPTION_LABEL(ImageModifierUtil__uget_commonStrings(this)), jgetf_DONE(ImageModifierUtil__uget_resourceCallbackStrings(this))), this, jgetf_HANDLE_IMAGE(ImageModifierUtil__uget_resourceCallbackStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil__m_reset_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_size := i64(jr_alen(ImageModifierUtil__uget_alphaArray(this)))
         _ = l_size
         {
@@ -341,9 +352,9 @@ _ = jfirst_N76701
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass ImageModifierUtil_1 extends Callback
@@ -374,35 +385,37 @@ fn ImageModifierUtil_1__new_5(p_jouter: i64, p_c_image: i64, p_c_imageArray: i64
     return this
 }
 fn ImageModifierUtil_1__m_onSuccess_1__pO__xAny(this: i64, p_resource: i64): i64 {
+    jr_fenterP(0)
     mut l_resource := i64(p_resource)
     _ = l_resource
                         mut l_logUtil := i64(LogUtil__s_getInstance_0())
                         _ = l_logUtil
                         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                         jm_putF_3__hSOS(l_logUtil, jr_concat(jgetf_DONE(ImageModifierUtil_1__uget_resourceCallbackStrings(this)), jm_getName_0(ImageModifierUtil_1__uget_c_image(this))), this, jgetf_HANDLE_IMAGE(ImageModifierUtil_1__uget_resourceCallbackStrings(this)))
                         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                         ImageModifierUtil_1__u_copy_4__hAIOO__xImageA_int_Image_CoreImage(this, ImageModifierUtil_1__uget_c_imageArray(this), ImageModifierUtil_1__uget_c_index(this), ImageModifierUtil_1__uget_c_image(this), ImageModifierUtil_1__uget_c_image3(this))
                         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageModifierUtil_1__m_onFailure_1__pO__xThrowable(this: i64, p_e: i64): i64 {
+    jr_fenterP(0)
     mut l_e := i64(p_e)
     _ = l_e
                         mut l_logUtil := i64(LogUtil__s_getInstance_0())
                         _ = l_logUtil
                         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                         jm_putF_3__hSOS(l_logUtil, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_EXCEPTION_LABEL(ImageModifierUtil_1__uget_commonStrings(this))), jgetf_ERROR(ImageModifierUtil_1__uget_resourceCallbackStrings(this))), jm_getName_0(ImageModifierUtil_1__uget_c_image(this)))), this, jgetf_HANDLE_IMAGE(ImageModifierUtil_1__uget_resourceCallbackStrings(this)))
                         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

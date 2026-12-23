@@ -19,11 +19,11 @@ let mut SensorFeatureFactory__sinit: i64 = i64(0)
 let mut SensorFeatureFactory__sv_instance: i64 = i64(0)
 fn SensorFeatureFactory__sget_instance(): i64 {
     SensorFeatureFactory__clinit()
-    return SensorFeatureFactory__sv_instance
+    return jr_rd(SensorFeatureFactory__sv_instance)
 }
 fn SensorFeatureFactory__sset_instance(v: i64): i64 {
     SensorFeatureFactory__clinit()
-    SensorFeatureFactory__sv_instance = v
+    SensorFeatureFactory__sv_instance = jr_rcswap(v, SensorFeatureFactory__sv_instance)
     return v
 }
 fn SensorFeatureFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SensorFeatureFactory__clinit(): i64 {
     }
     SensorFeatureFactory__sinit = 1
     Object__clinit()
-    SensorFeatureFactory__sv_instance = SensorFeatureFactory__new_0()
+    SensorFeatureFactory__sv_instance = jr_rcswap(SensorFeatureFactory__new_0(), SensorFeatureFactory__sv_instance)
     return 0
 }
 fn SensorFeatureFactory__initFields(this: i64): i64 {
@@ -71,8 +71,9 @@ fn SensorFeatureFactory__initFields(this: i64): i64 {
     return 0
 }
 fn SensorFeatureFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SensorFeatureFactory__clinit()
-        return SensorFeatureFactory__sget_instance()
+        return jr_fret(SensorFeatureFactory__sget_instance())
 }
 fn SensorFeatureFactory__init_0(this: i64): i64 {
     Object__init_0(this)

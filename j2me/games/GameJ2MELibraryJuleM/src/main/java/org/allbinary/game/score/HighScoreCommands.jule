@@ -19,11 +19,11 @@ let mut HighScoreCommands__sinit: i64 = i64(0)
 let mut HighScoreCommands__sv_instance: i64 = i64(0)
 fn HighScoreCommands__sget_instance(): i64 {
     HighScoreCommands__clinit()
-    return HighScoreCommands__sv_instance
+    return jr_rd(HighScoreCommands__sv_instance)
 }
 fn HighScoreCommands__sset_instance(v: i64): i64 {
     HighScoreCommands__clinit()
-    HighScoreCommands__sv_instance = v
+    HighScoreCommands__sv_instance = jr_rcswap(v, HighScoreCommands__sv_instance)
     return v
 }
 fn HighScoreCommands__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HighScoreCommands__clinit(): i64 {
     }
     HighScoreCommands__sinit = 1
     Object__clinit()
-    HighScoreCommands__sv_instance = HighScoreCommands__new_0()
+    HighScoreCommands__sv_instance = jr_rcswap(HighScoreCommands__new_0(), HighScoreCommands__sv_instance)
     return 0
 }
 fn HighScoreCommands__initFields(this: i64): i64 {
@@ -68,7 +68,8 @@ fn HighScoreCommands__new_0(): i64 {
     return this
 }
 fn HighScoreCommands__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HighScoreCommands__clinit()
-        return HighScoreCommands__sget_instance()
+        return jr_fret(HighScoreCommands__sget_instance())
 }
 

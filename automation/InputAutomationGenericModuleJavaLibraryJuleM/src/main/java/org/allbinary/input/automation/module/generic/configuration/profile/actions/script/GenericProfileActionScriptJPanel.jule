@@ -66,93 +66,100 @@ fn GenericProfileActionScriptJPanel__new_0(): i64 {
     return this
 }
 fn GenericProfileActionScriptJPanel__m_updateJTree_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_defaultTreeModel := i64(DefaultTreeModel__new_1(jm_getGenericProfileActionScript_0(this)))
         _ = l_defaultTreeModel
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setModel_1__hO__xDefaultTreeModel(jm_getActionScriptJTree_0(this), l_defaultTreeModel)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_repaint_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(GenericProfileActionScriptJPanel__uget_logUtil(this), jr_str("Updated UI"), this, jr_str("updateJTree"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScriptJPanel__m_getGenericProfileActionScript_0(this: i64): i64 {
-        return GenericProfileActionScriptJPanel__uget_genericProfileActionScript(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileActionScriptJPanel__uget_genericProfileActionScript(this))
 }
 fn GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO__xGenericProfileActionScript(this: i64, p_genericProfileActionScript: i64): i64 {
+    jr_fenterP(0)
     mut l_genericProfileActionScript := i64(p_genericProfileActionScript)
     _ = l_genericProfileActionScript
         GenericProfileActionScriptJPanel__uset_genericProfileActionScript(this, l_genericProfileActionScript)
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScriptJPanel__m_getActionScriptJTree_0(this: i64): i64 {
-        return GenericProfileActionScriptJPanel__uget_actionScriptJTree(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileActionScriptJPanel__uget_actionScriptJTree(this))
 }
 fn GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO__xJTree(this: i64, p_actionScriptJTree: i64): i64 {
+    jr_fenterP(0)
     mut l_actionScriptJTree := i64(p_actionScriptJTree)
     _ = l_actionScriptJTree
         GenericProfileActionScriptJPanel__uset_actionScriptJTree(this, l_actionScriptJTree)
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScriptJPanel__m_initComponents_0(this: i64): i64 {
+    jr_fenterP(0)
         GenericProfileActionScriptJPanel__uset_jScrollPane1(this, JScrollPane__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GenericProfileActionScriptJPanel__uset_actionScriptJTree(this, JTree__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GenericProfileActionScriptJPanel__u_setLayout_1__hO__xGridLayout(this, GridLayout__new_2(1, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setPreferredSize_1__hO__xDimension(GenericProfileActionScriptJPanel__uget_actionScriptJTree(this), Dimension__new_2(500, 500))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addMouseListener_1__hO__xMouseAdapter(GenericProfileActionScriptJPanel__uget_actionScriptJTree(this), GenericProfileActionScriptJPanel_1__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setViewportView_1__hO(GenericProfileActionScriptJPanel__uget_jScrollPane1(this), GenericProfileActionScriptJPanel__uget_actionScriptJTree(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GenericProfileActionScriptJPanel__u_add_1__hO(this, GenericProfileActionScriptJPanel__uget_jScrollPane1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
         mut l_button := i64(jm_getButton_0(l_evt))
         _ = l_button
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(l_button == MouseEvent__sget_BUTTON3())) {
             mut l_treePath := i64(jm_getSelectionPath_0(jm_getActionScriptJTree_0(this)))
             _ = l_treePath
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(l_treePath != 0)) {
                 mut l_anyType := i64(jm_getLastPathComponent_0(l_treePath))
                 _ = l_anyType
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(jisa(jclass(l_anyType), jcid_CustomTreeNodeInterface))) {
                     mut l_customTreeNodeInterface := i64(l_anyType)
@@ -160,24 +167,25 @@ fn GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMo
                     mut l_jPopupMenu := i64(jm_getJPopupMenu_0(l_customTreeNodeInterface))
                     _ = l_jPopupMenu
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_show_3__hOII__xJComponent_int_int(l_jPopupMenu, jm_getSource_0(l_evt), jm_getX_0(l_evt), jm_getY_0(l_evt))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass GenericProfileActionScriptJPanel_1 extends MouseAdapter
@@ -204,21 +212,23 @@ fn GenericProfileActionScriptJPanel_1__new_1(p_jouter: i64): i64 {
     return this
 }
 fn GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseClicked_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO__xMouseEvent(this: i64, p_evt: i64): i64 {
+    jr_fenterP(0)
     mut l_evt := i64(p_evt)
     _ = l_evt
                 GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseReleased_1__hU__xMouseEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

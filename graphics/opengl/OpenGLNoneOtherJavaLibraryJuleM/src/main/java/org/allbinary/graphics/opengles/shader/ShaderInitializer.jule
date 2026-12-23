@@ -19,11 +19,11 @@ let mut ShaderInitializer__sinit: i64 = i64(0)
 let mut ShaderInitializer__sv_instance: i64 = i64(0)
 fn ShaderInitializer__sget_instance(): i64 {
     ShaderInitializer__clinit()
-    return ShaderInitializer__sv_instance
+    return jr_rd(ShaderInitializer__sv_instance)
 }
 fn ShaderInitializer__sset_instance(v: i64): i64 {
     ShaderInitializer__clinit()
-    ShaderInitializer__sv_instance = v
+    ShaderInitializer__sv_instance = jr_rcswap(v, ShaderInitializer__sv_instance)
     return v
 }
 fn ShaderInitializer__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ShaderInitializer__clinit(): i64 {
     }
     ShaderInitializer__sinit = 1
     Object__clinit()
-    ShaderInitializer__sv_instance = ShaderInitializer__new_0()
+    ShaderInitializer__sv_instance = jr_rcswap(ShaderInitializer__new_0(), ShaderInitializer__sv_instance)
     return 0
 }
 fn ShaderInitializer__initFields(this: i64): i64 {
@@ -60,16 +60,18 @@ fn ShaderInitializer__new_0(): i64 {
     return this
 }
 fn ShaderInitializer__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ShaderInitializer__clinit()
-        return ShaderInitializer__sget_instance()
+        return jr_fret(ShaderInitializer__sget_instance())
 }
 fn ShaderInitializer__m_init_3__pOAA__xGL10_ShaderA_StringA(this: i64, p_gl: i64, p_shader: i64, p_attributeArray: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_shader := i64(p_shader)
     _ = l_shader
     mut l_attributeArray := i64(p_attributeArray)
     _ = l_attributeArray
-        return (-1)
+        return jr_fretP((-1))
 }
 

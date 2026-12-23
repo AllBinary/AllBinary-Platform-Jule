@@ -19,11 +19,11 @@ let mut PaymentEntityFactory__sinit: i64 = i64(0)
 let mut PaymentEntityFactory__sv_instance: i64 = i64(0)
 fn PaymentEntityFactory__sget_instance(): i64 {
     PaymentEntityFactory__clinit()
-    return PaymentEntityFactory__sv_instance
+    return jr_rd(PaymentEntityFactory__sv_instance)
 }
 fn PaymentEntityFactory__sset_instance(v: i64): i64 {
     PaymentEntityFactory__clinit()
-    PaymentEntityFactory__sv_instance = v
+    PaymentEntityFactory__sv_instance = jr_rcswap(v, PaymentEntityFactory__sv_instance)
     return v
 }
 fn PaymentEntityFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PaymentEntityFactory__clinit(): i64 {
     }
     PaymentEntityFactory__sinit = 1
     Object__clinit()
-    PaymentEntityFactory__sv_instance = PaymentEntityFactory__new_0()
+    PaymentEntityFactory__sv_instance = jr_rcswap(PaymentEntityFactory__new_0(), PaymentEntityFactory__sv_instance)
     return 0
 }
 fn PaymentEntityFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn PaymentEntityFactory__initFields(this: i64): i64 {
     return 0
 }
 fn PaymentEntityFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PaymentEntityFactory__clinit()
-        return PaymentEntityFactory__sget_instance()
+        return jr_fret(PaymentEntityFactory__sget_instance())
 }
 fn PaymentEntityFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,13 +66,14 @@ fn PaymentEntityFactory__new_0(): i64 {
     return this
 }
 fn PaymentEntityFactory__m_getPaymentEntityInstance_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N71299 := i64(PaymentEntity__new_0())
 _ = jret_N71299
 if (jexc != 0) {
     break
     }
-return jret_N71299
+return jr_fret(jret_N71299)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -80,22 +82,22 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentEntityFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

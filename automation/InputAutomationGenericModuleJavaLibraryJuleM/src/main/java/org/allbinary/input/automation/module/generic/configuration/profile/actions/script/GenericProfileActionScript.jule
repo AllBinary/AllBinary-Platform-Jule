@@ -19,11 +19,11 @@ let mut GenericProfileActionScript__sinit: i64 = i64(0)
 let mut GenericProfileActionScript__sv_NAME: i64 = i64(0)
 fn GenericProfileActionScript__sget_NAME(): i64 {
     GenericProfileActionScript__clinit()
-    return GenericProfileActionScript__sv_NAME
+    return jr_rd(GenericProfileActionScript__sv_NAME)
 }
 fn GenericProfileActionScript__sset_NAME(v: i64): i64 {
     GenericProfileActionScript__clinit()
-    GenericProfileActionScript__sv_NAME = v
+    GenericProfileActionScript__sv_NAME = jr_rcswap(v, GenericProfileActionScript__sv_NAME)
     return v
 }
 fn GenericProfileActionScript__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GenericProfileActionScript__clinit(): i64 {
     }
     GenericProfileActionScript__sinit = 1
     DefaultMutableTreeNode__clinit()
-    GenericProfileActionScript__sv_NAME = jr_str("Root")
+    GenericProfileActionScript__sv_NAME = jr_rcswap(jr_str("Root"), GenericProfileActionScript__sv_NAME)
     return 0
 }
 fn GenericProfileActionScript__initFields(this: i64): i64 {
@@ -148,77 +148,83 @@ fn GenericProfileActionScript__new_1(p_genericProfileActionJPanel: i64): i64 {
     return this
 }
 fn GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface(this: i64, p_profileActionScriptNodeInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_profileActionScriptNodeInterface := i64(p_profileActionScriptNodeInterface)
     _ = l_profileActionScriptNodeInterface
         jm_putF_3__hSOS(GenericProfileActionScript__uget_logUtil(this), jgetf_START(GenericProfileActionScript__uget_commonStrings(this)), this, jr_str("addCondition"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO__xProfileActionScriptNodeInterface(jm_getProfileActionConditionInterfaceVector_0(this), l_profileActionScriptNodeInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_add_1__hO__xProfileActionScriptNodeInterface(this, l_profileActionScriptNodeInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface(this: i64, p_profileActionScriptNodeInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_profileActionScriptNodeInterface := i64(p_profileActionScriptNodeInterface)
     _ = l_profileActionScriptNodeInterface
         jm_putF_3__hSOS(GenericProfileActionScript__uget_logUtil(this), jgetf_START(GenericProfileActionScript__uget_commonStrings(this)), this, jr_str("removeCondition"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_remove_1__hO__xProfileActionScriptNodeInterface(jm_getProfileActionConditionInterfaceVector_0(this), l_profileActionScriptNodeInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_remove_1__hO__xProfileActionScriptNodeInterface(this, l_profileActionScriptNodeInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScript__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(GenericProfileActionScript__uget_logUtil(this), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toHashMap()"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn GenericProfileActionScript__m_getProfileActionConditionInterfaceVector_0(this: i64): i64 {
-        return GenericProfileActionScript__uget_profileActionConditionInterfaceVector(this)
+    jr_fenter(0)
+        return jr_fret(GenericProfileActionScript__uget_profileActionConditionInterfaceVector(this))
 }
 fn GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO__xBasicArrayList(this: i64, p_profileActionConditionInterfaceVector: i64): i64 {
+    jr_fenterP(0)
     mut l_profileActionConditionInterfaceVector := i64(p_profileActionConditionInterfaceVector)
     _ = l_profileActionConditionInterfaceVector
         GenericProfileActionScript__uset_profileActionConditionInterfaceVector(this, l_profileActionConditionInterfaceVector)
-    return 0
+    return jr_fretP(0)
 }
 fn GenericProfileActionScript__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(jm_createElement_1__hS(l_document, GenericProfileActionData__sget_SCRIPT()))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_vector := i64(jm_getProfileActionConditionInterfaceVector_0(this))
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -245,8 +251,8 @@ _ = jfirst_N77610
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

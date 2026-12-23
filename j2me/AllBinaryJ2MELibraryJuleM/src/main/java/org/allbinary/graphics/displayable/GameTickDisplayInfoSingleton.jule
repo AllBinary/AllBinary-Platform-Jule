@@ -15,15 +15,16 @@
 
 // jclass GameTickDisplayInfoSingleton extends Object
 // jfield GameTickDisplayInfoSingleton displayInfoSingleton lastWidth lastHeight lastHalfWidth lastHalfHeight
+// jprim GameTickDisplayInfoSingleton lastWidth lastHeight lastHalfWidth lastHalfHeight
 let mut GameTickDisplayInfoSingleton__sinit: i64 = i64(0)
 let mut GameTickDisplayInfoSingleton__sv_instance: i64 = i64(0)
 fn GameTickDisplayInfoSingleton__sget_instance(): i64 {
     GameTickDisplayInfoSingleton__clinit()
-    return GameTickDisplayInfoSingleton__sv_instance
+    return jr_rd(GameTickDisplayInfoSingleton__sv_instance)
 }
 fn GameTickDisplayInfoSingleton__sset_instance(v: i64): i64 {
     GameTickDisplayInfoSingleton__clinit()
-    GameTickDisplayInfoSingleton__sv_instance = v
+    GameTickDisplayInfoSingleton__sv_instance = jr_rcswap(v, GameTickDisplayInfoSingleton__sv_instance)
     return v
 }
 fn GameTickDisplayInfoSingleton__clinit(): i64 {
@@ -32,7 +33,7 @@ fn GameTickDisplayInfoSingleton__clinit(): i64 {
     }
     GameTickDisplayInfoSingleton__sinit = 1
     Object__clinit()
-    GameTickDisplayInfoSingleton__sv_instance = GameTickDisplayInfoSingleton__new_0()
+    GameTickDisplayInfoSingleton__sv_instance = jr_rcswap(GameTickDisplayInfoSingleton__new_0(), GameTickDisplayInfoSingleton__sv_instance)
     return 0
 }
 fn GameTickDisplayInfoSingleton__initFields(this: i64): i64 {
@@ -76,38 +77,44 @@ fn GameTickDisplayInfoSingleton__new_0(): i64 {
     return this
 }
 fn GameTickDisplayInfoSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameTickDisplayInfoSingleton__clinit()
-        return GameTickDisplayInfoSingleton__sget_instance()
+        return jr_fret(GameTickDisplayInfoSingleton__sget_instance())
 }
 fn GameTickDisplayInfoSingleton__m_update_0(this: i64): i64 {
+    jr_fenterP(0)
         GameTickDisplayInfoSingleton__uset_lastWidth(this, jm_getLastWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameTickDisplayInfoSingleton__uset_lastHeight(this, jm_getLastHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameTickDisplayInfoSingleton__uset_lastHalfWidth(this, jm_getLastHalfWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameTickDisplayInfoSingleton__uset_lastHalfHeight(this, jm_getLastHalfHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameTickDisplayInfoSingleton__m_getLastWidth_0(this: i64): i64 {
-        return GameTickDisplayInfoSingleton__uget_lastWidth(this)
+    jr_fenterP(0)
+        return jr_fretP(GameTickDisplayInfoSingleton__uget_lastWidth(this))
 }
 fn GameTickDisplayInfoSingleton__m_getLastHeight_0(this: i64): i64 {
-        return GameTickDisplayInfoSingleton__uget_lastHeight(this)
+    jr_fenterP(0)
+        return jr_fretP(GameTickDisplayInfoSingleton__uget_lastHeight(this))
 }
 fn GameTickDisplayInfoSingleton__m_getLastHalfWidth_0(this: i64): i64 {
-        return GameTickDisplayInfoSingleton__uget_lastHalfWidth(this)
+    jr_fenterP(0)
+        return jr_fretP(GameTickDisplayInfoSingleton__uget_lastHalfWidth(this))
 }
 fn GameTickDisplayInfoSingleton__m_getLastHalfHeight_0(this: i64): i64 {
-        return GameTickDisplayInfoSingleton__uget_lastHalfHeight(this)
+    jr_fenterP(0)
+        return jr_fretP(GameTickDisplayInfoSingleton__uget_lastHalfHeight(this))
 }
 

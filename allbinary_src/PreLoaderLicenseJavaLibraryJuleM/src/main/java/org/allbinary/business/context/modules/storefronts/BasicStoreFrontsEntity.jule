@@ -58,37 +58,38 @@ fn BasicStoreFrontsEntity__new_0(): i64 {
     return this
 }
 fn BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenter(0)
     mut l_name := i64(p_name)
     _ = l_name
         mut l_keysAndValues := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_keysAndValues
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_keysAndValues, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_storeHashMap := i64(InitSql__m_getRow_1__hO__xHashMap(this, l_keysAndValues))
         _ = l_storeHashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_storeHashMap == 0)) {
             jthrow(Exception__new_1(jr_concat(jr_str("No Such Store: "), l_name)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(BasicStoreFrontsEntity__uget_logUtil(this), jr_concat(jr_str("StoreFront: "), jm_toString_0(l_storeHashMap)), this, jr_str("getStore()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return BasicStoreFront__new_1(l_storeHashMap)
+        return jr_fret(BasicStoreFront__new_1(l_storeHashMap))
 }
 

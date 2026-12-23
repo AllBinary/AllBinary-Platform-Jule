@@ -47,25 +47,26 @@ fn ValidationView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn ValidationView__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_billingAddressesEntity := i64(ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this))))
         _ = l_billingAddressesEntity
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ValidationView__uset_streetAddressList(this, jm_get_0(l_billingAddressesEntity))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(ValidationView__uget_streetAddressList(this) == 0)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(ValidationView__uget_streetAddressList(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -97,28 +98,32 @@ _ = jfirst_N73433
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_size_0(ValidationView__uget_streetAddressList(this)) < 1)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Boolean__s_valueOf_1__hZ(1)
+        return jr_fret(Boolean__s_valueOf_1__hZ(1))
 }
 fn ValidationView__m_validationInfo_0(this: i64): i64 {
-        return jr_str("No Shipping Addresses to display.<br />")
+    jr_fenter(0)
+        return jr_fret(jr_str("No Shipping Addresses to display.<br />"))
 }
 fn ValidationView__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn ValidationView__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn ValidationView__m_getTransformInfoInterface_0(this: i64): i64 {
-        return ShippingAddressesView__m_getTransformInfoInterface_0(this)
+    jr_fenter(0)
+        return jr_fret(ShippingAddressesView__m_getTransformInfoInterface_0(this))
 }
 

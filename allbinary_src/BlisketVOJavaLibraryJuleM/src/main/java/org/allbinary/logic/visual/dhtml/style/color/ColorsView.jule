@@ -15,6 +15,7 @@
 
 // jclass ColorsView extends Object implements DomNodeInterface
 // jfield ColorsView commonPhoneStrings HEXRADIX MAX delta
+// jprim ColorsView HEXRADIX MAX delta
 let mut ColorsView__sinit: i64 = i64(0)
 fn ColorsView__clinit(): i64 {
     if (ColorsView__sinit != 0) {
@@ -62,6 +63,7 @@ fn ColorsView__new_0(): i64 {
     return this
 }
 fn ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int(this: i64, p_document: i64, p_redIndex: i64, p_greenIndex: i64, p_blueIndex: i64): i64 {
+    jr_fenter(1)
     mut l_document := i64(p_document)
     _ = l_document
     mut l_redIndex := i64(p_redIndex)
@@ -70,88 +72,89 @@ fn ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int(this: i64, p_docum
     _ = l_greenIndex
     mut l_blueIndex := i64(p_blueIndex)
     _ = l_blueIndex
-        mut l_hexColorStringBuffer := i64(StringMaker__new_0())
+        mut l_hexColorStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_hexColorStringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_redIndex < ColorsView__uget_HEXRADIX(this))) {
             jm_append_1__hS(l_hexColorStringBuffer, jgetf_ZERO(ColorsView__uget_commonPhoneStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_hexColorStringBuffer, Integer__s_toString_2__hII(l_redIndex, ColorsView__uget_HEXRADIX(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_greenIndex < ColorsView__uget_HEXRADIX(this))) {
             jm_append_1__hS(l_hexColorStringBuffer, jgetf_ZERO(ColorsView__uget_commonPhoneStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_hexColorStringBuffer, Integer__s_toString_2__hII(l_greenIndex, ColorsView__uget_HEXRADIX(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_blueIndex < ColorsView__uget_HEXRADIX(this))) {
             jm_append_1__hS(l_hexColorStringBuffer, jgetf_ZERO(ColorsView__uget_commonPhoneStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_hexColorStringBuffer, Integer__s_toString_2__hII(l_blueIndex, ColorsView__uget_HEXRADIX(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_colorNode := i64(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jm_toString_0(l_hexColorStringBuffer)))
         _ = l_colorNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_colorNode
+        return jr_fret(l_colorNode)
 }
 fn ColorsView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(1)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorsData__s_getInstance_0()), jr_str("RGB Colors In Hex")))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_blackNode := i64(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jr_str("000000")))
         _ = l_blackNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_node, l_blackNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69476 := true
-_ = jfirst_N69476
+            mut jfirst_N69480 := true
+_ = jfirst_N69480
             for {
-                if (!jfirst_N69476) {
+                if (!jfirst_N69480) {
                     l_index = ji(l_index + ColorsView__uget_delta(this))
                 }
-                jfirst_N69476 = false
+                jfirst_N69480 = false
                 if (!jr_test(jb(l_index < ColorsView__uget_MAX(this)))) {
                     break
                 }
-            mut l_hexColorStringBuffer := i64(StringMaker__new_0())
+            mut l_hexColorStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_hexColorStringBuffer
             if (jexc != 0) {
     break
@@ -207,53 +210,53 @@ _ = jfirst_N69476
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_whiteNode := i64(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jr_str("FFFFFF")))
         _ = l_whiteNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_node, l_whiteNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_blueIndex := i64(jidiv(ColorsView__uget_MAX(this), 2))
         _ = l_blueIndex
-            mut jfirst_N70280 := true
-_ = jfirst_N70280
+            mut jfirst_N70286 := true
+_ = jfirst_N70286
             for {
-                if (!jfirst_N70280) {
+                if (!jfirst_N70286) {
                     l_blueIndex = ji(l_blueIndex + ColorsView__uget_delta(this))
                 }
-                jfirst_N70280 = false
+                jfirst_N70286 = false
                 if (!jr_test(jb(l_blueIndex < ColorsView__uget_MAX(this)))) {
                     break
                 }
             {
                 mut l_greenIndex := i64(0)
             _ = l_greenIndex
-                mut jfirst_N70288 := true
-_ = jfirst_N70288
+                mut jfirst_N70294 := true
+_ = jfirst_N70294
                 for {
-                    if (!jfirst_N70288) {
+                    if (!jfirst_N70294) {
                         l_greenIndex = ji(l_greenIndex + ColorsView__uget_delta(this))
                     }
-                    jfirst_N70288 = false
+                    jfirst_N70294 = false
                     if (!jr_test(jb(l_greenIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                         break
                     }
                 {
                     mut l_redIndex := i64(0)
                 _ = l_redIndex
-                    mut jfirst_N70296 := true
-_ = jfirst_N70296
+                    mut jfirst_N70302 := true
+_ = jfirst_N70302
                     for {
-                        if (!jfirst_N70296) {
+                        if (!jfirst_N70302) {
                             l_redIndex = ji(l_redIndex + ColorsView__uget_delta(this))
                         }
-                        jfirst_N70296 = false
+                        jfirst_N70302 = false
                         if (!jr_test(jb(l_redIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                             break
                         }
@@ -274,44 +277,44 @@ _ = jfirst_N70296
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_redIndex := i64(jidiv(ColorsView__uget_MAX(this), 2))
         _ = l_redIndex
-            mut jfirst_N70676 := true
-_ = jfirst_N70676
+            mut jfirst_N70682 := true
+_ = jfirst_N70682
             for {
-                if (!jfirst_N70676) {
+                if (!jfirst_N70682) {
                     l_redIndex = ji(l_redIndex + ColorsView__uget_delta(this))
                 }
-                jfirst_N70676 = false
+                jfirst_N70682 = false
                 if (!jr_test(jb(l_redIndex < ColorsView__uget_MAX(this)))) {
                     break
                 }
             {
                 mut l_greenIndex := i64(0)
             _ = l_greenIndex
-                mut jfirst_N70684 := true
-_ = jfirst_N70684
+                mut jfirst_N70690 := true
+_ = jfirst_N70690
                 for {
-                    if (!jfirst_N70684) {
+                    if (!jfirst_N70690) {
                         l_greenIndex = ji(l_greenIndex + ColorsView__uget_delta(this))
                     }
-                    jfirst_N70684 = false
+                    jfirst_N70690 = false
                     if (!jr_test(jb(l_greenIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                         break
                     }
                 {
                     mut l_blueIndex := i64(0)
                 _ = l_blueIndex
-                    mut jfirst_N70692 := true
-_ = jfirst_N70692
+                    mut jfirst_N70698 := true
+_ = jfirst_N70698
                     for {
-                        if (!jfirst_N70692) {
+                        if (!jfirst_N70698) {
                             l_blueIndex = ji(l_blueIndex + ColorsView__uget_delta(this))
                         }
-                        jfirst_N70692 = false
+                        jfirst_N70698 = false
                         if (!jr_test(jb(l_blueIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                             break
                         }
@@ -332,44 +335,44 @@ _ = jfirst_N70692
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_greenIndex := i64(jidiv(ColorsView__uget_MAX(this), 2))
         _ = l_greenIndex
-            mut jfirst_N71072 := true
-_ = jfirst_N71072
+            mut jfirst_N71078 := true
+_ = jfirst_N71078
             for {
-                if (!jfirst_N71072) {
+                if (!jfirst_N71078) {
                     l_greenIndex = ji(l_greenIndex + ColorsView__uget_delta(this))
                 }
-                jfirst_N71072 = false
+                jfirst_N71078 = false
                 if (!jr_test(jb(l_greenIndex < ColorsView__uget_MAX(this)))) {
                     break
                 }
             {
                 mut l_redIndex := i64(0)
             _ = l_redIndex
-                mut jfirst_N71080 := true
-_ = jfirst_N71080
+                mut jfirst_N71086 := true
+_ = jfirst_N71086
                 for {
-                    if (!jfirst_N71080) {
+                    if (!jfirst_N71086) {
                         l_redIndex = ji(l_redIndex + ColorsView__uget_delta(this))
                     }
-                    jfirst_N71080 = false
+                    jfirst_N71086 = false
                     if (!jr_test(jb(l_redIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                         break
                     }
                 {
                     mut l_blueIndex := i64(0)
                 _ = l_blueIndex
-                    mut jfirst_N71088 := true
-_ = jfirst_N71088
+                    mut jfirst_N71094 := true
+_ = jfirst_N71094
                     for {
-                        if (!jfirst_N71088) {
+                        if (!jfirst_N71094) {
                             l_blueIndex = ji(l_blueIndex + ColorsView__uget_delta(this))
                         }
-                        jfirst_N71088 = false
+                        jfirst_N71094 = false
                         if (!jr_test(jb(l_blueIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                             break
                         }
@@ -390,44 +393,44 @@ _ = jfirst_N71088
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_greenIndex := i64(0)
         _ = l_greenIndex
-            mut jfirst_N71468 := true
-_ = jfirst_N71468
+            mut jfirst_N71474 := true
+_ = jfirst_N71474
             for {
-                if (!jfirst_N71468) {
+                if (!jfirst_N71474) {
                     l_greenIndex = ji(l_greenIndex + ji(2 * ColorsView__uget_delta(this)))
                 }
-                jfirst_N71468 = false
+                jfirst_N71474 = false
                 if (!jr_test(jb(l_greenIndex < ColorsView__uget_MAX(this)))) {
                     break
                 }
             {
                 mut l_redIndex := i64(0)
             _ = l_redIndex
-                mut jfirst_N71476 := true
-_ = jfirst_N71476
+                mut jfirst_N71482 := true
+_ = jfirst_N71482
                 for {
-                    if (!jfirst_N71476) {
+                    if (!jfirst_N71482) {
                         l_redIndex = ji(l_redIndex + ji(2 * ColorsView__uget_delta(this)))
                     }
-                    jfirst_N71476 = false
+                    jfirst_N71482 = false
                     if (!jr_test(jb(l_redIndex < ColorsView__uget_MAX(this)))) {
                         break
                     }
                 {
                     mut l_blueIndex := i64(0)
                 _ = l_blueIndex
-                    mut jfirst_N71484 := true
-_ = jfirst_N71484
+                    mut jfirst_N71490 := true
+_ = jfirst_N71490
                     for {
-                        if (!jfirst_N71484) {
+                        if (!jfirst_N71490) {
                             l_blueIndex = ji(l_blueIndex + ji(2 * ColorsView__uget_delta(this)))
                         }
-                        jfirst_N71484 = false
+                        jfirst_N71490 = false
                         if (!jr_test(jb(l_blueIndex < ColorsView__uget_MAX(this)))) {
                             break
                         }
@@ -448,8 +451,8 @@ _ = jfirst_N71484
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

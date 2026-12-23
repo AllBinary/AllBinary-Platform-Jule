@@ -19,11 +19,11 @@ let mut RaceTrackGeographicMapCellTypeFactory__sinit: i64 = i64(0)
 let mut RaceTrackGeographicMapCellTypeFactory__sv_instanceC: i64 = i64(0)
 fn RaceTrackGeographicMapCellTypeFactory__sget_instanceC(): i64 {
     RaceTrackGeographicMapCellTypeFactory__clinit()
-    return RaceTrackGeographicMapCellTypeFactory__sv_instanceC
+    return jr_rd(RaceTrackGeographicMapCellTypeFactory__sv_instanceC)
 }
 fn RaceTrackGeographicMapCellTypeFactory__sset_instanceC(v: i64): i64 {
     RaceTrackGeographicMapCellTypeFactory__clinit()
-    RaceTrackGeographicMapCellTypeFactory__sv_instanceC = v
+    RaceTrackGeographicMapCellTypeFactory__sv_instanceC = jr_rcswap(v, RaceTrackGeographicMapCellTypeFactory__sv_instanceC)
     return v
 }
 fn RaceTrackGeographicMapCellTypeFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn RaceTrackGeographicMapCellTypeFactory__clinit(): i64 {
     }
     RaceTrackGeographicMapCellTypeFactory__sinit = 1
     GeographicMapCellTypeFactory__clinit()
-    RaceTrackGeographicMapCellTypeFactory__sv_instanceC = RaceTrackGeographicMapCellTypeFactory__new_0()
+    RaceTrackGeographicMapCellTypeFactory__sv_instanceC = jr_rcswap(RaceTrackGeographicMapCellTypeFactory__new_0(), RaceTrackGeographicMapCellTypeFactory__sv_instanceC)
     return 0
 }
 fn RaceTrackGeographicMapCellTypeFactory__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn RaceTrackGeographicMapCellTypeFactory__initFields(this: i64): i64 {
     return 0
 }
 fn RaceTrackGeographicMapCellTypeFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RaceTrackGeographicMapCellTypeFactory__clinit()
-        return RaceTrackGeographicMapCellTypeFactory__sget_instanceC()
+        return jr_fret(RaceTrackGeographicMapCellTypeFactory__sget_instanceC())
 }
 fn RaceTrackGeographicMapCellTypeFactory__init_0(this: i64): i64 {
     GeographicMapCellTypeFactory__init_0(this)
@@ -86,23 +87,27 @@ fn RaceTrackGeographicMapCellTypeFactory__new_0(): i64 {
     return this
 }
 fn RaceTrackGeographicMapCellTypeFactory__m_getStartType_0(this: i64): i64 {
-        return jm_getType_0(RaceTrackGeographicMapCellTypeFactory__uget_START_LINE_ROAD_CELL_TYPE(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getType_0(RaceTrackGeographicMapCellTypeFactory__uget_START_LINE_ROAD_CELL_TYPE(this)))
 }
 fn RaceTrackGeographicMapCellTypeFactory__m_getEndType_0(this: i64): i64 {
-        return jm_getType_0(RaceTrackGeographicMapCellTypeFactory__uget_FINISH_LINE_ROAD_CELL_TYPE(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getType_0(RaceTrackGeographicMapCellTypeFactory__uget_FINISH_LINE_ROAD_CELL_TYPE(this)))
 }
 fn RaceTrackGeographicMapCellTypeFactory__m_getEmptyType_0(this: i64): i64 {
-        return jm_getType_0(RaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getType_0(RaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE(this)))
 }
 fn RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType(this: i64, p_cellType: i64): i64 {
+    jr_fenterP(0)
     mut l_cellType := i64(p_cellType)
     _ = l_cellType
         if jr_test(jb(jt(jb(l_cellType != RaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE(this))) && jt(jb(l_cellType != RaceTrackGeographicMapCellTypeFactory__uget_EASY_CELL_TYPE(this))))) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 

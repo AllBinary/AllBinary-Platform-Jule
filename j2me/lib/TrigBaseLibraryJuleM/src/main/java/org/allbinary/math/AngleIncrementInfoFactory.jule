@@ -19,11 +19,11 @@ let mut AngleIncrementInfoFactory__sinit: i64 = i64(0)
 let mut AngleIncrementInfoFactory__sv_instance: i64 = i64(0)
 fn AngleIncrementInfoFactory__sget_instance(): i64 {
     AngleIncrementInfoFactory__clinit()
-    return AngleIncrementInfoFactory__sv_instance
+    return jr_rd(AngleIncrementInfoFactory__sv_instance)
 }
 fn AngleIncrementInfoFactory__sset_instance(v: i64): i64 {
     AngleIncrementInfoFactory__clinit()
-    AngleIncrementInfoFactory__sv_instance = v
+    AngleIncrementInfoFactory__sv_instance = jr_rcswap(v, AngleIncrementInfoFactory__sv_instance)
     return v
 }
 fn AngleIncrementInfoFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AngleIncrementInfoFactory__clinit(): i64 {
     }
     AngleIncrementInfoFactory__sinit = 1
     Object__clinit()
-    AngleIncrementInfoFactory__sv_instance = AngleIncrementInfoFactory__new_0()
+    AngleIncrementInfoFactory__sv_instance = jr_rcswap(AngleIncrementInfoFactory__new_0(), AngleIncrementInfoFactory__sv_instance)
     return 0
 }
 fn AngleIncrementInfoFactory__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn AngleIncrementInfoFactory__new_0(): i64 {
     return this
 }
 fn AngleIncrementInfoFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AngleIncrementInfoFactory__clinit()
-        return AngleIncrementInfoFactory__sget_instance()
+        return jr_fret(AngleIncrementInfoFactory__sget_instance())
 }
 fn AngleIncrementInfoFactory__m_getAt_1__pI(this: i64, p_angleIncrement: i64): i64 {
+    jr_fenter(0)
     mut l_angleIncrement := i64(p_angleIncrement)
     _ = l_angleIncrement
         mut l_halfAngleIncrement := i64((jishr(l_angleIncrement, 1)))
@@ -73,21 +75,21 @@ fn AngleIncrementInfoFactory__m_getAt_1__pI(this: i64, p_angleIncrement: i64): i
         mut l_angleIncrementInfoCanBeNull := i64(jr_aget(AngleIncrementInfoFactory__uget_angleIncrementInfo(this), l_halfAngleIncrement))
         _ = l_angleIncrementInfoCanBeNull
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_angleIncrementInfoCanBeNull == 0)) {
             l_angleIncrementInfo = AngleIncrementInfo__new_1(l_angleIncrement)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(AngleIncrementInfoFactory__uget_angleIncrementInfo(this), l_halfAngleIncrement, l_angleIncrementInfo)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_angleIncrementInfo
+            return jr_fret(l_angleIncrementInfo)
         } else {
             l_angleIncrementInfo = l_angleIncrementInfoCanBeNull
         }
-        return l_angleIncrementInfo
+        return jr_fret(l_angleIncrementInfo)
 }
 

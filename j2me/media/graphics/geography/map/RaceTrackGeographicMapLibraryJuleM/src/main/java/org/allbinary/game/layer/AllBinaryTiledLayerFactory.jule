@@ -44,49 +44,51 @@ fn AllBinaryTiledLayerFactory__new_0(): i64 {
     return this
 }
 fn AllBinaryTiledLayerFactory__m_getInstance_2__pOO__xRaceTrackInfo_RaceTrackData(this: i64, p_raceTrackInfo: i64, p_raceTrackData: i64): i64 {
+    jr_fenter(1)
     mut l_raceTrackInfo := i64(p_raceTrackInfo)
     _ = l_raceTrackInfo
     mut l_raceTrackData := i64(p_raceTrackData)
     _ = l_raceTrackData
         mut l_allbinaryTiledLayer := i64(0)
         _ = l_allbinaryTiledLayer
-        mut l_tiledLayer := i64(jm_getInstance_1__hO__xRaceTrackData(TiledLayerFactory__new_0(), l_raceTrackData))
+        mut l_tiledLayer := i64(jm_getInstance_1__hO__xRaceTrackData(jr_hold(0, TiledLayerFactory__new_0()), l_raceTrackData))
         _ = l_tiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_allbinaryTiledLayer = AllBinaryJ2METiledLayer__new_4(jm_getId_0(l_raceTrackData), l_tiledLayer, jm_getMapArray_0(l_raceTrackData), jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCells_1__hU(l_allbinaryTiledLayer, jm_getMapArray_0(l_raceTrackData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_allbinaryTiledLayer
+        return jr_fret(l_allbinaryTiledLayer)
 }
 fn AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO__xRaceTrackData(this: i64, p_raceTrackData: i64): i64 {
+    jr_fenter(1)
     mut l_raceTrackData := i64(p_raceTrackData)
     _ = l_raceTrackData
         mut l_smallIntegerSingletonFactory := i64(SmallIntegerSingletonFactory__s_getInstance_0())
         _ = l_smallIntegerSingletonFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_tiledLayer := i64(jm_getMiniInstance_1__hO__xRaceTrackData(TiledLayerFactory__new_0(), l_raceTrackData))
+        mut l_tiledLayer := i64(jm_getMiniInstance_1__hO__xRaceTrackData(jr_hold(0, TiledLayerFactory__new_0()), l_raceTrackData))
         _ = l_tiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_allbinaryTiledLayer := i64(AllBinaryJ2METiledLayer__new_4(jm_getAt_1__hI(l_smallIntegerSingletonFactory, ji(ji(jm_intValue_0(jm_getId_0(l_raceTrackData)) + 100) + 1)), l_tiledLayer, jm_getMapArray_0(l_raceTrackData), jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0()))))
         _ = l_allbinaryTiledLayer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCells_1__hU(l_allbinaryTiledLayer, jm_getMapArray_0(l_raceTrackData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_allbinaryTiledLayer
+        return jr_fret(l_allbinaryTiledLayer)
 }
 

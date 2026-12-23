@@ -15,15 +15,16 @@
 
 // jclass FileData extends Object
 // jfield FileData NAME ISFILE ISDIRECTORY ISHIDDEN ISABSOLUTE ROOT_NAME PATH ABSOLUTE_PATH CANONICAL_PATH PARENT MINLEN MAXLEN MAXIMAGEFILESIZE MINIMAGEFILESIZE MAXDOWNLOADABLEFILESIZE MINDOWNLOADABLEFILESIZE
+// jprim FileData MINLEN MAXLEN MAXIMAGEFILESIZE MINIMAGEFILESIZE MAXDOWNLOADABLEFILESIZE MINDOWNLOADABLEFILESIZE
 let mut FileData__sinit: i64 = i64(0)
 let mut FileData__sv_instance: i64 = i64(0)
 fn FileData__sget_instance(): i64 {
     FileData__clinit()
-    return FileData__sv_instance
+    return jr_rd(FileData__sv_instance)
 }
 fn FileData__sset_instance(v: i64): i64 {
     FileData__clinit()
-    FileData__sv_instance = v
+    FileData__sv_instance = jr_rcswap(v, FileData__sv_instance)
     return v
 }
 fn FileData__clinit(): i64 {
@@ -32,7 +33,7 @@ fn FileData__clinit(): i64 {
     }
     FileData__sinit = 1
     Object__clinit()
-    FileData__sv_instance = FileData__new_0()
+    FileData__sv_instance = jr_rcswap(FileData__new_0(), FileData__sv_instance)
     return 0
 }
 fn FileData__initFields(this: i64): i64 {
@@ -103,8 +104,9 @@ fn FileData__initFields(this: i64): i64 {
     return 0
 }
 fn FileData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FileData__clinit()
-        return FileData__sget_instance()
+        return jr_fret(FileData__sget_instance())
 }
 fn FileData__init_0(this: i64): i64 {
     Object__init_0(this)

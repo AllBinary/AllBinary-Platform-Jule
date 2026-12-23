@@ -19,11 +19,11 @@ let mut NullTickable__sinit: i64 = i64(0)
 let mut NullTickable__sv_SINGLETON: i64 = i64(0)
 fn NullTickable__sget_SINGLETON(): i64 {
     NullTickable__clinit()
-    return NullTickable__sv_SINGLETON
+    return jr_rd(NullTickable__sv_SINGLETON)
 }
 fn NullTickable__sset_SINGLETON(v: i64): i64 {
     NullTickable__clinit()
-    NullTickable__sv_SINGLETON = v
+    NullTickable__sv_SINGLETON = jr_rcswap(v, NullTickable__sv_SINGLETON)
     return v
 }
 fn NullTickable__clinit(): i64 {
@@ -32,7 +32,7 @@ fn NullTickable__clinit(): i64 {
     }
     NullTickable__sinit = 1
     Object__clinit()
-    NullTickable__sv_SINGLETON = NullTickable__new_0()
+    NullTickable__sv_SINGLETON = jr_rcswap(NullTickable__new_0(), NullTickable__sv_SINGLETON)
     return 0
 }
 fn NullTickable__initFields(this: i64): i64 {
@@ -60,15 +60,18 @@ fn NullTickable__new_0(): i64 {
     return this
 }
 fn NullTickable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NullTickable__clinit()
-        return NullTickable__sget_SINGLETON()
+        return jr_fret(NullTickable__sget_SINGLETON())
 }
 fn NullTickable__m_processTick_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
-    return 0
+    return jr_fretP(0)
 }
 fn NullTickable__m_getName_0(this: i64): i64 {
-        return NullTickable__uget_NAME(this)
+    jr_fenter(0)
+        return jr_fret(NullTickable__uget_NAME(this))
 }
 

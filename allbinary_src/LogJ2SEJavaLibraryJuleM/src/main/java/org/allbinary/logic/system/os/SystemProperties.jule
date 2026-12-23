@@ -19,11 +19,11 @@ let mut SystemProperties__sinit: i64 = i64(0)
 let mut SystemProperties__sv_instance: i64 = i64(0)
 fn SystemProperties__sget_instance(): i64 {
     SystemProperties__clinit()
-    return SystemProperties__sv_instance
+    return jr_rd(SystemProperties__sv_instance)
 }
 fn SystemProperties__sset_instance(v: i64): i64 {
     SystemProperties__clinit()
-    SystemProperties__sv_instance = v
+    SystemProperties__sv_instance = jr_rcswap(v, SystemProperties__sv_instance)
     return v
 }
 fn SystemProperties__clinit(): i64 {
@@ -32,7 +32,7 @@ fn SystemProperties__clinit(): i64 {
     }
     SystemProperties__sinit = 1
     Object__clinit()
-    SystemProperties__sv_instance = SystemProperties__new_0()
+    SystemProperties__sv_instance = jr_rcswap(SystemProperties__new_0(), SystemProperties__sv_instance)
     return 0
 }
 fn SystemProperties__initFields(this: i64): i64 {
@@ -59,8 +59,9 @@ fn SystemProperties__initFields(this: i64): i64 {
     return 0
 }
 fn SystemProperties__s_getInstance_0(): i64 {
+    jr_fenter(0)
     SystemProperties__clinit()
-        return SystemProperties__sget_instance()
+        return jr_fret(SystemProperties__sget_instance())
 }
 fn SystemProperties__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -81,25 +82,30 @@ fn SystemProperties__new_0(): i64 {
     return this
 }
 fn SystemProperties__m_getName_0(this: i64): i64 {
-        return System__s_getProperty_1__hS(SystemProperties__uget_OS_NAME(this))
+    jr_fenter(0)
+        return jr_fret(System__s_getProperty_1__hS(SystemProperties__uget_OS_NAME(this)))
 }
 fn SystemProperties__m_getArch_0(this: i64): i64 {
-        return System__s_getProperty_1__hS(SystemProperties__uget_OS_ARCH(this))
+    jr_fenter(0)
+        return jr_fret(System__s_getProperty_1__hS(SystemProperties__uget_OS_ARCH(this)))
 }
 fn SystemProperties__m_getVersion_0(this: i64): i64 {
-        return System__s_getProperty_1__hS(SystemProperties__uget_OS_VERSION(this))
+    jr_fenter(0)
+        return jr_fret(System__s_getProperty_1__hS(SystemProperties__uget_OS_VERSION(this)))
 }
 fn SystemProperties__m_getUserHomePath_0(this: i64): i64 {
-        return System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME(this))
+    jr_fenter(0)
+        return jr_fret(System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME(this)))
 }
 fn SystemProperties__m_getJavaHome_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N68330 := i64(System__s_getProperty_1__hS(jr_str("java.java.home")))
 _ = jret_N68330
 if (jexc != 0) {
     break
     }
-return jret_N68330
+return jr_fret(jret_N68330)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -107,23 +113,24 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getJavaHome()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getTempDir_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N68534 := i64(System__s_getProperty_1__hS(jr_str("java.io.tmpdir")))
 _ = jret_N68534
 if (jexc != 0) {
     break
     }
-return jret_N68534
+return jr_fret(jret_N68534)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -131,23 +138,24 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getTempDir()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getLibraryPath_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N68725 := i64(System__s_getProperty_1__hS(jr_str("java.library.path")))
 _ = jret_N68725
 if (jexc != 0) {
     break
     }
-return jret_N68725
+return jr_fret(jret_N68725)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -155,23 +163,24 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getLibraryPath()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getClassPath_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N68925 := i64(System__s_getProperty_1__hS(jr_str("java.class.path")))
 _ = jret_N68925
 if (jexc != 0) {
     break
     }
-return jret_N68925
+return jr_fret(jret_N68925)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -179,23 +188,24 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getClassPath()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getUserHome_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N69121 := i64(System__s_getProperty_1__hS(jr_str("user.home")))
 _ = jret_N69121
 if (jexc != 0) {
     break
     }
-return jret_N69121
+return jr_fret(jret_N69121)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -203,23 +213,24 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getUserHome()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getUserDir_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut jret_N69321 := i64(System__s_getProperty_1__hS(jr_str("user.dir")))
 _ = jret_N69321
 if (jexc != 0) {
     break
     }
-return jret_N69321
+return jr_fret(jret_N69321)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -227,22 +238,23 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getUserDir()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_printUsage_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenterP(1)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        jr_println(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Usage: java -cp ")), jm_getClassPath_0(this)), jgetf_SPACE(CommonSeps__s_getInstance_0())), jr_classNameOf(l_anyType))))
+        jr_println(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Usage: java -cp ")), jm_getClassPath_0(this)), jgetf_SPACE(CommonSeps__s_getInstance_0())), jr_classNameOf(l_anyType))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

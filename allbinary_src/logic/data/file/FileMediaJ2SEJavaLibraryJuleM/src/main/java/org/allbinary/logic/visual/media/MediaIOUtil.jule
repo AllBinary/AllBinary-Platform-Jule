@@ -6,11 +6,11 @@ let mut MediaIOUtil__sinit: i64 = i64(0)
 let mut MediaIOUtil__sv_instance: i64 = i64(0)
 fn MediaIOUtil__sget_instance(): i64 {
     MediaIOUtil__clinit()
-    return MediaIOUtil__sv_instance
+    return jr_rd(MediaIOUtil__sv_instance)
 }
 fn MediaIOUtil__sset_instance(v: i64): i64 {
     MediaIOUtil__clinit()
-    MediaIOUtil__sv_instance = v
+    MediaIOUtil__sv_instance = jr_rcswap(v, MediaIOUtil__sv_instance)
     return v
 }
 fn MediaIOUtil__clinit(): i64 {
@@ -19,7 +19,7 @@ fn MediaIOUtil__clinit(): i64 {
     }
     MediaIOUtil__sinit = 1
     Object__clinit()
-    MediaIOUtil__sv_instance = MediaIOUtil__new_0()
+    MediaIOUtil__sv_instance = jr_rcswap(MediaIOUtil__new_0(), MediaIOUtil__sv_instance)
     return 0
 }
 fn MediaIOUtil__initFields(this: i64): i64 {
@@ -43,13 +43,16 @@ fn MediaIOUtil__new_0(): i64 {
     return this
 }
 fn MediaIOUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MediaIOUtil__clinit()
-        return MediaIOUtil__sget_instance()
+        return jr_fret(MediaIOUtil__sget_instance())
 }
 fn MediaIOUtil__m_getReaderFormatNames_0(this: i64): i64 {
-        return ImageIO__s_getReaderFormatNames_0()
+    jr_fenter(0)
+        return jr_fret(ImageIO__s_getReaderFormatNames_0())
 }
 fn MediaIOUtil__m_getWriterFormatNames_0(this: i64): i64 {
-        return ImageIO__s_getWriterFormatNames_0()
+    jr_fenter(0)
+        return jr_fret(ImageIO__s_getWriterFormatNames_0())
 }
 

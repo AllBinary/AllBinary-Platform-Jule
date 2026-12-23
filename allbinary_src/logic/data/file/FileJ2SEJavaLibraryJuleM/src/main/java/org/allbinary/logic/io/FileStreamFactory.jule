@@ -18,11 +18,11 @@ let mut FileStreamFactory__sinit: i64 = i64(0)
 let mut FileStreamFactory__sv_SINGLETON: i64 = i64(0)
 fn FileStreamFactory__sget_SINGLETON(): i64 {
     FileStreamFactory__clinit()
-    return FileStreamFactory__sv_SINGLETON
+    return jr_rd(FileStreamFactory__sv_SINGLETON)
 }
 fn FileStreamFactory__sset_SINGLETON(v: i64): i64 {
     FileStreamFactory__clinit()
-    FileStreamFactory__sv_SINGLETON = v
+    FileStreamFactory__sv_SINGLETON = jr_rcswap(v, FileStreamFactory__sv_SINGLETON)
     return v
 }
 fn FileStreamFactory__clinit(): i64 {
@@ -31,24 +31,25 @@ fn FileStreamFactory__clinit(): i64 {
     }
     FileStreamFactory__sinit = 1
     Object__clinit()
-    FileStreamFactory__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    FileStreamFactory__sv_SINGLETON = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), FileStreamFactory__sv_SINGLETON)
     return 0
 }
 fn FileStreamFactory__initFields(this: i64): i64 {
     return 0
 }
 fn FileStreamFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FileStreamFactory__clinit()
         if jr_test(jb(FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return FileStreamFactory__sget_SINGLETON()
+        return jr_fret(FileStreamFactory__sget_SINGLETON())
 }
 fn FileStreamFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +70,7 @@ fn FileStreamFactory__new_0(): i64 {
     return this
 }
 fn FileStreamFactory__m_getFileInputStreamInstance_2__pSS(this: i64, p_path: i64, p_fileName: i64): i64 {
+    jr_fenter(0)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_fileName := i64(p_fileName)
@@ -76,16 +78,17 @@ fn FileStreamFactory__m_getFileInputStreamInstance_2__pSS(this: i64, p_path: i64
         mut l_FILEABPATH := i64(AbPath__new_2(l_path, l_fileName))
         _ = l_FILEABPATH
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_file := i64(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
+        return jr_fret(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
 }
 fn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: i64, p_path: i64, p_fileName: i64): i64 {
+    jr_fenter(0)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_fileName := i64(p_fileName)
@@ -93,29 +96,30 @@ fn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: i64, p_path: i6
         mut l_FILEABPATH := i64(AbPath__new_2(l_path, l_fileName))
         _ = l_FILEABPATH
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_file := i64(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_exists_0(l_file)) {
             jm_delete_0(l_file)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_createNewFile_0(l_file)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
+        return jr_fret(AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
 }
 fn FileStreamFactory__m_delete_2__pSS(this: i64, p_path: i64, p_fileName: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
     mut l_fileName := i64(p_fileName)
@@ -123,17 +127,17 @@ fn FileStreamFactory__m_delete_2__pSS(this: i64, p_path: i64, p_fileName: i64): 
         mut l_FILEABPATH := i64(AbPath__new_2(l_path, l_fileName))
         _ = l_FILEABPATH
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_file := i64(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_delete_0(l_file)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,11 +18,11 @@ let mut RendererInitializedStupidTimerFactory__sinit: i64 = i64(0)
 let mut RendererInitializedStupidTimerFactory__sv_instance: i64 = i64(0)
 fn RendererInitializedStupidTimerFactory__sget_instance(): i64 {
     RendererInitializedStupidTimerFactory__clinit()
-    return RendererInitializedStupidTimerFactory__sv_instance
+    return jr_rd(RendererInitializedStupidTimerFactory__sv_instance)
 }
 fn RendererInitializedStupidTimerFactory__sset_instance(v: i64): i64 {
     RendererInitializedStupidTimerFactory__clinit()
-    RendererInitializedStupidTimerFactory__sv_instance = v
+    RendererInitializedStupidTimerFactory__sv_instance = jr_rcswap(v, RendererInitializedStupidTimerFactory__sv_instance)
     return v
 }
 fn RendererInitializedStupidTimerFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn RendererInitializedStupidTimerFactory__clinit(): i64 {
     }
     RendererInitializedStupidTimerFactory__sinit = 1
     Object__clinit()
-    RendererInitializedStupidTimerFactory__sv_instance = StupidTimer__new_0()
+    RendererInitializedStupidTimerFactory__sv_instance = jr_rcswap(StupidTimer__new_0(), RendererInitializedStupidTimerFactory__sv_instance)
     return 0
 }
 fn RendererInitializedStupidTimerFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn RendererInitializedStupidTimerFactory__new_0(): i64 {
     return this
 }
 fn RendererInitializedStupidTimerFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RendererInitializedStupidTimerFactory__clinit()
-        return RendererInitializedStupidTimerFactory__sget_instance()
+        return jr_fret(RendererInitializedStupidTimerFactory__sget_instance())
 }
 

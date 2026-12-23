@@ -19,11 +19,11 @@ let mut JavaHelpUtil__sinit: i64 = i64(0)
 let mut JavaHelpUtil__sv_instance: i64 = i64(0)
 fn JavaHelpUtil__sget_instance(): i64 {
     JavaHelpUtil__clinit()
-    return JavaHelpUtil__sv_instance
+    return jr_rd(JavaHelpUtil__sv_instance)
 }
 fn JavaHelpUtil__sset_instance(v: i64): i64 {
     JavaHelpUtil__clinit()
-    JavaHelpUtil__sv_instance = v
+    JavaHelpUtil__sv_instance = jr_rcswap(v, JavaHelpUtil__sv_instance)
     return v
 }
 fn JavaHelpUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn JavaHelpUtil__clinit(): i64 {
     }
     JavaHelpUtil__sinit = 1
     Object__clinit()
-    JavaHelpUtil__sv_instance = JavaHelpUtil__new_0()
+    JavaHelpUtil__sv_instance = jr_rcswap(JavaHelpUtil__new_0(), JavaHelpUtil__sv_instance)
     return 0
 }
 fn JavaHelpUtil__initFields(this: i64): i64 {
@@ -59,8 +59,9 @@ fn JavaHelpUtil__initFields(this: i64): i64 {
     return 0
 }
 fn JavaHelpUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     JavaHelpUtil__clinit()
-        return JavaHelpUtil__sget_instance()
+        return jr_fret(JavaHelpUtil__sget_instance())
 }
 fn JavaHelpUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -81,6 +82,7 @@ fn JavaHelpUtil__new_0(): i64 {
     return this
 }
 fn JavaHelpUtil__m_getHelpSet_1__pS(this: i64, p_filePath: i64): i64 {
+    jr_fenter(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
         for {
@@ -99,7 +101,7 @@ _ = jret_N74007
 if (jexc != 0) {
     break
     }
-return jret_N74007
+return jr_fret(jret_N74007)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -107,16 +109,17 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)), JavaHelpUtil__s_getInstance_0(), jr_str("set"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn JavaHelpUtil__m_getHelpSet_1__pO__xURL(this: i64, p_url: i64): i64 {
+    jr_fenter(0)
     mut l_url := i64(p_url)
     _ = l_url
         for {
@@ -125,7 +128,7 @@ _ = jret_N74198
 if (jexc != 0) {
     break
     }
-return jret_N74198
+return jr_fret(jret_N74198)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -133,16 +136,17 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)), JavaHelpUtil__s_getInstance_0(), jr_str("set"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn JavaHelpUtil__m_show_1__pO__xHelpSet(this: i64, p_helpSet: i64): i64 {
+    jr_fenterP(0)
     mut l_helpSet := i64(p_helpSet)
     _ = l_helpSet
         for {
@@ -175,15 +179,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)), JavaHelpUtil__s_getInstance_0(), jr_str("show"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn JavaHelpUtil__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(0)
     JavaHelpUtil__clinit()
     mut l_args := i64(p_args)
     _ = l_args
@@ -205,8 +210,8 @@ _ = l_e
             jexc = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

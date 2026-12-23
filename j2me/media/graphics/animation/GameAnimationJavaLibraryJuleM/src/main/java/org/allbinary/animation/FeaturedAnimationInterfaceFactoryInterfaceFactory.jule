@@ -18,11 +18,11 @@ let mut FeaturedAnimationInterfaceFactoryInterfaceFactory__sinit: i64 = i64(0)
 let mut FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE: i64 = i64(0)
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__sget_INSTANCE(): i64 {
     FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit()
-    return FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE
+    return jr_rd(FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE)
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__sset_INSTANCE(v: i64): i64 {
     FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit()
-    FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = v
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = jr_rcswap(v, FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE)
     return v
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit(): i64 {
     }
     FeaturedAnimationInterfaceFactoryInterfaceFactory__sinit = 1
     FeaturedResourceFactory__clinit()
-    FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = FeaturedAnimationInterfaceFactoryInterfaceFactory__new_0()
+    FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = jr_rcswap(FeaturedAnimationInterfaceFactoryInterfaceFactory__new_0(), FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE)
     return 0
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__initFields(this: i64): i64 {
@@ -56,15 +56,18 @@ fn FeaturedAnimationInterfaceFactoryInterfaceFactory__new_0(): i64 {
     return this
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit()
-        return FeaturedAnimationInterfaceFactoryInterfaceFactory__sget_INSTANCE()
+        return jr_fret(FeaturedAnimationInterfaceFactoryInterfaceFactory__sget_INSTANCE())
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangle_1__pS(this: i64, p_resource: i64): i64 {
+    jr_fenter(0)
     mut l_resource := i64(p_resource)
     _ = l_resource
-        return jm_getRectangleXY_3__hSII(this, l_resource, 0, 0)
+        return jr_fret(jm_getRectangleXY_3__hSII(this, l_resource, 0, 0))
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII(this: i64, p_resource: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenter(1)
     mut l_resource := i64(p_resource)
     _ = l_resource
     mut l_x := i64(p_x)
@@ -74,33 +77,33 @@ fn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII(t
         mut l_pointFactory := i64(PointFactory__s_getInstance_0())
         _ = l_pointFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_list := i64(jm_getList_0(this))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_scale := i64(jm_intValue_0(jm_getValue_0(jgetf_SCALE(GameConfigurationCentral__s_getInstance_0()))))
         _ = l_scale
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(jm_getList_0(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69205 := true
-_ = jfirst_N69205
+            mut jfirst_N69206 := true
+_ = jfirst_N69206
             for {
-                if (!jfirst_N69205) {
+                if (!jfirst_N69206) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69205 = false
+                jfirst_N69206 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -116,7 +119,7 @@ _ = jfirst_N69205
     break
     }
                 if jr_test(jb(l_rectangle != RectangleFactory__sget_SINGLETON())) {
-                    return Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, l_x, l_y), (jishr((ji(jm_getWidth_0(l_rectangle) * l_scale)), 1)), (jishr((ji(jm_getHeight_0(l_rectangle) * l_scale)), 1)))
+                    return jr_fret(Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, l_x, l_y), (jishr((ji(jm_getWidth_0(l_rectangle) * l_scale)), 1)), (jishr((ji(jm_getHeight_0(l_rectangle) * l_scale)), 1))))
                 }
                 if (jexc != 0) {
     break
@@ -128,41 +131,44 @@ _ = jfirst_N69205
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("No rectangle available for current feature selection or Resource: ")), l_resource))))
+        jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("No rectangle available for current feature selection or Resource: ")), l_resource))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getProcedural_1__pS(this: i64, p_resource: i64): i64 {
+    jr_fenter(0)
     mut l_resource := i64(p_resource)
     _ = l_resource
-        return jm_getBasicAnimationInterfaceFactoryInstance_1__hS(this, l_resource)
+        return jr_fret(jm_getBasicAnimationInterfaceFactoryInstance_1__hS(this, l_resource))
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_get_1__pS(this: i64, p_resource: i64): i64 {
+    jr_fenter(0)
     mut l_resource := i64(p_resource)
     _ = l_resource
-        return jm_getBasicAnimationInterfaceFactoryInstance_1__hS(this, l_resource)
+        return jr_fret(jm_getBasicAnimationInterfaceFactoryInstance_1__hS(this, l_resource))
 }
 fn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS(this: i64, p_resource: i64): i64 {
+    jr_fenter(1)
     mut l_resource := i64(p_resource)
     _ = l_resource
         mut l_list := i64(jm_getList_0(this))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_resourceTypeAvailableList := i64(BasicArrayListD__new_0())
         _ = l_resourceTypeAvailableList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(jm_getList_0(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_featureInterface := i64(0)
         _ = l_featureInterface
@@ -171,13 +177,13 @@ fn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfa
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70226 := true
-_ = jfirst_N70226
+            mut jfirst_N70231 := true
+_ = jfirst_N70231
             for {
-                if (!jfirst_N70226) {
+                if (!jfirst_N70231) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70226 = false
+                jfirst_N70231 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -195,7 +201,7 @@ _ = jfirst_N70226
     break
     }
                 if jr_test(jb(l_animationInterfaceFactoryInterface != NullAnimationFactory__sget_NULL_NOT_FOR_USE_ANIMATION_FACTORY())) {
-                    return l_animationInterfaceFactoryInterface
+                    return jr_fret(l_animationInterfaceFactoryInterface)
                 }
                 if (jexc != 0) {
     break
@@ -207,7 +213,7 @@ _ = jfirst_N70226
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_size_0(l_resourceTypeAvailableList) > 0)) {
             mut l_NO_ANIMATION_AVAILABLE_FROM := i64(jr_str("No animation available from: "))
@@ -220,46 +226,46 @@ _ = jfirst_N70226
             _ = l_HAS_KEY
             mut l_RESOURCES_LABEL := i64(jr_str(" resources "))
             _ = l_RESOURCES_LABEL
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, l_NO_ANIMATION_AVAILABLE_FROM)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_resourceTypeAvailableList))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_appendint_1__hI(l_stringBuffer, l_size)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, l_FOR_FACTORIES)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_size2 := i64(jm_size_0(l_resourceTypeAvailableList))
             _ = l_size2
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N71504 := true
-_ = jfirst_N71504
+                mut jfirst_N71513 := true
+_ = jfirst_N71513
                 for {
-                    if (!jfirst_N71504) {
+                    if (!jfirst_N71513) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71504 = false
+                    jfirst_N71513 = false
                     if (!jr_test(jb(l_index < l_size2))) {
                         break
                     }
@@ -274,26 +280,26 @@ _ = jfirst_N71504
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, l_FOR_RESOURCE)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, l_resource)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N71755 := true
-_ = jfirst_N71755
+                mut jfirst_N71764 := true
+_ = jfirst_N71764
                 for {
-                    if (!jfirst_N71755) {
+                    if (!jfirst_N71764) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71755 = false
+                    jfirst_N71764 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -329,28 +335,28 @@ _ = jfirst_N71755
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N70603 := true
-_ = jfirst_N70603
+                mut jfirst_N70610 := true
+_ = jfirst_N70610
                 for {
-                    if (!jfirst_N70603) {
+                    if (!jfirst_N70610) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70603 = false
+                    jfirst_N70610 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -369,25 +375,25 @@ _ = jfirst_N70603
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_result := i64(jm_toString_0(l_stringBuffer))
             _ = l_result
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jr_str("No feature resource type available for Resource: ")), l_resource), jr_str(" Resource Factories Available: ")), l_result))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

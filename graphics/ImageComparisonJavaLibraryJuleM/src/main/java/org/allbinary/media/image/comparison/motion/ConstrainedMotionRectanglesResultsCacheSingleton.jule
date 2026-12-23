@@ -19,11 +19,11 @@ let mut ConstrainedMotionRectanglesResultsCacheSingleton__sinit: i64 = i64(0)
 let mut ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface: i64 = i64(0)
 fn ConstrainedMotionRectanglesResultsCacheSingleton__sget_cacheInterface(): i64 {
     ConstrainedMotionRectanglesResultsCacheSingleton__clinit()
-    return ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface
+    return jr_rd(ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface)
 }
 fn ConstrainedMotionRectanglesResultsCacheSingleton__sset_cacheInterface(v: i64): i64 {
     ConstrainedMotionRectanglesResultsCacheSingleton__clinit()
-    ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface = v
+    ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface = jr_rcswap(v, ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface)
     return v
 }
 fn ConstrainedMotionRectanglesResultsCacheSingleton__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ConstrainedMotionRectanglesResultsCacheSingleton__clinit(): i64 {
     }
     ConstrainedMotionRectanglesResultsCacheSingleton__sinit = 1
     Object__clinit()
-    ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface = 0
+    ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface = jr_rcswap(0, ConstrainedMotionRectanglesResultsCacheSingleton__sv_cacheInterface)
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
@@ -102,7 +102,8 @@ fn ConstrainedMotionRectanglesResultsCacheSingleton__new_0(): i64 {
     return this
 }
 fn ConstrainedMotionRectanglesResultsCacheSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ConstrainedMotionRectanglesResultsCacheSingleton__clinit()
-        return ConstrainedMotionRectanglesResultsCacheSingleton__sget_cacheInterface()
+        return jr_fret(ConstrainedMotionRectanglesResultsCacheSingleton__sget_cacheInterface())
 }
 

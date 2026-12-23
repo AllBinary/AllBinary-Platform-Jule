@@ -32,18 +32,19 @@ fn PathParser__new_0(): i64 {
     return this
 }
 fn PathParser__s_tokenize_1__pS(p_d: i64): i64 {
+    jr_fenter(0)
     PathParser__clinit()
     mut l_d := i64(p_d)
     _ = l_d
         mut l_tokens := i64(BasicArrayListD__new_0())
         _ = l_tokens
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_sb := i64(StringBuffer__new_0())
         _ = l_sb
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_i := i64(0)
@@ -104,29 +105,30 @@ _ = jfirst_N68418
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_length_0(l_sb) > 0)) {
             jm_add_1__hS(l_tokens, jm_toString_0(l_sb))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_res := i64(jr_newArray(jm_size_0(l_tokens)))
         _ = l_res
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_toArrayType_1__hA__xStringA(l_tokens, l_res)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_res
+        return jr_fret(l_res)
 }
 fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoints: i64): i64 {
+    jr_fenterP(0)
     PathParser__clinit()
     mut l_d := i64(p_d)
     _ = l_d
@@ -139,17 +141,17 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
         mut l_tokens := i64(PathParser__s_tokenize_1__hS(l_d))
         _ = l_tokens
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_count := i64(jr_arrayOf([i64(0)]))
+        mut l_count := i64(jr_arrayOfP([i64(0)]))
         _ = l_count
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_fixedPoint := i64(FixedPoint__s_getInstance_0())
         _ = l_fixedPoint
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_curX := i64(0)
         _ = l_curX
@@ -374,19 +376,20 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: i64, p_outX: i64, p_outY: i64, p_maxPoi
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jr_aget(l_count, 0)
+        return jr_fretP(jr_aget(l_count, 0))
 }
 fn PathParser__s_isCommand_1__pS(p_tok: i64): i64 {
+    jr_fenterP(0)
     PathParser__clinit()
     mut l_tok := i64(p_tok)
     _ = l_tok
         mut l_c := i64(jm_charAt_1__hI(l_tok, 0))
         _ = l_c
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jb(String__m_indexOfChar_1(jr_str("MmLlVvCcZz"), l_c) >= 0)
+        return jr_fretP(jb(String__m_indexOfChar_1(jr_str("MmLlVvCcZz"), l_c) >= 0))
 }
 

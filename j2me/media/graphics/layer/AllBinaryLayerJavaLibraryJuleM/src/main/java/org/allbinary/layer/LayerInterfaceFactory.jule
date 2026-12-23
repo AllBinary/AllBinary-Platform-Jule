@@ -19,11 +19,11 @@ let mut LayerInterfaceFactory__sinit: i64 = i64(0)
 let mut LayerInterfaceFactory__sv_SINGLETON: i64 = i64(0)
 fn LayerInterfaceFactory__sget_SINGLETON(): i64 {
     LayerInterfaceFactory__clinit()
-    return LayerInterfaceFactory__sv_SINGLETON
+    return jr_rd(LayerInterfaceFactory__sv_SINGLETON)
 }
 fn LayerInterfaceFactory__sset_SINGLETON(v: i64): i64 {
     LayerInterfaceFactory__clinit()
-    LayerInterfaceFactory__sv_SINGLETON = v
+    LayerInterfaceFactory__sv_SINGLETON = jr_rcswap(v, LayerInterfaceFactory__sv_SINGLETON)
     return v
 }
 fn LayerInterfaceFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LayerInterfaceFactory__clinit(): i64 {
     }
     LayerInterfaceFactory__sinit = 1
     Object__clinit()
-    LayerInterfaceFactory__sv_SINGLETON = LayerInterfaceFactory__new_0()
+    LayerInterfaceFactory__sv_SINGLETON = jr_rcswap(LayerInterfaceFactory__new_0(), LayerInterfaceFactory__sv_SINGLETON)
     return 0
 }
 fn LayerInterfaceFactory__initFields(this: i64): i64 {
@@ -68,17 +68,20 @@ fn LayerInterfaceFactory__new_0(): i64 {
     return this
 }
 fn LayerInterfaceFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LayerInterfaceFactory__clinit()
-        return LayerInterfaceFactory__sget_SINGLETON()
+        return jr_fret(LayerInterfaceFactory__sget_SINGLETON())
 }
 fn LayerInterfaceFactory__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         LayerInterfaceFactory__uset_list(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LayerInterfaceFactory__m_getNexInstance_4__pOIII__xABHashtable_int_int_int(this: i64, p_hashtable: i64, p_x: i64, p_y: i64, p_z: i64): i64 {
+    jr_fenter(1)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_x := i64(p_x)
@@ -90,31 +93,32 @@ fn LayerInterfaceFactory__m_getNexInstance_4__pOIII__xABHashtable_int_int_int(th
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(LayerInterfaceFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), LayerInterfaceFactory__uget_HASHTABLE_LABEL(this)), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_GET_INSTANCE(l_commonStrings))
+        jm_putF_3__hSOS(LayerInterfaceFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), LayerInterfaceFactory__uget_HASHTABLE_LABEL(this)), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_GET_INSTANCE(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_typeInteger := i64(jm_get_1__hO__xAny(l_hashtable, Layer__sget_ID()))
         _ = l_typeInteger
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_layerInterfaceFactoryInterface := i64(jr_aget(jgetf_objectArray(LayerInterfaceFactory__uget_list(this)), ji(jm_intValue_0(l_typeInteger) - 1)))
         _ = l_layerInterfaceFactoryInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getNextInstance_4__hOIII__xABHashtable_int_int_int(l_layerInterfaceFactoryInterface, l_hashtable, l_x, l_y, l_z)
+        return jr_fret(jm_getNextInstance_4__hOIII__xABHashtable_int_int_int(l_layerInterfaceFactoryInterface, l_hashtable, l_x, l_y, l_z))
 }
 fn LayerInterfaceFactory__m_add_1__pO__xLayerInterfaceFactoryInterface(this: i64, p_layerInterfaceFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_layerInterfaceFactoryInterface := i64(p_layerInterfaceFactoryInterface)
     _ = l_layerInterfaceFactoryInterface
         jm_add_1__hO__xLayerInterfaceFactoryInterface(LayerInterfaceFactory__uget_list(this), l_layerInterfaceFactoryInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -19,11 +19,11 @@ let mut NoGameNotificationHudSingleton__sinit: i64 = i64(0)
 let mut NoGameNotificationHudSingleton__sv_instance: i64 = i64(0)
 fn NoGameNotificationHudSingleton__sget_instance(): i64 {
     NoGameNotificationHudSingleton__clinit()
-    return NoGameNotificationHudSingleton__sv_instance
+    return jr_rd(NoGameNotificationHudSingleton__sv_instance)
 }
 fn NoGameNotificationHudSingleton__sset_instance(v: i64): i64 {
     NoGameNotificationHudSingleton__clinit()
-    NoGameNotificationHudSingleton__sv_instance = v
+    NoGameNotificationHudSingleton__sv_instance = jr_rcswap(v, NoGameNotificationHudSingleton__sv_instance)
     return v
 }
 fn NoGameNotificationHudSingleton__clinit(): i64 {
@@ -32,7 +32,7 @@ fn NoGameNotificationHudSingleton__clinit(): i64 {
     }
     NoGameNotificationHudSingleton__sinit = 1
     Object__clinit()
-    NoGameNotificationHudSingleton__sv_instance = NoGameNotificationHudSingleton__new_0()
+    NoGameNotificationHudSingleton__sv_instance = jr_rcswap(NoGameNotificationHudSingleton__new_0(), NoGameNotificationHudSingleton__sv_instance)
     return 0
 }
 fn NoGameNotificationHudSingleton__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn NoGameNotificationHudSingleton__initFields(this: i64): i64 {
     return 0
 }
 fn NoGameNotificationHudSingleton__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoGameNotificationHudSingleton__clinit()
-        return NoGameNotificationHudSingleton__sget_instance()
+        return jr_fret(NoGameNotificationHudSingleton__sget_instance())
 }
 fn NoGameNotificationHudSingleton__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -98,6 +99,7 @@ fn NoGameNotificationHudSingleton__new_0(): i64 {
     return this
 }
 fn NoGameNotificationHudSingleton__m_getGameNotificationHud_0(this: i64): i64 {
-        return NoGameNotificationHudSingleton__uget_gameNotificationHud(this)
+    jr_fenter(0)
+        return jr_fret(NoGameNotificationHudSingleton__uget_gameNotificationHud(this))
 }
 

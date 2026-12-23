@@ -45,39 +45,40 @@ fn ConstructorUtil__new_0(): i64 {
     return this
 }
 fn ConstructorUtil__s_viewAll_2__pOS(p_myClass: i64, p_lineBreak: i64): i64 {
+    jr_fenter(1)
     ConstructorUtil__clinit()
     mut l_myClass := i64(p_myClass)
     _ = l_myClass
     mut l_lineBreak := i64(p_lineBreak)
     _ = l_lineBreak
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_constructor := i64(jm_getConstructors_0(l_myClass))
         _ = l_constructor
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Constructors: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N67386 := true
-_ = jfirst_N67386
+            mut jfirst_N67389 := true
+_ = jfirst_N67389
             for {
-                if (!jfirst_N67386) {
+                if (!jfirst_N67389) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67386 = false
+                jfirst_N67389 = false
                 if (!jr_test(jb(l_index < jr_alen(l_constructor)))) {
                     break
                 }
@@ -88,11 +89,12 @@ _ = jfirst_N67386
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn ConstructorUtil__s_view_2__pOS(p_constructor: i64, p_lineBreak: i64): i64 {
+    jr_fenter(1)
     ConstructorUtil__clinit()
     mut l_constructor := i64(p_constructor)
     _ = l_constructor
@@ -102,32 +104,32 @@ fn ConstructorUtil__s_view_2__pOS(p_constructor: i64, p_lineBreak: i64): i64 {
             mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
             _ = l_commonSeps
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_getName_0(l_constructor))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_classes := i64(jm_getParameterTypes_0(l_constructor))
             _ = l_classes
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N67879 := true
-_ = jfirst_N67879
+                mut jfirst_N67885 := true
+_ = jfirst_N67885
                 for {
-                    if (!jfirst_N67879) {
+                    if (!jfirst_N67885) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N67879 = false
+                    jfirst_N67885 = false
                     if (!jr_test(jb(l_index < jr_alen(l_classes)))) {
                         break
                     }
@@ -150,16 +152,16 @@ _ = jfirst_N67879
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, l_lineBreak)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_toString_0(l_stringBuffer)
+            return jr_fret(jm_toString_0(l_stringBuffer))
         } else {
-            return jr_str("Constructor Null")
+            return jr_fret(jr_str("Constructor Null"))
         }
-    return 0
+    return jr_fret(0)
 }
 

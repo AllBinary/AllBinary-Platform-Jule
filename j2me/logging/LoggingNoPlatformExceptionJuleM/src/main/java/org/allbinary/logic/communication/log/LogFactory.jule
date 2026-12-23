@@ -18,11 +18,11 @@ let mut LogFactory__sinit: i64 = i64(0)
 let mut LogFactory__sv_LOG: i64 = i64(0)
 fn LogFactory__sget_LOG(): i64 {
     LogFactory__clinit()
-    return LogFactory__sv_LOG
+    return jr_rd(LogFactory__sv_LOG)
 }
 fn LogFactory__sset_LOG(v: i64): i64 {
     LogFactory__clinit()
-    LogFactory__sv_LOG = v
+    LogFactory__sv_LOG = jr_rcswap(v, LogFactory__sv_LOG)
     return v
 }
 fn LogFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LogFactory__clinit(): i64 {
     }
     LogFactory__sinit = 1
     Object__clinit()
-    LogFactory__sv_LOG = Log__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    LogFactory__sv_LOG = jr_rcswap(Log__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())), LogFactory__sv_LOG)
     return 0
 }
 fn LogFactory__initFields(this: i64): i64 {
@@ -55,6 +55,7 @@ fn LogFactory__new_0(): i64 {
     return this
 }
 fn LogFactory__s_getInstance_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenter(0)
     LogFactory__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -66,11 +67,12 @@ fn LogFactory__s_getInstance_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_f
     _ = l_exception
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogFactory__s_getInstanceF_3__pSOS(p_specialMessage: i64, p_anyType: i64, p_functionName: i64): i64 {
+    jr_fenter(0)
     LogFactory__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -80,8 +82,8 @@ fn LogFactory__s_getInstanceF_3__pSOS(p_specialMessage: i64, p_anyType: i64, p_f
     _ = l_functionName
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

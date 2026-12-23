@@ -18,11 +18,11 @@ let mut CustomItemData__sinit: i64 = i64(0)
 let mut CustomItemData__sv_PACKAGE: i64 = i64(0)
 fn CustomItemData__sget_PACKAGE(): i64 {
     CustomItemData__clinit()
-    return CustomItemData__sv_PACKAGE
+    return jr_rd(CustomItemData__sv_PACKAGE)
 }
 fn CustomItemData__sset_PACKAGE(v: i64): i64 {
     CustomItemData__clinit()
-    CustomItemData__sv_PACKAGE = v
+    CustomItemData__sv_PACKAGE = jr_rcswap(v, CustomItemData__sv_PACKAGE)
     return v
 }
 fn CustomItemData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn CustomItemData__clinit(): i64 {
     }
     CustomItemData__sinit = 1
     Object__clinit()
-    CustomItemData__sv_PACKAGE = jr_str("CUSTOMITEM_PACKAGE")
+    CustomItemData__sv_PACKAGE = jr_rcswap(jr_str("CUSTOMITEM_PACKAGE"), CustomItemData__sv_PACKAGE)
     return 0
 }
 fn CustomItemData__initFields(this: i64): i64 {

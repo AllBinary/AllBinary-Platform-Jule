@@ -19,11 +19,11 @@ let mut LockedFeatureNotificationUtil__sinit: i64 = i64(0)
 let mut LockedFeatureNotificationUtil__sv_instance: i64 = i64(0)
 fn LockedFeatureNotificationUtil__sget_instance(): i64 {
     LockedFeatureNotificationUtil__clinit()
-    return LockedFeatureNotificationUtil__sv_instance
+    return jr_rd(LockedFeatureNotificationUtil__sv_instance)
 }
 fn LockedFeatureNotificationUtil__sset_instance(v: i64): i64 {
     LockedFeatureNotificationUtil__clinit()
-    LockedFeatureNotificationUtil__sv_instance = v
+    LockedFeatureNotificationUtil__sv_instance = jr_rcswap(v, LockedFeatureNotificationUtil__sv_instance)
     return v
 }
 fn LockedFeatureNotificationUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LockedFeatureNotificationUtil__clinit(): i64 {
     }
     LockedFeatureNotificationUtil__sinit = 1
     Object__clinit()
-    LockedFeatureNotificationUtil__sv_instance = LockedFeatureNotificationUtil__new_0()
+    LockedFeatureNotificationUtil__sv_instance = jr_rcswap(LockedFeatureNotificationUtil__new_0(), LockedFeatureNotificationUtil__sv_instance)
     return 0
 }
 fn LockedFeatureNotificationUtil__initFields(this: i64): i64 {
@@ -60,35 +60,38 @@ fn LockedFeatureNotificationUtil__new_0(): i64 {
     return this
 }
 fn LockedFeatureNotificationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LockedFeatureNotificationUtil__clinit()
-        return LockedFeatureNotificationUtil__sget_instance()
+        return jr_fret(LockedFeatureNotificationUtil__sget_instance())
 }
 fn LockedFeatureNotificationUtil__m_fire_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), LockedFeatureNotificationUtil__uget_gameNotificationEvent(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LockedFeatureNotificationUtil__m_fireWithColor_1__pO__xBasicColor(this: i64, p_basicColor: i64): i64 {
+    jr_fenterP(0)
     mut l_basicColor := i64(p_basicColor)
     _ = l_basicColor
         jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setBasicColorP_1__hO__xBasicColor(LockedFeatureNotificationUtil__uget_gameNotificationEvent(this), l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), LockedFeatureNotificationUtil__uget_gameNotificationEvent(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -85,43 +85,48 @@ fn HtmlForm__new_1(p_action: i64): i64 {
     return this
 }
 fn HtmlForm__m_setPost_0(this: i64): i64 {
+    jr_fenterP(0)
         HtmlForm__uset_method(this, HtmlForm__uget_POST(this))
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlForm__m_setGet_0(this: i64): i64 {
+    jr_fenterP(0)
         HtmlForm__uset_method(this, HtmlForm__uget_GET(this))
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlForm__m_addInput_1__pO__xHtmlInput(this: i64, p_htmlInput: i64): i64 {
+    jr_fenterP(0)
     mut l_htmlInput := i64(p_htmlInput)
     _ = l_htmlInput
         jm_add_1__hO__xHtmlInput(HtmlForm__uget_inputs(this), l_htmlInput)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlForm__m_addTable_1__pO__xHtmlTable(this: i64, p_htmlTable: i64): i64 {
+    jr_fenterP(0)
     mut l_htmlTable := i64(p_htmlTable)
     _ = l_htmlTable
         jm_add_1__hO__xHtmlTable(HtmlForm__uget_inputs(this), l_htmlTable)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlForm__m_toString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_result := i64(jgetf_EMPTY_STRING(l_stringUtil))
         _ = l_result
         mut l_inputArray := i64(jm_toArray_0(HtmlForm__uget_inputs(this)))
         _ = l_inputArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_inputSize := i64(jr_alen(l_inputArray))
         _ = l_inputSize
@@ -154,9 +159,9 @@ _ = jfirst_N69742
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_result = jr_concat(l_result, HtmlForm__uget_FORMEND(this))
-        return l_result
+        return jr_fret(l_result)
 }
 

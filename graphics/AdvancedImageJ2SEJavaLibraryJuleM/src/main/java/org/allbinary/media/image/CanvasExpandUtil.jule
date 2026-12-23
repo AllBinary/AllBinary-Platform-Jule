@@ -19,11 +19,11 @@ let mut CanvasExpandUtil__sinit: i64 = i64(0)
 let mut CanvasExpandUtil__sv_instance: i64 = i64(0)
 fn CanvasExpandUtil__sget_instance(): i64 {
     CanvasExpandUtil__clinit()
-    return CanvasExpandUtil__sv_instance
+    return jr_rd(CanvasExpandUtil__sv_instance)
 }
 fn CanvasExpandUtil__sset_instance(v: i64): i64 {
     CanvasExpandUtil__clinit()
-    CanvasExpandUtil__sv_instance = v
+    CanvasExpandUtil__sv_instance = jr_rcswap(v, CanvasExpandUtil__sv_instance)
     return v
 }
 fn CanvasExpandUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CanvasExpandUtil__clinit(): i64 {
     }
     CanvasExpandUtil__sinit = 1
     Object__clinit()
-    CanvasExpandUtil__sv_instance = CanvasExpandUtil__new_0()
+    CanvasExpandUtil__sv_instance = jr_rcswap(CanvasExpandUtil__new_0(), CanvasExpandUtil__sv_instance)
     return 0
 }
 fn CanvasExpandUtil__initFields(this: i64): i64 {
@@ -64,10 +64,12 @@ fn CanvasExpandUtil__new_0(): i64 {
     return this
 }
 fn CanvasExpandUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CanvasExpandUtil__clinit()
-        return CanvasExpandUtil__sget_instance()
+        return jr_fret(CanvasExpandUtil__sget_instance())
 }
 fn CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor(this: i64, p_imageProcessorInput: i64, p_increaseX: i64, p_increaseY: i64, p_visitor: i64): i64 {
+    jr_fenterP(1)
     mut l_imageProcessorInput := i64(p_imageProcessorInput)
     _ = l_imageProcessorInput
     mut l_increaseX := i64(p_increaseX)
@@ -79,17 +81,17 @@ fn CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProce
         mut l_imageUtil := i64(ImageUtil__s_getInstance_0())
         _ = l_imageUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_bufferedImageArray := i64(jm_getBufferedImageArray_0(l_imageProcessorInput))
         _ = l_bufferedImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_subBufferedImageArray := i64(jr_newArray(jr_alen(l_bufferedImageArray)))
+        mut l_subBufferedImageArray := i64(jr_hold(0, jr_newArray(jr_alen(l_bufferedImageArray))))
         _ = l_subBufferedImageArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_bufferedImageArray))
         _ = l_size
@@ -98,13 +100,13 @@ fn CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProce
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70444 := true
-_ = jfirst_N70444
+            mut jfirst_N70446 := true
+_ = jfirst_N70446
             for {
-                if (!jfirst_N70444) {
+                if (!jfirst_N70446) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70444 = false
+                jfirst_N70446 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -123,8 +125,8 @@ _ = jfirst_N70444
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

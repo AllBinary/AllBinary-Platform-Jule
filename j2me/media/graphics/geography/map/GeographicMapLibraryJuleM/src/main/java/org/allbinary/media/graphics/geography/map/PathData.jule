@@ -15,15 +15,16 @@
 
 // jclass PathData extends Object
 // jfield PathData OFFSET
+// jprim PathData OFFSET
 let mut PathData__sinit: i64 = i64(0)
 let mut PathData__sv_instance: i64 = i64(0)
 fn PathData__sget_instance(): i64 {
     PathData__clinit()
-    return PathData__sv_instance
+    return jr_rd(PathData__sv_instance)
 }
 fn PathData__sset_instance(v: i64): i64 {
     PathData__clinit()
-    PathData__sv_instance = v
+    PathData__sv_instance = jr_rcswap(v, PathData__sv_instance)
     return v
 }
 fn PathData__clinit(): i64 {
@@ -32,7 +33,7 @@ fn PathData__clinit(): i64 {
     }
     PathData__sinit = 1
     Object__clinit()
-    PathData__sv_instance = PathData__new_0()
+    PathData__sv_instance = jr_rcswap(PathData__new_0(), PathData__sv_instance)
     return 0
 }
 fn PathData__initFields(this: i64): i64 {
@@ -60,7 +61,8 @@ fn PathData__new_0(): i64 {
     return this
 }
 fn PathData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PathData__clinit()
-        return PathData__sget_instance()
+        return jr_fret(PathData__sget_instance())
 }
 

@@ -18,11 +18,11 @@ let mut FileFactory__sinit: i64 = i64(0)
 let mut FileFactory__sv_instance: i64 = i64(0)
 fn FileFactory__sget_instance(): i64 {
     FileFactory__clinit()
-    return FileFactory__sv_instance
+    return jr_rd(FileFactory__sv_instance)
 }
 fn FileFactory__sset_instance(v: i64): i64 {
     FileFactory__clinit()
-    FileFactory__sv_instance = v
+    FileFactory__sv_instance = jr_rcswap(v, FileFactory__sv_instance)
     return v
 }
 fn FileFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn FileFactory__clinit(): i64 {
     }
     FileFactory__sinit = 1
     Object__clinit()
-    FileFactory__sv_instance = FileFactory__new_0()
+    FileFactory__sv_instance = jr_rcswap(FileFactory__new_0(), FileFactory__sv_instance)
     return 0
 }
 fn FileFactory__initFields(this: i64): i64 {
@@ -55,37 +55,41 @@ fn FileFactory__new_0(): i64 {
     return this
 }
 fn FileFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FileFactory__clinit()
-        return FileFactory__sget_instance()
+        return jr_fret(FileFactory__sget_instance())
 }
 fn FileFactory__m_getInstance_1__pS(this: i64, p_filePath: i64): i64 {
+    jr_fenter(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
-        return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath)
+        return jr_fret(AbFile__s_createAbFileFromRawPath_1__hS(l_filePath))
 }
 fn FileFactory__m_getInstance_2__pOS__xAbFile_String(this: i64, p_file: i64, p_childFilePath: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_childFilePath := i64(p_childFilePath)
     _ = l_childFilePath
-        return AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath)
+        return jr_fret(AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath))
 }
 fn FileFactory__m_isFile_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         mut l_file := i64(AbFile__s_createAbFile_1__hS(l_path))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_exists_0(l_file)) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

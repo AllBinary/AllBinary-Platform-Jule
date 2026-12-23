@@ -19,11 +19,11 @@ let mut RemoteHighScoresData__sinit: i64 = i64(0)
 let mut RemoteHighScoresData__sv_SINGLETON: i64 = i64(0)
 fn RemoteHighScoresData__sget_SINGLETON(): i64 {
     RemoteHighScoresData__clinit()
-    return RemoteHighScoresData__sv_SINGLETON
+    return jr_rd(RemoteHighScoresData__sv_SINGLETON)
 }
 fn RemoteHighScoresData__sset_SINGLETON(v: i64): i64 {
     RemoteHighScoresData__clinit()
-    RemoteHighScoresData__sv_SINGLETON = v
+    RemoteHighScoresData__sv_SINGLETON = jr_rcswap(v, RemoteHighScoresData__sv_SINGLETON)
     return v
 }
 fn RemoteHighScoresData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn RemoteHighScoresData__clinit(): i64 {
     }
     RemoteHighScoresData__sinit = 1
     Object__clinit()
-    RemoteHighScoresData__sv_SINGLETON = RemoteHighScoresData__new_0()
+    RemoteHighScoresData__sv_SINGLETON = jr_rcswap(RemoteHighScoresData__new_0(), RemoteHighScoresData__sv_SINGLETON)
     return 0
 }
 fn RemoteHighScoresData__initFields(this: i64): i64 {
@@ -80,7 +80,8 @@ fn RemoteHighScoresData__new_0(): i64 {
     return this
 }
 fn RemoteHighScoresData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RemoteHighScoresData__clinit()
-        return RemoteHighScoresData__sget_SINGLETON()
+        return jr_fret(RemoteHighScoresData__sget_SINGLETON())
 }
 

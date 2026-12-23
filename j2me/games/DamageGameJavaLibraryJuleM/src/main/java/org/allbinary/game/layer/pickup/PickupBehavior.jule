@@ -15,15 +15,16 @@
 
 // jclass PickupBehavior extends Object implements PickupBehaviorInterface
 // jfield PickupBehavior logUtil countedIndex ownerLayerInterface
+// jprim PickupBehavior countedIndex
 let mut PickupBehavior__sinit: i64 = i64(0)
 let mut PickupBehavior__sv_NULL_PICKUP_BEHAVIOR: i64 = i64(0)
 fn PickupBehavior__sget_NULL_PICKUP_BEHAVIOR(): i64 {
     PickupBehavior__clinit()
-    return PickupBehavior__sv_NULL_PICKUP_BEHAVIOR
+    return jr_rd(PickupBehavior__sv_NULL_PICKUP_BEHAVIOR)
 }
 fn PickupBehavior__sset_NULL_PICKUP_BEHAVIOR(v: i64): i64 {
     PickupBehavior__clinit()
-    PickupBehavior__sv_NULL_PICKUP_BEHAVIOR = v
+    PickupBehavior__sv_NULL_PICKUP_BEHAVIOR = jr_rcswap(v, PickupBehavior__sv_NULL_PICKUP_BEHAVIOR)
     return v
 }
 fn PickupBehavior__clinit(): i64 {
@@ -32,7 +33,7 @@ fn PickupBehavior__clinit(): i64 {
     }
     PickupBehavior__sinit = 1
     Object__clinit()
-    PickupBehavior__sv_NULL_PICKUP_BEHAVIOR = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    PickupBehavior__sv_NULL_PICKUP_BEHAVIOR = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), PickupBehavior__sv_NULL_PICKUP_BEHAVIOR)
     return 0
 }
 fn PickupBehavior__initFields(this: i64): i64 {
@@ -43,17 +44,18 @@ fn PickupBehavior__initFields(this: i64): i64 {
     return 0
 }
 fn PickupBehavior__s_getNullInstance_0(): i64 {
+    jr_fenter(0)
     PickupBehavior__clinit()
         if jr_test(jb(PickupBehavior__sget_NULL_PICKUP_BEHAVIOR() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             PickupBehavior__sset_NULL_PICKUP_BEHAVIOR(PickupBehavior__new_2(CollidableCompositeLayer__s_getNullInstance_0(), 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PickupBehavior__sget_NULL_PICKUP_BEHAVIOR()
+        return jr_fret(PickupBehavior__sget_NULL_PICKUP_BEHAVIOR())
 }
 fn PickupBehavior__init_2(this: i64, p_ownerLayerInterface: i64, p_countedIndex: i64): i64 {
     mut l_ownerLayerInterface := i64(p_ownerLayerInterface)
@@ -80,6 +82,7 @@ fn PickupBehavior__new_2(p_ownerLayerInterface: i64, p_countedIndex: i64): i64 {
     return this
 }
 fn PickupBehavior__m_doPickup_1__pO__xPickupProcessorInterface(this: i64, p_pickupProcessorInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_pickupProcessorInterface := i64(p_pickupProcessorInterface)
     _ = l_pickupProcessorInterface
         for {
@@ -103,19 +106,20 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(PickupBehavior__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("doPickup"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PickupBehavior__m_doPickupLayer_1__pO__xPickedUpLayerInterface(this: i64, p_pickupLayerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_pickupLayerInterface := i64(p_pickupLayerInterface)
     _ = l_pickupLayerInterface
         for {
@@ -171,33 +175,35 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jr_str("doPickup"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PickupBehavior__m_add_1__pO__xCountedPickedUpLayerInterfaceFactoryInterface(this: i64, p_countedPickedUpLayerInterfaceFactoryInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_countedPickedUpLayerInterfaceFactoryInterface := i64(p_countedPickedUpLayerInterfaceFactoryInterface)
     _ = l_countedPickedUpLayerInterfaceFactoryInterface
         mut l_partIndex := i64(ji(jm_getId_0(l_countedPickedUpLayerInterfaceFactoryInterface) + PickupBehavior__uget_countedIndex(this)))
         _ = l_partIndex
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addAt_2__hOI__xCountedPickedUpLayerInterfaceFactoryInterface_int(this, l_countedPickedUpLayerInterfaceFactoryInterface, l_partIndex)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PickupBehavior__m_addAt_2__pOI__xCountedPickedUpLayerInterfaceFactoryInterface_int(this: i64, p_countedPickedUpLayerInterfaceFactoryInterface: i64, p_partIndex: i64): i64 {
+    jr_fenterP(0)
     mut l_countedPickedUpLayerInterfaceFactoryInterface := i64(p_countedPickedUpLayerInterfaceFactoryInterface)
     _ = l_countedPickedUpLayerInterfaceFactoryInterface
     mut l_partIndex := i64(p_partIndex)
@@ -207,15 +213,16 @@ fn PickupBehavior__m_addAt_2__pOI__xCountedPickedUpLayerInterfaceFactoryInterfac
         mut l_countedLayerInterfaceFactory := i64(jr_aget(jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer), l_partIndex))
         _ = l_countedLayerInterfaceFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setTotal_1__hI(l_countedLayerInterfaceFactory, ji(jm_getTotal_0(l_countedLayerInterfaceFactory) + jm_getTotal_0(l_countedPickedUpLayerInterfaceFactoryInterface)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__xPickedUpLayerTypeA(this: i64, p_pickedUpLayerTypeArray: i64): i64 {
+    jr_fenter(0)
     mut l_pickedUpLayerTypeArray := i64(p_pickedUpLayerTypeArray)
     _ = l_pickedUpLayerTypeArray
         mut l_collidableDestroyableDamageableLayer := i64(PickupBehavior__uget_ownerLayerInterface(this))
@@ -223,7 +230,7 @@ fn PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__xPicke
         mut l_partInterfaceArray := i64(jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer))
         _ = l_partInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_partInterfaceArray))
         _ = l_size
@@ -264,7 +271,7 @@ _ = jfirst_N74834
                     }
                 if jr_test(jb(jm_getPickedUpLayerType_0(l_countedPickedUpLayerInterfaceFactory) == jr_aget(l_pickedUpLayerTypeArray, l_index2))) {
                     if jr_test(jb(jm_getTotal_0(l_nextCountedLayerInterfaceFactory) > 0)) {
-                        return l_nextCountedLayerInterfaceFactory
+                        return jr_fret(l_nextCountedLayerInterfaceFactory)
                     }
                     if (jexc != 0) {
     break
@@ -281,11 +288,12 @@ _ = jfirst_N74834
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return CountedLayerInterfaceFactoryPart__sget_NULL_COUNTED_LAYER_INTERFACE_FACTORY()
+        return jr_fret(CountedLayerInterfaceFactoryPart__sget_NULL_COUNTED_LAYER_INTERFACE_FACTORY())
 }
 fn PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI(this: i64, p_slotIndex: i64): i64 {
+    jr_fenter(0)
     mut l_slotIndex := i64(p_slotIndex)
     _ = l_slotIndex
         mut l_currentSlot := i64(0)
@@ -295,7 +303,7 @@ fn PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI(this: i64, p_s
         mut l_partInterfaceArray := i64(jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer))
         _ = l_partInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_partInterfaceArray))
         _ = l_size
@@ -320,7 +328,7 @@ _ = jfirst_N75388
     }
             if jr_test(jb(jm_getTotal_0(l_nextCountedLayerInterfaceFactory) > 0)) {
                 if jr_test(jb(l_currentSlot == l_slotIndex)) {
-                    return l_nextCountedLayerInterfaceFactory
+                    return jr_fret(l_nextCountedLayerInterfaceFactory)
                 } else {
                     l_currentSlot = ji(l_currentSlot + 1)
                 }
@@ -331,11 +339,12 @@ _ = jfirst_N75388
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return CountedLayerInterfaceFactoryPart__sget_NULL_COUNTED_LAYER_INTERFACE_FACTORY()
+        return jr_fret(CountedLayerInterfaceFactoryPart__sget_NULL_COUNTED_LAYER_INTERFACE_FACTORY())
 }
 fn PickupBehavior__m_getCountedIndex_0(this: i64): i64 {
-        return PickupBehavior__uget_countedIndex(this)
+    jr_fenterP(0)
+        return jr_fretP(PickupBehavior__uget_countedIndex(this))
 }
 

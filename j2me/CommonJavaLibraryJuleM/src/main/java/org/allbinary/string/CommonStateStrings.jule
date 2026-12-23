@@ -19,11 +19,11 @@ let mut CommonStateStrings__sinit: i64 = i64(0)
 let mut CommonStateStrings__sv_instance: i64 = i64(0)
 fn CommonStateStrings__sget_instance(): i64 {
     CommonStateStrings__clinit()
-    return CommonStateStrings__sv_instance
+    return jr_rd(CommonStateStrings__sv_instance)
 }
 fn CommonStateStrings__sset_instance(v: i64): i64 {
     CommonStateStrings__clinit()
-    CommonStateStrings__sv_instance = v
+    CommonStateStrings__sv_instance = jr_rcswap(v, CommonStateStrings__sv_instance)
     return v
 }
 fn CommonStateStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CommonStateStrings__clinit(): i64 {
     }
     CommonStateStrings__sinit = 1
     Object__clinit()
-    CommonStateStrings__sv_instance = CommonStateStrings__new_0()
+    CommonStateStrings__sv_instance = jr_rcswap(CommonStateStrings__new_0(), CommonStateStrings__sv_instance)
     return 0
 }
 fn CommonStateStrings__initFields(this: i64): i64 {
@@ -104,7 +104,8 @@ fn CommonStateStrings__new_0(): i64 {
     return this
 }
 fn CommonStateStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CommonStateStrings__clinit()
-        return CommonStateStrings__sget_instance()
+        return jr_fret(CommonStateStrings__sget_instance())
 }
 

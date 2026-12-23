@@ -15,6 +15,7 @@
 
 // jclass BasicRandomAI extends BasicAI
 // jfield BasicRandomAI i_random inputProbability visitor keyArray myRandomFactory
+// jprim BasicRandomAI i_random
 let mut BasicRandomAI__sinit: i64 = i64(0)
 fn BasicRandomAI__clinit(): i64 {
     if (BasicRandomAI__sinit != 0) {
@@ -29,7 +30,7 @@ fn BasicRandomAI__initFields(this: i64): i64 {
     if (jexc != 0) {
         return 0
     }
-    BasicRandomAI__uset_keyArray(this, jr_arrayOf([i64(Canvas__sget_UP()), i64(Canvas__sget_DOWN()), i64(Canvas__sget_LEFT()), i64(Canvas__sget_RIGHT()), i64(Canvas__sget_KEY_NUM1()), i64(Canvas__sget_KEY_NUM7()), i64(Canvas__sget_KEY_NUM9())]))
+    BasicRandomAI__uset_keyArray(this, jr_arrayOfP([i64(Canvas__sget_UP()), i64(Canvas__sget_DOWN()), i64(Canvas__sget_LEFT()), i64(Canvas__sget_RIGHT()), i64(Canvas__sget_KEY_NUM1()), i64(Canvas__sget_KEY_NUM7()), i64(Canvas__sget_KEY_NUM9())]))
     if (jexc != 0) {
         return 0
     }
@@ -68,35 +69,36 @@ fn BasicRandomAI__new_4(p_ownerLayerInterface: i64, p_gameInput: i64, p_inputPro
     return this
 }
 fn BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         if jr_test(jm_isTime_1__hL(jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability(this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) {
             BasicRandomAI__uset_i_random(this, jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory(this), jm_getMax_0(BasicRandomAI__uget_inputProbability(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_repeat := i64(0)
             _ = l_repeat
             mut l_repeatLikelyhoodIntegerArray := i64(jm_getRepeatLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this)))
             _ = l_repeatLikelyhoodIntegerArray
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jt(jb(jm_getLastKey_0(this) != (-1))) && jt(jb(jm_intValue_0(jr_aget(l_repeatLikelyhoodIntegerArray, jm_getLastKey_0(this))) >= BasicRandomAI__uget_i_random(this))))) {
                 l_repeat = 1
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jnot(l_repeat)) {
                 mut l_likelyhoodIntegerArray := i64(jm_getLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this)))
                 _ = l_likelyhoodIntegerArray
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 BasicRandomAI__uset_i_random(this, jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory(this), jm_getMax_0(BasicRandomAI__uget_inputProbability(this))))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 mut l_size := i64(jr_alen(BasicRandomAI__uget_keyArray(this)))
                 _ = l_size
@@ -142,17 +144,17 @@ _ = jfirst_N78357
                     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             jm_visit_1__hO(BasicRandomAI__uget_visitor(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

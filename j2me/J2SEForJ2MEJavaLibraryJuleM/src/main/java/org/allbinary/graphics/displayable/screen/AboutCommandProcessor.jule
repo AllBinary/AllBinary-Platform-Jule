@@ -18,11 +18,11 @@ let mut AboutCommandProcessor__sinit: i64 = i64(0)
 let mut AboutCommandProcessor__sv_instance: i64 = i64(0)
 fn AboutCommandProcessor__sget_instance(): i64 {
     AboutCommandProcessor__clinit()
-    return AboutCommandProcessor__sv_instance
+    return jr_rd(AboutCommandProcessor__sv_instance)
 }
 fn AboutCommandProcessor__sset_instance(v: i64): i64 {
     AboutCommandProcessor__clinit()
-    AboutCommandProcessor__sv_instance = v
+    AboutCommandProcessor__sv_instance = jr_rcswap(v, AboutCommandProcessor__sv_instance)
     return v
 }
 fn AboutCommandProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AboutCommandProcessor__clinit(): i64 {
     }
     AboutCommandProcessor__sinit = 1
     Object__clinit()
-    AboutCommandProcessor__sv_instance = AboutCommandProcessor__new_0()
+    AboutCommandProcessor__sv_instance = jr_rcswap(AboutCommandProcessor__new_0(), AboutCommandProcessor__sv_instance)
     return 0
 }
 fn AboutCommandProcessor__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn AboutCommandProcessor__new_0(): i64 {
     return this
 }
 fn AboutCommandProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AboutCommandProcessor__clinit()
-        return AboutCommandProcessor__sget_instance()
+        return jr_fret(AboutCommandProcessor__sget_instance())
 }
 fn AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas(this: i64, p_midletCommandListener: i64, p_command: i64, p_canvas: i64): i64 {
+    jr_fenterP(0)
     mut l_midletCommandListener := i64(p_midletCommandListener)
     _ = l_midletCommandListener
     mut l_command := i64(p_command)
@@ -67,8 +69,8 @@ fn AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas(thi
     _ = l_canvas
         jm_commandAction_2__hOO__xCommand_Canvas(l_midletCommandListener, l_command, l_canvas)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

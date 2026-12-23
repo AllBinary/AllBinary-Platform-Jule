@@ -18,11 +18,11 @@ let mut LockedUtil__sinit: i64 = i64(0)
 let mut LockedUtil__sv_instance: i64 = i64(0)
 fn LockedUtil__sget_instance(): i64 {
     LockedUtil__clinit()
-    return LockedUtil__sv_instance
+    return jr_rd(LockedUtil__sv_instance)
 }
 fn LockedUtil__sset_instance(v: i64): i64 {
     LockedUtil__clinit()
-    LockedUtil__sv_instance = v
+    LockedUtil__sv_instance = jr_rcswap(v, LockedUtil__sv_instance)
     return v
 }
 fn LockedUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LockedUtil__clinit(): i64 {
     }
     LockedUtil__sinit = 1
     Object__clinit()
-    LockedUtil__sv_instance = LockedUtil__new_0()
+    LockedUtil__sv_instance = jr_rcswap(LockedUtil__new_0(), LockedUtil__sv_instance)
     return 0
 }
 fn LockedUtil__initFields(this: i64): i64 {
@@ -55,15 +55,18 @@ fn LockedUtil__new_0(): i64 {
     return this
 }
 fn LockedUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LockedUtil__clinit()
-        return LockedUtil__sget_instance()
+        return jr_fret(LockedUtil__sget_instance())
 }
 fn LockedUtil__m_isLocked_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn LockedUtil__m_isLockedFeature_1__pO__xLockableFeature(this: i64, p_lockableFeatrue: i64): i64 {
+    jr_fenterP(0)
     mut l_lockableFeatrue := i64(p_lockableFeatrue)
     _ = l_lockableFeatrue
-        return 0
+        return jr_fretP(0)
 }
 

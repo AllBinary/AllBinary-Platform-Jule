@@ -19,11 +19,11 @@ let mut InputProcessorFactory__sinit: i64 = i64(0)
 let mut InputProcessorFactory__sv_instance: i64 = i64(0)
 fn InputProcessorFactory__sget_instance(): i64 {
     InputProcessorFactory__clinit()
-    return InputProcessorFactory__sv_instance
+    return jr_rd(InputProcessorFactory__sv_instance)
 }
 fn InputProcessorFactory__sset_instance(v: i64): i64 {
     InputProcessorFactory__clinit()
-    InputProcessorFactory__sv_instance = v
+    InputProcessorFactory__sv_instance = jr_rcswap(v, InputProcessorFactory__sv_instance)
     return v
 }
 fn InputProcessorFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InputProcessorFactory__clinit(): i64 {
     }
     InputProcessorFactory__sinit = 1
     Object__clinit()
-    InputProcessorFactory__sv_instance = InputProcessorFactory__new_0()
+    InputProcessorFactory__sv_instance = jr_rcswap(InputProcessorFactory__new_0(), InputProcessorFactory__sv_instance)
     return 0
 }
 fn InputProcessorFactory__initFields(this: i64): i64 {
@@ -60,10 +60,12 @@ fn InputProcessorFactory__new_0(): i64 {
     return this
 }
 fn InputProcessorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InputProcessorFactory__clinit()
-        return InputProcessorFactory__sget_instance()
+        return jr_fret(InputProcessorFactory__sget_instance())
 }
 fn InputProcessorFactory__m_getInputProcessor_0(this: i64): i64 {
-        return InputProcessorFactory__uget_inputProcessor(this)
+    jr_fenter(0)
+        return jr_fret(InputProcessorFactory__uget_inputProcessor(this))
 }
 

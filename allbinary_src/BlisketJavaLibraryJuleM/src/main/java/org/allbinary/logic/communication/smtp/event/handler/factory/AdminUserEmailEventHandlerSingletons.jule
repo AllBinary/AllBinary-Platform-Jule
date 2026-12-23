@@ -19,11 +19,11 @@ let mut AdminUserEmailEventHandlerSingletons__sinit: i64 = i64(0)
 let mut AdminUserEmailEventHandlerSingletons__sv_instance: i64 = i64(0)
 fn AdminUserEmailEventHandlerSingletons__sget_instance(): i64 {
     AdminUserEmailEventHandlerSingletons__clinit()
-    return AdminUserEmailEventHandlerSingletons__sv_instance
+    return jr_rd(AdminUserEmailEventHandlerSingletons__sv_instance)
 }
 fn AdminUserEmailEventHandlerSingletons__sset_instance(v: i64): i64 {
     AdminUserEmailEventHandlerSingletons__clinit()
-    AdminUserEmailEventHandlerSingletons__sv_instance = v
+    AdminUserEmailEventHandlerSingletons__sv_instance = jr_rcswap(v, AdminUserEmailEventHandlerSingletons__sv_instance)
     return v
 }
 fn AdminUserEmailEventHandlerSingletons__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AdminUserEmailEventHandlerSingletons__clinit(): i64 {
     }
     AdminUserEmailEventHandlerSingletons__sinit = 1
     Object__clinit()
-    AdminUserEmailEventHandlerSingletons__sv_instance = AdminUserEmailEventHandlerSingletons__new_0()
+    AdminUserEmailEventHandlerSingletons__sv_instance = jr_rcswap(AdminUserEmailEventHandlerSingletons__new_0(), AdminUserEmailEventHandlerSingletons__sv_instance)
     return 0
 }
 fn AdminUserEmailEventHandlerSingletons__initFields(this: i64): i64 {
@@ -51,8 +51,9 @@ fn AdminUserEmailEventHandlerSingletons__initFields(this: i64): i64 {
     return 0
 }
 fn AdminUserEmailEventHandlerSingletons__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AdminUserEmailEventHandlerSingletons__clinit()
-        return AdminUserEmailEventHandlerSingletons__sget_instance()
+        return jr_fret(AdminUserEmailEventHandlerSingletons__sget_instance())
 }
 fn AdminUserEmailEventHandlerSingletons__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -82,6 +83,7 @@ fn AdminUserEmailEventHandlerSingletons__new_0(): i64 {
     return this
 }
 fn AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData(this: i64, p_abeClientInformation: i64, p_userEmailEventNameData: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_userEmailEventNameData := i64(p_userEmailEventNameData)
@@ -89,54 +91,54 @@ fn AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInforma
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(AdminUserEmailEventHandlerSingletons__uget_logUtil(this), jgetf_START(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)), this, jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_userEmailEventHandler := i64(jm_get_1__hO__xUserEmailEventNameData(AdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this), l_userEmailEventNameData))
         _ = l_userEmailEventHandler
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_userEmailEventHandler == 0)) {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(AdminUserEmailEventHandlerSingletons__uget_logUtil(this), jr_str("Creating New Named UserEmailEventHandler"), this, jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_userVector := i64(jm_getAdministrators_0(UserEntityFactory__s_getInstance_0()))
             _ = l_userVector
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_newUserEmailEventHandler := i64(jm_getEventHandler_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList(EmailEventHandlerUtil__s_getInstance_0(), l_abeClientInformation, l_userEmailEventNameData, l_userVector))
             _ = l_newUserEmailEventHandler
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_2__hOO__xUserEmailEventNameData_UserEmailEventHandler(AdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this), l_userEmailEventNameData, l_newUserEmailEventHandler)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_newUserEmailEventHandler
+            return jr_fret(l_newUserEmailEventHandler)
         } else {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_putF_3__hSOS(AdminUserEmailEventHandlerSingletons__uget_logUtil(this), jr_str("Returning existing UserEmailEventHandler"), this, jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_userEmailEventHandler
+            return jr_fret(l_userEmailEventHandler)
         }
-    return 0
+    return jr_fret(0)
 }
 

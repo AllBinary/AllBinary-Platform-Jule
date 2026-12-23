@@ -18,11 +18,11 @@ let mut ViewPositionBase__sinit: i64 = i64(0)
 let mut ViewPositionBase__sv_NULL_VIEW_POSITION: i64 = i64(0)
 fn ViewPositionBase__sget_NULL_VIEW_POSITION(): i64 {
     ViewPositionBase__clinit()
-    return ViewPositionBase__sv_NULL_VIEW_POSITION
+    return jr_rd(ViewPositionBase__sv_NULL_VIEW_POSITION)
 }
 fn ViewPositionBase__sset_NULL_VIEW_POSITION(v: i64): i64 {
     ViewPositionBase__clinit()
-    ViewPositionBase__sv_NULL_VIEW_POSITION = v
+    ViewPositionBase__sv_NULL_VIEW_POSITION = jr_rcswap(v, ViewPositionBase__sv_NULL_VIEW_POSITION)
     return v
 }
 fn ViewPositionBase__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ViewPositionBase__clinit(): i64 {
     }
     ViewPositionBase__sinit = 1
     GPoint__clinit()
-    ViewPositionBase__sv_NULL_VIEW_POSITION = ViewPositionBase__new_3(0, 0, 0)
+    ViewPositionBase__sv_NULL_VIEW_POSITION = jr_rcswap(ViewPositionBase__new_3(0, 0, 0), ViewPositionBase__sv_NULL_VIEW_POSITION)
     return 0
 }
 fn ViewPositionBase__initFields(this: i64): i64 {
@@ -62,17 +62,21 @@ fn ViewPositionBase__new_3(p_x: i64, p_y: i64, p_z: i64): i64 {
     return this
 }
 fn ViewPositionBase__m_getX2_0(this: i64): i64 {
-        return jm_getX_0(this)
+    jr_fenterP(0)
+        return jr_fretP(jm_getX_0(this))
 }
 fn ViewPositionBase__m_getY2_0(this: i64): i64 {
-        return jm_getY_0(this)
+    jr_fenterP(0)
+        return jr_fretP(jm_getY_0(this))
 }
 fn ViewPositionBase__m_getZ2_0(this: i64): i64 {
-        return jm_getZ_0(this)
+    jr_fenterP(0)
+        return jr_fretP(jm_getZ_0(this))
 }
 fn ViewPositionBase__m_setAllbinaryLayer_1__pO__xAny(this: i64, p_allbinaryLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_allbinaryLayer := i64(p_allbinaryLayer)
     _ = l_allbinaryLayer
-    return 0
+    return jr_fretP(0)
 }
 

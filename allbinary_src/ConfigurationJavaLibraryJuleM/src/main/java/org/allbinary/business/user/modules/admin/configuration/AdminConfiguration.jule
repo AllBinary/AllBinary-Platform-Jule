@@ -118,42 +118,46 @@ fn AdminConfiguration__new_b_1(p_storeHashMap: i64): i64 {
     return this
 }
 fn AdminConfiguration__m_getFormData_1__pO__xHashMap(this: i64, p_storeHashMap: i64): i64 {
+    jr_fenterP(0)
     mut l_storeHashMap := i64(p_storeHashMap)
     _ = l_storeHashMap
         jm_putF_3__hSOS(AdminConfiguration__uget_logUtil(this), jgetf_START(AdminConfiguration__uget_commonStrings(this)), this, jr_str("getFormData"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setContextConfigurationInterface_1__hO__xContextConfigurationInterface(this, ContextConfiguration__new_1(l_storeHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AdminConfiguration__m_write_0(this: i64): i64 {
-        mut l_contextConfigurationDomDocumentMapping := i64(ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this)))
+    jr_fenterP(1)
+        mut l_contextConfigurationDomDocumentMapping := i64(jr_hold(0, ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this))))
         _ = l_contextConfigurationDomDocumentMapping
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_cryptFileWriter := i64(CryptFileWriter__new_2(jgetf_UNCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0())))
         _ = l_cryptFileWriter
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_write_2__hUU(l_cryptFileWriter, ContextConfigurationPathUtil__s_getAbPath_1__hS(AdminConfigurationData__sget_CONTEXTNAME()), jm_toXmlDoc_0(l_contextConfigurationDomDocumentMapping))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AdminConfiguration__m_getContextConfigurationInterface_0(this: i64): i64 {
-        return AdminConfiguration__uget_contextConfigurationInterface(this)
+    jr_fenter(0)
+        return jr_fret(AdminConfiguration__uget_contextConfigurationInterface(this))
 }
 fn AdminConfiguration__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface(this: i64, p_contextConfigurationInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_contextConfigurationInterface := i64(p_contextConfigurationInterface)
     _ = l_contextConfigurationInterface
         AdminConfiguration__uset_contextConfigurationInterface(this, l_contextConfigurationInterface)
-    return 0
+    return jr_fretP(0)
 }
 

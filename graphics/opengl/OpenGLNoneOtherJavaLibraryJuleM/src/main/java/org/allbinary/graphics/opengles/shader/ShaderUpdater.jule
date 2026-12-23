@@ -19,11 +19,11 @@ let mut ShaderUpdater__sinit: i64 = i64(0)
 let mut ShaderUpdater__sv_instance: i64 = i64(0)
 fn ShaderUpdater__sget_instance(): i64 {
     ShaderUpdater__clinit()
-    return ShaderUpdater__sv_instance
+    return jr_rd(ShaderUpdater__sv_instance)
 }
 fn ShaderUpdater__sset_instance(v: i64): i64 {
     ShaderUpdater__clinit()
-    ShaderUpdater__sv_instance = v
+    ShaderUpdater__sv_instance = jr_rcswap(v, ShaderUpdater__sv_instance)
     return v
 }
 fn ShaderUpdater__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ShaderUpdater__clinit(): i64 {
     }
     ShaderUpdater__sinit = 1
     Object__clinit()
-    ShaderUpdater__sv_instance = ShaderUpdater__new_0()
+    ShaderUpdater__sv_instance = jr_rcswap(ShaderUpdater__new_0(), ShaderUpdater__sv_instance)
     return 0
 }
 fn ShaderUpdater__initFields(this: i64): i64 {
@@ -64,14 +64,16 @@ fn ShaderUpdater__new_0(): i64 {
     return this
 }
 fn ShaderUpdater__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ShaderUpdater__clinit()
-        return ShaderUpdater__sget_instance()
+        return jr_fret(ShaderUpdater__sget_instance())
 }
 fn ShaderUpdater__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig(this: i64, p_gl: i64, p_eglConfig: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_eglConfig := i64(p_eglConfig)
     _ = l_eglConfig
-    return 0
+    return jr_fretP(0)
 }
 

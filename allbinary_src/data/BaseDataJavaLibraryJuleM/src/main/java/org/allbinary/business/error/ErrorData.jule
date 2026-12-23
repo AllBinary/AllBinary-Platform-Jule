@@ -19,11 +19,11 @@ let mut ErrorData__sinit: i64 = i64(0)
 let mut ErrorData__sv_instance: i64 = i64(0)
 fn ErrorData__sget_instance(): i64 {
     ErrorData__clinit()
-    return ErrorData__sv_instance
+    return jr_rd(ErrorData__sv_instance)
 }
 fn ErrorData__sset_instance(v: i64): i64 {
     ErrorData__clinit()
-    ErrorData__sv_instance = v
+    ErrorData__sv_instance = jr_rcswap(v, ErrorData__sv_instance)
     return v
 }
 fn ErrorData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ErrorData__clinit(): i64 {
     }
     ErrorData__sinit = 1
     Object__clinit()
-    ErrorData__sv_instance = ErrorData__new_0()
+    ErrorData__sv_instance = jr_rcswap(ErrorData__new_0(), ErrorData__sv_instance)
     return 0
 }
 fn ErrorData__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn ErrorData__initFields(this: i64): i64 {
     return 0
 }
 fn ErrorData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ErrorData__clinit()
-        return ErrorData__sget_instance()
+        return jr_fret(ErrorData__sget_instance())
 }
 fn ErrorData__init_0(this: i64): i64 {
     Object__init_0(this)

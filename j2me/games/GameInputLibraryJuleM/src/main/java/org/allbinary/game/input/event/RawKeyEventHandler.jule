@@ -19,31 +19,31 @@ let mut RawKeyEventHandler__sinit: i64 = i64(0)
 let mut RawKeyEventHandler__sv_instance: i64 = i64(0)
 fn RawKeyEventHandler__sget_instance(): i64 {
     RawKeyEventHandler__clinit()
-    return RawKeyEventHandler__sv_instance
+    return jr_rd(RawKeyEventHandler__sv_instance)
 }
 fn RawKeyEventHandler__sset_instance(v: i64): i64 {
     RawKeyEventHandler__clinit()
-    RawKeyEventHandler__sv_instance = v
+    RawKeyEventHandler__sv_instance = jr_rcswap(v, RawKeyEventHandler__sv_instance)
     return v
 }
 let mut RawKeyEventHandler__sv_TOTAL_LISTENERS: i64 = i64(0)
 fn RawKeyEventHandler__sget_TOTAL_LISTENERS(): i64 {
     RawKeyEventHandler__clinit()
-    return RawKeyEventHandler__sv_TOTAL_LISTENERS
+    return jr_rd(RawKeyEventHandler__sv_TOTAL_LISTENERS)
 }
 fn RawKeyEventHandler__sset_TOTAL_LISTENERS(v: i64): i64 {
     RawKeyEventHandler__clinit()
-    RawKeyEventHandler__sv_TOTAL_LISTENERS = v
+    RawKeyEventHandler__sv_TOTAL_LISTENERS = jr_rcswap(v, RawKeyEventHandler__sv_TOTAL_LISTENERS)
     return v
 }
 let mut RawKeyEventHandler__sv_LISTENER_LABEL: i64 = i64(0)
 fn RawKeyEventHandler__sget_LISTENER_LABEL(): i64 {
     RawKeyEventHandler__clinit()
-    return RawKeyEventHandler__sv_LISTENER_LABEL
+    return jr_rd(RawKeyEventHandler__sv_LISTENER_LABEL)
 }
 fn RawKeyEventHandler__sset_LISTENER_LABEL(v: i64): i64 {
     RawKeyEventHandler__clinit()
-    RawKeyEventHandler__sv_LISTENER_LABEL = v
+    RawKeyEventHandler__sv_LISTENER_LABEL = jr_rcswap(v, RawKeyEventHandler__sv_LISTENER_LABEL)
     return v
 }
 fn RawKeyEventHandler__clinit(): i64 {
@@ -52,9 +52,9 @@ fn RawKeyEventHandler__clinit(): i64 {
     }
     RawKeyEventHandler__sinit = 1
     Object__clinit()
-    RawKeyEventHandler__sv_instance = RawKeyEventHandler__new_0()
-    RawKeyEventHandler__sv_TOTAL_LISTENERS = jr_str("Total Listeners: ")
-    RawKeyEventHandler__sv_LISTENER_LABEL = jr_str(" Listener: ")
+    RawKeyEventHandler__sv_instance = jr_rcswap(RawKeyEventHandler__new_0(), RawKeyEventHandler__sv_instance)
+    RawKeyEventHandler__sv_TOTAL_LISTENERS = jr_rcswap(jr_str("Total Listeners: "), RawKeyEventHandler__sv_TOTAL_LISTENERS)
+    RawKeyEventHandler__sv_LISTENER_LABEL = jr_rcswap(jr_str(" Listener: "), RawKeyEventHandler__sv_LISTENER_LABEL)
     return 0
 }
 fn RawKeyEventHandler__initFields(this: i64): i64 {
@@ -65,8 +65,9 @@ fn RawKeyEventHandler__initFields(this: i64): i64 {
     return 0
 }
 fn RawKeyEventHandler__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RawKeyEventHandler__clinit()
-        return RawKeyEventHandler__sget_instance()
+        return jr_fret(RawKeyEventHandler__sget_instance())
 }
 fn RawKeyEventHandler__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -91,13 +92,15 @@ fn RawKeyEventHandler__new_0(): i64 {
     return this
 }
 fn RawKeyEventHandler__m_removeAllListeners_0(this: i64): i64 {
+    jr_fenterP(0)
         RawKeyEventHandler__uset_eventListenerInterfaceList(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RawKeyEventHandler__m_addListeners_1__pO__xBasicArrayList(this: i64, p_vector: i64): i64 {
+    jr_fenterP(0)
     mut l_vector := i64(p_vector)
     _ = l_vector
         mut l_eventListenerInterface := i64(0)
@@ -105,7 +108,7 @@ fn RawKeyEventHandler__m_addListeners_1__pO__xBasicArrayList(this: i64, p_vector
         mut l_size := i64(jm_size_0(l_vector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -131,57 +134,62 @@ _ = jfirst_N68224
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         if jr_test(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
             jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         if jr_test(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) {
             jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RawKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xRawKeyEventListener(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RawKeyEventHandler__m_removeListener_1__pO__xRawKeyEventListener(this: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_eventListenerInterface := i64(p_eventListenerInterface)
     _ = l_eventListenerInterface
         jm_remove_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RawKeyEventHandler__m_fireEvent_3__pIIZ(this: i64, p_keyCode: i64, p_deviceId: i64, p_repeated: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
@@ -224,11 +232,12 @@ _ = l_e
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RawKeyEventHandler__m_process_4__pIIZO__xint_int_boolean_RawKeyEventListener(this: i64, p_keyCode: i64, p_deviceId: i64, p_repeated: i64, p_eventListenerInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
@@ -239,26 +248,28 @@ fn RawKeyEventHandler__m_process_4__pIIZO__xint_int_boolean_RawKeyEventListener(
     _ = l_eventListenerInterface
         jm_onEventRaw_3__hIIZ(l_eventListenerInterface, l_keyCode, l_deviceId, l_repeated)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn RawKeyEventHandler__m_getEventListenerInterfaceListP_0(this: i64): i64 {
-        return RawKeyEventHandler__uget_eventListenerInterfaceList(this)
+    jr_fenter(0)
+        return jr_fret(RawKeyEventHandler__uget_eventListenerInterfaceList(this))
 }
 fn RawKeyEventHandler__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, RawKeyEventHandler__sget_TOTAL_LISTENERS())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_eventListenerInterface := i64(0)
         _ = l_eventListenerInterface
@@ -300,8 +311,8 @@ _ = l_e
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

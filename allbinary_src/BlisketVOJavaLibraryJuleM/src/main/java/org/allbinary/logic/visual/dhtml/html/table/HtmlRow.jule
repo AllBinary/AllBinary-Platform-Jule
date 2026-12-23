@@ -15,6 +15,7 @@
 
 // jclass HtmlRow extends HtmlTag
 // jfield HtmlRow END START ENDTAG numberOfColumns before after htmlCellsVector
+// jprim HtmlRow numberOfColumns
 let mut HtmlRow__sinit: i64 = i64(0)
 fn HtmlRow__clinit(): i64 {
     if (HtmlRow__sinit != 0) {
@@ -78,37 +79,40 @@ fn HtmlRow__new_2(p_before: i64, p_after: i64): i64 {
     return this
 }
 fn HtmlRow__m_addCell_1__pO__xHtmlCell(this: i64, p_htmlCell: i64): i64 {
+    jr_fenterP(0)
     mut l_htmlCell := i64(p_htmlCell)
     _ = l_htmlCell
         jm_add_1__hO__xHtmlCell(HtmlRow__uget_htmlCellsVector(this), l_htmlCell)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         HtmlRow__uset_numberOfColumns(this, ji(HtmlRow__uget_numberOfColumns(this) + 1))
-    return 0
+    return jr_fretP(0)
 }
 fn HtmlRow__m_getNumberOfColumns_0(this: i64): i64 {
-        return HtmlRow__uget_numberOfColumns(this)
+    jr_fenterP(0)
+        return jr_fretP(HtmlRow__uget_numberOfColumns(this))
 }
 fn HtmlRow__m_toString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_result := i64(jgetf_EMPTY_STRING(l_stringUtil))
         _ = l_result
         mut l_attributeKeys := i64(jm_toArray_0(jm_keySet_0(HtmlRow__uget_otherAttributes(this))))
         _ = l_attributeKeys
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_attributeSize := i64(jr_alen(l_attributeKeys))
         _ = l_attributeSize
         mut l_cellSize := i64(jm_size_0(HtmlRow__uget_htmlCellsVector(this)))
         _ = l_cellSize
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_result = HtmlRow__uget_before(this)
         l_result = jr_concat(l_result, HtmlRow__uget_START(this))
@@ -148,7 +152,7 @@ _ = jfirst_N69195
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_result = jr_concat(l_result, HtmlRow__uget_END(this))
         {
@@ -172,10 +176,10 @@ _ = jfirst_N69620
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_result = jr_concat(l_result, HtmlRow__uget_ENDTAG(this))
         l_result = jr_concat(l_result, HtmlRow__uget_after(this))
-        return l_result
+        return jr_fret(l_result)
 }
 

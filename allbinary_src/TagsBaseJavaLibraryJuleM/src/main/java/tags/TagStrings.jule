@@ -19,11 +19,11 @@ let mut TagStrings__sinit: i64 = i64(0)
 let mut TagStrings__sv_instance: i64 = i64(0)
 fn TagStrings__sget_instance(): i64 {
     TagStrings__clinit()
-    return TagStrings__sv_instance
+    return jr_rd(TagStrings__sv_instance)
 }
 fn TagStrings__sset_instance(v: i64): i64 {
     TagStrings__clinit()
-    TagStrings__sv_instance = v
+    TagStrings__sv_instance = jr_rcswap(v, TagStrings__sv_instance)
     return v
 }
 fn TagStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TagStrings__clinit(): i64 {
     }
     TagStrings__sinit = 1
     Object__clinit()
-    TagStrings__sv_instance = TagStrings__new_0()
+    TagStrings__sv_instance = jr_rcswap(TagStrings__new_0(), TagStrings__sv_instance)
     return 0
 }
 fn TagStrings__initFields(this: i64): i64 {
@@ -60,7 +60,8 @@ fn TagStrings__new_0(): i64 {
     return this
 }
 fn TagStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TagStrings__clinit()
-        return TagStrings__sget_instance()
+        return jr_fret(TagStrings__sget_instance())
 }
 

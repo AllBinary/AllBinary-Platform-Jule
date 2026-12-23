@@ -15,6 +15,7 @@
 
 // jclass StoreFrontInventoryStatistics extends Object implements StoreFrontInventoryStatisticsInterface
 // jfield StoreFrontInventoryStatistics totalNumberOfItems totalInventorySaleValueMoney
+// jprim StoreFrontInventoryStatistics totalNumberOfItems
 let mut StoreFrontInventoryStatistics__sinit: i64 = i64(0)
 fn StoreFrontInventoryStatistics__clinit(): i64 {
     if (StoreFrontInventoryStatistics__sinit != 0) {
@@ -109,31 +110,36 @@ fn StoreFrontInventoryStatistics__new_1(p_storeFrontInterface: i64): i64 {
     return this
 }
 fn StoreFrontInventoryStatistics__m_getNumber_0(this: i64): i64 {
-        return Long__new_1(StoreFrontInventoryStatistics__uget_totalNumberOfItems(this))
+    jr_fenter(0)
+        return jr_fret(Long__new_1(StoreFrontInventoryStatistics__uget_totalNumberOfItems(this)))
 }
 fn StoreFrontInventoryStatistics__m_getTotal_0(this: i64): i64 {
-        return StoreFrontInventoryStatistics__uget_totalInventorySaleValueMoney(this)
+    jr_fenter(0)
+        return jr_fret(StoreFrontInventoryStatistics__uget_totalInventorySaleValueMoney(this))
 }
 fn StoreFrontInventoryStatistics__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_NUMBEROFITEMS(StoreFrontInventoryStatisticsData__s_getInstance_0()), jm_toString_0(jm_getNumber_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_TOTALVALUE(StoreFrontInventoryStatisticsData__s_getInstance_0()), jm_toString_0(jm_getTotal_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn StoreFrontInventoryStatistics__m_toVector_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn StoreFrontInventoryStatistics__m_getKey_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 

@@ -45,35 +45,36 @@ fn LongUtil__new_0(): i64 {
     return this
 }
 fn LongUtil__s_fillIn_1__pS(p_end: i64): i64 {
+    jr_fenter(1)
     LongUtil__clinit()
     mut l_end := i64(p_end)
     _ = l_end
-        mut l_frameStringBuffer := i64(StringMaker__new_0())
+        mut l_frameStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_frameStringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_length_0(l_frameStringBuffer) < LongData__sget_MAX_LONG_LENGTH())) {
             mut l_commonPhoneStrings := i64(CommonPhoneStrings__s_getInstance_0())
             _ = l_commonPhoneStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_size := i64(ji(LongData__sget_MAX_LONG_LENGTH() - jm_length_0(l_frameStringBuffer)))
             _ = l_size
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N66407 := true
-_ = jfirst_N66407
+                mut jfirst_N66410 := true
+_ = jfirst_N66410
                 for {
-                    if (!jfirst_N66407) {
+                    if (!jfirst_N66410) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N66407 = false
+                    jfirst_N66410 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -84,16 +85,16 @@ _ = jfirst_N66407
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_frameStringBuffer, l_end)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_frameStringBuffer)
+        return jr_fret(jm_toString_0(l_frameStringBuffer))
 }
 

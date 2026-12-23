@@ -19,21 +19,21 @@ let mut ExceptionUtil__sinit: i64 = i64(0)
 let mut ExceptionUtil__sv_instance: i64 = i64(0)
 fn ExceptionUtil__sget_instance(): i64 {
     ExceptionUtil__clinit()
-    return ExceptionUtil__sv_instance
+    return jr_rd(ExceptionUtil__sv_instance)
 }
 fn ExceptionUtil__sset_instance(v: i64): i64 {
     ExceptionUtil__clinit()
-    ExceptionUtil__sv_instance = v
+    ExceptionUtil__sv_instance = jr_rcswap(v, ExceptionUtil__sv_instance)
     return v
 }
 let mut ExceptionUtil__sv_PRETEND_EXCEPTION: i64 = i64(0)
 fn ExceptionUtil__sget_PRETEND_EXCEPTION(): i64 {
     ExceptionUtil__clinit()
-    return ExceptionUtil__sv_PRETEND_EXCEPTION
+    return jr_rd(ExceptionUtil__sv_PRETEND_EXCEPTION)
 }
 fn ExceptionUtil__sset_PRETEND_EXCEPTION(v: i64): i64 {
     ExceptionUtil__clinit()
-    ExceptionUtil__sv_PRETEND_EXCEPTION = v
+    ExceptionUtil__sv_PRETEND_EXCEPTION = jr_rcswap(v, ExceptionUtil__sv_PRETEND_EXCEPTION)
     return v
 }
 fn ExceptionUtil__clinit(): i64 {
@@ -42,8 +42,8 @@ fn ExceptionUtil__clinit(): i64 {
     }
     ExceptionUtil__sinit = 1
     Object__clinit()
-    ExceptionUtil__sv_instance = ExceptionUtil__new_0()
-    ExceptionUtil__sv_PRETEND_EXCEPTION = Exception__new_1(jr_str("Not Really An Exception"))
+    ExceptionUtil__sv_instance = jr_rcswap(ExceptionUtil__new_0(), ExceptionUtil__sv_instance)
+    ExceptionUtil__sv_PRETEND_EXCEPTION = jr_rcswap(Exception__new_1(jr_str("Not Really An Exception")), ExceptionUtil__sv_PRETEND_EXCEPTION)
     return 0
 }
 fn ExceptionUtil__initFields(this: i64): i64 {
@@ -54,8 +54,9 @@ fn ExceptionUtil__initFields(this: i64): i64 {
     return 0
 }
 fn ExceptionUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ExceptionUtil__clinit()
-        return ExceptionUtil__sget_instance()
+        return jr_fret(ExceptionUtil__sget_instance())
 }
 fn ExceptionUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -76,30 +77,31 @@ fn ExceptionUtil__new_0(): i64 {
     return this
 }
 fn ExceptionUtil__m_getStackTrace_1__pO__xThrowable(this: i64, p_e: i64): i64 {
+    jr_fenter(0)
     mut l_e := i64(p_e)
     _ = l_e
         if jr_test(jb(l_e != 0)) {
             mut l_byteArrayOutputStream := i64(ByteArrayOutputStream__new_0())
             _ = l_byteArrayOutputStream
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_printStream := i64(PrintStream__new_1(l_byteArrayOutputStream))
             _ = l_printStream
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_printStackTrace_1__hO__xPrintStream(l_e, l_printStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_output := i64(jm_toString_0(l_byteArrayOutputStream))
             _ = l_output
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_newString1(l_output)
+            return jr_fret(jr_newString1(l_output))
         }
-        return ExceptionUtil__uget_NONE(this)
+        return jr_fret(ExceptionUtil__uget_NONE(this))
 }
 

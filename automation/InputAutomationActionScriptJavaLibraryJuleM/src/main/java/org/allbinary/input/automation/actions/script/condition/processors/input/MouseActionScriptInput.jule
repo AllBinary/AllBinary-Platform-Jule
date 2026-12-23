@@ -15,15 +15,16 @@
 
 // jclass MouseActionScriptInput extends BasicProfileActionScriptInput implements MouseActionScriptInputInterface
 // jfield MouseActionScriptInput logUtil point buttons mouseActionScriptInputJPanel
+// jprim MouseActionScriptInput buttons
 let mut MouseActionScriptInput__sinit: i64 = i64(0)
 let mut MouseActionScriptInput__sv_NAME: i64 = i64(0)
 fn MouseActionScriptInput__sget_NAME(): i64 {
     MouseActionScriptInput__clinit()
-    return MouseActionScriptInput__sv_NAME
+    return jr_rd(MouseActionScriptInput__sv_NAME)
 }
 fn MouseActionScriptInput__sset_NAME(v: i64): i64 {
     MouseActionScriptInput__clinit()
-    MouseActionScriptInput__sv_NAME = v
+    MouseActionScriptInput__sv_NAME = jr_rcswap(v, MouseActionScriptInput__sv_NAME)
     return v
 }
 fn MouseActionScriptInput__clinit(): i64 {
@@ -32,7 +33,7 @@ fn MouseActionScriptInput__clinit(): i64 {
     }
     MouseActionScriptInput__sinit = 1
     BasicProfileActionScriptInput__clinit()
-    MouseActionScriptInput__sv_NAME = jr_str("Mouse")
+    MouseActionScriptInput__sv_NAME = jr_rcswap(jr_str("Mouse"), MouseActionScriptInput__sv_NAME)
     return 0
 }
 fn MouseActionScriptInput__initFields(this: i64): i64 {
@@ -211,160 +212,169 @@ fn MouseActionScriptInput__new_0(): i64 {
     return this
 }
 fn MouseActionScriptInput__m_setPoint_1__pO__xPoint(this: i64, p_point: i64): i64 {
+    jr_fenterP(0)
     mut l_point := i64(p_point)
     _ = l_point
         MouseActionScriptInput__uset_point(this, l_point)
-    return 0
+    return jr_fretP(0)
 }
 fn MouseActionScriptInput__m_getPoint_0(this: i64): i64 {
-        return MouseActionScriptInput__uget_point(this)
+    jr_fenter(0)
+        return jr_fret(MouseActionScriptInput__uget_point(this))
 }
 fn MouseActionScriptInput__m_getButtonClicks_0(this: i64): i64 {
-        return MouseActionScriptInput__uget_buttons(this)
+    jr_fenterP(0)
+        return jr_fretP(MouseActionScriptInput__uget_buttons(this))
 }
 fn MouseActionScriptInput__m_setButtonClicks_1__pI(this: i64, p_buttons: i64): i64 {
+    jr_fenterP(0)
     mut l_buttons := i64(p_buttons)
     _ = l_buttons
         MouseActionScriptInput__uset_buttons(this, l_buttons)
-    return 0
+    return jr_fretP(0)
 }
 fn MouseActionScriptInput__m_showDialog_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_setVisible_1__hZ(jm_getMouseActionJDialog_0(MouseActionScriptInput__uget_mouseActionScriptInputJPanel(this)), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MouseActionScriptInput__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, MouseActionScriptInputData__sget_BUTTONS(), jr_strOfLong(jm_getButtonClicks_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(MouseActionScriptInput__uget_logUtil(this), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toHashMap()"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn MouseActionScriptInput__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(BasicProfileActionScriptInput__m_toXmlNode_1__hO__xDocument(this, l_document))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_mouseNode := i64(ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, MouseActionScriptInputData__sget_NAME(), jm_toHashMap_0(this)))
         _ = l_mouseNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_node, l_mouseNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, MouseActionScriptInputData__sget_MOVE_X(), jr_strOfLong(jgetf_x(jm_getPoint_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, MouseActionScriptInputData__sget_MOVE_Y(), jr_strOfLong(jgetf_y(jm_getPoint_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_mouseNode, ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, MouseActionScriptInputData__sget_MOVE(), l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn MouseActionScriptInput__m_process_1__pO__xLong(this: i64, p_frame: i64): i64 {
+    jr_fenterP(0)
     mut l_frame := i64(p_frame)
     _ = l_frame
         MouseInputAutomationProcessor__s_process_1__hO(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MouseActionScriptInput__m_log_0(this: i64): i64 {
-        mut l_buttonStringBuffer := i64(StringMaker__new_0())
+    jr_fenterP(1)
+        mut l_buttonStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_buttonStringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_buttonStringBuffer, jr_str("1: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_booleanFactory := i64(BooleanFactory__s_getInstance_0())
         _ = l_booleanFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(((jm_getButtonClicks_0(this) & InputEvent__sget_BUTTON1_MASK())) != 0)) {
             jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_buttonStringBuffer, jr_str(" 2: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(((jm_getButtonClicks_0(this) & InputEvent__sget_BUTTON2_MASK())) != 0)) {
             jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_buttonStringBuffer, jr_str(" 3: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(((jm_getButtonClicks_0(this) & InputEvent__sget_BUTTON3_MASK())) != 0)) {
             jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(MouseActionScriptInput__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Input Type: "), jm_getName_0(jm_getInputRobotInterface_0(this))), jr_str(" Point: ")), jr_strOf(jm_getPoint_0(this))), jr_str(" Buttons Clicked: ")), jm_toString_0(l_buttonStringBuffer)), this, jr_str("log"))
+        jm_putF_3__hSOS(MouseActionScriptInput__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concat(jr_str("Input Type: "), jm_getName_0(jm_getInputRobotInterface_0(this))), jr_str(" Point: "), 1, 0), jr_strOf(jm_getPoint_0(this)), 1, 0), jr_str(" Buttons Clicked: "), 1, 0), jm_toString_0(l_buttonStringBuffer), 1, 0), this, jr_str("log"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,11 +18,11 @@ let mut ModelViewProjection__sinit: i64 = i64(0)
 let mut ModelViewProjection__sv_instance: i64 = i64(0)
 fn ModelViewProjection__sget_instance(): i64 {
     ModelViewProjection__clinit()
-    return ModelViewProjection__sv_instance
+    return jr_rd(ModelViewProjection__sv_instance)
 }
 fn ModelViewProjection__sset_instance(v: i64): i64 {
     ModelViewProjection__clinit()
-    ModelViewProjection__sv_instance = v
+    ModelViewProjection__sv_instance = jr_rcswap(v, ModelViewProjection__sv_instance)
     return v
 }
 fn ModelViewProjection__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ModelViewProjection__clinit(): i64 {
     }
     ModelViewProjection__sinit = 1
     Object__clinit()
-    ModelViewProjection__sv_instance = ModelViewProjection__new_0()
+    ModelViewProjection__sv_instance = jr_rcswap(ModelViewProjection__new_0(), ModelViewProjection__sv_instance)
     return 0
 }
 fn ModelViewProjection__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ModelViewProjection__new_0(): i64 {
     return this
 }
 fn ModelViewProjection__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ModelViewProjection__clinit()
-        return ModelViewProjection__sget_instance()
+        return jr_fret(ModelViewProjection__sget_instance())
 }
 fn ModelViewProjection__m_get_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 

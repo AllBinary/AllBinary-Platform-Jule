@@ -17,11 +17,11 @@ let mut AdvancedRTSLayerUtil__sinit: i64 = i64(0)
 let mut AdvancedRTSLayerUtil__sv_instance: i64 = i64(0)
 fn AdvancedRTSLayerUtil__sget_instance(): i64 {
     AdvancedRTSLayerUtil__clinit()
-    return AdvancedRTSLayerUtil__sv_instance
+    return jr_rd(AdvancedRTSLayerUtil__sv_instance)
 }
 fn AdvancedRTSLayerUtil__sset_instance(v: i64): i64 {
     AdvancedRTSLayerUtil__clinit()
-    AdvancedRTSLayerUtil__sv_instance = v
+    AdvancedRTSLayerUtil__sv_instance = jr_rcswap(v, AdvancedRTSLayerUtil__sv_instance)
     return v
 }
 fn AdvancedRTSLayerUtil__clinit(): i64 {
@@ -30,7 +30,7 @@ fn AdvancedRTSLayerUtil__clinit(): i64 {
     }
     AdvancedRTSLayerUtil__sinit = 1
     Object__clinit()
-    AdvancedRTSLayerUtil__sv_instance = AdvancedRTSLayerUtil__new_0()
+    AdvancedRTSLayerUtil__sv_instance = jr_rcswap(AdvancedRTSLayerUtil__new_0(), AdvancedRTSLayerUtil__sv_instance)
     return 0
 }
 fn AdvancedRTSLayerUtil__initFields(this: i64): i64 {
@@ -54,21 +54,23 @@ fn AdvancedRTSLayerUtil__new_0(): i64 {
     return this
 }
 fn AdvancedRTSLayerUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AdvancedRTSLayerUtil__clinit()
-        return AdvancedRTSLayerUtil__sget_instance()
+        return jr_fret(AdvancedRTSLayerUtil__sget_instance())
 }
 fn AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap(this: i64, p_baseRaceTrackGeographicMap: i64): i64 {
+    jr_fenter(0)
     mut l_baseRaceTrackGeographicMap := i64(p_baseRaceTrackGeographicMap)
     _ = l_baseRaceTrackGeographicMap
         mut l_hashtable := i64(jm_createFakeRTSLayerHashtable_1__hO__xBaseRaceTrackGeographicMap(RTSLayerUtil__s_getInstance_0(), l_baseRaceTrackGeographicMap))
         _ = l_hashtable
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hUU(l_hashtable, WorkWaypoint__sget_ID(), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 50))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashtable
+        return jr_fret(l_hashtable)
 }
 

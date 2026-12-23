@@ -18,11 +18,11 @@ let mut UsersData__sinit: i64 = i64(0)
 let mut UsersData__sv_NAME: i64 = i64(0)
 fn UsersData__sget_NAME(): i64 {
     UsersData__clinit()
-    return UsersData__sv_NAME
+    return jr_rd(UsersData__sv_NAME)
 }
 fn UsersData__sset_NAME(v: i64): i64 {
     UsersData__clinit()
-    UsersData__sv_NAME = v
+    UsersData__sv_NAME = jr_rcswap(v, UsersData__sv_NAME)
     return v
 }
 fn UsersData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn UsersData__clinit(): i64 {
     }
     UsersData__sinit = 1
     Object__clinit()
-    UsersData__sv_NAME = jr_str("USERS_NAME")
+    UsersData__sv_NAME = jr_rcswap(jr_str("USERS_NAME"), UsersData__sv_NAME)
     return 0
 }
 fn UsersData__initFields(this: i64): i64 {

@@ -18,11 +18,11 @@ let mut GameYouLoseSound__sinit: i64 = i64(0)
 let mut GameYouLoseSound__sv_soundInterface: i64 = i64(0)
 fn GameYouLoseSound__sget_soundInterface(): i64 {
     GameYouLoseSound__clinit()
-    return GameYouLoseSound__sv_soundInterface
+    return jr_rd(GameYouLoseSound__sv_soundInterface)
 }
 fn GameYouLoseSound__sset_soundInterface(v: i64): i64 {
     GameYouLoseSound__clinit()
-    GameYouLoseSound__sv_soundInterface = v
+    GameYouLoseSound__sv_soundInterface = jr_rcswap(v, GameYouLoseSound__sv_soundInterface)
     return v
 }
 fn GameYouLoseSound__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GameYouLoseSound__clinit(): i64 {
     }
     GameYouLoseSound__sinit = 1
     CompositeSound__clinit()
-    GameYouLoseSound__sv_soundInterface = GameYouLoseSound__new_0()
+    GameYouLoseSound__sv_soundInterface = jr_rcswap(GameYouLoseSound__new_0(), GameYouLoseSound__sv_soundInterface)
     return 0
 }
 fn GameYouLoseSound__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn GameYouLoseSound__new_0(): i64 {
     return this
 }
 fn GameYouLoseSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameYouLoseSound__clinit()
-        return GameYouLoseSound__sget_soundInterface()
+        return jr_fret(GameYouLoseSound__sget_soundInterface())
 }
 

@@ -7,11 +7,11 @@ let mut FontDebugBase__sinit: i64 = i64(0)
 let mut FontDebugBase__sv_instanceBase: i64 = i64(0)
 fn FontDebugBase__sget_instanceBase(): i64 {
     FontDebugBase__clinit()
-    return FontDebugBase__sv_instanceBase
+    return jr_rd(FontDebugBase__sv_instanceBase)
 }
 fn FontDebugBase__sset_instanceBase(v: i64): i64 {
     FontDebugBase__clinit()
-    FontDebugBase__sv_instanceBase = v
+    FontDebugBase__sv_instanceBase = jr_rcswap(v, FontDebugBase__sv_instanceBase)
     return v
 }
 fn FontDebugBase__clinit(): i64 {
@@ -20,7 +20,7 @@ fn FontDebugBase__clinit(): i64 {
     }
     FontDebugBase__sinit = 1
     Object__clinit()
-    FontDebugBase__sv_instanceBase = FontDebugBase__new_0()
+    FontDebugBase__sv_instanceBase = jr_rcswap(FontDebugBase__new_0(), FontDebugBase__sv_instanceBase)
     return 0
 }
 fn FontDebugBase__initFields(this: i64): i64 {
@@ -48,10 +48,12 @@ fn FontDebugBase__new_0(): i64 {
     return this
 }
 fn FontDebugBase__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FontDebugBase__clinit()
-        return FontDebugBase__sget_instanceBase()
+        return jr_fret(FontDebugBase__sget_instanceBase())
 }
 fn FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker(this: i64, p_currentFont: i64, p_convertedTextSize: i64, p_displayMetrics: i64, p_stringBuffer: i64): i64 {
+    jr_fenterP(0)
     mut l_currentFont := i64(p_currentFont)
     _ = l_currentFont
     mut l_convertedTextSize := i64(p_convertedTextSize)
@@ -60,16 +62,18 @@ fn FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker(this: i64
     _ = l_displayMetrics
     mut l_stringBuffer := i64(p_stringBuffer)
     _ = l_stringBuffer
-    return 0
+    return jr_fretP(0)
 }
 fn FontDebugBase__m_debugDpi_2__pIO__xint_StringMaker(this: i64, p_densityDpi: i64, p_stringBuffer: i64): i64 {
+    jr_fenterP(0)
     mut l_densityDpi := i64(p_densityDpi)
     _ = l_densityDpi
     mut l_stringBuffer := i64(p_stringBuffer)
     _ = l_stringBuffer
-    return 0
+    return jr_fretP(0)
 }
 fn FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker(this: i64, p_currentFont: i64, p_convertedTextSize: i64, p_longestDimensionTotalPixels: i64, p_stringBuffer: i64): i64 {
+    jr_fenterP(0)
     mut l_currentFont := i64(p_currentFont)
     _ = l_currentFont
     mut l_convertedTextSize := i64(p_convertedTextSize)
@@ -78,6 +82,6 @@ fn FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker(this: i
     _ = l_longestDimensionTotalPixels
     mut l_stringBuffer := i64(p_stringBuffer)
     _ = l_stringBuffer
-    return 0
+    return jr_fretP(0)
 }
 

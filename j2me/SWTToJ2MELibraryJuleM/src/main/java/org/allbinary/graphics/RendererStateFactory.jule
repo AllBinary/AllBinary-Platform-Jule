@@ -15,15 +15,16 @@
 
 // jclass RendererStateFactory extends Object
 // jfield RendererStateFactory loaded surfaceChanged
+// jprim RendererStateFactory loaded surfaceChanged
 let mut RendererStateFactory__sinit: i64 = i64(0)
 let mut RendererStateFactory__sv_instance: i64 = i64(0)
 fn RendererStateFactory__sget_instance(): i64 {
     RendererStateFactory__clinit()
-    return RendererStateFactory__sv_instance
+    return jr_rd(RendererStateFactory__sv_instance)
 }
 fn RendererStateFactory__sset_instance(v: i64): i64 {
     RendererStateFactory__clinit()
-    RendererStateFactory__sv_instance = v
+    RendererStateFactory__sv_instance = jr_rcswap(v, RendererStateFactory__sv_instance)
     return v
 }
 fn RendererStateFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn RendererStateFactory__clinit(): i64 {
     }
     RendererStateFactory__sinit = 1
     Object__clinit()
-    RendererStateFactory__sv_instance = RendererStateFactory__new_0()
+    RendererStateFactory__sv_instance = jr_rcswap(RendererStateFactory__new_0(), RendererStateFactory__sv_instance)
     return 0
 }
 fn RendererStateFactory__initFields(this: i64): i64 {
@@ -64,25 +65,30 @@ fn RendererStateFactory__new_0(): i64 {
     return this
 }
 fn RendererStateFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RendererStateFactory__clinit()
-        return RendererStateFactory__sget_instance()
+        return jr_fret(RendererStateFactory__sget_instance())
 }
 fn RendererStateFactory__m_setLoaded_1__pZ(this: i64, p_loaded: i64): i64 {
+    jr_fenterP(0)
     mut l_loaded := i64(p_loaded)
     _ = l_loaded
         RendererStateFactory__uset_loaded(this, l_loaded)
-    return 0
+    return jr_fretP(0)
 }
 fn RendererStateFactory__m_isLoaded_0(this: i64): i64 {
-        return RendererStateFactory__uget_loaded(this)
+    jr_fenterP(0)
+        return jr_fretP(RendererStateFactory__uget_loaded(this))
 }
 fn RendererStateFactory__m_setSurfaceChanged_1__pZ(this: i64, p_initialized: i64): i64 {
+    jr_fenterP(0)
     mut l_initialized := i64(p_initialized)
     _ = l_initialized
         RendererStateFactory__uset_surfaceChanged(this, l_initialized)
-    return 0
+    return jr_fretP(0)
 }
 fn RendererStateFactory__m_isSurfaceChanged_0(this: i64): i64 {
-        return RendererStateFactory__uget_surfaceChanged(this)
+    jr_fenterP(0)
+        return jr_fretP(RendererStateFactory__uget_surfaceChanged(this))
 }
 

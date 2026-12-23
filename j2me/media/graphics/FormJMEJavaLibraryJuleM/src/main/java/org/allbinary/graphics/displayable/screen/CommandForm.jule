@@ -19,11 +19,11 @@ let mut CommandForm__sinit: i64 = i64(0)
 let mut CommandForm__sv_NULL_COMMAND_FORM: i64 = i64(0)
 fn CommandForm__sget_NULL_COMMAND_FORM(): i64 {
     CommandForm__clinit()
-    return CommandForm__sv_NULL_COMMAND_FORM
+    return jr_rd(CommandForm__sv_NULL_COMMAND_FORM)
 }
 fn CommandForm__sset_NULL_COMMAND_FORM(v: i64): i64 {
     CommandForm__clinit()
-    CommandForm__sv_NULL_COMMAND_FORM = v
+    CommandForm__sv_NULL_COMMAND_FORM = jr_rcswap(v, CommandForm__sv_NULL_COMMAND_FORM)
     return v
 }
 fn CommandForm__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CommandForm__clinit(): i64 {
     }
     CommandForm__sinit = 1
     Form__clinit()
-    CommandForm__sv_NULL_COMMAND_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    CommandForm__sv_NULL_COMMAND_FORM = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), CommandForm__sv_NULL_COMMAND_FORM)
     return 0
 }
 fn CommandForm__initFields(this: i64): i64 {
@@ -51,17 +51,18 @@ fn CommandForm__initFields(this: i64): i64 {
     return 0
 }
 fn CommandForm__s_getNullCommandForm_0(): i64 {
+    jr_fenter(0)
     CommandForm__clinit()
         if jr_test(jb(CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             CommandForm__sset_NULL_COMMAND_FORM(CommandForm__new_4(NullCommandListener__sget_NULL_COMMAND_LISTENER(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return CommandForm__sget_NULL_COMMAND_FORM()
+        return jr_fret(CommandForm__sget_NULL_COMMAND_FORM())
 }
 fn CommandForm__init_4(this: i64, p_commandListener: i64, p_formTitle: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
     mut l_commandListener := i64(p_commandListener)
@@ -113,52 +114,59 @@ fn CommandForm__new_4(p_commandListener: i64, p_formTitle: i64, p_backgrounBasic
     return this
 }
 fn CommandForm__m_initCommands_1__pO__xCommandListener(this: i64, p_cmdListener: i64): i64 {
+    jr_fenterP(0)
     mut l_cmdListener := i64(p_cmdListener)
     _ = l_cmdListener
-    return 0
+    return jr_fretP(0)
 }
 fn CommandForm__m_open_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(CommandForm__uget_logUtil(this), jgetf_START(CommandForm__uget_commonStrings(this)), this, jr_str("open"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CommandForm__m_close_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(CommandForm__uget_logUtil(this), jgetf_START(CommandForm__uget_commonStrings(this)), this, jgetf_CLOSE(CommandForm__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CommandForm__m_update_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_process_0(CommandForm__uget_repaintProcessor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CommandForm__m_getSourceId_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn CommandForm__m_addCommand_1__pO__xCommand(this: i64, p_command: i64): i64 {
+    jr_fenterP(0)
     mut l_command := i64(p_command)
     _ = l_command
         jm_push_1__hO__xCommand(CommandForm__uget_commandStack(this), l_command)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Form__m_addCommand_1__hO__xCommand(this, l_command)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CommandForm__m_removeAllCommands_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_size := i64(jm_size_0(CommandForm__uget_commandStack(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
@@ -180,8 +188,8 @@ _ = jfirst_N79373
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

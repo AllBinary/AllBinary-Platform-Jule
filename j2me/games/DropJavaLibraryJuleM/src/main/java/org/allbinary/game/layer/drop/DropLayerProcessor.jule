@@ -18,11 +18,11 @@ let mut DropLayerProcessor__sinit: i64 = i64(0)
 let mut DropLayerProcessor__sv_LAYER_PROCESSOR: i64 = i64(0)
 fn DropLayerProcessor__sget_LAYER_PROCESSOR(): i64 {
     DropLayerProcessor__clinit()
-    return DropLayerProcessor__sv_LAYER_PROCESSOR
+    return jr_rd(DropLayerProcessor__sv_LAYER_PROCESSOR)
 }
 fn DropLayerProcessor__sset_LAYER_PROCESSOR(v: i64): i64 {
     DropLayerProcessor__clinit()
-    DropLayerProcessor__sv_LAYER_PROCESSOR = v
+    DropLayerProcessor__sv_LAYER_PROCESSOR = jr_rcswap(v, DropLayerProcessor__sv_LAYER_PROCESSOR)
     return v
 }
 fn DropLayerProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn DropLayerProcessor__clinit(): i64 {
     }
     DropLayerProcessor__sinit = 1
     BasicLayerProcessor__clinit()
-    DropLayerProcessor__sv_LAYER_PROCESSOR = DropLayerProcessor__new_0()
+    DropLayerProcessor__sv_LAYER_PROCESSOR = jr_rcswap(DropLayerProcessor__new_0(), DropLayerProcessor__sv_LAYER_PROCESSOR)
     return 0
 }
 fn DropLayerProcessor__initFields(this: i64): i64 {
@@ -56,21 +56,23 @@ fn DropLayerProcessor__new_0(): i64 {
     return this
 }
 fn DropLayerProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DropLayerProcessor__clinit()
-        return DropLayerProcessor__sget_LAYER_PROCESSOR()
+        return jr_fret(DropLayerProcessor__sget_LAYER_PROCESSOR())
 }
 fn DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: i64, p_allBinaryLayerManager: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryLayerManager := i64(p_allBinaryLayerManager)
     _ = l_allBinaryLayerManager
         mut l_list := i64(jm_getList_0(this))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_layerInterface := i64(0)
         _ = l_layerInterface
@@ -105,12 +107,12 @@ _ = jfirst_N70161
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_clear_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

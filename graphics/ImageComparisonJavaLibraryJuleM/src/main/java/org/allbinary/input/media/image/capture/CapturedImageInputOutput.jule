@@ -49,29 +49,31 @@ fn CapturedImageInputOutput__new_0(): i64 {
     return this
 }
 fn CapturedImageInputOutput__m_save_1__pO__xLong(this: i64, p_frame: i64): i64 {
+    jr_fenterP(0)
     mut l_frame := i64(p_frame)
     _ = l_frame
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_capturedBufferedImageCacheable := i64((jm_get_1__hO__xLong((CapturedBufferedImagesCacheSingleton__s_getInstance_0()), l_frame)))
         _ = l_capturedBufferedImageCacheable
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(CapturedImageInputOutput__uget_logUtil(this), (jr_concat(jr_str("Saving: "), jm_toString_0(l_capturedBufferedImageCacheable))), this, jgetf_SAVE(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_save_2__hUO(this, jm_getBufferedImage_0(l_capturedBufferedImageCacheable), l_frame)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long(this: i64, p_bufferedImage: i64, p_frame: i64): i64 {
+    jr_fenterP(1)
     mut l_bufferedImage := i64(p_bufferedImage)
     _ = l_bufferedImage
     mut l_frame := i64(p_frame)
@@ -79,48 +81,48 @@ fn CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long(this: i64, p_buf
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_imageUtil := i64(ImageUtil__s_getInstance_0())
         _ = l_imageUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_filePathStringBuffer := i64(StringMaker__new_0())
+        mut l_filePathStringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_filePathStringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_filePathStringBuffer, ImageOutputData__sget_SAVE_PATH())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(l_frame)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_filePathStringBuffer, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_filePath := i64(jm_toString_0(l_filePathStringBuffer))
         _ = l_filePath
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(CapturedImageInputOutput__uget_logUtil(this), (jr_concat(jr_concat(jr_str("Image File Path: "), l_filePath), jm_toString_1__hO__xBufferedImage(l_imageUtil, l_bufferedImage))), this, jgetf_SAVE(l_commonStrings))
+        jm_putF_3__hSOS(CapturedImageInputOutput__uget_logUtil(this), (jr_concatF(jr_concat(jr_str("Image File Path: "), l_filePath), jm_toString_1__hO__xBufferedImage(l_imageUtil, l_bufferedImage), 1, 0)), this, jgetf_SAVE(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_imagePersistanceUtil := i64(ImagePersistanceUtil__s_getInstance_0())
         _ = l_imagePersistanceUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_saveWithImageIO_2__hSO__xString_BufferedImage(l_imagePersistanceUtil, l_filePath, l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

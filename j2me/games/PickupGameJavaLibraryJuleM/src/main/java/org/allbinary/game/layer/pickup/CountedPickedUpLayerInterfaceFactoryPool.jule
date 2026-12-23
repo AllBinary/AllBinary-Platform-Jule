@@ -19,11 +19,11 @@ let mut CountedPickedUpLayerInterfaceFactoryPool__sinit: i64 = i64(0)
 let mut CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON: i64 = i64(0)
 fn CountedPickedUpLayerInterfaceFactoryPool__sget_SINGLETON(): i64 {
     CountedPickedUpLayerInterfaceFactoryPool__clinit()
-    return CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON
+    return jr_rd(CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON)
 }
 fn CountedPickedUpLayerInterfaceFactoryPool__sset_SINGLETON(v: i64): i64 {
     CountedPickedUpLayerInterfaceFactoryPool__clinit()
-    CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON = v
+    CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON = jr_rcswap(v, CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON)
     return v
 }
 fn CountedPickedUpLayerInterfaceFactoryPool__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CountedPickedUpLayerInterfaceFactoryPool__clinit(): i64 {
     }
     CountedPickedUpLayerInterfaceFactoryPool__sinit = 1
     Object__clinit()
-    CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON = CountedPickedUpLayerInterfaceFactoryPool__new_0()
+    CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON = jr_rcswap(CountedPickedUpLayerInterfaceFactoryPool__new_0(), CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON)
     return 0
 }
 fn CountedPickedUpLayerInterfaceFactoryPool__initFields(this: i64): i64 {
@@ -61,18 +61,21 @@ fn CountedPickedUpLayerInterfaceFactoryPool__new_0(): i64 {
     return this
 }
 fn CountedPickedUpLayerInterfaceFactoryPool__m_getList_0(this: i64): i64 {
-        return CountedPickedUpLayerInterfaceFactoryPool__uget_list(this)
+    jr_fenter(0)
+        return jr_fret(CountedPickedUpLayerInterfaceFactoryPool__uget_list(this))
 }
 fn CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CountedPickedUpLayerInterfaceFactoryPool__clinit()
-        return CountedPickedUpLayerInterfaceFactoryPool__sget_SINGLETON()
+        return jr_fret(CountedPickedUpLayerInterfaceFactoryPool__sget_SINGLETON())
 }
 fn CountedPickedUpLayerInterfaceFactoryPool__s_init_0(): i64 {
+    jr_fenterP(0)
     CountedPickedUpLayerInterfaceFactoryPool__clinit()
         CountedPickedUpLayerInterfaceFactoryPool__sset_SINGLETON(CountedPickedUpLayerInterfaceFactoryPool__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

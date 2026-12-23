@@ -18,11 +18,11 @@ let mut ScreenRepaintProcessorFactory__sinit: i64 = i64(0)
 let mut ScreenRepaintProcessorFactory__sv_instance: i64 = i64(0)
 fn ScreenRepaintProcessorFactory__sget_instance(): i64 {
     ScreenRepaintProcessorFactory__clinit()
-    return ScreenRepaintProcessorFactory__sv_instance
+    return jr_rd(ScreenRepaintProcessorFactory__sv_instance)
 }
 fn ScreenRepaintProcessorFactory__sset_instance(v: i64): i64 {
     ScreenRepaintProcessorFactory__clinit()
-    ScreenRepaintProcessorFactory__sv_instance = v
+    ScreenRepaintProcessorFactory__sv_instance = jr_rcswap(v, ScreenRepaintProcessorFactory__sv_instance)
     return v
 }
 fn ScreenRepaintProcessorFactory__clinit(): i64 {
@@ -31,15 +31,16 @@ fn ScreenRepaintProcessorFactory__clinit(): i64 {
     }
     ScreenRepaintProcessorFactory__sinit = 1
     Object__clinit()
-    ScreenRepaintProcessorFactory__sv_instance = ScreenRepaintProcessorFactory__new_0()
+    ScreenRepaintProcessorFactory__sv_instance = jr_rcswap(ScreenRepaintProcessorFactory__new_0(), ScreenRepaintProcessorFactory__sv_instance)
     return 0
 }
 fn ScreenRepaintProcessorFactory__initFields(this: i64): i64 {
     return 0
 }
 fn ScreenRepaintProcessorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ScreenRepaintProcessorFactory__clinit()
-        return ScreenRepaintProcessorFactory__sget_instance()
+        return jr_fret(ScreenRepaintProcessorFactory__sget_instance())
 }
 fn ScreenRepaintProcessorFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,16 +61,17 @@ fn ScreenRepaintProcessorFactory__new_0(): i64 {
     return this
 }
 fn ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable(this: i64, p_displayable: i64): i64 {
+    jr_fenter(0)
     mut l_displayable := i64(p_displayable)
     _ = l_displayable
         if jr_test(jnot(J2MEUtil__s_isJ2ME_0())) {
-            return ScreenRepaintProcessor__new_1(l_displayable)
+            return jr_fret(ScreenRepaintProcessor__new_1(l_displayable))
         } else if jexc == 0 {
-            return Processor__s_getInstance_0()
+            return jr_fret(Processor__s_getInstance_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

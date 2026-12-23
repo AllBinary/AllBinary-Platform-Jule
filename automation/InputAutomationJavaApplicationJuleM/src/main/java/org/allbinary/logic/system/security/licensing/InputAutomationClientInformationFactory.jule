@@ -18,11 +18,11 @@ let mut InputAutomationClientInformationFactory__sinit: i64 = i64(0)
 let mut InputAutomationClientInformationFactory__sv_instance: i64 = i64(0)
 fn InputAutomationClientInformationFactory__sget_instance(): i64 {
     InputAutomationClientInformationFactory__clinit()
-    return InputAutomationClientInformationFactory__sv_instance
+    return jr_rd(InputAutomationClientInformationFactory__sv_instance)
 }
 fn InputAutomationClientInformationFactory__sset_instance(v: i64): i64 {
     InputAutomationClientInformationFactory__clinit()
-    InputAutomationClientInformationFactory__sv_instance = v
+    InputAutomationClientInformationFactory__sv_instance = jr_rcswap(v, InputAutomationClientInformationFactory__sv_instance)
     return v
 }
 fn InputAutomationClientInformationFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn InputAutomationClientInformationFactory__clinit(): i64 {
     }
     InputAutomationClientInformationFactory__sinit = 1
     Object__clinit()
-    InputAutomationClientInformationFactory__sv_instance = InputAutomationClientInformation__new_0()
+    InputAutomationClientInformationFactory__sv_instance = jr_rcswap(InputAutomationClientInformation__new_0(), InputAutomationClientInformationFactory__sv_instance)
     return 0
 }
 fn InputAutomationClientInformationFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn InputAutomationClientInformationFactory__new_0(): i64 {
     return this
 }
 fn InputAutomationClientInformationFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InputAutomationClientInformationFactory__clinit()
-        return InputAutomationClientInformationFactory__sget_instance()
+        return jr_fret(InputAutomationClientInformationFactory__sget_instance())
 }
 

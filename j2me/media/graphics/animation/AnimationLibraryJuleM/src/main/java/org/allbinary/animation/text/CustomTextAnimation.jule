@@ -15,6 +15,7 @@
 
 // jclass CustomTextAnimation extends TextAnimation implements TextInterface
 // jfield CustomTextAnimation fontDebugFactory fontSize font lastText hasChanged textWidth
+// jprim CustomTextAnimation fontSize hasChanged textWidth
 let mut CustomTextAnimation__sinit: i64 = i64(0)
 fn CustomTextAnimation__clinit(): i64 {
     if (CustomTextAnimation__sinit != 0) {
@@ -69,6 +70,7 @@ fn CustomTextAnimation__new_3(p_text: i64, p_fontSize: i64, p_animationBehavior:
     return this
 }
 fn CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_x := i64(p_x)
@@ -77,28 +79,29 @@ fn CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphi
     _ = l_y
         jm_process_1__hO__xGraphics(CustomTextAnimation__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_existingFont := i64(jm_getFont_0(l_graphics))
         _ = l_existingFont
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setFont_2__hOO(CustomTextAnimation__uget_fontDebugFactory(this), CustomTextAnimation__uget_font(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         TextAnimation__m_paintXYNoUpdate_3__hOII__xGraphics_int_int(this, l_graphics, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setFont_2__hOO__xFont_Graphics(CustomTextAnimation__uget_fontDebugFactory(this), l_existingFont, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CustomTextAnimation__m_setScale_2__pDD(this: i64, p_scaleX: i64, p_scaleY: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleX := i64(p_scaleX)
     _ = l_scaleX
     mut l_scaleY := i64(p_scaleY)
@@ -106,28 +109,30 @@ fn CustomTextAnimation__m_setScale_2__pDD(this: i64, p_scaleX: i64, p_scaleY: i6
         if jr_test(jb(jf(l_scaleX) != jf(l_scaleY))) {
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         CustomTextAnimation__uset_hasChanged(this, 1)
         CustomTextAnimation__uset_font(this, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), jr_d2i((jd2f(jd(jf(jd2f(jl2d(CustomTextAnimation__uget_fontSize(this)))) * jf(l_scaleX)))))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CustomTextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener(this: i64, p_text: i64, p_textChangeListener: i64): i64 {
+    jr_fenterP(0)
     mut l_text := i64(p_text)
     _ = l_text
     mut l_textChangeListener := i64(p_textChangeListener)
     _ = l_textChangeListener
         TextAnimation__m_setTextWithOnMeasure_2__hSO__xString_TextChangeListener(this, l_text, l_textChangeListener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CustomTextAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
+    jr_fenterP(0)
     mut l_text := i64(p_text)
     _ = l_text
         if jr_test(jb(CustomTextAnimation__uget_lastText(this) != l_text)) {
@@ -135,31 +140,34 @@ fn CustomTextAnimation__m_setText_1__pS(this: i64, p_text: i64): i64 {
             CustomTextAnimation__uset_lastText(this, l_text)
             TextAnimation__m_setText_1__hS(this, l_text)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CustomTextAnimation__m_getText_0(this: i64): i64 {
-        return CustomTextAnimation__uget_lastText(this)
+    jr_fenter(0)
+        return jr_fret(CustomTextAnimation__uget_lastText(this))
 }
 fn CustomTextAnimation__m_getWidth_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(CustomTextAnimation__uget_hasChanged(this)) {
             CustomTextAnimation__uset_textWidth(this, jm_stringWidth_1__hS(CustomTextAnimation__uget_font(this), jr_aget(CustomTextAnimation__uget_textArrayP(this), 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             CustomTextAnimation__uset_hasChanged(this, 0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return CustomTextAnimation__uget_textWidth(this)
+        return jr_fretP(CustomTextAnimation__uget_textWidth(this))
 }
 fn CustomTextAnimation__m_getFontHeight_0(this: i64): i64 {
-        return jm_getHeight_0(CustomTextAnimation__uget_font(this))
+    jr_fenterP(0)
+        return jr_fretP(jm_getHeight_0(CustomTextAnimation__uget_font(this)))
 }
 

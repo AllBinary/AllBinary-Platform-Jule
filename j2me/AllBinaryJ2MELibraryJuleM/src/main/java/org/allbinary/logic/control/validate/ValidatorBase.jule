@@ -18,11 +18,11 @@ let mut ValidatorBase__sinit: i64 = i64(0)
 let mut ValidatorBase__sv_instance: i64 = i64(0)
 fn ValidatorBase__sget_instance(): i64 {
     ValidatorBase__clinit()
-    return ValidatorBase__sv_instance
+    return jr_rd(ValidatorBase__sv_instance)
 }
 fn ValidatorBase__sset_instance(v: i64): i64 {
     ValidatorBase__clinit()
-    ValidatorBase__sv_instance = v
+    ValidatorBase__sv_instance = jr_rcswap(v, ValidatorBase__sv_instance)
     return v
 }
 fn ValidatorBase__clinit(): i64 {
@@ -31,15 +31,16 @@ fn ValidatorBase__clinit(): i64 {
     }
     ValidatorBase__sinit = 1
     Object__clinit()
-    ValidatorBase__sv_instance = ValidatorBase__new_0()
+    ValidatorBase__sv_instance = jr_rcswap(ValidatorBase__new_0(), ValidatorBase__sv_instance)
     return 0
 }
 fn ValidatorBase__initFields(this: i64): i64 {
     return 0
 }
 fn ValidatorBase__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ValidatorBase__clinit()
-        return ValidatorBase__sget_instance()
+        return jr_fret(ValidatorBase__sget_instance())
 }
 fn ValidatorBase__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -60,15 +61,19 @@ fn ValidatorBase__new_0(): i64 {
     return this
 }
 fn ValidatorBase__m_isValid_0(this: i64): i64 {
-        return jgetf_TRUE(BooleanFactory__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_TRUE(BooleanFactory__s_getInstance_0()))
 }
 fn ValidatorBase__m_validationInfo_0(this: i64): i64 {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn ValidatorBase__m_toHashtable_0(this: i64): i64 {
-        return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jgetf_NULL_TABLE(StdUtil__s_getInstance_0()))
 }
 fn ValidatorBase__m_toList_0(this: i64): i64 {
-        return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+    jr_fenter(0)
+        return jr_fret(jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
 }
 

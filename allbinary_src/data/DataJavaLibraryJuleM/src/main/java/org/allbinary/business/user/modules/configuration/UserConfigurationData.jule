@@ -18,31 +18,31 @@ let mut UserConfigurationData__sinit: i64 = i64(0)
 let mut UserConfigurationData__sv_NAME: i64 = i64(0)
 fn UserConfigurationData__sget_NAME(): i64 {
     UserConfigurationData__clinit()
-    return UserConfigurationData__sv_NAME
+    return jr_rd(UserConfigurationData__sv_NAME)
 }
 fn UserConfigurationData__sset_NAME(v: i64): i64 {
     UserConfigurationData__clinit()
-    UserConfigurationData__sv_NAME = v
+    UserConfigurationData__sv_NAME = jr_rcswap(v, UserConfigurationData__sv_NAME)
     return v
 }
 let mut UserConfigurationData__sv_UNCRYPTED_EXTENSION: i64 = i64(0)
 fn UserConfigurationData__sget_UNCRYPTED_EXTENSION(): i64 {
     UserConfigurationData__clinit()
-    return UserConfigurationData__sv_UNCRYPTED_EXTENSION
+    return jr_rd(UserConfigurationData__sv_UNCRYPTED_EXTENSION)
 }
 fn UserConfigurationData__sset_UNCRYPTED_EXTENSION(v: i64): i64 {
     UserConfigurationData__clinit()
-    UserConfigurationData__sv_UNCRYPTED_EXTENSION = v
+    UserConfigurationData__sv_UNCRYPTED_EXTENSION = jr_rcswap(v, UserConfigurationData__sv_UNCRYPTED_EXTENSION)
     return v
 }
 let mut UserConfigurationData__sv_ENCRYPTED_EXTENSION: i64 = i64(0)
 fn UserConfigurationData__sget_ENCRYPTED_EXTENSION(): i64 {
     UserConfigurationData__clinit()
-    return UserConfigurationData__sv_ENCRYPTED_EXTENSION
+    return jr_rd(UserConfigurationData__sv_ENCRYPTED_EXTENSION)
 }
 fn UserConfigurationData__sset_ENCRYPTED_EXTENSION(v: i64): i64 {
     UserConfigurationData__clinit()
-    UserConfigurationData__sv_ENCRYPTED_EXTENSION = v
+    UserConfigurationData__sv_ENCRYPTED_EXTENSION = jr_rcswap(v, UserConfigurationData__sv_ENCRYPTED_EXTENSION)
     return v
 }
 fn UserConfigurationData__clinit(): i64 {
@@ -51,9 +51,9 @@ fn UserConfigurationData__clinit(): i64 {
     }
     UserConfigurationData__sinit = 1
     Object__clinit()
-    UserConfigurationData__sv_NAME = jr_str("USER_CONFIGURATION_NAME")
-    UserConfigurationData__sv_UNCRYPTED_EXTENSION = jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
-    UserConfigurationData__sv_ENCRYPTED_EXTENSION = jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
+    UserConfigurationData__sv_NAME = jr_rcswap(jr_str("USER_CONFIGURATION_NAME"), UserConfigurationData__sv_NAME)
+    UserConfigurationData__sv_UNCRYPTED_EXTENSION = jr_rcswap(jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()), UserConfigurationData__sv_UNCRYPTED_EXTENSION)
+    UserConfigurationData__sv_ENCRYPTED_EXTENSION = jr_rcswap(jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()), UserConfigurationData__sv_ENCRYPTED_EXTENSION)
     return 0
 }
 fn UserConfigurationData__initFields(this: i64): i64 {

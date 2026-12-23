@@ -6,11 +6,11 @@ let mut ABCustomGaugeItem__sinit: i64 = i64(0)
 let mut ABCustomGaugeItem__sv_NULL_GAUGE_ITEM: i64 = i64(0)
 fn ABCustomGaugeItem__sget_NULL_GAUGE_ITEM(): i64 {
     ABCustomGaugeItem__clinit()
-    return ABCustomGaugeItem__sv_NULL_GAUGE_ITEM
+    return jr_rd(ABCustomGaugeItem__sv_NULL_GAUGE_ITEM)
 }
 fn ABCustomGaugeItem__sset_NULL_GAUGE_ITEM(v: i64): i64 {
     ABCustomGaugeItem__clinit()
-    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = v
+    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = jr_rcswap(v, ABCustomGaugeItem__sv_NULL_GAUGE_ITEM)
     return v
 }
 fn ABCustomGaugeItem__clinit(): i64 {
@@ -19,7 +19,7 @@ fn ABCustomGaugeItem__clinit(): i64 {
     }
     ABCustomGaugeItem__sinit = 1
     ABCustomItem__clinit()
-    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = ABCustomGaugeItem__new_5(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 1, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = jr_rcswap(ABCustomGaugeItem__new_5(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 1, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())), ABCustomGaugeItem__sv_NULL_GAUGE_ITEM)
     return 0
 }
 fn ABCustomGaugeItem__initFields(this: i64): i64 {

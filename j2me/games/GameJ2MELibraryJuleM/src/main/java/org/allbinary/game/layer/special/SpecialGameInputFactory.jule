@@ -18,11 +18,11 @@ let mut SpecialGameInputFactory__sinit: i64 = i64(0)
 let mut SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT: i64 = i64(0)
 fn SpecialGameInputFactory__sget_NO_SPECIAL_GAME_INPUT(): i64 {
     SpecialGameInputFactory__clinit()
-    return SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT
+    return jr_rd(SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT)
 }
 fn SpecialGameInputFactory__sset_NO_SPECIAL_GAME_INPUT(v: i64): i64 {
     SpecialGameInputFactory__clinit()
-    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT = v
+    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT = jr_rcswap(v, SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT)
     return v
 }
 fn SpecialGameInputFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn SpecialGameInputFactory__clinit(): i64 {
     }
     SpecialGameInputFactory__sinit = 1
     Object__clinit()
-    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT = SpecialGameInput__new_0()
+    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT = jr_rcswap(SpecialGameInput__new_0(), SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT)
     return 0
 }
 fn SpecialGameInputFactory__initFields(this: i64): i64 {

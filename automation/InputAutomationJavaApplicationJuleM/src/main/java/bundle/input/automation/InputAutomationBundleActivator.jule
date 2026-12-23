@@ -19,21 +19,21 @@ let mut InputAutomationBundleActivator__sinit: i64 = i64(0)
 let mut InputAutomationBundleActivator__sv_moduleManagementThread: i64 = i64(0)
 fn InputAutomationBundleActivator__sget_moduleManagementThread(): i64 {
     InputAutomationBundleActivator__clinit()
-    return InputAutomationBundleActivator__sv_moduleManagementThread
+    return jr_rd(InputAutomationBundleActivator__sv_moduleManagementThread)
 }
 fn InputAutomationBundleActivator__sset_moduleManagementThread(v: i64): i64 {
     InputAutomationBundleActivator__clinit()
-    InputAutomationBundleActivator__sv_moduleManagementThread = v
+    InputAutomationBundleActivator__sv_moduleManagementThread = jr_rcswap(v, InputAutomationBundleActivator__sv_moduleManagementThread)
     return v
 }
 let mut InputAutomationBundleActivator__sv_bundleContext: i64 = i64(0)
 fn InputAutomationBundleActivator__sget_bundleContext(): i64 {
     InputAutomationBundleActivator__clinit()
-    return InputAutomationBundleActivator__sv_bundleContext
+    return jr_rd(InputAutomationBundleActivator__sv_bundleContext)
 }
 fn InputAutomationBundleActivator__sset_bundleContext(v: i64): i64 {
     InputAutomationBundleActivator__clinit()
-    InputAutomationBundleActivator__sv_bundleContext = v
+    InputAutomationBundleActivator__sv_bundleContext = jr_rcswap(v, InputAutomationBundleActivator__sv_bundleContext)
     return v
 }
 fn InputAutomationBundleActivator__clinit(): i64 {
@@ -73,10 +73,12 @@ fn InputAutomationBundleActivator__new_0(): i64 {
     return this
 }
 fn InputAutomationBundleActivator__s_getBundleContext_0(): i64 {
+    jr_fenter(0)
     InputAutomationBundleActivator__clinit()
-        return InputAutomationBundleActivator__sget_bundleContext()
+        return jr_fret(InputAutomationBundleActivator__sget_bundleContext())
 }
 fn InputAutomationBundleActivator__m_start_1__pO__xBundleContext(this: i64, p_bundleContext: i64): i64 {
+    jr_fenterP(0)
     mut l_bundleContext := i64(p_bundleContext)
     _ = l_bundleContext
         for {
@@ -105,61 +107,64 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(InputAutomationBundleActivator__uget_logUtil(this), jgetf_EXCEPTION(InputAutomationBundleActivator__uget_commonStrings(this)), this, jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationBundleActivator__m_registerAsService_0(this: i64): i64 {
+    jr_fenterP(0)
         OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0(this), InputAutomationServiceFactory__s_getInstance_0(), jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener")))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0(this), InputAutomationServiceFactory__s_getInstance_0(), jm_getName_0(jr_str("InputAutomationRobotChangeListener")))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationBundleActivator__m_useServices_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_process_0(InputAutomationRobotServiceConsumer__new_1(jm_getBundleContext_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_process_0(InputAutomationModuleServiceConsumer__new_1(jm_getBundleContext_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationBundleActivator__m_stop_1__pO__xBundleContext(this: i64, p_context: i64): i64 {
+    jr_fenterP(0)
     mut l_context := i64(p_context)
     _ = l_context
         jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil(this), jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this)), this, jr_str("stop"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(InputAutomationJFrame__s_getInstance_0() != 0)) {
             InputAutomationJFrame__s_destroy_0()
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil(this), jr_str("Nothing to stop"), this, jr_str("stop"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

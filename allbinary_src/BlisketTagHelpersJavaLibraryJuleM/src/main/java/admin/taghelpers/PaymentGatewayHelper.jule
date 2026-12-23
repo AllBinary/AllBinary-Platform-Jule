@@ -90,6 +90,7 @@ fn PaymentGatewayHelper__new_2(p_hashMap: i64, p_pageContext: i64): i64 {
     return this
 }
 fn PaymentGatewayHelper__m_insert_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_paymentGatewayInterface := i64(jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this)))
             _ = l_paymentGatewayInterface
@@ -115,7 +116,7 @@ fn PaymentGatewayHelper__m_insert_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jr_concat(l_success, jr_str("<br/>"))
+            return jr_fret(jr_concat(l_success, jr_str("<br/>")))
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -126,20 +127,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("add()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br>"), 1, 0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_update_0(this: i64): i64 {
+    jr_fenter(1)
         for {
             mut l_paymentGatewayInterface := i64(jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this)))
             _ = l_paymentGatewayInterface
@@ -151,7 +153,7 @@ fn PaymentGatewayHelper__m_update_0(this: i64): i64 {
     break
     }
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -195,7 +197,7 @@ fn PaymentGatewayHelper__m_update_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jr_concat(l_success, jr_str("<br/>"))
+            return jr_fret(jr_concat(l_success, jr_str("<br/>")))
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -206,20 +208,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br/>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br/>"), 1, 0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_delete_0(this: i64): i64 {
+    jr_fenter(1)
         for {
             mut l_paymentGatewayInterface := i64(jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this)))
             _ = l_paymentGatewayInterface
@@ -244,7 +247,7 @@ fn PaymentGatewayHelper__m_delete_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -279,7 +282,7 @@ fn PaymentGatewayHelper__m_delete_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return jr_concat(l_success, jr_str("<br/>"))
+            return jr_fret(jr_concat(l_success, jr_str("<br/>")))
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -290,20 +293,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("remove()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br>"), 1, 0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_drop_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jm_dropTable_0(PaymentGatewayEntityFactory__s_getInstance_0()))
             _ = l_success
@@ -319,7 +323,7 @@ fn PaymentGatewayHelper__m_drop_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -330,20 +334,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_create_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jm_createTable_0(PaymentGatewayEntityFactory__s_getInstance_0()))
             _ = l_success
@@ -359,7 +364,7 @@ fn PaymentGatewayHelper__m_create_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -370,20 +375,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("create()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_restore_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jr_str("Restore Successful"))
             _ = l_success
@@ -401,7 +407,7 @@ fn PaymentGatewayHelper__m_restore_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -412,20 +418,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("restore()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_backup_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jr_str("Restore Successful"))
             _ = l_success
@@ -443,7 +450,7 @@ fn PaymentGatewayHelper__m_backup_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -454,17 +461,17 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -140,6 +140,7 @@ fn AbDatabaseManagement__new_b_1(p_connectionInfo: i64): i64 {
     return this
 }
 fn AbDatabaseManagement__m_getHostName_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_addr := i64(InetAddress__s_getLocalHost_0())
             _ = l_addr
@@ -151,7 +152,7 @@ _ = jret_N71616
 if (jexc != 0) {
     break
     }
-return jret_N71616
+return jr_fret(jret_N71616)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -159,16 +160,17 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this), AbDatabaseManagement__uget_FAILED(this), this, AbDatabaseManagement__uget_GET_HOST_NAME(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbDatabaseManagement__m_addDbUser_4__pSSSS(this: i64, p_hostName: i64, p_db: i64, p_userName: i64, p_password: i64): i64 {
+    jr_fenterP(1)
     mut l_hostName := i64(p_hostName)
     _ = l_hostName
     mut l_db := i64(p_db)
@@ -177,67 +179,68 @@ fn AbDatabaseManagement__m_addDbUser_4__pSSSS(this: i64, p_hostName: i64, p_db: 
     _ = l_userName
     mut l_password := i64(p_password)
     _ = l_password
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_GRANT_ALL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_db)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_DOT_STAR(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_TO(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_userName)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_hostName)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_IDENTIFIED_BY(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, l_password)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_WITH_GRANT_OPTION(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_sqlStatement := i64(jm_toString_0(l_stringBuffer))
         _ = l_sqlStatement
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this), l_sqlStatement)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         AbSqlBean__m_executeSQLStatement_1__hS(this, l_sqlStatement)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 1
+        return jr_fretP(1)
 }
 fn AbDatabaseManagement__m_addDbUser_3__pSSS(this: i64, p_db: i64, p_userName: i64, p_password: i64): i64 {
+    jr_fenterP(0)
     mut l_db := i64(p_db)
     _ = l_db
     mut l_userName := i64(p_userName)
@@ -260,7 +263,7 @@ fn AbDatabaseManagement__m_addDbUser_3__pSSS(this: i64, p_db: i64, p_userName: i
     break
     }
             }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -268,16 +271,17 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_USER(this), l_userName), this, AbDatabaseManagement__uget_METHOD_ADD_USER(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbDatabaseManagement__m_addDb_1__pS(this: i64, p_db: i64): i64 {
+    jr_fenter(0)
     mut l_db := i64(p_db)
     _ = l_db
         for {
@@ -295,12 +299,12 @@ fn AbDatabaseManagement__m_addDb_1__pS(this: i64, p_db: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut jret_N72956 := i64(Boolean__s_valueOf_1__hZ(1))
-_ = jret_N72956
+            mut jret_N72959 := i64(Boolean__s_valueOf_1__hZ(1))
+_ = jret_N72959
 if (jexc != 0) {
     break
     }
-return jret_N72956
+return jr_fret(jret_N72959)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -308,13 +312,13 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_DATABASE(this), l_db), this, AbDatabaseManagement__uget_METHOD_ADD_DB(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

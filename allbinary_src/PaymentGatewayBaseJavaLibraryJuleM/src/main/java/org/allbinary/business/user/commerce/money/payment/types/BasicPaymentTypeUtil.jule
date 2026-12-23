@@ -19,11 +19,11 @@ let mut BasicPaymentTypeUtil__sinit: i64 = i64(0)
 let mut BasicPaymentTypeUtil__sv_instance: i64 = i64(0)
 fn BasicPaymentTypeUtil__sget_instance(): i64 {
     BasicPaymentTypeUtil__clinit()
-    return BasicPaymentTypeUtil__sv_instance
+    return jr_rd(BasicPaymentTypeUtil__sv_instance)
 }
 fn BasicPaymentTypeUtil__sset_instance(v: i64): i64 {
     BasicPaymentTypeUtil__clinit()
-    BasicPaymentTypeUtil__sv_instance = v
+    BasicPaymentTypeUtil__sv_instance = jr_rcswap(v, BasicPaymentTypeUtil__sv_instance)
     return v
 }
 fn BasicPaymentTypeUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicPaymentTypeUtil__clinit(): i64 {
     }
     BasicPaymentTypeUtil__sinit = 1
     Object__clinit()
-    BasicPaymentTypeUtil__sv_instance = BasicPaymentTypeUtil__new_0()
+    BasicPaymentTypeUtil__sv_instance = jr_rcswap(BasicPaymentTypeUtil__new_0(), BasicPaymentTypeUtil__sv_instance)
     return 0
 }
 fn BasicPaymentTypeUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn BasicPaymentTypeUtil__initFields(this: i64): i64 {
     return 0
 }
 fn BasicPaymentTypeUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicPaymentTypeUtil__clinit()
-        return BasicPaymentTypeUtil__sget_instance()
+        return jr_fret(BasicPaymentTypeUtil__sget_instance())
 }
 fn BasicPaymentTypeUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,21 +66,23 @@ fn BasicPaymentTypeUtil__new_0(): i64 {
     return this
 }
 fn BasicPaymentTypeUtil__m_add_1__pO__xBasicPaymentType(this: i64, p_paymentType: i64): i64 {
+    jr_fenterP(0)
     mut l_paymentType := i64(p_paymentType)
     _ = l_paymentType
         jm_add_1__hO__xBasicPaymentType(BasicPaymentTypeUtil__uget_paymentTypeVector(this), l_paymentType)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicPaymentTypeUtil__m_get_1__pS(this: i64, p_paymentTypeString: i64): i64 {
+    jr_fenter(0)
     mut l_paymentTypeString := i64(p_paymentTypeString)
     _ = l_paymentTypeString
         mut l_size := i64(jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_i := i64(0)
@@ -100,7 +103,7 @@ _ = jfirst_N68431
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_paymentType), l_paymentTypeString) == 0)) {
-                return l_paymentType
+                return jr_fret(l_paymentType)
             }
             if (jexc != 0) {
     break
@@ -108,31 +111,33 @@ _ = jfirst_N68431
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(jr_str("Unknown PaymentType: "), l_paymentTypeString)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPaymentTypeUtil__m_isContain_1__pO__xBasicPaymentType(this: i64, p_paymentType: i64): i64 {
+    jr_fenterP(0)
     mut l_paymentType := i64(p_paymentType)
     _ = l_paymentType
-        return jm_contains_1__hO__xBasicPaymentType(BasicPaymentTypeUtil__uget_paymentTypeVector(this), l_paymentType)
+        return jr_fretP(jm_contains_1__hO__xBasicPaymentType(BasicPaymentTypeUtil__uget_paymentTypeVector(this), l_paymentType))
 }
 fn BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList(this: i64, p_a_PaymentTypeVector: i64): i64 {
+    jr_fenter(0)
     mut l_a_PaymentTypeVector := i64(p_a_PaymentTypeVector)
     _ = l_a_PaymentTypeVector
         mut l_diff := i64(BasicArrayListD__new_0())
         _ = l_diff
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_i := i64(0)
@@ -164,8 +169,8 @@ _ = jfirst_N68913
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_diff
+        return jr_fret(l_diff)
 }
 

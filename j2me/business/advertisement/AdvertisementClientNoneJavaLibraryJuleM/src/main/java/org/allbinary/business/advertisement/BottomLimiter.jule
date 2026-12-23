@@ -15,15 +15,16 @@
 
 // jclass BottomLimiter extends Object
 // jfield BottomLimiter bottom deltaY lower higher
+// jprim BottomLimiter bottom deltaY lower higher
 let mut BottomLimiter__sinit: i64 = i64(0)
 let mut BottomLimiter__sv_instance: i64 = i64(0)
 fn BottomLimiter__sget_instance(): i64 {
     BottomLimiter__clinit()
-    return BottomLimiter__sv_instance
+    return jr_rd(BottomLimiter__sv_instance)
 }
 fn BottomLimiter__sset_instance(v: i64): i64 {
     BottomLimiter__clinit()
-    BottomLimiter__sv_instance = v
+    BottomLimiter__sv_instance = jr_rcswap(v, BottomLimiter__sv_instance)
     return v
 }
 fn BottomLimiter__clinit(): i64 {
@@ -32,15 +33,16 @@ fn BottomLimiter__clinit(): i64 {
     }
     BottomLimiter__sinit = 1
     Object__clinit()
-    BottomLimiter__sv_instance = BottomLimiter__new_0()
+    BottomLimiter__sv_instance = jr_rcswap(BottomLimiter__new_0(), BottomLimiter__sv_instance)
     return 0
 }
 fn BottomLimiter__initFields(this: i64): i64 {
     return 0
 }
 fn BottomLimiter__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BottomLimiter__clinit()
-        return BottomLimiter__sget_instance()
+        return jr_fret(BottomLimiter__sget_instance())
 }
 fn BottomLimiter__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -61,24 +63,26 @@ fn BottomLimiter__new_0(): i64 {
     return this
 }
 fn BottomLimiter__m_init_2__pII(this: i64, p_lower: i64, p_higher: i64): i64 {
+    jr_fenterP(0)
     mut l_lower := i64(p_lower)
     _ = l_lower
     mut l_higher := i64(p_higher)
     _ = l_higher
         BottomLimiter__uset_lower(this, l_lower)
         BottomLimiter__uset_higher(this, l_higher)
-    return 0
+    return jr_fretP(0)
 }
 fn BottomLimiter__m_update_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
         _ = l_displayInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameAdState := i64(jm_getCurrentInstance_0(GameAdStateFactory__s_getInstance_0()))
         _ = l_gameAdState
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isShowingAt_0(l_gameAdState)) {
             BottomLimiter__uset_deltaY(this, BottomLimiter__uget_higher(this))
@@ -86,18 +90,20 @@ fn BottomLimiter__m_update_0(this: i64): i64 {
             BottomLimiter__uset_deltaY(this, BottomLimiter__uget_lower(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         BottomLimiter__uset_bottom(this, ji(jm_getLastHeight_0(l_displayInfo) - BottomLimiter__uget_deltaY(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BottomLimiter__m_getDeltaY_0(this: i64): i64 {
-        return BottomLimiter__uget_deltaY(this)
+    jr_fenterP(0)
+        return jr_fretP(BottomLimiter__uget_deltaY(this))
 }
 fn BottomLimiter__m_getBottom_0(this: i64): i64 {
-        return BottomLimiter__uget_bottom(this)
+    jr_fenterP(0)
+        return jr_fretP(BottomLimiter__uget_bottom(this))
 }
 

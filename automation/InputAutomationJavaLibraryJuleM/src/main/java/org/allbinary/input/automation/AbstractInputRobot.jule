@@ -56,22 +56,25 @@ fn AbstractInputRobot__new_1(p_helpSet: i64): i64 {
     return this
 }
 fn AbstractInputRobot__m_getHelpSet_0(this: i64): i64 {
-        return AbstractInputRobot__uget_helpSet(this)
+    jr_fenter(0)
+        return jr_fret(AbstractInputRobot__uget_helpSet(this))
 }
 fn AbstractInputRobot__m_mouseMove_1__pO__xPoint(this: i64, p_point: i64): i64 {
+    jr_fenterP(0)
     mut l_point := i64(p_point)
     _ = l_point
         jm_mouseMove_2__hOO(this, Integer__s_valueOf_1__hI(jgetf_x(l_point)), Integer__s_valueOf_1__hI(jgetf_y(l_point)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(AbstractInputRobot__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Moved Mouse To: x: "), jr_strOfLong(jgetf_x(l_point))), jr_str(" y: ")), jr_strOfLong(jgetf_y(l_point))), this, jr_str("moveMouse"))
+        jm_putF_3__hSOS(AbstractInputRobot__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_str("Moved Mouse To: x: "), jr_strOfLong(jgetf_x(l_point)), 0, 1), jr_str(" y: "), 1, 0), jr_strOfLong(jgetf_y(l_point)), 1, 1), this, jr_str("moveMouse"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer(this: i64, p_rectangle: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
     mut l_x := i64(p_x)
@@ -81,42 +84,45 @@ fn AbstractInputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer(t
         mut l_point := i64(PointHelper__s_getCenterPoint_1__hO__xRectangle(l_rectangle))
         _ = l_point
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_mouseMove_2__hOO(this, Integer__s_valueOf_1__hI(ji(jgetf_x(l_point) + jm_intValue_0(l_x))), Integer__s_valueOf_1__hI(ji(jgetf_y(l_point) + jm_intValue_0(l_y))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_putF_3__hSOS(AbstractInputRobot__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Moved Mouse To: x: "), jr_strOfLong(jgetf_x(l_point))), jr_str(" y: ")), jr_strOfLong(jgetf_y(l_point))), jr_str(" in the middle of: ")), jr_strOf(l_rectangle)), this, jr_str("moveMouseToTarget"))
+        jm_putF_3__hSOS(AbstractInputRobot__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_str("Moved Mouse To: x: "), jr_strOfLong(jgetf_x(l_point)), 0, 1), jr_str(" y: "), 1, 0), jr_strOfLong(jgetf_y(l_point)), 1, 1), jr_str(" in the middle of: "), 1, 0), jr_strOf(l_rectangle), 1, 0), this, jr_str("moveMouseToTarget"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputRobot__m_mouseMoveToTarget_1__pO__xRectangle(this: i64, p_rectangle: i64): i64 {
+    jr_fenterP(0)
     mut l_rectangle := i64(p_rectangle)
     _ = l_rectangle
         jm_mouseMoveToTarget_3__hOOO(this, l_rectangle, Integer__s_valueOf_1__hI(0), Integer__s_valueOf_1__hI(0))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputRobot__m_mouseMove_2__pOO__xInteger_Integer(this: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AbstractInputRobot__m_setHelpSet_1__pO__xHelpSet(this: i64, p_helpSet: i64): i64 {
+    jr_fenterP(0)
     mut l_helpSet := i64(p_helpSet)
     _ = l_helpSet
         AbstractInputRobot__uset_helpSet(this, l_helpSet)
-    return 0
+    return jr_fretP(0)
 }
 

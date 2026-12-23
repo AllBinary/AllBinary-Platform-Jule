@@ -19,11 +19,11 @@ let mut GameFeatureFormUtil__sinit: i64 = i64(0)
 let mut GameFeatureFormUtil__sv_instance: i64 = i64(0)
 fn GameFeatureFormUtil__sget_instance(): i64 {
     GameFeatureFormUtil__clinit()
-    return GameFeatureFormUtil__sv_instance
+    return jr_rd(GameFeatureFormUtil__sv_instance)
 }
 fn GameFeatureFormUtil__sset_instance(v: i64): i64 {
     GameFeatureFormUtil__clinit()
-    GameFeatureFormUtil__sv_instance = v
+    GameFeatureFormUtil__sv_instance = jr_rcswap(v, GameFeatureFormUtil__sv_instance)
     return v
 }
 fn GameFeatureFormUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GameFeatureFormUtil__clinit(): i64 {
     }
     GameFeatureFormUtil__sinit = 1
     Object__clinit()
-    GameFeatureFormUtil__sv_instance = GameFeatureFormUtil__new_0()
+    GameFeatureFormUtil__sv_instance = jr_rcswap(GameFeatureFormUtil__new_0(), GameFeatureFormUtil__sv_instance)
     return 0
 }
 fn GameFeatureFormUtil__initFields(this: i64): i64 {
@@ -64,35 +64,37 @@ fn GameFeatureFormUtil__new_0(): i64 {
     return this
 }
 fn GameFeatureFormUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameFeatureFormUtil__clinit()
-        return GameFeatureFormUtil__sget_instance()
+        return jr_fret(GameFeatureFormUtil__sget_instance())
 }
 fn GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int(this: i64, p_hashtable: i64, p_name: i64, p_option: i64): i64 {
+    jr_fenter(1)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_name := i64(p_name)
     _ = l_name
     mut l_option := i64(p_option)
     _ = l_option
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_choiceGroup := i64(ChoiceGroup__new_4(l_name, l_option, jm_getArrayInstance_0(StringUtil__s_getInstance_0()), NullImage__sget_NULL_IMAGE_ARRAY()))
         _ = l_choiceGroup
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_list := i64(jm_get_1__hO__xAny(l_hashtable, l_name))
         _ = l_list
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_features := i64(Features__s_getInstance_0())
         _ = l_features
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_ADD_CHOICE := i64(jr_str(": Adding Choice: "))
         _ = l_ADD_CHOICE
@@ -101,18 +103,18 @@ fn GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int(this: 
         mut l_size := i64(jm_size_0(l_list))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N81298 := true
-_ = jfirst_N81298
+            mut jfirst_N81301 := true
+_ = jfirst_N81301
             for {
-                if (!jfirst_N81298) {
+                if (!jfirst_N81301) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81298 = false
+                jfirst_N81301 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -145,21 +147,22 @@ _ = jfirst_N81298
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_choiceGroup
+        return jr_fret(l_choiceGroup)
 }
 fn GameFeatureFormUtil__m_addChoiceGroup_3__pOOI__xCommandForm_ABHashtable_int(this: i64, p_form: i64, p_hashtable: i64, p_option: i64): i64 {
+    jr_fenterP(1)
     mut l_form := i64(p_form)
     _ = l_form
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
     mut l_option := i64(p_option)
     _ = l_option
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_ADDING_CHOICE_GROUP := i64(jr_str("Adding Choice Group: "))
         _ = l_ADDING_CHOICE_GROUP
@@ -168,25 +171,25 @@ fn GameFeatureFormUtil__m_addChoiceGroup_3__pOOI__xCommandForm_ABHashtable_int(t
         mut l_size := i64(jm_size_0(l_hashtable))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_objectArray := i64(jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable))
         _ = l_objectArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_name := i64(0)
         _ = l_name
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N82134 := true
-_ = jfirst_N82134
+            mut jfirst_N82140 := true
+_ = jfirst_N82140
             for {
-                if (!jfirst_N82134) {
+                if (!jfirst_N82140) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N82134 = false
+                jfirst_N82140 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -209,28 +212,29 @@ _ = jfirst_N82134
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameFeatureFormUtil__m_setDefault_1__pO__xCommandForm(this: i64, p_form: i64): i64 {
+    jr_fenterP(0)
     mut l_form := i64(p_form)
     _ = l_form
         mut l_size := i64(jm_size_0(l_form))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N82643 := true
-_ = jfirst_N82643
+            mut jfirst_N82649 := true
+_ = jfirst_N82649
             for {
-                if (!jfirst_N82643) {
+                if (!jfirst_N82649) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N82643 = false
+                jfirst_N82649 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -253,8 +257,8 @@ _ = jfirst_N82643
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -18,21 +18,21 @@ let mut PaymentHelperFactory__sinit: i64 = i64(0)
 let mut PaymentHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn PaymentHelperFactory__sget_CLASSNAME(): i64 {
     PaymentHelperFactory__clinit()
-    return PaymentHelperFactory__sv_CLASSNAME
+    return jr_rd(PaymentHelperFactory__sv_CLASSNAME)
 }
 fn PaymentHelperFactory__sset_CLASSNAME(v: i64): i64 {
     PaymentHelperFactory__clinit()
-    PaymentHelperFactory__sv_CLASSNAME = v
+    PaymentHelperFactory__sv_CLASSNAME = jr_rcswap(v, PaymentHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut PaymentHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn PaymentHelperFactory__sget_FACTORYNAME(): i64 {
     PaymentHelperFactory__clinit()
-    return PaymentHelperFactory__sv_FACTORYNAME
+    return jr_rd(PaymentHelperFactory__sv_FACTORYNAME)
 }
 fn PaymentHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     PaymentHelperFactory__clinit()
-    PaymentHelperFactory__sv_FACTORYNAME = v
+    PaymentHelperFactory__sv_FACTORYNAME = jr_rcswap(v, PaymentHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn PaymentHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn PaymentHelperFactory__clinit(): i64 {
     }
     PaymentHelperFactory__sinit = 1
     Object__clinit()
-    PaymentHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.PaymentHelper")
-    PaymentHelperFactory__sv_FACTORYNAME = jr_str("PaymentHelperFactory")
+    PaymentHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.PaymentHelper"), PaymentHelperFactory__sv_CLASSNAME)
+    PaymentHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("PaymentHelperFactory"), PaymentHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn PaymentHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn PaymentHelperFactory__new_0(): i64 {
     return this
 }
 fn PaymentHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(PaymentHelperFactory__uget_FACTORYNAME(this), PaymentHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(PaymentHelperFactory__uget_FACTORYNAME(this), PaymentHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

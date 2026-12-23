@@ -18,11 +18,11 @@ let mut AndroidUtil__sinit: i64 = i64(0)
 let mut AndroidUtil__sv_NULL_ACTIVITY: i64 = i64(0)
 fn AndroidUtil__sget_NULL_ACTIVITY(): i64 {
     AndroidUtil__clinit()
-    return AndroidUtil__sv_NULL_ACTIVITY
+    return jr_rd(AndroidUtil__sv_NULL_ACTIVITY)
 }
 fn AndroidUtil__sset_NULL_ACTIVITY(v: i64): i64 {
     AndroidUtil__clinit()
-    AndroidUtil__sv_NULL_ACTIVITY = v
+    AndroidUtil__sv_NULL_ACTIVITY = jr_rcswap(v, AndroidUtil__sv_NULL_ACTIVITY)
     return v
 }
 let mut AndroidUtil__sv_version: i64 = i64(0)
@@ -41,7 +41,7 @@ fn AndroidUtil__clinit(): i64 {
     }
     AndroidUtil__sinit = 1
     Object__clinit()
-    AndroidUtil__sv_NULL_ACTIVITY = Activity__new_0()
+    AndroidUtil__sv_NULL_ACTIVITY = jr_rcswap(Activity__new_0(), AndroidUtil__sv_NULL_ACTIVITY)
     AndroidUtil__sv_version = Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION()))
     return 0
 }
@@ -66,17 +66,19 @@ fn AndroidUtil__new_0(): i64 {
     return this
 }
 fn AndroidUtil__s_isMemoryRestrictive_0(): i64 {
+    jr_fenterP(0)
     AndroidUtil__clinit()
         if jr_test(jb(AndroidUtil__sget_version() < 30)) {
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn AndroidUtil__s_isAndroid_0(): i64 {
+    jr_fenterP(0)
     AndroidUtil__clinit()
-        return 1
+        return jr_fretP(1)
 }
 

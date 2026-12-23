@@ -52,81 +52,86 @@ fn NativeLibraryHelperWrapper__new_1(p_libraryName: i64): i64 {
     return this
 }
 fn NativeLibraryHelperWrapper__m_load_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_params := i64(jr_newArray(1))
         _ = l_params
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_params, 0, jm_getLibraryName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_classes := i64(jr_newArray(1))
         _ = l_classes
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_classes, 0, jr_classNameOf(jm_getLibraryName_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         NativeLibraryHelperWrapper__uset_loader(this, NativeLibraryClassLoader__new_1(jm_getClassLoader_0(jr_classNameOf(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_myClass := i64(jm_loadClass_1__hS(NativeLibraryHelperWrapper__uget_loader(this), jr_str("dynamic.NativeLibraryHelper")))
         _ = l_myClass
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_constructor := i64(jm_getConstructor_1__hA__xClassA(l_myClass, l_classes))
         _ = l_constructor
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         NativeLibraryHelperWrapper__uset_anyType(this, jm_newInstance_1__hA__xAnyA(l_constructor, l_params))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
         _ = l_commonStrings
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_method := i64(jm_getMethod_2__hSN(jr_classNameOf(NativeLibraryHelperWrapper__uget_anyType(this)), jgetf_LOAD(l_commonStrings), 0))
         _ = l_method
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_invoke_2__hON(l_method, NativeLibraryHelperWrapper__uget_anyType(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NativeLibraryHelperWrapper__m_unload_0(this: i64): i64 {
+    jr_fenterP(0)
         NativeLibraryHelperWrapper__uset_anyType(this, 0)
         NativeLibraryHelperWrapper__uset_loader(this, 0)
         System__s_gc_0()
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         System__s_gc_0()
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn NativeLibraryHelperWrapper__m_toString_0(this: i64): i64 {
-        return jr_concat(jr_str("Library: "), jm_getLibraryName_0(this))
+    jr_fenter(0)
+        return jr_fret(jr_concat(jr_str("Library: "), jm_getLibraryName_0(this)))
 }
 fn NativeLibraryHelperWrapper__m_getLibraryName_0(this: i64): i64 {
-        return NativeLibraryHelperWrapper__uget_libraryName(this)
+    jr_fenter(0)
+        return jr_fret(NativeLibraryHelperWrapper__uget_libraryName(this))
 }
 fn NativeLibraryHelperWrapper__m_setLibraryName_1__pS(this: i64, p_libraryName: i64): i64 {
+    jr_fenterP(0)
     mut l_libraryName := i64(p_libraryName)
     _ = l_libraryName
         NativeLibraryHelperWrapper__uset_libraryName(this, l_libraryName)
-    return 0
+    return jr_fretP(0)
 }
 

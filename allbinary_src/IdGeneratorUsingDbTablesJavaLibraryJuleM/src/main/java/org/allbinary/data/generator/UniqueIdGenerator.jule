@@ -19,11 +19,11 @@ let mut UniqueIdGenerator__sinit: i64 = i64(0)
 let mut UniqueIdGenerator__sv_EXT: i64 = i64(0)
 fn UniqueIdGenerator__sget_EXT(): i64 {
     UniqueIdGenerator__clinit()
-    return UniqueIdGenerator__sv_EXT
+    return jr_rd(UniqueIdGenerator__sv_EXT)
 }
 fn UniqueIdGenerator__sset_EXT(v: i64): i64 {
     UniqueIdGenerator__clinit()
-    UniqueIdGenerator__sv_EXT = v
+    UniqueIdGenerator__sv_EXT = jr_rcswap(v, UniqueIdGenerator__sv_EXT)
     return v
 }
 fn UniqueIdGenerator__clinit(): i64 {
@@ -32,7 +32,7 @@ fn UniqueIdGenerator__clinit(): i64 {
     }
     UniqueIdGenerator__sinit = 1
     Object__clinit()
-    UniqueIdGenerator__sv_EXT = jr_str(".unq")
+    UniqueIdGenerator__sv_EXT = jr_rcswap(jr_str(".unq"), UniqueIdGenerator__sv_EXT)
     return 0
 }
 fn UniqueIdGenerator__initFields(this: i64): i64 {
@@ -65,6 +65,7 @@ fn UniqueIdGenerator__new_0(): i64 {
     return this
 }
 fn UniqueIdGenerator__m_initialize_1__pI(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         for {
@@ -95,31 +96,33 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("initialize"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn UniqueIdGenerator__m_setFile_2__pSS(this: i64, p_filePathName: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_filePathName := i64(p_filePathName)
     _ = l_filePathName
     mut l_name := i64(p_name)
     _ = l_name
         UniqueIdGenerator__uset_name(this, l_name)
-    return 0
+    return jr_fretP(0)
 }
 fn UniqueIdGenerator__m_getNext_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_idLong := i64(jm_get_1__hS(UniqueIdGenerator__uget_idGeneratorEntity(this), UniqueIdGenerator__uget_name(this)))
             _ = l_idLong
@@ -140,7 +143,7 @@ _ = jret_N74738
 if (jexc != 0) {
     break
     }
-return jret_N74738
+return jr_fret(jret_N74738)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -150,21 +153,21 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getNext"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error")
+            return jr_fret(jr_str("Error"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

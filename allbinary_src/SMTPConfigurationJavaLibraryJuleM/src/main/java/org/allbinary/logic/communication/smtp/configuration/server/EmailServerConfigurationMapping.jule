@@ -49,38 +49,41 @@ fn EmailServerConfigurationMapping__new_1(p_emailServerConfigurationInterface: i
     return this
 }
 fn EmailServerConfigurationMapping__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, EmailServerConfigurationData__sget_SERVER(), jm_getSmtpServer_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, EmailServerConfigurationData__sget_ACCOUNT(), jm_getAccountName_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, EmailServerConfigurationData__sget_PASSWORD(), jm_getPassword_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn EmailServerConfigurationMapping__m_getKey_0(this: i64): i64 {
-        return EmailServerConfigurationData__sget_NAME()
+    jr_fenter(0)
+        return jr_fret(EmailServerConfigurationData__sget_NAME())
 }
 fn EmailServerConfigurationMapping__m_toVector_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_vector := i64(BasicArrayListD__new_0())
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_vector, jm_getSmtpServer_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_vector
+        return jr_fret(l_vector)
 }
 

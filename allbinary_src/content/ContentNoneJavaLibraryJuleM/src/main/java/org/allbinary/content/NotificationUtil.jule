@@ -18,11 +18,11 @@ let mut NotificationUtil__sinit: i64 = i64(0)
 let mut NotificationUtil__sv_SINGLETON: i64 = i64(0)
 fn NotificationUtil__sget_SINGLETON(): i64 {
     NotificationUtil__clinit()
-    return NotificationUtil__sv_SINGLETON
+    return jr_rd(NotificationUtil__sv_SINGLETON)
 }
 fn NotificationUtil__sset_SINGLETON(v: i64): i64 {
     NotificationUtil__clinit()
-    NotificationUtil__sv_SINGLETON = v
+    NotificationUtil__sv_SINGLETON = jr_rcswap(v, NotificationUtil__sv_SINGLETON)
     return v
 }
 fn NotificationUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NotificationUtil__clinit(): i64 {
     }
     NotificationUtil__sinit = 1
     Object__clinit()
-    NotificationUtil__sv_SINGLETON = NotificationUtil__new_0()
+    NotificationUtil__sv_SINGLETON = jr_rcswap(NotificationUtil__new_0(), NotificationUtil__sv_SINGLETON)
     return 0
 }
 fn NotificationUtil__initFields(this: i64): i64 {
@@ -55,16 +55,18 @@ fn NotificationUtil__new_0(): i64 {
     return this
 }
 fn NotificationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NotificationUtil__clinit()
-        return NotificationUtil__sget_SINGLETON()
+        return jr_fret(NotificationUtil__sget_SINGLETON())
 }
 fn NotificationUtil__m_notify_3__pOSS__xCommand_String_String(this: i64, p_command: i64, p_resource: i64, p_message: i64): i64 {
+    jr_fenterP(0)
     mut l_command := i64(p_command)
     _ = l_command
     mut l_resource := i64(p_resource)
     _ = l_resource
     mut l_message := i64(p_message)
     _ = l_message
-    return 0
+    return jr_fretP(0)
 }
 

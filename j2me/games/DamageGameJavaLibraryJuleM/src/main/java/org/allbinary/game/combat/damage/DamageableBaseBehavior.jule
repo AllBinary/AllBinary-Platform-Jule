@@ -18,11 +18,11 @@ let mut DamageableBaseBehavior__sinit: i64 = i64(0)
 let mut DamageableBaseBehavior__sv_instance: i64 = i64(0)
 fn DamageableBaseBehavior__sget_instance(): i64 {
     DamageableBaseBehavior__clinit()
-    return DamageableBaseBehavior__sv_instance
+    return jr_rd(DamageableBaseBehavior__sv_instance)
 }
 fn DamageableBaseBehavior__sset_instance(v: i64): i64 {
     DamageableBaseBehavior__clinit()
-    DamageableBaseBehavior__sv_instance = v
+    DamageableBaseBehavior__sv_instance = jr_rcswap(v, DamageableBaseBehavior__sv_instance)
     return v
 }
 fn DamageableBaseBehavior__clinit(): i64 {
@@ -31,7 +31,7 @@ fn DamageableBaseBehavior__clinit(): i64 {
     }
     DamageableBaseBehavior__sinit = 1
     Object__clinit()
-    DamageableBaseBehavior__sv_instance = DamageableBaseBehavior__new_0()
+    DamageableBaseBehavior__sv_instance = jr_rcswap(DamageableBaseBehavior__new_0(), DamageableBaseBehavior__sv_instance)
     return 0
 }
 fn DamageableBaseBehavior__initFields(this: i64): i64 {
@@ -55,22 +55,26 @@ fn DamageableBaseBehavior__new_0(): i64 {
     return this
 }
 fn DamageableBaseBehavior__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DamageableBaseBehavior__clinit()
-        return DamageableBaseBehavior__sget_instance()
+        return jr_fret(DamageableBaseBehavior__sget_instance())
 }
 fn DamageableBaseBehavior__m_getName_0(this: i64): i64 {
-        return jr_classNameOf(this)
+    jr_fenter(0)
+        return jr_fret(jr_classNameOf(this))
 }
 fn DamageableBaseBehavior__m_damage_2__pII(this: i64, p_damage: i64, p_damageType: i64): i64 {
+    jr_fenterP(0)
     mut l_damage := i64(p_damage)
     _ = l_damage
     mut l_damageType := i64(p_damageType)
     _ = l_damageType
-    return 0
+    return jr_fretP(0)
 }
 fn DamageableBaseBehavior__m_getDamage_1__pI(this: i64, p_damageType: i64): i64 {
+    jr_fenterP(0)
     mut l_damageType := i64(p_damageType)
     _ = l_damageType
-        return 6000
+        return jr_fretP(6000)
 }
 

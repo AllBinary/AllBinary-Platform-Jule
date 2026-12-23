@@ -45,7 +45,7 @@ fn InputAutomationModuleConfigurations__init_2(this: i64, p_abeClientInformation
         if (jexc != 0) {
     return 0
     }
-        mut l_bytes := i64(jr_newArray(100000))
+        mut l_bytes := i64(jr_newArrayP(100000))
         _ = l_bytes
         if (jexc != 0) {
     return 0
@@ -86,7 +86,7 @@ fn InputAutomationModuleConfigurations__init_2(this: i64, p_abeClientInformation
             if (jexc != 0) {
     return 0
     }
-            jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil(this), jr_concat(jr_str("Number Of Module(s) Specified: "), jr_strOfLong(jm_getLength_0(l_nameNodeList))), this, jr_str("Contructor"))
+            jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil(this), jr_concatF(jr_str("Number Of Module(s) Specified: "), jr_strOfLong(jm_getLength_0(l_nameNodeList)), 0, 1), this, jr_str("Contructor"))
             if (jexc != 0) {
     return 0
     }
@@ -152,7 +152,7 @@ fn InputAutomationModuleConfigurations__init_b_2(this: i64, p_abeClientInformati
         if (jexc != 0) {
     return 0
     }
-        jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil(this), jr_concat(jr_str("Number Of Module(s) Specified: "), jr_strOfLong(jm_getLength_0(l_nameNodeList))), this, jr_str("Contructor"))
+        jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil(this), jr_concatF(jr_str("Number Of Module(s) Specified: "), jr_strOfLong(jm_getLength_0(l_nameNodeList)), 0, 1), this, jr_str("Contructor"))
         if (jexc != 0) {
     return 0
     }
@@ -275,30 +275,34 @@ fn InputAutomationModuleConfigurations__new_0(): i64 {
     return this
 }
 fn InputAutomationModuleConfigurations__m_add_1__pO__xInputAutomationModuleConfiguration(this: i64, p_inputAutomationModuleConfiguration: i64): i64 {
+    jr_fenterP(0)
     mut l_inputAutomationModuleConfiguration := i64(p_inputAutomationModuleConfiguration)
     _ = l_inputAutomationModuleConfiguration
         jm_put_2__hSO__xString_InputAutomationModuleConfiguration(jm_getHashMap_0(this), jm_getClassName_0(l_inputAutomationModuleConfiguration), l_inputAutomationModuleConfiguration)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleConfigurations__m_remove_1__pO__xInputAutomationModuleConfiguration(this: i64, p_inputAutomationModuleConfiguration: i64): i64 {
+    jr_fenterP(0)
     mut l_inputAutomationModuleConfiguration := i64(p_inputAutomationModuleConfiguration)
     _ = l_inputAutomationModuleConfiguration
         jm_remove_1__hS(jm_getHashMap_0(this), jm_getClassName_0(l_inputAutomationModuleConfiguration))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InputAutomationModuleConfigurations__m_getHashMap_0(this: i64): i64 {
-        return InputAutomationModuleConfigurations__uget_hashMap(this)
+    jr_fenter(0)
+        return jr_fret(InputAutomationModuleConfigurations__uget_hashMap(this))
 }
 fn InputAutomationModuleConfigurations__m_setHashMap_1__pO__xHashMap(this: i64, p_hashMap: i64): i64 {
+    jr_fenterP(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
         InputAutomationModuleConfigurations__uset_hashMap(this, l_hashMap)
-    return 0
+    return jr_fretP(0)
 }
 

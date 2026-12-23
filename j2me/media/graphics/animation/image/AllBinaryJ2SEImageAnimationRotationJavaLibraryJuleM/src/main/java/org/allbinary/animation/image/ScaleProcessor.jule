@@ -19,11 +19,11 @@ let mut ScaleProcessor__sinit: i64 = i64(0)
 let mut ScaleProcessor__sv_instanceC: i64 = i64(0)
 fn ScaleProcessor__sget_instanceC(): i64 {
     ScaleProcessor__clinit()
-    return ScaleProcessor__sv_instanceC
+    return jr_rd(ScaleProcessor__sv_instanceC)
 }
 fn ScaleProcessor__sset_instanceC(v: i64): i64 {
     ScaleProcessor__clinit()
-    ScaleProcessor__sv_instanceC = v
+    ScaleProcessor__sv_instanceC = jr_rcswap(v, ScaleProcessor__sv_instanceC)
     return v
 }
 fn ScaleProcessor__clinit(): i64 {
@@ -32,7 +32,7 @@ fn ScaleProcessor__clinit(): i64 {
     }
     ScaleProcessor__sinit = 1
     ScaleBaseProcessor__clinit()
-    ScaleProcessor__sv_instanceC = ScaleProcessor__new_0()
+    ScaleProcessor__sv_instanceC = jr_rcswap(ScaleProcessor__new_0(), ScaleProcessor__sv_instanceC)
     return 0
 }
 fn ScaleProcessor__initFields(this: i64): i64 {
@@ -68,10 +68,12 @@ fn ScaleProcessor__new_0(): i64 {
     return this
 }
 fn ScaleProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ScaleProcessor__clinit()
-        return ScaleProcessor__sget_instanceC()
+        return jr_fret(ScaleProcessor__sget_instanceC())
 }
 fn ScaleProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float(this: i64, p_originalImage: i64, p_originalImageArray: i64, p_ximageToShowArray: i64, p_unused: i64, p_scaleX: i64, p_scaleY: i64, p_maxScaleX: i64, p_maxScaleY: i64): i64 {
+    jr_fenterP(0)
     mut l_originalImage := i64(p_originalImage)
     _ = l_originalImage
     mut l_originalImageArray := i64(p_originalImageArray)
@@ -101,12 +103,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(ScaleProcessor__uget_logUtil(this), jgetf_EXCEPTION(ScaleProcessor__uget_commonStrings(this)), this, jgetf_UPDATE(ScaleProcessor__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

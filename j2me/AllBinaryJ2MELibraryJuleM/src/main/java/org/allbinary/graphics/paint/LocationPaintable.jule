@@ -18,11 +18,11 @@ let mut LocationPaintable__sinit: i64 = i64(0)
 let mut LocationPaintable__sv_instance: i64 = i64(0)
 fn LocationPaintable__sget_instance(): i64 {
     LocationPaintable__clinit()
-    return LocationPaintable__sv_instance
+    return jr_rd(LocationPaintable__sv_instance)
 }
 fn LocationPaintable__sset_instance(v: i64): i64 {
     LocationPaintable__clinit()
-    LocationPaintable__sv_instance = v
+    LocationPaintable__sv_instance = jr_rcswap(v, LocationPaintable__sv_instance)
     return v
 }
 fn LocationPaintable__clinit(): i64 {
@@ -31,7 +31,7 @@ fn LocationPaintable__clinit(): i64 {
     }
     LocationPaintable__sinit = 1
     Object__clinit()
-    LocationPaintable__sv_instance = LocationPaintable__new_0()
+    LocationPaintable__sv_instance = jr_rcswap(LocationPaintable__new_0(), LocationPaintable__sv_instance)
     return 0
 }
 fn LocationPaintable__initFields(this: i64): i64 {
@@ -55,16 +55,18 @@ fn LocationPaintable__new_0(): i64 {
     return this
 }
 fn LocationPaintable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LocationPaintable__clinit()
-        return LocationPaintable__sget_instance()
+        return jr_fret(LocationPaintable__sget_instance())
 }
 fn LocationPaintable__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-    return 0
+    return jr_fretP(0)
 }
 

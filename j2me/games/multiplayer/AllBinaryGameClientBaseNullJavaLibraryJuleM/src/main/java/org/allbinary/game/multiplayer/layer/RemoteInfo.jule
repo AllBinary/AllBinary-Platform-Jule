@@ -20,11 +20,11 @@ fn RemoteInfo__sset_NEW_PLAYER_ID(v: i64): i64 {
 let mut RemoteInfo__sv_REMOTE_INFO: i64 = i64(0)
 fn RemoteInfo__sget_REMOTE_INFO(): i64 {
     RemoteInfo__clinit()
-    return RemoteInfo__sv_REMOTE_INFO
+    return jr_rd(RemoteInfo__sv_REMOTE_INFO)
 }
 fn RemoteInfo__sset_REMOTE_INFO(v: i64): i64 {
     RemoteInfo__clinit()
-    RemoteInfo__sv_REMOTE_INFO = v
+    RemoteInfo__sv_REMOTE_INFO = jr_rcswap(v, RemoteInfo__sv_REMOTE_INFO)
     return v
 }
 fn RemoteInfo__clinit(): i64 {
@@ -34,7 +34,7 @@ fn RemoteInfo__clinit(): i64 {
     RemoteInfo__sinit = 1
     Object__clinit()
     RemoteInfo__sv_NEW_PLAYER_ID = 0
-    RemoteInfo__sv_REMOTE_INFO = RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (-1), (-1), RemoteInfo__sget_NEW_PLAYER_ID())
+    RemoteInfo__sv_REMOTE_INFO = jr_rcswap(RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (-1), (-1), RemoteInfo__sget_NEW_PLAYER_ID()), RemoteInfo__sv_REMOTE_INFO)
     return 0
 }
 fn RemoteInfo__initFields(this: i64): i64 {

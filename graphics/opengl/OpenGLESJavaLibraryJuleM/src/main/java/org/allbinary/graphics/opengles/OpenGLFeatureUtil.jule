@@ -15,15 +15,16 @@
 
 // jclass OpenGLFeatureUtil extends Object
 // jfield OpenGLFeatureUtil anyThreed
+// jprim OpenGLFeatureUtil anyThreed
 let mut OpenGLFeatureUtil__sinit: i64 = i64(0)
 let mut OpenGLFeatureUtil__sv_instance: i64 = i64(0)
 fn OpenGLFeatureUtil__sget_instance(): i64 {
     OpenGLFeatureUtil__clinit()
-    return OpenGLFeatureUtil__sv_instance
+    return jr_rd(OpenGLFeatureUtil__sv_instance)
 }
 fn OpenGLFeatureUtil__sset_instance(v: i64): i64 {
     OpenGLFeatureUtil__clinit()
-    OpenGLFeatureUtil__sv_instance = v
+    OpenGLFeatureUtil__sv_instance = jr_rcswap(v, OpenGLFeatureUtil__sv_instance)
     return v
 }
 fn OpenGLFeatureUtil__clinit(): i64 {
@@ -32,15 +33,16 @@ fn OpenGLFeatureUtil__clinit(): i64 {
     }
     OpenGLFeatureUtil__sinit = 1
     Object__clinit()
-    OpenGLFeatureUtil__sv_instance = OpenGLFeatureUtil__new_0()
+    OpenGLFeatureUtil__sv_instance = jr_rcswap(OpenGLFeatureUtil__new_0(), OpenGLFeatureUtil__sv_instance)
     return 0
 }
 fn OpenGLFeatureUtil__initFields(this: i64): i64 {
     return 0
 }
 fn OpenGLFeatureUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLFeatureUtil__clinit()
-        return OpenGLFeatureUtil__sget_instance()
+        return jr_fret(OpenGLFeatureUtil__sget_instance())
 }
 fn OpenGLFeatureUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -80,6 +82,7 @@ fn OpenGLFeatureUtil__new_0(): i64 {
     return this
 }
 fn OpenGLFeatureUtil__m_isAnyThreed_0(this: i64): i64 {
-        return OpenGLFeatureUtil__uget_anyThreed(this)
+    jr_fenterP(0)
+        return jr_fretP(OpenGLFeatureUtil__uget_anyThreed(this))
 }
 

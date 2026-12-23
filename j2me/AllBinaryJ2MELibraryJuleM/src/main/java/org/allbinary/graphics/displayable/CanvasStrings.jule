@@ -19,11 +19,11 @@ let mut CanvasStrings__sinit: i64 = i64(0)
 let mut CanvasStrings__sv_instance: i64 = i64(0)
 fn CanvasStrings__sget_instance(): i64 {
     CanvasStrings__clinit()
-    return CanvasStrings__sv_instance
+    return jr_rd(CanvasStrings__sv_instance)
 }
 fn CanvasStrings__sset_instance(v: i64): i64 {
     CanvasStrings__clinit()
-    CanvasStrings__sv_instance = v
+    CanvasStrings__sv_instance = jr_rcswap(v, CanvasStrings__sv_instance)
     return v
 }
 fn CanvasStrings__clinit(): i64 {
@@ -32,7 +32,7 @@ fn CanvasStrings__clinit(): i64 {
     }
     CanvasStrings__sinit = 1
     Object__clinit()
-    CanvasStrings__sv_instance = CanvasStrings__new_0()
+    CanvasStrings__sv_instance = jr_rcswap(CanvasStrings__new_0(), CanvasStrings__sv_instance)
     return 0
 }
 fn CanvasStrings__initFields(this: i64): i64 {
@@ -128,7 +128,8 @@ fn CanvasStrings__new_0(): i64 {
     return this
 }
 fn CanvasStrings__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CanvasStrings__clinit()
-        return CanvasStrings__sget_instance()
+        return jr_fret(CanvasStrings__sget_instance())
 }
 

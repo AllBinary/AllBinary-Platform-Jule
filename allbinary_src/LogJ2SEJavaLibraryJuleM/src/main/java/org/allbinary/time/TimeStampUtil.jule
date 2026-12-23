@@ -19,11 +19,11 @@ let mut TimeStampUtil__sinit: i64 = i64(0)
 let mut TimeStampUtil__sv_instance: i64 = i64(0)
 fn TimeStampUtil__sget_instance(): i64 {
     TimeStampUtil__clinit()
-    return TimeStampUtil__sv_instance
+    return jr_rd(TimeStampUtil__sv_instance)
 }
 fn TimeStampUtil__sset_instance(v: i64): i64 {
     TimeStampUtil__clinit()
-    TimeStampUtil__sv_instance = v
+    TimeStampUtil__sv_instance = jr_rcswap(v, TimeStampUtil__sv_instance)
     return v
 }
 fn TimeStampUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TimeStampUtil__clinit(): i64 {
     }
     TimeStampUtil__sinit = 1
     Object__clinit()
-    TimeStampUtil__sv_instance = TimeStampUtil__new_0()
+    TimeStampUtil__sv_instance = jr_rcswap(TimeStampUtil__new_0(), TimeStampUtil__sv_instance)
     return 0
 }
 fn TimeStampUtil__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn TimeStampUtil__initFields(this: i64): i64 {
     return 0
 }
 fn TimeStampUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TimeStampUtil__clinit()
-        return TimeStampUtil__sget_instance()
+        return jr_fret(TimeStampUtil__sget_instance())
 }
 fn TimeStampUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,16 +66,17 @@ fn TimeStampUtil__new_0(): i64 {
     return this
 }
 fn TimeStampUtil__m_getAsString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_calendar := i64(Calendar__s_getInstance_0())
         _ = l_calendar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_date := i64(jm_getTime_0(l_calendar))
         _ = l_date
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_format_1__hO__xDate(TimeStampUtil__uget_simpleDataFormat(this), l_date)
+        return jr_fret(jm_format_1__hO__xDate(TimeStampUtil__uget_simpleDataFormat(this), l_date))
 }
 

@@ -18,11 +18,11 @@ let mut InventoryData__sinit: i64 = i64(0)
 let mut InventoryData__sv_INVENTORY: i64 = i64(0)
 fn InventoryData__sget_INVENTORY(): i64 {
     InventoryData__clinit()
-    return InventoryData__sv_INVENTORY
+    return jr_rd(InventoryData__sv_INVENTORY)
 }
 fn InventoryData__sset_INVENTORY(v: i64): i64 {
     InventoryData__clinit()
-    InventoryData__sv_INVENTORY = v
+    InventoryData__sv_INVENTORY = jr_rcswap(v, InventoryData__sv_INVENTORY)
     return v
 }
 fn InventoryData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn InventoryData__clinit(): i64 {
     }
     InventoryData__sinit = 1
     Object__clinit()
-    InventoryData__sv_INVENTORY = jr_str("INVENTORY")
+    InventoryData__sv_INVENTORY = jr_rcswap(jr_str("INVENTORY"), InventoryData__sv_INVENTORY)
     return 0
 }
 fn InventoryData__initFields(this: i64): i64 {

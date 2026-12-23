@@ -18,21 +18,21 @@ let mut ValidatedViewHelperFactory__sinit: i64 = i64(0)
 let mut ValidatedViewHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn ValidatedViewHelperFactory__sget_CLASSNAME(): i64 {
     ValidatedViewHelperFactory__clinit()
-    return ValidatedViewHelperFactory__sv_CLASSNAME
+    return jr_rd(ValidatedViewHelperFactory__sv_CLASSNAME)
 }
 fn ValidatedViewHelperFactory__sset_CLASSNAME(v: i64): i64 {
     ValidatedViewHelperFactory__clinit()
-    ValidatedViewHelperFactory__sv_CLASSNAME = v
+    ValidatedViewHelperFactory__sv_CLASSNAME = jr_rcswap(v, ValidatedViewHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut ValidatedViewHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn ValidatedViewHelperFactory__sget_FACTORYNAME(): i64 {
     ValidatedViewHelperFactory__clinit()
-    return ValidatedViewHelperFactory__sv_FACTORYNAME
+    return jr_rd(ValidatedViewHelperFactory__sv_FACTORYNAME)
 }
 fn ValidatedViewHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     ValidatedViewHelperFactory__clinit()
-    ValidatedViewHelperFactory__sv_FACTORYNAME = v
+    ValidatedViewHelperFactory__sv_FACTORYNAME = jr_rcswap(v, ValidatedViewHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn ValidatedViewHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn ValidatedViewHelperFactory__clinit(): i64 {
     }
     ValidatedViewHelperFactory__sinit = 1
     Object__clinit()
-    ValidatedViewHelperFactory__sv_CLASSNAME = jr_str("taghelpers.ValidationViewHelper")
-    ValidatedViewHelperFactory__sv_FACTORYNAME = jr_str("taghelpers.ValidationViewHelperFactory")
+    ValidatedViewHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("taghelpers.ValidationViewHelper"), ValidatedViewHelperFactory__sv_CLASSNAME)
+    ValidatedViewHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("taghelpers.ValidationViewHelperFactory"), ValidatedViewHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn ValidatedViewHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn ValidatedViewHelperFactory__new_0(): i64 {
     return this
 }
 fn ValidatedViewHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(ValidatedViewHelperFactory__uget_FACTORYNAME(this), ValidatedViewHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(ValidatedViewHelperFactory__uget_FACTORYNAME(this), ValidatedViewHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

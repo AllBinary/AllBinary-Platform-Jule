@@ -19,11 +19,11 @@ let mut AbKeys__sinit: i64 = i64(0)
 let mut AbKeys__sv_instance: i64 = i64(0)
 fn AbKeys__sget_instance(): i64 {
     AbKeys__clinit()
-    return AbKeys__sv_instance
+    return jr_rd(AbKeys__sv_instance)
 }
 fn AbKeys__sset_instance(v: i64): i64 {
     AbKeys__clinit()
-    AbKeys__sv_instance = v
+    AbKeys__sv_instance = jr_rcswap(v, AbKeys__sv_instance)
     return v
 }
 fn AbKeys__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AbKeys__clinit(): i64 {
     }
     AbKeys__sinit = 1
     Object__clinit()
-    AbKeys__sv_instance = AbKeys__new_0()
+    AbKeys__sv_instance = jr_rcswap(AbKeys__new_0(), AbKeys__sv_instance)
     return 0
 }
 fn AbKeys__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn AbKeys__initFields(this: i64): i64 {
     return 0
 }
 fn AbKeys__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AbKeys__clinit()
-        return AbKeys__sget_instance()
+        return jr_fret(AbKeys__sget_instance())
 }
 fn AbKeys__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn AbKeys__new_0(): i64 {
     return this
 }
 fn AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String(this: i64, p_abeClientInformation: i64, p_keyName: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_keyName := i64(p_keyName)
@@ -75,7 +77,7 @@ fn AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String(this: i64, p_a
     break
     }
             if jr_test(jb(jt(jb(jt(jb(jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("DirectX 8")) == 0)) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("DirectX")) == 0)))) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("Low Level")) == 0)))) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("System Drivers")) == 0)))) {
-                return jr_str("Temp For Input Library")
+                return jr_fret(jr_str("Temp For Input Library"))
             }
             if (jexc != 0) {
     break
@@ -85,7 +87,7 @@ _ = jret_N68583
 if (jexc != 0) {
     break
     }
-return jret_N68583
+return jr_fret(jret_N68583)
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             mut l_e := i64(jexc)
@@ -93,7 +95,7 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -101,16 +103,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(AbKeys__uget_logUtil(this), jr_str("Licensing Failure"), this, jr_str("getKey()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(LicensingException__new_1(jr_str("Unknown License Failure")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

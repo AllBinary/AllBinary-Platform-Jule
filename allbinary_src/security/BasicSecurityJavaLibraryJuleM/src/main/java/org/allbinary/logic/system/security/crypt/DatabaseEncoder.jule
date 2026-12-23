@@ -45,13 +45,14 @@ fn DatabaseEncoder__new_0(): i64 {
     return this
 }
 fn DatabaseEncoder__s_encode_1__pA(p_value: i64): i64 {
+    jr_fenter(1)
     DatabaseEncoder__clinit()
     mut l_value := i64(p_value)
     _ = l_value
         for {
             mut l_array := i64(l_value)
             _ = l_array
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -59,13 +60,13 @@ fn DatabaseEncoder__s_encode_1__pA(p_value: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69134 := true
-_ = jfirst_N69134
+                mut jfirst_N69137 := true
+_ = jfirst_N69137
                 for {
-                    if (!jfirst_N69134) {
+                    if (!jfirst_N69137) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69134 = false
+                    jfirst_N69137 = false
                     if (!jr_test(jb(l_index < jr_alen(l_array)))) {
                         break
                     }
@@ -87,12 +88,12 @@ _ = jfirst_N69134
             if (jexc != 0) {
     break
     }
-            mut jret_N69394 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N69394
+            mut jret_N69397 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N69397
 if (jexc != 0) {
     break
     }
-return jret_N69394
+return jr_fret(jret_N69397)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -101,25 +102,26 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(l_commonStrings), jr_str("DatabaseEncoder"), jr_str("decode"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DatabaseEncoder__s_decode_1__pS(p_value: i64): i64 {
+    jr_fenter(1)
     DatabaseEncoder__clinit()
     mut l_value := i64(p_value)
     _ = l_value
         for {
-            mut l_tokenizer := i64(Tokenizer__new_1(jgetf_SPACE(CommonSeps__s_getInstance_0())))
+            mut l_tokenizer := i64(jr_hold(0, Tokenizer__new_1(jgetf_SPACE(CommonSeps__s_getInstance_0()))))
             _ = l_tokenizer
             if (jexc != 0) {
     break
@@ -134,7 +136,7 @@ fn DatabaseEncoder__s_decode_1__pS(p_value: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_decode := i64(jr_newArray(l_size))
+            mut l_decode := i64(jr_newArrayP(l_size))
             _ = l_decode
             if (jexc != 0) {
     break
@@ -144,13 +146,13 @@ fn DatabaseEncoder__s_decode_1__pS(p_value: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N69941 := true
-_ = jfirst_N69941
+                mut jfirst_N69947 := true
+_ = jfirst_N69947
                 for {
-                    if (!jfirst_N69941) {
+                    if (!jfirst_N69947) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69941 = false
+                    jfirst_N69947 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -167,7 +169,7 @@ _ = jfirst_N69941
             if (jexc != 0) {
     break
     }
-            return l_decode
+            return jr_fret(l_decode)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -176,17 +178,17 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putSE_4__hSSSU(jgetf_EXCEPTION(l_commonStrings), jr_str("DatabaseEncoder"), jr_str("decode"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

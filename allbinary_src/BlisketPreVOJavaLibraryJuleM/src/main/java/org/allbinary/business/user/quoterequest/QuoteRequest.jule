@@ -162,6 +162,7 @@ fn QuoteRequest__new_1(p_hashMap: i64): i64 {
     return this
 }
 fn QuoteRequest__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_valid := i64(Boolean__s_valueOf_1__hZ(1))
             _ = l_valid
@@ -222,7 +223,7 @@ fn QuoteRequest__m_isValid_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_valid
+            return jr_fret(l_valid)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -231,22 +232,23 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(QuoteRequest__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(QuoteRequest__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn QuoteRequest__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -261,7 +263,7 @@ fn QuoteRequest__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jb(jt(jb(jt(jb(QuoteRequest__uget_projectInfo(this) == 0)) || jt(jb(jm_length_0(QuoteRequest__uget_projectInfo(this)) < 0)))) || jt(jb(jm_length_0(QuoteRequest__uget_projectInfo(this)) > AbSqlData__sget_MAXBLOB())))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter Project Info with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Please enter Project Info with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB()), 0, 1), jr_str(" characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -270,7 +272,7 @@ fn QuoteRequest__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jb(jt(jb(jt(jb(QuoteRequest__uget_userComments(this) == 0)) || jt(jb(jm_length_0(QuoteRequest__uget_userComments(this)) < 0)))) || jt(jb(jm_length_0(QuoteRequest__uget_userComments(this)) > AbSqlData__sget_MAXBLOB())))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter User Comments with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Please enter User Comments with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB()), 0, 1), jr_str(" characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -279,7 +281,7 @@ fn QuoteRequest__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jb(jt(jb(jt(jb(QuoteRequest__uget_budget(this) == 0)) || jt(jb(jm_length_0(QuoteRequest__uget_budget(this)) < 0)))) || jt(jb(jm_length_0(QuoteRequest__uget_budget(this)) > AbSqlData__sget_MAXBLOB())))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter Budget with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Please enter Budget with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB()), 0, 1), jr_str(" characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -288,7 +290,7 @@ fn QuoteRequest__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jb(jt(jb(jt(jb(QuoteRequest__uget_timeFrame(this) == 0)) || jt(jb(jm_length_0(QuoteRequest__uget_timeFrame(this)) < 0)))) || jt(jb(jm_length_0(QuoteRequest__uget_timeFrame(this)) > AbSqlData__sget_MAXBLOB())))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter time frame with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Please enter time frame with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB()), 0, 1), jr_str(" characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -297,7 +299,7 @@ fn QuoteRequest__m_validationInfo_0(this: i64): i64 {
     break
     }
             if jr_test(jb(jt(jb(jt(jb(QuoteRequest__uget_comments(this) == 0)) || jt(jb(jm_length_0(QuoteRequest__uget_comments(this)) < 0)))) || jt(jb(jm_length_0(QuoteRequest__uget_comments(this)) > AbSqlData__sget_MAXBLOB())))) {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter comments with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Please enter comments with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB()), 0, 1), jr_str(" characters.<br>"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -305,12 +307,12 @@ fn QuoteRequest__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut jret_N76957 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N76957
+            mut jret_N76960 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N76960
 if (jexc != 0) {
     break
     }
-return jret_N76957
+return jr_fret(jret_N76960)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -319,187 +321,201 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(QuoteRequest__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn QuoteRequest__m_toVector_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_values := i64(BasicArrayListD__new_0())
         _ = l_values
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, QuoteRequest__uget_id(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, QuoteRequest__uget_userName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, QuoteRequest__uget_projectInfo(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, QuoteRequest__uget_userComments(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, QuoteRequest__uget_budget(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, QuoteRequest__uget_timeFrame(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, QuoteRequest__uget_comments(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_calendar := i64(Calendar__s_getInstance_0())
         _ = l_calendar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_time := i64(jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))))
         _ = l_time
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_values, l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_values
+        return jr_fret(l_values)
 }
 fn QuoteRequest__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_quoteRequestData := i64(QuoteRequestData__s_getInstance_0())
         _ = l_quoteRequestData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_values := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_values
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_values, UserData__sget_USERNAME(), QuoteRequest__uget_userName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_values, jgetf_PROJECT_INFO(l_quoteRequestData), QuoteRequest__uget_projectInfo(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_values, jgetf_CUSTOMER_COMMENTS(l_quoteRequestData), QuoteRequest__uget_userComments(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_values, jgetf_BUDGET(l_quoteRequestData), QuoteRequest__uget_budget(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_values, jgetf_TIMEFRAME(l_quoteRequestData), QuoteRequest__uget_timeFrame(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_values, jgetf_COMMENTS(l_quoteRequestData), QuoteRequest__uget_comments(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_calendar := i64(Calendar__s_getInstance_0())
         _ = l_calendar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_time := i64(jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))))
         _ = l_time
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_values
+        return jr_fret(l_values)
 }
 fn QuoteRequest__m_setUserName_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         QuoteRequest__uset_userName(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn QuoteRequest__m_setProjectInfo_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         QuoteRequest__uset_projectInfo(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn QuoteRequest__m_setUserComments_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         QuoteRequest__uset_userComments(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn QuoteRequest__m_setBudget_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         QuoteRequest__uset_budget(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn QuoteRequest__m_setTimeFrame_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         QuoteRequest__uset_timeFrame(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn QuoteRequest__m_setComments_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         QuoteRequest__uset_comments(this, l_value)
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(QuoteRequest__uget_comments(this) == 0)) {
             QuoteRequest__uset_comments(this, jgetf_EMPTY_STRING(l_stringUtil))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn QuoteRequest__m_getUserName_0(this: i64): i64 {
-        return QuoteRequest__uget_userName(this)
+    jr_fenter(0)
+        return jr_fret(QuoteRequest__uget_userName(this))
 }
 fn QuoteRequest__m_getProjectInfo_0(this: i64): i64 {
-        return QuoteRequest__uget_projectInfo(this)
+    jr_fenter(0)
+        return jr_fret(QuoteRequest__uget_projectInfo(this))
 }
 fn QuoteRequest__m_getUserComments_0(this: i64): i64 {
-        return QuoteRequest__uget_userComments(this)
+    jr_fenter(0)
+        return jr_fret(QuoteRequest__uget_userComments(this))
 }
 fn QuoteRequest__m_getBudget_0(this: i64): i64 {
-        return QuoteRequest__uget_budget(this)
+    jr_fenter(0)
+        return jr_fret(QuoteRequest__uget_budget(this))
 }
 fn QuoteRequest__m_getTimeFrame_0(this: i64): i64 {
-        return QuoteRequest__uget_timeFrame(this)
+    jr_fenter(0)
+        return jr_fret(QuoteRequest__uget_timeFrame(this))
 }
 fn QuoteRequest__m_getComments_0(this: i64): i64 {
-        return QuoteRequest__uget_comments(this)
+    jr_fenter(0)
+        return jr_fret(QuoteRequest__uget_comments(this))
 }
 

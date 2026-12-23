@@ -18,11 +18,11 @@ let mut UserDbInitInfo__sinit: i64 = i64(0)
 let mut UserDbInitInfo__sv_INITFILE: i64 = i64(0)
 fn UserDbInitInfo__sget_INITFILE(): i64 {
     UserDbInitInfo__clinit()
-    return UserDbInitInfo__sv_INITFILE
+    return jr_rd(UserDbInitInfo__sv_INITFILE)
 }
 fn UserDbInitInfo__sset_INITFILE(v: i64): i64 {
     UserDbInitInfo__clinit()
-    UserDbInitInfo__sv_INITFILE = v
+    UserDbInitInfo__sv_INITFILE = jr_rcswap(v, UserDbInitInfo__sv_INITFILE)
     return v
 }
 fn UserDbInitInfo__clinit(): i64 {
@@ -31,7 +31,7 @@ fn UserDbInitInfo__clinit(): i64 {
     }
     UserDbInitInfo__sinit = 1
     DbInitInfo__clinit()
-    UserDbInitInfo__sv_INITFILE = jr_str("userdbinitdata.dat")
+    UserDbInitInfo__sv_INITFILE = jr_rcswap(jr_str("userdbinitdata.dat"), UserDbInitInfo__sv_INITFILE)
     return 0
 }
 fn UserDbInitInfo__initFields(this: i64): i64 {

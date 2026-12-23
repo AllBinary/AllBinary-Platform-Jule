@@ -15,15 +15,16 @@
 
 // jclass ShaderManager extends Object
 // jfield ShaderManager commonStrings LOAD_SHADER __VERSION__ GL_VERTEX_SHADER GL_FRAGMENT_SHADER
+// jprim ShaderManager GL_VERTEX_SHADER GL_FRAGMENT_SHADER
 let mut ShaderManager__sinit: i64 = i64(0)
 let mut ShaderManager__sv_instance: i64 = i64(0)
 fn ShaderManager__sget_instance(): i64 {
     ShaderManager__clinit()
-    return ShaderManager__sv_instance
+    return jr_rd(ShaderManager__sv_instance)
 }
 fn ShaderManager__sset_instance(v: i64): i64 {
     ShaderManager__clinit()
-    ShaderManager__sv_instance = v
+    ShaderManager__sv_instance = jr_rcswap(v, ShaderManager__sv_instance)
     return v
 }
 fn ShaderManager__clinit(): i64 {
@@ -32,7 +33,7 @@ fn ShaderManager__clinit(): i64 {
     }
     ShaderManager__sinit = 1
     Object__clinit()
-    ShaderManager__sv_instance = ShaderManager__new_2((-1), (-1))
+    ShaderManager__sv_instance = jr_rcswap(ShaderManager__new_2((-1), (-1)), ShaderManager__sv_instance)
     return 0
 }
 fn ShaderManager__initFields(this: i64): i64 {
@@ -51,8 +52,9 @@ fn ShaderManager__initFields(this: i64): i64 {
     return 0
 }
 fn ShaderManager__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ShaderManager__clinit()
-        return ShaderManager__sget_instance()
+        return jr_fret(ShaderManager__sget_instance())
 }
 fn ShaderManager__init_2(this: i64, p_GL_VERTEX_SHADER: i64, p_GL_FRAGMENT_SHADER: i64): i64 {
     mut l_GL_VERTEX_SHADER := i64(p_GL_VERTEX_SHADER)
@@ -79,6 +81,7 @@ fn ShaderManager__new_2(p_GL_VERTEX_SHADER: i64, p_GL_FRAGMENT_SHADER: i64): i64
     return this
 }
 fn ShaderManager__m_load_4__pOSAI__xGL10_String_StringA_int(this: i64, p_gl: i64, p_resource: i64, p_shaderAsStringArray: i64, p_shaderType: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_resource := i64(p_resource)
@@ -87,9 +90,10 @@ fn ShaderManager__m_load_4__pOSAI__xGL10_String_StringA_int(this: i64, p_gl: i64
     _ = l_shaderAsStringArray
     mut l_shaderType := i64(p_shaderType)
     _ = l_shaderType
-        return (-1)
+        return jr_fretP((-1))
 }
 fn ShaderManager__m_loadShader_4__pOSOI__xGL10_String_BasicArrayList_int(this: i64, p_gl: i64, p_resource: i64, p_stringList: i64, p_shaderType: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_resource := i64(p_resource)
@@ -98,6 +102,6 @@ fn ShaderManager__m_loadShader_4__pOSOI__xGL10_String_BasicArrayList_int(this: i
     _ = l_stringList
     mut l_shaderType := i64(p_shaderType)
     _ = l_shaderType
-        return (-1)
+        return jr_fretP((-1))
 }
 

@@ -51,32 +51,35 @@ fn RTSLayerEvent__new_1(p_rtsLayer: i64): i64 {
     return this
 }
 fn RTSLayerEvent__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("RTSLayerEvent: \x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("RTSLayer: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getRtsLayer_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn RTSLayerEvent__m_getRtsLayer_0(this: i64): i64 {
-        return RTSLayerEvent__uget_rtsLayer(this)
+    jr_fenter(0)
+        return jr_fret(RTSLayerEvent__uget_rtsLayer(this))
 }
 fn RTSLayerEvent__m_setRtsLayer_1__pO__xPathFindingLayerInterface(this: i64, p_rtsLayer: i64): i64 {
+    jr_fenterP(0)
     mut l_rtsLayer := i64(p_rtsLayer)
     _ = l_rtsLayer
         RTSLayerEvent__uset_rtsLayer(this, l_rtsLayer)
-    return 0
+    return jr_fretP(0)
 }
 

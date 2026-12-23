@@ -58,36 +58,39 @@ fn BasicWeightShippingModule__new_0(): i64 {
     return this
 }
 fn BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface(this: i64, p_order: i64): i64 {
+    jr_fenter(0)
     mut l_order := i64(p_order)
     _ = l_order
         mut l_basket := i64(jm_getBasket_0(l_order))
         _ = l_basket
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_money := i64(Money__new_0())
         _ = l_money
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_money, jm_getTotalWeight_0(l_basket))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_multiply_1__hI(l_money, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_money, jr_str("3.50"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_money
+        return jr_fret(l_money)
 }
 fn BasicWeightShippingModule__m_getDescription_0(this: i64): i64 {
-        return BasicWeightShippingModule__uget_description(this)
+    jr_fenter(0)
+        return jr_fret(BasicWeightShippingModule__uget_description(this))
 }
 fn BasicWeightShippingModule__m_getName_0(this: i64): i64 {
-        return BasicWeightShippingModule__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(BasicWeightShippingModule__uget_name(this))
 }
 

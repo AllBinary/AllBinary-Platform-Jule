@@ -15,6 +15,7 @@
 
 // jclass HighScore extends Object
 // jfield HighScore id name gameInfo score scoreString
+// jprim HighScore id score
 let mut HighScore__sinit: i64 = i64(0)
 fn HighScore__clinit(): i64 {
     if (HighScore__sinit != 0) {
@@ -62,53 +63,61 @@ fn HighScore__new_4(p_id: i64, p_name: i64, p_gameInfo: i64, p_score: i64): i64 
     return this
 }
 fn HighScore__m_getId_0(this: i64): i64 {
-        return HighScore__uget_id(this)
+    jr_fenterP(0)
+        return jr_fretP(HighScore__uget_id(this))
 }
 fn HighScore__m_getName_0(this: i64): i64 {
-        return HighScore__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(HighScore__uget_name(this))
 }
 fn HighScore__m_getScore_0(this: i64): i64 {
-        return HighScore__uget_score(this)
+    jr_fenterP(0)
+        return jr_fretP(HighScore__uget_score(this))
 }
 fn HighScore__m_getAsBytes_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_byteArrayOutputStream := i64(ByteArrayOutputStream__new_0())
         _ = l_byteArrayOutputStream
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_outputStream := i64(DataOutputStream__new_1(l_byteArrayOutputStream))
         _ = l_outputStream
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_writeUTF_1__hS(l_outputStream, jm_getName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_writeLong_1__hL(l_outputStream, jm_getScore_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toByteArray_0(l_byteArrayOutputStream)
+        return jr_fret(jm_toByteArray_0(l_byteArrayOutputStream))
 }
 fn HighScore__m_getGameInfo_0(this: i64): i64 {
-        return HighScore__uget_gameInfo(this)
+    jr_fenter(0)
+        return jr_fret(HighScore__uget_gameInfo(this))
 }
 fn HighScore__m_getScoreString_0(this: i64): i64 {
-        return HighScore__uget_scoreString(this)
+    jr_fenter(0)
+        return jr_fret(HighScore__uget_scoreString(this))
 }
 fn HighScore__m_setName_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         HighScore__uset_name(this, l_name)
-    return 0
+    return jr_fretP(0)
 }
 fn HighScore__m_toString_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), HighScore__uget_name(this)), jgetf_COLON(l_commonSeps)), HighScore__uget_score(this)), jgetf_FORWARD_SLASH(l_commonSeps)), HighScore__uget_scoreString(this)))
+        return jr_fret(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), HighScore__uget_name(this)), jgetf_COLON(l_commonSeps)), HighScore__uget_score(this)), jgetf_FORWARD_SLASH(l_commonSeps)), HighScore__uget_scoreString(this))))
 }
 

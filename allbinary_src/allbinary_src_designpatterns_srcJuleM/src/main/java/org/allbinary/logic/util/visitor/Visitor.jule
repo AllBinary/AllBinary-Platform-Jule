@@ -19,11 +19,11 @@ let mut Visitor__sinit: i64 = i64(0)
 let mut Visitor__sv_instance: i64 = i64(0)
 fn Visitor__sget_instance(): i64 {
     Visitor__clinit()
-    return Visitor__sv_instance
+    return jr_rd(Visitor__sv_instance)
 }
 fn Visitor__sset_instance(v: i64): i64 {
     Visitor__clinit()
-    Visitor__sv_instance = v
+    Visitor__sv_instance = jr_rcswap(v, Visitor__sv_instance)
     return v
 }
 fn Visitor__clinit(): i64 {
@@ -32,7 +32,7 @@ fn Visitor__clinit(): i64 {
     }
     Visitor__sinit = 1
     Object__clinit()
-    Visitor__sv_instance = Visitor__new_0()
+    Visitor__sv_instance = jr_rcswap(Visitor__new_0(), Visitor__sv_instance)
     return 0
 }
 fn Visitor__initFields(this: i64): i64 {
@@ -60,12 +60,14 @@ fn Visitor__new_0(): i64 {
     return this
 }
 fn Visitor__m_visit_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        return jgetf_NULL_OBJECT(Visitor__uget_nullUtil(this))
+        return jr_fret(jgetf_NULL_OBJECT(Visitor__uget_nullUtil(this)))
 }
 fn Visitor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     Visitor__clinit()
-        return Visitor__sget_instance()
+        return jr_fret(Visitor__sget_instance())
 }
 

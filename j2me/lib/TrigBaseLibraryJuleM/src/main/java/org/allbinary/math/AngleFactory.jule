@@ -15,15 +15,16 @@
 
 // jclass AngleFactory extends Object
 // jfield AngleFactory logUtil TOTAL_ANGLE QUARTER_TOTAL_ANGLE angleArray NEGATIVE_ONE NOT_ANGLE DOWN UP LEFT RIGHT frameUtil
+// jprim AngleFactory TOTAL_ANGLE QUARTER_TOTAL_ANGLE NEGATIVE_ONE
 let mut AngleFactory__sinit: i64 = i64(0)
 let mut AngleFactory__sv_instance: i64 = i64(0)
 fn AngleFactory__sget_instance(): i64 {
     AngleFactory__clinit()
-    return AngleFactory__sv_instance
+    return jr_rd(AngleFactory__sv_instance)
 }
 fn AngleFactory__sset_instance(v: i64): i64 {
     AngleFactory__clinit()
-    AngleFactory__sv_instance = v
+    AngleFactory__sv_instance = jr_rcswap(v, AngleFactory__sv_instance)
     return v
 }
 fn AngleFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn AngleFactory__clinit(): i64 {
     }
     AngleFactory__sinit = 1
     Object__clinit()
-    AngleFactory__sv_instance = AngleFactory__new_0()
+    AngleFactory__sv_instance = jr_rcswap(AngleFactory__new_0(), AngleFactory__sv_instance)
     return 0
 }
 fn AngleFactory__initFields(this: i64): i64 {
@@ -67,8 +68,9 @@ fn AngleFactory__initFields(this: i64): i64 {
     return 0
 }
 fn AngleFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AngleFactory__clinit()
-        return AngleFactory__sget_instance()
+        return jr_fret(AngleFactory__sget_instance())
 }
 fn AngleFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -216,60 +218,64 @@ fn AngleFactory__new_0(): i64 {
     return this
 }
 fn AngleFactory__m_getAt_1__pI(this: i64, p_index: i64): i64 {
+    jr_fenter(0)
     mut l_index := i64(p_index)
     _ = l_index
         mut l_adjustedIndex := i64(jm_adjustAngleToFrameAngle_1__hI(AngleFactory__uget_frameUtil(this), l_index))
         _ = l_adjustedIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(AngleFactory__uget_angleArray(this), l_adjustedIndex)
+        return jr_fret(jr_aget(AngleFactory__uget_angleArray(this), l_adjustedIndex))
 }
 fn AngleFactory__m_getClosestDirection_1__pI(this: i64, p_angle: i64): i64 {
+    jr_fenter(0)
     mut l_angle := i64(p_angle)
     _ = l_angle
         if jr_test(jb(jt((jb(jt(jb(l_angle >= 315)) && jt(jb(l_angle < 360))))) || jt((jb(jt(jb(l_angle >= 0)) && jt(jb(l_angle < 45))))))) {
-            return AngleFactory__uget_UP(this)
+            return jr_fret(AngleFactory__uget_UP(this))
         } else if jr_test(jb(jt(jb(l_angle >= 45)) && jt(jb(l_angle < 135)))) {
-            return AngleFactory__uget_RIGHT(this)
+            return jr_fret(AngleFactory__uget_RIGHT(this))
         } else if jr_test(jb(jt(jb(l_angle >= 135)) && jt(jb(l_angle < 225)))) {
-            return AngleFactory__uget_DOWN(this)
+            return jr_fret(AngleFactory__uget_DOWN(this))
         } else if jr_test(jb(jt(jb(l_angle >= 225)) && jt(jb(l_angle < 315)))) {
-            return AngleFactory__uget_LEFT(this)
+            return jr_fret(AngleFactory__uget_LEFT(this))
         }
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AngleFactory__m_getGeneralDirection_0(this: i64): i64 {
-        return AngleFactory__uget_NOT_ANGLE(this)
+    jr_fenter(0)
+        return jr_fret(AngleFactory__uget_NOT_ANGLE(this))
 }
 fn AngleFactory__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(1)
     AngleFactory__clinit()
     mut l_args := i64(p_args)
     _ = l_args
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_angleFactory := i64(AngleFactory__s_getInstance_0())
         _ = l_angleFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70237 := true
-_ = jfirst_N70237
+            mut jfirst_N70240 := true
+_ = jfirst_N70240
             for {
-                if (!jfirst_N70237) {
+                if (!jfirst_N70240) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70237 = false
+                jfirst_N70240 = false
                 if (!jr_test(jb(l_index < 360))) {
                     break
                 }
@@ -280,12 +286,12 @@ _ = jfirst_N70237
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSSS(LogUtil__s_getInstance_0(), jm_toString_0(l_stringMaker), jr_str("main"), jr_str("main"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

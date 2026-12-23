@@ -19,11 +19,11 @@ let mut FileUtil__sinit: i64 = i64(0)
 let mut FileUtil__sv_instance: i64 = i64(0)
 fn FileUtil__sget_instance(): i64 {
     FileUtil__clinit()
-    return FileUtil__sv_instance
+    return jr_rd(FileUtil__sv_instance)
 }
 fn FileUtil__sset_instance(v: i64): i64 {
     FileUtil__clinit()
-    FileUtil__sv_instance = v
+    FileUtil__sv_instance = jr_rcswap(v, FileUtil__sv_instance)
     return v
 }
 fn FileUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn FileUtil__clinit(): i64 {
     }
     FileUtil__sinit = 1
     Object__clinit()
-    FileUtil__sv_instance = FileUtil__new_0()
+    FileUtil__sv_instance = jr_rcswap(FileUtil__new_0(), FileUtil__sv_instance)
     return 0
 }
 fn FileUtil__initFields(this: i64): i64 {
@@ -71,8 +71,9 @@ fn FileUtil__initFields(this: i64): i64 {
     return 0
 }
 fn FileUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FileUtil__clinit()
-        return FileUtil__sget_instance()
+        return jr_fret(FileUtil__sget_instance())
 }
 fn FileUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -93,6 +94,7 @@ fn FileUtil__new_0(): i64 {
     return this
 }
 fn FileUtil__m_write_2__pOO__xInputStream_AbFile(this: i64, p_inputStream: i64, p_file: i64): i64 {
+    jr_fenterP(0)
     mut l_inputStream := i64(p_inputStream)
     _ = l_inputStream
     mut l_file := i64(p_file)
@@ -100,21 +102,22 @@ fn FileUtil__m_write_2__pOO__xInputStream_AbFile(this: i64, p_inputStream: i64, 
         mut l_dataOutputStream := i64(jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_file))
         _ = l_dataOutputStream
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_write_2__hOO__xInputStream_AbDataOutputStream(this, l_inputStream, l_dataOutputStream)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_write_2__pOO__xInputStream_AbDataOutputStream(this: i64, p_inputStream: i64, p_dataOutputStream: i64): i64 {
+    jr_fenterP(0)
     mut l_inputStream := i64(p_inputStream)
     _ = l_inputStream
     mut l_dataOutputStream := i64(p_dataOutputStream)
     _ = l_dataOutputStream
         for {
-            l_dataOutputStream = jr_keep(l_dataOutputStream, jm_get_3__hOOA__xInputStream_AbDataOutputStream_byteA(StreamUtil__s_getInstance_0(), l_inputStream, l_dataOutputStream, jr_newArray(16384)))
+            l_dataOutputStream = jr_keep(l_dataOutputStream, jm_get_3__hOOA__xInputStream_AbDataOutputStream_byteA(StreamUtil__s_getInstance_0(), l_inputStream, l_dataOutputStream, jr_newArrayP(16384)))
             if (jexc != 0) {
     break
     }
@@ -130,18 +133,19 @@ _ = jsave_N73929
             jexc = 0
             jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_dataOutputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
     jexc = jsave_N73929
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_write_3__pOOA__xInputStream_AbDataOutputStream_byteA(this: i64, p_inputStream: i64, p_dataOutputStream: i64, p_buffer: i64): i64 {
+    jr_fenterP(0)
     mut l_inputStream := i64(p_inputStream)
     _ = l_inputStream
     mut l_dataOutputStream := i64(p_dataOutputStream)
@@ -165,24 +169,25 @@ _ = jsave_N74172
             jexc = 0
             jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_dataOutputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
     jexc = jsave_N74172
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream(this: i64, p_dataInputStream: i64, p_dataOutputStream: i64): i64 {
+    jr_fenterP(0)
     mut l_dataInputStream := i64(p_dataInputStream)
     _ = l_dataInputStream
     mut l_dataOutputStream := i64(p_dataOutputStream)
     _ = l_dataOutputStream
         for {
-            l_dataOutputStream = jr_keep(l_dataOutputStream, jm_get_3__hOOA__xAbFileInputStream_AbDataOutputStream_byteA(StreamUtil__s_getInstance_0(), l_dataInputStream, l_dataOutputStream, jr_newArray(16384)))
+            l_dataOutputStream = jr_keep(l_dataOutputStream, jm_get_3__hOOA__xAbFileInputStream_AbDataOutputStream_byteA(StreamUtil__s_getInstance_0(), l_dataInputStream, l_dataOutputStream, jr_newArrayP(16384)))
             if (jexc != 0) {
     break
     }
@@ -198,22 +203,23 @@ _ = jsave_N74422
             jexc = 0
             jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_dataOutputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_close_1__hO__xAbFileInputStream(StreamUtil__s_getInstance_0(), l_dataInputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
     jexc = jsave_N74422
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String(this: i64, p_file: i64, p_path: i64, p_realPath: i64, p_cloud: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_path := i64(p_path)
@@ -225,49 +231,50 @@ fn FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String(this: i64, p_file:
         mut l_beginIndex := i64(ji(jm_indexOf_1__hS(jm_getPath_0(l_file), l_cloud) + jm_length_0(l_cloud)))
         _ = l_beginIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_endIndex := i64(jm_indexOf_1__hS(jm_getPath_0(l_file), jm_getName_0(l_file)))
         _ = l_endIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_fixedPathString := i64(jr_concat(jm_toFileSystemString_0(l_realPath), jm_substring_2__hII(jm_getPath_0(l_file), l_beginIndex, l_endIndex)))
         _ = l_fixedPathString
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_fixedPath := i64(AbPath__new_2(l_fixedPathString, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         _ = l_fixedPath
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_create_1__hO__xAbPath(FileUtil__uget_directory(this), l_fixedPath)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_string := i64(jm_toFileSystemString_0(l_fixedPath))
         _ = l_string
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
             jm_putF_3__hSOS(FileUtil__uget_logUtil(this), l_string, this, jr_str("fixPath"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_outPath := i64(AbPath__new_2(l_string, jm_getName_0(l_file)))
         _ = l_outPath
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_outPath
+        return jr_fret(l_outPath)
 }
 fn FileUtil__m_copyToCloud_4__pOOOS__xAbFile_AbPath_AbPath_String(this: i64, p_file: i64, p_path: i64, p_realPath: i64, p_cloud: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_path := i64(p_path)
@@ -278,11 +285,12 @@ fn FileUtil__m_copyToCloud_4__pOOOS__xAbFile_AbPath_AbPath_String(this: i64, p_f
     _ = l_cloud
         jm_copyToCloud_6__hOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean(this, l_file, l_path, l_realPath, l_cloud, 0, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean(this: i64, p_file: i64, p_path: i64, p_realPath: i64, p_cloud: i64, p_overwriteNewer: i64, p_overwriteAll: i64): i64 {
+    jr_fenterP(1)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_path := i64(p_path)
@@ -307,10 +315,10 @@ fn FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_bool
     break
     }
             if jr_test(jnot(jm_copyPrepare_4__hOOZZ__xAbFile_AbFile_boolean_boolean(this, l_file, l_outFile, l_overwriteNewer, l_overwriteAll))) {
-                return 0
+                return jr_fretP(0)
             } else if jexc == 0 {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
-                    mut l_stringBuffer := i64(StringMaker__new_0())
+                    mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                     _ = l_stringBuffer
                     if (jexc != 0) {
     break
@@ -368,53 +376,55 @@ fn FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_bool
 _ = l_e
             jexc = 0
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Error Copying File File: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(l_file))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str(" to cloud."))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), jr_str("copyToCloud"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_copyToCloud_2__pOO__xAbFile_AbFile(this: i64, p_file: i64, p_outFile: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_outFile := i64(p_outFile)
     _ = l_outFile
         jm_copyToCloud_4__hOOZZ__xAbFile_AbFile_boolean_boolean(this, l_file, l_outFile, 0, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p_file: i64, p_outFile: i64, p_overwriteNewer: i64, p_overwriteAll: i64): i64 {
+    jr_fenterP(1)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_outFile := i64(p_outFile)
@@ -424,13 +434,13 @@ fn FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p
     mut l_overwriteAll := i64(p_overwriteAll)
     _ = l_overwriteAll
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
     }
             if jr_test(jnot(jm_copyPrepare_4__hOOZZ__xAbFile_AbFile_boolean_boolean(this, l_file, l_outFile, l_overwriteNewer, l_overwriteAll))) {
-                return 0
+                return jr_fretP(0)
             } else if jexc == 0 {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
                     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
@@ -490,42 +500,43 @@ fn FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p
 _ = l_e
             jexc = 0
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Error Copying File File: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(l_file))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str(" to cloud."))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), jr_str("copyToCloud"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p_fromFile: i64, p_toFile: i64, p_overwriteNewer: i64, p_overwriteAll: i64): i64 {
+    jr_fenterP(1)
     mut l_fromFile := i64(p_fromFile)
     _ = l_fromFile
     mut l_toFile := i64(p_toFile)
@@ -535,148 +546,150 @@ fn FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p
     mut l_overwriteAll := i64(p_overwriteAll)
     _ = l_overwriteAll
         if jr_test(jm_exists_0(l_toFile)) {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(l_overwriteAll) {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
                     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str("Overwriting File: "))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_toFile))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_putF_3__hSOS(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), jr_str("copyFile"))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_delete_0(l_toFile)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_createNewFile_0(l_toFile)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jr_test(jb(jt(jb(jm_lastModified_0(l_toFile) < jm_lastModified_0(l_fromFile))) && jt(l_overwriteNewer))) {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
                     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str("Newer by: "))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_appendlong_1__hL(l_stringBuffer, jlsub(jm_lastModified_0(l_fromFile), jm_lastModified_0(l_toFile)))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str("ms "))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str("Copying File: "))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_toFile))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_putF_3__hSOS(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), jr_str("copyFile"))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_delete_0(l_toFile)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_createNewFile_0(l_toFile)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             } else if jexc == 0 {
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
                     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str("File Already Exists"))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     if jr_test(l_overwriteNewer) {
                         jm_append_1__hS(l_stringBuffer, jr_str(" And Is Not Older"))
                         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     } else {
                         jm_append_1__hS(l_stringBuffer, jr_str(" And Not A In Overwrite Mode"))
                         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     }
                     jm_append_1__hS(l_stringBuffer, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_toFile))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                     jm_putF_3__hSOS(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), jr_str("copyFile"))
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_createNewFile_0(l_toFile)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 1
+        return jr_fretP(1)
 }
 fn FileUtil__m_copyFile_2__pOO__xAbFile_AbFile(this: i64, p_fromFile: i64, p_toFile: i64): i64 {
+    jr_fenterP(0)
     mut l_fromFile := i64(p_fromFile)
     _ = l_fromFile
     mut l_toFile := i64(p_toFile)
     _ = l_toFile
         jm_copyFile_4__hOOZZ__xAbFile_AbFile_boolean_boolean(this, l_fromFile, l_toFile, 0, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p_fromFile: i64, p_toFile: i64, p_overwriteNewer: i64, p_overwriteAll: i64): i64 {
+    jr_fenterP(1)
     mut l_fromFile := i64(p_fromFile)
     _ = l_fromFile
     mut l_toFile := i64(p_toFile)
@@ -687,7 +700,7 @@ fn FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p_fr
     _ = l_overwriteAll
         for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -725,7 +738,7 @@ fn FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p_fr
     break
     }
             if jr_test(jnot(jm_copyPrepare_4__hOOZZ__xAbFile_AbFile_boolean_boolean(this, l_fromFile, l_toFile, l_overwriteNewer, l_overwriteAll))) {
-                return 0
+                return jr_fretP(0)
             }
             if (jexc != 0) {
     break
@@ -751,89 +764,91 @@ fn FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean(this: i64, p_fr
 _ = l_e
             jexc = 0
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Error Copying File fromFile: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromFile))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str(" to: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(l_toFile))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), jr_str("copyFile"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__s_getNewDirectory_1__pO(p_fromFile: i64): i64 {
+    jr_fenter(0)
     FileUtil__clinit()
     mut l_fromFile := i64(p_fromFile)
     _ = l_fromFile
         mut l_newDirectory := i64(jm_getPath_0(l_fromFile))
         _ = l_newDirectory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_separatorChar := i64(jgetf_PATH_START(FilePathData__s_getInstance_0()))
         _ = l_separatorChar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) {
             l_separatorChar = jgetf_SEPARATOR(AbPathData__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_lastIndex := i64(jm_lastIndexOf_1__hS(l_newDirectory, l_separatorChar))
         _ = l_lastIndex
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_lastIndex >= jm_length_0(l_newDirectory))) {
             l_newDirectory = jm_substring_2__hII(l_newDirectory, 0, ji(jm_length_0(l_newDirectory) - 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             l_lastIndex = jm_lastIndexOf_1__hS(l_newDirectory, l_separatorChar)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_substring_2__hII(l_newDirectory, l_lastIndex, jm_length_0(l_newDirectory))
+        return jr_fret(jm_substring_2__hII(l_newDirectory, l_lastIndex, jm_length_0(l_newDirectory)))
 }
 fn FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int(this: i64, p_fromDirectoryAbPath: i64, p_toDirectoryAbPath: i64, p_overwriteNewer: i64, p_overwriteAll: i64, p_current: i64, p_total: i64): i64 {
+    jr_fenterP(1)
     mut l_fromDirectoryAbPath := i64(p_fromDirectoryAbPath)
     _ = l_fromDirectoryAbPath
     mut l_toDirectoryAbPath := i64(p_toDirectoryAbPath)
@@ -849,52 +864,52 @@ fn FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_i
         mut l_file := i64(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_fromDirectoryAbPath))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_isDirectory_0(l_file))) {
             jthrow(Exception__new_1(jr_concat(jr_str("Not a directory: "), jm_getPath_0(l_file))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_fileList := i64(jm_search_2__hOZ__xAbFile_boolean(FileUtil__uget_directory(this), l_file, 1))
         _ = l_fileList
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jm_size_0(l_fileList))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Searched: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Total: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_size)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_portion := i64(ji(jidiv(l_size, l_total) + 1))
         _ = l_portion
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_start := i64(ji(l_portion * l_current))
         _ = l_start
@@ -905,41 +920,41 @@ fn FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_i
         }
         jm_append_1__hS(l_stringBuffer, jr_str(" Section: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_start)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" - "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_end)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
             jm_putF_3__hSOS(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), jr_str("copySomeFilesToDirectory()"))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_nextFile := i64(0)
         _ = l_nextFile
         {
             mut l_index := i64(l_start)
         _ = l_index
-            mut jfirst_N81697 := true
-_ = jfirst_N81697
+            mut jfirst_N81718 := true
+_ = jfirst_N81718
             for {
-                if (!jfirst_N81697) {
+                if (!jfirst_N81718) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81697 = false
+                jfirst_N81718 = false
                 if (!jr_test(jb(l_index < l_end))) {
                     break
                 }
@@ -989,18 +1004,19 @@ _ = jfirst_N81697
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile(this: i64, p_fromFile: i64, p_to: i64): i64 {
+    jr_fenterP(1)
     mut l_fromFile := i64(p_fromFile)
     _ = l_fromFile
     mut l_to := i64(p_to)
     _ = l_to
         for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -1034,7 +1050,7 @@ fn FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile(this: i64, p_fromFile: i64, 
             if (jexc != 0) {
     break
     }
-            mut l_newDirectoryAbPath := i64(AbPath__new_2(jr_concat(jr_concat(jm_getPath_0(l_to), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), l_newDirectory), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+            mut l_newDirectoryAbPath := i64(AbPath__new_2(jr_concatF(jr_concat(jm_getPath_0(l_to), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), l_newDirectory, 1, 0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
             _ = l_newDirectoryAbPath
             if (jexc != 0) {
     break
@@ -1056,7 +1072,7 @@ fn FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile(this: i64, p_fromFile: i64, 
             mut l_size := i64(jr_alen(l_fileArray))
             _ = l_size
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -1098,13 +1114,13 @@ fn FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile(this: i64, p_fromFile: i64, 
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N83670 := true
-_ = jfirst_N83670
+                mut jfirst_N83696 := true
+_ = jfirst_N83696
                 for {
-                    if (!jfirst_N83670) {
+                    if (!jfirst_N83696) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N83670 = false
+                    jfirst_N83696 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -1143,46 +1159,47 @@ _ = jfirst_N83670
 _ = l_e
             jexc = 0
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Error Copying Directory fromFile: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromFile))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str(" to: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(l_to))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), jr_str("copyDirectory"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_copy_2__pOO__xAbPath_AbPath(this: i64, p_fromAbPath: i64, p_to: i64): i64 {
+    jr_fenterP(1)
     mut l_fromAbPath := i64(p_fromAbPath)
     _ = l_fromAbPath
     mut l_to := i64(p_to)
@@ -1191,7 +1208,7 @@ fn FileUtil__m_copy_2__pOO__xAbPath_AbPath(this: i64, p_fromAbPath: i64, p_to: i
         _ = l_COPY
         for {
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
     break
@@ -1254,7 +1271,7 @@ fn FileUtil__m_copy_2__pOO__xAbPath_AbPath(this: i64, p_fromAbPath: i64, p_to: i
     break
     }
                     if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
-                        mut l_stringBuffer := i64(StringMaker__new_0())
+                        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                         _ = l_stringBuffer
                         if (jexc != 0) {
     break
@@ -1297,7 +1314,7 @@ fn FileUtil__m_copy_2__pOO__xAbPath_AbPath(this: i64, p_fromAbPath: i64, p_to: i
     break
     }
                     if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)))) {
-                        mut l_stringBuffer := i64(StringMaker__new_0())
+                        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                         _ = l_stringBuffer
                         if (jexc != 0) {
     break
@@ -1353,13 +1370,13 @@ fn FileUtil__m_copy_2__pOO__xAbPath_AbPath(this: i64, p_fromAbPath: i64, p_to: i
                     {
                         mut l_index := i64(0)
                     _ = l_index
-                        mut jfirst_N85601 := true
-_ = jfirst_N85601
+                        mut jfirst_N85632 := true
+_ = jfirst_N85632
                         for {
-                            if (!jfirst_N85601) {
+                            if (!jfirst_N85632) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N85601 = false
+                            jfirst_N85632 = false
                             if (!jr_test(jb(l_index < jr_alen(l_fileArray)))) {
                                 break
                             }
@@ -1437,53 +1454,54 @@ _ = jfirst_N85601
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)))) {
-                mut l_stringBuffer := i64(StringMaker__new_0())
+                mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
                 _ = l_stringBuffer
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Error Copying fromAbPath: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromAbPath))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str(" to: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(l_to))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(FileUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), FileUtil__s_getInstance_0(), l_COPY, l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA(this: i64, p_file: i64, p_skipFiles: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_skipFiles := i64(p_skipFiles)
@@ -1495,13 +1513,13 @@ fn FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA(this: i64, p_file: i64, p_skip
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N87483 := true
-_ = jfirst_N87483
+            mut jfirst_N87520 := true
+_ = jfirst_N87520
             for {
-                if (!jfirst_N87483) {
+                if (!jfirst_N87520) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N87483 = false
+                jfirst_N87520 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -1510,7 +1528,7 @@ _ = jfirst_N87483
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(jm_getPath_0(l_file), l_skipFile) == 0)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
@@ -1518,11 +1536,12 @@ _ = jfirst_N87483
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn FileUtil__m_write_2__pSS(this: i64, p_filePath: i64, p_string: i64): i64 {
+    jr_fenterP(1)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
     mut l_string := i64(p_string)
@@ -1530,7 +1549,7 @@ fn FileUtil__m_write_2__pSS(this: i64, p_filePath: i64, p_string: i64): i64 {
         mut l_dataOutputStream := i64(0)
         _ = l_dataOutputStream
         for {
-            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), FileUtil__uget_WRITE_LABEL(this)), l_filePath), FileUtil__uget_DATA_LABEL(this)), l_string)), this, FileUtil__uget_WRITE_METHOD(this))
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), FileUtil__uget_WRITE_LABEL(this)), l_filePath), FileUtil__uget_DATA_LABEL(this)), l_string)), this, FileUtil__uget_WRITE_METHOD(this))
             if (jexc != 0) {
     break
     }
@@ -1559,29 +1578,30 @@ fn FileUtil__m_write_2__pSS(this: i64, p_filePath: i64, p_string: i64): i64 {
             break
         }
         {
-            mut jsave_N87909 := i64(jexc)
-_ = jsave_N87909
+            mut jsave_N87947 := i64(jexc)
+_ = jsave_N87947
             jexc = 0
             jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_dataOutputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N87909
+    jexc = jsave_N87947
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FileUtil__m_loadFileAsList_3__pOIA__xAbFile_int_byteA(this: i64, p_file: i64, p_max: i64, p_byteArray1: i64): i64 {
+    jr_fenter(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_max := i64(p_max)
     _ = l_max
     mut l_byteArray1 := i64(p_byteArray1)
     _ = l_byteArray1
-        return jm_loadFileAsList_3__hOIA__xAbFile_int_byteA(FileUtil2__s_getInstance_0(), l_file, l_max, l_byteArray1)
+        return jr_fret(jm_loadFileAsList_3__hOIA__xAbFile_int_byteA(FileUtil2__s_getInstance_0(), l_file, l_max, l_byteArray1))
 }
 

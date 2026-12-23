@@ -18,61 +18,61 @@ let mut MyGraphicItemEventService__sinit: i64 = i64(0)
 let mut MyGraphicItemEventService__sv_listenerList: i64 = i64(0)
 fn MyGraphicItemEventService__sget_listenerList(): i64 {
     MyGraphicItemEventService__clinit()
-    return MyGraphicItemEventService__sv_listenerList
+    return jr_rd(MyGraphicItemEventService__sv_listenerList)
 }
 fn MyGraphicItemEventService__sset_listenerList(v: i64): i64 {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_listenerList = v
+    MyGraphicItemEventService__sv_listenerList = jr_rcswap(v, MyGraphicItemEventService__sv_listenerList)
     return v
 }
 let mut MyGraphicItemEventService__sv_DELETE: i64 = i64(0)
 fn MyGraphicItemEventService__sget_DELETE(): i64 {
     MyGraphicItemEventService__clinit()
-    return MyGraphicItemEventService__sv_DELETE
+    return jr_rd(MyGraphicItemEventService__sv_DELETE)
 }
 fn MyGraphicItemEventService__sset_DELETE(v: i64): i64 {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_DELETE = v
+    MyGraphicItemEventService__sv_DELETE = jr_rcswap(v, MyGraphicItemEventService__sv_DELETE)
     return v
 }
 let mut MyGraphicItemEventService__sv_DESELECT: i64 = i64(0)
 fn MyGraphicItemEventService__sget_DESELECT(): i64 {
     MyGraphicItemEventService__clinit()
-    return MyGraphicItemEventService__sv_DESELECT
+    return jr_rd(MyGraphicItemEventService__sv_DESELECT)
 }
 fn MyGraphicItemEventService__sset_DESELECT(v: i64): i64 {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_DESELECT = v
+    MyGraphicItemEventService__sv_DESELECT = jr_rcswap(v, MyGraphicItemEventService__sv_DESELECT)
     return v
 }
 let mut MyGraphicItemEventService__sv_SELECT: i64 = i64(0)
 fn MyGraphicItemEventService__sget_SELECT(): i64 {
     MyGraphicItemEventService__clinit()
-    return MyGraphicItemEventService__sv_SELECT
+    return jr_rd(MyGraphicItemEventService__sv_SELECT)
 }
 fn MyGraphicItemEventService__sset_SELECT(v: i64): i64 {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_SELECT = v
+    MyGraphicItemEventService__sv_SELECT = jr_rcswap(v, MyGraphicItemEventService__sv_SELECT)
     return v
 }
 let mut MyGraphicItemEventService__sv_DUPLICATE: i64 = i64(0)
 fn MyGraphicItemEventService__sget_DUPLICATE(): i64 {
     MyGraphicItemEventService__clinit()
-    return MyGraphicItemEventService__sv_DUPLICATE
+    return jr_rd(MyGraphicItemEventService__sv_DUPLICATE)
 }
 fn MyGraphicItemEventService__sset_DUPLICATE(v: i64): i64 {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_DUPLICATE = v
+    MyGraphicItemEventService__sv_DUPLICATE = jr_rcswap(v, MyGraphicItemEventService__sv_DUPLICATE)
     return v
 }
 let mut MyGraphicItemEventService__sv_ROTATE: i64 = i64(0)
 fn MyGraphicItemEventService__sget_ROTATE(): i64 {
     MyGraphicItemEventService__clinit()
-    return MyGraphicItemEventService__sv_ROTATE
+    return jr_rd(MyGraphicItemEventService__sv_ROTATE)
 }
 fn MyGraphicItemEventService__sset_ROTATE(v: i64): i64 {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_ROTATE = v
+    MyGraphicItemEventService__sv_ROTATE = jr_rcswap(v, MyGraphicItemEventService__sv_ROTATE)
     return v
 }
 fn MyGraphicItemEventService__clinit(): i64 {
@@ -81,12 +81,12 @@ fn MyGraphicItemEventService__clinit(): i64 {
     }
     MyGraphicItemEventService__sinit = 1
     Object__clinit()
-    MyGraphicItemEventService__sv_listenerList = EventListenerList__new_0()
-    MyGraphicItemEventService__sv_DELETE = jr_str("delete")
-    MyGraphicItemEventService__sv_DESELECT = jr_str("deselect")
-    MyGraphicItemEventService__sv_SELECT = jr_str("select")
-    MyGraphicItemEventService__sv_DUPLICATE = jr_str("duplicate")
-    MyGraphicItemEventService__sv_ROTATE = jr_str("rotate")
+    MyGraphicItemEventService__sv_listenerList = jr_rcswap(EventListenerList__new_0(), MyGraphicItemEventService__sv_listenerList)
+    MyGraphicItemEventService__sv_DELETE = jr_rcswap(jr_str("delete"), MyGraphicItemEventService__sv_DELETE)
+    MyGraphicItemEventService__sv_DESELECT = jr_rcswap(jr_str("deselect"), MyGraphicItemEventService__sv_DESELECT)
+    MyGraphicItemEventService__sv_SELECT = jr_rcswap(jr_str("select"), MyGraphicItemEventService__sv_SELECT)
+    MyGraphicItemEventService__sv_DUPLICATE = jr_rcswap(jr_str("duplicate"), MyGraphicItemEventService__sv_DUPLICATE)
+    MyGraphicItemEventService__sv_ROTATE = jr_rcswap(jr_str("rotate"), MyGraphicItemEventService__sv_ROTATE)
     return 0
 }
 fn MyGraphicItemEventService__initFields(this: i64): i64 {
@@ -111,33 +111,36 @@ fn MyGraphicItemEventService__new_0(): i64 {
     return this
 }
 fn MyGraphicItemEventService__s_addListener_1__pO(p_listener: i64): i64 {
+    jr_fenterP(0)
     MyGraphicItemEventService__clinit()
     mut l_listener := i64(p_listener)
     _ = l_listener
         jm_add_2__hOO__xClass_EventListener(MyGraphicItemEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MyGraphicItemEventService__s_removeListener_1__pO(p_listener: i64): i64 {
+    jr_fenterP(0)
     MyGraphicItemEventService__clinit()
     mut l_listener := i64(p_listener)
     _ = l_listener
         jm_remove_2__hOO__xClass_EventListener(MyGraphicItemEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MyGraphicItemEventService__s_fire_1__pO(p_evt: i64): i64 {
+    jr_fenterP(0)
     MyGraphicItemEventService__clinit()
     mut l_evt := i64(p_evt)
     _ = l_evt
         mut l_listeners := i64(jm_getListenerList_0(MyGraphicItemEventService__uget_listenerList(0)))
         _ = l_listeners
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_i := i64(0)
@@ -189,8 +192,8 @@ _ = jfirst_N67278
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

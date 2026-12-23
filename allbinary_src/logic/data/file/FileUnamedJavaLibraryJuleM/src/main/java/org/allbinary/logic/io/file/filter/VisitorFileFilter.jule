@@ -49,28 +49,30 @@ fn VisitorFileFilter__new_1(p_booleanVisitorInterface: i64): i64 {
     return this
 }
 fn VisitorFileFilter__m_accept_1__pO__xFile(this: i64, p_file: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
         mut l_abFile := i64(FileWrapperUtil__s_wrapFile_1__hO__xFile(l_file))
         _ = l_abFile
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_isFileAcceptable := i64(jm_booleanValue_0((jm_visit_1__hO__xAbFile(VisitorFileFilter__uget_booleanVisitorInterface(this), l_abFile))))
         _ = l_isFileAcceptable
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jb(jt(l_isFileAcceptable) || jt(jm_isDirectory_0(l_file)))
+        return jr_fretP(jb(jt(l_isFileAcceptable) || jt(jm_isDirectory_0(l_file))))
 }
 fn VisitorFileFilter__m_accept_1__pO__xAbFile(this: i64, p_file: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
         mut l_isFileAcceptable := i64(jm_booleanValue_0((jm_visit_1__hO__xAbFile(VisitorFileFilter__uget_booleanVisitorInterface(this), l_file))))
         _ = l_isFileAcceptable
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return jb(jt(l_isFileAcceptable) || jt(jm_isDirectory_0(l_file)))
+        return jr_fretP(jb(jt(l_isFileAcceptable) || jt(jm_isDirectory_0(l_file))))
 }
 

@@ -57,41 +57,46 @@ fn DeleteValidationView__new_1(p_transformInfoInterface: i64): i64 {
     return this
 }
 fn DeleteValidationView__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jb(jm_getUserName_0(jm_getWeblisketSession_0(this)) != 0)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_billingAddressesEntity := i64(ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this))))
         _ = l_billingAddressesEntity
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DeleteValidationView__uset_streetAddress(this, jm_get_1__hO__xInteger(l_billingAddressesEntity, Integer__new_1(DeleteValidationView__uget_value(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(DeleteValidationView__uget_streetAddress(this) == 0)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_isValid_0(DeleteValidationView__uget_streetAddress(this))
+        return jr_fret(jm_isValid_0(DeleteValidationView__uget_streetAddress(this)))
 }
 fn DeleteValidationView__m_validationInfo_0(this: i64): i64 {
-        return jm_validationInfo_0(DeleteValidationView__uget_streetAddress(this))
+    jr_fenter(0)
+        return jr_fret(jm_validationInfo_0(DeleteValidationView__uget_streetAddress(this)))
 }
 fn DeleteValidationView__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn DeleteValidationView__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn DeleteValidationView__m_getTransformInfoInterface_0(this: i64): i64 {
-        return ShippingAddressView__m_getTransformInfoInterface_0(this)
+    jr_fenter(0)
+        return jr_fret(ShippingAddressView__m_getTransformInfoInterface_0(this))
 }
 

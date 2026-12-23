@@ -19,31 +19,31 @@ let mut GameMode__sinit: i64 = i64(0)
 let mut GameMode__sv_NONE: i64 = i64(0)
 fn GameMode__sget_NONE(): i64 {
     GameMode__clinit()
-    return GameMode__sv_NONE
+    return jr_rd(GameMode__sv_NONE)
 }
 fn GameMode__sset_NONE(v: i64): i64 {
     GameMode__clinit()
-    GameMode__sv_NONE = v
+    GameMode__sv_NONE = jr_rcswap(v, GameMode__sv_NONE)
     return v
 }
 let mut GameMode__sv_SERVER: i64 = i64(0)
 fn GameMode__sget_SERVER(): i64 {
     GameMode__clinit()
-    return GameMode__sv_SERVER
+    return jr_rd(GameMode__sv_SERVER)
 }
 fn GameMode__sset_SERVER(v: i64): i64 {
     GameMode__clinit()
-    GameMode__sv_SERVER = v
+    GameMode__sv_SERVER = jr_rcswap(v, GameMode__sv_SERVER)
     return v
 }
 let mut GameMode__sv_CLIENT: i64 = i64(0)
 fn GameMode__sget_CLIENT(): i64 {
     GameMode__clinit()
-    return GameMode__sv_CLIENT
+    return jr_rd(GameMode__sv_CLIENT)
 }
 fn GameMode__sset_CLIENT(v: i64): i64 {
     GameMode__clinit()
-    GameMode__sv_CLIENT = v
+    GameMode__sv_CLIENT = jr_rcswap(v, GameMode__sv_CLIENT)
     return v
 }
 fn GameMode__clinit(): i64 {
@@ -52,9 +52,9 @@ fn GameMode__clinit(): i64 {
     }
     GameMode__sinit = 1
     Object__clinit()
-    GameMode__sv_NONE = GameMode__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
-    GameMode__sv_SERVER = GameMode__new_1(jr_str("Server"))
-    GameMode__sv_CLIENT = GameMode__new_1(jr_str("Client"))
+    GameMode__sv_NONE = jr_rcswap(GameMode__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0())), GameMode__sv_NONE)
+    GameMode__sv_SERVER = jr_rcswap(GameMode__new_1(jr_str("Server")), GameMode__sv_SERVER)
+    GameMode__sv_CLIENT = jr_rcswap(GameMode__new_1(jr_str("Client")), GameMode__sv_CLIENT)
     return 0
 }
 fn GameMode__initFields(this: i64): i64 {
@@ -89,15 +89,18 @@ fn GameMode__new_1(p_name: i64): i64 {
     return this
 }
 fn GameMode__m_setName_1__pS(this: i64, p_name: i64): i64 {
+    jr_fenterP(0)
     mut l_name := i64(p_name)
     _ = l_name
         GameMode__uset_name(this, l_name)
-    return 0
+    return jr_fretP(0)
 }
 fn GameMode__m_getName_0(this: i64): i64 {
-        return GameMode__uget_name(this)
+    jr_fenter(0)
+        return jr_fret(GameMode__uget_name(this))
 }
 fn GameMode__m_toString_0(this: i64): i64 {
-        return jm_getName_0(this)
+    jr_fenter(0)
+        return jr_fret(jm_getName_0(this))
 }
 

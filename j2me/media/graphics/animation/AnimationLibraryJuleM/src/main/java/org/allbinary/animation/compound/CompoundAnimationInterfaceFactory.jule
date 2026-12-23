@@ -52,6 +52,7 @@ fn CompoundAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFactoryInte
     return this
 }
 fn CompoundAnimationInterfaceFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         mut l_size := i64(jr_alen(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(this)))
@@ -59,7 +60,7 @@ fn CompoundAnimationInterfaceFactory__m_getInstance_1__pI(this: i64, p_instanceI
         mut l_animationInterfaceArray := i64(jm_createArray_1__hI(this, l_size))
         _ = l_animationInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -81,24 +82,28 @@ _ = jfirst_N67167
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_createAnimation_1__hA__xAnimationA(this, l_animationInterfaceArray)
+        return jr_fret(jm_createAnimation_1__hA__xAnimationA(this, l_animationInterfaceArray))
 }
 fn CompoundAnimationInterfaceFactory__m_createArray_1__pI(this: i64, p_size: i64): i64 {
+    jr_fenter(0)
     mut l_size := i64(p_size)
     _ = l_size
-        return jgetf_EMPTY_ARRAY(NullAnimationFactory__s_getFactoryInstance_0())
+        return jr_fret(jgetf_EMPTY_ARRAY(NullAnimationFactory__s_getFactoryInstance_0()))
 }
 fn CompoundAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA(this: i64, p_animationInterfaceArray: i64): i64 {
+    jr_fenter(0)
     mut l_animationInterfaceArray := i64(p_animationInterfaceArray)
     _ = l_animationInterfaceArray
-        return jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0)
+        return jr_fret(jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
 }
 fn CompoundAnimationInterfaceFactory__m_getBasicAnimationInterfaceFactoryInterfaceArray_0(this: i64): i64 {
-        return CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(this)
+    jr_fenter(0)
+        return jr_fret(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(this))
 }
 fn CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
         mut l_size := i64(jr_alen(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP(this)))
@@ -123,8 +128,8 @@ _ = jfirst_N67710
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

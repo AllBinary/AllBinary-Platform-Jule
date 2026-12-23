@@ -19,11 +19,11 @@ let mut AlwaysRepaintBehavior__sinit: i64 = i64(0)
 let mut AlwaysRepaintBehavior__sv_instanceC: i64 = i64(0)
 fn AlwaysRepaintBehavior__sget_instanceC(): i64 {
     AlwaysRepaintBehavior__clinit()
-    return AlwaysRepaintBehavior__sv_instanceC
+    return jr_rd(AlwaysRepaintBehavior__sv_instanceC)
 }
 fn AlwaysRepaintBehavior__sset_instanceC(v: i64): i64 {
     AlwaysRepaintBehavior__clinit()
-    AlwaysRepaintBehavior__sv_instanceC = v
+    AlwaysRepaintBehavior__sv_instanceC = jr_rcswap(v, AlwaysRepaintBehavior__sv_instanceC)
     return v
 }
 fn AlwaysRepaintBehavior__clinit(): i64 {
@@ -32,7 +32,7 @@ fn AlwaysRepaintBehavior__clinit(): i64 {
     }
     AlwaysRepaintBehavior__sinit = 1
     RepaintBehavior__clinit()
-    AlwaysRepaintBehavior__sv_instanceC = AlwaysRepaintBehavior__new_0()
+    AlwaysRepaintBehavior__sv_instanceC = jr_rcswap(AlwaysRepaintBehavior__new_0(), AlwaysRepaintBehavior__sv_instanceC)
     return 0
 }
 fn AlwaysRepaintBehavior__initFields(this: i64): i64 {
@@ -60,46 +60,49 @@ fn AlwaysRepaintBehavior__new_0(): i64 {
     return this
 }
 fn AlwaysRepaintBehavior__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AlwaysRepaintBehavior__clinit()
-        return AlwaysRepaintBehavior__sget_instanceC()
+        return jr_fret(AlwaysRepaintBehavior__sget_instanceC())
 }
 fn AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas(this: i64, p_canvas: i64): i64 {
+    jr_fenterP(0)
     mut l_canvas := i64(p_canvas)
     _ = l_canvas
         mut l_features := i64(Features__s_getInstance_0())
         _ = l_features
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_openGLFeatureFactory := i64(OpenGLFeatureFactory__s_getInstance_0())
         _ = l_openGLFeatureFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory))) {
             jm_process_0(DisplayInfoSingleton__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             mut l_thread := i64(Thread__new_2(RepaintRunnable__new_1(l_canvas), AlwaysRepaintBehavior__uget_NAME(this)))
             _ = l_thread
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_start_0(l_thread)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn AlwaysRepaintBehavior__m_onChangeRepaint_1__pO__xCanvas(this: i64, p_canvas: i64): i64 {
+    jr_fenterP(0)
     mut l_canvas := i64(p_canvas)
     _ = l_canvas
-    return 0
+    return jr_fretP(0)
 }
 

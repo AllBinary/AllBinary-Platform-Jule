@@ -18,21 +18,21 @@ let mut OrderHelperFactory__sinit: i64 = i64(0)
 let mut OrderHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn OrderHelperFactory__sget_CLASSNAME(): i64 {
     OrderHelperFactory__clinit()
-    return OrderHelperFactory__sv_CLASSNAME
+    return jr_rd(OrderHelperFactory__sv_CLASSNAME)
 }
 fn OrderHelperFactory__sset_CLASSNAME(v: i64): i64 {
     OrderHelperFactory__clinit()
-    OrderHelperFactory__sv_CLASSNAME = v
+    OrderHelperFactory__sv_CLASSNAME = jr_rcswap(v, OrderHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut OrderHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn OrderHelperFactory__sget_FACTORYNAME(): i64 {
     OrderHelperFactory__clinit()
-    return OrderHelperFactory__sv_FACTORYNAME
+    return jr_rd(OrderHelperFactory__sv_FACTORYNAME)
 }
 fn OrderHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     OrderHelperFactory__clinit()
-    OrderHelperFactory__sv_FACTORYNAME = v
+    OrderHelperFactory__sv_FACTORYNAME = jr_rcswap(v, OrderHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn OrderHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn OrderHelperFactory__clinit(): i64 {
     }
     OrderHelperFactory__sinit = 1
     Object__clinit()
-    OrderHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.OrderHelper")
-    OrderHelperFactory__sv_FACTORYNAME = jr_str("OrderHelperFactory")
+    OrderHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.OrderHelper"), OrderHelperFactory__sv_CLASSNAME)
+    OrderHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("OrderHelperFactory"), OrderHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn OrderHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn OrderHelperFactory__new_0(): i64 {
     return this
 }
 fn OrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(OrderHelperFactory__uget_FACTORYNAME(this), OrderHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(OrderHelperFactory__uget_FACTORYNAME(this), OrderHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

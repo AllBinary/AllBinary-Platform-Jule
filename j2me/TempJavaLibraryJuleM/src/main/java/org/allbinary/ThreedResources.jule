@@ -18,11 +18,11 @@ let mut ThreedResources__sinit: i64 = i64(0)
 let mut ThreedResources__sv_threedResources: i64 = i64(0)
 fn ThreedResources__sget_threedResources(): i64 {
     ThreedResources__clinit()
-    return ThreedResources__sv_threedResources
+    return jr_rd(ThreedResources__sv_threedResources)
 }
 fn ThreedResources__sset_threedResources(v: i64): i64 {
     ThreedResources__clinit()
-    ThreedResources__sv_threedResources = v
+    ThreedResources__sv_threedResources = jr_rcswap(v, ThreedResources__sv_threedResources)
     return v
 }
 fn ThreedResources__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ThreedResources__clinit(): i64 {
     }
     ThreedResources__sinit = 1
     Object__clinit()
-    ThreedResources__sv_threedResources = ThreedResources__new_0()
+    ThreedResources__sv_threedResources = jr_rcswap(ThreedResources__new_0(), ThreedResources__sv_threedResources)
     return 0
 }
 fn ThreedResources__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ThreedResources__new_0(): i64 {
     return this
 }
 fn ThreedResources__s_getThreedResources_0(): i64 {
+    jr_fenter(0)
     ThreedResources__clinit()
-        return ThreedResources__sget_threedResources()
+        return jr_fret(ThreedResources__sget_threedResources())
 }
 fn ThreedResources__m_add_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 

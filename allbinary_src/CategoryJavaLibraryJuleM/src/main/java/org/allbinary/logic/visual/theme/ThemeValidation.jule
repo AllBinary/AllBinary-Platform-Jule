@@ -238,83 +238,92 @@ fn ThemeValidation__new_b_2(p_storeThemeCategoryInterface: i64, p_node: i64): i6
     return this
 }
 fn ThemeValidation__m_init_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_categoryFactoryInterface := i64(StoreThemeCategoryFactory__new_1(jm_getTransformInfoInterface_0(this)))
         _ = l_categoryFactoryInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_categoryLoaderInterface := i64(CategoryLoaderFactory__s_getInstance_1__hO__xCategoryFactoryInterface(l_categoryFactoryInterface))
         _ = l_categoryLoaderInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_rootStoreThemeCategoryInterface := i64(jm_getRootInstance_0(l_categoryFactoryInterface))
         _ = l_rootStoreThemeCategoryInterface
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_init_1__hO__xStoreThemeCategoryInterface(this, l_rootStoreThemeCategoryInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThemeValidation__m_init_1__pO__xStoreThemeCategoryInterface(this: i64, p_storeThemeCategoryInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_storeThemeCategoryInterface := i64(p_storeThemeCategoryInterface)
     _ = l_storeThemeCategoryInterface
         ThemeValidation__uset_fileAbPath(this, AbPath__new_2(jr_concat(jm_toString_0(jm_getRootFilePath_0(l_storeThemeCategoryInterface)), jm_toString_0(ThemeValidation__uget_categoryAbPath(this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         ThemeValidation__uset_webAppAbPath(this, jm_getWebAppPath_0(l_storeThemeCategoryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ThemeValidation__m_getTransformInfoInterface_0(this: i64): i64 {
-        return ThemeValidation__uget_transformInfoInterface(this)
+    jr_fenter(0)
+        return jr_fret(ThemeValidation__uget_transformInfoInterface(this))
 }
 fn ThemeValidation__m_getName_0(this: i64): i64 {
-        return ThemeValidation__uget_themeName(this)
+    jr_fenter(0)
+        return jr_fret(ThemeValidation__uget_themeName(this))
 }
 fn ThemeValidation__m_getPreviewImageName_0(this: i64): i64 {
-        return ThemeValidation__uget_themePreviewImageName(this)
+    jr_fenter(0)
+        return jr_fret(ThemeValidation__uget_themePreviewImageName(this))
 }
 fn ThemeValidation__m_getPreviewImagePath_0(this: i64): i64 {
-        return jr_concat(jm_toString_0(ThemeValidation__uget_webAppAbPath(this)), jm_toString_0(ThemeValidation__uget_categoryAbPath(this)))
+    jr_fenter(0)
+        return jr_fret(jr_concat(jm_toString_0(ThemeValidation__uget_webAppAbPath(this)), jm_toString_0(ThemeValidation__uget_categoryAbPath(this))))
 }
 fn ThemeValidation__m_getPath_0(this: i64): i64 {
-        return jm_toString_0(ThemeValidation__uget_categoryAbPath(this))
+    jr_fenter(0)
+        return jr_fret(jm_toString_0(ThemeValidation__uget_categoryAbPath(this)))
 }
 fn ThemeValidation__m_getCssStyleValidation_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jb(ThemeValidation__uget_styleValidationInterface(this) == 0)) {
-            mut l_cssStyleFileAbPath := i64(AbPath__new_2(jm_toString_0(ThemeValidation__uget_fileAbPath(this)), jr_concat(jr_concat(ThemeValidation__uget_themeName(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))))
+            mut l_cssStyleFileAbPath := i64(AbPath__new_2(jm_toString_0(ThemeValidation__uget_fileAbPath(this)), jr_concatF(jr_concat(ThemeValidation__uget_themeName(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()), 1, 0)))
             _ = l_cssStyleFileAbPath
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_cryptFileReader := i64(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(CategoryData__s_getInstance_0())))
             _ = l_cryptFileReader
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_document := i64(DomDocumentHelper__s_create_1__hS(jm_get_1__hO__xAbPath(l_cryptFileReader, l_cssStyleFileAbPath)))
             _ = l_document
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             ThemeValidation__uset_styleValidationInterface(this, CssStyleValidation__new_1(l_document))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ThemeValidation__uget_styleValidationInterface(this)
+        return jr_fret(ThemeValidation__uget_styleValidationInterface(this))
 }
 fn ThemeValidation__m_isValid_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_isValid := i64(Boolean__s_valueOf_1__hZ(1))
             _ = l_isValid
@@ -366,7 +375,7 @@ fn ThemeValidation__m_isValid_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_isValid
+            return jr_fret(l_isValid)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -375,22 +384,23 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ThemeValidation__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(ThemeValidation__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ThemeValidation__m_validationInfo_0(this: i64): i64 {
+    jr_fenter(1)
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -399,12 +409,12 @@ fn ThemeValidation__m_validationInfo_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut jret_N79399 := i64(jm_toString_0(l_stringBuffer))
-_ = jret_N79399
+            mut jret_N79402 := i64(jm_toString_0(l_stringBuffer))
+_ = jret_N79402
 if (jexc != 0) {
     break
     }
-return jret_N79399
+return jr_fret(jret_N79402)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -413,100 +423,106 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(ThemeValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ThemeValidation__m_toValidationInfoDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn ThemeValidation__m_toValidationInfoNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return 0
+        return jr_fret(0)
 }
 fn ThemeValidation__m_getKey_0(this: i64): i64 {
-        return jm_getName_0(this)
+    jr_fenter(0)
+        return jr_fret(jm_getName_0(this))
 }
 fn ThemeValidation__m_toVector_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_vector := i64(BasicArrayListD__new_0())
         _ = l_vector
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_vector, jm_getName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_vector, jm_getPath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_vector, jm_getPreviewImageName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_vector, jm_getPreviewImagePath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_vector
+        return jr_fret(l_vector)
 }
 fn ThemeValidation__m_toHashMap_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_themeData := i64(ThemeData__s_getInstance_0())
         _ = l_themeData
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hashMap := i64(jm_createHashMap_0(StdUtil__s_getInstance_0()))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_NAME(l_themeData), jm_getName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_PATH(l_themeData), jm_getPath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_PREVIEW_IMAGE_NAME(l_themeData), jm_getPreviewImageName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_PREVIEW_IMAGE_PATH(l_themeData), jm_getPreviewImagePath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn ThemeValidation__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_node := i64(ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(ThemeData__s_getInstance_0()), jm_toHashMap_0(this)))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_domNodeInterface := i64(jm_getCssStyleValidation_0(this))
         _ = l_domNodeInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(l_domNodeInterface, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

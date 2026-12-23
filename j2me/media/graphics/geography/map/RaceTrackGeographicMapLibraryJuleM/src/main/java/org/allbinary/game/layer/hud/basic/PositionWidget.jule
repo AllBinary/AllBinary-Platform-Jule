@@ -15,6 +15,7 @@
 
 // jclass PositionWidget extends BasicHud
 // jfield PositionWidget position positionString
+// jprim PositionWidget position
 let mut PositionWidget__sinit: i64 = i64(0)
 fn PositionWidget__clinit(): i64 {
     if (PositionWidget__sinit != 0) {
@@ -60,61 +61,65 @@ fn PositionWidget__new_4(p_position: i64, p_location: i64, p_direction: i64, p_b
     return this
 }
 fn PositionWidget__m_get_0(this: i64): i64 {
-        return PositionWidget__uget_position(this)
+    jr_fenterP(0)
+        return jr_fretP(PositionWidget__uget_position(this))
 }
 fn PositionWidget__m_set_1__pI(this: i64, p_position: i64): i64 {
+    jr_fenterP(0)
     mut l_position := i64(p_position)
     _ = l_position
         PositionWidget__uset_position(this, l_position)
         PositionWidget__uset_positionString(this, PositionWidget__s_toString_1__hI(jm_get_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PositionWidget__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         BasicHud__m_paintString_2__hOS__xGraphics_String(this, l_graphics, PositionWidget__uget_positionString(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PositionWidget__s_toString_1__pI(p_position: i64): i64 {
+    jr_fenter(1)
     PositionWidget__clinit()
     mut l_position := i64(p_position)
     _ = l_position
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_strOfLong(l_position))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_position == 1)) {
             jm_append_1__hS(l_stringBuffer, jr_str("st"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jr_test(jb(l_position == 2)) {
             jm_append_1__hS(l_stringBuffer, jr_str("nd"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jr_test(jb(l_position == 3)) {
             jm_append_1__hS(l_stringBuffer, jr_str("rd"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jm_append_1__hS(l_stringBuffer, jr_str("th"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

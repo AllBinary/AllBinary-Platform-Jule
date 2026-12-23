@@ -58,6 +58,7 @@ fn RemoteHighScoresProcessor__new_0(): i64 {
     return this
 }
 fn RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_GameInfo(this: i64, p_remoteHighScores: i64, p_abeClientInformation: i64, p_gameInfo: i64): i64 {
+    jr_fenterP(0)
     mut l_remoteHighScores := i64(p_remoteHighScores)
     _ = l_remoteHighScores
     mut l_abeClientInformation := i64(p_abeClientInformation)
@@ -66,57 +67,57 @@ fn RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInfo
     _ = l_gameInfo
         jm_putF_3__hSOS(RemoteHighScoresProcessor__uget_logUtil(this), jr_str("Begin Remote HighScores Retrieval"), this, jgetf_PROCESS(RemoteHighScoresProcessor__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameInfoData := i64(GameInfoData__s_getInstance_0())
         _ = l_gameInfoData
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_hashtable := i64(jm_toHashtable_0(l_abeClientInformation))
         _ = l_hashtable
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putAll_2__hUO(HashtableUtil__s_getInstance_0(), jm_toHashtable_0(l_gameInfo), l_hashtable)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSS(l_hashtable, jgetf_SOFTWARE_INFORMATION(l_gameInfoData), jm_toString_0(jm_getSoftwareInformation_0(l_remoteHighScores)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSS(l_hashtable, jgetf_ASCENDING(l_remoteHighScores), jm_toString_0(jm_getAscending_0(l_remoteHighScores)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_displayInfoSingleton := i64(DisplayInfoSingleton__s_getInstance_0())
         _ = l_displayInfoSingleton
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSS(l_hashtable, jgetf_ORIENTATION(l_displayInfoSingleton), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0(), jm_isPortrait_0(l_displayInfoSingleton)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_put_2__hSS(l_hashtable, jgetf_GAME_CONFIGURATION(RemoteHighScoresData__s_getInstance_0()), jm_toString_0(GameConfigurationCentral__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(XmlRpcAbeClient__sget_isOnline()) {
             mut l_resultHashtable := i64(jm_get_2__hOO(XmlRpcRemoteHighScoresClient__new_3(l_abeClientInformation, jr_str("highscoresservicessl.php"), jr_str("HighScoresService.process")), l_hashtable, RemoteHighScoresProcessor__uget_noCrypt(this)))
             _ = l_resultHashtable
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_update_1__hO__xABHashtable(l_remoteHighScores, l_resultHashtable)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

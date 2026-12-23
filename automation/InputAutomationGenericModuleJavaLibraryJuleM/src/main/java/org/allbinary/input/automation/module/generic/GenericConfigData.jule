@@ -18,61 +18,61 @@ let mut GenericConfigData__sinit: i64 = i64(0)
 let mut GenericConfigData__sv_RELATIVE_PATH: i64 = i64(0)
 fn GenericConfigData__sget_RELATIVE_PATH(): i64 {
     GenericConfigData__clinit()
-    return GenericConfigData__sv_RELATIVE_PATH
+    return jr_rd(GenericConfigData__sv_RELATIVE_PATH)
 }
 fn GenericConfigData__sset_RELATIVE_PATH(v: i64): i64 {
     GenericConfigData__clinit()
-    GenericConfigData__sv_RELATIVE_PATH = v
+    GenericConfigData__sv_RELATIVE_PATH = jr_rcswap(v, GenericConfigData__sv_RELATIVE_PATH)
     return v
 }
 let mut GenericConfigData__sv_CONFIG_PATH: i64 = i64(0)
 fn GenericConfigData__sget_CONFIG_PATH(): i64 {
     GenericConfigData__clinit()
-    return GenericConfigData__sv_CONFIG_PATH
+    return jr_rd(GenericConfigData__sv_CONFIG_PATH)
 }
 fn GenericConfigData__sset_CONFIG_PATH(v: i64): i64 {
     GenericConfigData__clinit()
-    GenericConfigData__sv_CONFIG_PATH = v
+    GenericConfigData__sv_CONFIG_PATH = jr_rcswap(v, GenericConfigData__sv_CONFIG_PATH)
     return v
 }
 let mut GenericConfigData__sv_MODULE_RELATIVE_PATH: i64 = i64(0)
 fn GenericConfigData__sget_MODULE_RELATIVE_PATH(): i64 {
     GenericConfigData__clinit()
-    return GenericConfigData__sv_MODULE_RELATIVE_PATH
+    return jr_rd(GenericConfigData__sv_MODULE_RELATIVE_PATH)
 }
 fn GenericConfigData__sset_MODULE_RELATIVE_PATH(v: i64): i64 {
     GenericConfigData__clinit()
-    GenericConfigData__sv_MODULE_RELATIVE_PATH = v
+    GenericConfigData__sv_MODULE_RELATIVE_PATH = jr_rcswap(v, GenericConfigData__sv_MODULE_RELATIVE_PATH)
     return v
 }
 let mut GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH: i64 = i64(0)
 fn GenericConfigData__sget_GAME_MODULE_RELATIVE_PATH(): i64 {
     GenericConfigData__clinit()
-    return GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH
+    return jr_rd(GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH)
 }
 fn GenericConfigData__sset_GAME_MODULE_RELATIVE_PATH(v: i64): i64 {
     GenericConfigData__clinit()
-    GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH = v
+    GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH = jr_rcswap(v, GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH)
     return v
 }
 let mut GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH: i64 = i64(0)
 fn GenericConfigData__sget_MMO_GAME_MODULE_RELATIVE_PATH(): i64 {
     GenericConfigData__clinit()
-    return GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH
+    return jr_rd(GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH)
 }
 fn GenericConfigData__sset_MMO_GAME_MODULE_RELATIVE_PATH(v: i64): i64 {
     GenericConfigData__clinit()
-    GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH = v
+    GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH = jr_rcswap(v, GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH)
     return v
 }
 let mut GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH: i64 = i64(0)
 fn GenericConfigData__sget_FREE_MMO_GAME_MODULE_RELATIVE_PATH(): i64 {
     GenericConfigData__clinit()
-    return GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH
+    return jr_rd(GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH)
 }
 fn GenericConfigData__sset_FREE_MMO_GAME_MODULE_RELATIVE_PATH(v: i64): i64 {
     GenericConfigData__clinit()
-    GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH = v
+    GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH = jr_rcswap(v, GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH)
     return v
 }
 fn GenericConfigData__clinit(): i64 {
@@ -81,12 +81,12 @@ fn GenericConfigData__clinit(): i64 {
     }
     GenericConfigData__sinit = 1
     Object__clinit()
-    GenericConfigData__sv_RELATIVE_PATH = jr_str("./")
-    GenericConfigData__sv_CONFIG_PATH = jr_str("modules/configs/")
-    GenericConfigData__sv_MODULE_RELATIVE_PATH = jr_concat(jr_concat(GenericConfigData__sget_RELATIVE_PATH(), GenericConfigData__sget_CONFIG_PATH()), jr_str("allbinary/input/automation/module/"))
-    GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH = jr_concat(GenericConfigData__sget_MODULE_RELATIVE_PATH(), jr_str("game/"))
-    GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH = jr_concat(GenericConfigData__sget_GAME_MODULE_RELATIVE_PATH(), jr_str("mmog/"))
-    GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH = jr_str("free/")
+    GenericConfigData__sv_RELATIVE_PATH = jr_rcswap(jr_str("./"), GenericConfigData__sv_RELATIVE_PATH)
+    GenericConfigData__sv_CONFIG_PATH = jr_rcswap(jr_str("modules/configs/"), GenericConfigData__sv_CONFIG_PATH)
+    GenericConfigData__sv_MODULE_RELATIVE_PATH = jr_rcswap(jr_concatF(jr_concat(GenericConfigData__sget_RELATIVE_PATH(), GenericConfigData__sget_CONFIG_PATH()), jr_str("allbinary/input/automation/module/"), 1, 0), GenericConfigData__sv_MODULE_RELATIVE_PATH)
+    GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH = jr_rcswap(jr_concat(GenericConfigData__sget_MODULE_RELATIVE_PATH(), jr_str("game/")), GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH)
+    GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH = jr_rcswap(jr_concat(GenericConfigData__sget_GAME_MODULE_RELATIVE_PATH(), jr_str("mmog/")), GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH)
+    GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH = jr_rcswap(jr_str("free/"), GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH)
     return 0
 }
 fn GenericConfigData__initFields(this: i64): i64 {

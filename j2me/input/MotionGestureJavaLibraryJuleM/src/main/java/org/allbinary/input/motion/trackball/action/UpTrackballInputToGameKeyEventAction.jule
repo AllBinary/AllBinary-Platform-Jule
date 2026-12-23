@@ -18,11 +18,11 @@ let mut UpTrackballInputToGameKeyEventAction__sinit: i64 = i64(0)
 let mut UpTrackballInputToGameKeyEventAction__sv_instance: i64 = i64(0)
 fn UpTrackballInputToGameKeyEventAction__sget_instance(): i64 {
     UpTrackballInputToGameKeyEventAction__clinit()
-    return UpTrackballInputToGameKeyEventAction__sv_instance
+    return jr_rd(UpTrackballInputToGameKeyEventAction__sv_instance)
 }
 fn UpTrackballInputToGameKeyEventAction__sset_instance(v: i64): i64 {
     UpTrackballInputToGameKeyEventAction__clinit()
-    UpTrackballInputToGameKeyEventAction__sv_instance = v
+    UpTrackballInputToGameKeyEventAction__sv_instance = jr_rcswap(v, UpTrackballInputToGameKeyEventAction__sv_instance)
     return v
 }
 fn UpTrackballInputToGameKeyEventAction__clinit(): i64 {
@@ -31,24 +31,25 @@ fn UpTrackballInputToGameKeyEventAction__clinit(): i64 {
     }
     UpTrackballInputToGameKeyEventAction__sinit = 1
     GameKeyCompleteMotionGestureInputEvent__clinit()
-    UpTrackballInputToGameKeyEventAction__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    UpTrackballInputToGameKeyEventAction__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), UpTrackballInputToGameKeyEventAction__sv_instance)
     return 0
 }
 fn UpTrackballInputToGameKeyEventAction__initFields(this: i64): i64 {
     return 0
 }
 fn UpTrackballInputToGameKeyEventAction__s_getInstance_0(): i64 {
+    jr_fenter(0)
     UpTrackballInputToGameKeyEventAction__clinit()
         if jr_test(jb(UpTrackballInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             UpTrackballInputToGameKeyEventAction__sset_instance(UpTrackballInputToGameKeyEventAction__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return UpTrackballInputToGameKeyEventAction__sget_instance()
+        return jr_fret(UpTrackballInputToGameKeyEventAction__sget_instance())
 }
 fn UpTrackballInputToGameKeyEventAction__init_0(this: i64): i64 {
         GameKeyCompleteMotionGestureInputEvent__init_3(this, jr_str("Up Action"), jgetf_UP(TrackballMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))

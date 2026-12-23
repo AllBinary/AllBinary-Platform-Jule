@@ -15,6 +15,7 @@
 
 // jclass ImageCaptionIndexedAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
 // jfield ImageCaptionIndexedAnimationFactory animationFactoryImageScaleUtil animationFactorySpriteScaleUtil captionImage spriteMovieImage frameWidth frameHeight captionDx captionDy dx dy time soundInterface scaleProperties animationBehaviorFactory
+// jprim ImageCaptionIndexedAnimationFactory frameWidth frameHeight captionDx captionDy dx dy time
 let mut ImageCaptionIndexedAnimationFactory__sinit: i64 = i64(0)
 fn ImageCaptionIndexedAnimationFactory__clinit(): i64 {
     if (ImageCaptionIndexedAnimationFactory__sinit != 0) {
@@ -100,45 +101,47 @@ fn ImageCaptionIndexedAnimationFactory__new_11(p_captionImage: i64, p_spriteMovi
     return this
 }
 fn ImageCaptionIndexedAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         mut l_scaledImage := i64(jm_createImage_5__hOIIII(ImageCaptionIndexedAnimationFactory__uget_animationFactoryImageScaleUtil(this), ImageCaptionIndexedAnimationFactory__uget_captionImage(this), jm_getWidth_0(ImageCaptionIndexedAnimationFactory__uget_captionImage(this)), jm_getHeight_0(ImageCaptionIndexedAnimationFactory__uget_captionImage(this)), jgetf_scaleWidth(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(this)), jgetf_scaleHeight(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(this))))
         _ = l_scaledImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_animationInterface := i64(ImageAnimation__new_2(l_scaledImage, jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(this))))
         _ = l_animationInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_sprite := i64(jm_createImage_5__hOIIII(ImageCaptionIndexedAnimationFactory__uget_animationFactorySpriteScaleUtil(this), ImageCaptionIndexedAnimationFactory__uget_spriteMovieImage(this), ImageCaptionIndexedAnimationFactory__uget_frameWidth(this), ImageCaptionIndexedAnimationFactory__uget_frameHeight(this), jgetf_scaleWidth(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(this)), jgetf_scaleHeight(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(this))))
         _ = l_sprite
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_movieIndexedAnimationInterface := i64(SpriteIndexedAnimation__new_4(l_sprite, ImageCaptionIndexedAnimationFactory__uget_spriteMovieImage(this), jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0()), jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(this))))
         _ = l_movieIndexedAnimationInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_player := i64(jm_getPlayerP_0(ImageCaptionIndexedAnimationFactory__uget_soundInterface(this)))
         _ = l_player
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_player == 0)) {
             jthrow(Exception__new_1(jr_str("Sound Was not Initialized")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return CaptionIndexedAnimation__new_9(l_animationInterface, l_movieIndexedAnimationInterface, l_player, ImageCaptionIndexedAnimationFactory__uget_captionDx(this), ImageCaptionIndexedAnimationFactory__uget_captionDy(this), ImageCaptionIndexedAnimationFactory__uget_dx(this), ImageCaptionIndexedAnimationFactory__uget_dy(this), ImageCaptionIndexedAnimationFactory__uget_time(this), jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(this)))
+        return jr_fret(CaptionIndexedAnimation__new_9(l_animationInterface, l_movieIndexedAnimationInterface, l_player, ImageCaptionIndexedAnimationFactory__uget_captionDx(this), ImageCaptionIndexedAnimationFactory__uget_captionDy(this), ImageCaptionIndexedAnimationFactory__uget_dx(this), ImageCaptionIndexedAnimationFactory__uget_dy(this), ImageCaptionIndexedAnimationFactory__uget_time(this), jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(this))))
 }
 fn ImageCaptionIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
         ImageCaptionIndexedAnimationFactory__uset_scaleProperties(this, l_scaleProperties)
-    return 0
+    return jr_fretP(0)
 }
 

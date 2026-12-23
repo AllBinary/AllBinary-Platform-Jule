@@ -19,11 +19,11 @@ let mut BasicStoreFrontFactory__sinit: i64 = i64(0)
 let mut BasicStoreFrontFactory__sv_instance: i64 = i64(0)
 fn BasicStoreFrontFactory__sget_instance(): i64 {
     BasicStoreFrontFactory__clinit()
-    return BasicStoreFrontFactory__sv_instance
+    return jr_rd(BasicStoreFrontFactory__sv_instance)
 }
 fn BasicStoreFrontFactory__sset_instance(v: i64): i64 {
     BasicStoreFrontFactory__clinit()
-    BasicStoreFrontFactory__sv_instance = v
+    BasicStoreFrontFactory__sv_instance = jr_rcswap(v, BasicStoreFrontFactory__sv_instance)
     return v
 }
 fn BasicStoreFrontFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicStoreFrontFactory__clinit(): i64 {
     }
     BasicStoreFrontFactory__sinit = 1
     Object__clinit()
-    BasicStoreFrontFactory__sv_instance = BasicStoreFrontFactory__new_0()
+    BasicStoreFrontFactory__sv_instance = jr_rcswap(BasicStoreFrontFactory__new_0(), BasicStoreFrontFactory__sv_instance)
     return 0
 }
 fn BasicStoreFrontFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn BasicStoreFrontFactory__initFields(this: i64): i64 {
     return 0
 }
 fn BasicStoreFrontFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicStoreFrontFactory__clinit()
-        return BasicStoreFrontFactory__sget_instance()
+        return jr_fret(BasicStoreFrontFactory__sget_instance())
 }
 fn BasicStoreFrontFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn BasicStoreFrontFactory__new_0(): i64 {
     return this
 }
 fn BasicStoreFrontFactory__m_getInstance_1__pS(this: i64, p_storeName: i64): i64 {
+    jr_fenter(0)
     mut l_storeName := i64(p_storeName)
     _ = l_storeName
         for {
@@ -78,7 +80,7 @@ _ = jret_N70915
 if (jexc != 0) {
     break
     }
-return jret_N70915
+return jr_fret(jret_N70915)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -88,21 +90,21 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(BasicStoreFrontFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

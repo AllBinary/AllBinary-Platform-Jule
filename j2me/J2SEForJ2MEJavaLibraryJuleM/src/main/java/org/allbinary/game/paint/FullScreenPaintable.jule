@@ -15,6 +15,7 @@
 
 // jclass FullScreenPaintable extends Paintable implements UpdateMyFontInterface
 // jfield FullScreenPaintable displayInfo myFontProcessor FULLSCREEN_TEXT anchor Y beginWidth
+// jprim FullScreenPaintable anchor Y beginWidth
 let mut FullScreenPaintable__sinit: i64 = i64(0)
 fn FullScreenPaintable__clinit(): i64 {
     if (FullScreenPaintable__sinit != 0) {
@@ -44,8 +45,9 @@ fn FullScreenPaintable__initFields(this: i64): i64 {
     return 0
 }
 fn FullScreenPaintable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FullScreenPaintable__clinit()
-        return FullScreenPaintable__new_0()
+        return jr_fret(FullScreenPaintable__new_0())
 }
 fn FullScreenPaintable__init_0(this: i64): i64 {
     Paintable__init_0(this)
@@ -66,48 +68,50 @@ fn FullScreenPaintable__new_0(): i64 {
     return this
 }
 fn FullScreenPaintable__m_updateMeasurement_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         mut l_font := i64(jm_getFont_0(l_graphics))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FullScreenPaintable__uset_Y(this, ji(4 * jm_getHeight_0(l_font)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FullScreenPaintable__uset_beginWidth(this, (jishr(jm_stringWidth_1__hS(l_font, FullScreenPaintable__uget_FULLSCREEN_TEXT(this)), 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         FullScreenPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn FullScreenPaintable__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(FullScreenPaintable__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_halfWidth := i64(jm_getLastHalfWidth_0(FullScreenPaintable__uget_displayInfo(this)))
         _ = l_halfWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_height := i64(jm_getLastHeight_0(FullScreenPaintable__uget_displayInfo(this)))
         _ = l_height
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, FullScreenPaintable__uget_FULLSCREEN_TEXT(this), ji(l_halfWidth - FullScreenPaintable__uget_beginWidth(this)), ji(l_height - FullScreenPaintable__uget_Y(this)), FullScreenPaintable__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

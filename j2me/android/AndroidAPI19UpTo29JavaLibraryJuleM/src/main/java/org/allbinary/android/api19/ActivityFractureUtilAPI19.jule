@@ -18,11 +18,11 @@ let mut ActivityFractureUtilAPI19__sinit: i64 = i64(0)
 let mut ActivityFractureUtilAPI19__sv_instance19: i64 = i64(0)
 fn ActivityFractureUtilAPI19__sget_instance19(): i64 {
     ActivityFractureUtilAPI19__clinit()
-    return ActivityFractureUtilAPI19__sv_instance19
+    return jr_rd(ActivityFractureUtilAPI19__sv_instance19)
 }
 fn ActivityFractureUtilAPI19__sset_instance19(v: i64): i64 {
     ActivityFractureUtilAPI19__clinit()
-    ActivityFractureUtilAPI19__sv_instance19 = v
+    ActivityFractureUtilAPI19__sv_instance19 = jr_rcswap(v, ActivityFractureUtilAPI19__sv_instance19)
     return v
 }
 fn ActivityFractureUtilAPI19__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ActivityFractureUtilAPI19__clinit(): i64 {
     }
     ActivityFractureUtilAPI19__sinit = 1
     ActivityFractureUtilAPI5__clinit()
-    ActivityFractureUtilAPI19__sv_instance19 = ActivityFractureUtilAPI19__new_0()
+    ActivityFractureUtilAPI19__sv_instance19 = jr_rcswap(ActivityFractureUtilAPI19__new_0(), ActivityFractureUtilAPI19__sv_instance19)
     return 0
 }
 fn ActivityFractureUtilAPI19__initFields(this: i64): i64 {
@@ -55,23 +55,25 @@ fn ActivityFractureUtilAPI19__new_0(): i64 {
     return this
 }
 fn ActivityFractureUtilAPI19__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ActivityFractureUtilAPI19__clinit()
-        return ActivityFractureUtilAPI19__sget_instance19()
+        return jr_fret(ActivityFractureUtilAPI19__sget_instance19())
 }
 fn ActivityFractureUtilAPI19__m_setFullScreen_1__pO__xActivity(this: i64, p_activity: i64): i64 {
+    jr_fenterP(0)
     mut l_activity := i64(p_activity)
     _ = l_activity
         mut l_decorView := i64(jm_getDecorView_0(jm_getWindow_0(l_activity)))
         _ = l_decorView
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_visibility := i64(((View__sget_SYSTEM_UI_FLAG_IMMERSIVE_STICKY() | View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION()) | View__sget_SYSTEM_UI_FLAG_FULLSCREEN()))
         _ = l_visibility
         jm_setSystemUiVisibility_1__hI(l_decorView, l_visibility)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

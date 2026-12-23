@@ -18,11 +18,11 @@ let mut RemoteHighScoresSubmissionProcessorFactory__sinit: i64 = i64(0)
 let mut RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON: i64 = i64(0)
 fn RemoteHighScoresSubmissionProcessorFactory__sget_SINGLETON(): i64 {
     RemoteHighScoresSubmissionProcessorFactory__clinit()
-    return RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON
+    return jr_rd(RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON)
 }
 fn RemoteHighScoresSubmissionProcessorFactory__sset_SINGLETON(v: i64): i64 {
     RemoteHighScoresSubmissionProcessorFactory__clinit()
-    RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = v
+    RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = jr_rcswap(v, RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON)
     return v
 }
 fn RemoteHighScoresSubmissionProcessorFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn RemoteHighScoresSubmissionProcessorFactory__clinit(): i64 {
     }
     RemoteHighScoresSubmissionProcessorFactory__sinit = 1
     Object__clinit()
-    RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = RemoteHighScoresSubmissionProcessor__new_0()
+    RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = jr_rcswap(RemoteHighScoresSubmissionProcessor__new_0(), RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON)
     return 0
 }
 fn RemoteHighScoresSubmissionProcessorFactory__initFields(this: i64): i64 {
@@ -55,7 +55,8 @@ fn RemoteHighScoresSubmissionProcessorFactory__new_0(): i64 {
     return this
 }
 fn RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     RemoteHighScoresSubmissionProcessorFactory__clinit()
-        return RemoteHighScoresSubmissionProcessorFactory__sget_SINGLETON()
+        return jr_fret(RemoteHighScoresSubmissionProcessorFactory__sget_SINGLETON())
 }
 

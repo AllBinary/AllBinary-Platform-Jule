@@ -15,6 +15,7 @@
 
 // jclass ImageComparisonSearchWorker extends BasicEventHandler implements ImageComparisonResultsListener
 // jfield ImageComparisonSearchWorker logUtil commonStrings imageComparisonInfoVector index running imageSearchConstraintsInterface
+// jprim ImageComparisonSearchWorker index running
 let mut ImageComparisonSearchWorker__sinit: i64 = i64(0)
 fn ImageComparisonSearchWorker__clinit(): i64 {
     if (ImageComparisonSearchWorker__sinit != 0) {
@@ -61,37 +62,42 @@ fn ImageComparisonSearchWorker__new_1(p_imageSearchConstraintsInterface: i64): i
     return this
 }
 fn ImageComparisonSearchWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent(this: i64, p_imageComparisonResultsEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_imageComparisonResultsEvent := i64(p_imageComparisonResultsEvent)
     _ = l_imageComparisonResultsEvent
         jm_add_1__hU(ImageComparisonSearchWorker__uget_imageComparisonInfoVector(this), jm_getImageComparisonResult_0(l_imageComparisonResultsEvent))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_run_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageComparisonSearchWorker__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_allBinaryEventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_allBinaryEventObject := i64(p_allBinaryEventObject)
     _ = l_allBinaryEventObject
         jm_onImageComparisonResultsEvent_1__hO__xImageComparisonResultsEvent(this, l_allBinaryEventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImageComparisonSearchWorker__m_isRunning_0(this: i64): i64 {
-        return ImageComparisonSearchWorker__uget_running(this)
+    jr_fenterP(0)
+        return jr_fretP(ImageComparisonSearchWorker__uget_running(this))
 }
 fn ImageComparisonSearchWorker__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
+    jr_fenterP(0)
     mut l_running := i64(p_running)
     _ = l_running
         ImageComparisonSearchWorker__uset_running(this, l_running)
-    return 0
+    return jr_fretP(0)
 }
 fn ImageComparisonSearchWorker__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_putF_3__hSOS(ImageComparisonSearchWorker__uget_logUtil(this), jgetf_START(ImageComparisonSearchWorker__uget_commonStrings(this)), this, jgetf_RUN(ImageComparisonSearchWorker__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -129,7 +135,7 @@ fn ImageComparisonSearchWorker__m_run_0(this: i64): i64 {
     break
     }
             ImageComparisonSearchWorker__uset_index(this, jladd(ImageComparisonSearchWorker__uget_index(this), 1))
-            jm_putF_3__hSOS(ImageComparisonSearchWorker__uget_logUtil(this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this, jgetf_RUN(ImageComparisonSearchWorker__uget_commonStrings(this)))
+            jm_putF_3__hSOS(ImageComparisonSearchWorker__uget_logUtil(this), jr_concatF(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)), 0, 1), this, jgetf_RUN(ImageComparisonSearchWorker__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -149,12 +155,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(ImageComparisonSearchWorker__uget_logUtil(this), jgetf_EXCEPTION(ImageComparisonSearchWorker__uget_commonStrings(this)), this, jgetf_RUN(ImageComparisonSearchWorker__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

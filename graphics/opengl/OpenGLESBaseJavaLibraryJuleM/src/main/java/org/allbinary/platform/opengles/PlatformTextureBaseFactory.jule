@@ -19,11 +19,11 @@ let mut PlatformTextureBaseFactory__sinit: i64 = i64(0)
 let mut PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY: i64 = i64(0)
 fn PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY(): i64 {
     PlatformTextureBaseFactory__clinit()
-    return PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY
+    return jr_rd(PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY)
 }
 fn PlatformTextureBaseFactory__sset_NULL_PLATFORM_TEXTURE_BASE_FACTORY(v: i64): i64 {
     PlatformTextureBaseFactory__clinit()
-    PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY = v
+    PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY = jr_rcswap(v, PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY)
     return v
 }
 fn PlatformTextureBaseFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PlatformTextureBaseFactory__clinit(): i64 {
     }
     PlatformTextureBaseFactory__sinit = 1
     Object__clinit()
-    PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY = PlatformTextureBaseFactory__new_0()
+    PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY = jr_rcswap(PlatformTextureBaseFactory__new_0(), PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY)
     return 0
 }
 fn PlatformTextureBaseFactory__initFields(this: i64): i64 {
@@ -60,6 +60,7 @@ fn PlatformTextureBaseFactory__new_0(): i64 {
     return this
 }
 fn PlatformTextureBaseFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolean(this: i64, p_gl: i64, p_target: i64, p_level: i64, p_image: i64, p_border: i64, p_flip: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_target := i64(p_target)
@@ -72,6 +73,6 @@ fn PlatformTextureBaseFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolea
     _ = l_border
     mut l_flip := i64(p_flip)
     _ = l_flip
-    return 0
+    return jr_fretP(0)
 }
 

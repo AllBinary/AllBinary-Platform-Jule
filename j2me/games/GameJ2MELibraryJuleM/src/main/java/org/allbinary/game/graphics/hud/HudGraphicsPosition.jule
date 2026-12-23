@@ -15,15 +15,16 @@
 
 // jclass HudGraphicsPosition extends Object
 // jfield HudGraphicsPosition anchor point
+// jprim HudGraphicsPosition anchor
 let mut HudGraphicsPosition__sinit: i64 = i64(0)
 let mut HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION: i64 = i64(0)
 fn HudGraphicsPosition__sget_NULL_HUD_GRAPHICS_POSITION(): i64 {
     HudGraphicsPosition__clinit()
-    return HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION
+    return jr_rd(HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION)
 }
 fn HudGraphicsPosition__sset_NULL_HUD_GRAPHICS_POSITION(v: i64): i64 {
     HudGraphicsPosition__clinit()
-    HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION = v
+    HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION = jr_rcswap(v, HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION)
     return v
 }
 fn HudGraphicsPosition__clinit(): i64 {
@@ -32,7 +33,7 @@ fn HudGraphicsPosition__clinit(): i64 {
     }
     HudGraphicsPosition__sinit = 1
     Object__clinit()
-    HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION = HudGraphicsPosition__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 9)
+    HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION = jr_rcswap(HudGraphicsPosition__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 9), HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION)
     return 0
 }
 fn HudGraphicsPosition__initFields(this: i64): i64 {
@@ -73,21 +74,25 @@ fn HudGraphicsPosition__new_2(p_point: i64, p_anchor: i64): i64 {
     return this
 }
 fn HudGraphicsPosition__m_getAnchor_0(this: i64): i64 {
-        return HudGraphicsPosition__uget_anchor(this)
+    jr_fenterP(0)
+        return jr_fretP(HudGraphicsPosition__uget_anchor(this))
 }
 fn HudGraphicsPosition__m_setAnchor_1__pI(this: i64, p_anchor: i64): i64 {
+    jr_fenterP(0)
     mut l_anchor := i64(p_anchor)
     _ = l_anchor
         HudGraphicsPosition__uset_anchor(this, l_anchor)
-    return 0
+    return jr_fretP(0)
 }
 fn HudGraphicsPosition__m_getPoint_0(this: i64): i64 {
-        return HudGraphicsPosition__uget_point(this)
+    jr_fenter(0)
+        return jr_fret(HudGraphicsPosition__uget_point(this))
 }
 fn HudGraphicsPosition__m_setPoint_1__pO__xGPoint(this: i64, p_point: i64): i64 {
+    jr_fenterP(0)
     mut l_point := i64(p_point)
     _ = l_point
         HudGraphicsPosition__uset_point(this, l_point)
-    return 0
+    return jr_fretP(0)
 }
 

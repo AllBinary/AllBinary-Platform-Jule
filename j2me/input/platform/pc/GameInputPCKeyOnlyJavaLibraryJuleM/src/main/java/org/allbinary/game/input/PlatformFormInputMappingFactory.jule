@@ -19,11 +19,11 @@ let mut PlatformFormInputMappingFactory__sinit: i64 = i64(0)
 let mut PlatformFormInputMappingFactory__sv_instance: i64 = i64(0)
 fn PlatformFormInputMappingFactory__sget_instance(): i64 {
     PlatformFormInputMappingFactory__clinit()
-    return PlatformFormInputMappingFactory__sv_instance
+    return jr_rd(PlatformFormInputMappingFactory__sv_instance)
 }
 fn PlatformFormInputMappingFactory__sset_instance(v: i64): i64 {
     PlatformFormInputMappingFactory__clinit()
-    PlatformFormInputMappingFactory__sv_instance = v
+    PlatformFormInputMappingFactory__sv_instance = jr_rcswap(v, PlatformFormInputMappingFactory__sv_instance)
     return v
 }
 fn PlatformFormInputMappingFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PlatformFormInputMappingFactory__clinit(): i64 {
     }
     PlatformFormInputMappingFactory__sinit = 1
     Object__clinit()
-    PlatformFormInputMappingFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    PlatformFormInputMappingFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), PlatformFormInputMappingFactory__sv_instance)
     return 0
 }
 fn PlatformFormInputMappingFactory__initFields(this: i64): i64 {
@@ -64,19 +64,21 @@ fn PlatformFormInputMappingFactory__new_0(): i64 {
     return this
 }
 fn PlatformFormInputMappingFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PlatformFormInputMappingFactory__clinit()
         if jr_test(jb(PlatformFormInputMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             PlatformFormInputMappingFactory__sset_instance(PlatformFormInputMappingFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PlatformFormInputMappingFactory__sget_instance()
+        return jr_fret(PlatformFormInputMappingFactory__sget_instance())
 }
 fn PlatformFormInputMappingFactory__m_getOrCreate_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             if jr_test(jb(PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this) == InputToGameKeyMapping__s_getNullInstance_0())) {
                 mut l_pcKeyFactory := i64(PCKeyFactory__s_getInstance_0())
@@ -128,16 +130,16 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(PlatformFormInputMappingFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this)
+        return jr_fret(PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this))
 }
 

@@ -19,11 +19,11 @@ let mut LogoData__sinit: i64 = i64(0)
 let mut LogoData__sv_instance: i64 = i64(0)
 fn LogoData__sget_instance(): i64 {
     LogoData__clinit()
-    return LogoData__sv_instance
+    return jr_rd(LogoData__sv_instance)
 }
 fn LogoData__sset_instance(v: i64): i64 {
     LogoData__clinit()
-    LogoData__sv_instance = v
+    LogoData__sv_instance = jr_rcswap(v, LogoData__sv_instance)
     return v
 }
 fn LogoData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn LogoData__clinit(): i64 {
     }
     LogoData__sinit = 1
     Object__clinit()
-    LogoData__sv_instance = LogoData__new_0()
+    LogoData__sv_instance = jr_rcswap(LogoData__new_0(), LogoData__sv_instance)
     return 0
 }
 fn LogoData__initFields(this: i64): i64 {
@@ -55,8 +55,9 @@ fn LogoData__initFields(this: i64): i64 {
     return 0
 }
 fn LogoData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     LogoData__clinit()
-        return LogoData__sget_instance()
+        return jr_fret(LogoData__sget_instance())
 }
 fn LogoData__init_0(this: i64): i64 {
     Object__init_0(this)

@@ -18,11 +18,11 @@ let mut ItemIndexPaintable__sinit: i64 = i64(0)
 let mut ItemIndexPaintable__sv_instance: i64 = i64(0)
 fn ItemIndexPaintable__sget_instance(): i64 {
     ItemIndexPaintable__clinit()
-    return ItemIndexPaintable__sv_instance
+    return jr_rd(ItemIndexPaintable__sv_instance)
 }
 fn ItemIndexPaintable__sset_instance(v: i64): i64 {
     ItemIndexPaintable__clinit()
-    ItemIndexPaintable__sv_instance = v
+    ItemIndexPaintable__sv_instance = jr_rcswap(v, ItemIndexPaintable__sv_instance)
     return v
 }
 fn ItemIndexPaintable__clinit(): i64 {
@@ -31,7 +31,7 @@ fn ItemIndexPaintable__clinit(): i64 {
     }
     ItemIndexPaintable__sinit = 1
     Object__clinit()
-    ItemIndexPaintable__sv_instance = ItemIndexPaintable__new_0()
+    ItemIndexPaintable__sv_instance = jr_rcswap(ItemIndexPaintable__new_0(), ItemIndexPaintable__sv_instance)
     return 0
 }
 fn ItemIndexPaintable__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn ItemIndexPaintable__new_0(): i64 {
     return this
 }
 fn ItemIndexPaintable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ItemIndexPaintable__clinit()
-        return ItemIndexPaintable__sget_instance()
+        return jr_fret(ItemIndexPaintable__sget_instance())
 }
 fn ItemIndexPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int(this: i64, p_graphics: i64, p_index: i64, p_item: i64, p_dx: i64, p_dy: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_index := i64(p_index)
@@ -69,6 +71,6 @@ fn ItemIndexPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int(thi
     _ = l_dx
     mut l_dy := i64(p_dy)
     _ = l_dy
-        return 0
+        return jr_fretP(0)
 }
 

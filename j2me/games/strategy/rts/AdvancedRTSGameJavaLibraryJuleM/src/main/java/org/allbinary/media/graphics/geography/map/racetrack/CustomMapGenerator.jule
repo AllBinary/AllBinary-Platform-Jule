@@ -54,7 +54,7 @@ fn CustomMapGenerator__init_1(this: i64, p_raceTrackGeographicMap: i64): i64 {
         if (jexc != 0) {
     return 0
     }
-        CustomMapGenerator__uset_customMapArray(this, jr_newArray2(jr_alen(l_mapArray), l_size2))
+        CustomMapGenerator__uset_customMapArray(this, jr_newArray2P(jr_alen(l_mapArray), l_size2))
         if (jexc != 0) {
     return 0
     }
@@ -80,15 +80,16 @@ fn CustomMapGenerator__new_1(p_raceTrackGeographicMap: i64): i64 {
     return this
 }
 fn CustomMapGenerator__m_copyMapIntoCustomMap_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_mapArray := i64(jm_getMapArray_0(jm_getRaceTrackData_0(CustomMapGenerator__uget_raceTrackGeographicMap(this))))
         _ = l_mapArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_startIndex2 := i64(ji(jr_alen(jr_aget(l_mapArray, 0)) - 1))
         _ = l_startIndex2
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(ji(jr_alen(l_mapArray) - 1))
@@ -128,11 +129,12 @@ _ = jfirst_N77503
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn CustomMapGenerator__m_getCustomType_3__pIII(this: i64, p_column: i64, p_row: i64, p_currentType: i64): i64 {
+    jr_fenterP(0)
     mut l_column := i64(p_column)
     _ = l_column
     mut l_row := i64(p_row)
@@ -142,45 +144,46 @@ fn CustomMapGenerator__m_getCustomType_3__pIII(this: i64, p_column: i64, p_row: 
         mut l_emptyType := i64(jm_getEmptyType_0(CustomMapGenerator__uget_geographicMapCellTypeFactory(this)))
         _ = l_emptyType
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_geographicMapCellPositionFactory := i64(jm_getGeographicMapCellPositionFactory_0(CustomMapGenerator__uget_raceTrackGeographicMap(this)))
         _ = l_geographicMapCellPositionFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_cellPosition := i64(jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_row))
         _ = l_cellPosition
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isCellPositionWithDrop_1__hO__xCellPosition(CustomMapGenerator__uget_dropCellPositionHistory(this), l_cellPosition)) {
             mut l_layer := i64(jm_getLayerInterface_1__hO__xCellPosition(CustomMapGenerator__uget_dropCellPositionHistory(this), l_cellPosition))
             _ = l_layer
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(l_layer == AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())) {
-                return l_emptyType
+                return jr_fretP(l_emptyType)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_rtsLayer := i64(l_layer)
             _ = l_rtsLayer
             if jr_test(jnot((jb(jm_getType_0(l_rtsLayer) == WaypointLayer__s_getStaticType_0())))) {
-                return l_emptyType
+                return jr_fretP(l_emptyType)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_currentType
+        return jr_fretP(l_currentType)
 }
 fn CustomMapGenerator__m_getCustomMapArray_0(this: i64): i64 {
-        return CustomMapGenerator__uget_customMapArray(this)
+    jr_fenter(0)
+        return jr_fret(CustomMapGenerator__uget_customMapArray(this))
 }
 

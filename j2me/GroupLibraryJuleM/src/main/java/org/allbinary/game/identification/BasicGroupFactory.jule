@@ -19,11 +19,11 @@ let mut BasicGroupFactory__sinit: i64 = i64(0)
 let mut BasicGroupFactory__sv_instance: i64 = i64(0)
 fn BasicGroupFactory__sget_instance(): i64 {
     BasicGroupFactory__clinit()
-    return BasicGroupFactory__sv_instance
+    return jr_rd(BasicGroupFactory__sv_instance)
 }
 fn BasicGroupFactory__sset_instance(v: i64): i64 {
     BasicGroupFactory__clinit()
-    BasicGroupFactory__sv_instance = v
+    BasicGroupFactory__sv_instance = jr_rcswap(v, BasicGroupFactory__sv_instance)
     return v
 }
 fn BasicGroupFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicGroupFactory__clinit(): i64 {
     }
     BasicGroupFactory__sinit = 1
     Object__clinit()
-    BasicGroupFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    BasicGroupFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), BasicGroupFactory__sv_instance)
     return 0
 }
 fn BasicGroupFactory__initFields(this: i64): i64 {
@@ -96,16 +96,17 @@ fn BasicGroupFactory__new_0(): i64 {
     return this
 }
 fn BasicGroupFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicGroupFactory__clinit()
         if jr_test(jb(BasicGroupFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             BasicGroupFactory__sset_instance(BasicGroupFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return BasicGroupFactory__sget_instance()
+        return jr_fret(BasicGroupFactory__sget_instance())
 }
 

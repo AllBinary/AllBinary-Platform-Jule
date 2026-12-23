@@ -18,21 +18,21 @@ let mut CustomItemsHelperFactory__sinit: i64 = i64(0)
 let mut CustomItemsHelperFactory__sv_CLASSNAME: i64 = i64(0)
 fn CustomItemsHelperFactory__sget_CLASSNAME(): i64 {
     CustomItemsHelperFactory__clinit()
-    return CustomItemsHelperFactory__sv_CLASSNAME
+    return jr_rd(CustomItemsHelperFactory__sv_CLASSNAME)
 }
 fn CustomItemsHelperFactory__sset_CLASSNAME(v: i64): i64 {
     CustomItemsHelperFactory__clinit()
-    CustomItemsHelperFactory__sv_CLASSNAME = v
+    CustomItemsHelperFactory__sv_CLASSNAME = jr_rcswap(v, CustomItemsHelperFactory__sv_CLASSNAME)
     return v
 }
 let mut CustomItemsHelperFactory__sv_FACTORYNAME: i64 = i64(0)
 fn CustomItemsHelperFactory__sget_FACTORYNAME(): i64 {
     CustomItemsHelperFactory__clinit()
-    return CustomItemsHelperFactory__sv_FACTORYNAME
+    return jr_rd(CustomItemsHelperFactory__sv_FACTORYNAME)
 }
 fn CustomItemsHelperFactory__sset_FACTORYNAME(v: i64): i64 {
     CustomItemsHelperFactory__clinit()
-    CustomItemsHelperFactory__sv_FACTORYNAME = v
+    CustomItemsHelperFactory__sv_FACTORYNAME = jr_rcswap(v, CustomItemsHelperFactory__sv_FACTORYNAME)
     return v
 }
 fn CustomItemsHelperFactory__clinit(): i64 {
@@ -41,8 +41,8 @@ fn CustomItemsHelperFactory__clinit(): i64 {
     }
     CustomItemsHelperFactory__sinit = 1
     Object__clinit()
-    CustomItemsHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.CustomItemsHelper")
-    CustomItemsHelperFactory__sv_FACTORYNAME = jr_str("CustomItemselperFactory")
+    CustomItemsHelperFactory__sv_CLASSNAME = jr_rcswap(jr_str("admin.taghelpers.CustomItemsHelper"), CustomItemsHelperFactory__sv_CLASSNAME)
+    CustomItemsHelperFactory__sv_FACTORYNAME = jr_rcswap(jr_str("CustomItemselperFactory"), CustomItemsHelperFactory__sv_FACTORYNAME)
     return 0
 }
 fn CustomItemsHelperFactory__initFields(this: i64): i64 {
@@ -67,10 +67,11 @@ fn CustomItemsHelperFactory__new_0(): i64 {
     return this
 }
 fn CustomItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: i64, p_hashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_hashMap := i64(p_hashMap)
     _ = l_hashMap
     mut l_pageContext := i64(p_pageContext)
     _ = l_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(CustomItemsHelperFactory__uget_FACTORYNAME(this), CustomItemsHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(CustomItemsHelperFactory__uget_FACTORYNAME(this), CustomItemsHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

@@ -15,15 +15,16 @@
 
 // jclass CommonButtons extends Object
 // jfield CommonButtons STANDARD_BUTTON_SIZE NORMAL_BUTTON LARGE_BUTTON
+// jprim CommonButtons STANDARD_BUTTON_SIZE
 let mut CommonButtons__sinit: i64 = i64(0)
 let mut CommonButtons__sv_instance: i64 = i64(0)
 fn CommonButtons__sget_instance(): i64 {
     CommonButtons__clinit()
-    return CommonButtons__sv_instance
+    return jr_rd(CommonButtons__sv_instance)
 }
 fn CommonButtons__sset_instance(v: i64): i64 {
     CommonButtons__clinit()
-    CommonButtons__sv_instance = v
+    CommonButtons__sv_instance = jr_rcswap(v, CommonButtons__sv_instance)
     return v
 }
 fn CommonButtons__clinit(): i64 {
@@ -32,15 +33,16 @@ fn CommonButtons__clinit(): i64 {
     }
     CommonButtons__sinit = 1
     Object__clinit()
-    CommonButtons__sv_instance = CommonButtons__new_0()
+    CommonButtons__sv_instance = jr_rcswap(CommonButtons__new_0(), CommonButtons__sv_instance)
     return 0
 }
 fn CommonButtons__initFields(this: i64): i64 {
     return 0
 }
 fn CommonButtons__s_getInstance_0(): i64 {
+    jr_fenter(0)
     CommonButtons__clinit()
-        return CommonButtons__sget_instance()
+        return jr_fret(CommonButtons__sget_instance())
 }
 fn CommonButtons__init_0(this: i64): i64 {
     Object__init_0(this)

@@ -18,11 +18,11 @@ let mut NullRecordComparator__sinit: i64 = i64(0)
 let mut NullRecordComparator__sv_NULL_RECORD_COMPARATOR: i64 = i64(0)
 fn NullRecordComparator__sget_NULL_RECORD_COMPARATOR(): i64 {
     NullRecordComparator__clinit()
-    return NullRecordComparator__sv_NULL_RECORD_COMPARATOR
+    return jr_rd(NullRecordComparator__sv_NULL_RECORD_COMPARATOR)
 }
 fn NullRecordComparator__sset_NULL_RECORD_COMPARATOR(v: i64): i64 {
     NullRecordComparator__clinit()
-    NullRecordComparator__sv_NULL_RECORD_COMPARATOR = v
+    NullRecordComparator__sv_NULL_RECORD_COMPARATOR = jr_rcswap(v, NullRecordComparator__sv_NULL_RECORD_COMPARATOR)
     return v
 }
 fn NullRecordComparator__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullRecordComparator__clinit(): i64 {
     }
     NullRecordComparator__sinit = 1
     Object__clinit()
-    NullRecordComparator__sv_NULL_RECORD_COMPARATOR = NullRecordComparator__new_0()
+    NullRecordComparator__sv_NULL_RECORD_COMPARATOR = jr_rcswap(NullRecordComparator__new_0(), NullRecordComparator__sv_NULL_RECORD_COMPARATOR)
     return 0
 }
 fn NullRecordComparator__initFields(this: i64): i64 {
@@ -55,10 +55,11 @@ fn NullRecordComparator__new_0(): i64 {
     return this
 }
 fn NullRecordComparator__m_compare_2__pAA__xbyteA_byteA(this: i64, p_rec1: i64, p_rec2: i64): i64 {
+    jr_fenterP(0)
     mut l_rec1 := i64(p_rec1)
     _ = l_rec1
     mut l_rec2 := i64(p_rec2)
     _ = l_rec2
-        return 0
+        return jr_fretP(0)
 }
 

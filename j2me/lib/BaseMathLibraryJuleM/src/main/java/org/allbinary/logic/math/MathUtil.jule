@@ -3,15 +3,16 @@
 
 // jclass MathUtil extends Object
 // jfield MathUtil ACCURACY
+// jprim MathUtil ACCURACY
 let mut MathUtil__sinit: i64 = i64(0)
 let mut MathUtil__sv_instance: i64 = i64(0)
 fn MathUtil__sget_instance(): i64 {
     MathUtil__clinit()
-    return MathUtil__sv_instance
+    return jr_rd(MathUtil__sv_instance)
 }
 fn MathUtil__sset_instance(v: i64): i64 {
     MathUtil__clinit()
-    MathUtil__sv_instance = v
+    MathUtil__sv_instance = jr_rcswap(v, MathUtil__sv_instance)
     return v
 }
 fn MathUtil__clinit(): i64 {
@@ -20,7 +21,7 @@ fn MathUtil__clinit(): i64 {
     }
     MathUtil__sinit = 1
     Object__clinit()
-    MathUtil__sv_instance = MathUtil__new_0()
+    MathUtil__sv_instance = jr_rcswap(MathUtil__new_0(), MathUtil__sv_instance)
     return 0
 }
 fn MathUtil__initFields(this: i64): i64 {
@@ -48,10 +49,12 @@ fn MathUtil__new_0(): i64 {
     return this
 }
 fn MathUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     MathUtil__clinit()
-        return MathUtil__sget_instance()
+        return jr_fret(MathUtil__sget_instance())
 }
 fn MathUtil__m_getTotalDigits_1__pI(this: i64, p_digits: i64): i64 {
+    jr_fenterP(0)
     mut l_digits := i64(p_digits)
     _ = l_digits
         mut l_total := i64(0)
@@ -60,20 +63,21 @@ fn MathUtil__m_getTotalDigits_1__pI(this: i64, p_digits: i64): i64 {
             l_digits = jidiv(l_digits, 10)
             l_total = ji(l_total + 1)
         }
-        return l_total
+        return jr_fretP(l_total)
 }
 fn MathUtil__m_sqrt_1__pI(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         if jr_test(jb(l_value <= 1)) {
-            return l_value
+            return jr_fretP(l_value)
         }
         mut l_accumulated := i64(jishr(l_value, 1))
         _ = l_accumulated
         mut l_result := i64(jishr((ji(l_accumulated + (jidiv(l_value, l_accumulated)))), 1))
         _ = l_result
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut jfirst_N66118 := true
 _ = jfirst_N66118
@@ -89,18 +93,19 @@ _ = jfirst_N66118
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_accumulated
+        return jr_fretP(l_accumulated)
 }
 fn MathUtil__m_sqrtd_1__pI(this: i64, p_x: i64): i64 {
+    jr_fenterP(0)
     mut l_x := i64(p_x)
     _ = l_x
         if jr_test(jb(l_x == 0)) {
-            return jd(0.0)
+            return jr_fretP(jd(0.0))
         }
         if jr_test(jb(l_x < 0)) {
-            return jd(0.0 - jf(jd(1.0)))
+            return jr_fretP(jd(0.0 - jf(jd(1.0))))
         }
         mut l_result := i64(jl2d(l_x))
         _ = l_result
@@ -124,32 +129,36 @@ _ = jfirst_N66500
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_result
+        return jr_fretP(l_result)
 }
 fn MathUtil__m_abs_1__pI(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return fn(): i64 { if jr_test((jb(l_value < 0))) { return i64(ji(0 - l_value)) }; return i64(l_value) }()
+        return jr_fretP(fn(): i64 { if jr_test((jb(l_value < 0))) { return i64(ji(0 - l_value)) }; return i64(l_value) }())
 }
 fn MathUtil__m_abslong_1__pL(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return fn(): i64 { if jr_test((jb(l_value < 0))) { return i64(jlneg(l_value)) }; return i64(l_value) }()
+        return jr_fretP(fn(): i64 { if jr_test((jb(l_value < 0))) { return i64(jlneg(l_value)) }; return i64(l_value) }())
 }
 fn MathUtil__m_min_2__pII(this: i64, p_value: i64, p_value2: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
     mut l_value2 := i64(p_value2)
     _ = l_value2
-        return fn(): i64 { if jr_test((jb(l_value <= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
+        return jr_fretP(fn(): i64 { if jr_test((jb(l_value <= l_value2))) { return i64(l_value) }; return i64(l_value2) }())
 }
 fn MathUtil__m_max_2__pII(this: i64, p_value: i64, p_value2: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
     mut l_value2 := i64(p_value2)
     _ = l_value2
-        return fn(): i64 { if jr_test((jb(l_value >= l_value2))) { return i64(l_value) }; return i64(l_value2) }()
+        return jr_fretP(fn(): i64 { if jr_test((jb(l_value >= l_value2))) { return i64(l_value) }; return i64(l_value2) }())
 }
 

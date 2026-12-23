@@ -62,6 +62,7 @@ fn WorkFlowRequestHelper__new_2(p_hashMap: i64, p_pageContext: i64): i64 {
     return this
 }
 fn WorkFlowRequestHelper__m_delete_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_stringUtil := i64(StringUtil__s_getInstance_0())
             _ = l_stringUtil
@@ -72,7 +73,7 @@ fn WorkFlowRequestHelper__m_delete_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_success := i64(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Successfully Removed the workflow with "), jgetf_NAME(WorkFlowData__s_getInstance_0())), jr_str("= ")), jm_getName_0(WorkFlowRequestHelper__uget_workFlowInterface(this))), jr_str(" from ")))
+            mut l_success := i64(jr_concatF(jr_concatF(jr_concatF(jr_concat(jr_str("Successfully Removed the workflow with "), jgetf_NAME(WorkFlowData__s_getInstance_0())), jr_str("= "), 1, 0), jm_getName_0(WorkFlowRequestHelper__uget_workFlowInterface(this)), 1, 0), jr_str(" from "), 1, 0))
             _ = l_success
             if (jexc != 0) {
     break
@@ -86,14 +87,14 @@ fn WorkFlowRequestHelper__m_delete_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
             for {
-                mut l_error := i64(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Failed to remove workflow with "), jgetf_NAME(WorkFlowData__s_getInstance_0())), jr_str("= ")), jm_getName_0(WorkFlowRequestHelper__uget_workFlowInterface(this))), jr_str(" from ")))
+                mut l_error := i64(jr_concatF(jr_concatF(jr_concatF(jr_concat(jr_str("Failed to remove workflow with "), jgetf_NAME(WorkFlowData__s_getInstance_0())), jr_str("= "), 1, 0), jm_getName_0(WorkFlowRequestHelper__uget_workFlowInterface(this)), 1, 0), jr_str(" from "), 1, 0))
                 _ = l_error
                 if (jexc != 0) {
     break
@@ -122,24 +123,25 @@ _ = l_e2
                 if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                     jm_put_4__hSOSU(WorkFlowRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(WorkFlowRequestHelper__uget_commonStrings(this)), this, jr_str("delete()"), l_e2)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return l_error
+                return jr_fret(l_error)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WorkFlowRequestHelper__m_insert_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jr_str("New User Successfully added to the Users Table"))
             _ = l_success
@@ -152,7 +154,7 @@ fn WorkFlowRequestHelper__m_insert_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -163,20 +165,21 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(WorkFlowRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(WorkFlowRequestHelper__uget_commonStrings(this)), this, jr_str("add()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WorkFlowRequestHelper__m_update_0(this: i64): i64 {
+    jr_fenter(0)
         for {
             mut l_success := i64(jr_str("Updated WorkFlow Successfully"))
             _ = l_success
@@ -189,7 +192,7 @@ fn WorkFlowRequestHelper__m_update_0(this: i64): i64 {
             if (jexc != 0) {
     break
     }
-            return l_success
+            return jr_fret(l_success)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -200,17 +203,17 @@ _ = l_e
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
                 jm_put_4__hSOSU(WorkFlowRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(WorkFlowRequestHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -19,11 +19,11 @@ let mut XslHelper__sinit: i64 = i64(0)
 let mut XslHelper__sv_instance: i64 = i64(0)
 fn XslHelper__sget_instance(): i64 {
     XslHelper__clinit()
-    return XslHelper__sv_instance
+    return jr_rd(XslHelper__sv_instance)
 }
 fn XslHelper__sset_instance(v: i64): i64 {
     XslHelper__clinit()
-    XslHelper__sv_instance = v
+    XslHelper__sv_instance = jr_rcswap(v, XslHelper__sv_instance)
     return v
 }
 fn XslHelper__clinit(): i64 {
@@ -32,7 +32,7 @@ fn XslHelper__clinit(): i64 {
     }
     XslHelper__sinit = 1
     Object__clinit()
-    XslHelper__sv_instance = XslHelper__new_0()
+    XslHelper__sv_instance = jr_rcswap(XslHelper__new_0(), XslHelper__sv_instance)
     return 0
 }
 fn XslHelper__initFields(this: i64): i64 {
@@ -43,23 +43,27 @@ fn XslHelper__initFields(this: i64): i64 {
     return 0
 }
 fn XslHelper__m_getProcessor_0(this: i64): i64 {
-        return XslHelper__uget_processor(this)
+    jr_fenter(0)
+        return jr_fret(XslHelper__uget_processor(this))
 }
 fn XslHelper__m_setProcessor_1__pO__xXslHelper_Processor(this: i64, p_processor: i64): i64 {
+    jr_fenterP(0)
     mut l_processor := i64(p_processor)
     _ = l_processor
         XslHelper__uset_processor(this, Objects__s_requireNonNull_1__hO__xXslHelper_Processor(l_processor))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn XslHelper__m_newTransformerFactory_0(this: i64): i64 {
-        return jm_newTransformerFactory_0(XslHelper__uget_processor(this))
+    jr_fenter(0)
+        return jr_fret(jm_newTransformerFactory_0(XslHelper__uget_processor(this)))
 }
 fn XslHelper__s_getInstance_0(): i64 {
+    jr_fenter(0)
     XslHelper__clinit()
-        return XslHelper__sget_instance()
+        return jr_fret(XslHelper__sget_instance())
 }
 fn XslHelper__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -80,6 +84,7 @@ fn XslHelper__new_0(): i64 {
     return this
 }
 fn XslHelper__m_translate_3__pOOO__xStreamSource_StreamSource_StreamResult(this: i64, p_xsltStreamSource: i64, p_xmlStreamSource: i64, p_streamResult: i64): i64 {
+    jr_fenter(0)
     mut l_xsltStreamSource := i64(p_xsltStreamSource)
     _ = l_xsltStreamSource
     mut l_xmlStreamSource := i64(p_xmlStreamSource)
@@ -106,7 +111,7 @@ _ = jret_N73724
 if (jexc != 0) {
     break
     }
-return jret_N73724
+return jr_fret(jret_N73724)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -114,15 +119,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XslHelper__m_translate_4__pOOOO__xURIResolver_StreamSource_StreamSource_StreamResult(this: i64, p_resolver: i64, p_xsltStreamSource: i64, p_xmlStreamSource: i64, p_streamResult: i64): i64 {
+    jr_fenter(0)
     mut l_resolver := i64(p_resolver)
     _ = l_resolver
     mut l_xsltStreamSource := i64(p_xsltStreamSource)
@@ -155,7 +161,7 @@ _ = jret_N74098
 if (jexc != 0) {
     break
     }
-return jret_N74098
+return jr_fret(jret_N74098)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -163,15 +169,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XslHelper__m_translateTemplate_2__pOO__xTemplates_StreamSource(this: i64, p_templates: i64, p_xmlStreamSource: i64): i64 {
+    jr_fenter(0)
     mut l_templates := i64(p_templates)
     _ = l_templates
     mut l_xmlStreamSource := i64(p_xmlStreamSource)
@@ -196,7 +203,7 @@ _ = jret_N74462
 if (jexc != 0) {
     break
     }
-return jret_N74462
+return jr_fret(jret_N74462)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -204,15 +211,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XslHelper__m_translate_2__pOO__xStreamSource_Document(this: i64, p_xsltStreamSource: i64, p_xmlDocument: i64): i64 {
+    jr_fenter(0)
     mut l_xsltStreamSource := i64(p_xsltStreamSource)
     _ = l_xsltStreamSource
     mut l_xmlDocument := i64(p_xmlDocument)
@@ -228,7 +236,7 @@ _ = jret_N74683
 if (jexc != 0) {
     break
     }
-return jret_N74683
+return jr_fret(jret_N74683)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -236,15 +244,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XslHelper__m_translate_2__pOO__xStreamSource_StreamSource(this: i64, p_xsltStreamSource: i64, p_xmlStreamSource: i64): i64 {
+    jr_fenter(0)
     mut l_xsltStreamSource := i64(p_xsltStreamSource)
     _ = l_xsltStreamSource
     mut l_xmlStreamSource := i64(p_xmlStreamSource)
@@ -260,7 +269,7 @@ _ = jret_N74991
 if (jexc != 0) {
     break
     }
-return jret_N74991
+return jr_fret(jret_N74991)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -268,15 +277,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XslHelper__m_translate_3__pOOO__xURIResolver_StreamSource_StreamSource(this: i64, p_resolver: i64, p_xsltStreamSource: i64, p_xmlStreamSource: i64): i64 {
+    jr_fenter(0)
     mut l_resolver := i64(p_resolver)
     _ = l_resolver
     mut l_xsltStreamSource := i64(p_xsltStreamSource)
@@ -294,7 +304,7 @@ _ = jret_N75249
 if (jexc != 0) {
     break
     }
-return jret_N75249
+return jr_fret(jret_N75249)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -302,15 +312,16 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XslHelper__m_export_3__pOSO__xFile_String_Document(this: i64, p_outputFile: i64, p_xsltFilePath: i64, p_xmlDocument: i64): i64 {
+    jr_fenterP(0)
     mut l_outputFile := i64(p_outputFile)
     _ = l_outputFile
     mut l_xsltFilePath := i64(p_xsltFilePath)
@@ -334,13 +345,13 @@ _ = l_e
             jexc = 0
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass XslHelper_Processor extends Object
@@ -350,71 +361,71 @@ let mut XslHelper_Processor__sinit: i64 = i64(0)
 let mut XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY: i64 = i64(0)
 fn XslHelper_Processor__sget_QUIXSLT_FACTORY_PROPERTY(): i64 {
     XslHelper_Processor__clinit()
-    return XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY
+    return jr_rd(XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY)
 }
 fn XslHelper_Processor__sset_QUIXSLT_FACTORY_PROPERTY(v: i64): i64 {
     XslHelper_Processor__clinit()
-    XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = v
+    XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = jr_rcswap(v, XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY)
     return v
 }
 let mut XslHelper_Processor__sv_GAE: i64 = i64(0)
 fn XslHelper_Processor__sget_GAE(): i64 {
     XslHelper_Processor__clinit()
-    return XslHelper_Processor__sv_GAE
+    return jr_rd(XslHelper_Processor__sv_GAE)
 }
 fn XslHelper_Processor__sset_GAE(v: i64): i64 {
     XslHelper_Processor__clinit()
-    XslHelper_Processor__sv_GAE = v
+    XslHelper_Processor__sv_GAE = jr_rcswap(v, XslHelper_Processor__sv_GAE)
     return v
 }
 let mut XslHelper_Processor__sv_JAXP: i64 = i64(0)
 fn XslHelper_Processor__sget_JAXP(): i64 {
     XslHelper_Processor__clinit()
-    return XslHelper_Processor__sv_JAXP
+    return jr_rd(XslHelper_Processor__sv_JAXP)
 }
 fn XslHelper_Processor__sset_JAXP(v: i64): i64 {
     XslHelper_Processor__clinit()
-    XslHelper_Processor__sv_JAXP = v
+    XslHelper_Processor__sv_JAXP = jr_rcswap(v, XslHelper_Processor__sv_JAXP)
     return v
 }
 let mut XslHelper_Processor__sv_JDK_XSLTC: i64 = i64(0)
 fn XslHelper_Processor__sget_JDK_XSLTC(): i64 {
     XslHelper_Processor__clinit()
-    return XslHelper_Processor__sv_JDK_XSLTC
+    return jr_rd(XslHelper_Processor__sv_JDK_XSLTC)
 }
 fn XslHelper_Processor__sset_JDK_XSLTC(v: i64): i64 {
     XslHelper_Processor__clinit()
-    XslHelper_Processor__sv_JDK_XSLTC = v
+    XslHelper_Processor__sv_JDK_XSLTC = jr_rcswap(v, XslHelper_Processor__sv_JDK_XSLTC)
     return v
 }
 let mut XslHelper_Processor__sv_SAXON: i64 = i64(0)
 fn XslHelper_Processor__sget_SAXON(): i64 {
     XslHelper_Processor__clinit()
-    return XslHelper_Processor__sv_SAXON
+    return jr_rd(XslHelper_Processor__sv_SAXON)
 }
 fn XslHelper_Processor__sset_SAXON(v: i64): i64 {
     XslHelper_Processor__clinit()
-    XslHelper_Processor__sv_SAXON = v
+    XslHelper_Processor__sv_SAXON = jr_rcswap(v, XslHelper_Processor__sv_SAXON)
     return v
 }
 let mut XslHelper_Processor__sv_XALAN: i64 = i64(0)
 fn XslHelper_Processor__sget_XALAN(): i64 {
     XslHelper_Processor__clinit()
-    return XslHelper_Processor__sv_XALAN
+    return jr_rd(XslHelper_Processor__sv_XALAN)
 }
 fn XslHelper_Processor__sset_XALAN(v: i64): i64 {
     XslHelper_Processor__clinit()
-    XslHelper_Processor__sv_XALAN = v
+    XslHelper_Processor__sv_XALAN = jr_rcswap(v, XslHelper_Processor__sv_XALAN)
     return v
 }
 let mut XslHelper_Processor__sv_QUIXSLT: i64 = i64(0)
 fn XslHelper_Processor__sget_QUIXSLT(): i64 {
     XslHelper_Processor__clinit()
-    return XslHelper_Processor__sv_QUIXSLT
+    return jr_rd(XslHelper_Processor__sv_QUIXSLT)
 }
 fn XslHelper_Processor__sset_QUIXSLT(v: i64): i64 {
     XslHelper_Processor__clinit()
-    XslHelper_Processor__sv_QUIXSLT = v
+    XslHelper_Processor__sv_QUIXSLT = jr_rcswap(v, XslHelper_Processor__sv_QUIXSLT)
     return v
 }
 fn XslHelper_Processor__clinit(): i64 {
@@ -423,13 +434,13 @@ fn XslHelper_Processor__clinit(): i64 {
     }
     XslHelper_Processor__sinit = 1
     Object__clinit()
-    XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = jr_str("allbinary.xslt.quixslt.factory")
-    XslHelper_Processor__sv_GAE = XslHelper_Processor__s_named_2__hSS(jr_str("GAE"), jr_str("org.apache.xalan.processor.TransformerFactoryImpl"))
-    XslHelper_Processor__sv_JAXP = XslHelper_Processor__new_2(jr_str("JAXP"), /* Otherwise - expression - MethodReferenceExpr */)
-    XslHelper_Processor__sv_JDK_XSLTC = XslHelper_Processor__s_named_2__hSS(jr_str("JDK_XSLTC"), jr_str("com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl"))
-    XslHelper_Processor__sv_SAXON = XslHelper_Processor__s_named_2__hSS(jr_str("SAXON"), jr_str("net.sf.saxon.TransformerFactoryImpl"))
-    XslHelper_Processor__sv_XALAN = XslHelper_Processor__s_named_2__hSS(jr_str("XALAN"), jr_str("org.apache.xalan.xsltc.trax.TransformerFactoryImpl"))
-    XslHelper_Processor__sv_QUIXSLT = XslHelper_Processor__new_2(jr_str("QUIXSLT"), /* Otherwise - expression - MethodReferenceExpr */)
+    XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = jr_rcswap(jr_str("allbinary.xslt.quixslt.factory"), XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY)
+    XslHelper_Processor__sv_GAE = jr_rcswap(XslHelper_Processor__s_named_2__hSS(jr_str("GAE"), jr_str("org.apache.xalan.processor.TransformerFactoryImpl")), XslHelper_Processor__sv_GAE)
+    XslHelper_Processor__sv_JAXP = jr_rcswap(XslHelper_Processor__new_2(jr_str("JAXP"), /* Otherwise - expression - MethodReferenceExpr */), XslHelper_Processor__sv_JAXP)
+    XslHelper_Processor__sv_JDK_XSLTC = jr_rcswap(XslHelper_Processor__s_named_2__hSS(jr_str("JDK_XSLTC"), jr_str("com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")), XslHelper_Processor__sv_JDK_XSLTC)
+    XslHelper_Processor__sv_SAXON = jr_rcswap(XslHelper_Processor__s_named_2__hSS(jr_str("SAXON"), jr_str("net.sf.saxon.TransformerFactoryImpl")), XslHelper_Processor__sv_SAXON)
+    XslHelper_Processor__sv_XALAN = jr_rcswap(XslHelper_Processor__s_named_2__hSS(jr_str("XALAN"), jr_str("org.apache.xalan.xsltc.trax.TransformerFactoryImpl")), XslHelper_Processor__sv_XALAN)
+    XslHelper_Processor__sv_QUIXSLT = jr_rcswap(XslHelper_Processor__new_2(jr_str("QUIXSLT"), /* Otherwise - expression - MethodReferenceExpr */), XslHelper_Processor__sv_QUIXSLT)
     return 0
 }
 fn XslHelper_Processor__initFields(this: i64): i64 {
@@ -460,42 +471,47 @@ fn XslHelper_Processor__new_2(p_name: i64, p_factory: i64): i64 {
     return this
 }
 fn XslHelper_Processor__s_named_2__pSS(p_name: i64, p_factoryClass: i64): i64 {
+    jr_fenter(0)
     XslHelper_Processor__clinit()
     mut l_name := i64(p_name)
     _ = l_name
     mut l_factoryClass := i64(p_factoryClass)
     _ = l_factoryClass
-            return XslHelper_Processor__new_2(l_name, /* Otherwise - expression - LambdaExpr */)
+            return jr_fret(XslHelper_Processor__new_2(l_name, /* Otherwise - expression - LambdaExpr */))
 }
 fn XslHelper_Processor__s_loadFactory_1__pS(p_factoryClass: i64): i64 {
+    jr_fenter(0)
     XslHelper_Processor__clinit()
     mut l_factoryClass := i64(p_factoryClass)
     _ = l_factoryClass
-            return TransformerFactory__s_newInstance_2__hSU(l_factoryClass, jm_getContextClassLoader_0(Thread__s_currentThread_0()))
+            return jr_fret(TransformerFactory__s_newInstance_2__hSU(l_factoryClass, jm_getContextClassLoader_0(Thread__s_currentThread_0())))
 }
 fn XslHelper_Processor__s_newQuiXsltFactory_0(): i64 {
+    jr_fenter(0)
     XslHelper_Processor__clinit()
             mut l_factoryClass := i64(jm_trim_0(System__s_getProperty_2__hSS(XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY(0), jr_str(""))))
             _ = l_factoryClass
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jm_isEmpty_0(l_factoryClass)) {
-                jthrow(TransformerFactoryConfigurationError__new_1(jr_concat(jr_concat(jr_str("QuiXSLT requires a JAXP adapter on the classpath. Set "), XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY(0)), jr_str(" to its TransformerFactory class name."))))
+                jthrow(TransformerFactoryConfigurationError__new_1(jr_concatF(jr_concat(jr_str("QuiXSLT requires a JAXP adapter on the classpath. Set "), XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY(0)), jr_str(" to its TransformerFactory class name."), 1, 0)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return XslHelper_Processor__s_loadFactory_1__hS(l_factoryClass)
+            return jr_fret(XslHelper_Processor__s_loadFactory_1__hS(l_factoryClass))
 }
 fn XslHelper_Processor__m_newTransformerFactory_0(this: i64): i64 {
-            return jm_get_0(XslHelper_Processor__uget_factory(this))
+    jr_fenter(0)
+            return jr_fret(jm_get_0(XslHelper_Processor__uget_factory(this)))
 }
 fn XslHelper_Processor__m_toString_0(this: i64): i64 {
-            return XslHelper_Processor__uget_name(this)
+    jr_fenter(0)
+            return jr_fret(XslHelper_Processor__uget_name(this))
 }
 
 // jclass TemplatesCache extends Object
@@ -535,32 +551,33 @@ fn TemplatesCache__new_1(p_resolver: i64): i64 {
     return this
 }
 fn TemplatesCache__m_get_1__pO__xCallable(this: i64, p_stylesheet: i64): i64 {
+    jr_fenter(0)
     mut l_stylesheet := i64(p_stylesheet)
     _ = l_stylesheet
             mut l_selected := i64(jm_getProcessor_0(XslHelper__s_getInstance_0()))
             _ = l_selected
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jb(jt(jb(TemplatesCache__uget_templates(this) == 0)) || jt(jb(TemplatesCache__uget_processor(this) != l_selected)))) {
                 mut l_factory := i64(jm_newTransformerFactory_0(l_selected))
                 _ = l_factory
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_setURIResolver_1__hO(l_factory, TemplatesCache__uget_resolver(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 TemplatesCache__uset_templates(this, jm_newTemplates_1__hU(l_factory, jm_call_0(l_stylesheet)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 TemplatesCache__uset_processor(this, l_selected)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return TemplatesCache__uget_templates(this)
+            return jr_fret(TemplatesCache__uget_templates(this))
 }
 

@@ -19,11 +19,11 @@ let mut HtmlMetasData__sinit: i64 = i64(0)
 let mut HtmlMetasData__sv_instance: i64 = i64(0)
 fn HtmlMetasData__sget_instance(): i64 {
     HtmlMetasData__clinit()
-    return HtmlMetasData__sv_instance
+    return jr_rd(HtmlMetasData__sv_instance)
 }
 fn HtmlMetasData__sset_instance(v: i64): i64 {
     HtmlMetasData__clinit()
-    HtmlMetasData__sv_instance = v
+    HtmlMetasData__sv_instance = jr_rcswap(v, HtmlMetasData__sv_instance)
     return v
 }
 fn HtmlMetasData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn HtmlMetasData__clinit(): i64 {
     }
     HtmlMetasData__sinit = 1
     Object__clinit()
-    HtmlMetasData__sv_instance = HtmlMetasData__new_0()
+    HtmlMetasData__sv_instance = jr_rcswap(HtmlMetasData__new_0(), HtmlMetasData__sv_instance)
     return 0
 }
 fn HtmlMetasData__initFields(this: i64): i64 {
@@ -61,7 +61,8 @@ fn HtmlMetasData__new_0(): i64 {
     return this
 }
 fn HtmlMetasData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     HtmlMetasData__clinit()
-        return HtmlMetasData__sget_instance()
+        return jr_fret(HtmlMetasData__sget_instance())
 }
 

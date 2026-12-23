@@ -45,13 +45,14 @@ fn ProductListingFactory__new_0(): i64 {
     return this
 }
 fn ProductListingFactory__s_getInstance_1__pO(p_searchRequest: i64): i64 {
+    jr_fenter(0)
     ProductListingFactory__clinit()
     mut l_searchRequest := i64(p_searchRequest)
     _ = l_searchRequest
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for {
             mut jret_N70560 := i64(ProductListing__new_1(l_searchRequest))
@@ -59,7 +60,7 @@ _ = jret_N70560
 if (jexc != 0) {
     break
     }
-return jret_N70560
+return jr_fret(jret_N70560)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -69,21 +70,21 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("ProductListingFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

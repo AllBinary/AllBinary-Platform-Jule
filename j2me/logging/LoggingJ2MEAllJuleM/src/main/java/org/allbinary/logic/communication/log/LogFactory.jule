@@ -44,20 +44,22 @@ fn LogFactory__new_0(): i64 {
     return this
 }
 fn LogFactory__s_getInstanceD_0(): i64 {
+    jr_fenter(0)
     LogFactory__clinit()
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nullUtil := i64(NullUtil__s_getInstance_0())
         _ = l_nullUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Log__new_4(jgetf_EMPTY_STRING(l_stringUtil), jgetf_NULL_OBJECT(l_nullUtil), jgetf_EMPTY_STRING(l_stringUtil), jgetf_NULL_OBJECT(l_nullUtil))
+        return jr_fret(Log__new_4(jgetf_EMPTY_STRING(l_stringUtil), jgetf_NULL_OBJECT(l_nullUtil), jgetf_EMPTY_STRING(l_stringUtil), jgetf_NULL_OBJECT(l_nullUtil)))
 }
 fn LogFactory__s_getInstanceNoF_3__pSOO(p_specialMessage: i64, p_anyType: i64, p_exception: i64): i64 {
+    jr_fenter(0)
     LogFactory__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -65,9 +67,10 @@ fn LogFactory__s_getInstanceNoF_3__pSOO(p_specialMessage: i64, p_anyType: i64, p
     _ = l_anyType
     mut l_exception := i64(p_exception)
     _ = l_exception
-        return Log__new_4(l_specialMessage, l_anyType, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_exception)
+        return jr_fret(Log__new_4(l_specialMessage, l_anyType, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_exception))
 }
 fn LogFactory__s_getInstance_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenter(0)
     LogFactory__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -77,9 +80,10 @@ fn LogFactory__s_getInstance_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_f
     _ = l_functionName
     mut l_exception := i64(p_exception)
     _ = l_exception
-        return Log__new_4(l_specialMessage, l_anyType, l_functionName, l_exception)
+        return jr_fret(Log__new_4(l_specialMessage, l_anyType, l_functionName, l_exception))
 }
 fn LogFactory__s_getInstanceF_3__pSOS(p_specialMessage: i64, p_anyType: i64, p_functionName: i64): i64 {
+    jr_fenter(0)
     LogFactory__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -90,8 +94,8 @@ fn LogFactory__s_getInstanceF_3__pSOS(p_specialMessage: i64, p_anyType: i64, p_f
         mut l_nullUtil := i64(NullUtil__s_getInstance_0())
         _ = l_nullUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Log__new_4(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(l_nullUtil))
+        return jr_fret(Log__new_4(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(l_nullUtil)))
 }
 

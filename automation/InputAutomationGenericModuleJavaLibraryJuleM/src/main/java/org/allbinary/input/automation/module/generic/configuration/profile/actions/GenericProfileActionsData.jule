@@ -18,11 +18,11 @@ let mut GenericProfileActionsData__sinit: i64 = i64(0)
 let mut GenericProfileActionsData__sv_NAME: i64 = i64(0)
 fn GenericProfileActionsData__sget_NAME(): i64 {
     GenericProfileActionsData__clinit()
-    return GenericProfileActionsData__sv_NAME
+    return jr_rd(GenericProfileActionsData__sv_NAME)
 }
 fn GenericProfileActionsData__sset_NAME(v: i64): i64 {
     GenericProfileActionsData__clinit()
-    GenericProfileActionsData__sv_NAME = v
+    GenericProfileActionsData__sv_NAME = jr_rcswap(v, GenericProfileActionsData__sv_NAME)
     return v
 }
 fn GenericProfileActionsData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GenericProfileActionsData__clinit(): i64 {
     }
     GenericProfileActionsData__sinit = 1
     Object__clinit()
-    GenericProfileActionsData__sv_NAME = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTIONS_NAME")
+    GenericProfileActionsData__sv_NAME = jr_rcswap(jr_str("GENERIC_CONFIGURATION_PROFILE_ACTIONS_NAME"), GenericProfileActionsData__sv_NAME)
     return 0
 }
 fn GenericProfileActionsData__initFields(this: i64): i64 {

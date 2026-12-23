@@ -19,11 +19,11 @@ let mut PlayerTypesFactory__sinit: i64 = i64(0)
 let mut PlayerTypesFactory__sv_SINGLETON: i64 = i64(0)
 fn PlayerTypesFactory__sget_SINGLETON(): i64 {
     PlayerTypesFactory__clinit()
-    return PlayerTypesFactory__sv_SINGLETON
+    return jr_rd(PlayerTypesFactory__sv_SINGLETON)
 }
 fn PlayerTypesFactory__sset_SINGLETON(v: i64): i64 {
     PlayerTypesFactory__clinit()
-    PlayerTypesFactory__sv_SINGLETON = v
+    PlayerTypesFactory__sv_SINGLETON = jr_rcswap(v, PlayerTypesFactory__sv_SINGLETON)
     return v
 }
 fn PlayerTypesFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn PlayerTypesFactory__clinit(): i64 {
     }
     PlayerTypesFactory__sinit = 1
     Object__clinit()
-    PlayerTypesFactory__sv_SINGLETON = PlayerTypesFactory__new_0()
+    PlayerTypesFactory__sv_SINGLETON = jr_rcswap(PlayerTypesFactory__new_0(), PlayerTypesFactory__sv_SINGLETON)
     return 0
 }
 fn PlayerTypesFactory__initFields(this: i64): i64 {
@@ -68,7 +68,8 @@ fn PlayerTypesFactory__new_0(): i64 {
     return this
 }
 fn PlayerTypesFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     PlayerTypesFactory__clinit()
-        return PlayerTypesFactory__sget_SINGLETON()
+        return jr_fret(PlayerTypesFactory__sget_SINGLETON())
 }
 

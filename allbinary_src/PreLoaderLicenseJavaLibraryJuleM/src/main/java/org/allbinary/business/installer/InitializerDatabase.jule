@@ -206,6 +206,7 @@ fn InitializerDatabase__new_b_2(p_abeClientInformation: i64, p_initHashMap: i64)
     return this
 }
 fn InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap(this: i64, p_abeClientInformation: i64, p_hashMap: i64): i64 {
+    jr_fenterP(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_hashMap := i64(p_hashMap)
@@ -290,15 +291,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jr_str("Unable to get form data"), this, jr_str("getFormData()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_isJdbcDriverValid_1__pS(this: i64, p_jdbcDriverClassPathString: i64): i64 {
+    jr_fenterP(0)
     mut l_jdbcDriverClassPathString := i64(p_jdbcDriverClassPathString)
     _ = l_jdbcDriverClassPathString
         for {
@@ -306,7 +308,7 @@ fn InitializerDatabase__m_isJdbcDriverValid_1__pS(this: i64, p_jdbcDriverClassPa
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -316,131 +318,135 @@ _ = l_e
                 mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
                 _ = l_commonStrings
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_IS_VALID(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_isValid_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_isValid := i64(1)
         _ = l_isValid
         if jr_test(jnot(jm_isJdbcDriverValid_1__hS(this, InitializerDatabase__uget_adminJdbcDriver(this)))) {
             l_isValid = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
         _ = l_stringValidationUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, InitializerDatabase__uget_adminDbUserName(this), InitializerDatabase__sget_MIN(), InitializerDatabase__sget_MAX()))) {
             l_isValid = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, InitializerDatabase__uget_adminDbPassword(this), InitializerDatabase__sget_MINPASSWORD(), InitializerDatabase__sget_MAX()))) {
             l_isValid = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return l_isValid
+        return jr_fretP(l_isValid)
 }
 fn InitializerDatabase__m_getJdbcDriverValidationInfo_1__pS(this: i64, p_jdbcDriver: i64): i64 {
+    jr_fenter(1)
     mut l_jdbcDriver := i64(p_jdbcDriver)
     _ = l_jdbcDriver
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("The JDBC driver ("))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_jdbcDriver)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(") you have provided is not valid.<br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn InitializerDatabase__m_getInvalidInfo_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_isValid := i64(1)
         _ = l_isValid
         mut l_isJdbcDriversValid := i64(1)
         _ = l_isJdbcDriversValid
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isJdbcDriverValid_1__hS(this, InitializerDatabase__uget_adminJdbcDriver(this)))) {
             l_isJdbcDriversValid = 0
             jm_append_1__hS(l_stringBuffer, jm_getJdbcDriverValidationInfo_1__hS(this, jm_getAdminJdbcDriver_0(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_stringValidationUtil := i64(StringValidationUtil__s_getInstance_0())
         _ = l_stringValidationUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, InitializerDatabase__uget_adminDbUserName(this), InitializerDatabase__sget_MIN(), InitializerDatabase__sget_MAX()))) {
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Admin username should be < "), jr_strOfLong(InitializerDatabase__sget_MAX())), jr_str(" and > ")), jr_strOfLong(InitializerDatabase__sget_MIN())), jr_str(" characters in length.<br />")))
+            jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_str("Admin username should be < "), jr_strOfLong(InitializerDatabase__sget_MAX()), 0, 1), jr_str(" and > "), 1, 0), jr_strOfLong(InitializerDatabase__sget_MIN()), 1, 1), jr_str(" characters in length.<br />"), 1, 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, InitializerDatabase__uget_adminDbPassword(this), InitializerDatabase__sget_MINPASSWORD(), InitializerDatabase__sget_MAX()))) {
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Admin password should be < "), jr_strOfLong(InitializerDatabase__sget_MAX())), jr_str(" and > ")), jr_strOfLong(InitializerDatabase__sget_MINPASSWORD())), jr_str(" characters in length.<br />")))
+            jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_str("Admin password should be < "), jr_strOfLong(InitializerDatabase__sget_MAX()), 0, 1), jr_str(" and > "), 1, 0), jr_strOfLong(InitializerDatabase__sget_MINPASSWORD()), 1, 1), jr_str(" characters in length.<br />"), 1, 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(l_isJdbcDriversValid)) {
             jm_append_1__hS(l_stringBuffer, jm_getJdbcDriverSolutionInfo_0(InitializerData__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn InitializerDatabase__m_createUsers_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_addUsers_0(InitializerDatabase__uget_initDb(this))
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -448,22 +454,23 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jr_str("Unable to Create Users"), this, jr_str("createUsers()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_createDatabases_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_addDatabases_0(InitializerDatabase__uget_initDb(this))
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -471,22 +478,23 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jr_str("Unable to Create Databases"), this, jr_str("createDatabases()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_createTables_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_addTables_0(InitializerDatabase__uget_initDb(this))
             if (jexc != 0) {
     break
     }
-            return 1
+            return jr_fretP(1)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -494,67 +502,79 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jr_str("Unable to Create Tables"), this, jr_str("createTables()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_getAdminDbUserName_0(this: i64): i64 {
-        return InitializerDatabase__uget_adminDbUserName(this)
+    jr_fenter(0)
+        return jr_fret(InitializerDatabase__uget_adminDbUserName(this))
 }
 fn InitializerDatabase__m_setAdminDbUserName_1__pS(this: i64, p_adminDbUserName: i64): i64 {
+    jr_fenterP(0)
     mut l_adminDbUserName := i64(p_adminDbUserName)
     _ = l_adminDbUserName
         InitializerDatabase__uset_adminDbUserName(this, l_adminDbUserName)
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_getAdminDbPassword_0(this: i64): i64 {
-        return InitializerDatabase__uget_adminDbPassword(this)
+    jr_fenter(0)
+        return jr_fret(InitializerDatabase__uget_adminDbPassword(this))
 }
 fn InitializerDatabase__m_setAdminDbPassword_1__pS(this: i64, p_adminDbPassword: i64): i64 {
+    jr_fenterP(0)
     mut l_adminDbPassword := i64(p_adminDbPassword)
     _ = l_adminDbPassword
         InitializerDatabase__uset_adminDbPassword(this, l_adminDbPassword)
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_getAdminJdbcDriver_0(this: i64): i64 {
-        return InitializerDatabase__uget_adminJdbcDriver(this)
+    jr_fenter(0)
+        return jr_fret(InitializerDatabase__uget_adminJdbcDriver(this))
 }
 fn InitializerDatabase__m_setAdminJdbcDriver_1__pS(this: i64, p_adminJdbcDriver: i64): i64 {
+    jr_fenterP(0)
     mut l_adminJdbcDriver := i64(p_adminJdbcDriver)
     _ = l_adminJdbcDriver
         InitializerDatabase__uset_adminJdbcDriver(this, l_adminJdbcDriver)
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_getAdminSchema_0(this: i64): i64 {
-        return InitializerDatabase__uget_adminSchema(this)
+    jr_fenter(0)
+        return jr_fret(InitializerDatabase__uget_adminSchema(this))
 }
 fn InitializerDatabase__m_setAdminSchema_1__pS(this: i64, p_adminSchema: i64): i64 {
+    jr_fenterP(0)
     mut l_adminSchema := i64(p_adminSchema)
     _ = l_adminSchema
         InitializerDatabase__uset_adminSchema(this, l_adminSchema)
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_getAdminServer_0(this: i64): i64 {
-        return InitializerDatabase__uget_adminServer(this)
+    jr_fenter(0)
+        return jr_fret(InitializerDatabase__uget_adminServer(this))
 }
 fn InitializerDatabase__m_setAdminServer_1__pS(this: i64, p_adminServer: i64): i64 {
+    jr_fenterP(0)
     mut l_adminServer := i64(p_adminServer)
     _ = l_adminServer
         InitializerDatabase__uset_adminServer(this, l_adminServer)
-    return 0
+    return jr_fretP(0)
 }
 fn InitializerDatabase__m_getAdminPort_0(this: i64): i64 {
-        return InitializerDatabase__uget_adminPort(this)
+    jr_fenter(0)
+        return jr_fret(InitializerDatabase__uget_adminPort(this))
 }
 fn InitializerDatabase__m_setAdminPort_1__pS(this: i64, p_adminPort: i64): i64 {
+    jr_fenterP(0)
     mut l_adminPort := i64(p_adminPort)
     _ = l_adminPort
         InitializerDatabase__uset_adminPort(this, l_adminPort)
-    return 0
+    return jr_fretP(0)
 }
 

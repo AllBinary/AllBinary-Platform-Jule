@@ -19,21 +19,21 @@ let mut NullAnimationFactory__sinit: i64 = i64(0)
 let mut NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY: i64 = i64(0)
 fn NullAnimationFactory__sget_NULL_NOT_FOR_USE_ANIMATION_FACTORY(): i64 {
     NullAnimationFactory__clinit()
-    return NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY
+    return jr_rd(NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY)
 }
 fn NullAnimationFactory__sset_NULL_NOT_FOR_USE_ANIMATION_FACTORY(v: i64): i64 {
     NullAnimationFactory__clinit()
-    NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY = v
+    NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY = jr_rcswap(v, NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY)
     return v
 }
 let mut NullAnimationFactory__sv_NULL_ANIMATION_FACTORY: i64 = i64(0)
 fn NullAnimationFactory__sget_NULL_ANIMATION_FACTORY(): i64 {
     NullAnimationFactory__clinit()
-    return NullAnimationFactory__sv_NULL_ANIMATION_FACTORY
+    return jr_rd(NullAnimationFactory__sv_NULL_ANIMATION_FACTORY)
 }
 fn NullAnimationFactory__sset_NULL_ANIMATION_FACTORY(v: i64): i64 {
     NullAnimationFactory__clinit()
-    NullAnimationFactory__sv_NULL_ANIMATION_FACTORY = v
+    NullAnimationFactory__sv_NULL_ANIMATION_FACTORY = jr_rcswap(v, NullAnimationFactory__sv_NULL_ANIMATION_FACTORY)
     return v
 }
 fn NullAnimationFactory__clinit(): i64 {
@@ -42,8 +42,8 @@ fn NullAnimationFactory__clinit(): i64 {
     }
     NullAnimationFactory__sinit = 1
     Object__clinit()
-    NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY = NullAnimationFactory__new_0()
-    NullAnimationFactory__sv_NULL_ANIMATION_FACTORY = NullAnimationFactory__new_0()
+    NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY = jr_rcswap(NullAnimationFactory__new_0(), NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY)
+    NullAnimationFactory__sv_NULL_ANIMATION_FACTORY = jr_rcswap(NullAnimationFactory__new_0(), NullAnimationFactory__sv_NULL_ANIMATION_FACTORY)
     return 0
 }
 fn NullAnimationFactory__initFields(this: i64): i64 {
@@ -76,23 +76,27 @@ fn NullAnimationFactory__new_0(): i64 {
     return this
 }
 fn NullAnimationFactory__s_getFactoryInstance_0(): i64 {
+    jr_fenter(0)
     NullAnimationFactory__clinit()
-        return NullAnimationFactory__sget_NULL_ANIMATION_FACTORY()
+        return jr_fret(NullAnimationFactory__sget_NULL_ANIMATION_FACTORY())
 }
 fn NullAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
-        return NullAnimationFactory__uget_NULL_ANIMATION(this)
+        return jr_fret(NullAnimationFactory__uget_NULL_ANIMATION(this))
 }
 fn NullAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation(this: i64, p_animationInterface: i64): i64 {
+    jr_fenter(0)
     mut l_animationInterface := i64(p_animationInterface)
     _ = l_animationInterface
-        return NullAnimationFactory__uget_NULL_ANIMATION(this)
+        return jr_fret(NullAnimationFactory__uget_NULL_ANIMATION(this))
 }
 fn NullAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass NullAnimationFactory_1 extends Animation
@@ -119,12 +123,13 @@ fn NullAnimationFactory_1__new_1(p_jouter: i64): i64 {
     return this
 }
 fn NullAnimationFactory_1__m_paintXY_3__pOII__xGraphics_int_int(this: i64, p_graphics: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_x := i64(p_x)
     _ = l_x
     mut l_y := i64(p_y)
     _ = l_y
-    return 0
+    return jr_fretP(0)
 }
 

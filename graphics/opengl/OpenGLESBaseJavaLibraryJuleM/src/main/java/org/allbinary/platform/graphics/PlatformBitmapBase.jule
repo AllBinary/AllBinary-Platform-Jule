@@ -15,15 +15,16 @@
 
 // jclass PlatformBitmapBase extends Object
 // jfield PlatformBitmapBase alpha basicColor
+// jprim PlatformBitmapBase alpha
 let mut PlatformBitmapBase__sinit: i64 = i64(0)
 let mut PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE: i64 = i64(0)
 fn PlatformBitmapBase__sget_NULL_PLATFORM_BITMAP_BASE(): i64 {
     PlatformBitmapBase__clinit()
-    return PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE
+    return jr_rd(PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE)
 }
 fn PlatformBitmapBase__sset_NULL_PLATFORM_BITMAP_BASE(v: i64): i64 {
     PlatformBitmapBase__clinit()
-    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = v
+    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = jr_rcswap(v, PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE)
     return v
 }
 fn PlatformBitmapBase__clinit(): i64 {
@@ -32,7 +33,7 @@ fn PlatformBitmapBase__clinit(): i64 {
     }
     PlatformBitmapBase__sinit = 1
     Object__clinit()
-    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = PlatformBitmapBase__new_0()
+    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = jr_rcswap(PlatformBitmapBase__new_0(), PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE)
     return 0
 }
 fn PlatformBitmapBase__initFields(this: i64): i64 {
@@ -64,12 +65,15 @@ fn PlatformBitmapBase__new_0(): i64 {
     return this
 }
 fn PlatformBitmapBase__m_getWidth_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn PlatformBitmapBase__m_getHeight_0(this: i64): i64 {
-        return 0
+    jr_fenterP(0)
+        return jr_fretP(0)
 }
 fn PlatformBitmapBase__m_getImage_0(this: i64): i64 {
-        return NullImage__sget_NULL_IMAGE()
+    jr_fenter(0)
+        return jr_fret(NullImage__sget_NULL_IMAGE())
 }
 

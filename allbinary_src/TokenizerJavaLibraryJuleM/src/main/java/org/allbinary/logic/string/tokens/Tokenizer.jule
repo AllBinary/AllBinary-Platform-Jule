@@ -62,31 +62,34 @@ fn Tokenizer__new_1(p_sep: i64): i64 {
     return this
 }
 fn Tokenizer__m_setSep_1__pS(this: i64, p_sep: i64): i64 {
+    jr_fenterP(0)
     mut l_sep := i64(p_sep)
     _ = l_sep
         Tokenizer__uset_sep(this, l_sep)
-    return 0
+    return jr_fretP(0)
 }
 fn Tokenizer__m_setEndSep_1__pS(this: i64, p_endSep: i64): i64 {
+    jr_fenterP(0)
     mut l_endSep := i64(p_endSep)
     _ = l_endSep
         Tokenizer__uset_endSep(this, l_endSep)
-    return 0
+    return jr_fretP(0)
 }
 fn Tokenizer__m_getInsideSep_1__pS(this: i64, p_string: i64): i64 {
+    jr_fenter(0)
     mut l_string := i64(p_string)
     _ = l_string
         mut l_tokenList := i64(BasicArrayListD__new_0())
         _ = l_tokenList
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_index := i64(0)
         _ = l_index
         mut l_size := i64(jm_length_0(l_string))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jr_test(jb(l_index < l_size)) {
             l_index = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this), l_index)
@@ -115,11 +118,12 @@ fn Tokenizer__m_getInsideSep_1__pS(this: i64, p_string: i64): i64 {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_tokenList
+        return jr_fret(l_tokenList)
 }
 fn Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList(this: i64, p_string: i64, p_tokenVector: i64): i64 {
+    jr_fenter(0)
     mut l_string := i64(p_string)
     _ = l_string
     mut l_tokenVector := i64(p_tokenVector)
@@ -151,29 +155,30 @@ fn Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList(this: i64, p_
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_tokenVector
+        return jr_fret(l_tokenVector)
 }
 fn Tokenizer__m_getTokens_1__pO__xBasicArrayList(this: i64, p_stringVector: i64): i64 {
+    jr_fenter(0)
     mut l_stringVector := i64(p_stringVector)
     _ = l_stringVector
         mut l_tokenHashtable := i64(jm_createHashtable_0(StdUtil__s_getInstance_0()))
         _ = l_tokenHashtable
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_string := i64(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         _ = l_string
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_end := i64(0)
         _ = l_end
         mut l_size := i64(jm_size_0(l_stringVector))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -205,8 +210,8 @@ _ = jfirst_N71660
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_tokenHashtable
+        return jr_fret(l_tokenHashtable)
 }
 

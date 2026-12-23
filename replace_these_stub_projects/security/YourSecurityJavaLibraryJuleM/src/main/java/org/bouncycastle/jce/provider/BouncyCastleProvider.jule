@@ -6,21 +6,21 @@ let mut BouncyCastleProvider__sinit: i64 = i64(0)
 let mut BouncyCastleProvider__sv_info: i64 = i64(0)
 fn BouncyCastleProvider__sget_info(): i64 {
     BouncyCastleProvider__clinit()
-    return BouncyCastleProvider__sv_info
+    return jr_rd(BouncyCastleProvider__sv_info)
 }
 fn BouncyCastleProvider__sset_info(v: i64): i64 {
     BouncyCastleProvider__clinit()
-    BouncyCastleProvider__sv_info = v
+    BouncyCastleProvider__sv_info = jr_rcswap(v, BouncyCastleProvider__sv_info)
     return v
 }
 let mut BouncyCastleProvider__sv_PROVIDER_NAME: i64 = i64(0)
 fn BouncyCastleProvider__sget_PROVIDER_NAME(): i64 {
     BouncyCastleProvider__clinit()
-    return BouncyCastleProvider__sv_PROVIDER_NAME
+    return jr_rd(BouncyCastleProvider__sv_PROVIDER_NAME)
 }
 fn BouncyCastleProvider__sset_PROVIDER_NAME(v: i64): i64 {
     BouncyCastleProvider__clinit()
-    BouncyCastleProvider__sv_PROVIDER_NAME = v
+    BouncyCastleProvider__sv_PROVIDER_NAME = jr_rcswap(v, BouncyCastleProvider__sv_PROVIDER_NAME)
     return v
 }
 fn BouncyCastleProvider__clinit(): i64 {
@@ -29,8 +29,8 @@ fn BouncyCastleProvider__clinit(): i64 {
     }
     BouncyCastleProvider__sinit = 1
     Provider__clinit()
-    BouncyCastleProvider__sv_info = jr_str("BouncyCastle Security Provider v1.41")
-    BouncyCastleProvider__sv_PROVIDER_NAME = jr_str("BC")
+    BouncyCastleProvider__sv_info = jr_rcswap(jr_str("BouncyCastle Security Provider v1.41"), BouncyCastleProvider__sv_info)
+    BouncyCastleProvider__sv_PROVIDER_NAME = jr_rcswap(jr_str("BC"), BouncyCastleProvider__sv_PROVIDER_NAME)
     return 0
 }
 fn BouncyCastleProvider__initFields(this: i64): i64 {
@@ -55,10 +55,11 @@ fn BouncyCastleProvider__new_0(): i64 {
     return this
 }
 fn BouncyCastleProvider__m_setParameter_2__pSO__xString_Any(this: i64, p_parameterName: i64, p_parameter: i64): i64 {
+    jr_fenterP(0)
     mut l_parameterName := i64(p_parameterName)
     _ = l_parameterName
     mut l_parameter := i64(p_parameter)
     _ = l_parameter
-    return 0
+    return jr_fretP(0)
 }
 

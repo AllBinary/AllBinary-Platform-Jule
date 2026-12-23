@@ -18,11 +18,11 @@ let mut AlphaBaseProcessor__sinit: i64 = i64(0)
 let mut AlphaBaseProcessor__sv_instance: i64 = i64(0)
 fn AlphaBaseProcessor__sget_instance(): i64 {
     AlphaBaseProcessor__clinit()
-    return AlphaBaseProcessor__sv_instance
+    return jr_rd(AlphaBaseProcessor__sv_instance)
 }
 fn AlphaBaseProcessor__sset_instance(v: i64): i64 {
     AlphaBaseProcessor__clinit()
-    AlphaBaseProcessor__sv_instance = v
+    AlphaBaseProcessor__sv_instance = jr_rcswap(v, AlphaBaseProcessor__sv_instance)
     return v
 }
 fn AlphaBaseProcessor__clinit(): i64 {
@@ -31,7 +31,7 @@ fn AlphaBaseProcessor__clinit(): i64 {
     }
     AlphaBaseProcessor__sinit = 1
     Object__clinit()
-    AlphaBaseProcessor__sv_instance = AlphaBaseProcessor__new_0()
+    AlphaBaseProcessor__sv_instance = jr_rcswap(AlphaBaseProcessor__new_0(), AlphaBaseProcessor__sv_instance)
     return 0
 }
 fn AlphaBaseProcessor__initFields(this: i64): i64 {
@@ -55,10 +55,12 @@ fn AlphaBaseProcessor__new_0(): i64 {
     return this
 }
 fn AlphaBaseProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     AlphaBaseProcessor__clinit()
-        return AlphaBaseProcessor__sget_instance()
+        return jr_fret(AlphaBaseProcessor__sget_instance())
 }
 fn AlphaBaseProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int(this: i64, p_imageModifierUtil: i64, p_originalImage: i64, p_imageToShow: i64, p_alpha: i64): i64 {
+    jr_fenterP(0)
     mut l_imageModifierUtil := i64(p_imageModifierUtil)
     _ = l_imageModifierUtil
     mut l_originalImage := i64(p_originalImage)
@@ -67,6 +69,6 @@ fn AlphaBaseProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int(t
     _ = l_imageToShow
     mut l_alpha := i64(p_alpha)
     _ = l_alpha
-    return 0
+    return jr_fretP(0)
 }
 

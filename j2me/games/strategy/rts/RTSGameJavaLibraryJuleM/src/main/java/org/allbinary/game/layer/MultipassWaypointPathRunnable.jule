@@ -15,6 +15,7 @@
 
 // jclass MultipassWaypointPathRunnable extends WaypointPathRunnableBase
 // jfield MultipassWaypointPathRunnable logUtil basicArrayListUtil multipassState done list pathFindingInfo FIRST_RUNNABLE SECOND_RUNNABLE END_RUNNABLE ALREADY_ENDED_RUNNABLE currentPassRunnable
+// jprim MultipassWaypointPathRunnable done
 let mut MultipassWaypointPathRunnable__sinit: i64 = i64(0)
 fn MultipassWaypointPathRunnable__clinit(): i64 {
     if (MultipassWaypointPathRunnable__sinit != 0) {
@@ -90,26 +91,28 @@ fn MultipassWaypointPathRunnable__new_0(): i64 {
     return this
 }
 fn MultipassWaypointPathRunnable__m_setRunning_1__pZ(this: i64, p_isRunning: i64): i64 {
+    jr_fenterP(0)
     mut l_isRunning := i64(p_isRunning)
     _ = l_isRunning
         MultipassWaypointPathRunnable__uset_runningP(this, l_isRunning)
         if jr_test(MultipassWaypointPathRunnable__uget_runningP(this)) {
             jm_reset_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             MultipassWaypointPathRunnable__uset_done(this, 0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultipassWaypointPathRunnable__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_logUtil := i64(LogUtil__s_getInstance_0())
         _ = l_logUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             jm_run_0(MultipassWaypointPathRunnable__uget_currentPassRunnable(this))
@@ -125,54 +128,59 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setRunning_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultipassWaypointPathRunnable__m_reset2_0(this: i64): i64 {
+    jr_fenterP(0)
         jsetf_step(MultipassWaypointPathRunnable__uget_multipassState(this), 0)
         jsetf_iteration(MultipassWaypointPathRunnable__uget_multipassState(this), 0)
         jsetf_iteration2(MultipassWaypointPathRunnable__uget_multipassState(this), 0)
         MultipassWaypointPathRunnable__uset_pathFindingInfo(this, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultipassWaypointPathRunnable__m_finish_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_reset2_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MultipassWaypointPathRunnable__uset_currentPassRunnable(this, MultipassWaypointPathRunnable__uget_ALREADY_ENDED_RUNNABLE(this))
         MultipassWaypointPathRunnable__uset_done(this, 1)
-    return 0
+    return jr_fretP(0)
 }
 fn MultipassWaypointPathRunnable__m_isDone_0(this: i64): i64 {
-        return MultipassWaypointPathRunnable__uget_done(this)
+    jr_fenterP(0)
+        return jr_fretP(MultipassWaypointPathRunnable__uget_done(this))
 }
 fn MultipassWaypointPathRunnable__m_reset_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_reset2_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         MultipassWaypointPathRunnable__uset_currentPassRunnable(this, MultipassWaypointPathRunnable__uget_FIRST_RUNNABLE(this))
         MultipassWaypointPathRunnable__uset_done(this, 0)
-    return 0
+    return jr_fretP(0)
 }
 fn MultipassWaypointPathRunnable__m_processFirstRunnable_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             jm_start_1__hU(jm_getWaypointRunnableLogHelper_0(MultipassWaypointPathRunnable__uget_pathFindingLayer(this)), MultipassWaypointPathRunnable__uget_pathFindingLayer(this))
             if (jexc != 0) {
@@ -223,27 +231,28 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(MultipassWaypointPathRunnable__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setRunning_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_finish_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultipassWaypointPathRunnable__m_processSecondRunnable_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             mut l_geographicMapCellPosition := i64(jm_getCurrentGeographicMapCellPosition_0(MultipassWaypointPathRunnable__uget_pathFindingLayer(this)))
             _ = l_geographicMapCellPosition
@@ -274,27 +283,28 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(MultipassWaypointPathRunnable__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setRunning_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_finish_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn MultipassWaypointPathRunnable__m_processEndRunnable_0(this: i64): i64 {
+    jr_fenterP(0)
         for {
             mut l_waypointBehavior := i64(jm_getWaypointBehavior_0(MultipassWaypointPathRunnable__uget_pathFindingLayer(this)))
             _ = l_waypointBehavior
@@ -318,25 +328,25 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_4__hSOSU(MultipassWaypointPathRunnable__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_setRunning_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_finish_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass FirstRunnable extends ARunnable
@@ -377,11 +387,12 @@ fn FirstRunnable__new_2(p_jouter: i64, p_multipassWaypointPathRunnable: i64): i6
     return this
 }
 fn FirstRunnable__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
             jm_processFirstRunnable_0(FirstRunnable__uget_multipassWaypointPathRunnable(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass SecondRunnable extends ARunnable
@@ -422,11 +433,12 @@ fn SecondRunnable__new_2(p_jouter: i64, p_multipassWaypointPathRunnable: i64): i
     return this
 }
 fn SecondRunnable__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
             jm_processSecondRunnable_0(SecondRunnable__uget_multipassWaypointPathRunnable(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass EndRunnable extends ARunnable
@@ -467,11 +479,12 @@ fn EndRunnable__new_2(p_jouter: i64, p_multipassWaypointPathRunnable: i64): i64 
     return this
 }
 fn EndRunnable__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
             jm_processEndRunnable_0(EndRunnable__uget_multipassWaypointPathRunnable(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
 // jclass MultipassWaypointPathRunnable_1 extends ARunnable
@@ -498,10 +511,11 @@ fn MultipassWaypointPathRunnable_1__new_1(p_jouter: i64): i64 {
     return this
 }
 fn MultipassWaypointPathRunnable_1__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

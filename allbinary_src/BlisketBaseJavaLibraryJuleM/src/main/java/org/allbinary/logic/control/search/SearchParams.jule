@@ -82,11 +82,11 @@ fn SearchParams__init_1(this: i64, p_request: i64): i64 {
     break
     }
             l_index = ji(l_index + 1)
-            l_columnName = jm_getParameter_1__hS(l_request, jr_concat(jr_concat(jr_concat(SearchData__sget_COLUMNNAME(), jr_str("[")), jr_strOfLong(l_index)), jr_str("]")))
+            l_columnName = jm_getParameter_1__hS(l_request, jr_concatF(jr_concatF(jr_concat(SearchData__sget_COLUMNNAME(), jr_str("[")), jr_strOfLong(l_index), 1, 1), jr_str("]"), 1, 0))
             if (jexc != 0) {
     break
     }
-            l_columnValue = jm_getParameter_1__hS(l_request, jr_concat(jr_concat(jr_concat(SearchData__sget_COLUMNVALUE(), jr_str("[")), jr_strOfLong(l_index)), jr_str("]")))
+            l_columnValue = jm_getParameter_1__hS(l_request, jr_concatF(jr_concatF(jr_concat(SearchData__sget_COLUMNVALUE(), jr_str("[")), jr_strOfLong(l_index), 1, 1), jr_str("]"), 1, 0))
             if (jexc != 0) {
     break
     }
@@ -107,140 +107,157 @@ fn SearchParams__new_1(p_request: i64): i64 {
     return this
 }
 fn SearchParams__m_add_2__pSS(this: i64, p_column: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_column := i64(p_column)
     _ = l_column
     mut l_value := i64(p_value)
     _ = l_value
         jm_put_2__hSS(SearchParams__uget_columnsAndSearchValues(this), l_column, l_value)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn SearchParams__m_setOrder_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         SearchParams__uset_order(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn SearchParams__m_setSortBy_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         SearchParams__uset_sortBy(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn SearchParams__m_setLength_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         SearchParams__uset_listLength(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn SearchParams__m_setStartPage_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         SearchParams__uset_startPage(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn SearchParams__m_setEndPage_1__pS(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         SearchParams__uset_endPage(this, l_value)
-    return 0
+    return jr_fretP(0)
 }
 fn SearchParams__m_get_0(this: i64): i64 {
-        return SearchParams__uget_columnsAndSearchValues(this)
+    jr_fenter(0)
+        return jr_fret(SearchParams__uget_columnsAndSearchValues(this))
 }
 fn SearchParams__m_getOrder_0(this: i64): i64 {
-        return SearchParams__uget_order(this)
+    jr_fenter(0)
+        return jr_fret(SearchParams__uget_order(this))
 }
 fn SearchParams__m_getSortBy_0(this: i64): i64 {
-        return SearchParams__uget_sortBy(this)
+    jr_fenter(0)
+        return jr_fret(SearchParams__uget_sortBy(this))
 }
 fn SearchParams__m_getLength_0(this: i64): i64 {
-        return SearchParams__uget_listLength(this)
+    jr_fenter(0)
+        return jr_fret(SearchParams__uget_listLength(this))
 }
 fn SearchParams__m_getLengthInt_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jb(SearchParams__uget_listLength(this) != 0)) {
-            return Integer__new_1(SearchParams__uget_listLength(this))
+            return jr_fret(Integer__new_1(SearchParams__uget_listLength(this)))
         } else if jexc == 0 {
-            return Integer__new_1(0)
+            return jr_fret(Integer__new_1(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SearchParams__m_getStartPage_0(this: i64): i64 {
-        return SearchParams__uget_startPage(this)
+    jr_fenter(0)
+        return jr_fret(SearchParams__uget_startPage(this))
 }
 fn SearchParams__m_getEndPage_0(this: i64): i64 {
-        return SearchParams__uget_endPage(this)
+    jr_fenter(0)
+        return jr_fret(SearchParams__uget_endPage(this))
 }
 fn SearchParams__m_getStartPageInt_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jb(SearchParams__uget_startPage(this) != 0)) {
-            return Integer__new_1(SearchParams__uget_startPage(this))
+            return jr_fret(Integer__new_1(SearchParams__uget_startPage(this)))
         } else if jexc == 0 {
-            return Integer__new_1(0)
+            return jr_fret(Integer__new_1(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SearchParams__m_getEndPageInt_0(this: i64): i64 {
+    jr_fenter(0)
         if jr_test(jb(SearchParams__uget_endPage(this) != 0)) {
-            return Integer__new_1(SearchParams__uget_endPage(this))
+            return jr_fret(Integer__new_1(SearchParams__uget_endPage(this)))
         } else if jexc == 0 {
-            return Integer__new_1(0)
+            return jr_fret(Integer__new_1(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SearchParams__m_getParamsNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_paramsNode := i64(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_PARAMS(), SearchData__sget_PARAMS()))
         _ = l_paramsNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO(l_paramsNode, jm_getFieldsNode_1__hO__xDocument(this, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO(l_paramsNode, jm_getOrderNode_1__hO__xDocument(this, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO(l_paramsNode, jm_getSortByNode_1__hO__xDocument(this, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO(l_paramsNode, jm_getLengthNode_1__hO__xDocument(this, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_paramsNode
+        return jr_fret(l_paramsNode)
 }
 fn SearchParams__m_getFieldsNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_fieldsNode := i64(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_FIELDS(), jm_toString_0(Integer__new_1(jm_size_0(SearchParams__uget_columnsAndSearchValues(this))))))
         _ = l_fieldsNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_set := i64(jm_keySet_0(SearchParams__uget_columnsAndSearchValues(this)))
         _ = l_set
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_searchValueArray := i64(jm_toArray_0(l_set))
         _ = l_searchValueArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_searchValueArray))
         _ = l_size
@@ -274,23 +291,26 @@ _ = jfirst_N73295
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_fieldsNode
+        return jr_fret(l_fieldsNode)
 }
 fn SearchParams__m_getOrderNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_ORDER(), ToDomHelper__s_convertNull_1__hS(jm_getOrder_0(this)))
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_ORDER(), ToDomHelper__s_convertNull_1__hS(jm_getOrder_0(this))))
 }
 fn SearchParams__m_getSortByNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_SORTBY(), ToDomHelper__s_convertNull_1__hS(jm_getSortBy_0(this)))
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_SORTBY(), ToDomHelper__s_convertNull_1__hS(jm_getSortBy_0(this))))
 }
 fn SearchParams__m_getLengthNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
-        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_LENGTH(), ToDomHelper__s_convertNull_1__hS(jm_getLength_0(this)))
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_LENGTH(), ToDomHelper__s_convertNull_1__hS(jm_getLength_0(this))))
 }
 

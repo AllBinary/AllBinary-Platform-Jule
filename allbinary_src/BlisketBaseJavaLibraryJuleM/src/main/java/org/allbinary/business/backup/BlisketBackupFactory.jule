@@ -19,11 +19,11 @@ let mut BlisketBackupFactory__sinit: i64 = i64(0)
 let mut BlisketBackupFactory__sv_instance: i64 = i64(0)
 fn BlisketBackupFactory__sget_instance(): i64 {
     BlisketBackupFactory__clinit()
-    return BlisketBackupFactory__sv_instance
+    return jr_rd(BlisketBackupFactory__sv_instance)
 }
 fn BlisketBackupFactory__sset_instance(v: i64): i64 {
     BlisketBackupFactory__clinit()
-    BlisketBackupFactory__sv_instance = v
+    BlisketBackupFactory__sv_instance = jr_rcswap(v, BlisketBackupFactory__sv_instance)
     return v
 }
 fn BlisketBackupFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BlisketBackupFactory__clinit(): i64 {
     }
     BlisketBackupFactory__sinit = 1
     Object__clinit()
-    BlisketBackupFactory__sv_instance = BlisketBackupFactory__new_0()
+    BlisketBackupFactory__sv_instance = jr_rcswap(BlisketBackupFactory__new_0(), BlisketBackupFactory__sv_instance)
     return 0
 }
 fn BlisketBackupFactory__initFields(this: i64): i64 {
@@ -72,31 +72,34 @@ fn BlisketBackupFactory__new_0(): i64 {
     return this
 }
 fn BlisketBackupFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BlisketBackupFactory__clinit()
-        return BlisketBackupFactory__sget_instance()
+        return jr_fret(BlisketBackupFactory__sget_instance())
 }
 fn BlisketBackupFactory__m_getFileBasicArrayList_1__pS(this: i64, p_pathString: i64): i64 {
+    jr_fenter(0)
     mut l_pathString := i64(p_pathString)
     _ = l_pathString
         mut l_path := i64(AbPath__new_2(l_pathString, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this))))
         _ = l_path
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_file := i64(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_path))
         _ = l_file
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_search_2__hOZ__xAbFile_boolean(BlisketBackupFactory__uget_directory(this), l_file, 1)
+        return jr_fret(jm_search_2__hOZ__xAbFile_boolean(BlisketBackupFactory__uget_directory(this), l_file, 1))
 }
 fn BlisketBackupFactory__m_backup_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jgetf_START(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backup()"))
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -136,21 +139,22 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BlisketBackupFactory__m_backupViews_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jgetf_START(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupViews()"))
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -200,13 +204,13 @@ fn BlisketBackupFactory__m_backupViews_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N75500 := true
-_ = jfirst_N75500
+                mut jfirst_N75506 := true
+_ = jfirst_N75506
                 for {
-                    if (!jfirst_N75500) {
+                    if (!jfirst_N75506) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N75500 = false
+                    jfirst_N75506 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -279,21 +283,22 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupViews()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BlisketBackupFactory__m_backupResources_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jgetf_START(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupResources()"))
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -345,13 +350,13 @@ fn BlisketBackupFactory__m_backupResources_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N76882 := true
-_ = jfirst_N76882
+                mut jfirst_N76891 := true
+_ = jfirst_N76891
                 for {
-                    if (!jfirst_N76882) {
+                    if (!jfirst_N76891) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76882 = false
+                    jfirst_N76891 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -428,21 +433,22 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupResources()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BlisketBackupFactory__m_backupJsps_0(this: i64): i64 {
+    jr_fenterP(1)
         for {
             jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jgetf_START(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupJsps()"))
             if (jexc != 0) {
     break
     }
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -490,13 +496,13 @@ fn BlisketBackupFactory__m_backupJsps_0(this: i64): i64 {
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N78255 := true
-_ = jfirst_N78255
+                mut jfirst_N78267 := true
+_ = jfirst_N78267
                 for {
-                    if (!jfirst_N78255) {
+                    if (!jfirst_N78267) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N78255 = false
+                    jfirst_N78267 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -541,21 +547,22 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupJsps()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String(this: i64, p_fileBasicArrayList: i64, p_zipFile: i64): i64 {
+    jr_fenterP(1)
     mut l_fileBasicArrayList := i64(p_fileBasicArrayList)
     _ = l_fileBasicArrayList
     mut l_zipFile := i64(p_zipFile)
     _ = l_zipFile
         for {
-            mut l_stringBuffer := i64(StringMaker__new_0())
+            mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
             _ = l_stringBuffer
             if (jexc != 0) {
     break
@@ -600,12 +607,12 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

@@ -19,11 +19,11 @@ let mut BasicHighScoresGameInfoFactory__sinit: i64 = i64(0)
 let mut BasicHighScoresGameInfoFactory__sv_SINGLETON: i64 = i64(0)
 fn BasicHighScoresGameInfoFactory__sget_SINGLETON(): i64 {
     BasicHighScoresGameInfoFactory__clinit()
-    return BasicHighScoresGameInfoFactory__sv_SINGLETON
+    return jr_rd(BasicHighScoresGameInfoFactory__sv_SINGLETON)
 }
 fn BasicHighScoresGameInfoFactory__sset_SINGLETON(v: i64): i64 {
     BasicHighScoresGameInfoFactory__clinit()
-    BasicHighScoresGameInfoFactory__sv_SINGLETON = v
+    BasicHighScoresGameInfoFactory__sv_SINGLETON = jr_rcswap(v, BasicHighScoresGameInfoFactory__sv_SINGLETON)
     return v
 }
 fn BasicHighScoresGameInfoFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicHighScoresGameInfoFactory__clinit(): i64 {
     }
     BasicHighScoresGameInfoFactory__sinit = 1
     Object__clinit()
-    BasicHighScoresGameInfoFactory__sv_SINGLETON = BasicHighScoresGameInfoFactory__new_0()
+    BasicHighScoresGameInfoFactory__sv_SINGLETON = jr_rcswap(BasicHighScoresGameInfoFactory__new_0(), BasicHighScoresGameInfoFactory__sv_SINGLETON)
     return 0
 }
 fn BasicHighScoresGameInfoFactory__initFields(this: i64): i64 {
@@ -64,7 +64,8 @@ fn BasicHighScoresGameInfoFactory__new_0(): i64 {
     return this
 }
 fn BasicHighScoresGameInfoFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicHighScoresGameInfoFactory__clinit()
-        return BasicHighScoresGameInfoFactory__sget_SINGLETON()
+        return jr_fret(BasicHighScoresGameInfoFactory__sget_SINGLETON())
 }
 

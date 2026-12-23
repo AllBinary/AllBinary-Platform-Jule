@@ -19,11 +19,11 @@ let mut GameFeatureUtil__sinit: i64 = i64(0)
 let mut GameFeatureUtil__sv_instance: i64 = i64(0)
 fn GameFeatureUtil__sget_instance(): i64 {
     GameFeatureUtil__clinit()
-    return GameFeatureUtil__sv_instance
+    return jr_rd(GameFeatureUtil__sv_instance)
 }
 fn GameFeatureUtil__sset_instance(v: i64): i64 {
     GameFeatureUtil__clinit()
-    GameFeatureUtil__sv_instance = v
+    GameFeatureUtil__sv_instance = jr_rcswap(v, GameFeatureUtil__sv_instance)
     return v
 }
 fn GameFeatureUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GameFeatureUtil__clinit(): i64 {
     }
     GameFeatureUtil__sinit = 1
     Object__clinit()
-    GameFeatureUtil__sv_instance = GameFeatureUtil__new_0()
+    GameFeatureUtil__sv_instance = jr_rcswap(GameFeatureUtil__new_0(), GameFeatureUtil__sv_instance)
     return 0
 }
 fn GameFeatureUtil__initFields(this: i64): i64 {
@@ -76,16 +76,18 @@ fn GameFeatureUtil__new_0(): i64 {
     return this
 }
 fn GameFeatureUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameFeatureUtil__clinit()
-        return GameFeatureUtil__sget_instance()
+        return jr_fret(GameFeatureUtil__sget_instance())
 }
 fn GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup(this: i64, p_choiceGroup: i64): i64 {
+    jr_fenterP(1)
     mut l_choiceGroup := i64(p_choiceGroup)
     _ = l_choiceGroup
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_METHOD_NAME := i64(jr_str("setDefault"))
         _ = l_METHOD_NAME
@@ -93,43 +95,43 @@ fn GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup(this: i64, p_choiceGroup: i
         _ = l_SELECTED_ARRAY_RETURN
         mut l_SELECTED_SEP := i64(jr_str("] = "))
         _ = l_SELECTED_SEP
-        mut l_selectedArray_return := i64(jr_newArray(jm_size_0(l_choiceGroup)))
+        mut l_selectedArray_return := i64(jr_newArrayP(jm_size_0(l_choiceGroup)))
         _ = l_selectedArray_return
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_total := i64(jm_getSelectedFlags_1__hA__xbooleanA(l_choiceGroup, l_selectedArray_return))
         _ = l_total
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Multiple Total Choices: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_total)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_features := i64(Features__s_getInstance_0())
         _ = l_features
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N75326 := true
-_ = jfirst_N75326
+            mut jfirst_N75329 := true
+_ = jfirst_N75329
             for {
-                if (!jfirst_N75326) {
+                if (!jfirst_N75329) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75326 = false
+                jfirst_N75329 = false
                 if (!jr_test(jb(l_index < jr_alen(l_selectedArray_return)))) {
                     break
                 }
@@ -197,17 +199,18 @@ _ = jfirst_N75326
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup(this: i64, p_choiceGroup: i64): i64 {
+    jr_fenterP(1)
     mut l_choiceGroup := i64(p_choiceGroup)
     _ = l_choiceGroup
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_METHOD_NAME := i64(jr_str("updateMultiple"))
         _ = l_METHOD_NAME
@@ -215,43 +218,43 @@ fn GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup(this: i64, p_choiceGrou
         _ = l_SELECTED_ARRAY_RETURN
         mut l_SELECTED_SEP := i64(jr_str("] = "))
         _ = l_SELECTED_SEP
-        mut l_selectedArray_return := i64(jr_newArray(jm_size_0(l_choiceGroup)))
+        mut l_selectedArray_return := i64(jr_newArrayP(jm_size_0(l_choiceGroup)))
         _ = l_selectedArray_return
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_total := i64(jm_getSelectedFlags_1__hA__xbooleanA(l_choiceGroup, l_selectedArray_return))
         _ = l_total
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Multiple Total Choices: "))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_total)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_features := i64(Features__s_getInstance_0())
         _ = l_features
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N76457 := true
-_ = jfirst_N76457
+            mut jfirst_N76463 := true
+_ = jfirst_N76463
             for {
-                if (!jfirst_N76457) {
+                if (!jfirst_N76463) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76457 = false
+                jfirst_N76463 = false
                 if (!jr_test(jb(l_index < jr_alen(l_selectedArray_return)))) {
                     break
                 }
@@ -311,17 +314,18 @@ _ = jfirst_N76457
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup(this: i64, p_choiceGroup: i64): i64 {
+    jr_fenterP(1)
     mut l_choiceGroup := i64(p_choiceGroup)
     _ = l_choiceGroup
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_METHOD_NAME := i64(jr_str("updateExclusive"))
         _ = l_METHOD_NAME
@@ -329,38 +333,38 @@ fn GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup(this: i6
         _ = l_SELECTED_ARRAY_RETURN
         mut l_SELECTED_SEP := i64(jr_str("] = "))
         _ = l_SELECTED_SEP
-        mut l_selectedArray_return := i64(jr_newArray(jm_size_0(l_choiceGroup)))
+        mut l_selectedArray_return := i64(jr_newArrayP(jm_size_0(l_choiceGroup)))
         _ = l_selectedArray_return
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_total := i64(jm_getSelectedFlags_1__hA__xbooleanA(l_choiceGroup, l_selectedArray_return))
         _ = l_total
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Exclusive Total Choices: 1=="))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_total)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, l_METHOD_NAME)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N77547 := true
-_ = jfirst_N77547
+            mut jfirst_N77556 := true
+_ = jfirst_N77556
             for {
-                if (!jfirst_N77547) {
+                if (!jfirst_N77556) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77547 = false
+                jfirst_N77556 = false
                 if (!jr_test(jb(l_index < jr_alen(l_selectedArray_return)))) {
                     break
                 }
@@ -407,17 +411,18 @@ _ = jfirst_N77547
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameFeatureUtil__m_isExclusive_1__pS(this: i64, p_itemLabel: i64): i64 {
+    jr_fenterP(0)
     mut l_itemLabel := i64(p_itemLabel)
     _ = l_itemLabel
         mut l_enumeration := i64(jm_keys_0(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0())))
         _ = l_enumeration
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_name := i64(0)
         _ = l_name
@@ -427,38 +432,39 @@ fn GameFeatureUtil__m_isExclusive_1__pS(this: i64, p_itemLabel: i64): i64 {
     break
     }
             if jr_test(jb(jm_compareTo_2__hSS(GameFeatureUtil__uget_tsUtil(this), l_itemLabel, l_name) == 0)) {
-                return 1
+                return jr_fretP(1)
             }
             if (jexc != 0) {
     break
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn GameFeatureUtil__m_updateExclusive_1__pS(this: i64, p_selectedChoiceLabel: i64): i64 {
+    jr_fenterP(1)
     mut l_selectedChoiceLabel := i64(p_selectedChoiceLabel)
     _ = l_selectedChoiceLabel
-        jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_ITEM_LABEL(CommonLabels__s_getInstance_0())), l_selectedChoiceLabel)), this, jr_str("updateExclusive"))
+        jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_ITEM_LABEL(CommonLabels__s_getInstance_0())), l_selectedChoiceLabel)), this, jr_str("updateExclusive"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameFeature := i64(Feature__s_getInstance_1__hS(l_selectedChoiceLabel))
         _ = l_gameFeature
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_hashtable := i64(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0()))
         _ = l_hashtable
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_objectArray := i64(jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable))
         _ = l_objectArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_basicArrayList := i64(0)
         _ = l_basicArrayList
@@ -469,13 +475,13 @@ fn GameFeatureUtil__m_updateExclusive_1__pS(this: i64, p_selectedChoiceLabel: i6
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N78807 := true
-_ = jfirst_N78807
+            mut jfirst_N78820 := true
+_ = jfirst_N78820
             for {
-                if (!jfirst_N78807) {
+                if (!jfirst_N78820) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N78807 = false
+                jfirst_N78820 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -494,11 +500,12 @@ _ = jfirst_N78807
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList(this: i64, p_gameFeature: i64, p_list: i64): i64 {
+    jr_fenterP(0)
     mut l_gameFeature := i64(p_gameFeature)
     _ = l_gameFeature
     mut l_list := i64(p_list)
@@ -507,28 +514,28 @@ fn GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList(this: 
             mut l_features := i64(Features__s_getInstance_0())
             _ = l_features
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_addIndex := i64(jm_indexOf_1__hO__xFeature(l_list, l_gameFeature))
             _ = l_addIndex
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_size := i64(jm_size_0(l_list))
             _ = l_size
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             {
                 mut l_index := i64(0)
             _ = l_index
-                mut jfirst_N79260 := true
-_ = jfirst_N79260
+                mut jfirst_N79273 := true
+_ = jfirst_N79273
                 for {
-                    if (!jfirst_N79260) {
+                    if (!jfirst_N79273) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N79260 = false
+                    jfirst_N79273 = false
                     if (!jr_test(jb(l_index < l_size))) {
                         break
                     }
@@ -546,12 +553,12 @@ _ = jfirst_N79260
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

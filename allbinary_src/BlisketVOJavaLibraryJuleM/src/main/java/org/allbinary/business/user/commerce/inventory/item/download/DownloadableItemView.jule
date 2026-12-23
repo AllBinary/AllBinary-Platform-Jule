@@ -57,139 +57,140 @@ fn DownloadableItemView__new_1(p_downloadableItem: i64): i64 {
     return this
 }
 fn DownloadableItemView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(DownloadableItemView__uget_logUtil(this), jgetf_START(DownloadableItemView__uget_commonStrings(this)), this, jr_str("toXmlNode"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hashMap := i64(jm_toHashMap_0(DownloadableItemView__uget_downloadableItem(this)))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_totalTime := i64(jm_longValue_0(jm_getValidTime_0(DownloadableItemView__uget_downloadableItem(this))))
         _ = l_totalTime
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_calendar := i64(Calendar__s_getInstance_0())
         _ = l_calendar
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_year := i64(jm_get_1__hI(l_calendar, Calendar__sget_YEAR()))
         _ = l_year
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_month := i64(jm_get_1__hI(l_calendar, Calendar__sget_MONTH()))
         _ = l_month
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_day := i64(jm_get_1__hI(l_calendar, Calendar__sget_DAY_OF_MONTH()))
         _ = l_day
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hour := i64(jm_get_1__hI(l_calendar, Calendar__sget_HOUR()))
         _ = l_hour
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_minute := i64(jm_get_1__hI(l_calendar, Calendar__sget_MINUTE()))
         _ = l_minute
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_second := i64(jm_get_1__hI(l_calendar, Calendar__sget_SECOND()))
         _ = l_second
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTimeInMillis_1__hL(l_calendar, jladd(jm_getTimeInMillis_0(l_calendar), l_totalTime))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_yearDelta := i64(jm_get_1__hI(l_calendar, Calendar__sget_YEAR()))
         _ = l_yearDelta
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_monthDelta := i64(jm_get_1__hI(l_calendar, Calendar__sget_MONTH()))
         _ = l_monthDelta
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_dayDelta := i64(jm_get_1__hI(l_calendar, Calendar__sget_DAY_OF_MONTH()))
         _ = l_dayDelta
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hourDelta := i64(jm_get_1__hI(l_calendar, Calendar__sget_HOUR()))
         _ = l_hourDelta
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_minuteDelta := i64(jm_get_1__hI(l_calendar, Calendar__sget_MINUTE()))
         _ = l_minuteDelta
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_secondDelta := i64(jm_get_1__hI(l_calendar, Calendar__sget_SECOND()))
         _ = l_secondDelta
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSU(l_hashMap, DownloadItemData__sget_VALID_TIME_YEARS(), Integer__s_valueOf_1__hI(ji(l_yearDelta - l_year)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSU(l_hashMap, DownloadItemData__sget_VALID_TIME_MONTHS(), Integer__s_valueOf_1__hI(ji(l_monthDelta - l_month)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSU(l_hashMap, DownloadItemData__sget_VALID_TIME_DAYS(), Integer__s_valueOf_1__hI(ji(l_dayDelta - l_day)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSU(l_hashMap, DownloadItemData__sget_VALID_TIME_HOURS(), Integer__s_valueOf_1__hI(ji(l_hourDelta - l_hour)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSU(l_hashMap, DownloadItemData__sget_VALID_TIME_MINUTES(), Integer__s_valueOf_1__hI(ji(l_minuteDelta - l_minute)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSU(l_hashMap, DownloadItemData__sget_VALID_TIME_SECONDS(), Integer__s_valueOf_1__hI(ji(l_secondDelta - l_second)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_keySet := i64(jm_keySet_0(l_hashMap))
         _ = l_keySet
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_node := i64(jm_createElement_1__hS(l_document, DownloadItemData__sget_NAME()))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nameArray := i64(jm_toArray_0(l_keySet))
         _ = l_nameArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jr_alen(l_nameArray))
         _ = l_size
@@ -227,14 +228,16 @@ _ = jfirst_N74656
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn DownloadableItemView__m_toXmlDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn DownloadableItemView__m_view_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 

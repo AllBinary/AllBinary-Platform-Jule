@@ -18,11 +18,11 @@ let mut DropWeaponSound__sinit: i64 = i64(0)
 let mut DropWeaponSound__sv_soundInterface: i64 = i64(0)
 fn DropWeaponSound__sget_soundInterface(): i64 {
     DropWeaponSound__clinit()
-    return DropWeaponSound__sv_soundInterface
+    return jr_rd(DropWeaponSound__sv_soundInterface)
 }
 fn DropWeaponSound__sset_soundInterface(v: i64): i64 {
     DropWeaponSound__clinit()
-    DropWeaponSound__sv_soundInterface = v
+    DropWeaponSound__sv_soundInterface = jr_rcswap(v, DropWeaponSound__sv_soundInterface)
     return v
 }
 fn DropWeaponSound__clinit(): i64 {
@@ -31,7 +31,7 @@ fn DropWeaponSound__clinit(): i64 {
     }
     DropWeaponSound__sinit = 1
     CompositeSound__clinit()
-    DropWeaponSound__sv_soundInterface = DropWeaponSound__new_0()
+    DropWeaponSound__sv_soundInterface = jr_rcswap(DropWeaponSound__new_0(), DropWeaponSound__sv_soundInterface)
     return 0
 }
 fn DropWeaponSound__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn DropWeaponSound__new_0(): i64 {
     return this
 }
 fn DropWeaponSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     DropWeaponSound__clinit()
-        return DropWeaponSound__sget_soundInterface()
+        return jr_fret(DropWeaponSound__sget_soundInterface())
 }
 

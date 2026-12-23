@@ -18,11 +18,11 @@ let mut FireworksSound__sinit: i64 = i64(0)
 let mut FireworksSound__sv_soundInterface: i64 = i64(0)
 fn FireworksSound__sget_soundInterface(): i64 {
     FireworksSound__clinit()
-    return FireworksSound__sv_soundInterface
+    return jr_rd(FireworksSound__sv_soundInterface)
 }
 fn FireworksSound__sset_soundInterface(v: i64): i64 {
     FireworksSound__clinit()
-    FireworksSound__sv_soundInterface = v
+    FireworksSound__sv_soundInterface = jr_rcswap(v, FireworksSound__sv_soundInterface)
     return v
 }
 fn FireworksSound__clinit(): i64 {
@@ -31,7 +31,7 @@ fn FireworksSound__clinit(): i64 {
     }
     FireworksSound__sinit = 1
     CompositeSound__clinit()
-    FireworksSound__sv_soundInterface = FireworksSound__new_0()
+    FireworksSound__sv_soundInterface = jr_rcswap(FireworksSound__new_0(), FireworksSound__sv_soundInterface)
     return 0
 }
 fn FireworksSound__initFields(this: i64): i64 {
@@ -56,7 +56,8 @@ fn FireworksSound__new_0(): i64 {
     return this
 }
 fn FireworksSound__s_getInstance_0(): i64 {
+    jr_fenter(0)
     FireworksSound__clinit()
-        return FireworksSound__sget_soundInterface()
+        return jr_fret(FireworksSound__sget_soundInterface())
 }
 

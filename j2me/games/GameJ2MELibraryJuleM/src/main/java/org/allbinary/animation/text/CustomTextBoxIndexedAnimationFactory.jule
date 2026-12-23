@@ -15,6 +15,7 @@
 
 // jclass CustomTextBoxIndexedAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
 // jfield CustomTextBoxIndexedAnimationFactory logUtil scaleProperties maxLength
+// jprim CustomTextBoxIndexedAnimationFactory maxLength
 let mut CustomTextBoxIndexedAnimationFactory__sinit: i64 = i64(0)
 fn CustomTextBoxIndexedAnimationFactory__clinit(): i64 {
     if (CustomTextBoxIndexedAnimationFactory__sinit != 0) {
@@ -60,28 +61,30 @@ fn CustomTextBoxIndexedAnimationFactory__new_2(p_fontSize: i64, p_maxLength: i64
     return this
 }
 fn CustomTextBoxIndexedAnimationFactory__m_getInstance_1__pI(this: i64, p_instanceId: i64): i64 {
+    jr_fenter(0)
     mut l_instanceId := i64(p_instanceId)
     _ = l_instanceId
         mut l_abToGBUtil := i64(ABToGBUtil__s_getInstance_0())
         _ = l_abToGBUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_abCanvas := i64(jgetf_abCanvas(l_abToGBUtil))
         _ = l_abCanvas
         mut l_font := i64(Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(this))))
         _ = l_font
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_customTextBox := i64(CustomTextBox2__new_8(jm_getCustomCommandListener_0(l_abCanvas), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), CustomTextBoxIndexedAnimationFactory__uget_maxLength(this), TextField__sget_ANY(), l_font, jm_getBackgroundBasicColor_0(jm_getLayerManager_0(l_abCanvas)), jm_getForegroundBasicColor_0(jm_getLayerManager_0(l_abCanvas))))
         _ = l_customTextBox
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return CustomTextBoxIndexedAnimation__new_1(l_customTextBox)
+        return jr_fret(CustomTextBoxIndexedAnimation__new_1(l_customTextBox))
 }
 fn CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: i64, p_scaleProperties: i64): i64 {
+    jr_fenterP(0)
     mut l_scaleProperties := i64(p_scaleProperties)
     _ = l_scaleProperties
         mut l_fontSize := i64(jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(this)))
@@ -91,8 +94,8 @@ fn CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperti
             jsetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(this), l_fontSize)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

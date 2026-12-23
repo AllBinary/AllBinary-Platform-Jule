@@ -18,51 +18,51 @@ let mut DomData__sinit: i64 = i64(0)
 let mut DomData__sv_ID: i64 = i64(0)
 fn DomData__sget_ID(): i64 {
     DomData__clinit()
-    return DomData__sv_ID
+    return jr_rd(DomData__sv_ID)
 }
 fn DomData__sset_ID(v: i64): i64 {
     DomData__clinit()
-    DomData__sv_ID = v
+    DomData__sv_ID = jr_rcswap(v, DomData__sv_ID)
     return v
 }
 let mut DomData__sv_CHILD: i64 = i64(0)
 fn DomData__sget_CHILD(): i64 {
     DomData__clinit()
-    return DomData__sv_CHILD
+    return jr_rd(DomData__sv_CHILD)
 }
 fn DomData__sset_CHILD(v: i64): i64 {
     DomData__clinit()
-    DomData__sv_CHILD = v
+    DomData__sv_CHILD = jr_rcswap(v, DomData__sv_CHILD)
     return v
 }
 let mut DomData__sv_NAME: i64 = i64(0)
 fn DomData__sget_NAME(): i64 {
     DomData__clinit()
-    return DomData__sv_NAME
+    return jr_rd(DomData__sv_NAME)
 }
 fn DomData__sset_NAME(v: i64): i64 {
     DomData__clinit()
-    DomData__sv_NAME = v
+    DomData__sv_NAME = jr_rcswap(v, DomData__sv_NAME)
     return v
 }
 let mut DomData__sv_VALUE: i64 = i64(0)
 fn DomData__sget_VALUE(): i64 {
     DomData__clinit()
-    return DomData__sv_VALUE
+    return jr_rd(DomData__sv_VALUE)
 }
 fn DomData__sset_VALUE(v: i64): i64 {
     DomData__clinit()
-    DomData__sv_VALUE = v
+    DomData__sv_VALUE = jr_rcswap(v, DomData__sv_VALUE)
     return v
 }
 let mut DomData__sv_INDEX: i64 = i64(0)
 fn DomData__sget_INDEX(): i64 {
     DomData__clinit()
-    return DomData__sv_INDEX
+    return jr_rd(DomData__sv_INDEX)
 }
 fn DomData__sset_INDEX(v: i64): i64 {
     DomData__clinit()
-    DomData__sv_INDEX = v
+    DomData__sv_INDEX = jr_rcswap(v, DomData__sv_INDEX)
     return v
 }
 fn DomData__clinit(): i64 {
@@ -71,11 +71,11 @@ fn DomData__clinit(): i64 {
     }
     DomData__sinit = 1
     Object__clinit()
-    DomData__sv_ID = jr_str("id")
-    DomData__sv_CHILD = jr_str("child")
-    DomData__sv_NAME = jr_str("name")
-    DomData__sv_VALUE = jr_str("value")
-    DomData__sv_INDEX = jr_str("index")
+    DomData__sv_ID = jr_rcswap(jr_str("id"), DomData__sv_ID)
+    DomData__sv_CHILD = jr_rcswap(jr_str("child"), DomData__sv_CHILD)
+    DomData__sv_NAME = jr_rcswap(jr_str("name"), DomData__sv_NAME)
+    DomData__sv_VALUE = jr_rcswap(jr_str("value"), DomData__sv_VALUE)
+    DomData__sv_INDEX = jr_rcswap(jr_str("index"), DomData__sv_INDEX)
     return 0
 }
 fn DomData__initFields(this: i64): i64 {

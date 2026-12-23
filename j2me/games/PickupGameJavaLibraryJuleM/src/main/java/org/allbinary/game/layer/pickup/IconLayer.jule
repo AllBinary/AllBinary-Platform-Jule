@@ -19,11 +19,11 @@ let mut IconLayer__sinit: i64 = i64(0)
 let mut IconLayer__sv_NULL_ICON_LAYER: i64 = i64(0)
 fn IconLayer__sget_NULL_ICON_LAYER(): i64 {
     IconLayer__clinit()
-    return IconLayer__sv_NULL_ICON_LAYER
+    return jr_rd(IconLayer__sv_NULL_ICON_LAYER)
 }
 fn IconLayer__sset_NULL_ICON_LAYER(v: i64): i64 {
     IconLayer__clinit()
-    IconLayer__sv_NULL_ICON_LAYER = v
+    IconLayer__sv_NULL_ICON_LAYER = jr_rcswap(v, IconLayer__sv_NULL_ICON_LAYER)
     return v
 }
 fn IconLayer__clinit(): i64 {
@@ -32,7 +32,7 @@ fn IconLayer__clinit(): i64 {
     }
     IconLayer__sinit = 1
     AllBinaryLayer__clinit()
-    IconLayer__sv_NULL_ICON_LAYER = IconLayer__new_3(jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0), 0, 0)
+    IconLayer__sv_NULL_ICON_LAYER = jr_rcswap(IconLayer__new_3(jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0), 0, 0), IconLayer__sv_NULL_ICON_LAYER)
     return 0
 }
 fn IconLayer__initFields(this: i64): i64 {
@@ -64,24 +64,27 @@ fn IconLayer__new_3(p_animationInterface: i64, p_width: i64, p_height: i64): i64
     return this
 }
 fn IconLayer__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_paintXY_3__hOII__xGraphics_int_int(IconLayer__uget_animationInterface(this), l_graphics, IconLayer__uget_x(this), IconLayer__uget_y(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn IconLayer__m_paintThreed_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(IconLayer__uget_animationInterface(this), l_graphics, IconLayer__uget_x(this), IconLayer__uget_y(this), IconLayer__uget_z(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn IconLayer__m_getAnimationInterface_0(this: i64): i64 {
-        return IconLayer__uget_animationInterface(this)
+    jr_fenter(0)
+        return jr_fret(IconLayer__uget_animationInterface(this))
 }
 

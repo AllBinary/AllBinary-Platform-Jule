@@ -18,21 +18,21 @@ let mut LogConfigTypes__sinit: i64 = i64(0)
 let mut LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION: i64 = i64(0)
 fn LogConfigTypes__sget_JSP_ERROR_NO_FUNCTION(): i64 {
     LogConfigTypes__clinit()
-    return LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION
+    return jr_rd(LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION)
 }
 fn LogConfigTypes__sset_JSP_ERROR_NO_FUNCTION(v: i64): i64 {
     LogConfigTypes__clinit()
-    LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION = v
+    LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION = jr_rcswap(v, LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION)
     return v
 }
 let mut LogConfigTypes__sv_LOGGING: i64 = i64(0)
 fn LogConfigTypes__sget_LOGGING(): i64 {
     LogConfigTypes__clinit()
-    return LogConfigTypes__sv_LOGGING
+    return jr_rd(LogConfigTypes__sv_LOGGING)
 }
 fn LogConfigTypes__sset_LOGGING(v: i64): i64 {
     LogConfigTypes__clinit()
-    LogConfigTypes__sv_LOGGING = v
+    LogConfigTypes__sv_LOGGING = jr_rcswap(v, LogConfigTypes__sv_LOGGING)
     return v
 }
 fn LogConfigTypes__clinit(): i64 {
@@ -41,8 +41,8 @@ fn LogConfigTypes__clinit(): i64 {
     }
     LogConfigTypes__sinit = 1
     Object__clinit()
-    LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION = jr_str("in JSP Not In Function")
-    LogConfigTypes__sv_LOGGING = BasicArrayListD__new_0()
+    LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION = jr_rcswap(jr_str("in JSP Not In Function"), LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION)
+    LogConfigTypes__sv_LOGGING = jr_rcswap(BasicArrayListD__new_0(), LogConfigTypes__sv_LOGGING)
         LogConfigTypes__s_init_0()
         if (jexc != 0) {
     return 0
@@ -71,6 +71,7 @@ fn LogConfigTypes__new_0(): i64 {
     return this
 }
 fn LogConfigTypes__s_init_0(): i64 {
+    jr_fenterP(1)
     LogConfigTypes__clinit()
         for {
             PreLogUtil__s_put_3__hSSS(jr_str("Initialize LogconfigTypes"), jr_str("LogConfigTypes"), jr_str("init()"))
@@ -81,7 +82,7 @@ fn LogConfigTypes__s_init_0(): i64 {
             if (jexc != 0) {
     break
     }
-            mut l_loggingInitInfo := i64(LoggingInitInfo__new_0())
+            mut l_loggingInitInfo := i64(jr_hold(0, LoggingInitInfo__new_0()))
             _ = l_loggingInitInfo
             if (jexc != 0) {
     break
@@ -91,11 +92,11 @@ fn LogConfigTypes__s_init_0(): i64 {
             if (jexc != 0) {
     break
     }
-            PreLogUtil__s_put_3__hSSS(jr_concat(jr_str("Number Of Log Configs: "), jr_strOfLong(jm_getNumberOfLogConfigs_0(l_loggingInitInfo))), jr_str("LogConfigTypes"), jr_str("init()"))
+            PreLogUtil__s_put_3__hSSS(jr_concatF(jr_str("Number Of Log Configs: "), jr_strOfLong(jm_getNumberOfLogConfigs_0(l_loggingInitInfo)), 0, 1), jr_str("LogConfigTypes"), jr_str("init()"))
             if (jexc != 0) {
     break
     }
-            PreLogUtil__s_put_3__hSSS(jr_concat(jr_str("Number Of Log Config Type Names: "), jr_strOfLong(jm_size_0(l_logConfigTypeVector))), jr_str("LogConfigTypes"), jr_str("init()"))
+            PreLogUtil__s_put_3__hSSS(jr_concatF(jr_str("Number Of Log Config Type Names: "), jr_strOfLong(jm_size_0(l_logConfigTypeVector)), 0, 1), jr_str("LogConfigTypes"), jr_str("init()"))
             if (jexc != 0) {
     break
     }
@@ -115,38 +116,39 @@ _ = l_e
             jexc = 0
             PreLogUtil__s_putSE_4__hSSSU(jr_str("Unable to initialize LogConfigTypes"), jr_str("LogConfigTypes"), jr_str("init()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LogConfigTypes__s_getInstance_1__pO(p_node: i64): i64 {
+    jr_fenter(0)
     LogConfigTypes__clinit()
     mut l_node := i64(p_node)
     _ = l_node
         mut l_nameValueNode := i64(DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(LogConfigTypeData__s_getInstance_0()), jm_getChildNodes_0(l_node)))
         _ = l_nameValueNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_name := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_nameValueNode))
         _ = l_name
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_descriptionValueNode := i64(DomSearchHelper__s_getNodeNoThrow_2__hSU(jgetf_DESCRIPTION(LogConfigTypeData__s_getInstance_0()), jm_getChildNodes_0(l_node)))
         _ = l_descriptionValueNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(l_descriptionValueNode != 0)) {
             mut l_description := i64(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_descriptionValueNode))
             _ = l_description
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         mut l_availableLogConfigTypes := i64(LogConfigType__sget_availableLogConfigTypes())
@@ -154,20 +156,20 @@ fn LogConfigTypes__s_getInstance_1__pO(p_node: i64): i64 {
         mut l_size := i64(jm_size_0(l_availableLogConfigTypes))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_logConfigType := i64(0)
         _ = l_logConfigType
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70409 := true
-_ = jfirst_N70409
+            mut jfirst_N70412 := true
+_ = jfirst_N70412
             for {
-                if (!jfirst_N70409) {
+                if (!jfirst_N70412) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70409 = false
+                jfirst_N70412 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -176,7 +178,7 @@ _ = jfirst_N70409
     break
     }
             if jr_test(jb(jm_compareTo_1__hS(jm_getName_0(l_logConfigType), l_name) == 0)) {
-                return l_logConfigType
+                return jr_fret(l_logConfigType)
             }
             if (jexc != 0) {
     break
@@ -184,12 +186,12 @@ _ = jfirst_N70409
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(jr_str("No Such LogConfigType: "), l_name)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

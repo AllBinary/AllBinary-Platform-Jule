@@ -49,12 +49,14 @@ fn InterfaceCastProxy__new_1(p_anyType: i64): i64 {
     return this
 }
 fn InterfaceCastProxy__s_newInstance_1__pO(p_anyType: i64): i64 {
+    jr_fenter(0)
     InterfaceCastProxy__clinit()
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
-        return Proxy__s_newProxyInstance_3__hUUO(jm_getClassLoader_0(jr_classNameOf(l_anyType)), jm_getInterfaces_0(jr_classNameOf(l_anyType)), InterfaceCastProxy__new_1(l_anyType))
+        return jr_fret(Proxy__s_newProxyInstance_3__hUUO(jm_getClassLoader_0(jr_classNameOf(l_anyType)), jm_getInterfaces_0(jr_classNameOf(l_anyType)), InterfaceCastProxy__new_1(l_anyType)))
 }
 fn InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA(this: i64, p_proxyObject: i64, p_proxyMethod: i64, p_proxyArgs: i64): i64 {
+    jr_fenter(0)
     mut l_proxyObject := i64(p_proxyObject)
     _ = l_proxyObject
     mut l_proxyMethod := i64(p_proxyMethod)
@@ -64,22 +66,22 @@ fn InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA(this: i64, p_proxyObje
         mut l_methodName := i64(jm_getName_0(l_proxyMethod))
         _ = l_methodName
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_realMethod := i64(jm_getMethod_2__hSU(jr_classNameOf(InterfaceCastProxy__uget_anyType(this)), l_methodName, jm_getParameterTypes_0(l_proxyMethod)))
         _ = l_realMethod
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jnot(jm_isAccessible_0(l_realMethod))) {
             jm_setAccessible_1__hZ(l_realMethod, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_invoke_2__hOA(l_proxyMethod, InterfaceCastProxy__uget_anyType(this), l_proxyArgs)
+        return jr_fret(jm_invoke_2__hOA(l_proxyMethod, InterfaceCastProxy__uget_anyType(this), l_proxyArgs))
 }
 

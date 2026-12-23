@@ -18,11 +18,11 @@ let mut EchoResponseTypeThreeData__sinit: i64 = i64(0)
 let mut EchoResponseTypeThreeData__sv_NAME: i64 = i64(0)
 fn EchoResponseTypeThreeData__sget_NAME(): i64 {
     EchoResponseTypeThreeData__clinit()
-    return EchoResponseTypeThreeData__sv_NAME
+    return jr_rd(EchoResponseTypeThreeData__sv_NAME)
 }
 fn EchoResponseTypeThreeData__sset_NAME(v: i64): i64 {
     EchoResponseTypeThreeData__clinit()
-    EchoResponseTypeThreeData__sv_NAME = v
+    EchoResponseTypeThreeData__sv_NAME = jr_rcswap(v, EchoResponseTypeThreeData__sv_NAME)
     return v
 }
 fn EchoResponseTypeThreeData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn EchoResponseTypeThreeData__clinit(): i64 {
     }
     EchoResponseTypeThreeData__sinit = 1
     Object__clinit()
-    EchoResponseTypeThreeData__sv_NAME = jr_str("ECHOTYPE3")
+    EchoResponseTypeThreeData__sv_NAME = jr_rcswap(jr_str("ECHOTYPE3"), EchoResponseTypeThreeData__sv_NAME)
     return 0
 }
 fn EchoResponseTypeThreeData__initFields(this: i64): i64 {

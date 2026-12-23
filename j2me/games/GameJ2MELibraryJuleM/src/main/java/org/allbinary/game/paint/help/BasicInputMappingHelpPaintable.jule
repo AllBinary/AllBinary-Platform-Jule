@@ -59,6 +59,7 @@ fn BasicInputMappingHelpPaintable__new_2(p_gameInputMappingArray: i64, p_basicCo
     return this
 }
 fn BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input(this: i64, p_selectedGameKey: i64, p_selectedInput: i64): i64 {
+    jr_fenterP(1)
     mut l_selectedGameKey := i64(p_selectedGameKey)
     _ = l_selectedGameKey
     mut l_selectedInput := i64(p_selectedInput)
@@ -66,21 +67,21 @@ fn BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input(this: i64, p_
         mut l_gameKeyMapping := i64(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0()))
         _ = l_gameKeyMapping
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_EQUAL := i64(jr_str(" = "))
         _ = l_EQUAL
-        mut l_stringMaker := i64(StringMaker__new_0())
+        mut l_stringMaker := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringMaker
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(this)))
         _ = l_size
         mut l_keyInfo := i64(jr_newArray(l_size))
         _ = l_keyInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameInputMapping := i64(0)
         _ = l_gameInputMapping
@@ -91,13 +92,13 @@ fn BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input(this: i64, p_
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N69672 := true
-_ = jfirst_N69672
+            mut jfirst_N69675 := true
+_ = jfirst_N69675
             for {
-                if (!jfirst_N69672) {
+                if (!jfirst_N69675) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69672 = false
+                jfirst_N69675 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -124,26 +125,27 @@ _ = jfirst_N69672
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         HelpPaintable__m_setInputInfoP_1__hA__xStringA(this, l_keyInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList(this: i64, p_keyList: i64): i64 {
+    jr_fenter(1)
     mut l_keyList := i64(p_keyList)
     _ = l_keyList
         mut l_commonSeps := i64(CommonSeps__s_getInstance_0())
         _ = l_commonSeps
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_stringBuffer := i64(StringMaker__new_0())
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_AND := i64(jr_str("and "))
         _ = l_AND
@@ -152,18 +154,18 @@ fn BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList(this: i64, p_key
         mut l_size := i64(jm_size_0(l_keyList))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
         _ = l_index
-            mut jfirst_N70365 := true
-_ = jfirst_N70365
+            mut jfirst_N70371 := true
+_ = jfirst_N70371
             for {
-                if (!jfirst_N70365) {
+                if (!jfirst_N70371) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70365 = false
+                jfirst_N70371 = false
                 if (!jr_test(jb(l_index < l_size))) {
                     break
                 }
@@ -211,8 +213,8 @@ _ = jfirst_N70365
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

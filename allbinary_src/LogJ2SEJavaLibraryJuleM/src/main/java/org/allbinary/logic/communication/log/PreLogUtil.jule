@@ -18,11 +18,11 @@ let mut PreLogUtil__sinit: i64 = i64(0)
 let mut PreLogUtil__sv_LOG_SUCCESS: i64 = i64(0)
 fn PreLogUtil__sget_LOG_SUCCESS(): i64 {
     PreLogUtil__clinit()
-    return PreLogUtil__sv_LOG_SUCCESS
+    return jr_rd(PreLogUtil__sv_LOG_SUCCESS)
 }
 fn PreLogUtil__sset_LOG_SUCCESS(v: i64): i64 {
     PreLogUtil__clinit()
-    PreLogUtil__sv_LOG_SUCCESS = v
+    PreLogUtil__sv_LOG_SUCCESS = jr_rcswap(v, PreLogUtil__sv_LOG_SUCCESS)
     return v
 }
 fn PreLogUtil__clinit(): i64 {
@@ -31,7 +31,7 @@ fn PreLogUtil__clinit(): i64 {
     }
     PreLogUtil__sinit = 1
     Object__clinit()
-    PreLogUtil__sv_LOG_SUCCESS = jr_str("org.allbinary: ")
+    PreLogUtil__sv_LOG_SUCCESS = jr_rcswap(jr_str("org.allbinary: "), PreLogUtil__sv_LOG_SUCCESS)
     return 0
 }
 fn PreLogUtil__initFields(this: i64): i64 {
@@ -56,6 +56,7 @@ fn PreLogUtil__new_0(): i64 {
     return this
 }
 fn PreLogUtil__s_put_3__pSOS(p_specialMessage: i64, p_anyType: i64, p_functionName: i64): i64 {
+    jr_fenterP(0)
     PreLogUtil__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -65,11 +66,12 @@ fn PreLogUtil__s_put_3__pSOS(p_specialMessage: i64, p_anyType: i64, p_functionNa
     _ = l_functionName
         PreLogUtil__s_putOE_4__hSOSU(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PreLogUtil__s_putOE_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenterP(0)
     PreLogUtil__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -82,33 +84,34 @@ fn PreLogUtil__s_putOE_4__pSOSO(p_specialMessage: i64, p_anyType: i64, p_functio
         mut l_className := i64(jgetf_EMPTY(CommonStrings__s_getInstance_0()))
         _ = l_className
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(jr_classNameOf(l_anyType) != 0)) {
             l_className = jr_newString1(jr_classNameOf(l_anyType))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_message := i64(jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception))
         _ = l_message
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_print(PreLogUtil__sget_LOG_SUCCESS())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(l_message)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PreLogUtil__s_putS_3__pSSS(p_specialMessage: i64, p_className: i64, p_functionName: i64): i64 {
+    jr_fenterP(0)
     PreLogUtil__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -118,11 +121,12 @@ fn PreLogUtil__s_putS_3__pSSS(p_specialMessage: i64, p_className: i64, p_functio
     _ = l_functionName
         PreLogUtil__s_putSE_4__hSSSU(l_specialMessage, l_className, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn PreLogUtil__s_putSE_4__pSSSO(p_specialMessage: i64, p_className: i64, p_functionName: i64, p_exception: i64): i64 {
+    jr_fenterP(0)
     PreLogUtil__clinit()
     mut l_specialMessage := i64(p_specialMessage)
     _ = l_specialMessage
@@ -135,16 +139,16 @@ fn PreLogUtil__s_putSE_4__pSSSO(p_specialMessage: i64, p_className: i64, p_funct
         mut l_message := i64(jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception))
         _ = l_message
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_print(PreLogUtil__sget_LOG_SUCCESS())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(l_message)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

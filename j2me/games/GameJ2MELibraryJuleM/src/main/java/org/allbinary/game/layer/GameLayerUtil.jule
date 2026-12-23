@@ -45,22 +45,24 @@ fn GameLayerUtil__new_0(): i64 {
     return this
 }
 fn GameLayerUtil__s_isOnScreen_1__pO(p_layer: i64): i64 {
+    jr_fenterP(0)
     GameLayerUtil__clinit()
     mut l_layer := i64(p_layer)
     _ = l_layer
         mut l_displayInfo := i64(DisplayInfoSingleton__s_getInstance_0())
         _ = l_displayInfo
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_viewPosition := i64(jm_getViewPosition_0(l_layer))
         _ = l_viewPosition
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return GameLayerUtil__s_isInside_8__hIIIIIIII(jm_getX_0(l_viewPosition), jm_getY_0(l_viewPosition), jm_getX2_0(l_viewPosition), jm_getY2_0(l_viewPosition), 0, 0, jm_getLastWidth_0(l_displayInfo), jm_getLastHeight_0(l_displayInfo))
+        return jr_fretP(GameLayerUtil__s_isInside_8__hIIIIIIII(jm_getX_0(l_viewPosition), jm_getY_0(l_viewPosition), jm_getX2_0(l_viewPosition), jm_getY2_0(l_viewPosition), 0, 0, jm_getLastWidth_0(l_displayInfo), jm_getLastHeight_0(l_displayInfo)))
 }
 fn GameLayerUtil__s_isInside_8__pIIIIIIII(p_rectX1: i64, p_rectY1: i64, p_rectX2: i64, p_rectY2: i64, p_rect2X1: i64, p_rect2Y1: i64, p_rect2X2: i64, p_rect2Y2: i64): i64 {
+    jr_fenterP(0)
     GameLayerUtil__clinit()
     mut l_rectX1 := i64(p_rectX1)
     _ = l_rectX1
@@ -79,10 +81,10 @@ fn GameLayerUtil__s_isInside_8__pIIIIIIII(p_rectX1: i64, p_rectY1: i64, p_rectX2
     mut l_rect2Y2 := i64(p_rect2Y2)
     _ = l_rect2Y2
         if jr_test(jb(jt(jb(jt(jb(jt(jb(l_rectX1 > l_rect2X1)) && jt(jb(l_rectX2 < l_rect2X2)))) && jt(jb(l_rectY1 > l_rect2Y1)))) && jt(jb(l_rectY2 < l_rect2Y2)))) {
-            return 1
+            return jr_fretP(1)
         } else {
-            return 0
+            return jr_fretP(0)
         }
-    return 0
+    return jr_fretP(0)
 }
 

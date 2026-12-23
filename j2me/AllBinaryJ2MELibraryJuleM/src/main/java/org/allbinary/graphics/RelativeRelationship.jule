@@ -15,15 +15,16 @@
 
 // jclass RelativeRelationship extends Object
 // jfield RelativeRelationship typesAllowedList x y z
+// jprim RelativeRelationship x y z
 let mut RelativeRelationship__sinit: i64 = i64(0)
 let mut RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP: i64 = i64(0)
 fn RelativeRelationship__sget_NULL_RELATIVE_RELATIONSHIP(): i64 {
     RelativeRelationship__clinit()
-    return RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP
+    return jr_rd(RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP)
 }
 fn RelativeRelationship__sset_NULL_RELATIVE_RELATIONSHIP(v: i64): i64 {
     RelativeRelationship__clinit()
-    RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP = v
+    RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP = jr_rcswap(v, RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP)
     return v
 }
 fn RelativeRelationship__clinit(): i64 {
@@ -32,7 +33,7 @@ fn RelativeRelationship__clinit(): i64 {
     }
     RelativeRelationship__sinit = 1
     Object__clinit()
-    RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP = RelativeRelationship__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+    RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP = jr_rcswap(RelativeRelationship__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())), RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP)
     return 0
 }
 fn RelativeRelationship__initFields(this: i64): i64 {
@@ -74,21 +75,26 @@ fn RelativeRelationship__new_2(p_point: i64, p_typesAllowedList: i64): i64 {
     return this
 }
 fn RelativeRelationship__m_getX_0(this: i64): i64 {
-        return RelativeRelationship__uget_x(this)
+    jr_fenterP(0)
+        return jr_fretP(RelativeRelationship__uget_x(this))
 }
 fn RelativeRelationship__m_getY_0(this: i64): i64 {
-        return RelativeRelationship__uget_y(this)
+    jr_fenterP(0)
+        return jr_fretP(RelativeRelationship__uget_y(this))
 }
 fn RelativeRelationship__m_getZ_0(this: i64): i64 {
-        return RelativeRelationship__uget_z(this)
+    jr_fenterP(0)
+        return jr_fretP(RelativeRelationship__uget_z(this))
 }
 fn RelativeRelationship__m_getTypesAllowedList_0(this: i64): i64 {
-        return RelativeRelationship__uget_typesAllowedList(this)
+    jr_fenter(0)
+        return jr_fret(RelativeRelationship__uget_typesAllowedList(this))
 }
 fn RelativeRelationship__m_setTypesAllowedList_1__pO__xBasicArrayList(this: i64, p_typesAllowedList: i64): i64 {
+    jr_fenterP(0)
     mut l_typesAllowedList := i64(p_typesAllowedList)
     _ = l_typesAllowedList
         RelativeRelationship__uset_typesAllowedList(this, l_typesAllowedList)
-    return 0
+    return jr_fretP(0)
 }
 

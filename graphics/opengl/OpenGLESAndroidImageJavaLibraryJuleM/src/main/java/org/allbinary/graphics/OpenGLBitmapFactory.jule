@@ -7,11 +7,11 @@ let mut OpenGLBitmapFactory__sinit: i64 = i64(0)
 let mut OpenGLBitmapFactory__sv_instance: i64 = i64(0)
 fn OpenGLBitmapFactory__sget_instance(): i64 {
     OpenGLBitmapFactory__clinit()
-    return OpenGLBitmapFactory__sv_instance
+    return jr_rd(OpenGLBitmapFactory__sv_instance)
 }
 fn OpenGLBitmapFactory__sset_instance(v: i64): i64 {
     OpenGLBitmapFactory__clinit()
-    OpenGLBitmapFactory__sv_instance = v
+    OpenGLBitmapFactory__sv_instance = jr_rcswap(v, OpenGLBitmapFactory__sv_instance)
     return v
 }
 fn OpenGLBitmapFactory__clinit(): i64 {
@@ -20,7 +20,7 @@ fn OpenGLBitmapFactory__clinit(): i64 {
     }
     OpenGLBitmapFactory__sinit = 1
     PlatformBitmapBaseFactory__clinit()
-    OpenGLBitmapFactory__sv_instance = OpenGLBitmapFactory__new_0()
+    OpenGLBitmapFactory__sv_instance = jr_rcswap(OpenGLBitmapFactory__new_0(), OpenGLBitmapFactory__sv_instance)
     return 0
 }
 fn OpenGLBitmapFactory__initFields(this: i64): i64 {
@@ -48,26 +48,30 @@ fn OpenGLBitmapFactory__new_0(): i64 {
     return this
 }
 fn OpenGLBitmapFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OpenGLBitmapFactory__clinit()
-        return OpenGLBitmapFactory__sget_instance()
+        return jr_fret(OpenGLBitmapFactory__sget_instance())
 }
 fn OpenGLBitmapFactory__m_createBitmap_3__pIIO__xint_int_OpenGLBitmapConfig(this: i64, p_width: i64, p_height: i64, p_config: i64): i64 {
+    jr_fenter(0)
     mut l_width := i64(p_width)
     _ = l_width
     mut l_height := i64(p_height)
     _ = l_height
     mut l_config := i64(p_config)
     _ = l_config
-        return OpenGLBitmap__new_1(Bitmap__s_createBitmap_3__hIIU(l_width, l_height, jgetf_bitmapConfig(l_config)))
+        return jr_fret(OpenGLBitmap__new_1(Bitmap__s_createBitmap_3__hIIU(l_width, l_height, jgetf_bitmapConfig(l_config))))
 }
 fn OpenGLBitmapFactory__m_decodeStream_1__pO__xInputStream(this: i64, p_inputStream: i64): i64 {
+    jr_fenter(0)
     mut l_inputStream := i64(p_inputStream)
     _ = l_inputStream
-        return OpenGLBitmap__new_1(BitmapFactory__s_decodeStream_1__hO__xInputStream(l_inputStream))
+        return jr_fret(OpenGLBitmap__new_1(BitmapFactory__s_decodeStream_1__hO__xInputStream(l_inputStream)))
 }
 fn OpenGLBitmapFactory__m_createBitmap_1__pO__xImage(this: i64, p_image: i64): i64 {
+    jr_fenter(0)
     mut l_image := i64(p_image)
     _ = l_image
-        return OpenGLBitmap__new_1(jm_getBitmap_0((l_image)))
+        return jr_fret(OpenGLBitmap__new_1(jm_getBitmap_0((l_image))))
 }
 

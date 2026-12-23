@@ -18,11 +18,11 @@ let mut GenericProfileDataWorkerData__sinit: i64 = i64(0)
 let mut GenericProfileDataWorkerData__sv_NAME: i64 = i64(0)
 fn GenericProfileDataWorkerData__sget_NAME(): i64 {
     GenericProfileDataWorkerData__clinit()
-    return GenericProfileDataWorkerData__sv_NAME
+    return jr_rd(GenericProfileDataWorkerData__sv_NAME)
 }
 fn GenericProfileDataWorkerData__sset_NAME(v: i64): i64 {
     GenericProfileDataWorkerData__clinit()
-    GenericProfileDataWorkerData__sv_NAME = v
+    GenericProfileDataWorkerData__sv_NAME = jr_rcswap(v, GenericProfileDataWorkerData__sv_NAME)
     return v
 }
 fn GenericProfileDataWorkerData__clinit(): i64 {
@@ -31,7 +31,7 @@ fn GenericProfileDataWorkerData__clinit(): i64 {
     }
     GenericProfileDataWorkerData__sinit = 1
     Object__clinit()
-    GenericProfileDataWorkerData__sv_NAME = jr_str("GENERIC_PROFILE_DATA_WORKER_NAME")
+    GenericProfileDataWorkerData__sv_NAME = jr_rcswap(jr_str("GENERIC_PROFILE_DATA_WORKER_NAME"), GenericProfileDataWorkerData__sv_NAME)
     return 0
 }
 fn GenericProfileDataWorkerData__initFields(this: i64): i64 {

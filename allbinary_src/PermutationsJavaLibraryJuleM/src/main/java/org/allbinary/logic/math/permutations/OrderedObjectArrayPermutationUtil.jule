@@ -19,11 +19,11 @@ let mut OrderedObjectArrayPermutationUtil__sinit: i64 = i64(0)
 let mut OrderedObjectArrayPermutationUtil__sv_instance: i64 = i64(0)
 fn OrderedObjectArrayPermutationUtil__sget_instance(): i64 {
     OrderedObjectArrayPermutationUtil__clinit()
-    return OrderedObjectArrayPermutationUtil__sv_instance
+    return jr_rd(OrderedObjectArrayPermutationUtil__sv_instance)
 }
 fn OrderedObjectArrayPermutationUtil__sset_instance(v: i64): i64 {
     OrderedObjectArrayPermutationUtil__clinit()
-    OrderedObjectArrayPermutationUtil__sv_instance = v
+    OrderedObjectArrayPermutationUtil__sv_instance = jr_rcswap(v, OrderedObjectArrayPermutationUtil__sv_instance)
     return v
 }
 fn OrderedObjectArrayPermutationUtil__clinit(): i64 {
@@ -32,7 +32,7 @@ fn OrderedObjectArrayPermutationUtil__clinit(): i64 {
     }
     OrderedObjectArrayPermutationUtil__sinit = 1
     Object__clinit()
-    OrderedObjectArrayPermutationUtil__sv_instance = OrderedObjectArrayPermutationUtil__new_0()
+    OrderedObjectArrayPermutationUtil__sv_instance = jr_rcswap(OrderedObjectArrayPermutationUtil__new_0(), OrderedObjectArrayPermutationUtil__sv_instance)
     return 0
 }
 fn OrderedObjectArrayPermutationUtil__initFields(this: i64): i64 {
@@ -47,8 +47,9 @@ fn OrderedObjectArrayPermutationUtil__initFields(this: i64): i64 {
     return 0
 }
 fn OrderedObjectArrayPermutationUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     OrderedObjectArrayPermutationUtil__clinit()
-        return OrderedObjectArrayPermutationUtil__sget_instance()
+        return jr_fret(OrderedObjectArrayPermutationUtil__sget_instance())
 }
 fn OrderedObjectArrayPermutationUtil__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -69,6 +70,7 @@ fn OrderedObjectArrayPermutationUtil__new_0(): i64 {
     return this
 }
 fn OrderedObjectArrayPermutationUtil__m_getNext_1__pA__xAnyA(this: i64, p_data: i64): i64 {
+    jr_fenterP(0)
     mut l_data := i64(p_data)
     _ = l_data
         mut l_length := i64(jr_alen(l_data))
@@ -78,13 +80,13 @@ fn OrderedObjectArrayPermutationUtil__m_getNext_1__pA__xAnyA(this: i64, p_data: 
         mut l_tsUtil := i64(TsUtil__s_getInstance_0())
         _ = l_tsUtil
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for jr_test(jb(jm_hashCode_1__hO(l_tsUtil, jr_aget(l_data, ji(l_i - 1))) >= jm_hashCode_1__hO(l_tsUtil, jr_aget(l_data, l_i)))) {
             l_i = ji(l_i - 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_j := i64(l_length)
         _ = l_j
@@ -92,11 +94,11 @@ fn OrderedObjectArrayPermutationUtil__m_getNext_1__pA__xAnyA(this: i64, p_data: 
             l_j = ji(l_j - 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_swap_3__hAII__xAnyA_int_int(this, l_data, ji(l_i - 1), ji(l_j - 1))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         l_i = ji(l_i + 1)
         l_j = l_length
@@ -109,11 +111,12 @@ fn OrderedObjectArrayPermutationUtil__m_getNext_1__pA__xAnyA(this: i64, p_data: 
             l_j = ji(l_j - 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderedObjectArrayPermutationUtil__m_swap_3__pAII__xAnyA_int_int(this: i64, p_data: i64, p_a: i64, p_b: i64): i64 {
+    jr_fenterP(0)
     mut l_data := i64(p_data)
     _ = l_data
     mut l_a := i64(p_a)
@@ -123,19 +126,20 @@ fn OrderedObjectArrayPermutationUtil__m_swap_3__pAII__xAnyA_int_int(this: i64, p
         mut l_temp := i64(jr_aget(l_data, l_a))
         _ = l_temp
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_data, l_a, jr_aget(l_data, l_b))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_aset(l_data, l_b, l_temp)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderedObjectArrayPermutationUtil__m_factorial_1__pI(this: i64, p_dataLength: i64): i64 {
+    jr_fenterP(0)
     mut l_dataLength := i64(p_dataLength)
     _ = l_dataLength
         mut l_temp := i64(1)
@@ -158,9 +162,10 @@ _ = jfirst_N69754
                 }
             }
         }
-        return l_temp
+        return jr_fretP(l_temp)
 }
 fn OrderedObjectArrayPermutationUtil__m_generate_2__pAO__xAnyA_Visitor(this: i64, p_data: i64, p_visitor: i64): i64 {
+    jr_fenterP(0)
     mut l_data := i64(p_data)
     _ = l_data
     mut l_visitor := i64(p_visitor)
@@ -168,15 +173,15 @@ fn OrderedObjectArrayPermutationUtil__m_generate_2__pAO__xAnyA_Visitor(this: i64
         mut l_iterations := i64(jm_factorial_1__hI(this, jr_alen(l_data)))
         _ = l_iterations
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_print(OrderedObjectArrayPermutationUtil__uget_TOTAL_ITERATIONS_TABLE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(jr_strOfLong(l_iterations))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_count := i64(0)
@@ -202,15 +207,16 @@ _ = jfirst_N70058
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jr_println(OrderedObjectArrayPermutationUtil__uget_FINISHED(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn OrderedObjectArrayPermutationUtil__s_main_1__pA(p_args: i64): i64 {
+    jr_fenterP(0)
     OrderedObjectArrayPermutationUtil__clinit()
     mut l_args := i64(p_args)
     _ = l_args
@@ -219,7 +225,7 @@ fn OrderedObjectArrayPermutationUtil__s_main_1__pA(p_args: i64): i64 {
         mut l_data := i64(jr_newArray(l_TOTAL))
         _ = l_data
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         {
             mut l_i := i64(0)
@@ -241,31 +247,31 @@ _ = jfirst_N70420
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         Arrays__s_sortObjects_1(l_data)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_permutationVisitor := i64(ObjectPermutationVisitor__new_1(l_data))
         _ = l_permutationVisitor
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_ORIGINAL_DATA_LABEL := i64(jr_str("Original Data: "))
         _ = l_ORIGINAL_DATA_LABEL
         jr_print(l_ORIGINAL_DATA_LABEL)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_visit_1__hA__xAnyA(l_permutationVisitor, l_data)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_generate_2__hAO__xAnyA_ObjectPermutationVisitor(OrderedObjectArrayPermutationUtil__s_getInstance_0(), l_data, l_permutationVisitor)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

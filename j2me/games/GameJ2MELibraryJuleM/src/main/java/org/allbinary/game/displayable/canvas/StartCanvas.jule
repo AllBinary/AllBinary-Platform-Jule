@@ -15,6 +15,7 @@
 
 // jclass StartCanvas extends RunnableCanvas implements GameCanvasRunnableInterface MenuListener DisplayChangeEventListener
 // jfield StartCanvas basicColorFactory features openGLFeatureFactory myCommandsFactory gameAdStateFactory gameStateFactory gameInputStrings formUtil basicGameDemoPaintable specialAnimationInterface paintedSpecialAnimationInterface fullScreenUtil highScoresHelper realHighScoresPaintable highScoresPaintable state timeDelayHelper highScoresFactoryInterface menuInputProcessor menuForm gameInitializationInterfaceFactoryInterface initialized defaultPaintableInterface paintableInterface overlayPaintable tempWait inputToGameKeyMapping gameRunnable progressPaintable isSingleKeyRepeatableProcessing NONE gameKeyEventFactory SET_STATE baseGameStatistics
+// jprim StartCanvas state initialized tempWait isSingleKeyRepeatableProcessing
 let mut StartCanvas__sinit: i64 = i64(0)
 let mut StartCanvas__sv_id: i64 = i64(0)
 fn StartCanvas__sget_id(): i64 {
@@ -29,11 +30,11 @@ fn StartCanvas__sset_id(v: i64): i64 {
 let mut StartCanvas__sv_BOT_GAME_STATS: i64 = i64(0)
 fn StartCanvas__sget_BOT_GAME_STATS(): i64 {
     StartCanvas__clinit()
-    return StartCanvas__sv_BOT_GAME_STATS
+    return jr_rd(StartCanvas__sv_BOT_GAME_STATS)
 }
 fn StartCanvas__sset_BOT_GAME_STATS(v: i64): i64 {
     StartCanvas__clinit()
-    StartCanvas__sv_BOT_GAME_STATS = v
+    StartCanvas__sv_BOT_GAME_STATS = jr_rcswap(v, StartCanvas__sv_BOT_GAME_STATS)
     return v
 }
 fn StartCanvas__clinit(): i64 {
@@ -43,7 +44,7 @@ fn StartCanvas__clinit(): i64 {
     StartCanvas__sinit = 1
     RunnableCanvas__clinit()
     StartCanvas__sv_id = 0
-    StartCanvas__sv_BOT_GAME_STATS = jr_str("Bot Game Statistics: ")
+    StartCanvas__sv_BOT_GAME_STATS = jr_rcswap(jr_str("Bot Game Statistics: "), StartCanvas__sv_BOT_GAME_STATS)
     return 0
 }
 fn StartCanvas__initFields(this: i64): i64 {
@@ -244,15 +245,17 @@ fn StartCanvas__new_7(p_abeClientInformation: i64, p_commandListener: i64, p_hig
     return this
 }
 fn StartCanvas__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent(this: i64, p_displayChangeEvent: i64): i64 {
+    jr_fenterP(0)
     mut l_displayChangeEvent := i64(p_displayChangeEvent)
     _ = l_displayChangeEvent
         for {
@@ -289,64 +292,65 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(StartCanvas__uget_logUtil(this), jgetf_EXCEPTION(StartCanvas__uget_commonStrings(this)), this, jgetf_ON_DISPLAY_CHANGE_EVENT(StartCanvas__uget_canvasStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getCustomCommands_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_gameCommandsFactory := i64(GameCommandsFactory__s_getInstance_0())
         _ = l_gameCommandsFactory
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(J2MEUtil__s_isHTML_0()) {
             mut l_commandArray := i64(jr_arrayOf([i64(jgetf_START_COMMAND(l_gameCommandsFactory)), i64(jgetf_DISPLAY(HighScoreCommands__s_getInstance_0())), i64(GameInputMappingCanvas__sget_DISPLAY()), i64(jgetf_DISPLAY_ABOUT(l_gameCommandsFactory))]))
             _ = l_commandArray
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_commandArray
+            return jr_fret(l_commandArray)
         } else if jexc == 0 {
             mut l_commandList := i64(BasicArrayListD__new_0())
             _ = l_commandList
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_add_1__hU(l_commandList, jgetf_START_COMMAND(l_gameCommandsFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_inApplicationPurchaseFactory := i64(InApplicationPurchaseFactory__s_getInstance_0())
             _ = l_inApplicationPurchaseFactory
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jm_isEnabled_0(l_inApplicationPurchaseFactory)) {
                 mut l_list := i64(jm_getList_0(LockableFeatureFactory__s_getInstance_0()))
                 _ = l_list
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 if jr_test(jb(jt(jb(jm_size_0(l_list) > 0)) && jt(jnot(jm_isPurchased_1__hO__xLockableFeature(l_inApplicationPurchaseFactory, jm_get_1__hI(l_list, 0)))))) {
                     jm_add_1__hU(l_commandList, jgetf_BUY_COMMAND(l_gameCommandsFactory))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_add_1__hU(l_commandList, jgetf_DISPLAY(HighScoreCommands__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             for {
                 mut l_isOverScan := i64(jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())))
@@ -384,35 +388,36 @@ _ = l_e
                 jexc = 0
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_add_1__hU(l_commandList, jgetf_DISPLAY_ABOUT(l_gameCommandsFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_commandArray := i64(jm_toArray_0(l_commandList))
             _ = l_commandArray
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_commandArray
+            return jr_fret(l_commandArray)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StartCanvas__m_initCommands_1__pO__xCommandListener(this: i64, p_cmdListener: i64): i64 {
+    jr_fenterP(0)
     mut l_cmdListener := i64(p_cmdListener)
     _ = l_cmdListener
         jm_removeAllCommands_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_commandArray := i64(jm_getCustomCommands_0(this))
         _ = l_commandArray
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_size := i64(jr_alen(l_commandArray))
         _ = l_size
@@ -436,123 +441,136 @@ _ = jfirst_N100867
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         CustomGameMenuUtil__s_add_1__hO(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_initPostPaint_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn StartCanvas__m_mediaInit_0(this: i64): i64 {
+    jr_fenterP(0)
         AllBinaryMediaManager__s_init_1__hU(EarlySoundsFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_itemStateChanged_1__pO__xLcduiItem(this: i64, p_item: i64): i64 {
+    jr_fenterP(0)
     mut l_item := i64(p_item)
     _ = l_item
         ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(StartCanvas__uget_commonStrings(this)), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_initMenu_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_close_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_open_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_open_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_addListenerInterface_1__hO(BasicMotionGesturesHandler__s_getInstance_0(), jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addListener_1__hO(GameKeyEventHandler__s_getInstance_0(), jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_close_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_removeListener_1__hO(BasicMotionGesturesHandler__s_getInstance_0(), jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeListener_1__hO(GameKeyEventHandler__s_getInstance_0(), jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getSourceId_0(this: i64): i64 {
-        return StartCanvas__sget_id()
+    jr_fenterP(0)
+        return jr_fretP(StartCanvas__sget_id())
 }
 fn StartCanvas__m_keyPressed_1__pI(this: i64, p_keyCode: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
         jm_keyPressedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_keyReleased_1__pI(this: i64, p_keyCode: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
         jm_keyReleasedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_keyRepeated_1__pI(this: i64, p_keyCode: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
         jm_keyRepeatedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_keyPressedByDevice_2__pII(this: i64, p_keyCode: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
     _ = l_deviceId
         jm_addGameKeyEvent_2__hIZ(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_keyReleasedByDevice_2__pII(this: i64, p_keyCode: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
     _ = l_deviceId
         jm_removeGameKeyEvent_2__hIZ(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_keyRepeatedByDevice_2__pII(this: i64, p_keyCode: i64, p_deviceId: i64): i64 {
+    jr_fenterP(0)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_deviceId := i64(p_deviceId)
@@ -560,15 +578,16 @@ fn StartCanvas__m_keyRepeatedByDevice_2__pII(this: i64, p_keyCode: i64, p_device
         if jr_test(StartCanvas__uget_isSingleKeyRepeatableProcessing(this)) {
             jm_addGameKeyEvent_2__hIZ(this, l_keyCode, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_addGameKeyEvent_2__pIZ(this: i64, p_keyCode: i64, p_repeated: i64): i64 {
+    jr_fenterP(1)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_repeated := i64(p_repeated)
@@ -590,7 +609,7 @@ fn StartCanvas__m_addGameKeyEvent_2__pIZ(this: i64, p_keyCode: i64, p_repeated: 
     break
     }
             } else if jexc == 0 {
-                jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_NO_KEY(StartCanvas__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_ADD_KEY_EVENT(StartCanvas__uget_gameInputStrings(this)))
+                jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NO_KEY(StartCanvas__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_ADD_KEY_EVENT(StartCanvas__uget_gameInputStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -606,15 +625,16 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(StartCanvas__uget_logUtil(this), jr_str("Key Event Error"), this, jgetf_ADD_KEY_EVENT(StartCanvas__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_removeGameKeyEvent_2__pIZ(this: i64, p_keyCode: i64, p_repeated: i64): i64 {
+    jr_fenterP(1)
     mut l_keyCode := i64(p_keyCode)
     _ = l_keyCode
     mut l_repeated := i64(p_repeated)
@@ -636,7 +656,7 @@ fn StartCanvas__m_removeGameKeyEvent_2__pIZ(this: i64, p_keyCode: i64, p_repeate
     break
     }
             } else if jexc == 0 {
-                jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_NO_KEY(StartCanvas__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_REMOVE_KEY_EVENT(StartCanvas__uget_gameInputStrings(this)))
+                jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NO_KEY(StartCanvas__uget_gameInputStrings(this))), l_keyCode)), this, jgetf_REMOVE_KEY_EVENT(StartCanvas__uget_gameInputStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -652,132 +672,144 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(StartCanvas__uget_logUtil(this), jr_str("Key Event Error"), this, jgetf_REMOVE_KEY_EVENT(StartCanvas__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_pause_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_close_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setPaused_1__hZ(this, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_unPause_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_open_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setPaused_1__hZ(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_isPausable_0(this: i64): i64 {
+    jr_fenterP(0)
         if jr_test(jb(jm_getUsedRunnable_0(CurrentDisplayableFactory__s_getInstance_0()) == NullWaitGameRunnable__s_getInstance_0())) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fretP(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_isGameOver_0(this: i64): i64 {
-        jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NOT_IMPLEMENTED(StartCanvas__uget_commonStrings(this))), jr_str(" since not a game"))), this, jr_str("isGameOver"))
+    jr_fenterP(1)
+        jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NOT_IMPLEMENTED(StartCanvas__uget_commonStrings(this))), jr_str(" since not a game"))), this, jr_str("isGameOver"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn StartCanvas__m_setLoadStateHashtable_1__pO__xABHashtable(this: i64, p_hashtable: i64): i64 {
+    jr_fenterP(0)
     mut l_hashtable := i64(p_hashtable)
     _ = l_hashtable
         jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jr_str("Trying to continue a demo lol - only continue a game canvas not the demo"), this, jr_str("setLoadStateHashtable"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getLoadStateHashtable_0(this: i64): i64 {
+    jr_fenter(0)
         jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jr_str("Trying to continue a demo lol - only continue a game canvas not the demo"), this, jr_str("getLoadStateHashtable"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jgetf_NULL_TABLE(StartCanvas__uget_stdUtil(this))
+        return jr_fret(jgetf_NULL_TABLE(StartCanvas__uget_stdUtil(this)))
 }
 fn StartCanvas__m_getCurrentStateHashtable_0(this: i64): i64 {
+    jr_fenter(0)
         jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jr_str("Trying to save the AI lol"), this, jr_str("getCurrentStateHashtable"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jgetf_NULL_TABLE(StartCanvas__uget_stdUtil(this))
+        return jr_fret(jgetf_NULL_TABLE(StartCanvas__uget_stdUtil(this)))
 }
 fn StartCanvas__m_setHighScoreSubmitted_1__pZ(this: i64, p_isNotUsed: i64): i64 {
+    jr_fenterP(0)
     mut l_isNotUsed := i64(p_isNotUsed)
     _ = l_isNotUsed
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_paint_1__hO__xGraphics(StartCanvas__uget_paintableInterface(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paintXY_3__hOII__xGraphics_int_int(StartCanvas__uget_paintedSpecialAnimationInterface(this), l_graphics, 0, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paint_1__hO__xGraphics(StartCanvas__uget_highScoresPaintable(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paint_1__hO__xGraphics(jm_getBasicGameDemoPaintable_0(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paint_1__hO__xGraphics(StartCanvas__uget_overlayPaintable(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paint_1__hO__xGraphics(StartCanvas__uget_progressPaintable(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_paintThreed_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_paintThreed_1__hO__xGraphics(StartCanvas__uget_paintableInterface(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(StartCanvas__uget_paintedSpecialAnimationInterface(this), l_graphics, 0, 0, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_processGameOver_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jr_str("Not Implemented since not a game"), this, jr_str("setGameOver"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_demoStateChange_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_newState := i64(ji(StartCanvas__uget_state(this) + 1))
         _ = l_newState
         if jr_test(jb(l_newState > 2)) {
@@ -789,185 +821,196 @@ fn StartCanvas__m_demoStateChange_0(this: i64): i64 {
                 mut l_highScores := i64(jm_getNextHighScores_0(StartCanvas__uget_highScoresHelper(this)))
                 _ = l_highScores
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 if jr_test(jb(l_highScores == NullHighScoresSingletonFactory__s_getInstance_0())) {
                     l_newState = 0
                 } else if jexc == 0 {
                     jm_setHighScores_1__hO__xHighScores(jm_getRealHighScoresPaintable_0(this), l_highScores)
                     if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         jm_setState_1__hI(this, l_newState)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_updateDemoState_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_updateDemoState_0(this: i64): i64 {
+    jr_fenterP(0)
         PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_createInstance_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), StartCanvas__uget_state(this))), this, StartCanvas__uget_SET_STATE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setState_1__hI(jm_getBasicGameDemoPaintable_0(this), StartCanvas__uget_state(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(StartCanvas__uget_state(this) == 0)) {
             StartCanvas__uset_highScoresPaintable(this, NullPaintable__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             StartCanvas__uset_paintedSpecialAnimationInterface(this, jm_getSpecialAnimationInterface_0(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_reset_0(jm_getSpecialAnimationInterface_0(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(StartCanvas__uget_state(this) == 1)) {
             StartCanvas__uset_paintedSpecialAnimationInterface(this, SpecialAnimation__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(StartCanvas__uget_state(this) == 2)) {
             StartCanvas__uset_highScoresPaintable(this, jm_getRealHighScoresPaintable_0(this))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_gameAdState := i64(jm_getCurrentInstance_0(StartCanvas__uget_gameAdStateFactory(this)))
         _ = l_gameAdState
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_processPageAdState_0(l_gameAdState)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getNextRandom_0(this: i64): i64 {
+    jr_fenterP(0)
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(StartCanvas__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_createGameLayerManager_1__pI(this: i64, p_randomValue: i64): i64 {
+    jr_fenter(0)
     mut l_randomValue := i64(p_randomValue)
     _ = l_randomValue
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(StartCanvas__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StartCanvas__m_createRunnable_1__pI(this: i64, p_randomLevel: i64): i64 {
+    jr_fenter(0)
     mut l_randomLevel := i64(p_randomLevel)
     _ = l_randomLevel
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(StartCanvas__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StartCanvas__m_createCanvas_0(this: i64): i64 {
+    jr_fenterP(0)
         StartCanvas__uset_highScoresPaintable(this, NullPaintable__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_randomLevel := i64(jm_getNextRandom_0(this))
         _ = l_randomLevel
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_start_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn StartCanvas__m_preDemoProcess_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_update_0(StartCanvas__uget_overlayPaintable(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_process_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_processInputList_0(jm_getMenuInputProcessor_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_preDemoProcess_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jb(StartCanvas__uget_state(this) == 0)) {
             mut l_indexedAnimationBehavior := i64(jm_getAnimationBehavior_0(jm_getSpecialAnimationInterface_0(this)))
             _ = l_indexedAnimationBehavior
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if jr_test(jb(jgetf_loopIndex(l_indexedAnimationBehavior) < 1)) {
                 jm_setStartTimeTNT_0(StartCanvas__uget_timeDelayHelper(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_demoGameMidlet := i64(jm_getCustomCommandListener_0(this))
             _ = l_demoGameMidlet
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_startDemoGame_0(this: i64): i64 {
-    return 0
+    jr_fenterP(0)
+    return jr_fretP(0)
 }
 fn StartCanvas__m_processGame_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_run_0(StartCanvas__uget_gameRunnable(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_nextFrame_0(StartCanvas__uget_specialAnimationInterface(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_process_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jgetf_START_RUNNABLE(StartCanvas__uget_commonStrings(this)), this, jgetf_RUN(StartCanvas__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             mut l_progressCanvas := i64(ProgressCanvasFactory__s_getInstance_0())
@@ -1061,24 +1104,25 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(StartCanvas__uget_logUtil(this), jgetf_EXCEPTION(StartCanvas__uget_commonStrings(this)), this, jgetf_RUN(StartCanvas__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jgetf_END_RUNNABLE(StartCanvas__uget_commonStrings(this)), this, jgetf_RUN(StartCanvas__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_setRunning_1__pZ(this: i64, p_running: i64): i64 {
+    jr_fenterP(0)
     mut l_running := i64(p_running)
     _ = l_running
         RunnableCanvas__m_setRunning_1__hZ(this, l_running)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             if jr_test(jb(jt((jb(jt(jm_isDefault_1__hU(StartCanvas__uget_features(this), jgetf_OPENGL(StartCanvas__uget_openGLFeatureFactory(this)))) || jt(J2MEUtil__s_isHTML_0())))) && jt(jnot(l_running)))) {
@@ -1107,188 +1151,218 @@ _ = l_e
             jexc = 0
             jm_put_4__hSOSU(StartCanvas__uget_logUtil(this), jgetf_EXCEPTION(StartCanvas__uget_commonStrings(this)), this, StartCanvas__uget_SET_RUNNING(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_end_0(this: i64): i64 {
+    jr_fenterP(1)
         mut l_progressCanvas := i64(ProgressCanvasFactory__s_getInstance_0())
         _ = l_progressCanvas
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        jm_add_1__hS(StartCanvas__uget_baseGameStatistics(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), StartCanvas__sget_BOT_GAME_STATS()), jm_toString_0(StartCanvas__uget_baseGameStatistics(this))), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))))
+        jm_add_1__hS(StartCanvas__uget_baseGameStatistics(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), StartCanvas__sget_BOT_GAME_STATS()), jm_toString_0(StartCanvas__uget_baseGameStatistics(this))), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_init_0(StartCanvas__uget_baseGameStatistics(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isFeature_1__hU(StartCanvas__uget_features(this), jgetf_LOAD_ONDEMAND(MainFeatureFactory__s_getInstance_0()))) {
             jm_start_0(l_progressCanvas)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jr_str("Demo End"), this, jgetf_RUN(StartCanvas__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_close_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_removeListener_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_setGameState_1__pO__xGameState(this: i64, p_gameState: i64): i64 {
+    jr_fenterP(0)
     mut l_gameState := i64(p_gameState)
     _ = l_gameState
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getGameState_0(this: i64): i64 {
-        return jgetf_PLAYING_GAME_STATE(StartCanvas__uget_gameStateFactory(this))
+    jr_fenter(0)
+        return jr_fret(jgetf_PLAYING_GAME_STATE(StartCanvas__uget_gameStateFactory(this)))
 }
 fn StartCanvas__m_getState_0(this: i64): i64 {
-        return StartCanvas__uget_state(this)
+    jr_fenterP(0)
+        return jr_fretP(StartCanvas__uget_state(this))
 }
 fn StartCanvas__m_setState_1__pI(this: i64, p_state: i64): i64 {
+    jr_fenterP(0)
     mut l_state := i64(p_state)
     _ = l_state
         StartCanvas__uset_state(this, l_state)
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_isHighScoreSubmitted_0(this: i64): i64 {
+    jr_fenterP(0)
         jm_putF_3__hSOS(StartCanvas__uget_logUtil(this), jr_str("Wow the AI got a high score!"), this, jr_str("isHighScoreSubmitted"))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-        return 0
+        return jr_fretP(0)
 }
 fn StartCanvas__m_getRealHighScoresPaintable_0(this: i64): i64 {
-        return StartCanvas__uget_realHighScoresPaintable(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_realHighScoresPaintable(this))
 }
 fn StartCanvas__m_setSpecialAnimationInterface_1__pO__xSpecialAnimation(this: i64, p_specialAnimationInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_specialAnimationInterface := i64(p_specialAnimationInterface)
     _ = l_specialAnimationInterface
         jm_setFrame_1__hI(l_specialAnimationInterface, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         StartCanvas__uset_specialAnimationInterface(this, l_specialAnimationInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getSpecialAnimationInterface_0(this: i64): i64 {
-        return StartCanvas__uget_specialAnimationInterface(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_specialAnimationInterface(this))
 }
 fn StartCanvas__m_setPaintableInterface_1__pO__xPaintableInterface(this: i64, p_paintableInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_paintableInterface := i64(p_paintableInterface)
     _ = l_paintableInterface
         StartCanvas__uset_paintableInterface(this, l_paintableInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getPaintableInterface_0(this: i64): i64 {
-        return StartCanvas__uget_paintableInterface(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_paintableInterface(this))
 }
 fn StartCanvas__m_setDefaultPaintableInterface_1__pO__xPaintable(this: i64, p_defaultPaintableInterface: i64): i64 {
+    jr_fenterP(0)
     mut l_defaultPaintableInterface := i64(p_defaultPaintableInterface)
     _ = l_defaultPaintableInterface
         StartCanvas__uset_defaultPaintableInterface(this, l_defaultPaintableInterface)
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getDefaultPaintableInterface_0(this: i64): i64 {
-        return StartCanvas__uget_defaultPaintableInterface(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_defaultPaintableInterface(this))
 }
 fn StartCanvas__m_getHighScoresFactoryInterface_0(this: i64): i64 {
-        return StartCanvas__uget_highScoresFactoryInterface(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_highScoresFactoryInterface(this))
 }
 fn StartCanvas__m_setMenuInputProcessor_1__pO__xBasicMenuInputProcessor(this: i64, p_menuInputProcessor: i64): i64 {
+    jr_fenterP(0)
     mut l_menuInputProcessor := i64(p_menuInputProcessor)
     _ = l_menuInputProcessor
         StartCanvas__uset_menuInputProcessor(this, l_menuInputProcessor)
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getMenuInputProcessor_0(this: i64): i64 {
-        return StartCanvas__uget_menuInputProcessor(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_menuInputProcessor(this))
 }
 fn StartCanvas__m_getMenuForm_0(this: i64): i64 {
-        return StartCanvas__uget_menuForm(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_menuForm(this))
 }
 fn StartCanvas__m_setMenuForm_1__pO__xScrollSelectionForm(this: i64, p_menuForm: i64): i64 {
+    jr_fenterP(0)
     mut l_menuForm := i64(p_menuForm)
     _ = l_menuForm
         StartCanvas__uset_menuForm(this, l_menuForm)
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_isInitialized_0(this: i64): i64 {
-        return StartCanvas__uget_initialized(this)
+    jr_fenterP(0)
+        return jr_fretP(StartCanvas__uget_initialized(this))
 }
 fn StartCanvas__m_getOverlayPaintable_0(this: i64): i64 {
-        return StartCanvas__uget_overlayPaintable(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_overlayPaintable(this))
 }
 fn StartCanvas__m_setBasicGameDemoPaintable_1__pO__xStatePaintable(this: i64, p_basicGameDemoPaintable: i64): i64 {
+    jr_fenterP(0)
     mut l_basicGameDemoPaintable := i64(p_basicGameDemoPaintable)
     _ = l_basicGameDemoPaintable
         StartCanvas__uset_basicGameDemoPaintable(this, l_basicGameDemoPaintable)
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getBasicGameDemoPaintable_0(this: i64): i64 {
-        return StartCanvas__uget_basicGameDemoPaintable(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_basicGameDemoPaintable(this))
 }
 fn StartCanvas__m_setTempWait_1__pI(this: i64, p_tempWait: i64): i64 {
+    jr_fenterP(0)
     mut l_tempWait := i64(p_tempWait)
     _ = l_tempWait
         StartCanvas__uset_tempWait(this, l_tempWait)
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getTempWait_0(this: i64): i64 {
-        return StartCanvas__uget_tempWait(this)
+    jr_fenterP(0)
+        return jr_fretP(StartCanvas__uget_tempWait(this))
 }
 fn StartCanvas__m_isSingleThread_0(this: i64): i64 {
-        return jb(jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) || jt(SWTUtil__sget_isSWT()))
+    jr_fenterP(0)
+        return jr_fretP(jb(jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) || jt(SWTUtil__sget_isSWT())))
 }
 fn StartCanvas__m_isRunningInAnotherThread_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_features := i64(Features__s_getInstance_0())
         _ = l_features
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_openGLFeatureFactory := i64(OpenGLFeatureFactory__s_getInstance_0())
         _ = l_openGLFeatureFactory
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         if jr_test(jm_isDefault_1__hU(l_features, jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory))) {
-            return 1
+            return jr_fretP(1)
         } else if jexc == 0 {
-            return jm_isRunning_0(this)
+            return jr_fretP(jm_isRunning_0(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn StartCanvas__m_getGameInitializationInterfaceFactoryInterface_0(this: i64): i64 {
-        return StartCanvas__uget_gameInitializationInterfaceFactoryInterface(this)
+    jr_fenter(0)
+        return jr_fret(StartCanvas__uget_gameInitializationInterfaceFactoryInterface(this))
 }
 fn StartCanvas__m_getTitle_0(this: i64): i64 {
-        return RunnableCanvas__m_getTitle_0(this)
+    jr_fenter(0)
+        return jr_fret(RunnableCanvas__m_getTitle_0(this))
 }
 fn StartCanvas__m_isPaused_0(this: i64): i64 {
-        return RunnableCanvas__m_isPaused_0(this)
+    jr_fenterP(0)
+        return jr_fretP(RunnableCanvas__m_isPaused_0(this))
 }
 fn StartCanvas__m_getType_0(this: i64): i64 {
-        return RunnableCanvas__m_getType_0(this)
+    jr_fenterP(0)
+        return jr_fretP(RunnableCanvas__m_getType_0(this))
 }
 

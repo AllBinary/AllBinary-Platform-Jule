@@ -15,35 +15,36 @@
 
 // jclass GameInputMappingInstructionsCanvas extends GameCommandCanvas
 // jfield GameInputMappingInstructionsCanvas drawStringUtil TITLE instructions colorFillPaintable anchor
+// jprim GameInputMappingInstructionsCanvas anchor
 let mut GameInputMappingInstructionsCanvas__sinit: i64 = i64(0)
 let mut GameInputMappingInstructionsCanvas__sv_DISPLAY: i64 = i64(0)
 fn GameInputMappingInstructionsCanvas__sget_DISPLAY(): i64 {
     GameInputMappingInstructionsCanvas__clinit()
-    return GameInputMappingInstructionsCanvas__sv_DISPLAY
+    return jr_rd(GameInputMappingInstructionsCanvas__sv_DISPLAY)
 }
 fn GameInputMappingInstructionsCanvas__sset_DISPLAY(v: i64): i64 {
     GameInputMappingInstructionsCanvas__clinit()
-    GameInputMappingInstructionsCanvas__sv_DISPLAY = v
+    GameInputMappingInstructionsCanvas__sv_DISPLAY = jr_rcswap(v, GameInputMappingInstructionsCanvas__sv_DISPLAY)
     return v
 }
 let mut GameInputMappingInstructionsCanvas__sv_CLOSE: i64 = i64(0)
 fn GameInputMappingInstructionsCanvas__sget_CLOSE(): i64 {
     GameInputMappingInstructionsCanvas__clinit()
-    return GameInputMappingInstructionsCanvas__sv_CLOSE
+    return jr_rd(GameInputMappingInstructionsCanvas__sv_CLOSE)
 }
 fn GameInputMappingInstructionsCanvas__sset_CLOSE(v: i64): i64 {
     GameInputMappingInstructionsCanvas__clinit()
-    GameInputMappingInstructionsCanvas__sv_CLOSE = v
+    GameInputMappingInstructionsCanvas__sv_CLOSE = jr_rcswap(v, GameInputMappingInstructionsCanvas__sv_CLOSE)
     return v
 }
 let mut GameInputMappingInstructionsCanvas__sv_NAME: i64 = i64(0)
 fn GameInputMappingInstructionsCanvas__sget_NAME(): i64 {
     GameInputMappingInstructionsCanvas__clinit()
-    return GameInputMappingInstructionsCanvas__sv_NAME
+    return jr_rd(GameInputMappingInstructionsCanvas__sv_NAME)
 }
 fn GameInputMappingInstructionsCanvas__sset_NAME(v: i64): i64 {
     GameInputMappingInstructionsCanvas__clinit()
-    GameInputMappingInstructionsCanvas__sv_NAME = v
+    GameInputMappingInstructionsCanvas__sv_NAME = jr_rcswap(v, GameInputMappingInstructionsCanvas__sv_NAME)
     return v
 }
 fn GameInputMappingInstructionsCanvas__clinit(): i64 {
@@ -52,9 +53,9 @@ fn GameInputMappingInstructionsCanvas__clinit(): i64 {
     }
     GameInputMappingInstructionsCanvas__sinit = 1
     GameCommandCanvas__clinit()
-    GameInputMappingInstructionsCanvas__sv_DISPLAY = Command__new_4(jr_str("Help"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1)
-    GameInputMappingInstructionsCanvas__sv_CLOSE = Command__new_4(jr_str("Close"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1)
-    GameInputMappingInstructionsCanvas__sv_NAME = jr_str("GameInputMappingInstructionsCanvas")
+    GameInputMappingInstructionsCanvas__sv_DISPLAY = jr_rcswap(Command__new_4(jr_str("Help"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1), GameInputMappingInstructionsCanvas__sv_DISPLAY)
+    GameInputMappingInstructionsCanvas__sv_CLOSE = jr_rcswap(Command__new_4(jr_str("Close"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1), GameInputMappingInstructionsCanvas__sv_CLOSE)
+    GameInputMappingInstructionsCanvas__sv_NAME = jr_rcswap(jr_str("GameInputMappingInstructionsCanvas"), GameInputMappingInstructionsCanvas__sv_NAME)
     return 0
 }
 fn GameInputMappingInstructionsCanvas__initFields(this: i64): i64 {
@@ -107,59 +108,61 @@ fn GameInputMappingInstructionsCanvas__new_2(p_commandListener: i64, p_allBinary
     return this
 }
 fn GameInputMappingInstructionsCanvas__m_initCommands_1__pO__xCommandListener(this: i64, p_cmdListener: i64): i64 {
+    jr_fenterP(0)
     mut l_cmdListener := i64(p_cmdListener)
     _ = l_cmdListener
         jm_removeAllCommands_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_addCommand_1__hO(this, GameInputMappingInstructionsCanvas__sget_CLOSE())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn GameInputMappingInstructionsCanvas__m_paint_1__pO__xGraphics(this: i64, p_graphics: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
         jm_process_1__hO__xGraphics(GameInputMappingInstructionsCanvas__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_paint_1__hO__xGraphics(GameInputMappingInstructionsCanvas__uget_colorFillPaintable(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_halfWidth := i64(jm_getLastHalfWidth_0(GameInputMappingInstructionsCanvas__uget_displayInfo(this)))
         _ = l_halfWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_beginWidth := i64((jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), GameInputMappingInstructionsCanvas__uget_TITLE(this)), 1)))
         _ = l_beginWidth
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_setColor_1__hI(l_graphics, GameInputMappingInstructionsCanvas__uget_foregroundColor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawString_4__hSIII(l_graphics, GameInputMappingInstructionsCanvas__uget_TITLE(this), ji(l_halfWidth - l_beginWidth), GameInputMappingInstructionsCanvas__uget_fontHeight(this), GameInputMappingInstructionsCanvas__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_drawCenterStrings_6__hOAIIII(GameInputMappingInstructionsCanvas__uget_drawStringUtil(this), l_graphics, GameInputMappingInstructionsCanvas__uget_instructions(this), jm_getLastWidth_0(GameInputMappingInstructionsCanvas__uget_displayInfo(this)), GameInputMappingInstructionsCanvas__uget_fontHeight(this), l_halfWidth, ji(3 * GameInputMappingInstructionsCanvas__uget_fontHeight(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         GameCommandCanvas__m_paint_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

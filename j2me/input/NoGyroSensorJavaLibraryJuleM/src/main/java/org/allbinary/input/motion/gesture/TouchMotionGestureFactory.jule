@@ -19,11 +19,11 @@ let mut TouchMotionGestureFactory__sinit: i64 = i64(0)
 let mut TouchMotionGestureFactory__sv_instance: i64 = i64(0)
 fn TouchMotionGestureFactory__sget_instance(): i64 {
     TouchMotionGestureFactory__clinit()
-    return TouchMotionGestureFactory__sv_instance
+    return jr_rd(TouchMotionGestureFactory__sv_instance)
 }
 fn TouchMotionGestureFactory__sset_instance(v: i64): i64 {
     TouchMotionGestureFactory__clinit()
-    TouchMotionGestureFactory__sv_instance = v
+    TouchMotionGestureFactory__sv_instance = jr_rcswap(v, TouchMotionGestureFactory__sv_instance)
     return v
 }
 fn TouchMotionGestureFactory__clinit(): i64 {
@@ -32,24 +32,25 @@ fn TouchMotionGestureFactory__clinit(): i64 {
     }
     TouchMotionGestureFactory__sinit = 1
     Object__clinit()
-    TouchMotionGestureFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    TouchMotionGestureFactory__sv_instance = jr_rcswap(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), TouchMotionGestureFactory__sv_instance)
     return 0
 }
 fn TouchMotionGestureFactory__initFields(this: i64): i64 {
     return 0
 }
 fn TouchMotionGestureFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TouchMotionGestureFactory__clinit()
         if jr_test(jb(TouchMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
             TouchMotionGestureFactory__sset_instance(TouchMotionGestureFactory__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return TouchMotionGestureFactory__sget_instance()
+        return jr_fret(TouchMotionGestureFactory__sget_instance())
 }
 fn TouchMotionGestureFactory__init_0(this: i64): i64 {
     Object__init_0(this)

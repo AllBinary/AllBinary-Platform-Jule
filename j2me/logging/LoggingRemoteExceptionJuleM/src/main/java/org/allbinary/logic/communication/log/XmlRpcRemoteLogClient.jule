@@ -52,6 +52,7 @@ fn XmlRpcRemoteLogClient__new_1(p_clientInfo: i64): i64 {
     return this
 }
 fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: i64, p_anyType: i64): i64 {
+    jr_fenter(0)
     mut l_anyType := i64(p_anyType)
     _ = l_anyType
         for {
@@ -98,11 +99,11 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: i64, p_anyType: i64): i64 {
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_concat(jgetf_RESULT_(CommonLabels__s_getInstance_0()), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())), jm_toString_0(l_result)))
+            jr_println(jr_concatF(jr_concat(jgetf_RESULT_(CommonLabels__s_getInstance_0()), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())), jm_toString_0(l_result), 1, 0))
             if (jexc != 0) {
     break
     }
-            return l_result
+            return jr_fret(l_result)
         }
         if (jexc != 0 && (jr_catch(jcid_IOException))) {
             mut l_e := i64(jexc)
@@ -110,33 +111,33 @@ _ = l_e
             jexc = 0
             jr_println(jr_str("IOException Trying Other Servers"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jr_test(jnot(jm_startsWith_1__hS(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this)))) {
-                return jm_tryAnother_1__hO__xAny(this, l_anyType)
+                return jr_fret(jm_tryAnother_1__hO__xAny(this, l_anyType))
             } else if jexc == 0 {
                 jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_XmlRpcException))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            return jm_tryAnother_1__hO__xAny(this, l_anyType)
+            return jr_fret(jm_tryAnother_1__hO__xAny(this, l_anyType))
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
 _ = l_e
             jexc = 0
-            return jm_tryAnother_1__hO__xAny(this, l_anyType)
+            return jr_fret(jm_tryAnother_1__hO__xAny(this, l_anyType))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

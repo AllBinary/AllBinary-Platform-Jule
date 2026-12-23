@@ -50,6 +50,7 @@ fn Basket__new_0(): i64 {
     return this
 }
 fn Basket__m_addItem_2__pSS(this: i64, p_id: i64, p_num: i64): i64 {
+    jr_fenterP(0)
     mut l_id := i64(p_id)
     _ = l_id
     mut l_num := i64(p_num)
@@ -58,48 +59,50 @@ fn Basket__m_addItem_2__pSS(this: i64, p_id: i64, p_num: i64): i64 {
             mut l_oldNumStr := i64(jr_newString1(jm_get_1__hS(Basket__uget_items(this), l_id)))
             _ = l_oldNumStr
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_oldNumInt := i64(Integer__s_valueOfString_1(l_oldNumStr))
             _ = l_oldNumInt
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_numInt := i64(Integer__s_valueOfString_1(l_num))
             _ = l_numInt
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             mut l_newNumInt := i64(Integer__new_1(ji(jm_intValue_0(l_oldNumInt) + jm_intValue_0(l_numInt))))
             _ = l_newNumInt
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_put_2__hSS(Basket__uget_items(this), l_id, jm_toString_0(l_newNumInt))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_put_2__hSS(Basket__uget_items(this), l_id, l_num)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Basket__m_removeItem_1__pS(this: i64, p_id: i64): i64 {
+    jr_fenterP(0)
     mut l_id := i64(p_id)
     _ = l_id
         jm_remove_1__hS(Basket__uget_items(this), l_id)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Basket__m_adjustItem_2__pSS(this: i64, p_id: i64, p_num: i64): i64 {
+    jr_fenterP(0)
     mut l_id := i64(p_id)
     _ = l_id
     mut l_num := i64(p_num)
@@ -107,35 +110,36 @@ fn Basket__m_adjustItem_2__pSS(this: i64, p_id: i64, p_num: i64): i64 {
         if jr_test(jb(jm_intValue_0(Integer__s_valueOfString_1(l_num)) > 0)) {
             jm_put_2__hSS(Basket__uget_items(this), l_id, l_num)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jexc == 0 {
             jm_remove_1__hS(Basket__uget_items(this), l_id)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn Basket__m_getTotalWeight_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_itemsAndNumberInBasket := i64(jm_getItems_0(this))
         _ = l_itemsAndNumberInBasket
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_totalWeight := i64(Money__new_0())
         _ = l_totalWeight
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_size_0(l_itemsAndNumberInBasket) > 0)) {
             mut l_items := i64(jm_keySet_0(l_itemsAndNumberInBasket))
             _ = l_items
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_product := i64(0)
             _ = l_product
@@ -144,7 +148,7 @@ fn Basket__m_getTotalWeight_0(this: i64): i64 {
             mut l_itemArray := i64(jm_toArray_0(l_items))
             _ = l_itemArray
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_size := i64(jr_alen(l_itemArray))
             _ = l_size
@@ -180,69 +184,74 @@ _ = jfirst_N74282
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_totalWeight)
+        return jr_fret(jm_toString_0(l_totalWeight))
 }
 fn Basket__m_getNumberOfItems_0(this: i64): i64 {
-        return Integer__new_1(jm_size_0(Basket__uget_items(this)))
+    jr_fenter(0)
+        return jr_fret(Integer__new_1(jm_size_0(Basket__uget_items(this))))
 }
 fn Basket__m_getIds_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_set := i64(jm_keySet_0(Basket__uget_items(this)))
         _ = l_set
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_set
+        return jr_fret(l_set)
 }
 fn Basket__m_getItems_0(this: i64): i64 {
-        return Basket__uget_items(this)
+    jr_fenter(0)
+        return jr_fret(Basket__uget_items(this))
 }
 fn Basket__m_getNumberOf_1__pS(this: i64, p_product: i64): i64 {
+    jr_fenter(0)
     mut l_product := i64(p_product)
     _ = l_product
         mut l_numStr := i64(jm_get_1__hS(Basket__uget_items(this), l_product))
         _ = l_numStr
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Integer__s_valueOfString_1(l_numStr)
+        return jr_fret(Integer__s_valueOfString_1(l_numStr))
 }
 fn Basket__m_getSubTotal_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_itemsAndNumberInBasket := i64(jm_getItems_0(this))
         _ = l_itemsAndNumberInBasket
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_subTotal := i64(Money__new_0())
         _ = l_subTotal
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jm_size_0(l_itemsAndNumberInBasket) > 0)) {
             mut l_items := i64(jm_keySet_0(l_itemsAndNumberInBasket))
             _ = l_items
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_inventoryEntityFactory := i64(InventoryEntityFactory__s_getInstance_0())
             _ = l_inventoryEntityFactory
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_inventoryEntity := i64(jm_getInventoryEntityInstance_0(l_inventoryEntityFactory))
             _ = l_inventoryEntity
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_itemArray := i64(jm_toArray_0(l_items))
             _ = l_itemArray
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             mut l_size := i64(jr_alen(l_itemArray))
             _ = l_size
@@ -285,12 +294,12 @@ _ = jfirst_N75386
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_subTotal
+        return jr_fret(l_subTotal)
 }
 

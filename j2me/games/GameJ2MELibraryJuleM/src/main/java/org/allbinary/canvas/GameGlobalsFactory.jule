@@ -15,15 +15,16 @@
 
 // jclass GameGlobalsFactory extends Object
 // jfield GameGlobalsFactory newCanvas newDisplaybleTime point
+// jprim GameGlobalsFactory newCanvas newDisplaybleTime
 let mut GameGlobalsFactory__sinit: i64 = i64(0)
 let mut GameGlobalsFactory__sv_instance: i64 = i64(0)
 fn GameGlobalsFactory__sget_instance(): i64 {
     GameGlobalsFactory__clinit()
-    return GameGlobalsFactory__sv_instance
+    return jr_rd(GameGlobalsFactory__sv_instance)
 }
 fn GameGlobalsFactory__sset_instance(v: i64): i64 {
     GameGlobalsFactory__clinit()
-    GameGlobalsFactory__sv_instance = v
+    GameGlobalsFactory__sv_instance = jr_rcswap(v, GameGlobalsFactory__sv_instance)
     return v
 }
 fn GameGlobalsFactory__clinit(): i64 {
@@ -32,7 +33,7 @@ fn GameGlobalsFactory__clinit(): i64 {
     }
     GameGlobalsFactory__sinit = 1
     Object__clinit()
-    GameGlobalsFactory__sv_instance = GameGlobalsFactory__new_0()
+    GameGlobalsFactory__sv_instance = jr_rcswap(GameGlobalsFactory__new_0(), GameGlobalsFactory__sv_instance)
     return 0
 }
 fn GameGlobalsFactory__initFields(this: i64): i64 {
@@ -68,7 +69,8 @@ fn GameGlobalsFactory__new_0(): i64 {
     return this
 }
 fn GameGlobalsFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameGlobalsFactory__clinit()
-        return GameGlobalsFactory__sget_instance()
+        return jr_fret(GameGlobalsFactory__sget_instance())
 }
 

@@ -18,11 +18,11 @@ let mut MidletIcon__sinit: i64 = i64(0)
 let mut MidletIcon__sv_RESOURCE: i64 = i64(0)
 fn MidletIcon__sget_RESOURCE(): i64 {
     MidletIcon__clinit()
-    return MidletIcon__sv_RESOURCE
+    return jr_rd(MidletIcon__sv_RESOURCE)
 }
 fn MidletIcon__sset_RESOURCE(v: i64): i64 {
     MidletIcon__clinit()
-    MidletIcon__sv_RESOURCE = v
+    MidletIcon__sv_RESOURCE = jr_rcswap(v, MidletIcon__sv_RESOURCE)
     return v
 }
 fn MidletIcon__clinit(): i64 {
@@ -31,7 +31,7 @@ fn MidletIcon__clinit(): i64 {
     }
     MidletIcon__sinit = 1
     Object__clinit()
-    MidletIcon__sv_RESOURCE = jr_str("icon")
+    MidletIcon__sv_RESOURCE = jr_rcswap(jr_str("icon"), MidletIcon__sv_RESOURCE)
     return 0
 }
 fn MidletIcon__initFields(this: i64): i64 {

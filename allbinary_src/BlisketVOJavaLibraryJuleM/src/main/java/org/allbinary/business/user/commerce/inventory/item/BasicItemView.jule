@@ -64,50 +64,51 @@ fn BasicItemView__new_2(p_itemInterface: i64, p_vector: i64): i64 {
     return this
 }
 fn BasicItemView__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
             jm_putF_3__hSOS(BasicItemView__uget_logUtil(this), jgetf_START(BasicItemView__uget_commonStrings(this)), this, jr_str("toXmlNode"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hashMap := i64(jm_toHashMap_0(BasicItemView__uget_itemInterface(this)))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_EMPTY_STRING := i64(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         _ = l_EMPTY_STRING
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_IMAGE(BasicItemView__uget_basicItemData(this)), l_EMPTY_STRING)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_stringUtil := i64(StringUtil__s_getInstance_0())
         _ = l_stringUtil
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_keySet := i64(jm_keySet_0(l_hashMap))
         _ = l_keySet
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_node := i64(jm_createElement_1__hS(l_document, jgetf_ITEM(BasicItemView__uget_basicItemData(this))))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_nameArray := i64(jm_toArray_0(l_keySet))
         _ = l_nameArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size2 := i64(jr_alen(l_nameArray))
         _ = l_size2
@@ -145,21 +146,21 @@ _ = jfirst_N73103
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_totalNode := i64(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_TOTAL(BasicItemView__uget_basicItemData(this)), jm_toString_0(jm_getTotal_0(BasicItemView__uget_itemInterface(this)))))
         _ = l_totalNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_node, l_totalNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_size := i64(jm_size_0(BasicItemView__uget_vector(this)))
         _ = l_size
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             mut l_index := i64(0)
@@ -191,14 +192,16 @@ _ = jfirst_N73611
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn BasicItemView__m_toXmlDoc_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 fn BasicItemView__m_view_0(this: i64): i64 {
-        return 0
+    jr_fenter(0)
+        return jr_fret(0)
 }
 

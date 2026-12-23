@@ -49,23 +49,25 @@ fn ContextConfigurationDomDocumentMapping__new_1(p_contextConfigurationInterface
     return this
 }
 fn ContextConfigurationDomDocumentMapping__m_toXmlDoc_0(this: i64): i64 {
+    jr_fenter(1)
         mut l_document := i64(DomDocumentHelper__s_create_0())
         _ = l_document
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        mut l_node := i64(jm_toXmlNode_1__hO__xDocument(ContextConfigurationView__new_1(ContextConfigurationDomDocumentMapping__uget_contextConfigurationInterface(this)), l_document))
+        mut l_node := i64(jm_toXmlNode_1__hO__xDocument(jr_hold(0, ContextConfigurationView__new_1(ContextConfigurationDomDocumentMapping__uget_contextConfigurationInterface(this))), l_document))
         _ = l_node
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_document, l_node)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_document
+        return jr_fret(l_document)
 }
 fn ContextConfigurationDomDocumentMapping__m_toDomDocumentString_0(this: i64): i64 {
-        return XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(this))
+    jr_fenter(0)
+        return jr_fret(XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(this)))
 }
 

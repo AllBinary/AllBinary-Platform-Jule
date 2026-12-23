@@ -15,6 +15,7 @@
 
 // jclass EmailEvent extends EventObject
 // jfield EmailEvent emailInfo userEmailEventNameData attempts
+// jprim EmailEvent attempts
 let mut EmailEvent__sinit: i64 = i64(0)
 fn EmailEvent__clinit(): i64 {
     if (EmailEvent__sinit != 0) {
@@ -56,47 +57,51 @@ fn EmailEvent__new_4(p_emailEventHandler: i64, p_userEmailEventNameData: i64, p_
     return this
 }
 fn EmailEvent__m_getEmailInfo_0(this: i64): i64 {
-        return EmailEvent__uget_emailInfo(this)
+    jr_fenter(0)
+        return jr_fret(EmailEvent__uget_emailInfo(this))
 }
 fn EmailEvent__m_getAttempts_0(this: i64): i64 {
-        return EmailEvent__uget_attempts(this)
+    jr_fenterP(0)
+        return jr_fretP(EmailEvent__uget_attempts(this))
 }
 fn EmailEvent__m_setAttempts_1__pI(this: i64, p_attempts: i64): i64 {
+    jr_fenterP(0)
     mut l_attempts := i64(p_attempts)
     _ = l_attempts
         EmailEvent__uset_attempts(this, l_attempts)
-    return 0
+    return jr_fretP(0)
 }
 fn EmailEvent__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("EmailEvent Log: \x0a"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Event Name: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(EmailEvent__uget_userEmailEventNameData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getEmailInfo_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\x0aNumber of Attempts: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getAttempts_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

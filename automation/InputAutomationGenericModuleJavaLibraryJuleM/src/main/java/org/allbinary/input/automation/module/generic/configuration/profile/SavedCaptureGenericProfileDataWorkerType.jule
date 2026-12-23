@@ -15,15 +15,16 @@
 
 // jclass SavedCaptureGenericProfileDataWorkerType extends GenericProfileDataWorkerType
 // jfield SavedCaptureGenericProfileDataWorkerType path lastFrame
+// jprim SavedCaptureGenericProfileDataWorkerType lastFrame
 let mut SavedCaptureGenericProfileDataWorkerType__sinit: i64 = i64(0)
 let mut SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE: i64 = i64(0)
 fn SavedCaptureGenericProfileDataWorkerType__sget_SAVED_CAPTURE(): i64 {
     SavedCaptureGenericProfileDataWorkerType__clinit()
-    return SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE
+    return jr_rd(SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE)
 }
 fn SavedCaptureGenericProfileDataWorkerType__sset_SAVED_CAPTURE(v: i64): i64 {
     SavedCaptureGenericProfileDataWorkerType__clinit()
-    SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE = v
+    SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE = jr_rcswap(v, SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE)
     return v
 }
 fn SavedCaptureGenericProfileDataWorkerType__clinit(): i64 {
@@ -32,7 +33,7 @@ fn SavedCaptureGenericProfileDataWorkerType__clinit(): i64 {
     }
     SavedCaptureGenericProfileDataWorkerType__sinit = 1
     GenericProfileDataWorkerType__clinit()
-    SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE = SavedCaptureGenericProfileDataWorkerType__new_3(jr_concat(jr_str("Saved "), jm_getName_0(InputImageType__sget_CAPTURE())), jr_str("c:\\share\\captures\\2\\"), 100)
+    SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE = jr_rcswap(SavedCaptureGenericProfileDataWorkerType__new_3(jr_concat(jr_str("Saved "), jm_getName_0(InputImageType__sget_CAPTURE())), jr_str("c:\\share\\captures\\2\\"), 100), SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE)
     return 0
 }
 fn SavedCaptureGenericProfileDataWorkerType__initFields(this: i64): i64 {
@@ -71,21 +72,25 @@ fn SavedCaptureGenericProfileDataWorkerType__new_3(p_name: i64, p_path: i64, p_l
     return this
 }
 fn SavedCaptureGenericProfileDataWorkerType__m_getPath_0(this: i64): i64 {
-        return SavedCaptureGenericProfileDataWorkerType__uget_path(this)
+    jr_fenter(0)
+        return jr_fret(SavedCaptureGenericProfileDataWorkerType__uget_path(this))
 }
 fn SavedCaptureGenericProfileDataWorkerType__m_setPath_1__pS(this: i64, p_path: i64): i64 {
+    jr_fenterP(0)
     mut l_path := i64(p_path)
     _ = l_path
         SavedCaptureGenericProfileDataWorkerType__uset_path(this, l_path)
-    return 0
+    return jr_fretP(0)
 }
 fn SavedCaptureGenericProfileDataWorkerType__m_getLastFrame_0(this: i64): i64 {
-        return SavedCaptureGenericProfileDataWorkerType__uget_lastFrame(this)
+    jr_fenterP(0)
+        return jr_fretP(SavedCaptureGenericProfileDataWorkerType__uget_lastFrame(this))
 }
 fn SavedCaptureGenericProfileDataWorkerType__m_setLastFrame_1__pI(this: i64, p_lastFrame: i64): i64 {
+    jr_fenterP(0)
     mut l_lastFrame := i64(p_lastFrame)
     _ = l_lastFrame
         SavedCaptureGenericProfileDataWorkerType__uset_lastFrame(this, l_lastFrame)
-    return 0
+    return jr_fretP(0)
 }
 

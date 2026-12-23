@@ -18,11 +18,11 @@ let mut EarlySoundsFactory__sinit: i64 = i64(0)
 let mut EarlySoundsFactory__sv_instance: i64 = i64(0)
 fn EarlySoundsFactory__sget_instance(): i64 {
     EarlySoundsFactory__clinit()
-    return EarlySoundsFactory__sv_instance
+    return jr_rd(EarlySoundsFactory__sv_instance)
 }
 fn EarlySoundsFactory__sset_instance(v: i64): i64 {
     EarlySoundsFactory__clinit()
-    EarlySoundsFactory__sv_instance = v
+    EarlySoundsFactory__sv_instance = jr_rcswap(v, EarlySoundsFactory__sv_instance)
     return v
 }
 fn EarlySoundsFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn EarlySoundsFactory__clinit(): i64 {
     }
     EarlySoundsFactory__sinit = 1
     BaseSoundsFactory__clinit()
-    EarlySoundsFactory__sv_instance = EarlySoundsFactory__new_0()
+    EarlySoundsFactory__sv_instance = jr_rcswap(EarlySoundsFactory__new_0(), EarlySoundsFactory__sv_instance)
     return 0
 }
 fn EarlySoundsFactory__initFields(this: i64): i64 {
@@ -55,25 +55,27 @@ fn EarlySoundsFactory__new_0(): i64 {
     return this
 }
 fn EarlySoundsFactory__m_getSoundInterfaceArray_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_soundInterfaceArray := i64(jr_newArray(2))
         _ = l_soundInterfaceArray
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_index := i64(0)
         _ = l_index
         jr_aset(l_soundInterfaceArray, jr_postinc(&l_index), SelectSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_soundInterfaceArray, jr_postinc(&l_index), ErrorSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_soundInterfaceArray
+        return jr_fret(l_soundInterfaceArray)
 }
 fn EarlySoundsFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     EarlySoundsFactory__clinit()
-        return EarlySoundsFactory__sget_instance()
+        return jr_fret(EarlySoundsFactory__sget_instance())
 }
 

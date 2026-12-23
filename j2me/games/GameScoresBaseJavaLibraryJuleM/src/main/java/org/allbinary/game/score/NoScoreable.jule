@@ -18,11 +18,11 @@ let mut NoScoreable__sinit: i64 = i64(0)
 let mut NoScoreable__sv_SINGLETON: i64 = i64(0)
 fn NoScoreable__sget_SINGLETON(): i64 {
     NoScoreable__clinit()
-    return NoScoreable__sv_SINGLETON
+    return jr_rd(NoScoreable__sv_SINGLETON)
 }
 fn NoScoreable__sset_SINGLETON(v: i64): i64 {
     NoScoreable__clinit()
-    NoScoreable__sv_SINGLETON = v
+    NoScoreable__sv_SINGLETON = jr_rcswap(v, NoScoreable__sv_SINGLETON)
     return v
 }
 fn NoScoreable__clinit(): i64 {
@@ -31,15 +31,16 @@ fn NoScoreable__clinit(): i64 {
     }
     NoScoreable__sinit = 1
     Scoreable__clinit()
-    NoScoreable__sv_SINGLETON = NoScoreable__new_0()
+    NoScoreable__sv_SINGLETON = jr_rcswap(NoScoreable__new_0(), NoScoreable__sv_SINGLETON)
     return 0
 }
 fn NoScoreable__initFields(this: i64): i64 {
     return 0
 }
 fn NoScoreable__s_getInstance_0(): i64 {
+    jr_fenter(0)
     NoScoreable__clinit()
-        return NoScoreable__sget_SINGLETON()
+        return jr_fret(NoScoreable__sget_SINGLETON())
 }
 fn NoScoreable__init_0(this: i64): i64 {
         Scoreable__init_1(this, 0)
@@ -60,13 +61,15 @@ fn NoScoreable__new_0(): i64 {
     return this
 }
 fn NoScoreable__m_addPoints_1__pI(this: i64, p_points: i64): i64 {
+    jr_fenterP(0)
     mut l_points := i64(p_points)
     _ = l_points
-    return 0
+    return jr_fretP(0)
 }
 fn NoScoreable__m_removePoints_1__pI(this: i64, p_points: i64): i64 {
+    jr_fenterP(0)
     mut l_points := i64(p_points)
     _ = l_points
-    return 0
+    return jr_fretP(0)
 }
 

@@ -19,11 +19,11 @@ let mut GameOptionsFormFactory__sinit: i64 = i64(0)
 let mut GameOptionsFormFactory__sv_instance: i64 = i64(0)
 fn GameOptionsFormFactory__sget_instance(): i64 {
     GameOptionsFormFactory__clinit()
-    return GameOptionsFormFactory__sv_instance
+    return jr_rd(GameOptionsFormFactory__sv_instance)
 }
 fn GameOptionsFormFactory__sset_instance(v: i64): i64 {
     GameOptionsFormFactory__clinit()
-    GameOptionsFormFactory__sv_instance = v
+    GameOptionsFormFactory__sv_instance = jr_rcswap(v, GameOptionsFormFactory__sv_instance)
     return v
 }
 fn GameOptionsFormFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn GameOptionsFormFactory__clinit(): i64 {
     }
     GameOptionsFormFactory__sinit = 1
     Object__clinit()
-    GameOptionsFormFactory__sv_instance = GameOptionsFormFactory__new_0()
+    GameOptionsFormFactory__sv_instance = jr_rcswap(GameOptionsFormFactory__new_0(), GameOptionsFormFactory__sv_instance)
     return 0
 }
 fn GameOptionsFormFactory__initFields(this: i64): i64 {
@@ -61,10 +61,12 @@ fn GameOptionsFormFactory__new_0(): i64 {
     return this
 }
 fn GameOptionsFormFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     GameOptionsFormFactory__clinit()
-        return GameOptionsFormFactory__sget_instance()
+        return jr_fret(GameOptionsFormFactory__sget_instance())
 }
 fn GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor(this: i64, p_commandListener: i64, p_title: i64, p_backgrounBasicColor: i64, p_foregroundBasicColor: i64): i64 {
+    jr_fenter(0)
     mut l_commandListener := i64(p_commandListener)
     _ = l_commandListener
     mut l_title := i64(p_title)
@@ -79,7 +81,7 @@ _ = jret_N76134
 if (jexc != 0) {
     break
     }
-return jret_N76134
+return jr_fret(jret_N76134)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -88,17 +90,17 @@ _ = l_e
             mut l_commonStrings := i64(CommonStrings__s_getInstance_0())
             _ = l_commonStrings
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(GameOptionsFormFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_INIT(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return CommandForm__s_getNullCommandForm_0()
+            return jr_fret(CommandForm__s_getNullCommandForm_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

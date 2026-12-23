@@ -7,11 +7,11 @@ let mut BufferedImageUtil2__sinit: i64 = i64(0)
 let mut BufferedImageUtil2__sv_instance: i64 = i64(0)
 fn BufferedImageUtil2__sget_instance(): i64 {
     BufferedImageUtil2__clinit()
-    return BufferedImageUtil2__sv_instance
+    return jr_rd(BufferedImageUtil2__sv_instance)
 }
 fn BufferedImageUtil2__sset_instance(v: i64): i64 {
     BufferedImageUtil2__clinit()
-    BufferedImageUtil2__sv_instance = v
+    BufferedImageUtil2__sv_instance = jr_rcswap(v, BufferedImageUtil2__sv_instance)
     return v
 }
 fn BufferedImageUtil2__clinit(): i64 {
@@ -20,7 +20,7 @@ fn BufferedImageUtil2__clinit(): i64 {
     }
     BufferedImageUtil2__sinit = 1
     Object__clinit()
-    BufferedImageUtil2__sv_instance = BufferedImageUtil2__new_0()
+    BufferedImageUtil2__sv_instance = jr_rcswap(BufferedImageUtil2__new_0(), BufferedImageUtil2__sv_instance)
     return 0
 }
 fn BufferedImageUtil2__initFields(this: i64): i64 {
@@ -48,10 +48,12 @@ fn BufferedImageUtil2__new_0(): i64 {
     return this
 }
 fn BufferedImageUtil2__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BufferedImageUtil2__clinit()
-        return BufferedImageUtil2__sget_instance()
+        return jr_fret(BufferedImageUtil2__sget_instance())
 }
 fn BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA(this: i64, p_bufferedImageArray: i64): i64 {
+    jr_fenter(0)
     mut l_bufferedImageArray := i64(p_bufferedImageArray)
     _ = l_bufferedImageArray
         mut l_columns := i64(jr_alen(l_bufferedImageArray))
@@ -64,27 +66,27 @@ fn BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA(this: i64, p_b
             l_columns = jr_alen(l_bufferedImageArray)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_rows = (jidiv(jr_alen(l_bufferedImageArray), l_columns))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jr_test(jb(jirem(jr_alen(l_bufferedImageArray), l_columns) != 0)) {
             l_rows = ji(l_rows + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_bufferedImage := i64(jm_create_2__hII(BufferedImageUtil2__uget_imageUtil(this), ji(jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, 0), 0) * l_columns), ji(jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, 0), 0) * l_rows)))
         _ = l_bufferedImage
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_g := i64(jm_createGraphics_0(l_bufferedImage))
         _ = l_g
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_columnIndex := i64(0)
         _ = l_columnIndex
@@ -118,12 +120,12 @@ _ = jfirst_N69235
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_dispose_0(l_g)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_bufferedImage
+        return jr_fret(l_bufferedImage)
 }
 

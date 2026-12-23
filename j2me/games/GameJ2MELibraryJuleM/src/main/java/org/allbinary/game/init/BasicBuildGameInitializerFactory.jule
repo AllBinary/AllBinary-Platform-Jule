@@ -18,11 +18,11 @@ let mut BasicBuildGameInitializerFactory__sinit: i64 = i64(0)
 let mut BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY: i64 = i64(0)
 fn BasicBuildGameInitializerFactory__sget_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(): i64 {
     BasicBuildGameInitializerFactory__clinit()
-    return BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
+    return jr_rd(BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY)
 }
 fn BasicBuildGameInitializerFactory__sset_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(v: i64): i64 {
     BasicBuildGameInitializerFactory__clinit()
-    BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = v
+    BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = jr_rcswap(v, BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY)
     return v
 }
 fn BasicBuildGameInitializerFactory__clinit(): i64 {
@@ -31,7 +31,7 @@ fn BasicBuildGameInitializerFactory__clinit(): i64 {
     }
     BasicBuildGameInitializerFactory__sinit = 1
     Object__clinit()
-    BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = BasicBuildGameInitializerFactory__new_0()
+    BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = jr_rcswap(BasicBuildGameInitializerFactory__new_0(), BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY)
     return 0
 }
 fn BasicBuildGameInitializerFactory__initFields(this: i64): i64 {
@@ -55,6 +55,7 @@ fn BasicBuildGameInitializerFactory__new_0(): i64 {
     return this
 }
 fn BasicBuildGameInitializerFactory__m_getInstance_0(this: i64): i64 {
-        return BaseGameInitialization__sget_NULL_BASE_GAME_INITIALIZATION()
+    jr_fenter(0)
+        return jr_fret(BaseGameInitialization__sget_NULL_BASE_GAME_INITIALIZATION())
 }
 

@@ -49,18 +49,19 @@ fn FileDomDataModel__new_1(p_file: i64): i64 {
     return this
 }
 fn FileDomDataModel__m_toXmlNode_1__pO__xDocument(this: i64, p_document: i64): i64 {
+    jr_fenter(0)
     mut l_document := i64(p_document)
     _ = l_document
         mut l_tableMappingInterface := i64(FileTableMapping__new_1(FileDomDataModel__uget_file(this)))
         _ = l_tableMappingInterface
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_hashMap := i64(jm_toHashMap_0(l_tableMappingInterface))
         _ = l_hashMap
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jr_str("file"), l_hashMap)
+        return jr_fret(ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jr_str("file"), l_hashMap))
 }
 

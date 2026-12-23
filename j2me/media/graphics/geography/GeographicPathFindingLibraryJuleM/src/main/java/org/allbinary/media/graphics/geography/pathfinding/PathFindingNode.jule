@@ -72,40 +72,43 @@ fn PathFindingNode__new_2(p_parent: i64, p_geographicMapCellPosition: i64): i64 
     return this
 }
 fn PathFindingNode__m_getParentP_0(this: i64): i64 {
-        return PathFindingNode__uget_parent(this)
+    jr_fenter(0)
+        return jr_fret(PathFindingNode__uget_parent(this))
 }
 fn PathFindingNode__m_setGeographicMapCellPositionP_1__pO__xGeographicMapCellPosition(this: i64, p_geographicMapCellPosition: i64): i64 {
+    jr_fenterP(0)
     mut l_geographicMapCellPosition := i64(p_geographicMapCellPosition)
     _ = l_geographicMapCellPosition
         PathFindingNode__uset_geographicMapCellPosition(this, l_geographicMapCellPosition)
-    return 0
+    return jr_fretP(0)
 }
 fn PathFindingNode__m_toString_0(this: i64): i64 {
-        mut l_stringBuffer := i64(StringMaker__new_0())
+    jr_fenter(1)
+        mut l_stringBuffer := i64(jr_hold(0, StringMaker__new_0()))
         _ = l_stringBuffer
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_classNameOf(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Path: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(PathFindingNode__uget_geographicMapCellPosition(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         mut l_pathFindingNode := i64(jm_getParentP_0(this))
         _ = l_pathFindingNode
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jr_test(jb(l_pathFindingNode != 0)) {
             jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_geographicMapCellPosition(l_pathFindingNode)))
@@ -122,8 +125,8 @@ fn PathFindingNode__m_toString_0(this: i64): i64 {
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

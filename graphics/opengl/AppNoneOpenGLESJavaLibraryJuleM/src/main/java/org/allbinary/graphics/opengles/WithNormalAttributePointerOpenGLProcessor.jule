@@ -18,11 +18,11 @@ let mut WithNormalAttributePointerOpenGLProcessor__sinit: i64 = i64(0)
 let mut WithNormalAttributePointerOpenGLProcessor__sv_instance: i64 = i64(0)
 fn WithNormalAttributePointerOpenGLProcessor__sget_instance(): i64 {
     WithNormalAttributePointerOpenGLProcessor__clinit()
-    return WithNormalAttributePointerOpenGLProcessor__sv_instance
+    return jr_rd(WithNormalAttributePointerOpenGLProcessor__sv_instance)
 }
 fn WithNormalAttributePointerOpenGLProcessor__sset_instance(v: i64): i64 {
     WithNormalAttributePointerOpenGLProcessor__clinit()
-    WithNormalAttributePointerOpenGLProcessor__sv_instance = v
+    WithNormalAttributePointerOpenGLProcessor__sv_instance = jr_rcswap(v, WithNormalAttributePointerOpenGLProcessor__sv_instance)
     return v
 }
 fn WithNormalAttributePointerOpenGLProcessor__clinit(): i64 {
@@ -31,15 +31,16 @@ fn WithNormalAttributePointerOpenGLProcessor__clinit(): i64 {
     }
     WithNormalAttributePointerOpenGLProcessor__sinit = 1
     ObjectThreedOpenGLProcessor__clinit()
-    WithNormalAttributePointerOpenGLProcessor__sv_instance = WithNormalAttributePointerOpenGLProcessor__new_0()
+    WithNormalAttributePointerOpenGLProcessor__sv_instance = jr_rcswap(WithNormalAttributePointerOpenGLProcessor__new_0(), WithNormalAttributePointerOpenGLProcessor__sv_instance)
     return 0
 }
 fn WithNormalAttributePointerOpenGLProcessor__initFields(this: i64): i64 {
     return 0
 }
 fn WithNormalAttributePointerOpenGLProcessor__s_getInstance_0(): i64 {
+    jr_fenter(0)
     WithNormalAttributePointerOpenGLProcessor__clinit()
-        return WithNormalAttributePointerOpenGLProcessor__sget_instance()
+        return jr_fret(WithNormalAttributePointerOpenGLProcessor__sget_instance())
 }
 fn WithNormalAttributePointerOpenGLProcessor__init_0(this: i64): i64 {
     ObjectThreedOpenGLProcessor__init_0(this)
@@ -60,14 +61,15 @@ fn WithNormalAttributePointerOpenGLProcessor__new_0(): i64 {
     return this
 }
 fn WithNormalAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any(this: i64, p_gl: i64, p_aObject3d: i64): i64 {
+    jr_fenterP(0)
     mut l_gl := i64(p_gl)
     _ = l_gl
     mut l_aObject3d := i64(p_aObject3d)
     _ = l_aObject3d
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 

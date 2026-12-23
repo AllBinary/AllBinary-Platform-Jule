@@ -19,11 +19,11 @@ let mut BasicViewData__sinit: i64 = i64(0)
 let mut BasicViewData__sv_instance: i64 = i64(0)
 fn BasicViewData__sget_instance(): i64 {
     BasicViewData__clinit()
-    return BasicViewData__sv_instance
+    return jr_rd(BasicViewData__sv_instance)
 }
 fn BasicViewData__sset_instance(v: i64): i64 {
     BasicViewData__clinit()
-    BasicViewData__sv_instance = v
+    BasicViewData__sv_instance = jr_rcswap(v, BasicViewData__sv_instance)
     return v
 }
 fn BasicViewData__clinit(): i64 {
@@ -32,7 +32,7 @@ fn BasicViewData__clinit(): i64 {
     }
     BasicViewData__sinit = 1
     Object__clinit()
-    BasicViewData__sv_instance = BasicViewData__new_0()
+    BasicViewData__sv_instance = jr_rcswap(BasicViewData__new_0(), BasicViewData__sv_instance)
     return 0
 }
 fn BasicViewData__initFields(this: i64): i64 {
@@ -200,15 +200,16 @@ fn BasicViewData__initFields(this: i64): i64 {
     if (jexc != 0) {
         return 0
     }
-    BasicViewData__uset_MAKEPAYMENTVIEWXSL(this, jr_concat(jr_concat(BasicViewData__uget_PAYMENTDIR(this), jr_str("invoice/")), jr_str("makePayment.xsl")))
+    BasicViewData__uset_MAKEPAYMENTVIEWXSL(this, jr_concatF(jr_concat(BasicViewData__uget_PAYMENTDIR(this), jr_str("invoice/")), jr_str("makePayment.xsl"), 1, 0))
     if (jexc != 0) {
         return 0
     }
     return 0
 }
 fn BasicViewData__s_getInstance_0(): i64 {
+    jr_fenter(0)
     BasicViewData__clinit()
-        return BasicViewData__sget_instance()
+        return jr_fret(BasicViewData__sget_instance())
 }
 fn BasicViewData__init_0(this: i64): i64 {
     Object__init_0(this)

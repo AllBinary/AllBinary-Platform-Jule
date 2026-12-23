@@ -15,6 +15,7 @@
 
 // jclass HudTimer extends Object
 // jfield HudTimer startTime hundredthTime maxTime modifier hundrethsString totalDigits primitiveLongUtil MAX gameTickTimeDelayHelper
+// jprim HudTimer startTime hundredthTime maxTime modifier totalDigits
 let mut HudTimer__sinit: i64 = i64(0)
 fn HudTimer__clinit(): i64 {
     if (HudTimer__sinit != 0) {
@@ -37,7 +38,7 @@ fn HudTimer__initFields(this: i64): i64 {
     if (jexc != 0) {
         return 0
     }
-    HudTimer__uset_MAX(this, jr_arrayOf([i64(76), i64(79), i64(76)]))
+    HudTimer__uset_MAX(this, jr_arrayOfP([i64(76), i64(79), i64(76)]))
     if (jexc != 0) {
         return 0
     }
@@ -73,14 +74,17 @@ fn HudTimer__new_1(p_maxTime: i64): i64 {
     return this
 }
 fn HudTimer__m_start_0(this: i64): i64 {
+    jr_fenterP(0)
         HudTimer__uset_hundredthTime(this, 0)
         HudTimer__uset_startTime(this, jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper(this)))
-    return 0
+    return jr_fretP(0)
 }
 fn HudTimer__m_get_0(this: i64): i64 {
-        return HudTimer__uget_hundredthTime(this)
+    jr_fenterP(0)
+        return jr_fretP(HudTimer__uget_hundredthTime(this))
 }
 fn HudTimer__m_update_0(this: i64): i64 {
+    jr_fenterP(0)
         mut l_lastLowerTime := i64(HudTimer__uget_hundredthTime(this))
         _ = l_lastLowerTime
         mut l_currentTime := i64((jlsub((jladd(HudTimer__uget_modifier(this), jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper(this)))), HudTimer__uget_startTime(this))))
@@ -94,39 +98,43 @@ fn HudTimer__m_update_0(this: i64): i64 {
                 HudTimer__uset_hundrethsString(this, HudTimer__uget_MAX(this))
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         } else if jr_test(jb(l_lastLowerTime != HudTimer__uget_hundredthTime(this))) {
             HudTimer__uset_hundrethsString(this, jm_getCharArray_1__hI(HudTimer__uget_primitiveLongUtil(this), ji(HudTimer__uget_hundredthTime(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             HudTimer__uset_totalDigits(this, jm_getCurrentTotalDigits_0(HudTimer__uget_primitiveLongUtil(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn HudTimer__m_reduce_1__pI(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         HudTimer__uset_modifier(this, jlsub(HudTimer__uget_modifier(this), l_value))
-    return 0
+    return jr_fretP(0)
 }
 fn HudTimer__m_add_1__pI(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
         HudTimer__uset_modifier(this, jladd(HudTimer__uget_modifier(this), l_value))
-    return 0
+    return jr_fretP(0)
 }
 fn HudTimer__m_getTimeChars_0(this: i64): i64 {
-        return HudTimer__uget_hundrethsString(this)
+    jr_fenter(0)
+        return jr_fret(HudTimer__uget_hundrethsString(this))
 }
 fn HudTimer__m_getCurrentTotalDigits_0(this: i64): i64 {
-        return HudTimer__uget_totalDigits(this)
+    jr_fenterP(0)
+        return jr_fretP(HudTimer__uget_totalDigits(this))
 }
 

@@ -15,6 +15,7 @@
 
 // jclass LockablePaintable extends ItemPaintable
 // jfield LockablePaintable animation lockedIndex
+// jprim LockablePaintable lockedIndex
 let mut LockablePaintable__sinit: i64 = i64(0)
 fn LockablePaintable__clinit(): i64 {
     if (LockablePaintable__sinit != 0) {
@@ -53,6 +54,7 @@ fn LockablePaintable__new_1(p_lockedIndex: i64): i64 {
     return this
 }
 fn LockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int(this: i64, p_graphics: i64, p_currentIndex: i64, p_x: i64, p_y: i64): i64 {
+    jr_fenterP(0)
     mut l_graphics := i64(p_graphics)
     _ = l_graphics
     mut l_currentIndex := i64(p_currentIndex)
@@ -64,18 +66,20 @@ fn LockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int(this: i64, p_graph
         if jr_test(jb(jt(jm_isLocked_0(LockedUtil__s_getInstance_0())) && jt(jb(l_currentIndex >= jm_getLockedIndex_0(this))))) {
             jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimation_0(this), l_graphics, l_x, l_y)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn LockablePaintable__m_getLockedIndex_0(this: i64): i64 {
-        return LockablePaintable__uget_lockedIndex(this)
+    jr_fenterP(0)
+        return jr_fretP(LockablePaintable__uget_lockedIndex(this))
 }
 fn LockablePaintable__m_getAnimation_0(this: i64): i64 {
-        return LockablePaintable__uget_animation(this)
+    jr_fenter(0)
+        return jr_fret(LockablePaintable__uget_animation(this))
 }
 

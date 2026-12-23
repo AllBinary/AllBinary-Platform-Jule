@@ -19,11 +19,11 @@ let mut TransformTemplateFactory__sinit: i64 = i64(0)
 let mut TransformTemplateFactory__sv_instance: i64 = i64(0)
 fn TransformTemplateFactory__sget_instance(): i64 {
     TransformTemplateFactory__clinit()
-    return TransformTemplateFactory__sv_instance
+    return jr_rd(TransformTemplateFactory__sv_instance)
 }
 fn TransformTemplateFactory__sset_instance(v: i64): i64 {
     TransformTemplateFactory__clinit()
-    TransformTemplateFactory__sv_instance = v
+    TransformTemplateFactory__sv_instance = jr_rcswap(v, TransformTemplateFactory__sv_instance)
     return v
 }
 fn TransformTemplateFactory__clinit(): i64 {
@@ -32,7 +32,7 @@ fn TransformTemplateFactory__clinit(): i64 {
     }
     TransformTemplateFactory__sinit = 1
     Object__clinit()
-    TransformTemplateFactory__sv_instance = TransformTemplateFactory__new_0()
+    TransformTemplateFactory__sv_instance = jr_rcswap(TransformTemplateFactory__new_0(), TransformTemplateFactory__sv_instance)
     return 0
 }
 fn TransformTemplateFactory__initFields(this: i64): i64 {
@@ -43,8 +43,9 @@ fn TransformTemplateFactory__initFields(this: i64): i64 {
     return 0
 }
 fn TransformTemplateFactory__s_getInstance_0(): i64 {
+    jr_fenter(0)
     TransformTemplateFactory__clinit()
-        return TransformTemplateFactory__sget_instance()
+        return jr_fret(TransformTemplateFactory__sget_instance())
 }
 fn TransformTemplateFactory__init_0(this: i64): i64 {
     Object__init_0(this)
@@ -65,6 +66,7 @@ fn TransformTemplateFactory__new_0(): i64 {
     return this
 }
 fn TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterface_String_HashMap_PageContext(this: i64, p_abeClientInformation: i64, p_templateName: i64, p_propertiesHashMap: i64, p_pageContext: i64): i64 {
+    jr_fenter(0)
     mut l_abeClientInformation := i64(p_abeClientInformation)
     _ = l_abeClientInformation
     mut l_templateName := i64(p_templateName)
@@ -89,7 +91,7 @@ _ = jret_N73606
 if (jexc != 0) {
     break
     }
-return jret_N73606
+return jr_fret(jret_N73606)
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             mut l_e := i64(jexc)
@@ -98,22 +100,22 @@ _ = l_e
             mut l_error := i64(jr_str("Failed To Get Instance"))
             _ = l_error
             if jr_test(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_put_4__hSOSU(TransformTemplateFactory__uget_logUtil(this), jr_concat(jr_concat(l_error, l_templateName), jr_str("->TemplateFactory")), this, jr_str("getInstance(viewName, HashMap, PageContext)"), l_e)
+                jm_put_4__hSOSU(TransformTemplateFactory__uget_logUtil(this), jr_concatF(jr_concat(l_error, l_templateName), jr_str("->TemplateFactory"), 1, 0), this, jr_str("getInstance(viewName, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

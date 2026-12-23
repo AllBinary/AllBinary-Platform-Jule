@@ -19,11 +19,11 @@ let mut InitInfo2__sinit: i64 = i64(0)
 let mut InitInfo2__sv_instance: i64 = i64(0)
 fn InitInfo2__sget_instance(): i64 {
     InitInfo2__clinit()
-    return InitInfo2__sv_instance
+    return jr_rd(InitInfo2__sv_instance)
 }
 fn InitInfo2__sset_instance(v: i64): i64 {
     InitInfo2__clinit()
-    InitInfo2__sv_instance = v
+    InitInfo2__sv_instance = jr_rcswap(v, InitInfo2__sv_instance)
     return v
 }
 fn InitInfo2__clinit(): i64 {
@@ -32,7 +32,7 @@ fn InitInfo2__clinit(): i64 {
     }
     InitInfo2__sinit = 1
     Object__clinit()
-    InitInfo2__sv_instance = InitInfo2__new_0()
+    InitInfo2__sv_instance = jr_rcswap(InitInfo2__new_0(), InitInfo2__sv_instance)
     return 0
 }
 fn InitInfo2__initFields(this: i64): i64 {
@@ -60,17 +60,20 @@ fn InitInfo2__new_0(): i64 {
     return this
 }
 fn InitInfo2__s_getInstance_0(): i64 {
+    jr_fenter(0)
     InitInfo2__clinit()
-        return InitInfo2__sget_instance()
+        return jr_fret(InitInfo2__sget_instance())
 }
 fn InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this), l_value)
+        return jr_fretP(jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this), l_value))
 }
 fn InitInfo2__m_isMainPathValid_1__pO__xAbPath(this: i64, p_value: i64): i64 {
+    jr_fenterP(0)
     mut l_value := i64(p_value)
     _ = l_value
-        return jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this), l_value)
+        return jr_fretP(jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this), l_value))
 }
 

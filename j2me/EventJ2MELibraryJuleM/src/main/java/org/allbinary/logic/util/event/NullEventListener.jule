@@ -18,11 +18,11 @@ let mut NullEventListener__sinit: i64 = i64(0)
 let mut NullEventListener__sv_NULL_EVENT_LISTENER: i64 = i64(0)
 fn NullEventListener__sget_NULL_EVENT_LISTENER(): i64 {
     NullEventListener__clinit()
-    return NullEventListener__sv_NULL_EVENT_LISTENER
+    return jr_rd(NullEventListener__sv_NULL_EVENT_LISTENER)
 }
 fn NullEventListener__sset_NULL_EVENT_LISTENER(v: i64): i64 {
     NullEventListener__clinit()
-    NullEventListener__sv_NULL_EVENT_LISTENER = v
+    NullEventListener__sv_NULL_EVENT_LISTENER = jr_rcswap(v, NullEventListener__sv_NULL_EVENT_LISTENER)
     return v
 }
 fn NullEventListener__clinit(): i64 {
@@ -31,7 +31,7 @@ fn NullEventListener__clinit(): i64 {
     }
     NullEventListener__sinit = 1
     Object__clinit()
-    NullEventListener__sv_NULL_EVENT_LISTENER = NullEventListener__new_0()
+    NullEventListener__sv_NULL_EVENT_LISTENER = jr_rcswap(NullEventListener__new_0(), NullEventListener__sv_NULL_EVENT_LISTENER)
     return 0
 }
 fn NullEventListener__initFields(this: i64): i64 {
@@ -55,8 +55,9 @@ fn NullEventListener__new_0(): i64 {
     return this
 }
 fn NullEventListener__m_onEvent_1__pO__xAllBinaryEventObject(this: i64, p_eventObject: i64): i64 {
+    jr_fenterP(0)
     mut l_eventObject := i64(p_eventObject)
     _ = l_eventObject
-    return 0
+    return jr_fretP(0)
 }
 

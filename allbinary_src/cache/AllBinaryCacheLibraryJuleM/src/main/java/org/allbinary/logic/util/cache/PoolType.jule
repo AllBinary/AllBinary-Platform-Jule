@@ -49,11 +49,13 @@ fn PoolType__new_1(p_cacheType: i64): i64 {
     return this
 }
 fn PoolType__m_getCacheType_0(this: i64): i64 {
-        return PoolType__uget_cacheType(this)
+    jr_fenter(0)
+        return jr_fret(PoolType__uget_cacheType(this))
 }
 fn PoolType__m_toString_0(this: i64): i64 {
+    jr_fenter(0)
         mut l_POOL_TYPE := i64(jr_str("PoolType: "))
         _ = l_POOL_TYPE
-        return jr_concat(l_POOL_TYPE, jm_toString_0(jm_getCacheType_0(this)))
+        return jr_fret(jr_concat(l_POOL_TYPE, jm_toString_0(jm_getCacheType_0(this))))
 }
 

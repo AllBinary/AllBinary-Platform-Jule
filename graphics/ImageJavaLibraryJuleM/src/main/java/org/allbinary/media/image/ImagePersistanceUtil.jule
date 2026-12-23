@@ -11,11 +11,11 @@ let mut ImagePersistanceUtil__sinit: i64 = i64(0)
 let mut ImagePersistanceUtil__sv_instance: i64 = i64(0)
 fn ImagePersistanceUtil__sget_instance(): i64 {
     ImagePersistanceUtil__clinit()
-    return ImagePersistanceUtil__sv_instance
+    return jr_rd(ImagePersistanceUtil__sv_instance)
 }
 fn ImagePersistanceUtil__sset_instance(v: i64): i64 {
     ImagePersistanceUtil__clinit()
-    ImagePersistanceUtil__sv_instance = v
+    ImagePersistanceUtil__sv_instance = jr_rcswap(v, ImagePersistanceUtil__sv_instance)
     return v
 }
 fn ImagePersistanceUtil__clinit(): i64 {
@@ -24,7 +24,7 @@ fn ImagePersistanceUtil__clinit(): i64 {
     }
     ImagePersistanceUtil__sinit = 1
     Object__clinit()
-    ImagePersistanceUtil__sv_instance = ImagePersistanceUtil__new_0()
+    ImagePersistanceUtil__sv_instance = jr_rcswap(ImagePersistanceUtil__new_0(), ImagePersistanceUtil__sv_instance)
     return 0
 }
 fn ImagePersistanceUtil__initFields(this: i64): i64 {
@@ -56,10 +56,12 @@ fn ImagePersistanceUtil__new_0(): i64 {
     return this
 }
 fn ImagePersistanceUtil__s_getInstance_0(): i64 {
+    jr_fenter(0)
     ImagePersistanceUtil__clinit()
-        return ImagePersistanceUtil__sget_instance()
+        return jr_fret(ImagePersistanceUtil__sget_instance())
 }
 fn ImagePersistanceUtil__m_saveWithBatik_2__pOO__xAbFile_BufferedImage(this: i64, p_file: i64, p_bufferedImage: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_bufferedImage := i64(p_bufferedImage)
@@ -67,12 +69,12 @@ fn ImagePersistanceUtil__m_saveWithBatik_2__pOO__xAbFile_BufferedImage(this: i64
         mut l_batikPNGImageWriter := i64(PNGImageWriter__new_0())
         _ = l_batikPNGImageWriter
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         mut l_fileOutputStream := i64(AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
         _ = l_fileOutputStream
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         for {
             jm_writeImage_2__hOO__xBufferedImage_AbFileOutputStream(l_batikPNGImageWriter, l_bufferedImage, l_fileOutputStream)
@@ -87,37 +89,39 @@ _ = jsave_N72735
             jexc = 0
             jm_flush_0(l_fileOutputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             jm_close_1__hO__xAbFileOutputStream(StreamUtil__s_getInstance_0(), l_fileOutputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
     jexc = jsave_N72735
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
         jm_putF_3__hSOS(ImagePersistanceUtil__uget_logUtil(this), jr_concat(jr_str("Wrote Image: "), jm_getAbsolutePath_0(l_file)), this, jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImagePersistanceUtil__m_saveWithImageIO_2__pSO__xString_BufferedImage(this: i64, p_filePath: i64, p_bufferedImage: i64): i64 {
+    jr_fenterP(0)
     mut l_filePath := i64(p_filePath)
     _ = l_filePath
     mut l_bufferedImage := i64(p_bufferedImage)
     _ = l_bufferedImage
         jm_saveWithImageIO_2__hOO__xFile_BufferedImage(this, File__new_1(l_filePath), l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 fn ImagePersistanceUtil__m_saveWithImageIO_2__pOO__xFile_BufferedImage(this: i64, p_file: i64, p_bufferedImage: i64): i64 {
+    jr_fenterP(0)
     mut l_file := i64(p_file)
     _ = l_file
     mut l_bufferedImage := i64(p_bufferedImage)
@@ -186,14 +190,14 @@ _ = l_e2_N73820
                 jexc = 0
                 jm_put_4__hSOSU(ImagePersistanceUtil__uget_logUtil(this), jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings(this)), this, jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this)), l_e2_N73820)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
     }
-return jret_N73820
+return jr_fretP(jret_N73820)
             }
             if (jexc != 0) {
     break
@@ -295,19 +299,19 @@ _ = l_e2
                 jexc = 0
                 jm_put_4__hSOSU(ImagePersistanceUtil__uget_logUtil(this), jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings(this)), this, jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this)), l_e2)
                 if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
             if (jexc == 0) {
     jexc = jsave_N73205
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fretP(0)
     }
-    return 0
+    return jr_fretP(0)
 }
 
