@@ -78,8 +78,10 @@ fi
 # poms (they add the dependencies a whole program needs, LogJ2MEJavaLibraryJule lacks J2MEExceptionLibrary ...), so the rank
 # is the JAVA module's class path: java-classpath-order.txt next to the pom (Java artifactIds in Java class path order,
 # written by LLMTools jule.JuleJavaClasspathOrderWriter from mvn dependency:build-classpath on the Java module); a Java
-# artifact names the dependency module <artifactId>Jule or <artifactId>-for-polyglotJule. Modules Java's class path does not
-# have come after, in the Jule pom's Maven order (dependency:build-classpath, target/jule-classpath.txt, VB/Zsh precedent;
+# artifact names the dependency module <artifactId>Jule or <artifactId>-for-polyglotJule. A module the Java class path
+# lacks ranks after those (a candidate with a Java rank always wins); when NO candidate is on the Java class path (a
+# language-only duplicate: Java gives no answer) the superset copy is taken (the old rule: not a No/Null/None stub, else
+# more functions; logged "language-only: superset rule"; decision B 12-23). The Jule pom's Maven order (dependency:build-classpath, target/jule-classpath.txt, VB/Zsh precedent;
 # an entry's module is the dependency module whose artifactId names the jar, or for a reactor classes folder the folder under
 # its META-INF/jule/modules). Duplicate report (in the build log): one line per duplicate file with every candidate's rank
 # (java#N / jule#N) and the old rule's choice, then a count line. No fallback: a duplicate with no Java order file, or with a
@@ -191,7 +193,7 @@ if [ -d "$dependency_dir/modules" ]; then
             }
             close($in);
         }
-        my ($duplicates, $changed, $missing, $byjava, $byjule, $stubs) = (0, 0, 0, 0, 0, 0);
+        my ($duplicates, $changed, $missing, $byjava, $bysuperset, $stubs) = (0, 0, 0, 0, 0, 0);
         for my $relative (sort keys %candidates) {
             my @list = @{$candidates{$relative}};
             next if @list < 2;
@@ -227,14 +229,24 @@ if [ -d "$dependency_dir/modules" ]; then
             }
             my @sorted = sort { $key{$a} <=> $key{$b} } @list;
             my $best = $sorted[0];
-            if (exists $javarank{$best}) { $byjava++; } else { $byjule++; }
+            my $how = "";
+            if (exists $javarank{$best}) {
+                $byjava++;
+            } else {
+                # Language-only (coordinator decision B, s9): the Java class path has none of the modules, so Java gives no
+                # answer; the code that needs the class (FullTouchButton) depends on the full copy in Java: take the superset
+                # copy (the old rule: not a No/Null/None stub, else more functions)
+                $best = $old;
+                $how = "language-only: superset rule; ";
+                $bysuperset++;
+            }
             my $mark = "";
             if ($best ne $old) {
                 $changed++;
                 $mark = ", CHANGED";
             }
             my %labels = map { (split /=/)[0] => $_ } @label;
-            print "Jule duplicate file $relative: using $best (order: " . join(" ", map { $labels{$_} } @sorted) . "; old rule: $old$mark)\n";
+            print "Jule duplicate file $relative: using $best (${how}order: " . join(" ", map { $labels{$_} } @sorted) . "; old rule: $old$mark)\n";
             system("cp", "$modules/$best/$relative", "$target/$relative") == 0 or exit 4;
             # A function another copy has and the chosen one lacks (a module only the Jule pom adds may call it): a stub that
             # throws java.lang.NoSuchMethodError when called, as Java links lazily and fails only at the call
@@ -248,7 +260,7 @@ if [ -d "$dependency_dir/modules" ]; then
             }
             close($chosen);
             my $stubtext = "";
-            for my $module (@sorted[1..$#sorted]) {
+            for my $module (grep { $_ ne $best } @sorted) {
                 open(my $other, "<", "$modules/$module/$relative") or exit 4;
                 while (my $line = <$other>) {
                     $line =~ s/\r?\n$//;
@@ -273,7 +285,7 @@ if [ -d "$dependency_dir/modules" ]; then
                 close($out);
             }
         }
-        print "Jule duplicate files: $duplicates (by java order: $byjava, by jule maven order: $byjule, changed from the old rule: $changed, failed: $missing, NoSuchMethodError stubs: $stubs)\n";
+        print "Jule duplicate files: $duplicates (by java order: $byjava, language-only by superset rule: $bysuperset, changed from the old rule: $changed, failed: $missing, NoSuchMethodError stubs: $stubs)\n";
         exit($missing > 0 ? 3 : 0);
     ' "$dependency_dir/modules" "$tree" "$classpath_entries" "$java_order_file"
     duplicate_status=$?
