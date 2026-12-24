@@ -78,7 +78,7 @@ fi
 # poms (they add the dependencies a whole program needs, LogJ2MEJavaLibraryJule lacks J2MEExceptionLibrary ...), so the rank
 # is the JAVA module's class path: java-classpath-order.txt next to the pom (Java artifactIds in Java class path order,
 # written by LLMTools jule.JuleJavaClasspathOrderWriter from mvn dependency:build-classpath on the Java module); a Java
-# artifact names the dependency module <artifactId>Jule or <artifactId>-for-polyglotJule. A module the Java class path
+# artifact names the dependency module <artifactId>Jule or <artifactId>-for-polyglotJule (case-insensitive). A module the Java class path
 # lacks ranks after those (a candidate with a Java rank always wins); when NO candidate is on the Java class path (a
 # language-only duplicate: Java gives no answer) the superset copy is taken (the old rule: not a No/Null/None stub, else
 # more functions; logged "language-only: superset rule"; decision B 12-23). The Jule pom's Maven order (dependency:build-classpath, target/jule-classpath.txt, VB/Zsh precedent;
@@ -87,8 +87,14 @@ fi
 # (java#N / jule#N) and the old rule's choice, then a count line. No fallback: a duplicate with no Java order file, or with a
 # module in neither class path, fails the project.
 classpath_file="$(dirname "$object_dir")/jule-classpath.txt"
-module_dir="${source_dir%/src/main/java}"
-[ "$module_dir" = "$source_dir" ] && module_dir="$(dirname "$source_dir")"
+# The pom folder: the object folder is <basedir>/target/jule-objects (some poms take their sources from a sibling
+# ...Jule/src/main/java folder, so the source folder does not name it); a probe's object folder sits in the module folder
+object_parent="$(dirname "$object_dir")"
+if [ "$(basename "$object_parent")" = "target" ]; then
+    module_dir="$(dirname "$object_parent")"
+else
+    module_dir="$object_parent"
+fi
 java_order_file="$module_dir/java-classpath-order.txt"
 classpath_entries="$object_dir/classpath_entries.txt"
 : > "$classpath_entries"
@@ -178,20 +184,30 @@ if [ -d "$dependency_dir/modules" ]; then
         my %javarank;
         my @javaorder;
         my $havejava = 0;
-        my %known = map { $_ => 1 } @names;
+        # s9 coverage audit: names are matched case-insensitively (Java BasePreLoaderJavaLibrary = Jule
+        # BasePreloaderJavaLibraryJule); the Java artifacts that name no dependency module are counted in the report
+        my %known = map { lc($_) => $_ } @names;
+        my ($javalines, $javamapped) = (0, 0);
         if (open(my $in, "<", $javaorder)) {
             $havejava = 1;
             while (my $line = <$in>) {
                 $line =~ s/[\r\n]+$//;
                 $line =~ s/\s.*//;
                 next if $line eq "";
-                for my $name ($line . "Jule", $line . "-for-polyglotJule") {
-                    next if !$known{$name} || exists $javarank{$name};
+                $javalines++;
+                my $hit = 0;
+                for my $key (lc($line . "Jule"), lc($line . "-for-polyglotJule")) {
+                    next if !exists $known{$key};
+                    $hit = 1;
+                    my $name = $known{$key};
+                    next if exists $javarank{$name};
                     $javarank{$name} = scalar(@javaorder);
                     push @javaorder, $name;
                 }
+                $javamapped++ if $hit;
             }
             close($in);
+            print "Jule java class path order: $javalines artifacts, $javamapped name a dependency module, " . ($javalines - $javamapped) . " name none (no Jule module of that artifact in this program)\n";
         }
         my ($duplicates, $changed, $missing, $byjava, $bysuperset, $stubs) = (0, 0, 0, 0, 0, 0);
         for my $relative (sort keys %candidates) {
