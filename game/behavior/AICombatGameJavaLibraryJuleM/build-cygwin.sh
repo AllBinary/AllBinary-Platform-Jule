@@ -86,6 +86,10 @@ fi
 # its META-INF/jule/modules). Duplicate report (in the build log): one line per duplicate file with every candidate's rank
 # (java#N / jule#N) and the old rule's choice, then a count line. No fallback: a duplicate with no Java order file, or with a
 # module in neither class path, fails the project.
+# Jule s11 (coordinator 12-24): a module with no Java pom has the marked order file "# no Java counterpart" (every duplicate
+# language-only, logged "language-only: no Java module"); a NoSuchMethodError stub is never made for a method or static field
+# (C__m_ / C__s_ / C__sget_ / C__sset_) that the chosen copy inherits from a superclass of the assembled tree (logged "Jule
+# duplicate stub skipped (inherited)"; constructors keep their stubs); a "Jule duplicate stubs:" coverage line per module.
 classpath_file="$(dirname "$object_dir")/jule-classpath.txt"
 # The pom folder: the object folder is <basedir>/target/jule-objects (some poms take their sources from a sibling
 # ...Jule/src/main/java folder, so the source folder does not name it); a probe's object folder sits in the module folder
@@ -188,10 +192,19 @@ if [ -d "$dependency_dir/modules" ]; then
         # BasePreloaderJavaLibraryJule); the Java artifacts that name no dependency module are counted in the report
         my %known = map { lc($_) => $_ } @names;
         my ($javalines, $javamapped) = (0, 0);
+        # Jule s11 (coordinator decision a, 12-24): a module with no Java counterpart (no Java pom: PolyglotOnlyJavaLibrary)
+        # has an order file "# no Java counterpart" written by JuleJavaClasspathOrderWriter: Java gives no answer for any of
+        # its duplicates, so every one is language-only (superset rule), logged "language-only: no Java module". A missing
+        # file in any other case still fails. Other lines starting with # are comments.
+        my $nojavamodule = 0;
         if (open(my $in, "<", $javaorder)) {
             $havejava = 1;
             while (my $line = <$in>) {
                 $line =~ s/[\r\n]+$//;
+                if ($line =~ /^#/) {
+                    $nojavamodule = 1 if $line =~ /^# no Java counterpart\s*$/;
+                    next;
+                }
                 $line =~ s/\s.*//;
                 next if $line eq "";
                 $javalines++;
@@ -207,9 +220,17 @@ if [ -d "$dependency_dir/modules" ]; then
                 $javamapped++ if $hit;
             }
             close($in);
-            print "Jule java class path order: $javalines artifacts, $javamapped name a dependency module, " . ($javalines - $javamapped) . " name none (no Jule module of that artifact in this program)\n";
+            if ($nojavamodule && $javalines > 0) {
+                print "Jule java class path order: marked no Java counterpart but lists $javalines artifacts\n";
+                exit 6;
+            }
+            print "Jule java class path order: " . ($nojavamodule ? "no Java counterpart (marked order file), " : "") . "$javalines artifacts, $javamapped name a dependency module, " . ($javalines - $javamapped) . " name none (no Jule module of that artifact in this program)\n";
         }
         my ($duplicates, $changed, $missing, $byjava, $bysuperset, $stubs) = (0, 0, 0, 0, 0, 0);
+        # s11: duplicates of a module with no Java counterpart; stub candidates are decided after every choice is copied
+        # (a superclass file may itself be a duplicate), skipped ones counted
+        my ($bynojava, $inherited, $stubcandidates) = (0, 0, 0);
+        my @pending;
         for my $relative (sort keys %candidates) {
             my @list = @{$candidates{$relative}};
             next if @list < 2;
@@ -246,7 +267,12 @@ if [ -d "$dependency_dir/modules" ]; then
             my @sorted = sort { $key{$a} <=> $key{$b} } @list;
             my $best = $sorted[0];
             my $how = "";
-            if (exists $javarank{$best}) {
+            if ($nojavamodule) {
+                # s11 decision a: no Java module, every duplicate is language-only (the superset copy)
+                $best = $old;
+                $how = "language-only: no Java module; ";
+                $bynojava++;
+            } elsif (exists $javarank{$best}) {
                 $byjava++;
             } else {
                 # Language-only (coordinator decision B, s9): the Java class path has none of the modules, so Java gives no
@@ -275,7 +301,6 @@ if [ -d "$dependency_dir/modules" ]; then
                 $class = $1 if $class eq "" && $line =~ m{^// j(?:class|interface) ([A-Za-z0-9_]+)};
             }
             close($chosen);
-            my $stubtext = "";
             for my $module (grep { $_ ne $best } @sorted) {
                 open(my $other, "<", "$modules/$module/$relative") or exit 4;
                 while (my $line = <$other>) {
@@ -283,30 +308,115 @@ if [ -d "$dependency_dir/modules" ]; then
                     next unless $line =~ /^fn\s+([A-Za-z0-9_]+)\s*\((.*)\)\s*(?::\s*(.+?))?\s*\{\s*$/;
                     my ($name, $params, $type) = ($1, $2, defined($3) ? $3 : "");
                     next if $have{$name}++;
-                    my $return;
-                    if ($type eq "") { $return = ""; }
-                    elsif ($type =~ /^(i64|i32|i16|i8|u64|u32|u16|u8|int|uint|f64|f32)$/) { $return = "\treturn 0\n"; }
-                    elsif ($type eq "bool") { $return = "\treturn false\n"; }
-                    elsif ($type eq "str" || $type eq "string") { $return = "\treturn \"\"\n"; }
-                    else { print "Jule duplicate stub: unknown return type $type of $name in $relative\n"; exit 5; }
-                    $stubtext .= "// Jule duplicate stub (s9): $name is only in the copy of $module\nfn $name($params)" . ($type eq "" ? "" : ": $type") . " {\n\tjr_throwNew(jcid_NoSuchMethodError, \"$class.$name\")\n$return}\n";
-                    $stubs++;
-                    print "Jule duplicate stub: $relative $name (only in $module; throws NoSuchMethodError)\n";
+                    $stubcandidates++;
+                    push @pending, [$relative, $name, $params, $type, $module, $class];
                 }
                 close($other);
             }
-            if ($stubtext ne "") {
-                open(my $out, ">>", "$target/$relative") or exit 4;
-                print $out "\n" . $stubtext;
-                close($out);
+        }
+        # Jule s11 (coordinator decision b, 12-24): no stub for a method or static field the chosen copy INHERITS. Java calls
+        # the superclass member there (the s9 stub threw NoSuchMethodError instead: ABStringComponent.setForegroundBasicColor,
+        # NullCanvas.getWidth/getHeight, ABCustomItem); the program generator forwards C__m_x / C__s_x / C__sget_x /
+        # C__sset_x to the superclass when C does not define it. The superclass chain is read from the "// jclass C extends S"
+        # markers of the assembled tree (runtime + every dependency module with the chosen copies + the own sources of the module),
+        # and a superclass defines the member when one of its files has "fn S__<same member>(" (same name, arity and type
+        # hint: a different overload is a different Java method). Constructors (init_/new_) and other members are not
+        # inherited: their stubs stay.
+        my (%supers, %files);
+        if (@pending) {
+            my $own = $ARGV[4];
+            my %byrelative;
+            for my $root ($target, $own) {
+                next if !defined($root) || $root eq "" || !-d $root;
+                my @stack = ("");
+                while (@stack) {
+                    my $relative = shift @stack;
+                    my $path = $relative eq "" ? $root : "$root/$relative";
+                    if (-d $path) {
+                        opendir(my $sub, $path) or next;
+                        push @stack, map { $relative eq "" ? $_ : "$relative/$_" } grep { !/^\./ } readdir($sub);
+                        closedir($sub);
+                    } elsif ($relative =~ /\.jule$/) {
+                        # the module own sources are copied over the tree later: they win for the same relative path
+                        $byrelative{$relative} = $path;
+                    }
+                }
+            }
+            for my $path (values %byrelative) {
+                open(my $in, "<", $path) or next;
+                while (my $line = <$in>) {
+                    if ($line =~ m{^// jclass ([A-Za-z0-9_]+) extends ([A-Za-z0-9_]+)}) {
+                        $supers{$1} = $2 if !exists $supers{$1};
+                        push @{$files{$1}}, $path;
+                    } elsif ($line =~ m{^// j(?:class|interface) ([A-Za-z0-9_]+)}) {
+                        push @{$files{$1}}, $path;
+                    }
+                }
+                close($in);
             }
         }
-        print "Jule duplicate files: $duplicates (by java order: $byjava, language-only by superset rule: $bysuperset, changed from the old rule: $changed, failed: $missing, NoSuchMethodError stubs: $stubs)\n";
+        my %definecache;
+        sub defines {
+            my ($path, $fn) = @_;
+            my $key = "$path\t$fn";
+            return $definecache{$key} if exists $definecache{$key};
+            my $hit = 0;
+            if (open(my $in, "<", $path)) {
+                while (my $line = <$in>) {
+                    if ($line =~ /^fn\s+\Q$fn\E\s*\(/) { $hit = 1; last; }
+                }
+                close($in);
+            }
+            return $definecache{$key} = $hit;
+        }
+        my %stubtext;
+        for my $entry (@pending) {
+            my ($relative, $name, $params, $type, $module, $class) = @$entry;
+            my $from = "";
+            if ($name =~ /^([A-Za-z0-9_]+?)__((?:m|s|sget|sset)_[A-Za-z0-9_]+)$/) {
+                my ($owner, $member) = ($1, $2);
+                my %seen;
+                my $next = exists $supers{$owner} ? $supers{$owner} : "";
+                while ($next ne "" && !$seen{$next}++) {
+                    for my $path (@{$files{$next} || []}) {
+                        if (defines($path, "${next}__$member")) {
+                            $from = "${next}__$member in $path";
+                            last;
+                        }
+                    }
+                    last if $from ne "";
+                    last if $next eq "Object";
+                    $next = exists $supers{$next} ? $supers{$next} : "";
+                }
+            }
+            if ($from ne "") {
+                $inherited++;
+                print "Jule duplicate stub skipped (inherited): $relative $name (only in $module; the chosen copy inherits $from)\n";
+                next;
+            }
+            my $return;
+            if ($type eq "") { $return = ""; }
+            elsif ($type =~ /^(i64|i32|i16|i8|u64|u32|u16|u8|int|uint|f64|f32)$/) { $return = "\treturn 0\n"; }
+            elsif ($type eq "bool") { $return = "\treturn false\n"; }
+            elsif ($type eq "str" || $type eq "string") { $return = "\treturn \"\"\n"; }
+            else { print "Jule duplicate stub: unknown return type $type of $name in $relative\n"; exit 5; }
+            $stubtext{$relative} .= "// Jule duplicate stub (s9): $name is only in the copy of $module\nfn $name($params)" . ($type eq "" ? "" : ": $type") . " {\n\tjr_throwNew(jcid_NoSuchMethodError, \"$class.$name\")\n$return}\n";
+            $stubs++;
+            print "Jule duplicate stub: $relative $name (only in $module; throws NoSuchMethodError)\n";
+        }
+        for my $relative (sort keys %stubtext) {
+            open(my $out, ">>", "$target/$relative") or exit 4;
+            print $out "\n" . $stubtext{$relative};
+            close($out);
+        }
+        print "Jule duplicate stubs: $stubcandidates members only in a dropped copy: $stubs stubs made, $inherited skipped as inherited, classes indexed " . scalar(keys %files) . "\n";
+        print "Jule duplicate files: $duplicates (by java order: $byjava, language-only by superset rule: $bysuperset, language-only no Java module: $bynojava, changed from the old rule: $changed, failed: $missing, NoSuchMethodError stubs: $stubs, stubs skipped as inherited: $inherited)\n";
         exit($missing > 0 ? 3 : 0);
-    ' "$dependency_dir/modules" "$tree" "$classpath_entries" "$java_order_file"
+    ' "$dependency_dir/modules" "$tree" "$classpath_entries" "$java_order_file" "$source_dir"
     duplicate_status=$?
     [ "$duplicate_status" = "3" ] && failed "a duplicate file with no Java class path order ($java_order_file) or a module on neither class path ($classpath_file)"
     [ "$duplicate_status" = "5" ] && failed "a NoSuchMethodError stub with an unknown return type"
+    [ "$duplicate_status" = "6" ] && failed "a java class path order file marked no Java counterpart that lists artifacts ($java_order_file)"
     [ "$duplicate_status" = "0" ] || failed "duplicate file choice exit $duplicate_status"
 fi
 cp -R "$source_dir/." "$tree/"
