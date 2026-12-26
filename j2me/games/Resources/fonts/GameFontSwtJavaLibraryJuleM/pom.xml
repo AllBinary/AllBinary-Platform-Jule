@@ -1,0 +1,22 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>GameFontSwtJavaLibraryJule</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+    <!-- The desktop linker resolves the SWT and MicroEmulator providers for this module. -->
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/java</directory>
+                <targetPath>META-INF/jule/src</targetPath>
+                <includes><include>**/*.jule</include></includes>
+            </resource>
+            <resource>
+                <directory>src/main/java</directory>
+                <targetPath>META-INF/jule/modules/${project.artifactId}</targetPath>
+                <includes><include>**/*.jule</include></includes>
+            </resource>
+        </resources>
+    </build>
+</project>

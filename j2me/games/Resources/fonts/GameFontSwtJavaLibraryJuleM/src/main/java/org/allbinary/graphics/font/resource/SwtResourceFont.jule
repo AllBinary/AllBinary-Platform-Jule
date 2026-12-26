@@ -1,0 +1,255 @@
+// 
+// AllBinary Open License Version 1 
+// Copyright (c) 2026 AllBinary 
+//  
+// By agreeing to this license you and any business entity you represent are 
+// legally bound to the AllBinary Open License Version 1 legal agreement. 
+//  
+// You may obtain the AllBinary Open License Version 1 legal agreement from 
+// AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+//  
+// Created By: Travis Berthelot 
+//   
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.font.resource
+
+// jclass SwtResourceFont extends Object
+// jfield SwtResourceFont logUtil INSTALL
+let mut SwtResourceFont__sinit: i64 = i64(0)
+let mut SwtResourceFont__sv_instance: i64 = i64(0)
+fn SwtResourceFont__sget_instance(): i64 {
+    SwtResourceFont__clinit()
+    return jr_rd(SwtResourceFont__sv_instance)
+}
+fn SwtResourceFont__sset_instance(v: i64): i64 {
+    SwtResourceFont__clinit()
+    SwtResourceFont__sv_instance = jr_rcswap(v, SwtResourceFont__sv_instance)
+    return v
+}
+fn SwtResourceFont__clinit(): i64 {
+    if (SwtResourceFont__sinit != 0) {
+        return 0
+    }
+    SwtResourceFont__sinit = 1
+    Object__clinit()
+    SwtResourceFont__sv_instance = jr_rcswap(SwtResourceFont__new_0(), SwtResourceFont__sv_instance)
+    return 0
+}
+fn SwtResourceFont__initFields(this: i64): i64 {
+    SwtResourceFont__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc != 0) {
+        return 0
+    }
+    SwtResourceFont__uset_INSTALL(this, jr_str("install"))
+    if (jexc != 0) {
+        return 0
+    }
+    return 0
+}
+fn SwtResourceFont__s_getInstance_0(): i64 {
+    jr_fenter(0)
+    SwtResourceFont__clinit()
+        return jr_fret(SwtResourceFont__sget_instance())
+}
+fn SwtResourceFont__init_0(this: i64): i64 {
+    Object__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    SwtResourceFont__initFields(this)
+    return 0
+}
+fn SwtResourceFont__new_0(): i64 {
+    SwtResourceFont__clinit()
+    mut this := i64(jnew(jcid_SwtResourceFont, jsize_SwtResourceFont))
+    _ = this
+    SwtResourceFont__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
+}
+fn SwtResourceFont__m_install_2__pSS(this: i64, p_name: i64, p_resource: i64): i64 {
+    jr_fenterP(0)
+    mut l_name := i64(p_name)
+    _ = l_name
+    mut l_resource := i64(p_resource)
+    _ = l_resource
+        for {
+            mut l_path := i64(jm_getPath_0(jm_getFile_1__hS(this, l_resource)))
+            _ = l_path
+            if (jexc != 0) {
+    break
+    }
+            mut l_loaded := i64(jr_arrayOfP([i64(0)]))
+            _ = l_loaded
+            SwtDeviceComponent__s_syncExec_1__hO__xRunnable(SwtResourceFont_1__new_3(this, l_loaded, l_path))
+            if (jexc != 0) {
+    break
+    }
+            if jr_test(jnot(jr_aget(l_loaded, 0))) {
+                jthrow(Exception__new_1(l_path))
+                if (jexc != 0) {
+    break
+    }
+            }
+            if (jexc != 0) {
+    break
+    }
+            SwtFontManager__s_setFaceName_1__hS(l_name)
+            if (jexc != 0) {
+    break
+    }
+            jm_init_0((jm_getFontManager_0(DeviceFactory__s_getDevice_0())))
+            if (jexc != 0) {
+    break
+    }
+            break
+        }
+        if (jexc != 0 && (jr_catch(jcid_Exception))) {
+            mut l_e := i64(jexc)
+_ = l_e
+            jexc = 0
+            jm_put_4__hSOSU(SwtResourceFont__uget_logUtil(this), jgetf_EXCEPTION(CommonStrings__s_getInstance_0()), this, SwtResourceFont__uget_INSTALL(this), l_e)
+            if (jexc != 0) {
+    return jr_fretP(0)
+    }
+        }
+        if (jexc != 0) {
+    return jr_fretP(0)
+    }
+    return jr_fretP(0)
+}
+fn SwtResourceFont__m_getFile_1__pS(this: i64, p_resource: i64): i64 {
+    jr_fenter(0)
+    mut l_resource := i64(p_resource)
+    _ = l_resource
+        mut l_outputStream := i64(ByteArrayOutputStream__new_0())
+        _ = l_outputStream
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        mut l_inputStream := i64(jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource))
+        _ = l_inputStream
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        for {
+            mut l_buffer := i64(jr_newArrayP(8192))
+            _ = l_buffer
+            if (jexc != 0) {
+    break
+    }
+            mut l_size := i64(jm_read_1__hA__xbyteA(l_inputStream, l_buffer))
+            _ = l_size
+            if (jexc != 0) {
+    break
+    }
+            for jr_test(jb(l_size > 0)) {
+                jm_write_3__hAII__xbyteA_int_int(l_outputStream, l_buffer, 0, l_size)
+                if (jexc != 0) {
+    break
+    }
+                l_size = jr_keep(l_size, jm_read_1__hA__xbyteA(l_inputStream, l_buffer))
+                if (jexc != 0) {
+    break
+    }
+            }
+            if (jexc != 0) {
+    break
+    }
+            break
+        }
+        {
+            mut jsave_N90571 := i64(jexc)
+_ = jsave_N90571
+            jexc = 0
+            jm_close_0(l_inputStream)
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            if (jexc == 0) {
+    jexc = jsave_N90571
+    }
+        }
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        mut l_fontAsBytes := i64(jm_toByteArray_0(l_outputStream))
+        _ = l_fontAsBytes
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        mut l_file := i64(File__new_2(System__s_getProperty_1__hS(jr_str("java.io.tmpdir")), jr_concatF(jr_concat(jr_str("allbinary_"), jm_substring_1__hI(l_resource, 1)), jr_str(".ttf"), 1, 0)))
+        _ = l_file
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        if jr_test(jb(jm_length_0(l_file) != jr_alen(l_fontAsBytes))) {
+            mut l_fileOutputStream := i64(FileOutputStream__new_1(l_file))
+            _ = l_fileOutputStream
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            for {
+                jm_write_1__hA__xbyteA(l_fileOutputStream, l_fontAsBytes)
+                if (jexc != 0) {
+    break
+    }
+                break
+            }
+            {
+                mut jsave_N91115 := i64(jexc)
+_ = jsave_N91115
+                jexc = 0
+                jm_close_0(l_fileOutputStream)
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
+                if (jexc == 0) {
+    jexc = jsave_N91115
+    }
+            }
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+        }
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        return jr_fret(l_file)
+}
+
+// jclass SwtResourceFont_1 extends Runnable
+// jfield SwtResourceFont_1 jouter c_loaded c_path
+// jouter SwtResourceFont_1 SwtResourceFont
+fn SwtResourceFont_1__clinit(): i64 {
+    return 0
+}
+fn SwtResourceFont_1__initFields(this: i64): i64 {
+    return 0
+}
+fn SwtResourceFont_1__new_3(p_jouter: i64, p_c_loaded: i64, p_c_path: i64): i64 {
+    mut this := i64(jnew(jcid_SwtResourceFont_1, jsize_SwtResourceFont_1))
+    _ = this
+    SwtResourceFont_1__uset_jouter(this, p_jouter)
+    SwtResourceFont_1__uset_c_loaded(this, p_c_loaded)
+    SwtResourceFont_1__uset_c_path(this, p_c_path)
+    Runnable__init_0(this)
+    if (jexc != 0) {
+        return 0
+    }
+    SwtResourceFont_1__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
+    return this
+}
+fn SwtResourceFont_1__m_run_0(this: i64): i64 {
+    jr_fenterP(0)
+                    jr_aset(SwtResourceFont_1__uget_c_loaded(this), 0, jm_loadFont_1__hS(EclipseDisplay__s_getCurrent_0(), SwtResourceFont_1__uget_c_path(this)))
+                    if (jexc != 0) {
+    return jr_fretP(0)
+    }
+    return jr_fretP(0)
+}
